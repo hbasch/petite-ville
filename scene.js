@@ -424,6 +424,8 @@ canvas.addEventListener('pointerup',e=>{if(lift(e))return;if(!down||down.id!==e.
  /* tap au sol ou sur un mur : on marche jusque-là (tout près de la porte : on va jusqu'à elle, donc on sort) */
  if(p.walk){const x=p.point.x,z=p.point.z;target=Math.abs(x-DX)<.7&&z>FZ-1.1?new THREE.Vector3(DX,0,FZ):new THREE.Vector3(clampX(x),0,clampZ(z));return}
  const g=p.obj,id=g.userData.id;
+ /* chaise : on y va et on s'assoit face à la table (28/11) */
+ if(id==='chair'&&me&&!job){sitGo(g);return}
  /* porte : la 1re fois on apprend le mot « door », ensuite elle fait sortir (le tapis et le bouton aussi) */
  if(id==='door'){if(!job)leave();else H.busy&&H.busy();return}
  H.pick(id);g.scale.setScalar(1.06);setTimeout(()=>g.scale.setScalar(1),140)});
@@ -442,7 +444,7 @@ function jobEnd(){if(job&&job.cust)scene.remove(job.cust.c.g);job=null;baker.pos
 function cust(look,cb){if(!job)return;const c=PVClay.char(look,{});PVClay.bake(c.g);if(look.scale)c.g.scale.setScalar(look.scale);scene.add(c.g);c.yaw=Math.PI;c.ph=0;c.g.position.set(DX,0,FZ-.7);job.cust={c,to:CU.slice(),cb}}
 function custLeave(cb){if(!job||!job.cust){if(cb)cb();return}const J=job.cust;J.to=[DX,FZ-.5];J.cb=()=>{scene.remove(J.c.g);if(job)job.cust=null;if(cb)cb()}}
 window.PVBakery={reset,jobStart,jobEnd,cust,custLeave,inJob:()=>!!job};
-if(/[?&]debug\b/.test(location.search))window.PVBAK={cam,R,scene,CAMT,CAMP,job:()=>job,go(x,z,yw,pt){pos.set(x,EYE,z);yaw=tYaw=yw||0;pitch=tPitch=pt||0;target=null;vel.set(0,0,0);place()}};
+if(/[?&]debug\b/.test(location.search))window.PVBAK={cam,R,scene,CAMT,CAMP,job:()=>job,sit:i=>sitGo(SEATS[i].g),seated:()=>!!seat,seats:()=>SEATS.length,go(x,z,yw,pt){pos.set(x,EYE,z);yaw=tYaw=yw||0;pitch=tPitch=pt||0;target=null;vel.set(0,0,0);place()}};
 
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -451,6 +453,17 @@ const clock=new THREE.Clock();const tmp=new THREE.Vector3();let bkBlink=2;
    pendant une conversation, elle se rapproche du boulanger, cadré dans le haut de l'écran */
 const me=ACI?PVClay.char(PVClay.playerLook,{}):null;
 if(me){PVClay.bake(me.g);scene.add(me.g);me.yaw=Math.PI;const sh=new THREE.Mesh(new THREE.CircleGeometry(.36,24),new THREE.MeshBasicMaterial({color:'#3a2418',transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.012;me.g.add(sh)}
+/* ---------- s'asseoir à une table (28/11) ----------
+   chaque chaise (dans l'ordre de CHR) connaît sa table : on marche jusqu'à elle, puis on s'assoit face à la table,
+   cuisses à l'horizontale sur le coussin (dessus vers 0,55 m : hanche à 0,64 m, soit le personnage relevé de 0,21 m) */
+const SEATS=hits.filter(g=>g.userData.id==='chair').map((g,i)=>{const c=CHR[i],tb=TBL[i<2?0:1];return c?{g,x:c[0],z:c[1],yaw:Math.atan2(tb[0]-c[0],tb[1]-c[1])}:null}).filter(Boolean);
+let seat=null,seatGo=null;
+function sitGo(g){const sd=SEATS.find(q=>q.g===g);if(!sd)return;if(seat===sd)return;if(seat)standUp();
+ /* point d'approche : derrière la chaise, du côté opposé à la table */
+ seatGo=sd;target=new THREE.Vector3(clampX(sd.x-Math.sin(sd.yaw)*.62),0,clampZ(sd.z-Math.cos(sd.yaw)*.62))}
+function standUp(){if(!seat)return;const sd=seat;seat=null;if(me){me.g.position.y=0;me.P.legs.forEach(l=>{l.rotation.x=0})}
+ pos.x=clampX(sd.x-Math.sin(sd.yaw)*.62);pos.z=clampZ(sd.z-Math.cos(sd.yaw)*.62)}
+function sitPose(c,t){c.g.position.y=.21;c.P.legs.forEach(l=>{l.rotation.x=-1.45});c.P.arms.forEach((a,k)=>{a.rotation.x=-.35+Math.sin(t*1.3+k)*.03});c.P.body.position.y=.42+Math.sin(t*2)*.006}
 const camP=new THREE.Vector3(),camL=new THREE.Vector3(),_cw=new THREE.Vector3(),_cl=new THREE.Vector3(),_bk=new THREE.Vector3();
 /* service au comptoir : vue à la première personne, debout derrière la caisse, à hauteur d'yeux.
    On regarde la porte et la salle (l'ardoise suspendue en haut, le comptoir et ses pains en bas) ; quand Tom parle, on se tourne vers lui.
@@ -499,8 +512,11 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  if(wish.lengthSq()>0){target=null;wish.normalize().multiplyScalar(SPEED)}
  else if(target){const ddx=target.x-pos.x,ddz=target.z-pos.z,L=Math.hypot(ddx,ddz);if(L<.08)target=null;else{const sp=Math.min(SPEED,L*2.2);wish.set(ddx/L*sp,0,ddz/L*sp)}}
  if(job){wish.set(0,0,0);target=null}
+ /* assis : on se lève dès qu'on bouge (clavier ou tap au sol) ; en chemin vers une chaise : assis dès qu'on y est */
+ if(seat&&(wish.lengthSq()>0||target))standUp();
+ if(seatGo&&!seat){const d=Math.hypot(pos.x-seatGo.x,pos.z-seatGo.z);if(d<.8){seat=seatGo;seatGo=null;target=null;wish.set(0,0,0)}else if(!target)seatGo=null}
  vel.lerp(wish,1-Math.exp(-dt*(wish.lengthSq()>0?7:9)));
- const px=pos.x,pz=pos.z;pos.addScaledVector(vel,dt);collide(pos);
+ const px=pos.x,pz=pos.z;if(seat){pos.x=seat.x;pos.z=seat.z;vel.set(0,0,0)}else{pos.addScaledVector(vel,dt);collide(pos)}
  if(job){pos.x=SV.x;pos.z=SV.z}
  if(dt>0){vel.x=(pos.x-px)/dt;vel.z=(pos.z-pz)/dt}
  const spd=Math.hypot(vel.x,vel.z);
@@ -509,7 +525,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  if(!gone&&Math.abs(pos.x-DX)<.5&&pos.z>FZ-.5&&wish.z>.1){leave();return}
  yaw+=(tYaw-yaw)*(1-Math.exp(-dt*16));pitch+=(tPitch-pitch)*(1-Math.exp(-dt*16));bob+=dt*spd*3.4;zoomV+=(zoomT-zoomV)*(1-Math.exp(-dt*12));
  if(ACI){placeAC(dt);if(job){const dl=document.body.classList.contains('dlg-open')&&!job.cust,w=dl?Math.atan2(SV.x-baker.position.x,SV.z-baker.position.z)*.75:0;baker.rotation.y+=(w-baker.rotation.y)*(1-Math.exp(-dt*4))}
-  if(me){me.g.visible=!job;me.g.position.set(pos.x,0,pos.z);const dlg=document.body.classList.contains('dlg-open');let want=me.yaw;if(job)want=0;else if(dlg){baker.getWorldPosition(_bk);want=Math.atan2(_bk.x-pos.x,_bk.z-pos.z)}else if(spd>.2)want=Math.atan2(vel.x,vel.z);PVClay.walk(me,dt,t,spd,want)}
+  if(me){me.g.visible=!job;me.g.position.set(pos.x,0,pos.z);const dlg=document.body.classList.contains('dlg-open');let want=me.yaw;if(job)want=0;else if(seat)want=seat.yaw;else if(dlg){baker.getWorldPosition(_bk);want=Math.atan2(_bk.x-pos.x,_bk.z-pos.z)}else if(spd>.2)want=Math.atan2(vel.x,vel.z);PVClay.walk(me,dt,t,seat?0:spd,want);if(seat)sitPose(me,t)}
   if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI)}}
  else{place();{const f=FOV*zoomV;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}}}
  /* le boulanger tourne la tête vers nous */

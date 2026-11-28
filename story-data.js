@@ -5,6 +5,7 @@
 var PV = window.PV = window.PV || {};
 PV.STORY1 = {
   title: 'Chapitre 1 · Sans rien',
+  money: 'Argent',
   start: {
     title: 'Chatterville',
     text: "Ton grand-père Arthur, un Écossais, t'a laissé sa maison à Édimbourg. Tu ne l'as presque pas connu, et tu ne parles pas sa langue. Dans le bus, tu as écouté la cassette qu'il t'a laissée, sur son vieux baladeur : tu n'as rien compris. Aujourd'hui, tu arrives.",

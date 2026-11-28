@@ -32,7 +32,8 @@
     ui(); const s = st();
     if (!s || s.off || !s.obj || s.step === 'done') { $('carnet').classList.add('hidden'); return; }
     $('carnetTxt').textContent = s.obj;
-    $('carnetCoins').textContent = '£' + (s.coins || 0) + (s.has && s.has.photo ? ' · 📷' : '');
+    /* « Argent : £5 » : avec le seul « £5 », on ne comprenait pas ce que c'était (28/11) */
+    $('carnetCoins').textContent = (S1().money || 'Argent') + ' : £' + (s.coins || 0) + (s.has && s.has.photo ? ' · 📷' : '');
     $('carnet').classList.remove('hidden');
   }
   function objective(key) { const s = st(); s.obj = S1().obj[key] || key; A().save(); carnet(); setTimeout(remark, 50); }
