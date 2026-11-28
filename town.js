@@ -337,8 +337,7 @@ function windowAt(g, x, y, z, sp, lit) {
 }
 /* boutiques où l'on peut entrer : enseigne et pastille au-dessus de la porte */
 const ENTER = new Set(['bakeryShop']);
-/* essai : boulangerie modelée dans Meshy (?meshy), chargée après la première image ; la façade en code reste jusque-là */
-const MESHY = /[?&]meshy\b/.test(location.search);
+/* (28/11) l'essai de boulangerie Meshy (?meshy) est retiré : on améliore les bâtiments faits en code. Il reste dans l'historique git (assets/bakery.glb). */
 function building(sp, ang, rad) {
   const g = item(sp.id); const d = 3.4, wall = C(sp.color, { bumpScale: .026, stone: STONE });
   g.position.set(Math.sin(ang) * rad, 0, Math.cos(ang) * rad); g.rotation.y = ang + Math.PI;
@@ -559,7 +558,7 @@ let signMat = null;
 /* appelée après le déroulage de la rue (plus bas) : la géométrie est posée en coordonnées du monde,
    construite avant elle restait sur l'ancien cercle et flottait au milieu de la place */
 function buildSigns(only, local) {
-  const list = only || signBoards.filter(b => CITY.signs && CITY.signs[b.id] && !(MESHY && b.id === 'bakeryShop')); if (!list.length) return;
+  const list = only || signBoards.filter(b => CITY.signs && CITY.signs[b.id]); if (!list.length) return;
   const RW = 1024, RH = 128, N = list.length, cv = document.createElement('canvas'); cv.width = RW; cv.height = RH * N;
   const g2 = cv.getContext('2d'), S = CITY.sign, P = [], Nn = [], U = [], I = []; let vo = 0;
   list.forEach((b, i) => {
@@ -1275,37 +1274,6 @@ const chimney = new THREE.Group(); bld.bakery.g.add(chimney); chimney.position.s
 mk(rbox(.55, 1.4, .55, .12, 3), C(PAL.roofs[0]), 0, 0, 0, chimney); mk(rbox(.7, .18, .7, .08, 2), C(TRIM), 0, .72, 0, chimney);
 const smokeM = [], puffs = [];
 for (let i = 0; i < 7; i++) { const m = C('#f4f1ec', { unique: true, transparent: true, opacity: .0, roughness: 1, bumpScale: .02, depthWrite: false }); smokeM.push(m); const p = mk(G_('puff', () => lump(sph(.22, 12), .03)), m, 0, 0, 0, chimney); puffs.push({ p, t: i / 7 }); }
-/* ---------- ?meshy : la boulangerie modelée dans Meshy remplace la façade en code, une fois chargée ----------
-   Fichier préparé par outils/meshy/optimise-batiment.mjs (couleur seule en WebP 1024, géométrie quantifiée : ~320 Ko).
-   Le modèle (1,70 × 1,90 × 1,40, porte à gauche, face +z) est agrandi à l'échelle de la rue et retourné en miroir :
-   sa porte tombe à droite, là où est celle de la façade en code (Tom, l'entrée, l'étiquette et la pastille restent justes).
-   Matière : la pâte du jeu (clay.js) sur la texture de couleur ; pas de carte de normales ni de rugosité (inutiles ici). */
-function loadMeshyBakery() {
-  if (!MESHY || !THREE.GLTFLoader || bld.bakery.meshy) return; bld.bakery.meshy = 'loading';
-  const g = bld.bakery.g, S = 3.5, SINK = .03 * S, BACK = -.145; /* échelle, enfoncement du socle, recul (avant du socle sur le bord du chemin) */
-  new THREE.GLTFLoader().load('assets/bakery.glb?v=1', gl => {
-    const m = gl.scene; m.scale.set(-S, S, S); m.position.set(0, .953 * S - SINK, BACK);
-    m.traverse(c => { if (!c.isMesh) return; c.castShadow = true; c.receiveShadow = true;
-      const old = c.material, mt = new THREE.MeshStandardMaterial({ map: old.map, roughness: .62, metalness: 0, envMapIntensity: .45 });
-      if (mt.map) mt.map.anisotropy = 4; PVClay.apply(mt, .02); c.material = mt; old.dispose(); });
-    /* on cache la façade en code (et sa cheminée), on garde la pastille, la fumée et l'enseigne */
-    const keep = new Set(puffs.map(q => q.p)); if (bakerySign) keep.add(bakerySign);
-    g.traverse(c => { if (c.isMesh && !keep.has(c)) c.visible = false; });
-    g.add(m);
-    /* repères du modèle (en mètres, repère de la maison) : porte x 1,15 ; panneau suspendu au-dessus ; cheminée à gauche */
-    const DX = .33 * S, Y = v => (v + .953) * S - SINK, Z = v => BACK + v * S;
-    const sb = signBoards.find(b => b.id === 'bakeryShop');
-    if (bakerySign && sb) { /* l'enseigne repeinte à la taille du panneau de bois du modèle */
-      g.remove(bakerySign); bakerySign.geometry.dispose(); bakerySign.material.map.dispose(); bakerySign.material.dispose();
-      Object.assign(sb, { x: .317 * S, y: Y(-.325), z: Z(.49) + .012, w: .3 * S, h: .1 * S });
-      bakerySign = buildSigns([sb], true); if (ACCAM) PVClay.bendify(bakerySign.material); bakerySign.material.emissiveIntensity = signMat ? signMat.emissiveIntensity : .05; }
-    g.userData.tagAt = new THREE.Vector3(DX, 2.0, Z(.42) + .3);
-    const bd = badges.find(b => b.id === 'bakeryShop'); if (bd) bd.spr.position.x = DX;
-    chimney.position.set(-.45 * S, Y(.94) - .81, Z(-.04));
-    bld.bakery.meshy = m;
-    if (R.shadowMap.autoUpdate === false) R.shadowMap.needsUpdate = true;
-  }, undefined, () => { bld.bakery.meshy = null; /* fichier absent : on garde la façade en code */ });
-}
 /* oiseaux */
 const birds = [];
 for (let i = 0; i < 5; i++) { const b = new THREE.Group(); scene.add(b); const body = mk(G_('bird', () => sph(.12, 10)), C('#3a3a48'), 0, 0, 0, b); body.scale.set(.8, .7, 1.6); const wings = [-1, 1].map(sg => { const w = new THREE.Group(); w.position.x = sg * .06; b.add(w); mk(G_('wing', () => rbox(.42, .03, .16, .015, 1)), C('#4a4a5a'), sg * .21, 0, 0, w); return w; }); b.userData.dyn = true; birds.push({ b, wings, a: rnd(0, TAU), r: rnd(15, 22), y: rnd(11, 16), sp: rnd(.12, .2), ph: rnd(0, 10) }); }
@@ -1411,8 +1379,7 @@ tmark('ambiance');
     [-1.3, 1.3].forEach(dx => mk(rbox(.7, .7, .1, .05, 2), C('#9fcbef', { roughness: .2 }), dx, 1.6, 1.72, g)); }
 }
 buildSigns();
-/* ?meshy : l'enseigne de la boulangerie est un objet à part, accroché à la maison (elle passera sur le panneau du modèle) */
-let bakerySign = MESHY ? buildSigns(signBoards.filter(b => b.id === 'bakeryShop' && CITY.signs && CITY.signs[b.id]), true) : null;
+let bakerySign = null; /* enseigne à part (servait à l'essai Meshy) : plus utilisée */
 leaves.forEach(L => { respawnLeaf(L); L.y = rnd(0, 3); });
 { const im = new THREE.InstancedMesh(G_('blobG', () => new THREE.CircleGeometry(1, 24)), BLOB, sblobs.length), o = new THREE.Object3D();
   sblobs.forEach(([x, z, sx, sz, yw], i) => { o.position.set(x, .068, z); o.rotation.set(-Math.PI / 2, yw, 0, 'YXZ'); o.scale.set(sx, sz, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
@@ -1443,7 +1410,7 @@ PVClay.bake(scene);
    Les objets ne se touchent plus : on garde seulement leur boîte, pour l'étiquette du mot. ?nobigbake pour comparer. */
 (function bigBake() {
   if (/[?&]nobigbake\b/.test(location.search)) return;
-  const ids = new Set(B.filter((b, i) => !OPEN(i) && !(MESHY && b.id === 'bakeryShop')).map(b => b.id).concat(['stall', 'streetlamp', 'phonebox', 'castle']));
+  const ids = new Set(B.filter((b, i) => !OPEN(i)).map(b => b.id).concat(['stall', 'streetlamp', 'phonebox', 'castle']));
   const root = new THREE.Group(); scene.add(root); scene.updateMatrixWorld(true);
   hits.forEach(o => {
     if (!ids.has(o.userData.id)) return;
@@ -2107,7 +2074,7 @@ function loop() {
   zoomV += (zoomT - zoomV) * (1 - Math.exp(-dt * 12)); { const f = (mobile ? 70 : 62) * zoomV; if (Math.abs(cam.fov - f) > .01) { cam.fov = f; cam.updateProjectionMatrix(); } }
   }
   if (ACCAM) updWordTag(t, spd, dt);
-  if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; setTimeout(loadGlbChars, 30); if (MESHY) setTimeout(loadMeshyBakery, 60); });
+  if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
   if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
