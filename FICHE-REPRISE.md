@@ -1,10 +1,10 @@
-# Chatterville : fiche de reprise (à jour au 28 novembre 2026, 21 h 15)
+# Chatterville : fiche de reprise (à jour au 28 novembre 2026, 21 h 55)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
-Nom de code dans l'appli : « Petite Ville ». Nom recommandé : **Chatterville** (pas encore validé, à changer partout ensuite).
+Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
 ## Où est tout
 
@@ -21,7 +21,9 @@ Nom de code dans l'appli : « Petite Ville ». Nom recommandé : **Chatterville*
 ## Décisions en vigueur
 
 - **Vue façon Animal Crossing** (troisième personne) ; la première personne est abandonnée (`?cam=fp` reste pour comparer).
-- **Une seule ville, Chatterville**, place en rue courbe face à la caméra.
+- **Une seule ville : Édimbourg**, place en rue courbe face à la caméra. Arthur est écossais.
+- **Histoire (28/11)** : Pemberton a bavardé au café (pas au pub : le café existe sur la place) ; à la fin du chapitre 1, il n'a pas de double des clés (elles étaient dans la valise) ; la cassette d'Arthur est le fil du jeu (rien compris au début, quelques mots à la fin de chaque chapitre, tout à la fin) ; la maison vue de près et Marmalade derrière la vitre ouvrent le chapitre 2.
+- **Bâtiments** : la boulangerie Meshy est abandonnée, on améliore les bâtiments faits en code.
 - **Personnages** : Gemini (image stylisée) puis Meshy. Méthode A (parties séparées, animées par le jeu) pour les petits personnages ronds ; méthode B (squelette Meshy) seulement pour des proportions plus classiques. Tester un personnage avant les autres.
 - **Voix ElevenLabs** (offre payante à 5 €/mois) : Tom = Pete, Rosa = Anna, Leo = Sinclair, Maya = Piper Monroe, Sam = Kev, passants = Jenny, mots = John, joueur = Steven. Ce qui a été généré en offre gratuite ne peut pas servir commercialement : tout régénérer avant de vendre. Les voix se font **en dernier**, quand l'histoire est figée.
 - **Modèle économique** : freemium, abonnement annuel autour de 10 €.
@@ -44,24 +46,29 @@ Nom de code dans l'appli : « Petite Ville ». Nom recommandé : **Chatterville*
 - Soir du 28/11 : objets non touchables (`?objets` pour réactiver) ; ardoise avec le nom des produits ; on ne sort plus pendant le service ; Tom a une réplique courte après le travail et propose de rejouer le service ; herbe d'avant rétablie (`?herbe2` pour la détaillée) ; écran de chargement avec barre et astuces ; onglet « Histoires » retiré ; bouton « Entrer · Bakery » devant la porte (l'entrée était cassée par le filtre des objets) ; qualité réduite plus vite sur téléphone ; nouvelle Rosa Meshy (137 Ko) en ligne, qui marche avec ses jambes (squelette automatique étendu : jambes, bras opposés, buste qui respire ; bouche calée).
 - Micro : la reconnaissance du navigateur ne marche pas sur Brave (coupée exprès), mal sur Safari, Firefox télécharge 140 Mo. **Décision : reconnaissance via ElevenLabs** (enregistrer la voix dans le navigateur, l'envoyer par une fonction Supabase qui garde la clé). Pas d'appli pour l'instant (les gens téléchargent moins).
 
-## Soir du 28/11 (21 h 15) : chantier 1b « micro »
+## Soir du 28/11 (21 h 15 → 21 h 55) : chantier 1b « micro », puis demandes de l'utilisateur
 
-- **Fait et en ligne** : le micro enregistre la phrase dans la page (MediaRecorder), coupe tout seul 1,1 s après la fin de la phrase (niveau mesuré sur le fil audio, AudioWorklet ; bruit de fond = 10 % des moments les plus calmes), puis envoie l'extrait à la fonction `ecoute`. Celle-ci vérifie l'origine (hbasch.github.io, localhost), la session (compte ou invité anonyme sur un client à part, stockage `pv-mic-auth`), 600 Ko au plus, 400 extraits par joueur et par jour (table `stt_usage`), puis appelle Scribe v2 (anglais forcé, réponses attendues en mots-clés, sans hésitations). L'ancienne reconnaissance reste en secours (2 échecs de suite) et avec `?micnav` ; le message Firefox des 140 Mo ne sort plus. Le rapport de bug dit quel micro est utilisé et note crêtes, fond, taille envoyée et temps de réponse.
-- **Testé sans écran** (`outils/tests/micro_elevenlabs.py`, faux micro Chrome + faux serveurs) : voix détectée même si on parle dès l'appui, réponse choisie, environ 2 s entre la fin de la phrase et la réponse ; ancienne reconnaissance toujours bonne (`dialogue_micro.py`, réparé : la carte d'histoire bloquait le test).
-- **Reste** : l'utilisateur pose la clé ElevenLabs (limitée à Speech to Text, plafond de crédits) dans les secrets Supabase ; essai réel ; puis essai sur iPhone Safari et Brave.
-- **Coût** : Scribe 0,20 $/h + mots-clés 0,05 $/h (une réponse ≈ 0,03 centime, un chapitre 1 ≈ 1 centime). Le compte ElevenLabs relié est en **offre gratuite** (8 839 crédits sur 10 000 utilisés, remise à zéro vers le 2/12), pas en offre payante comme écrit plus haut : à vérifier avant de générer les voix. Supabase : gratuit (500 000 appels par mois).
-- **Nouvelle Rosa vérifiée** sans écran : le squelette trouve les jambes tout seul (entrejambe à 24 % de la hauteur), jambes et bras se balancent en opposition en marchant (±0,2 rad), immobiles à l'arrêt. À regarder dans le jeu.
-- **Attention RLS** : un invité anonyme a le rôle `authenticated`. La table `scores` (classement) accepte qu'un compte écrive sa propre ligne : un invité anonyme le peut donc aussi (comme un compte créé sans confirmer l'e-mail aujourd'hui). À resserrer si le classement est spammé.
+- **Micro ElevenLabs : en ligne et testé pour de vrai.** La page enregistre la phrase (MediaRecorder) et coupe 1,1 s après la fin. Le niveau est mesuré sur le fil audio (AudioWorklet), avec comme bruit de fond les 10 % de moments les plus calmes. L'extrait part à la fonction `ecoute`, qui vérifie l'origine (hbasch.github.io, localhost), la session (compte, ou invité anonyme sur un client à part, stockage `pv-mic-auth`), 600 Ko au plus et 400 extraits par joueur et par jour (table `stt_usage`), puis appelle Scribe v2 (anglais forcé, réponses attendues en mots-clés, sans hésitations). Essai réel depuis le site : « So, what would you like? » reconnu en 1,0 s aller-retour. L'ancienne reconnaissance reste en secours (2 échecs de suite) et avec `?micnav` ; le message Firefox des 140 Mo ne sort plus. Le rapport de bug note le micro utilisé, les crêtes, le fond, la taille envoyée et le temps de réponse.
+- **Clé ElevenLabs** posée par l'utilisateur dans les secrets Supabase (`ELEVENLABS_API_KEY`), limitée à Speech to Text, plafond de 1 000 crédits par période. Au premier essai, il manquait la permission speech_to_text (le journal de la fonction le dit clairement).
+- **Comparaison plus indulgente** (l'utilisateur trouvait ça frustrant). « Got it! » était refusé : une réponse faite seulement de petits mots n'était jamais « sûre ». Les terminaisons -ing/-ed/-s sont acceptées (« I'm trying » = « I try »), ainsi que quelques synonymes (sure = of course, hi = hello, cheers = thank). Avec une seule réponse possible, 60 % de ses mots importants suffisent ; les seuils sont un peu plus bas. Bancs : 45/45 et 21/23 (les 2 ratés existaient avant).
+- **Rosa** (capture de l'utilisateur : sombre, rouge, taches le soir) : la matière des personnages reçoit une lumière d'appoint (plus forte le soir), et le relief et le rouge ajoutés à la texture Meshy sont réduits. La bouche ajoutée est retirée (le sourire peint de la texture se voit). En parlant, elle hoche la tête, tourne le buste et lève une main puis l'autre. Le squelette des jambes est vérifié sans écran (jambes et bras en opposition).
+- **Prompts Meshy des 8 autres personnages** (Tom, Pemberton, le voleur en ciré jaune, PC Jones, Mr Okafor, Leo, Sam, Maya) : sur le tableau blanc (section « Prompts à copier ») et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Mêmes réglages que la nouvelle Rosa (une seule pièce, basse définition, pas de rig : le jeu fait le squelette). Tom d'abord.
+- **Histoire, décidé** (voir Décisions) et appliqué : Édimbourg dans l'histoire, les astuces et la révision du jour ; Arthur est écossais ; Pemberton dit qu'il n'a pas de double des clés ; la cassette au début (rien compris dans le bus) et à la fin (« house », « bakery », « thank you »). Le Doc des scènes est mis à jour.
+- **Boulangerie Meshy retirée** (code `?meshy` et `assets/bakery.glb`, qui restent dans l'historique git).
+- **Boulangerie** : toucher une chaise pour s'asseoir à une table (on se lève en bougeant). **Carnet** : « Argent : £5 » au lieu de « £5 ».
+- **Logo** : icônes d'onglet et d'écran d'accueil iPhone.
+- **Attention RLS** : un invité anonyme a le rôle `authenticated`, il peut donc écrire sa propre ligne dans `scores` (comme un compte créé sans confirmer l'e-mail). À resserrer si le classement est spammé.
+- **Crédits ElevenLabs** : le compte relié est en **offre gratuite** (8 928 / 10 000, remise à zéro vers le 2/12), pas à 5 €/mois comme écrit plus haut. À régler avant de générer les voix (licence commerciale).
 
-## À trancher par l'utilisateur
-- Le nom de la ville : l'histoire dit Chatterville ; le mode libre prend `CITY_NAME` dans `data.js` (gb : Edinburgh, pl : Wrocław, fr : Petite Ville), donc Rosa dit « Welcome to Edinburgh! » ; le titre de la page est « Petite Ville » ; une carte postale « Greetings from Edinburgh » est dans `town.js`.
-- Les 3 écarts avec le Doc : la fin (maison vue de près, Marmalade), Pemberton au pub ou au café, la cassette d'Arthur.
-- Garder ou non la boulangerie Meshy (`?meshy`), et la suite pour les bâtiments.
-- Proposition du testeur pour la fin : Pemberton révèle que les clés de la maison étaient dans la valise (relance le chapitre 2).
+## À trancher ou à valider par l'utilisateur
+- Le micro sur iPhone Safari et Brave (avec ta voix) : s'arrête-t-il bien tout seul ? Accepte-t-il assez ?
+- Rosa dans le jeu : lumière du soir, sans bouche, gestes en parlant.
+- Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
+- Passer à l'offre ElevenLabs payante avant de générer les voix.
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. Tout de suite : clé ElevenLabs puis essai du micro (1b) sur iPhone et Brave. Ensuite : 1. sensations, 2. place, 3. personnages Meshy (Rosa à valider, puis les autres), 4. histoire (trancher le nom de la ville et les 3 écarts), 5. voix.
+Voir `CHANTIERS.md`. Tout de suite : l'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre et le teste, puis les 7 autres. En parallèle : chantier 4 (histoire : début du chapitre 2 avec la maison et Marmalade, choix à une seule option, Maya plus motivée), puis 2 (améliorer les bâtiments faits en code), 1 (sensations), 5 (voix, en dernier).
 
 ## Leçons apprises
 
@@ -72,6 +79,8 @@ Voir `CHANTIERS.md`. Tout de suite : clé ElevenLabs puis essai du micro (1b) su
 - Le micro n'existe que sur une adresse sûre : en test sans écran, servir la page sur `http://localhost:…` (pas `http://pv.test`).
 - Un détecteur de voix fondé sur `setInterval` rate la voix quand la page rame (la 3D) : mesurer le niveau sur le fil audio (AudioWorklet) avec l'heure audio.
 - Ne jamais saisir une clé à la place de l'utilisateur : lui faire poser les secrets lui-même.
+- Une réponse faite seulement de petits mots (« Got it! ») n'était jamais « sûre » pour le micro : garder un cas pour les phrases sans mot important (bancs `comparaison*.js`).
+- Le test `chapitre1.py` suit les légendes une par une : en ajouter une dans l'histoire = ajouter un `cap()` dans le test.
 
 ## Façon de travailler
 

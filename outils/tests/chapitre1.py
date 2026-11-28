@@ -61,6 +61,7 @@ def run(b):
     pg.evaluate("PVT.openNpc('maya')"); logs.append('maya: ' + dialog(None, [0,0]))
     pg.evaluate("PVT.openNpc('pemberton')"); logs.append('notaire: ' + dialog('10_lie', [0,0,0]))
     logs.append('fin: ' + cap('11_end')); time.sleep(.8)
+    logs.append('cassette: ' + cap('11b_cassette')); time.sleep(.8)
     logs.append(f"carte fin visible={pg.is_visible('#stCard')} " + (pg.inner_text('#stCard h2') if pg.is_visible('#stCard') else '')); shot('12_card')
     logs.append('étape ' + json.dumps(pg.evaluate('PVT.story()'), ensure_ascii=False))
     pg.click('#stCard .btn'); time.sleep(.5)
