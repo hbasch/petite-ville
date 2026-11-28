@@ -115,6 +115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .micBig{width:82px;height:82px;border-radius:50%;border:0;background:var(--coral);color:#2a1215;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px rgba(255,125,107,.18),0 12px 30px rgba(255,125,107,.45)}
 .micBig svg{width:36px;height:36px}
 .micBig.on{animation:ring 1.2s infinite}
+body.micel .micBig.on{animation:none;transition:box-shadow .08s linear;box-shadow:0 0 0 calc(6px + var(--miclvl,0) * 26px) rgba(255,125,107,.38),0 12px 30px rgba(255,125,107,.45)}
 .micBig:disabled{opacity:.35;cursor:not-allowed;animation:none}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,125,107,.55),0 12px 30px rgba(255,125,107,.45)}100%{box-shadow:0 0 0 28px rgba(255,125,107,0),0 12px 30px rgba(255,125,107,.45)}}
 .heard{font:700 16px Nunito,sans-serif;color:#f3efff;text-align:center;min-height:24px}

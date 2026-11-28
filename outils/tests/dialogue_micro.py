@@ -37,6 +37,7 @@ def run(b, name, vp, ua):
         try:
             if pg.is_visible(sel): pg.click(sel); time.sleep(.5)
         except Exception: pass
+    pg.evaluate("const c=document.getElementById('stCard'); if(c) c.style.display='none'"); time.sleep(.3)
     pg.evaluate("PVT.openNpc('rosa')"); time.sleep(2.5)
     opts=pg.evaluate("PVT.opts().map(o=>o.t)"); logs.append(f'{name} opts={opts}')
     pg.screenshot(path=f'/tmp/t2/dlg_{name}.png')

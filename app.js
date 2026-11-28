@@ -87,6 +87,8 @@ let mT0 = 0; const mlog = m => mlog0('+' + ((Date.now() - mT0) / 1000).toFixed(1
 /* micro : demandé une seule fois, AVANT la reconnaissance vocale, puis gardé ouvert pour toute la visite.
    Avant, Safari posait deux questions (micro puis reconnaissance) et les reposait. La première fois, une petite explication. */
 function micReady(go) {
+  /* micro ElevenLabs : AudioContext lancé pendant l'appui, et jeton préparé d'avance (le premier envoi va plus vite) */
+  if (useEL()) { primeAudio(); if (!micReady.tok) micReady.tok = sttToken().catch(e => { mlog0('jeton refusé ' + ((e && e.message) || e)); micReady.tok = null; }); }
   if (micStream || micAsked) { go(); return; }
   if (!store.get('pv_micInfo')) { store.set('pv_micInfo', 1); toast(IOS ? U.micInfoIOS : U.micInfo); }
   holdMic().then(go);
@@ -112,7 +114,7 @@ const CONT = !IOS && !/Android/i.test(navigator.userAgent);
 let noPhr = false;
 function detachRec(r) { if (r) r.onstart = r.onaudiostart = r.onspeechstart = r.onresult = r.onerror = r.onend = null; }
 function stopListen() { if (sess) sess.stop(); }
-function listen(onInterim, onFinal, onError, onEnd, early, o) {
+function listenNav(onInterim, onFinal, onError, onEnd, early, o) {
   o = o || {};
   if (!SR) { onError('unsupported'); if (onEnd) onEnd(); return; }
   /* Firefox reconnaît la voix sur l'appareil : la première fois, il veut télécharger ~140 Mo. On prévient avant, une seule fois ;
@@ -193,6 +195,175 @@ function listen(onInterim, onFinal, onError, onEnd, early, o) {
   };
   hard = setTimeout(finish, 10000);
   seg();
+}
+
+/* ---------- micro via ElevenLabs : enregistrer, puis envoyer (chantier 1b, 28/11) ----------
+   La reconnaissance du navigateur ne marche pas partout (Brave la coupe, Safari se fige, Firefox télécharge 140 Mo).
+   Ici, la page enregistre la phrase avec le micro déjà ouvert, coupe au silence, puis envoie l'extrait à la fonction
+   Supabase « ecoute » (supabase/functions/ecoute), qui garde la clé ElevenLabs et renvoie le texte.
+   Invité sans compte : une session anonyme sur un client à part (stockage séparé), pour ne pas toucher à la partie.
+   ?micnav = ancienne reconnaissance du navigateur (comparer) ; ?micel = forcer ce micro même en ?local (tests). */
+const MICNAV = /[?&]micnav\b/.test(location.search), MICEL = /[?&]micel\b/.test(location.search);
+const STT_URL = (CFG.url || 'https://pafnoukayvgibwixqsgl.supabase.co') + '/functions/v1/ecoute';
+const CAN_EL = !MICNAV && !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && (!!SB || MICEL);
+let elDown = 0; /* échecs du service de suite : au 2e, on repasse sur la reconnaissance du navigateur (s'il en a une) */
+const useEL = () => CAN_EL && !(elDown >= 2 && SR);
+const micOK = () => useEL() || !!SR;
+const SIL = 1100; /* silence (ms) qui termine la phrase : les débutants hésitent, on ne coupe pas trop tôt */
+let actx = null, micSB = null;
+/* le détecteur de silence a besoin d'un AudioContext, lancé pendant l'appui (sinon l'iPhone le laisse en pause) */
+function primeAudio() {
+  try { if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); } if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
+  /* mesure du niveau sur le fil audio (20 ms par mesure, avec l'heure audio exacte) : ne dépend pas de la charge de la page */
+  if (actx && actx.audioWorklet && !primeAudio.wk) {
+    const code = "class N extends AudioWorkletProcessor{constructor(){super();this.s=0;this.n=0}process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++)this.s+=c[k]*c[k];this.n+=c.length;if(this.n>=sampleRate/50){this.port.postMessage([currentTime,Math.sqrt(this.s/this.n)]);this.s=0;this.n=0}}return true}}registerProcessor('pv-niveau',N)";
+    primeAudio.wk = actx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'application/javascript' }))).then(() => true, e => { mlog0('mesure audio indisponible ' + ((e && e.name) || '')); return false; });
+  }
+}
+function recMime() { for (const m of ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm']) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) { /* */ } } return ''; }
+/* jeton de session : celui du compte, sinon un invité anonyme (client séparé, stockage « pv-mic-auth ») */
+function sttToken() {
+  if (!SB) return Promise.resolve(window.PV_TEST_TOKEN || null); /* tests sans serveur (?local&micel) */
+  return SB.auth.getSession().then(({ data }) => {
+    if (data && data.session && !data.session.user.is_anonymous) return data.session.access_token;
+    if (!micSB) micSB = window.supabase.createClient(CFG.url, CFG.key, { auth: { storageKey: 'pv-mic-auth' } });
+    return micSB.auth.getSession().then(({ data: d2 }) => (d2 && d2.session) ? d2.session
+      : micSB.auth.signInAnonymously().then(r => { if (r.error) throw r.error; mlog0('invité anonyme créé'); return r.data.session; })).then(s => s.access_token);
+  });
+}
+/* réponses attendues → mots-clés pour Scribe (5 mots et 50 caractères au plus chacun) */
+function sttTerms(ph) {
+  const out = [];
+  (ph || []).forEach(p => {
+    const w = String(p).replace(/[^\p{L}\p{N}'’ -]/gu, ' ').split(/\s+/).filter(Boolean);
+    for (let i = 0; i < w.length; i += 4) { const c = w.slice(i, i + 5).join(' '); if (c.length <= 50 && !out.includes(c)) out.push(c); if (i + 5 >= w.length) break; }
+  });
+  return out.slice(0, 80);
+}
+function listenEL(onInterim, onFinal, onError, onEnd, early, o) {
+  o = o || {};
+  shush();
+  if (sess) sess.cancel();
+  const me = {}; sess = me; mT0 = Date.now();
+  document.body.classList.add('micel');
+  let ended = false, done = false, ready = false, mr = null, chunks = [], tick = 0, hard = 0, ctl = null, src = null, an = null;
+  let startT = 0, spoke = 0, floor = Infinity, peak = 0, reopened = false, mime = '';
+  const hist = []; /* [temps, niveau] de chaque mesure */
+  const lvl = v => document.body.style.setProperty('--miclvl', v.toFixed(2));
+  const cleanup = () => { clearInterval(tick); clearTimeout(hard); try { if (src) src.disconnect(); } catch (e) { /* */ } try { if (an) { if (an.port) an.port.onmessage = null; an.disconnect(); } } catch (e) { /* */ } src = an = null; lvl(0); };
+  const endUp = () => { if (ended) return; ended = true; cleanup(); if (sess === me) sess = null; if (onEnd) onEnd(); };
+  const fail = err => { if (done) return; done = true; cleanup(); try { if (mr && mr.state !== 'inactive') { mr.onstop = null; mr.stop(); } } catch (e) { /* */ } onError(err); endUp(); };
+  const stopRec = why => { if (!mr || mr.state === 'inactive' || done) return; mlog('fin (' + why + (an ? ', crête ' + peak.toFixed(3) + ', fond ' + (floor === Infinity ? '?' : floor.toFixed(4)) : '') + ')'); clearInterval(tick); clearTimeout(hard); try { mr.stop(); } catch (e) { fail('audio-capture'); } };
+  /* appui pendant l'écoute : on termine et on envoie (avant que ça écoute vraiment : on annule) */
+  me.stop = () => { if (!ready) { mlog('annulé'); me.cancel(); return; } stopRec('appui'); };
+  /* une nouvelle écoute remplace celle-ci : rien n'est envoyé, aucune réponse n'arrivera */
+  me.cancel = () => { done = true; cleanup(); try { if (mr && mr.state !== 'inactive') { mr.onstop = null; mr.stop(); } } catch (e) { /* */ } try { if (ctl) ctl.abort(); } catch (e) { /* */ } if (sess === me) sess = null; if (!ended) { ended = true; if (onEnd) onEnd(); } };
+  /* vaut-il la peine d'envoyer ? (sans détecteur : oui dès 0,6 s ; avec : seulement si une voix a été entendue) */
+  const worth = dur => !an ? dur > 0.6 : (spoke > 0 || peak > Math.max(0.008, (floor === Infinity ? 0.002 : floor) * 2.5));
+  const upload = (blob, type, dur) => {
+    if (blob.size < 800) { done = true; mlog('extrait vide'); onError('no-speech'); endUp(); return; }
+    onInterim('…');
+    mlog('envoi ' + Math.round(blob.size / 1024) + ' Ko, ' + dur.toFixed(1) + ' s');
+    const ext = /mp4|aac|m4a/.test(type) ? 'mp4' : /ogg/.test(type) ? 'ogg' : /wav/.test(type) ? 'wav' : 'webm';
+    const t1 = Date.now();
+    const send = tok => {
+      const fd = new FormData();
+      fd.append('file', blob, 'voix.' + ext); fd.append('lang', String((S && S.voice) || 'en').slice(0, 2)); fd.append('terms', JSON.stringify(sttTerms(o.phrases)));
+      const h = {}; if (tok) h.Authorization = 'Bearer ' + tok; if (CFG.key) h.apikey = CFG.key;
+      ctl = new AbortController(); const to = setTimeout(() => { try { ctl.abort(); } catch (e) { /* */ } }, 15000);
+      return fetch(STT_URL, { method: 'POST', headers: h, body: fd, signal: ctl.signal }).finally(() => clearTimeout(to));
+    };
+    sttToken().then(send).then(r => r.json().catch(() => ({})).then(d => [r, d])).then(([r, d]) => {
+      if (done) return;
+      done = true;
+      if (!r.ok) {
+        mlog('service ' + r.status + ' ' + (d.error || '')); elDown++;
+        if (r.status === 401 && micSB) { try { micSB.auth.signOut(); } catch (e) { /* */ } }
+        onError(r.status === 429 ? 'quota' : 'network'); endUp(); return;
+      }
+      elDown = 0;
+      const txt = String(d.text || '').trim();
+      mlog((txt ? 'entendu « ' + txt + ' »' : 'rien entendu') + ' en ' + ((Date.now() - t1) / 1000).toFixed(1) + ' s' + (d.n ? ' · ' + d.n + ' aujourd\'hui' : ''));
+      if (txt) onFinal([txt]); else onError('no-speech');
+      endUp();
+    }).catch(e => { if (done) return; done = true; mlog('envoi raté ' + (e && (e.name || e.message))); elDown++; onError('network'); endUp(); });
+  };
+  const go = () => {
+    if (done || sess !== me) return;
+    const tr = micStream && micStream.getAudioTracks()[0];
+    if (!tr || tr.readyState !== 'live') {
+      if (reopened || (micAsked && !micStream)) { mlog('micro indisponible'); fail(micStream ? 'audio-capture' : 'not-allowed'); return; }
+      reopened = true; micAsked = false; micStream = null; mlog('micro rouvert');
+      holdMic().then(go); return;
+    }
+    mime = recMime();
+    try { mr = mime ? new MediaRecorder(micStream, { mimeType: mime }) : new MediaRecorder(micStream); } catch (e) { mlog('enregistreur refusé ' + (e && e.name)); fail('audio-capture'); return; }
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onerror = e => { mlog('erreur enregistreur ' + ((e && e.error && e.error.name) || '')); fail('audio-capture'); };
+    mr.onstart = () => { startT = Date.now(); ready = true; mlog('prêt (enregistre ' + (mr.mimeType || mime || '?') + ', mesure ' + (an ? an.kind : 'aucune') + ')'); if (o.ready) o.ready(); };
+    mr.onstop = () => {
+      const dur = startT ? (Date.now() - startT) / 1000 : 0, type = mr.mimeType || mime || 'audio/webm', ok = worth(dur);
+      const blob = new Blob(chunks, { type }); cleanup();
+      if (done) return;
+      if (!ok) { done = true; mlog('pas de voix, rien envoyé'); onError('no-speech'); endUp(); return; }
+      upload(blob, type, dur);
+    };
+    /* détecteur de silence, en temps réel (pas en nombre de passages : un téléphone chargé en saute) :
+       bruit de fond = le niveau des 10 % de moments les plus calmes de tout l'enregistrement (si on parle dès l'appui,
+       le fond se corrige quand on se tait, et la voix est retrouvée après coup) ; voix = 3 fois plus fort, 150 ms cumulées ;
+       fin = SIL ms sans rien de fort après la voix. Les crêtes et le fond vont dans le journal (rapport de bug). */
+    const feed = (t, rms) => {
+      if (!ready || done) return;
+      hist.push([t, rms]); peak = Math.max(peak, rms);
+      if (hist.length % 5 === 1) { const q = hist.map(h => h[1]).filter(v => v > 1e-5).sort((a, b) => a - b); floor = q.length ? q[Math.floor(q.length * 0.1)] : Infinity; }
+      const thr = Math.max(0.006, (floor === Infinity ? 0.002 : floor) * 3);
+      lvl(Math.min(1, rms / (thr * 4)));
+      if (t < 400) return;
+      let voiced = 0, lastLoud = -1e9;
+      for (let k = 1; k < hist.length; k++) if (hist[k][1] > thr) { voiced += Math.min(120, hist[k][0] - hist[k - 1][0]); lastLoud = hist[k][0]; }
+      if (!spoke && voiced >= 150) { spoke = t; mlog('voix'); }
+      if (spoke && t - lastLoud > SIL) stopRec('silence');
+      else if (!spoke && t > 6000) stopRec('6 s sans voix');
+    };
+    let wkT0 = -1;
+    const startMeter = useWk => {
+      if (actx && actx.state === 'running') {
+        try {
+          src = actx.createMediaStreamSource(micStream);
+          if (useWk) {
+            an = new AudioWorkletNode(actx, 'pv-niveau'); const mute = actx.createGain(); mute.gain.value = 0;
+            src.connect(an); an.connect(mute); mute.connect(actx.destination);
+            an.port.onmessage = e => { if (!startT) return; const ct = e.data[0]; if (wkT0 < 0) wkT0 = ct - (Date.now() - startT) / 1000; feed((ct - wkT0) * 1000, e.data[1]); };
+            an.kind = 'fil audio';
+          } else { an = actx.createAnalyser(); an.fftSize = 1024; src.connect(an); an.kind = 'relevé'; }
+        } catch (e) { mlog('mesure refusée ' + ((e && e.name) || '')); an = null; }
+      }
+      const buf = an && !useWk ? new Float32Array(an.fftSize) : null;
+      /* le relevé (secours) et les garde-fous tournent ici ; avec le fil audio, feed() est appelé par ses messages */
+      tick = setInterval(() => {
+        if (!ready || done) return;
+        const t = Date.now() - startT;
+        if (!an) { if (t > 7000) stopRec('7 s, sans détecteur'); return; }
+        if (buf) { an.getFloatTimeDomainData(buf); let s2 = 0; for (let i = 0; i < buf.length; i++) s2 += buf[i] * buf[i]; feed(t, Math.sqrt(s2 / buf.length)); }
+        else if (t > 6500 && !spoke) stopRec('6 s sans voix');
+      }, 50);
+    };
+    primeAudio();
+    const begin = useWk => {
+      if (done || sess !== me) return;
+      startMeter(useWk);
+      hard = setTimeout(() => stopRec('12 s'), 12000);
+      try { mr.start(); } catch (e) { mlog('démarrage refusé ' + (e && e.name)); fail('audio-capture'); }
+    };
+    if (primeAudio.wk) Promise.race([primeAudio.wk, new Promise(r => setTimeout(() => r(false), 600))]).then(ok => begin(!!ok)); else begin(false);
+  };
+  go();
+}
+/* le micro : ElevenLabs si possible, sinon la reconnaissance du navigateur */
+function listen(onInterim, onFinal, onError, onEnd, early, o) {
+  if (useEL()) return listenEL(onInterim, onFinal, onError, onEnd, early, o);
+  document.body.classList.remove('micel');
+  return listenNav(onInterim, onFinal, onError, onEnd, early, o);
 }
 const NUM = {
   en: { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve', 15: 'fifteen', 20: 'twenty', 30: 'thirty', 40: 'forty', 50: 'fifty', 100: 'hundred' },
@@ -307,7 +478,7 @@ function pronScore0(alts, target) {
 }
 function micError(err, out) {
   out.textContent = err === 'unsupported' ? U.noMic : (err === 'service-not-allowed' && IOS) ? U.micSiri : (err === 'not-allowed' || err === 'service-not-allowed') ? fill(U.micDenied, { b: S.baker })
-    : err === 'audio-capture' ? U.micBusy : err === 'network' ? U.micNet : U.notUnderstood;
+    : err === 'audio-capture' ? U.micBusy : err === 'network' ? U.micNet : err === 'quota' ? (U.micQuota || U.notUnderstood) : U.notUnderstood;
 }
 
 /* ---------- progression ---------- */
@@ -468,7 +639,7 @@ function start() {
   ['hud', 'nav'].forEach(id => $(id).classList.remove('hidden'));
   $('dWho').textContent = S.baker;
   setPlaceUI();
-  if (!SR) $('dMic').disabled = true;
+  if (!micOK()) $('dMic').disabled = true;
   updHud(); updMission(); renderDeck(); renderMap();
   if (!started && window.THREE && window.buildTown) {
     const H = { palette: palette(), country: country(), label: id => L.found.includes(id) ? W[id][T] : '?',
@@ -536,7 +707,7 @@ $('restartAll').onclick = () => { helpShow(false); if (window.PVStory) PVStory.r
 /* rapport de bug : appareil, écran, carte graphique, dernières erreurs ; copié pour être collé dans la conversation */
 $('bugBtn').onclick = () => {
   let gpu = '?'; try { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; try { const lc = g && g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e2) { /* */ } } catch (e) { /* */ }
-  const lines = ['Rapport Chatterville ' + new Date().toISOString(), location.href, navigator.userAgent, 'écran ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio, 'GPU ' + gpu, 'lieu ' + place + ' · mode compatible ' + (window.PVClay && PVClay.SAFE ? 'oui' : 'non'), 'images/s ' + (window.PVFPS || '?') + ' · écran ' + screen.width + 'x' + screen.height, 'reconnaissance vocale ' + (SR ? (window.SpeechRecognition ? 'oui' : 'webkit') : 'non') + (noMic() ? ' · mode sans micro' : ''), 'erreurs :'].concat((window.PVLOG || []).slice(-15), ['micro :'], MICLOG.slice(-40));
+  const lines = ['Rapport Chatterville ' + new Date().toISOString(), location.href, navigator.userAgent, 'écran ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio, 'GPU ' + gpu, 'lieu ' + place + ' · mode compatible ' + (window.PVClay && PVClay.SAFE ? 'oui' : 'non'), 'images/s ' + (window.PVFPS || '?') + ' · écran ' + screen.width + 'x' + screen.height, 'micro ' + (useEL() ? 'ElevenLabs (' + (recMime() || '?') + ')' : 'navigateur') + ' · reconnaissance du navigateur ' + (SR ? (window.SpeechRecognition ? 'oui' : 'webkit') : 'non') + (noMic() ? ' · mode sans micro' : ''), 'erreurs :'].concat((window.PVLOG || []).slice(-15), ['micro :'], MICLOG.slice(-40));
   const txt = lines.join('\n');
   const done = () => toast(U.bugCopied);
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => { prompt('Copie ce texte :', txt); });
@@ -619,7 +790,7 @@ function showWord(id) {
   markWord($('wEx'), w.ex[T], w[T]); $('wExUi').textContent = w.ex[ui];
   const note = ((PV.NOTES[T] || {})[id] || {})[ui];
   $('wNoteTxt').textContent = note || ''; $('wNote').classList.toggle('hidden', !note);
-  $('wPron').classList.add('hidden'); $('wRepeat').disabled = !SR;
+  $('wPron').classList.add('hidden'); $('wRepeat').disabled = !micOK();
   const canEnter = place === 'town' && (id === 'bakeryShop' || id === 'cafe');
   $('wEnter').classList.toggle('hidden', !canEnter);
   if (canEnter) $('wEnterTxt').textContent = id === 'cafe' ? U.soon : U.enterBtn + ' · ' + S.baker;
@@ -705,8 +876,8 @@ function render(line, tr, key) {
     box.appendChild(b);
   });
   maybe = new Set();
-  $('dMic').disabled = !SR || !curOpts.length;
-  $('dHeard').textContent = curOpts.length ? (SR ? U.speakNow : U.noMic) : '';
+  $('dMic').disabled = !micOK() || !curOpts.length;
+  $('dHeard').textContent = curOpts.length ? (micOK() ? U.speakNow : U.noMic) : '';
 }
 /* slow : « Sorry, could you say that again? » → le personnage répète plus lentement ; une question d'écoute (n[3] = 'listen') ne s'affiche pas */
 function go(id, line, queue, slow) { const n = DD().nodes[id]; if (dlgMode === 'review' && n[4]) curNpc = n[4]; const l = fill(line ? line[0] : n[0], CV()); render(l, line ? line[1] : n[1], n[2]); if (!line) { qLine = l; qLineTr = fill((n[1] || {})[ui] || '', CV()); } if (!line && n[3] === 'listen') { $('dLine').textContent = '🔊 …'; $('dTrTxt').textContent = ''; } lastWho = whoNow(); say(l, { queue, pitch: voiceP(), who: lastWho, rate: slow ? .72 : undefined, slow: !!slow }); }
