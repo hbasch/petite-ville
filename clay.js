@@ -13,7 +13,10 @@
     /* vue d'intérieur : tout ce qui est au-delà du plan (façade côté caméra) s'efface */
     clip: { value: new THREE.Vector4(0, 0, 1, 1e9) }, clip2: { value: new THREE.Vector4(0, 1, 0, 1e9) }, clipOn: { value: 0 },
     /* reflets : couleurs du ciel en haut, à l'horizon et du sol (linéaires), données par la scène */
-    envT: { value: new THREE.Color(.45, .62, .85) }, envH: { value: new THREE.Color(.75, .8, .85) }, envG: { value: new THREE.Color(.3, .22, .16) } };
+    envT: { value: new THREE.Color(.45, .62, .85) }, envH: { value: new THREE.Color(.75, .8, .85) }, envG: { value: new THREE.Color(.3, .22, .16) },
+    /* lumière d'appoint des personnages (matières marquées charFill) : douce, plus forte le soir, pour qu'un habitant
+       dos à une vitrine éclairée ne devienne pas une silhouette sombre ; fill0 = rien pour tout le reste */
+    fill: { value: new THREE.Color(0, 0, 0) }, fill0: { value: new THREE.Color(0, 0, 0) } };
   /* mode compatible : si la carte graphique refuse les nouveaux effets (horizon arrondi, ajourage, coupe d'intérieur),
      la ville se recharge sans eux (voir town.js). ?safe le force, ?unsafe le retire. */
   const SAFE = (() => { try { if (/[?&]unsafe\b/.test(location.search)) localStorage.removeItem('pv_safe'); return localStorage.getItem('pv_safe') === '1' || /[?&]safe\b/.test(location.search); } catch (e) { return /[?&]safe\b/.test(location.search); } })();
@@ -84,6 +87,7 @@ uniform float clayAmt;
 uniform float clayDay;
 uniform float clayGround;
 uniform vec3 claySSS;
+uniform vec3 clayFill;
 uniform float clayEnvK;
 uniform float clayStone;
 uniform vec3 clayEnvT, clayEnvH, clayEnvG;
@@ -124,6 +128,7 @@ float clayHeight(vec3 p, float fine) {
     sh.uniforms.clayCutA = U.cutA; sh.uniforms.clayCutB = U.cutB; sh.uniforms.clayCutOn = U.cutOn; sh.uniforms.clayNoCut = { value: this.userData.noCut ? 1 : 0 };
     sh.uniforms.clayBend = U.bend; sh.uniforms.clayBendK = U.bendK; sh.uniforms.clayClip = U.clip; sh.uniforms.clayClip2 = U.clip2; sh.uniforms.clayClipOn = U.clipOn;
     sh.uniforms.claySSS = { value: this.userData.claySSS || SSS0 };
+    sh.uniforms.clayFill = this.userData.charFill ? U.fill : U.fill0;
     sh.uniforms.clayEnvK = { value: this.envMapIntensity };
     sh.uniforms.clayStone = { value: this.userData.clayStone || 0 };
     sh.uniforms.clayEnvT = U.envT; sh.uniforms.clayEnvH = U.envH; sh.uniforms.clayEnvG = U.envG;
@@ -177,6 +182,7 @@ float clayHeight(vec3 p, float fine) {
     reflectedLight.indirectDiffuse *= gao;
     reflectedLight.directDiffuse *= mix(1.0, gao, 0.4);
     reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * 0.12 * clayDay * gao;
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * clayFill;
     #if NUM_DIR_LIGHTS > 0
       /* la lumière traverse un peu la pâte au bord de l'ombre : liseré chaud et saturé */
       float nl = dot(normal, directionalLights[0].direction);

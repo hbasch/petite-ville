@@ -1102,7 +1102,7 @@ function rigGlb(mesh, cfg) {
   sk.castShadow = mesh.castShadow; sk.receiveShadow = mesh.receiveShadow; sk.add(root); mesh.parent.add(sk); mesh.parent.remove(mesh);
   sk.updateMatrixWorld(true); sk.bind(new THREE.Skeleton([root, chest, head, armL, armR, legL, legR]));
   /* bouche : un boudin en sourire qui suit la courbe de la joue, et une bouche ouverte (avec la langue) pour parler */
-  const mouth = new THREE.Group(); head.add(mouth);
+  const mouth = new THREE.Group(); head.add(mouth); mouth.visible = cfg.mouth !== false; /* mouth: false = pas de bouche ajoutée (28/11 : retirée sur Rosa) */
   const hw = (cfg.mouthW || .034) * H, dep = (cfg.mouthD || .012) * H, lift = .004 * H, lr = (cfg.lipR || .008) * H, pts = [];
   for (let k = 0; k <= 8; k++) { const u = k / 4 - 1, x = cx + u * hw, y = mouthY + dep * u * u, h = F.hit(x, y); if (h) pts.push(h.p.clone().addScaledVector(h.n, lift).sub(neckP)); }
   const lipM = C(cfg.lip || '#7a2e2e', { bumpScale: 0, roughness: .35 }); lipM.userData.noCut = true;
@@ -1125,7 +1125,7 @@ function rigGlb(mesh, cfg) {
    legs : true (entrejambe trouvé tout seul) ou { y: entrejambe, x: écart des hanches, hip: hanche par rapport à l'entrejambe,
    fade: hauteur du fondu de la cuisse, w: largeur max d'une jambe } ; à omettre pour un personnage en robe longue.
    waist : hauteur de la taille (bas du buste qui respire). L'ancienne Rosa (v1, sans jambes) reste dans assets/rosa_v1.glb. */
-const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12, y: .555, ay: .47, s: .6, f: .04 }, legs: true, waist: .43,
+const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12, y: .555, ay: .47, s: .6, f: .04 }, legs: true, waist: .43, mouth: false,
   mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' } };
 /* chargés juste après la première image (la version en code s'affiche d'abord) : le décodage et le « squelette »
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
@@ -1141,7 +1141,9 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
       m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile; c.receiveShadow = true;
         const mt = c.material; mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4;
-        mt.userData.noCut = true; PVClay.apply(mt, .035, [.35, .12, .06]); });
+        /* la texture Meshy est déjà sculptée : peu de relief en plus (sinon des taches sombres de près), liseré moins rouge,
+           et la lumière d'appoint des personnages (visible le soir, dos aux vitrines) */
+        mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); });
       let rig = null; try { let mesh = null; m.traverse(c => { if (c.isMesh && !mesh) mesh = c; }); if (mesh) rig = rigGlb(mesh, cfg); } catch (e) { console.warn('rig', e); }
       /* le pivot sert aux mouvements : on bascule autour des pieds, comme une figurine qu'on déplace */
       const pivot = new THREE.Group(); pivot.add(m); o.grp.add(pivot);
@@ -1176,11 +1178,17 @@ function animGlb(o, dt, talk) {
   rg.chest.rotation.set(0, legs ? w * sw * .07 : 0, 0);
   rg.head.scale.set(1 / rg.chest.scale.x, 1 / rg.chest.scale.y, 1 / rg.chest.scale.z);
   rg.head.rotation.set(cl(P.head.rotation.x * .9, .25), cl(P.head.rotation.y * .8, .42), cl(P.head.rotation.z, .18));
+  /* en parlant (et à l'arrêt) : elle hoche et penche la tête, tourne un peu le buste, et fait des gestes d'une main puis de l'autre */
+  const tk = talk ? 1 - w : 0, hand = Math.sin(t * .9), gR = tk * Math.max(0, hand) * (.6 + .4 * Math.abs(Math.sin(t * 3.1))), gL = tk * Math.max(0, -hand) * (.6 + .4 * Math.abs(Math.sin(t * 2.7)));
+  if (tk) {
+    rg.head.rotation.x += Math.sin(t * 4.3) * .07 * tk; rg.head.rotation.z += Math.sin(t * 1.9) * .07 * tk; rg.head.rotation.y += Math.sin(t * 1.3) * .1 * tk;
+    rg.chest.rotation.y += Math.sin(t * 1.6) * .07 * tk;
+  }
   if (rg.arms) {
-    /* en marchant, les bras balancent à l'opposé des jambes (rotation x positive = vers l'arrière) */
+    /* en marchant, les bras balancent à l'opposé des jambes (rotation x positive = vers l'arrière) ; en parlant, une main se lève devant */
     const aw = legs ? w * sw * .32 : 0;
-    rg.armL.rotation.set(cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw, 0, cl((P.arms[1].rotation.z - .12) * .25, .28));
-    rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw, 0, cl((P.arms[0].rotation.z + .12) * .25, .28));
+    rg.armL.rotation.set(cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw - gL * .75, 0, cl((P.arms[1].rotation.z - .12) * .25, .28) - gL * .18);
+    rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75, 0, cl((P.arms[0].rotation.z + .12) * .25, .28) + gR * .18);
   }
   /* jambes : balancement en marchant, immobiles à l'arrêt (w retombe à 0) */
   if (legs) { const lw = w * sw * .42; rg.legL.rotation.x = lw; rg.legR.rotation.x = -lw; }
@@ -1499,7 +1507,8 @@ function applyHour(h) {
   winMats.forEach(m => { m.emissiveIntensity = lightsOn * .95; }); shopGlass.emissiveIntensity = .1 + lightsOn * 1.15; clockMats.forEach(m => { m.emissiveIntensity = lightsOn * .28; });
   lampMats.forEach(m => { m.emissiveIntensity = .15 + lightsOn * 2.2; });
   halos.forEach(s => { s.material.opacity = lightsOn * .85; });
-  lampLights.forEach(p => { p.intensity = lightsOn * 1.4; }); poolM.opacity = lightsOn * .5; if (signMat) signMat.emissiveIntensity = .05 + lightsOn * .3; if (bakerySign) bakerySign.material.emissiveIntensity = .05 + lightsOn * .3;
+  lampLights.forEach(p => { p.intensity = lightsOn * 1.4; });
+  PVClay.U.fill.value.set('#ffe4c8').convertSRGBToLinear().multiplyScalar(.05 + lightsOn * .32); poolM.opacity = lightsOn * .5; if (signMat) signMat.emissiveIntensity = .05 + lightsOn * .3; if (bakerySign) bakerySign.material.emissiveIntensity = .05 + lightsOn * .3;
   R.shadowMap.needsUpdate = true;
   R.toneMappingExposure = .86 + lightsOn * .14;
   /* reflets de la pâte : ciel, horizon et sol chaud du moment */
