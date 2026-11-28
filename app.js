@@ -378,8 +378,10 @@ function norm(s) {
 function lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
 /* deux mots « pareils » : identiques, même début (pluriels, déclinaisons polonaises), ou une à deux lettres de différence (accent, mauvaise reconnaissance) */
 const stem = w => T === 'en' ? w.replace(/(es|s)$/, '') : w;
+/* terminaisons anglaises (indulgence, 28/11) : « I'm trying » vaut « I try », « tried », « tries » aussi ; « baked » = « bake » */
+const stemEn = w => { if (w.length < 4) return w; let r = w.replace(/ies$|ied$/, 'y').replace(/(ing|ed)$/, '').replace(/(es|s)$/, ''); if (/([b-df-hj-np-tv-z])\1$/.test(r) && r.length > 3) r = r.slice(0, -1); return r.length >= 2 ? r : w; };
 /* homophones fréquents de la reconnaissance (« to croissants ») */
-const HOMO = { en: { to: 'two', too: 'two', for: 'four', fore: 'four', won: 'one', ate: 'eight', there: 'their', theyre: 'their', no: 'know', right: 'write', by: 'bye', buy: 'bye', hear: 'here', pair: 'pear', pare: 'pear', flour: 'flower', whether: 'weather', sea: 'see', meat: 'meet', sun: 'son', wood: 'would', ya: 'you', yeah: 'yes', yep: 'yes', nope: 'no' }, pl: {} };
+const HOMO = { en: { to: 'two', too: 'two', for: 'four', fore: 'four', won: 'one', ate: 'eight', there: 'their', theyre: 'their', no: 'know', right: 'write', by: 'bye', buy: 'bye', hear: 'here', pair: 'pear', pare: 'pear', flour: 'flower', whether: 'weather', sea: 'see', meat: 'meet', sun: 'son', wood: 'would', ya: 'you', yeah: 'yes', yep: 'yes', nope: 'no', sure: 'course', certainly: 'course', thanks: 'thank', cheers: 'thank', hi: 'hello', hey: 'hello' }, pl: {} };
 /* son approximatif d'un mot anglais : rattrape l'accent et les erreurs de reconnaissance (« for »/« four », « sink »/« think »).
    On garde la première lettre, on enlève les voyelles et les h, on rapproche les consonnes qui sonnent pareil. */
 function snd(w) {
@@ -392,6 +394,7 @@ let strictPron = false;
 function same(a, b, loose) {
   const h = HOMO[T] || {};
   if (a === b || stem(a) === stem(b) || h[a] === b || h[b] === a || (h[a] && h[a] === h[b])) return true;
+  if (loose && T === 'en' && !strictPron && (a.length >= 4 || b.length >= 4) && stemEn(a) === stemEn(b)) return true;
   if (strictPron) { const L = Math.max(a.length, b.length); return L >= 6 && lev(a, b) <= 1; }
   const n = Math.min(a.length, b.length);
   if (n >= 5 && a.slice(0, 5) === b.slice(0, 5)) return true;
@@ -446,8 +449,9 @@ function bestOpt(alts, opts) {
   const rk = R.slice().sort((x, y) => y.s - x.s);
   let b = rk[0] || { s: 0 }, sec = rk[1] || { s: 0, d: 0 };
   const out = (x, sure) => ({ best: x.o || null, bs: x.s, gap: x.s - ((rk.find(y => y !== x) || { s: 0 }).s), heard: x.heard || alts[0] || '', sure: !!(sure && x.o), ranked: rk });
-  /* une seule réponse possible (« Hello! ») : sûr dès que ses mots importants sont tous là, quels que soient les mots en plus */
-  if (opts.length === 1) return out(b, b.nc > 0 && b.mc >= b.nc);
+  /* une seule réponse possible (« Hello! ») : sûr dès que la plupart de ses mots importants sont là (60 %), quels que soient les mots en plus ;
+     une réponse faite seulement de petits mots (« Got it! ») : sûre dès que la moitié est entendue (avant : jamais sûre) */
+  if (opts.length === 1) return out(b, b.nc > 0 ? b.mc >= Math.max(1, Math.ceil(b.nc * .6)) : b.base >= .5);
   /* réponse « piège » (avec conseil) : seulement si elle est dite presque exactement ; sinon on prend la meilleure réponse correcte
      si ses mots importants sont là (« yes I like flowers » = « Yes, I love flowers! », pas le piège « Yes, I like. ») */
   if (b.o && b.o.tip && !(b.ex === 0 && b.base >= .9)) {
@@ -455,7 +459,8 @@ function bestOpt(alts, opts) {
     return out(g || b, !!g && g.mc >= 2 && g.d > 0 && g.mc >= g.ex);
   }
   /* sûr : nettement devant, ou ses mots à elle entendus et aucun mot propre aux autres */
-  const sure = !!b.o && b.mc > b.ex && ((b.s >= .5 && b.s - sec.s >= .12) || (b.d > 0 && sec.d === 0 && b.base >= .35 && b.s - sec.s >= .1));
+  /* (28/11 : un peu plus indulgent, les petites fautes ne doivent pas frustrer) */
+  const sure = !!b.o && (b.mc > b.ex || (b.nc === 0 && b.base >= .6)) && ((b.s >= .45 && b.s - sec.s >= .1) || (b.d > 0 && sec.d === 0 && b.base >= .3 && b.s - sec.s >= .08));
   return out(b, sure);
 }
 /* prononciation d'un mot ou d'une phrase seule */
@@ -946,7 +951,7 @@ function openNpc(id) {
   if (town && town.talkTo) town.talkTo(id);
   show('dlg'); go('start');
 }
-/* ---------- révision du jour « Hier à Chatterville… » ----------
+/* ---------- révision du jour « Hier à Édimbourg… » ----------
    La recherche (docs/recherche-apprentissage.md) : revoir une phrase un autre jour aide beaucoup à la retenir, et retrouver la réponse
    apprend plus que la reconnaître. On garde chaque question d'un personnage avec la bonne réponse ; le lendemain, on rejoue 3 à 4 de ces
    questions (les plus ratées et les plus anciennes d'abord). Les autres choix sont d'autres bonnes répliques : toujours de l'anglais correct. */
@@ -965,7 +970,7 @@ function maybeReview() {
   const pool = L.rev.filter(r => r.a && r.d !== today());
   if (pool.length < 3) return;
   const items = pool.slice().sort((a, b) => (b.miss - a.miss) || (a.seen - b.seen) || (a.d < b.d ? -1 : 1)).slice(0, 4);
-  appCard(U.revTitle || 'Hier à Chatterville…', fill(U.revText || '{n} répliques à retrouver, environ une minute. Revoir les phrases un autre jour aide vraiment à les retenir.', { n: items.length }),
+  appCard(U.revTitle || 'Hier à Édimbourg…', fill(U.revText || '{n} répliques à retrouver, environ une minute. Revoir les phrases un autre jour aide vraiment à les retenir.', { n: items.length }),
     [[U.revGo || 'C’est parti', () => startReview(items, pool)], [U.later || 'Plus tard', () => { L.revDay = today(); save(); }, 'btn ghost']]);
 }
 function appCard(title, text, buttons) {
@@ -985,10 +990,10 @@ function startReview(items, pool) {
     opts['k' + i] = list.sort(() => Math.random() - .5);
     r.seen = (r.seen || 0) + 1;
   });
-  nodes.end = ['Well done! See you in Chatterville.', { [ui]: 'Bravo ! À tout de suite à Chatterville.' }];
+  nodes.end = ['Well done! See you in Edinburgh.', { [ui]: 'Bravo ! À tout de suite à Édimbourg.' }];
   nodes.huh = ['Sorry?', { [ui]: 'Pardon ?' }];
   curNpc = 'review'; curDlg = { nodes, opts }; dlgMode = 'review'; trDefault();
-  $('dWho').textContent = U.revTitle || 'Hier à Chatterville…'; $('dMe').textContent = ''; $('dTip').classList.add('hidden');
+  $('dWho').textContent = U.revTitle || 'Hier à Édimbourg…'; $('dMe').textContent = ''; $('dTip').classList.add('hidden');
   show('dlg'); go('start');
 }
 function finishNpc(id) {

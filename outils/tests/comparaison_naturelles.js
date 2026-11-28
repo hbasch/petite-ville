@@ -10,6 +10,7 @@ const S = {
  first: ['Hello!'], quest: ['Of course!'], bye: ['Thanks, you too! Goodbye!', 'Bye!'],
  order: ['Two croissants and a baguette, please.', 'I want bread. Give.', 'Good night!'],
  samA: ['Can I have four apples, please?', 'How much are the apples?', 'I want banana.'],
+ follow: ['Yes, I try!', 'When I have time.'], got: ['Got it!'], till: ['Hello! What would you like?', 'Next, please!'],
 };
 // [jeu, phrase dite, réponse attendue (-1 = pas sûr), commentaire]
 const C = [
@@ -27,6 +28,15 @@ const C = [
  ['order', 'I want two croissants and a baguette', 0, ''],
  ['order', 'good morning', -1, 'ne doit pas valider Good night'],
  ['samA', 'I would like four apples please', 0, ''],
+ ['follow', "yes I'm trying", 0, 'temps différent (28/11)'],
+ ['follow', 'I tried', 0, 'passé'],
+ ['follow', "when I've got time", 1, ''],
+ ['got', 'got it', 0, 'que des petits mots (bug du 28/11)'],
+ ['got', 'okay I got it', 0, ''],
+ ['got', 'hello', -1, 'rien à voir'],
+ ['till', 'hello what do you like', 0, 'petite faute'],
+ ['till', 'next please', 1, ''],
+ ['order', 'I wants two croissant and baguette', 0, 'fautes de grammaire'],
 ];
 let ok = 0;
 for (const [k, said, want, why] of C) { K = k; const o = O(S[k]), r = bestOpt([said], o), got = r.sure ? o.indexOf(r.best) : -1; if (got === want) ok++;

@@ -169,10 +169,10 @@
     const T = town(); busy = true; T.lock(true); T.actor('pemberton', { show: false });
     const ex = T.exitPt(9.8), ex2 = T.exitPt(14);
     T.actor('thief', { show: true, at: ex }); T.goTo('thief', [ex2], 4.5, () => T.actor('thief', { show: false }));
-    caption(S1().cap.end, () => {
+    caption(S1().cap.end, () => caption(S1().cap.cassette || '', () => {
       busy = false; T.lock(false); set('step', 'done'); objective('done'); A().reward(40);
       const c = S1().endCard; card(c.title, c.text, [[c.ok, () => {}]]);
-    });
+    }));
   }
 
   function marks() {

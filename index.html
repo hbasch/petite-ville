@@ -28,11 +28,11 @@ if (/[?&]debug\b/.test(location.search)) {
 <script>/* écran de chargement : disparaît dès que la ville est dessinée ou qu'un écran d'accueil s'affiche */
 /* barre de chargement : elle avance vers 90 % pendant le temps habituel (~3 s avec la fibre), saute à 70 % quand la page est chargée,
    et à 100 % quand la ville est dessinée ; une astuce change toutes les 3 s */
-(function () { var TIPS = ['Tu hérites de la maison de ton grand-père Arthur, à Chatterville… mais ta valise disparaît dès ton arrivée.',
+(function () { var TIPS = ['Tu hérites de la maison de ton grand-père Arthur, à Édimbourg… mais ta valise disparaît dès ton arrivée.',
   'Réponds à voix haute : dire une phrase la grave mieux en mémoire que la lire.',
   'Tu n’as pas compris ? Dis « Sorry, could you say that again? » : on te répète plus lentement.',
   'Touche « FR » pour voir la traduction. Plus tu progresses, moins tu en as besoin.',
-  'Reviens demain : « Hier à Chatterville… » te fait retrouver les phrases du jour.',
+  'Reviens demain : « Hier à Édimbourg… » te fait retrouver les phrases du jour.',
   'Une réplique en pointillés : essaie de la retrouver en anglais avant de la voir.'], ti = 0, p = 0, loaded = false;
   addEventListener('load', function () { loaded = true; });
   var tipEl = function () { return document.getElementById('loaderTip'); };

@@ -7,16 +7,18 @@ PV.STORY1 = {
   title: 'Chapitre 1 · Sans rien',
   start: {
     title: 'Chatterville',
-    text: "Ton grand-père Arthur, un Anglais, t'a laissé sa maison à Chatterville. Tu ne l'as presque pas connu, et tu ne parles pas sa langue. Aujourd'hui, tu arrives.",
+    text: "Ton grand-père Arthur, un Écossais, t'a laissé sa maison à Édimbourg. Tu ne l'as presque pas connu, et tu ne parles pas sa langue. Dans le bus, tu as écouté la cassette qu'il t'a laissée, sur son vieux baladeur : tu n'as rien compris. Aujourd'hui, tu arrives.",
     deb: 'Je débute en anglais', test: 'Je parle déjà un peu (petit test)', free: 'Jouer sans histoire (pratique libre)'
   },
   cap: {
-    arrive: "Chatterville, enfin. La maison d'Arthur est quelque part là-haut, sur la colline. Tu as ta valise rouge, avec les clés, tes papiers, ton téléphone…",
+    arrive: "Édimbourg, enfin. La maison d'Arthur est quelque part là-haut, sur la colline. Tu as ta valise rouge, avec les clés, tes papiers, ton téléphone…",
     stolen: "Ma valise ! Les clés de la maison, mes papiers, mon téléphone… Tout était dedans. Et sans téléphone, pas de traducteur.",
     someone: "Quelqu'un arrive en courant de la boulangerie…",
     mum: "« Allô ? Mon cœur ! On t'a volé ta valise ?! … Bon. Je t'envoie un colis avec des vêtements et un peu d'argent. Il mettra quelques jours. Courage, tu vas y arriver. »",
     lied: "Il ment… Tu as une preuve dans ton carnet.",
     end: "Le ciré jaune ! Il file vers la sortie de la ville… Cette fois, je sais qui chercher.",
+    /* la cassette d'Arthur (décidé le 28/11) : rien compris dans le bus, quelques mots à la fin du chapitre 1, un peu plus à chaque chapitre, tout à la fin du jeu */
+    cassette: "Le soir, chez Tom, tu réécoutes la cassette d'Arthur. Cette fois, des mots ressortent : « house »… « bakery »… « thank you ». C'est un début.",
     noMoney: "Tu n'as pas d'argent. Il faut d'abord travailler chez Tom."
   },
   obj: {
@@ -56,7 +58,7 @@ PV.STORY1 = {
       start: ["Hello! I'm Tom. What's your name?", { fr: '' }, 'q1'],
       q2: ['Nice to meet you, {n}. Where are you from?', { fr: '' }, 'q2'],
       q3: ['I saw a man running. What happened?', { fr: '' }, 'q3'],
-      q4: ["That's terrible! Why are you in Chatterville?", { fr: '' }, 'q4'],
+      q4: ["That's terrible! Why are you in Edinburgh?", { fr: '' }, 'q4'],
       q5: ['So what’s your plan now?', { fr: '' }, 'q5'],
       q6: ['Do you think the police will help?', { fr: '' }, 'q6'],
       end: ['Right. Come with me.', { fr: 'Bon. Viens avec moi.' }],
@@ -176,7 +178,7 @@ PV.STORY1 = {
             { t: 'Did you talk about me?', tc: 'Did you tell anyone I was arriving today?', tr: { fr: 'Vous avez parlé de moi ?' }, trc: { fr: 'Vous avez dit à quelqu’un que j’arrivais aujourd’hui ?' }, to: 'p2' }],
         b: [{ t: 'Look at this photo.', tc: 'Then how do you explain this photo?', tr: { fr: 'Regardez cette photo.' }, trc: { fr: 'Alors comment expliquez-vous cette photo ?' }, need: 'photo', to: 'p3' },
             { t: 'OK, sorry.', tr: { fr: 'D’accord, pardon.' }, to: 'END', flag: 'lied', reply: ['Good day!', { fr: 'Bonne journée !' }] }],
-        c: [{ t: "A yellow coat? That's the thief!", tc: "A yellow raincoat? That's the man who stole my suitcase!", tr: { fr: 'Un ciré jaune ? C’est le voleur !' }, trc: { fr: 'Un ciré jaune ? C’est l’homme qui a volé ma valise !' }, to: 'END', flag: 'truth', reply: ["Oh dear! I'm so sorry!", { fr: 'Oh là là ! Je suis vraiment désolé !' }, "Good heavens… I'm terribly sorry.", { fr: 'Grands dieux… Je suis vraiment navré.' }] }]
+        c: [{ t: "A yellow coat? That's the thief!", tc: "A yellow raincoat? That's the man who stole my suitcase!", tr: { fr: 'Un ciré jaune ? C’est le voleur !' }, trc: { fr: 'Un ciré jaune ? C’est l’homme qui a volé ma valise !' }, to: 'END', flag: 'truth', reply: ["Oh dear! I'm so sorry! And the house keys were in your suitcase. I don't have another key!", { fr: 'Oh là là ! Je suis vraiment désolé ! Et les clés de la maison étaient dans ta valise. Je n’ai pas d’autre clé !' }, "Good heavens… I'm terribly sorry. And Arthur's keys were in that suitcase: the only set. We must get them back.", { fr: 'Grands dieux… Je suis vraiment navré. Et les clés d’Arthur étaient dans cette valise : les seules. Il faut les retrouver.' }] }]
       } }
   }
 };
