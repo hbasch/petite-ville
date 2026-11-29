@@ -312,6 +312,8 @@
       if (!s) { startCard(); return true; }
       const T = town();
       if (s.step === 'prologue') { prologue(); return true; }
+      /* (29/11) parties commencées avec l'ancien chapitre 2 « Les garants » : on reprend la chasse au double des clés chez Tom */
+      if (s.step === 'c2' || s.step === 'c2key') { s.step = 'c2tom'; s.obj = C2().obj.tom; A().save(); }
       setTimeout(remark, 600);
       if (s.step === 'tom') { tom(); return true; }
       if (s.step === 'errands') errands();
