@@ -192,8 +192,8 @@ PV.PLACES = [
 /* ---------- Interface ---------- */
 PV.UI = {
  fr: {
-  onbTitle: 'Bienvenue à Petite Ville', onbText: "Une petite ville où l'on apprend une langue en parlant à ses habitants.",
-  learnQ: 'Je veux apprendre', learnSub: { en: 'La langue la plus demandée au monde', pl: 'Pour vivre ou voyager en Pologne' }, soonLangs: 'Bientôt : espagnol, français, allemand, italien…',
+  onbTitle: 'Bienvenue à Chatterville', onbText: "Une petite ville où l'on apprend une langue en parlant à ses habitants.",
+  learnQ: 'Je veux apprendre', learnSub: { en: 'La langue la plus demandée au monde', pl: 'Pour vivre ou voyager en Pologne' }, soonLangs: 'Bientôt : l’espagnol, et le français pour les anglophones',
   enterTown: 'Entrer dans la ville', noAccNeeded: 'Pas besoin de compte pour essayer.',
   signupTitle: 'Sauvegarde ta progression', loginTitle: 'Content de te revoir',
   signupWhy: 'Retrouve tes mots et ta série sur tous tes appareils, et apparais au classement.',
@@ -205,7 +205,7 @@ PV.UI = {
   mapTitle: 'Plan de la ville', mapSub: 'Chaque lieu a ses habitants, ses mots et ses missions.',
   placeBakery: 'La boulangerie', placeCafe: 'Le café de Rosie', placeMarket: 'Le marché', placePharmacy: 'La pharmacie', placePost: 'La poste', placeStation: 'La gare',
   placeStreet: 'Une ruelle de Londres', placeStreetSub: '3D photoréaliste · bêta',
-  open: 'Ouvert', soon: 'Bientôt', plusTag: 'Petite Ville+', here: 'Tu es ici',
+  open: 'Ouvert', soon: 'Bientôt', plusTag: 'Chatterville+', here: 'Tu es ici',
   mission: 'Mission', t_talk: 'Parle au boulanger', t_order: 'Commande 2 croissants et 1 baguette', t_pay: 'Paie le bon montant', t_words: 'Découvre 12 mots',
   found: 'Mots découverts', listen: 'Écouter', repeat: 'Répéter', save: 'Garder', saved: 'Gardé ✓',
   replay: 'Réécouter', translate: 'FR', you: 'Toi', listening: 'À toi, parle !', micWait: 'Une seconde…',
@@ -242,7 +242,7 @@ PV.UI = {
   xpWord: '+5 XP · nouveau mot', xpMission: '+50 XP · mission réussie', xpPron: '+10 XP · bonne prononciation', xpSpoken: '+5 XP · phrase dite', levelUp: 'Nouveau niveau : {l} !'
  },
  pl: {
-  onbTitle: 'Witaj w Petite Ville', onbText: 'Małe miasteczko, w którym uczysz się języka, rozmawiając z mieszkańcami.',
+  onbTitle: 'Witaj w Chatterville', onbText: 'Małe miasteczko, w którym uczysz się języka, rozmawiając z mieszkańcami.',
   learnQ: 'Chcę się uczyć', learnSub: { en: 'Najpopularniejszy język świata', pl: 'Do życia lub podróży w Polsce' }, soonLangs: 'Wkrótce: hiszpański, francuski, niemiecki, włoski…',
   enterTown: 'Wejdź do miasteczka', noAccNeeded: 'Nie potrzebujesz konta, żeby spróbować.',
   signupTitle: 'Zapisz swoje postępy', loginTitle: 'Miło cię znowu widzieć',
@@ -255,7 +255,7 @@ PV.UI = {
   mapTitle: 'Plan miasteczka', mapSub: 'Każde miejsce ma swoich mieszkańców, słowa i misje.',
   placeBakery: 'Piekarnia', placeCafe: 'Kawiarnia Rosie', placeMarket: 'Targ', placePharmacy: 'Apteka', placePost: 'Poczta', placeStation: 'Dworzec',
   placeStreet: 'Uliczka w Londynie', placeStreetSub: 'Fotorealistyczne 3D · beta',
-  open: 'Otwarte', soon: 'Wkrótce', plusTag: 'Petite Ville+', here: 'Jesteś tutaj',
+  open: 'Otwarte', soon: 'Wkrótce', plusTag: 'Chatterville+', here: 'Jesteś tutaj',
   mission: 'Misja', t_talk: 'Porozmawiaj z piekarzem', t_order: 'Zamów 2 rogaliki i 1 bagietkę', t_pay: 'Zapłać właściwą kwotę', t_words: 'Odkryj 12 słów',
   found: 'Odkryte słowa', listen: 'Posłuchaj', repeat: 'Powtórz', save: 'Zachowaj', saved: 'Zachowane ✓',
   replay: 'Powtórz', translate: 'PL', you: 'Ty', listening: 'Mów!', micWait: 'Chwileczkę…',
@@ -634,3 +634,5 @@ Object.assign(PV.UI.pl, { friendsTitle: 'Twoi przyjaciele', collLeft: 'Do znalez
 /* voix enregistrées : mention obligatoire tant qu'elles viennent de l'offre gratuite ElevenLabs */
 Object.assign(PV.UI.fr, { voiceCredit: 'Voix des habitants : elevenlabs.io' });
 Object.assign(PV.UI.pl, { voiceCredit: 'Głosy mieszkańców: elevenlabs.io' });
+/* (29/11) traductions de l'interface et des mots dans d'autres langues : voir i18n/ */
+PV.I18N_WORDS = {};

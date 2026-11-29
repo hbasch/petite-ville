@@ -579,3 +579,7 @@ body.sheet-open #wordTag,body.sheet-open #enterBtn,body.sheet-open #carnetRow,bo
 .toast{top:calc(150px + var(--safeT, 0px))}
 #townPlan .lab{font:800 11px Nunito,sans-serif;text-anchor:middle;fill:#3a2e22;paint-order:stroke;stroke:#fff8ee;stroke-width:3px}
 #townPlan .lab.me{fill:#c2551a}
+/* (29/11) choix de la langue d'interface : liste déroulante en pastille */
+.uiPick{display:inline-flex;align-items:center;gap:4px;background:var(--paper2);border-radius:99px;padding:3px 6px 3px 10px;font-size:15px}
+.uiPick select{border:0;background:transparent;color:var(--ink);font:800 14px Nunito,sans-serif;min-height:34px;padding:0 4px;cursor:pointer;appearance:auto}
+@media(max-width:420px){.logo{font-size:34px}.uiPick{margin-left:auto}}

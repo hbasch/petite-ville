@@ -5,7 +5,9 @@
 (function () {
   const S1 = () => PV.STORY1;
   const A = () => window.PVA;                       /* accès au jeu (app.js) */
-  const st = () => { const L = A().L(); if (!L.story) L.story = null; return L.story; };
+  /* (29/11) l'histoire n'existe pour l'instant qu'en français : dans une autre langue d'interface, on joue en mode libre (st() vide) en attendant sa traduction */
+  const gated = () => !!(PV.STORY_UI && A().ui && !PV.STORY_UI.includes(A().ui()));
+  const st = () => { if (gated()) return null; const L = A().L(); if (!L.story) L.story = null; return L.story; };
   const set = (k, v) => { const s = st(); s[k] = v; A().save(); };
   const $ = id => document.getElementById(id);
   let busy = false;
@@ -319,6 +321,7 @@
     /* au lancement de la ville : true si l'histoire s'en occupe (carte de départ ou reprise) */
     boot() {
       ui(); const s = st();
+      if (gated()) { carnet(); return false; }
       if (s && s.off) return false;
       if (!s) { startCard(); return true; }
       const T = town();

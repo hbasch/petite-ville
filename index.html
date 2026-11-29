@@ -7,11 +7,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<title>Petite Ville</title>
+<title>Chatterville</title>
 <meta name="description" content="Apprends l'anglais ou le polonais en parlant aux habitants d'une petite ville en 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -67,7 +67,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<canvas id="ct" aria-label="La place de Petite Ville"></canvas>
+<canvas id="ct" aria-label="Chatterville"></canvas>
 <canvas id="c" class="hidden" aria-label="La boulangerie"></canvas>
 <div id="hover" class="hidden"></div>
 <div id="toast" class="toast hidden" role="status"></div>
@@ -219,9 +219,9 @@ if (/[?&]debug\b/.test(location.search)) {
    <div style="left:calc(50% - 78px);bottom:16px;width:86px;height:62px;background:#ffd98a;border-radius:10px;box-shadow:0 0 34px 6px rgba(255,190,90,.55)"></div>
    <div style="left:calc(50% + 30px);bottom:0;width:44px;height:78px;background:#3a4b7a;border-radius:22px 22px 0 0"></div>
   </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-   <div class="logo">Petite Ville</div>
-   <div class="uiSwitch" role="group" aria-label="Langue"><button type="button" data-ui="fr">FR</button><button type="button" data-ui="pl">PL</button></div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px">
+   <div class="logo">Chatterville</div>
+   <label class="uiPick" aria-label="Langue"><span>🌐</span><select id="uiSel"><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="pl">Polski</option></select></label>
   </div>
   <p style="margin-top:6px" data-i="onbText"></p>
   <div style="font:800 14px Nunito,sans-serif" data-i="learnQ"></div>
@@ -306,12 +306,13 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="config.js?v=10"></script>
-<script src="data.js?v=31"></script>
+<script src="data.js?v=33"></script>
 <script src="story-data.js?v=8"></script>
+<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=2"></script>
 <script src="clay.js?v=21"></script>
 <script src="scene.js?v=28"></script>
 <script src="town.js?v=77"></script>
-<script src="story.js?v=9"></script>
-<script src="app.js?v=50"></script>
+<script src="story.js?v=10"></script>
+<script src="app.js?v=52"></script>
 </body>
 </html>

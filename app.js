@@ -12,7 +12,10 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m));
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const icon = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + id); s.appendChild(u); return s; };
 
-let ui = store.get('pv_ui') || ((navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'fr');
+/* (29/11) langue de l'interface : celle du navigateur si on la propose (français, espagnol, portugais, italien, allemand, polonais), sinon le français */
+const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
+let ui = store.get('pv_ui') || ((PV.UI_LANGS || ['fr', 'pl']).includes(NAV_UI) ? NAV_UI : 'fr');
+if (!PV.UI[ui]) ui = 'fr';
 let T = 'en', U = PV.UI[ui], S, D, user = null, P = null, L = null, started = false, tab = 'town', place = 'town', town = null, bakeryBuilt = false;
 const TOWN = new Set(PV.TOWN_IDS || []);
 const tasks = { talk: false, order: false, pay: false };
@@ -20,9 +23,9 @@ let mistakes = 0, spokenSession = 0, xpSession = 0;
 
 /* ---------- textes ---------- */
 function applyUI() {
-  U = PV.UI[ui]; document.documentElement.lang = ui;
+  U = PV.UI[ui] || PV.UI.fr; document.documentElement.lang = ui;
   document.querySelectorAll('[data-i]').forEach(e => { const v = U[e.dataset.i]; if (typeof v === 'string') e.textContent = v; });
-  document.querySelectorAll('.uiSwitch button').forEach(b => b.classList.toggle('on', b.dataset.ui === ui));
+  if ($('uiSel')) $('uiSel').value = ui;
 }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 2200); }
 
@@ -591,7 +594,8 @@ function renderOnb() {
     b.disabled = (t === 'pl' && ui === 'pl'); b.classList.toggle('on', t === onbT);
   });
 }
-document.querySelectorAll('.uiSwitch button').forEach(b => b.onclick = () => { ui = b.dataset.ui; store.set('pv_ui', ui); renderOnb(); });
+/* (29/11) six langues d'interface : une liste déroulante (les boutons ne tenaient plus) */
+if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); renderOnb(); };
 document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; renderOnb(); });
 $('onbGo').onclick = () => { P = normalizeP({ ui, t: onbT }); save(true); start(); };
 $('onbLogin').onclick = () => openAuth('login');
@@ -679,14 +683,14 @@ function start() {
       /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
       coins: () => ({ day: today(), got: L.coinDay === today() ? (L.coinGot || []) : [] }),
       coin: i => { PVSFX('coin'); if (L.coinDay !== today()) { L.coinDay = today(); L.coinGot = []; } L.coinGot.push(i); save(); if (!(window.PVStory && PVStory.coin && PVStory.coin())) { addXP(3); say(T === 'pl' ? 'Moneta!' : 'A coin!', { who: 'me' }); } },
-      catLabels: () => ui === 'pl' ? { pet: 'Pogłaskaj', feed: 'Nakarm', adopt: 'Adoptuj' } : { pet: 'Caresser', feed: 'Nourrir', adopt: 'Adopter' },
+      catLabels: () => ({ pet: U.catPet, feed: U.catFeed, adopt: U.catAdopt }),
       /* (29/11) adopter un chat : il te suit ; sa pâtée s'achète à la boutique de souvenirs (une boîte par jour) */
       myCat: () => L.myCat && L.myCat.id,
       catInfo: id => { const mine = !!(L.myCat && L.myCat.id === id); return { mine, name: mine ? L.myCat.name : '', food: L.catFood || 0, canAdopt: !L.myCat && id !== 'cat0' }; },
       catAct: (id, kind) => {
         L.cats = L.cats || {};
-        const lines = T === 'pl' ? { pet: ['Dobry kotek!', 'Gentil chat !'], feed: ['Proszę, kotku!', 'Tiens, minou !'], full: ['Już jadłeś dzisiaj!', 'Tu as déjà mangé aujourd’hui !'] }
-          : { pet: ['Good kitty!', 'Gentil chat !'], feed: ['Here you are, kitty!', 'Tiens, minou !'], full: ['You already ate today!', 'Tu as déjà mangé aujourd’hui !'] };
+        const lines = T === 'pl' ? { pet: ['Dobry kotek!', U.catPetTr], feed: ['Proszę, kotku!', U.catFeedTr], full: ['Już jadłeś dzisiaj!', U.catFullTr] }
+          : { pet: ['Good kitty!', U.catPetTr], feed: ['Here you are, kitty!', U.catFeedTr], full: ['You already ate today!', U.catFullTr] };
         const mine = !!(L.myCat && L.myCat.id === id), nm = mine ? L.myCat.name : '';
         if (kind === 'adopt') { adoptCard(id); return false; }
         if (kind === 'feed' && L.cats[id] === today()) { PVSFX('no'); say(lines.full[0], { who: 'me' }); toast('« ' + lines.full[0] + ' » — ' + lines.full[1]); return false; }
@@ -918,7 +922,8 @@ function questMarks() { const ids = []; try { if (window.PVStory && PVStory.mark
 function renderMap() {
   renderPlan();
   const box = $('places'); box.innerHTML = '';
-  PV.PLACES.forEach(pl => {
+  /* (29/11) seulement les lieux où l'on peut aller : plus de « Bientôt », plus de rue de Londres (le plan dessiné suffit) */
+  PV.PLACES.filter(pl => pl.status === 'open').forEach(pl => {
     const cur = (pl.id === 'square' && place === 'town') || (pl.id === 'bakery' && place === 'bakery'), open = pl.status === 'open' || pl.status === 'square';
     const b = el('button', 'place' + (cur ? ' cur' : '') + (!open ? ' locked' : '')); b.type = 'button';
     const roof = el('span', 'roof'); roof.style.background = pl.color; b.appendChild(roof);
@@ -928,10 +933,6 @@ function renderMap() {
     b.onclick = () => { if (pl.id === 'bakery') { if (place !== 'bakery') enterBakery(); else show(null); } else if (pl.id === 'square' || pl.status === 'square') { if (place === 'bakery') exitBakery(); else show(null); } else toast(pl.status === 'plus' ? U.plusTag + ' · ' + (ui === 'pl' ? '45 zł' : '10 €') : U.soon); };
     box.appendChild(b);
   });
-  if (T === 'en') {
-    const a = el('a', 'place wide'); a.href = 'rue/';
-    a.append(el('b', null, U.placeStreet), el('small', null, U.placeStreetSub)); box.appendChild(a);
-  }
 }
 
 /* ---------- dialogue ---------- */
@@ -991,7 +992,7 @@ function choose(o, spoken) {
   if (!o.tip && !o.again && !o.dk && L) { L.recall = L.recall || {}; L.recall[o.t] = (L.recall[o.t] || 0) + 1; }
   if (L && dlgMode !== 'review' && dlgMode !== 'first' && !o.again && !o.dk && o.pl !== 0 && qLine && !/\{\w+\}/.test(o.t + qLine)) revLog(o);
   micFails = 0;
-  if (o.tip) { mistakes++; $('dTip').textContent = o.tip[ui]; $('dTip').classList.remove('hidden'); } else $('dTip').classList.add('hidden');
+  if (o.tip && o.tip[ui]) { mistakes++; $('dTip').textContent = o.tip[ui]; $('dTip').classList.remove('hidden'); } else { if (o.tip) mistakes++; $('dTip').classList.add('hidden'); }
   if (spoken) { spokenSession++; P.spoken++; if (!o.tip) { addXP(5); praise(true); } setTimeout(() => questProgress('say'), 1500); }
   else if (!o.tip) praise(false);
   updMission();
@@ -1436,7 +1437,7 @@ function renderProgress() {
   box.appendChild(ac);
   /* langues */
   const lc = section(U.langTitle); const lt = el('div', 'two');
-  const f1 = el('label', 'f'); f1.appendChild(el('span', null, U.speak)); const s1 = el('select'); ['fr', 'pl'].forEach(k => s1.add(new Option(U.langs[k], k, false, k === ui))); f1.appendChild(s1);
+  const f1 = el('label', 'f'); f1.appendChild(el('span', null, U.speak)); const s1 = el('select'); (PV.UI_LANGS || ['fr', 'pl']).forEach(k => s1.add(new Option(U.langs[k] || k, k, false, k === ui))); f1.appendChild(s1);
   const f2 = el('label', 'f'); f2.appendChild(el('span', null, U.learn)); const s2 = el('select'); f2.appendChild(s2);
   const fillT = () => { s2.innerHTML = ''; ['en', 'pl'].forEach(k => { const o = new Option(U.learnLangs[k], k, false, k === T); o.disabled = k === 'pl' && s1.value === 'pl'; s2.add(o); }); if (s1.value === 'pl') s2.value = 'en'; };
   fillT(); s1.onchange = fillT;
@@ -1463,7 +1464,7 @@ boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove
 /* (29/11) on s'éloigne d'un habitant en pleine discussion : on ferme (comme le bouton ×) */
 window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
-  L: () => L, P: () => P, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto,
+  L: () => L, P: () => P, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto, ui: () => ui,
   addFood(n) { L.catFood = Math.max(0, (L.catFood || 0) + n); save(); }, catFood: () => L.catFood || 0, hasCat: () => !!L.myCat,
   /* (29/11) une petite carte « objet ajouté » (accessoire acheté, cadeau) */
   gift(e, title, sub, snd) { const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' }); el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('i').textContent = e; el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub || ''; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); confetti(); PVSFX(snd || 'gift'); },
