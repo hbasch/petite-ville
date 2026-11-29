@@ -39,7 +39,7 @@ const CITY_PALS = {
 const PAL = DA_AC ? { walls: ['#f7e7c4', '#f6cf6e', '#a9dcc2', '#f3ad8e', '#9fcbef'], roofs: ['#e2604e', '#4b8fd8'], ground: '#ecdcaa', leaf: '#62bf45', accent: '#22b2a0' } : CITY_PALS[COUNTRY] || ((window.PV && PV.PALS) || PALS)[H.palette] || PALS.a;
 const SCN = (window.PV && PV.SCENE) || {};
 const CITY = {
-  fr: { signs: { bakeryShop: 'BOULANGERIE', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACIE', post: 'POSTE', bookshop: 'LIBRAIRIE', florist: 'FLEURISTE', townhall: 'MAIRIE' }, sign: { fg: '#fff8ee', font: '"Baloo 2",Nunito,sans-serif' }, bunting: null, postbox: '#f2c200', tower: null },
+  fr: { signs: { bakeryShop: 'BOULANGERIE', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACIE', post: 'POSTE', bookshop: 'SOUVENIRS', florist: 'FLEURISTE', townhall: 'MAIRIE' }, sign: { fg: '#fff8ee', font: '"Baloo 2",Nunito,sans-serif' }, bunting: null, postbox: '#f2c200', tower: null },
   gb: { signs: (SCN.en || {}).signs, sign: { fg: '#f2d27a', font: 'Georgia,"Times New Roman",serif', border: '#e8c35a' }, bunting: ['#2f5fa8', '#fff8ee', '#2f5fa8', '#e8c35a'], postbox: '#c8202a', tower: '#bfae90' },
   pl: { signs: (SCN.pl || {}).signs, sign: { bg: '#f6ecd8', fg: '#5a1e22', font: 'Georgia,"Times New Roman",serif', border: '#8a3a2a' }, bunting: ['#fff8ee', '#d8323c'], postbox: '#d8323c', tower: '#a8553f' }
 }[COUNTRY];
@@ -962,6 +962,12 @@ function person(id, lk, mode, x, z, rot, extra) {
 const SK = ['#eec2a2', '#e0a982', '#c38866', '#86573a'];
 B.forEach((sp, i) => { if (sp.id !== 'florist') return; const a = a0 + span * i / (B.length - 1) + .1; person('rosa', { skin: SK[0], hair: '#c2452e', style: 'bun', fringe: true, lashes: true, eyes: '#3f7a4a', outfit: 'dress', shirt: PAL.walls[4], collar: '#fff8ee', apron: PAL.leaf, pants: '#f6d3b5', shoes: '#7a3a2a', hold: 'flower' }, 'idle', Math.sin(a) * 8.6, Math.cos(a) * 8.6, a + Math.PI); });
 { const a = G + 1.2, bx = Math.sin(a) * 4.15, bz = Math.cos(a) * 4.15; person('leo', { skin: SK[1], hair: '#ece8e0', style: COUNTRY === 'fr' ? 'beret' : 'flatcap', hat: COUNTRY === 'gb' ? '#6a5e48' : COUNTRY === 'pl' ? '#4a4a55' : '#3a4a6a', mustache: true, eyes: '#3a5a8a', outfit: 'cardigan', shirt: '#9a6a44', buttons: '#e8c35a', scarf: PAL.walls[0], pants: '#4a4a5a', shoes: '#3a2a22' }, 'sit', bx, bz, a); }
+/* (29/11) les lunettes rouges de Leo, sous son banc : visibles seulement au chapitre 2 quand on les cherche */
+const glasses = new THREE.Group();
+{ const a = G + 1.2, r = 3.9, t = .62; glasses.position.set(Math.sin(a) * r + Math.cos(a) * t, .04, Math.cos(a) * r - Math.sin(a) * t); glasses.rotation.y = a + .5;
+  const gm = C('#e0332a'); [-.13, .13].forEach(x => { mk(new THREE.TorusGeometry(.1, .026, 8, 20), gm, x, 0, 0, glasses).rotation.x = -Math.PI / 2; });
+  mk(rbox(.09, .03, .03, .01, 1), gm, 0, 0, -.06, glasses); [-1, 1].forEach(sd => mk(rbox(.03, .03, .26, .01, 1), gm, sd * .23, 0, -.15, glasses));
+  glasses.visible = false; scene.add(glasses); }
 person('maya', { skin: SK[3], hair: '#1a1a22', style: 'curly', lashes: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#9fd8bf', /* (29/11) vert menthe : en jaune on la confondait avec le voleur */ backpack: PAL.accent, pants: '#2f3a5a', shoes: '#f4efe6' }, 'walk', 0, 7.2, 0, { r: 7.2, a: 1.2, sp: .055, pause: 0 });
 { const a = G - .55, r = 5.6 - .95; person('sam', { skin: SK[2], hair: '#3a2418', style: 'cap', hat: PAL.roofs[0], mustache: true, eyes: '#3a2418', shirt: '#f3efe6', stripes: PAL.roofs[0], rolled: true, apron: '#c99a62' }, 'idle', Math.sin(a) * r, Math.cos(a) * r, a); }
 [[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
@@ -995,8 +1001,16 @@ function holdSuitcase(who) {
 }
 let locked = false;
 /* ---------- ton personnage ---------- */
-const me = ACCAM ? makeChar(PVClay.playerLook) : null;
+let me = ACCAM ? makeChar(PVClay.playerLook) : null;
 if (me) { me.g.userData.id = 'me'; scene.add(me.g); me.g.traverse(c => { if (c.isMesh && c !== me.P.shadow) c.castShadow = true; }); me.yaw = G + Math.PI; me.ph = 0; me.blinkT = 2; { const [x, z] = S2W(-UMAX + 2.5, 1); me.g.position.set(x, .03, z); } }
+/* (29/11) rhabiller le joueur quand il achète un accessoire : on refait le personnage avec le nouveau look, à la même place */
+function rewear() {
+  if (!me) return; const o = me, n = makeChar(PVClay.playerLook);
+  n.g.position.copy(o.g.position); n.g.rotation.copy(o.g.rotation); n.yaw = o.yaw; n.ph = o.ph; n.blinkT = 2; n.g.userData.id = 'me';
+  n.g.traverse(c => { if (c.isMesh && c !== n.P.shadow) c.castShadow = true; });
+  o.g.children.slice().forEach(c => { if (c.userData && c.userData.carried) n.g.add(c); });
+  scene.add(n.g); scene.remove(o.g); me = n;
+}
 const walkers = [];
 
 /* ---------- habitants modelés : bouche en relief et « squelette » automatique ----------
@@ -1444,7 +1458,7 @@ tmark('ambiance');
       mk(G_('fpost', () => rbox(.16, .9, .16, .05, 2)), woodD, -.8, .45, 0, g); mk(G_('frail', () => rbox(1.6, .1, .08, .03, 1)), wood, 0, .62, 0, g); mk(G_('frail2', () => rbox(1.6, .1, .08, .03, 1)), wood, 0, .32, 0, g); } }
   /* les deux bouts de la rue : arbres (le parc derrière la barrière), buissons et massifs de fleurs, un banc et un réverbère près de l'arrêt */
   const ENDS_T = [[-18.5, 8.2, 1.1], [-17, -5.6, .95], [-23.5, -5, 1.0], [-30, 7, 1.2], [-30.5, -2, 1.05], [-27, 12, 1.0],
-    [18.5, 8.6, 1.05], [17.5, -5.4, .95], [25.5, 4.8, 1.15], [27.5, -1.5, 1.05], [25, -6, 1.0], [30, 7.5, 1.2], [29.5, 1.5, .95]];
+    [24.2, 10.6, 1.05], [17.5, -5.4, .95], /* (29/11) l'arbre de 18.5 / 8.6 cachait Rosa et sa boutique */ [25.5, 4.8, 1.15], [27.5, -1.5, 1.05], [25, -6, 1.0], [30, 7.5, 1.2], [29.5, 1.5, .95]];
   ENDS_T.forEach(([u, v, sc]) => { const [x, z] = S2W(u, v); tree(x, z, sc); });
   const FL = ['#ff6f91', '#ffd35a', '#fff4e2', PAL.walls[4], PAL.accent];
   const BEDS = [[-14, -4.6], [-9, -5.6], [9, -5.6], [14, -4.6], [-20.5, 7.5], [20.5, 7.5], [-19.5, -2.5], [19.5, -2.8], [24, 9.5], [-24, 9]];
@@ -2180,6 +2194,8 @@ function loop() {
   if (pendingTalk && !target && !talking) { const pt = pendingTalk; pendingTalk = null; H.pick(pt.id, pt.obj); }
   if (pendingCat && !target && !talking) { const pc = pendingCat; pendingCat = null; catMenuOpen(pc); }
   updateCats(dt, t); placeCatMenu();
+  if (glasses.visible) glasses.scale.setScalar(1 + Math.sin(t * 4) * .1);
+  updateCoins(dt, t);
   if (ACCAM) updateTPS(dt, t, spd); else {
   yaw += (tYaw - yaw) * (1 - Math.exp(-dt * 16)); pitch += (tPitch - pitch) * (1 - Math.exp(-dt * 16));
   bob += dt * spd * 3.4;
@@ -2210,6 +2226,61 @@ function loop() {
   if (DBG) dbgFrame();
   if (frameN < 5) { frameN++; tmark('image ' + frameN + ' : ' + Math.round(performance.now() - f0) + ' ms, ' + R.info.programs.length + ' shaders'); }
 }
+/* (29/11) des pièces qui brillent par terre : trois par jour, aux mêmes places toute la journée ; on les ramasse en passant dessus */
+const coins = [], coinM = C('#f2c94c', { metalness: .55, roughness: .32, emissive: new THREE.Color('#5a3a00') }), coinM2 = C('#d9a520', { metalness: .55, roughness: .4 });
+function placeCoins() {
+  coins.forEach(c => scene.remove(c.g)); coins.length = 0;
+  const st = H.coins ? H.coins() : null; if (!st) return;
+  let sd = 7; for (const ch of st.day) sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647;
+  const rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  for (let i = 0, tries = 0; i < 3 && tries < 600; tries++) {
+    const u = -UMAX + 3 + rr() * (2 * UMAX - 6), v = -4.5 + rr() * (frontV(u) - 5.5), [x, z] = S2W(u, v);
+    if (!walkable(x, z) || colliders.some(c => Math.hypot(c.x - x, c.z - z) < (c.r || .5) + .8)) continue;
+    const k = i++; if (st.got.includes(k)) continue;
+    const g = new THREE.Group(); g.position.set(x, .32, z); scene.add(g);
+    mk(G_('coin', () => new THREE.CylinderGeometry(.17, .17, .04, 24)), coinM, 0, 0, 0, g).rotation.x = Math.PI / 2;
+    mk(G_('coinR', () => new THREE.TorusGeometry(.13, .012, 6, 24)), coinM2, 0, 0, .022, g);
+    mk(G_('coinR', () => new THREE.TorusGeometry(.13, .012, 6, 24)), coinM2, 0, 0, -.022, g);
+    g.traverse(m => { if (m.isMesh) m.castShadow = true; });
+    coins.push({ g, i: k });
+  }
+}
+placeCoins();
+function updateCoins(dt, t) {
+  for (let k = coins.length - 1; k >= 0; k--) {
+    const c = coins[k]; c.g.rotation.y += dt * 2.4; c.g.position.y = .34 + Math.sin(t * 3 + k * 2) * .05;
+    if (Math.hypot(c.g.position.x - pos.x, c.g.position.z - pos.z) < .85) { scene.remove(c.g); coins.splice(k, 1); if (H.coin) H.coin(c.i); }
+  }
+}
+/* (29/11) la photo de Maya : une vraie prise de vue de la ville. On pose Pemberton et le ciré jaune devant le café,
+   on photographie avec une caméra à part, puis on remet tout comme avant. Rend l'image et la place du ciré jaune (0..1). */
+function stagePhoto() {
+  const pem = people.find(q => q.id === 'pemberton'), th = people.find(q => q.id === 'thief'); if (!pem || !th || !pem.home) return null;
+  const keep = [pem, th].map(p => [p, p.grp.visible, p.grp.position.clone(), p.grp.rotation.y]), meVis = me ? me.g.visible : false;
+  /* repère de la rue : u le long des façades, v vers les façades ; on photographie depuis la rue (v plus petit) */
+  const [hx, hz] = pem.home, [u0, v0] = W2S(hx, hz), [tx, tz] = S2W(u0 + 1.15, v0), [mx, mz] = S2W(u0 + .58, v0), [cx, cz] = S2W(u0 + 1.1, v0 - 4.6);
+  pem.grp.position.set(hx, 0, hz); th.grp.position.set(tx, 0, tz);
+  pem.grp.rotation.y = Math.atan2(tx - hx, tz - hz) - .5; th.grp.rotation.y = Math.atan2(hx - tx, hz - tz) + .45;
+  pem.grp.visible = th.grp.visible = true; if (me) me.g.visible = false;
+  /* on ne garde qu'une bande 4:3 de l'écran : l'angle de la caméra est calculé pour que cette bande voie environ 40° en hauteur */
+  const W = R.domElement.width, Hh = R.domElement.height, fr = Math.min(1, W * .75 / Hh), fov = 2 * Math.atan(Math.tan(20 * Math.PI / 180) / fr) * 180 / Math.PI;
+  const pc = new THREE.PerspectiveCamera(Math.min(100, fov), W / Hh, .1, 150);
+  pc.position.set(cx, 1.7, cz); pc.lookAt(mx, 1.1, mz);
+  let res = null;
+  try {
+    scene.updateMatrixWorld(true); clayEnv(); R.render(scene, pc);
+    const ch = Math.min(Hh, W * .75), cw = ch / .75, ox = (W - cw) / 2, oy = (Hh - ch) / 2;
+    const out = document.createElement('canvas'); out.width = 640; out.height = 480; const g = out.getContext('2d');
+    g.drawImage(R.domElement, ox, oy, cw, ch, 0, 0, 640, 480);
+    /* grain et date incrustée, comme un vieil appareil */
+    g.fillStyle = 'rgba(255,190,120,.10)'; g.fillRect(0, 0, 640, 480);
+    g.font = '700 22px "Courier New",monospace'; g.fillStyle = '#ff8a2a'; g.textAlign = 'right'; g.shadowColor = 'rgba(255,120,0,.6)'; g.shadowBlur = 6; g.fillText("28 11 '26  16:10", 620, 462); g.shadowBlur = 0;
+    const v = new THREE.Vector3(th.grp.position.x, 1.0, th.grp.position.z).project(pc);
+    res = { url: out.toDataURL('image/jpeg', .86), x: ((v.x + 1) / 2 * W - ox) / cw, y: ((1 - v.y) / 2 * Hh - oy) / ch };
+  } catch (e) { res = null; }
+  keep.forEach(([p, vis, ps, ry]) => { p.grp.visible = vis; p.grp.position.copy(ps); p.grp.rotation.y = ry; }); if (me) me.g.visible = meVis;
+  return res;
+}
 /* horizon arrondi aussi pour les matières qui ne sont pas en pâte : AVANT la première image
    (fait après, chaque matière concernée était compilée deux fois : 8 shaders de trop au démarrage) */
 if (ACCAM) scene.traverse(o => { if (o === stars || o === sky) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => PVClay.bendify(m)); });
@@ -2218,11 +2289,11 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2)]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), [bx, bz] = S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); },
+  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

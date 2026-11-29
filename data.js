@@ -305,7 +305,7 @@ Object.assign(PV.WORDS, {
  cafe:{en:'café',pl:'kawiarnia',fr:'café',ex:{en:'Rosie works in the café.',pl:'Rosie pracuje w kawiarni.',fr:'Rosie travaille au café.'}},
  pharmacy:{en:'pharmacy',pl:'apteka',fr:'pharmacie',ex:{en:'The pharmacy has a green cross.',pl:'Apteka ma zielony krzyż.',fr:'La pharmacie a une croix verte.'}},
  post:{en:'post office',pl:'poczta',fr:'poste',ex:{en:'I send a letter at the post office.',pl:'Wysyłam list na poczcie.',fr:"J'envoie une lettre à la poste."}},
- bookshop:{en:'bookshop',pl:'księgarnia',fr:'librairie',ex:{en:'I buy a book at the bookshop.',pl:'Kupuję książkę w księgarni.',fr:"J'achète un livre à la librairie."}},
+ bookshop:{en:'gift shop',pl:'sklep z pamiątkami',fr:'boutique de souvenirs',ex:{en:'I buy a scarf at the gift shop.',pl:'Kupuję szalik w sklepie z pamiątkami.',fr:"J'achète une écharpe à la boutique de souvenirs."}}, /* (29/11) la librairie devient la boutique de souvenirs (accessoires) ; l'identifiant reste « bookshop » */
  florist:{en:'flower shop',pl:'kwiaciarnia',fr:'fleuriste',ex:{en:'The flower shop sells roses.',pl:'W kwiaciarni są róże.',fr:'Le fleuriste vend des roses.'}},
  house:{en:'house',pl:'dom',fr:'maison',ex:{en:'My friend lives in the blue house.',pl:'Mój przyjaciel mieszka w niebieskim domu.',fr:'Mon ami habite dans la maison bleue.'}},
  tree:{en:'tree',pl:'drzewo',fr:'arbre',ex:{en:'The tree is orange in autumn.',pl:'Jesienią drzewo jest pomarańczowe.',fr:"L'arbre est orange en automne."}},
@@ -339,8 +339,8 @@ Object.assign(PV.NOTES.pl, {
  square:{fr:'Le « rynek » est la grande place au cœur des villes polonaises, comme à Cracovie.'},
  townhall:{fr:'Le ratusz se trouve souvent au milieu du rynek.'}
 });
-PV.SCENE.en.signs = { pub: 'THE THISTLE INN', bakeryShop: 'BAKERY', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACY', post: 'POST OFFICE', bookshop: 'BOOKSHOP', florist: 'FLOWERS', townhall: 'TOWN HALL' };
-PV.SCENE.pl.signs = { milkbar: 'BAR MLECZNY', bakeryShop: 'PIEKARNIA', cafe: 'KAWIARNIA ROSIE', pharmacy: 'APTEKA', post: 'POCZTA', bookshop: 'KSIĘGARNIA', florist: 'KWIACIARNIA', townhall: 'RATUSZ' };
+PV.SCENE.en.signs = { pub: 'THE THISTLE INN', bakeryShop: 'BAKERY', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACY', post: 'POST OFFICE', bookshop: 'GIFT SHOP', florist: 'FLOWERS', townhall: 'TOWN HALL' };
+PV.SCENE.pl.signs = { milkbar: 'BAR MLECZNY', bakeryShop: 'PIEKARNIA', cafe: 'KAWIARNIA ROSIE', pharmacy: 'APTEKA', post: 'POCZTA', bookshop: 'PAMIĄTKI', florist: 'KWIACIARNIA', townhall: 'RATUSZ' };
 PV.PLACES.unshift({ id: 'square', key: 'placeSquare', status: 'open', color: '#e7a06b' });
 PV.PLACES.find(p => p.id === 'market').status = 'square';
 Object.assign(PV.UI.fr, {

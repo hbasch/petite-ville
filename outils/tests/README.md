@@ -10,6 +10,8 @@ Préparation (une fois) :
 Scripts :
 - `dialogue_micro.py` : dialogue avec Rosa sur téléphone et ordinateur, micro simulé (relance, module figé).
 - `chapitre1.py` : joue tout le chapitre 1 en version débutant et prend des captures (`/tmp/t2/st_*.png`). Il lit les réglages de `dialogue_micro.py` : le copier dans /tmp/t2/dlg.py, ou adapter le chemin.
+- `chapitre2.py` : chapitre 2 « Le double des clés » à partir d'un chapitre 1 terminé (état injecté) : Pemberton, Tom, Rosa, Leo, les légendes et la carte de fin.
+- `a_cote.py` (29/11) : les lunettes de Leo sous le banc, une pièce ramassée, la boutique (acheter l'écharpe, trop cher), le salaire chez Tom, la carte postale (photo, poste, écriture, boîte rouge), le courrier du lendemain, la vraie photo de Maya. Captures `/tmp/t2/side_*.png`.
 - `rue.py` : captures de la rue de jour (centre, arrêt de bus, barrière du parc).
 - `chargement.py tel|pc|both` : temps de chargement (construction de la ville, première image, nombre de shaders, étapes de `PVDBG.times()`). `N=5` pour une médiane sur 5 essais (les mesures sans écran varient beaucoup d'un essai à l'autre).
 - `node comparaison.js ../../app.js` et `node comparaison_naturelles.js ../../app.js` : bancs de la comparaison des phrases dites (micro).

@@ -23,7 +23,7 @@ PV.STORY1 = {
     arrive: "Édimbourg, enfin. La maison d'Arthur est quelque part là-haut, sur la colline. Tu as ta valise rouge, avec les clés, tes papiers, ton téléphone…",
     stolen: "Ma valise ! Les clés de la maison, mes papiers, mon téléphone… Tout était dedans. Et sans téléphone, pas de traducteur.",
     someone: "Quelqu'un arrive en courant de la boulangerie…",
-    mum: "« Allô ? Mon cœur ! On t'a volé ta valise ?! … Bon. Je t'envoie un colis avec des vêtements et un peu d'argent. Il mettra quelques jours. Mais dis-moi… qui savait que tu arrivais aujourd'hui ? Courage, tu vas y arriver. »",
+    mum: "« Allô ? Mon cœur ! On t'a volé ta valise ?! … Bon. Je t'envoie un colis avec des vêtements et un peu d'argent. Il mettra quelques jours. Et envoie-moi une carte postale avec une photo de la ville, je veux voir où tu es ! Mais dis-moi… qui savait que tu arrivais aujourd'hui ? Courage, tu vas y arriver. »",
     lied: "Il ment… Tu as une preuve dans ton carnet.",
     end: "Le ciré jaune ! Il file vers la sortie de la ville… Cette fois, je sais qui chercher.",
     /* la cassette d'Arthur (décidé le 28/11) : rien compris dans le bus, quelques mots à la fin du chapitre 1, un peu plus à chaque chapitre, tout à la fin du jeu */
@@ -41,7 +41,7 @@ PV.STORY1 = {
     lie: 'Parle à Mr Pemberton, le notaire, devant le café.',
     done: 'Chapitre 1 terminé. Explore la ville en attendant la suite !'
   },
-  endCard: { title: 'Chapitre 1 terminé !', text: "Tu n'as plus rien, mais tu as un toit, un travail, un premier ami, et une piste : un ciré jaune. Le chapitre 2 t'attend : « Les garants ».", ok: 'Chapitre 2 ›', later: 'Plus tard' },
+  endCard: { title: 'Chapitre 1 terminé !', text: "Tu n'as plus rien, mais tu as un toit, un travail, un premier ami, et une piste : un ciré jaune. Le chapitre 2 t'attend : « Le double des clés ».", ok: 'Chapitre 2 ›', later: 'Plus tard' },
   /* ---------- chapitre 2 « Le double des clés » (29/11, remplace « Les garants », trop abstrait pour des débutants) ----------
      Pemberton n'a pas d'autre clé, mais Arthur avait confié un double à un ami. Chaîne simple : Tom (le prix d'un croissant)
      t'envoie chez Rosa (les roses jaunes d'Arthur), qui t'envoie chez Leo (ses lunettes, « under the bench »), qui a la clé.
@@ -61,10 +61,60 @@ PV.STORY1 = {
     },
     endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme qu'Arthur lui a promis la maison. La suite arrive bientôt : « Le faux de Crane ».", ok: 'Continuer à explorer' },
   },
+  /* ---------- à côté de l'histoire (29/11) : gagner et dépenser de l'argent, la carte postale pour maman ----------
+     Toujours un besoin réel de voyageur : demander un prix, payer, envoyer du courrier, épeler son nom. */
+  side: {
+    coin: ['One pound!', 'Une livre !'],
+    wage: ["Good job! Here's two pounds.", 'Bon travail ! Voici deux livres.'],
+    noMoney: "Tu n'as pas assez d'argent (il te faut £{p}, tu as £{c}). Ramasse les pièces qui brillent par terre, ou sers des clients à la boulangerie de Tom : deux livres par client.",
+    /* acheter un accessoire : {it} = scarf, {en} = a tartan scarf, {the} = the tartan scarf, {w} = four pounds, {W} = Four pounds,
+       {fr} = une écharpe écossaise, {ce} = Cette écharpe écossaise, {n} = 4, {s} = s (pluriel) */
+    buy: { nodes: {
+      start: ['Hello! Can I help you?', { fr: 'Bonjour ! Je peux vous aider ?' }, 'a', 'Hiya! Are you looking for anything in particular?', { fr: 'Bonjour ! Vous cherchez quelque chose en particulier ?' }],
+      p2: ["This {it}? It's {w}.", { fr: '{ce} ? {n} livre{s}.' }, 'b'],
+      p3: ['Lovely! {W}, please.', { fr: "Très bien ! {n} livre{s}, s'il vous plaît." }, 'c'],
+      end: ['Thank you! It looks lovely on you!', { fr: 'Merci ! Ça vous va très bien !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'How much is {en}?', tc: 'How much is {the}, please?', tr: { fr: 'Combien coûte {fr} ?' }, to: 'p2' }],
+        b: [{ t: "I'll take it!", tc: "Great, I'll take it.", tr: { fr: 'Je le prends !' }, trc: { fr: 'Super, je le prends.' }, to: 'p3' },
+            { t: "It's too expensive.", tc: "Hmm, it's a bit too expensive.", tr: { fr: 'C’est trop cher.' }, trc: { fr: 'Hum, c’est un peu trop cher.' }, to: 'END', reply: ['No problem! Maybe next time.', { fr: 'Pas de souci ! Une autre fois peut-être.' }] }],
+        c: [{ t: 'Here you are.', tc: 'Here you go.', tr: { fr: 'Voilà.' }, to: 'END', flag: 'buy', reply: ['Thank you! It looks lovely on you!', { fr: 'Merci ! Ça vous va très bien !' }] }]
+      } },
+    numbers: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], pound: ['pound', 'pounds'],
+    wearLine: ['I love it!', 'J’adore !'], offLine: ['Not today.', 'Pas aujourd’hui.'],
+    shop: { title: 'Boutique de souvenirs', sub: 'Tu as £{c}. Touche un objet pour le demander en anglais. Un objet déjà à toi : touche-le pour le porter ou l’enlever.', close: 'Fermer', mine: 'porté', off: 'à toi', got: 'ajouté à tes affaires · tu le portes', on: 'Tu le portes.', removed: 'Tu l’as enlevé.' },
+    /* look : ce que le personnage du joueur porte (mêmes réglages que les habitants) ; slot : un seul objet par place */
+    items: [
+      { id: 'scarf', e: '🧣', en: 'a tartan scarf', it: 'scarf', fr: 'une écharpe écossaise', price: 4, slot: 'neck', look: { scarf: '#b8322f' } },
+      { id: 'flatcap', e: '🧢', en: 'a flat cap', it: 'cap', fr: 'une casquette plate', price: 5, slot: 'head', look: { style: 'flatcap', hat: '#5a4a3a' } },
+      { id: 'cap', e: '🧢', en: 'a blue cap', it: 'cap', fr: 'une casquette bleue', price: 3, slot: 'head', look: { style: 'cap', hat: '#2f5f9a' } },
+      { id: 'beret', e: '👒', en: 'a red beret', it: 'beret', fr: 'un béret rouge', price: 4, slot: 'head', look: { style: 'beret', hat: '#c8322f' } },
+      { id: 'tote', e: '👜', en: 'a tote bag', it: 'bag', fr: 'un tote bag', price: 2, slot: 'hand', look: { tote: '#e98aa0' } },
+      { id: 'backpack', e: '🎒', en: 'a green backpack', it: 'backpack', fr: 'un sac à dos vert', price: 6, slot: 'back', look: { backpack: '#2f8f5f' } }
+    ],
+    /* la carte postale : la photo prise avec l'appareil, achetée et timbrée à la poste, écrite en anglais, postée dans la boîte rouge */
+    card: {
+      remind: "Tu repenses à ce que maman t'a dit au téléphone : « Envoie-moi une carte postale avec une photo de la ville ! » Tu as un appareil photo 📷 en haut de l'écran.",
+      steps: { photo: '✉️ Carte pour maman : prends une photo de la ville (bouton 📷)', post: '✉️ Carte pour maman : va à la poste, à côté de la fleuriste', write: '✉️ Carte pour maman : écris-la (touche ici)', box: '✉️ Carte pour maman : mets-la dans la boîte aux lettres rouge', mail: '✉️ Du courrier t’attend à la poste !' },
+      kept: '📷 Photo gardée pour la carte de maman !',
+      noPhoto: "Il te faut d'abord une photo de la ville : touche l'appareil 📷 en haut de l'écran, cadre, et appuie sur le déclencheur.",
+      writeTitle: 'Écris ta carte (en anglais !)', writeSub: 'Choisis une phrase par ligne. Touche une phrase pour l’entendre.', writeOk: 'C’est écrit !',
+      dear: 'Dear Mum,', love: 'Love,',
+      rows: [
+        [['I’m fine.', 'Je vais bien.'], ['I miss you.', 'Tu me manques.'], ['I’m a bit tired.', 'Je suis un peu fatigué(e).']],
+        [['Edinburgh is beautiful.', 'Édimbourg est magnifique.'], ['It’s very windy here!', 'Il y a beaucoup de vent ici !'], ['It rains a lot.', 'Il pleut beaucoup.']],
+        [['I work at a bakery.', 'Je travaille dans une boulangerie.'], ['I have a new friend, Tom.', 'J’ai un nouvel ami, Tom.'], ['I found Arthur’s house!', 'J’ai trouvé la maison d’Arthur !', 'key']]
+      ],
+      address: ['Mum', '12 rue des Lilas', '69001 Lyon', 'FRANCE'],
+      posted: "Ta carte glisse dans la fente de la boîte rouge. Direction la France ! Elle arrivera dans trois jours… Dans le jeu : reviens demain à la poste.",
+      postedLine: ['Bye bye, little card!', 'Au revoir, petite carte !'],
+      reply: "Une carte de maman ! « Mon cœur, ta photo est magnifique, je l'ai mise sur le frigo. Ton anglais est déjà très bien ! Voici un petit billet pour t'offrir quelque chose de joli. Bisous, Maman. » Il y a un billet de cinq livres dans l'enveloppe.",
+    },
+  },
   skip: 'Passer le test',
   level: { title: 'Ton niveau estimé : {c}', A0: 'Grand débutant : l’histoire commence en version débutant, avec l’aide en français.', A1: 'Tu connais les bases : l’histoire commence en version débutant.', A2: 'Tu te débrouilles : l’histoire passe en version confirmée.', B1: 'Tu parles déjà bien : version confirmée (B1 ou plus). Tu pourras couper l’aide en français.', note: 'Pour changer de version, recommence l’histoire depuis l’aide « ? ».' },
-  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
-  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, maya: 1.15, pemberton: .82 },
+  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", shop: 'Fiona · la vendeuse de souvenirs au kilt', clerk: 'Mrs Brodie · la postière à lunettes', maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
+  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, maya: 1.15, pemberton: .82 },
   /* allure des clients de la boulangerie */
   looks: {
     jack: { skin: '#eec2a2', hair: '#c2752e', style: 'short', shirt: '#4b8fd8', pants: '#2f3a5a', shoes: '#f4efe6', scale: .78 },
@@ -72,6 +122,31 @@ PV.STORY1 = {
   },
   restart: { title: 'Recommencer ?', story: "L'histoire repart du prologue. Tes mots appris restent.", all: 'Tout est effacé : progression, mots, réglages. Tu repars comme un nouveau joueur.', yes: 'Recommencer', no: 'Annuler' },
   dlg: {
+    /* à côté de l'histoire (29/11) : la poste */
+    postCard: { nodes: {
+      start: ['Hello! What can I do for you?', { fr: 'Bonjour ! Que puis-je faire pour vous ?' }, 'a', "Morning! What can I do for you, love?", { fr: 'Bonjour ! Que puis-je faire pour vous ?' }],
+      p2: ['Of course! Where is it going?', { fr: 'Bien sûr ! Elle part où ?' }, 'b', "Lovely photo! And where's it off to?", { fr: 'Jolie photo ! Et elle part où ?' }],
+      p3: ["A postcard and a stamp to France: that's two pounds, please.", { fr: 'Une carte postale et un timbre pour la France : ça fait deux livres, s’il vous plaît.' }, 'c'],
+      p4: ['Thank you! Write your card, then put it in the red postbox outside.', { fr: 'Merci ! Écrivez votre carte, puis mettez-la dans la boîte aux lettres rouge, dehors.' }, 'd'],
+      end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: "I'd like to send this photo as a postcard.", tc: 'Could I send this photo as a postcard, please?', tr: { fr: 'Je voudrais envoyer cette photo en carte postale.' }, trc: { fr: 'Je pourrais envoyer cette photo en carte postale, s’il vous plaît ?' }, to: 'p2' }],
+        b: [{ t: 'To France.', tc: "It's going to France.", tr: { fr: 'En France.' }, trc: { fr: 'Elle part en France.' }, to: 'p3' },
+            { t: 'To Edinburgh.', tr: { fr: 'À Édimbourg.' }, to: 'p2', reply: ["To Edinburgh? But you're in Edinburgh!", { fr: 'À Édimbourg ? Mais vous êtes à Édimbourg !' }], tip: { fr: 'Ta mère est en France : « To France ».' } }],
+        c: [{ t: 'Here you are.', tc: 'Here you go.', tr: { fr: 'Voilà.' }, to: 'p4' }],
+        d: [{ t: 'Thank you!', tc: 'Thanks very much!', tr: { fr: 'Merci !' }, trc: { fr: 'Merci beaucoup !' }, to: 'END', flag: 'cardBought', reply: ['Bye!', { fr: 'Au revoir !' }] }]
+      } },
+    postMail: { nodes: {
+      start: ["Hello again! There's a letter for you. What's your name?", { fr: 'Re-bonjour ! Il y a une lettre pour vous. Comment vous appelez-vous ?' }, 'a'],
+      p2: ['How do you spell that?', { fr: 'Ça s’écrit comment ?' }, 'b'],
+      p3: ['Here you are! A card from France.', { fr: 'Voilà ! Une carte de France.' }, 'c'],
+      end: ['Have a nice day!', { fr: 'Bonne journée !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'My name is {n}.', tr: { fr: 'Je m’appelle {n}.' }, to: 'p2' }],
+        b: [{ t: '{sp}', tr: { fr: 'On épelle son prénom, lettre par lettre.' }, to: 'p3' },
+            { t: '{sw}', tr: { fr: 'On épelle son prénom, lettre par lettre.' }, to: 'p2', reply: ["Hmm, I haven't got that name. Again?", { fr: 'Hum, je n’ai pas ce nom. Encore une fois ?' }], tip: { fr: 'Deux lettres sont inversées : écoute bien.' } }],
+        c: [{ t: 'Thank you!', tr: { fr: 'Merci !' }, to: 'END', flag: 'mailGot', reply: ['Have a nice day!', { fr: 'Bonne journée !' }] }]
+      } },
     /* chapitre 2 : le double des clés */
     pem2: { nodes: {
       start: ["Good morning! I'm so sorry about the keys.", { fr: 'Bonjour ! Je suis vraiment désolé pour les clés.' }, 'a', "Good morning. Dreadful business with those keys, I'm so sorry.", { fr: 'Bonjour. Quelle histoire, ces clés, je suis navré.' }],
@@ -95,7 +170,7 @@ PV.STORY1 = {
         c: [{ t: 'Thanks, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'k_tom', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
     rosaK: { nodes: {
-      start: ['Hello! Arthur bought roses here every Friday, for your grandmother.', { fr: 'Bonjour ! Arthur achetait des roses ici tous les vendredis, pour ta grand-mère.' }, 'a', "Hello! Arthur came in every Friday for roses, for your grandmother.", { fr: 'Bonjour ! Arthur venait chaque vendredi chercher des roses pour ta grand-mère.' }],
+      start: ['Hello! Arthur came here every Friday. He bought roses: your grandmother loved them.', { fr: 'Bonjour ! Arthur venait ici tous les vendredis. Il achetait des roses : ta grand-mère les adorait.' }, 'a', "Hello! Arthur came in every Friday for roses. Your grandmother's favourite, he always said.", { fr: 'Bonjour ! Arthur venait chaque vendredi chercher des roses. Les préférées de ta grand-mère, disait-il toujours.' }],
       r2: ['No. But tell me: what colour were his roses?', { fr: 'Non. Mais dis-moi : de quelle couleur étaient ses roses ?' }, 'b'],
       r3: ['Yes! And one Friday, he gave a key to Leo, on the bench.', { fr: 'Oui ! Et un vendredi, il a donné une clé à Leo, sur le banc.' }, 'c', "Yellow, yes! And one Friday I saw him hand a key to Leo, on the bench.", { fr: 'Jaunes, oui ! Et un vendredi, je l’ai vu donner une clé à Leo, sur le banc.' }],
       end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },

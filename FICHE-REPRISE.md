@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 2 h)
+# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 3 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -27,6 +27,9 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnages** : Gemini (image stylisée) puis Meshy. Méthode A (parties séparées, animées par le jeu) pour les petits personnages ronds ; méthode B (squelette Meshy) seulement pour des proportions plus classiques. Tester un personnage avant les autres.
 - **Voix ElevenLabs** (offre payante à 5 €/mois) : Tom = Pete, Rosa = Anna, Leo = Sinclair, Maya = Piper Monroe, Sam = Kev, passants = Jenny, mots = John, joueur = Steven. Ce qui a été généré en offre gratuite ne peut pas servir commercialement : tout régénérer avant de vendre. Les voix se font **en dernier**, quand l'histoire est figée.
 - **Modèle économique** : freemium, abonnement annuel autour de 10 €.
+- **Histoire (29/11)** : le chapitre 2 est « Le double des clés » (les garants étaient trop abstraits). **Mr Crane** est un promoteur qui veut raser la maison d'Arthur ; Finn (le ciré jaune) est son apprenti trompé ; la « promesse de vente » est un faux daté du vendredi 14 mars, jour où Arthur était à l'hôpital. Suite rédigée dans le Doc histoire (chapitres 3 à 7 : le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie). **La maison = ta collection** : chaque quête y laisse un souvenir.
+- **Fil rouge pédagogique** : chaque chapitre part d'un vrai besoin de voyageur (payer, poster, papiers perdus, marché, restaurant…).
+- **Les personnages ont une description qu'on retient** dans leur nom d'affichage (« Rosa · la fleuriste au chignon roux », « Maya · l'étudiante au sweat vert »…). Maya porte maintenant un sweat vert menthe (en jaune, on la confondait avec le voleur).
 
 ## État au 28 novembre (10 h 30)
 
@@ -72,8 +75,21 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Chapitre 2 « Les garants »** (première version jouable, test `outils/tests/chapitre2.py`) : à la fin du chapitre 1, la carte propose le chapitre 2. Pemberton explique (pas de papiers, il faut trois garants), légende de la maison sur la colline avec Marmalade derrière la vitre ; Tom (lire le prix d'un croissant au tableau, dans la boulangerie), Leo (ses lunettes rouges : « under the bench »), Rosa (les roses jaunes d'Arthur) signent ; Pemberton donne une clé provisoire ; légendes : la maison, la cassette (« my dear », « the garden », « yellow roses »), la lettre de Mr Crane ; carte de fin. La maison n'existe pas encore en 3D : légendes à la place.
 - **Pas fait** : réduire la place. Les boutiques sont déjà côte à côte (5,6 m entre deux, la mairie fait 6,4 m) : la rendre plus petite demande de refaire la disposition (bâtiments plus étroits, ou moins de bâtiments, ou une seconde rangée), avec des rendus. À faire en début de chantier 2.
 
+## Nuit du 29/11 (1 h 45 → 3 h) : chapitre 2 refait, argent utile, carte postale, essai « papier »
+
+- **Chapitre 2 « Le double des clés »** (test `chapitre2.py`) : Pemberton → Tom (le prix d'un croissant) → Rosa (« de quelle couleur étaient ses roses ? » : jaunes, les préférées de ta grand-mère) → Leo, qui a la clé mais ne voit rien sans ses lunettes rouges : elles sont vraiment **sous son banc** (objet visible et qui pulse pendant cette étape). Puis les légendes (maison, cassette, lettre de Crane).
+- **L'argent sert** (test `outils/tests/a_cote.py`) : 3 **pièces par terre** par jour (on passe dessus : « One pound! » +£1), **2 livres par client** servi chez Tom, la **boutique de souvenirs** (l'ancienne librairie : écharpe écossaise, casquette plate, casquette bleue, béret rouge, tote bag, sac à dos ; on demande le prix en anglais, « I'll take it » ou « It's too expensive », on paie, on le porte tout de suite ; toucher un objet déjà à soi le met ou l'enlève). L'argent est toujours visible dans le carnet.
+- **La carte postale pour maman** (quête jouable, demandée par maman au téléphone ; rappel unique pour ceux qui avaient déjà passé l'appel) : prendre une photo avec l'appareil 📷 (elle devient le recto), la poste (« I'd like to send this photo as a postcard », « To France », 2 livres), écrire la carte en anglais (une phrase par ligne, à choisir), la poster dans la boîte rouge ; le lendemain, au guichet, épeler son nom pour retirer la réponse de maman et son billet de 5 livres.
+- **La photo de Maya** est une vraie prise de vue de la ville (Pemberton et le ciré jaune à la terrasse du Café Rosie, date incrustée), entourée au feutre, puis zoom sur le ciré jaune. Le dessin reste en secours.
+- **Petites corrections** : l'arbre qui cachait Rosa et sa boutique est déplacé ; barre du bas plus basse (52 px) et à trois onglets.
+- **Essai de style « papier imprimé »** (vidéo de l'utilisateur) : page à part https://hbasch.github.io/petite-ville/styles/papier.html (diorama : motifs folk sur les façades et les arbres, sol en hexagones de papier découpé, personnages en carton, flou de maquette, modes jour / soir / croquis). **À juger** avant d'aller plus loin.
+- **Doc histoire** : nouvelle section « La suite, chapitre par chapitre » (Crane, chapitres 3 à 7, la maison-collection, l'argent, les incohérences réglées, 3 questions).
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
+- L'essai de style « papier imprimé » : on garde l'idée (et pour quoi : tout le jeu, les zones pas encore visitées en croquis, ou rien) ?
+- La suite de l'histoire (Doc) : ta grand-mère vivante qui vient à la fête ? Le restaurant dans le pub existant ? Inverser papiers et jardin ?
+- Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
 - La place plus petite : quelle piste (bâtiments plus étroits, moins de bâtiments, ou une seconde rangée) ?
@@ -81,7 +97,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 5 (« Le faux de Crane » : la promesse de vente fausse, la chasse au trésor des garants, le journal sous le rosier jaune, Finn qui témoigne, la réunion à la mairie), puis la fête.
+Voir `CHANTIERS.md`. L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 
@@ -96,6 +112,10 @@ Voir `CHANTIERS.md`. L'utilisateur fait **Tom dans Meshy** (prompts sur le table
 - Le test `chapitre1.py` suit les légendes une par une : en ajouter une dans l'histoire = ajouter un `cap()` dans le test.
 - Une discussion restait ouverte quand on partait : l'habitant parlait dans le vide et se tournait vers toi (on croyait qu'il suivait). Fermer à distance.
 - Deux faces à moins de 2 cm l'une de l'autre scintillent de loin (la vitre de la mairie) : toujours laisser un vrai écart.
+- Dans `town.js`, tout ce que la boucle d'animation utilise doit être déclaré **avant** le premier `loop();` (sinon erreur « before initialization » et la ville ne finit pas de se construire).
+- `PVA` (app.js) n'existe qu'à la fin du script : ce que `story.js` fait au démarrage via `A()` doit attendre (par exemple dans le `.then` qui construit la ville).
+- En test, ne cliquer `#onbGo` que s'il est visible : le cliquer en douce recrée un profil et efface l'état injecté.
+- Clés de `PVDBG` : les noms `people` et `bld` sont déjà pris plus loin dans l'objet (la dernière clé gagne) : utiliser `ppl`, `bpos`.
 
 ## Façon de travailler
 

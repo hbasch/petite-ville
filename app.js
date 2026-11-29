@@ -652,6 +652,9 @@ function start() {
       pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id)) { /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
       active: () => place === 'town' && !document.hidden,
       /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
+      /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
+      coins: () => ({ day: today(), got: L.coinDay === today() ? (L.coinGot || []) : [] }),
+      coin: i => { if (L.coinDay !== today()) { L.coinDay = today(); L.coinGot = []; } L.coinGot.push(i); save(); if (!(window.PVStory && PVStory.coin && PVStory.coin())) { addXP(3); say(T === 'pl' ? 'Moneta!' : 'A coin!', { who: 'me' }); } },
       catLabels: () => ui === 'pl' ? { pet: 'Pogłaskaj', feed: 'Nakarm' } : { pet: 'Caresser', feed: 'Nourrir' },
       catAct: (id, kind) => {
         L.cats = L.cats || {};
@@ -662,7 +665,7 @@ function start() {
         const l = lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
       } };
     if (P.items && P.items.rose) PVClay.playerLook.rose = true;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { town = window.buildTown(H); refreshMarkers(); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
   }
   started = true;
 }
@@ -746,8 +749,13 @@ $('tpSlider').oninput = () => { if (town) { town.setHour(+$('tpSlider').value); 
 $('tpReal').onclick = () => { if (town) { town.setHour(null); $('tpSlider').value = town.hour(); updTime(); } };
 document.addEventListener('pointerdown', e => { if (!$('timePop').classList.contains('hidden') && !e.target.closest('#timePop,#timeBtn')) timePop(false); });
 setInterval(updTime, 20000);
+let cardPhoto = (() => { try { return localStorage.getItem('pv_card') || null; } catch (e) { return null; } })();
+function keepCardPhoto(url) {
+  const img = new Image(); img.onload = () => { const w = 520, h = Math.round(w * img.height / img.width), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); cardPhoto = c.toDataURL('image/jpeg', .82); try { localStorage.setItem('pv_card', cardPhoto); } catch (e) { /* */ } if (window.PVStory) PVStory.photoTaken(); }; img.src = url;
+}
 $('phShoot').onclick = () => {
-  const url = town.snapshot(); const a = document.createElement('a'); a.href = url; a.download = 'petite-ville-' + fmtH(town.hour()).replace(':', 'h') + '.jpg';
+  const url = town.snapshot();
+  if (window.PVStory && PVStory.wantsPhoto && PVStory.wantsPhoto()) { keepCardPhoto(url); const fx = $('flashFx'); fx.classList.remove('hidden'); fx.style.animation = 'none'; void fx.offsetWidth; fx.style.animation = ''; setTimeout(() => fx.classList.add('hidden'), 500); toast(PV_SIDE_KEPT()); return; } const a = document.createElement('a'); a.href = url; a.download = 'petite-ville-' + fmtH(town.hour()).replace(':', 'h') + '.jpg';
   document.body.appendChild(a); a.click(); a.remove();
   const fx = $('flashFx'); fx.classList.remove('hidden'); fx.style.animation = 'none'; void fx.offsetWidth; fx.style.animation = ''; setTimeout(() => fx.classList.add('hidden'), 500);
   toast(U.photoSaved);
@@ -1023,7 +1031,10 @@ function finishNpc(id) {
   L.talked[id] = today(); friendUp(id, !first);
   setTimeout(() => questProgress('talk', id), 1400);
 }
-const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox']);
+/* la photo de Maya dessinée (secours si la vraie prise de vue échoue) */
+const PHOTO_SVG = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`;
+const PV_SIDE_KEPT = () => (PV.STORY1 && PV.STORY1.side ? PV.STORY1.side.card.kept : '📷');
+const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox', 'post', 'bookshop']);
 /* ---------- cadeaux (29/11) : ce qu'un habitant t'offre se voit (la rose de Rosa à ta veste) ---------- */
 const ITEMS = { rose: { e: '🌹', name: { fr: 'Rosa t’offre une rose', pl: 'Rosa daje ci różę' }, sub: { fr: 'Tu la portes à ta veste.', pl: 'Nosisz ją przy kurtce.' }, again: { fr: 'Tu portes déjà sa rose.', pl: 'Już nosisz jej różę.' }, wear: 'rose' } };
 function giveItem(id) {
@@ -1076,9 +1087,9 @@ function questHint() {
 }
 function announceQuest() { const q = questToday(); if (!q || L.quest.told || L.quest.done || place !== 'town') return; refreshMarkers(); toast(fill(U.questFrom, { n: PV.NPCS[q.giver].name })); }
 /* pendant le chapitre en cours, pas de demande du jour en parallèle : une seule mission à la fois */
-function refreshMarkers() { if (!town || !town.marker) return; const sto = L.story && !L.story.off && L.story.step !== 'done', q = sto ? null : questToday(), sm = (window.PVStory && PVStory.marks) ? PVStory.marks() : []; Object.keys(PV.NPCS).forEach(id => town.marker(id, sm.includes(id) || (q && q.giver === id && !L.quest.told && !L.quest.done) ? 'quest' : null));
+function refreshMarkers() { if (!town || !town.marker) return; if (town.prop) town.prop('glasses', !!(L.story && !L.story.off && L.story.step === 'c2leo')); const sto = L.story && !L.story.off && L.story.step !== 'done', q = sto ? null : questToday(), sm = (window.PVStory && PVStory.marks) ? PVStory.marks() : []; Object.keys(PV.NPCS).forEach(id => town.marker(id, sm.includes(id) || (q && q.giver === id && !L.quest.told && !L.quest.done) ? 'quest' : null));
   /* boutiques à visiter : la boulangerie quand l'histoire t'envoie travailler, la cible d'une quête « trouve » en cours */
-  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); town.shopMarks(ids); } }
+  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); town.shopMarks(ids); } }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;
@@ -1138,6 +1149,7 @@ function greetPasserby(obj) {
 }
 function win() {
   show(null); L.missions++; addXP(50, U.xpMission);
+  if (window.PVStory && PVStory.wage) setTimeout(() => PVStory.wage(), 900); /* (29/11) deux livres par client servi */
   $('winTitle').textContent = fill(U.winTitle, { l: PV.IN_LANG[ui][T] });
   $('winText').textContent = fill(U.winText, { b: S.baker });
   $('sW').textContent = L.found.length; $('sS').textContent = spokenSession; $('sX').textContent = '+' + xpSession;
@@ -1365,12 +1377,24 @@ boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove
 /* (29/11) on s'éloigne d'un habitant en pleine discussion : on ferme (comme le bouton ×) */
 window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
-  L: () => L, P: () => P, save: () => save(), town: () => town,
+  L: () => L, P: () => P, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto,
+  /* (29/11) une petite carte « objet ajouté » (accessoire acheté, cadeau) */
+  gift(e, title, sub) { const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' }); el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('i').textContent = e; el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub || ''; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); confetti(); },
   /* (29/11) une photo montrée par un habitant (la photo de Maya) : un polaroïd qu'on touche pour fermer */
   photoCard(cap) {
     const el = $('photoCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'photoCard' });
-    el.innerHTML = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`; el.querySelector('p').textContent = cap || '';
-    el.classList.add('show'); el.onclick = () => el.classList.remove('show'); clearTimeout(el.h); el.h = setTimeout(() => el.classList.remove('show'), 7000);
+    /* (29/11) une vraie photo prise dans la ville (Pemberton et le ciré jaune devant le café), entourée au feutre par Maya,
+       puis on zoome sur le ciré jaune ; dessin de secours si la prise de vue échoue */
+    const sh = town && town.stagePhoto ? town.stagePhoto() : null;
+    if (sh) {
+      const X = Math.max(.12, Math.min(.88, sh.x)) * 100, Y = Math.max(.15, Math.min(.85, sh.y)) * 100;
+      el.innerHTML = `<div class="pol"><div class="shot"><div class="zw" style="transform-origin:${X}% ${Y}%"><img alt=""><span class="ring" style="left:${X}%;top:${Y}%"></span><span class="note" style="left:${X}%;top:${Y}%">?!</span></div></div><p></p></div>`;
+      el.querySelector('img').src = sh.url;
+    } else el.innerHTML = PHOTO_SVG;
+    el.querySelector('p').textContent = cap || '';
+    el.classList.remove('zoom'); el.classList.add('show'); el.onclick = () => el.classList.remove('show', 'zoom');
+    clearTimeout(el.z); el.z = setTimeout(() => el.classList.add('zoom'), 1600);
+    clearTimeout(el.h); el.h = setTimeout(() => el.classList.remove('show', 'zoom'), 9000);
   },
   /* une seule réplique, sans ouvrir de discussion (habitant déjà vu dans l'histoire) */
   line(who, en, tr, pitch) { if (town && town.wave) town.wave(who); say(en, { who, pitch: pitch || 1 }); toast('« ' + en + ' »' + (tr ? ' — ' + tr : '')); },

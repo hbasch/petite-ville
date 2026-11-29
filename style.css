@@ -7,7 +7,7 @@
  --night:#1d2142;--night2:#272b58;--night3:#33376a;--lav:#c9c6e6;--lav2:#a9a5cc;
  --paper:#fff8ee;--paper2:#f6ecdc;--paper3:#eadcc8;--ink:#2a2233;--muted:#6d6478;
  --honey:#ffb547;--honeyD:#d98f2a;--coral:#ff7d6b;--coralD:#d65e4e;--flame:#ffb05a;--okBg:#e3f6e8;--ok:#1f6b3a;
- --nav:68px;--disp:'Baloo 2',Nunito,system-ui,sans-serif}
+ --nav:52px;--disp:'Baloo 2',Nunito,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--night);font:16px/1.5 Nunito,system-ui,sans-serif;color:#f3efff;-webkit-tap-highlight-color:transparent}
 button{font-family:inherit}
@@ -204,12 +204,12 @@ body.micel .micBig.on{animation:none;transition:box-shadow .08s linear;box-shado
 .msg.ok{background:var(--okBg);color:var(--ok)}
 
 /* ---------- barre de navigation ---------- */
-#nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,100%);height:var(--nav);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(22,25,52,.96);border-radius:22px 22px 0 0;backdrop-filter:blur(10px);padding:0 6px;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
-#nav button{border:0;background:none;color:var(--lav2);font:800 12px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative}
-#nav button svg{width:24px;height:24px}
+#nav{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:0;width:min(420px,100%);height:var(--nav);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(22,25,52,.96);border-radius:22px 22px 0 0;backdrop-filter:blur(10px);padding:0 6px;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#nav button{border:0;background:none;color:var(--lav2);font:800 11px Nunito,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;position:relative}
+#nav button svg{width:20px;height:20px}
 #nav button.on{color:var(--honey)}
-#nav button.on::before{content:"";position:absolute;top:6px;width:40px;height:30px;border-radius:12px;background:rgba(255,181,71,.14)}
-#nav .badge{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font:800 11px Nunito,sans-serif;display:grid;place-items:center;padding:0 4px}
+#nav button.on::before{content:"";position:absolute;top:4px;width:36px;height:24px;border-radius:10px;background:rgba(255,181,71,.14)}
+#nav .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font:800 11px Nunito,sans-serif;display:grid;place-items:center;padding:0 4px}
 body.dlg-open #nav,body.dlg-open #hud{display:none}
 
 /* ---------- écrans plein cadre ---------- */
@@ -274,7 +274,7 @@ body.photo #hud,body.photo #nav,body.photo .sheet{display:none!important}
 .phPal button.on{border-color:#fff}
 
 /* ---------- v6 : téléphone d'abord (encoche, barre d'accueil, cibles tactiles) ---------- */
-:root{--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px);--nav:calc(68px + var(--safeB))}
+:root{--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px);--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px);--nav:calc(52px + var(--safeB))}
 #hud{top:calc(12px + var(--safeT));left:calc(12px + var(--safeL));right:calc(12px + var(--safeR))}
 #nav{padding:0 calc(6px + var(--safeR)) var(--safeB) calc(6px + var(--safeL))}
 #dlg{padding-bottom:calc(14px + var(--safeB))}
@@ -498,3 +498,45 @@ body.storyDlg #dlg [data-close="dlg"]{display:none}
 #catMenu.hidden{display:none}
 #catMenu button{border:3px solid #fff8ee;border-radius:99px;padding:8px 14px;background:#1d2142;color:#fff8ee;font:800 16px Nunito,sans-serif;box-shadow:0 4px 0 #0e1130,0 8px 16px rgba(20,16,40,.35);cursor:pointer}
 body.dlg-open #catMenu,body.photo #catMenu{display:none}
+/* (29/11) carnet : la quête « à côté » (carte postale) sur une deuxième ligne */
+#carnet{flex-wrap:wrap}
+#carnetSide{order:3;flex-basis:100%;font:800 12px/1.3 Nunito,sans-serif;color:#9a3a2a;background:rgba(255,255,255,.55);border-radius:10px;padding:4px 8px}
+#carnetSide.hidden{display:none}
+/* (29/11) boutique de souvenirs */
+#stCard .shopBox{gap:8px}
+.shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 6px}
+.shopIt{border:2px solid #ecd9b4;background:#fffdf6;border-radius:16px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:#4a3a2a;font-family:Nunito,sans-serif}
+.shopIt i{font-style:normal;font-size:28px;line-height:1.1}
+.shopIt b{font:800 13px/1.15 Nunito,sans-serif;text-align:center}
+.shopIt small{font:600 11px/1.15 Nunito,sans-serif;color:#8a7258;text-align:center}
+.shopIt em{font:800 13px Nunito,sans-serif;font-style:normal;color:#16806f;margin-top:2px}
+.shopIt.mine{border-color:#9bd3c4;background:#f1fbf7}
+.shopIt.on{border-color:#16806f;box-shadow:0 0 0 2px rgba(22,128,111,.25)}
+@media (max-width:360px){.shopGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* (29/11) écrire la carte postale */
+#postcardW{position:fixed;inset:0;z-index:41;display:none;align-items:center;justify-content:center;background:rgba(29,33,66,.6);padding:12px;overflow:auto}
+#postcardW.show{display:flex}
+.pcBox{width:min(520px,100%);background:#fff8e6;color:#4a3a2a;border-radius:24px;padding:18px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 24px);overflow:auto}
+.pcBox h2{margin:0;font:800 22px "Baloo 2",Nunito,sans-serif;color:#6e4512}
+.pcSub{margin:0;font:600 13px Nunito,sans-serif;color:#7a6248}
+.pcCard{display:grid;grid-template-columns:1fr 1.25fr;gap:0;background:#fffefa;border-radius:6px;box-shadow:0 4px 14px rgba(60,40,20,.25);overflow:hidden;transform:rotate(-1deg)}
+.pcFront{background:#ddd;min-height:120px}
+.pcFront img{width:100%;height:100%;object-fit:cover;display:block}
+.pcBack{display:grid;grid-template-columns:1.4fr 1fr;gap:6px;padding:8px;border-left:1px dashed #d8c8a8}
+.pcMsg{font:600 12px/1.35 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2a3a6a}
+.pcAddr{border-left:1px solid #e8dcc4;padding-left:6px;font:700 10.5px/1.5 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2a3a6a;display:flex;flex-direction:column;justify-content:flex-end}
+.pcStamp{align-self:flex-end;margin-bottom:auto;width:30px;height:36px;border:2px dashed #c8322f;color:#c8322f;display:grid;place-items:center;font-size:16px;border-radius:3px}
+.pcRows{display:flex;flex-direction:column;gap:6px}
+.pcRow{display:flex;gap:6px;flex-wrap:wrap}
+.pcOpt{flex:1 1 30%;min-width:120px;border:2px solid #ecd9b4;background:#fffdf6;border-radius:12px;padding:6px 8px;text-align:left;cursor:pointer;color:#4a3a2a}
+.pcOpt b{display:block;font:800 13px Nunito,sans-serif}
+.pcOpt small{display:block;font:600 11px Nunito,sans-serif;color:#8a7258}
+.pcOpt.on{border-color:#16806f;background:#f1fbf7}
+/* (29/11) la photo de Maya : vraie prise de vue, cercle au feutre, zoom sur le ciré jaune */
+#photoCard .shot{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:4/3;background:#222}
+#photoCard .zw{position:absolute;inset:0;transition:transform 1.3s cubic-bezier(.3,.7,.2,1)}
+#photoCard .zw img{width:100%;height:100%;object-fit:cover;display:block}
+#photoCard .ring{position:absolute;width:24%;aspect-ratio:1/1.35;transform:translate(-50%,-50%) rotate(-8deg);border:3px solid #e8352a;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.4);opacity:0;transition:opacity .4s .3s}
+#photoCard .note{position:absolute;transform:translate(70%,-160%) rotate(10deg);font:800 22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#e8352a;text-shadow:0 1px 0 #fff;opacity:0;transition:opacity .4s .5s}
+#photoCard.show .ring,#photoCard.show .note{opacity:1}
+#photoCard.zoom .zw{transform:scale(2.1)}

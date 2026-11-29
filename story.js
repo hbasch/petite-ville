@@ -17,8 +17,8 @@
     cap.innerHTML = '<p id="stCapTxt"></p><button type="button" id="stCapGo">Continuer ›</button>';
     document.body.appendChild(cap);
     const nb = document.createElement('button'); nb.type = 'button'; nb.id = 'carnet'; nb.className = 'hidden';
-    nb.innerHTML = '<b>Carnet</b><span id="carnetTxt"></span><i id="carnetCoins"></i>';
-    nb.onclick = () => { if (st() && st().obj) caption(st().obj); };
+    nb.innerHTML = '<b>Carnet</b><span id="carnetTxt"></span><small id="carnetSide" class="hidden"></small><i id="carnetCoins"></i>';
+    nb.onclick = e => { if (e.target.id === 'carnetSide') { sideTap(); return; } if (st() && st().obj) caption(st().obj); };
     document.body.appendChild(nb);
     const card = document.createElement('div'); card.id = 'stCard'; card.className = 'hidden';
     document.body.appendChild(card);
@@ -30,8 +30,9 @@
   }
   function carnet() {
     ui(); const s = st();
-    if (!s || s.off || !s.obj || s.step === 'done') { $('carnet').classList.add('hidden'); return; }
+    if (!s || s.off || !s.obj || s.step === 'prologue') { $('carnet').classList.add('hidden'); return; }
     $('carnetTxt').textContent = s.obj;
+    const sl = sideLine(); $('carnetSide').textContent = sl || ''; $('carnetSide').classList.toggle('hidden', !sl);
     /* « Argent : £5 » : avec le seul « £5 », on ne comprenait pas ce que c'était (28/11) */
     $('carnetCoins').textContent = (S1().money || 'Argent') + ' : £' + (s.coins || 0) + (s.has && s.has.photo ? ' · 📷' : '');
     $('carnet').classList.remove('hidden');
@@ -206,6 +207,102 @@
     const R = S1().restart;
     card(R.title, all ? R.all : R.story, [[R.yes, () => { A().restart(all); }], [R.no, () => {}, 'btn ghost']]);
   }
+  /* ---------- à côté de l'histoire (29/11) : l'argent sert enfin, et la carte postale pour maman ----------
+     Gagner : pièces par terre (3 par jour), deux livres par client servi chez Tom, le billet de maman.
+     Dépenser : la boutique de souvenirs (accessoires portés tout de suite), la carte postale et son timbre. */
+  const SD = () => S1().side;
+  const money = () => (st() || {}).coins || 0;
+  function addMoney(n) { const s = st(); if (!s || s.off) return; s.coins = Math.max(0, (s.coins || 0) + n); A().save(); carnet(); }
+  const unlocked = () => { const s = st(); return !!(s && !s.off && s.has && s.has.paid); };
+  const pounds = n => (SD().numbers[n] || n) + ' ' + SD().pound[n === 1 ? 0 : 1];
+  /* ce que le joueur porte : s.items (achetés), s.wear (place → objet) */
+  function applyLook(re) {
+    const s = st(); if (!window.PVClay) return;
+    const base = PVClay.baseLook || (PVClay.baseLook = Object.assign({}, PVClay.playerLook)), lk = Object.assign({}, base);
+    const wear = (s && !s.off && s.wear) || {};
+    Object.keys(wear).forEach(slot => { const it = SD().items.find(x => x.id === wear[slot]); if (it) Object.assign(lk, it.look); });
+    lk.rose = PVClay.playerLook.rose; PVClay.playerLook = lk;
+    const T = town(); if (re && T && T.rewear) T.rewear();
+  }
+  function shop() {
+    const s = st(), D = SD(), c = $('stCard'); ui(); c.innerHTML = '';
+    const box = document.createElement('div'); box.className = 'stBox shopBox';
+    const h = document.createElement('h2'); h.textContent = D.shop.title;
+    const p = document.createElement('p'); p.textContent = D.shop.sub.replace('{c}', money());
+    const grid = document.createElement('div'); grid.className = 'shopGrid';
+    s.items = s.items || {}; s.wear = s.wear || {};
+    D.items.forEach(it => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'shopIt' + (s.items[it.id] ? ' mine' : '') + (s.wear[it.slot] === it.id ? ' on' : '');
+      b.innerHTML = '<i></i><b></b><small></small><em></em>';
+      b.querySelector('i').textContent = it.e; b.querySelector('b').textContent = it.en.replace(/^an? /, ''); b.querySelector('small').textContent = it.fr;
+      b.querySelector('em').textContent = s.items[it.id] ? (s.wear[it.slot] === it.id ? D.shop.mine : D.shop.off) : '£' + it.price;
+      b.onclick = () => {
+        if (s.items[it.id]) { if (s.wear[it.slot] === it.id) { delete s.wear[it.slot]; A().line('me', D.offLine[0], D.shop.removed); } else { s.wear[it.slot] = it.id; A().line('me', D.wearLine[0], D.shop.on); } A().save(); applyLook(true); shop(); return; }
+        if (money() < it.price) { c.classList.add('hidden'); caption(D.noMoney.replace('{p}', it.price).replace('{c}', money())); return; }
+        c.classList.add('hidden'); buy(it);
+      };
+      grid.appendChild(b);
+    });
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ghost'; x.textContent = D.shop.close; x.onclick = () => c.classList.add('hidden');
+    box.append(h, p, grid, x); c.appendChild(box); c.classList.remove('hidden');
+  }
+  /* acheter = une vraie petite conversation : demander le prix, le prendre (ou le trouver trop cher), payer (textes dans story-data, side.buy) */
+  function buy(it) {
+    const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '' };
+    const fillV = x => typeof x === 'string' ? x.replace(/\{(it|en|the|w|W|fr|ce|n|s)\}/g, (m, k) => V[k]) : Array.isArray(x) ? x.map(fillV) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fillV(v)])) : x;
+    after = () => {
+      const s = st(); if (!s.has || !s.has.buy) return; delete s.has.buy;
+      s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id; s.coins = Math.max(0, (s.coins || 0) - n);
+      A().save(); carnet(); applyLook(true); if (A().gift) A().gift(it.e, it.fr[0].toUpperCase() + it.fr.slice(1), SD().shop.got); A().reward(10);
+    };
+    A().openStory('shop', S1().who.shop, prep(fillV(SD().buy)), S1().pitch.shop);
+  }
+  /* la carte postale : où en est-on ? */
+  function cardStep() {
+    const s = st(); if (!s || s.off || !s.has || !s.has.call) return null;
+    const h = s.has;
+    if (h.mailGot) return null;
+    if (h.cardSent) return s.sentDay && s.sentDay !== A().today() ? 'mail' : null;
+    if (h.cardWritten) return 'box'; if (h.cardBought) return 'write';
+    return A().cardPhoto() ? 'post' : 'photo';
+  }
+  function sideLine() { const k = cardStep(); return k ? SD().card.steps[k] : ''; }
+  function sideTap() { const k = cardStep(), C = SD().card; if (k === 'write') writeCard(); else if (k) caption(k === 'photo' ? C.noPhoto : C.steps[k]); }
+  function postOffice() {
+    const k = cardStep(), C = SD().card;
+    if (k === 'photo') { caption(C.noPhoto); return true; }
+    if (k === 'post') { if (money() < 2) { caption(SD().noMoney.replace('{p}', 2).replace('{c}', money())); return true; }
+      talk('clerk', 'postCard', () => { if (has('cardBought')) { addMoney(-2); writeCard(); } }); return true; }
+    if (k === 'write') { writeCard(); return true; }
+    if (k === 'box') { caption(C.steps.box); return true; }
+    if (k === 'mail') { talk('clerk', 'postMail', () => { if (has('mailGot')) caption(C.reply, () => { addMoney(5); A().reward(20); }); }); return true; }
+    return false;
+  }
+  /* écrire la carte : une phrase par ligne, en anglais ; on entend chaque phrase en la touchant */
+  function writeCard() {
+    const C = SD().card, s = st(); ui();
+    const el = $('postcardW') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'postcardW' });
+    const pick = (s.cardText && s.cardText.length === 3) ? s.cardText.slice() : [0, 0, 0];
+    const name = (A().P().pseudo || 'Alex').replace(/[^A-Za-zÀ-ÿ\- ]/g, '').trim() || 'Alex';
+    el.innerHTML = `<div class="pcBox"><h2></h2><p class="pcSub"></p><div class="pcCard"><div class="pcFront"><img alt=""></div><div class="pcBack"><div class="pcMsg"></div><div class="pcAddr"><span class="pcStamp">✉</span></div></div></div><div class="pcRows"></div><button type="button" class="btn pcOk"></button></div>`;
+    el.querySelector('h2').textContent = C.writeTitle; el.querySelector('.pcSub').textContent = C.writeSub; el.querySelector('.pcOk').textContent = C.writeOk;
+    el.querySelector('img').src = A().cardPhoto() || '';
+    const addr = el.querySelector('.pcAddr'); C.address.forEach(l => { const d = document.createElement('div'); d.textContent = l; addr.appendChild(d); });
+    const msg = el.querySelector('.pcMsg'), rows = el.querySelector('.pcRows');
+    const draw = () => { msg.innerHTML = ''; [C.dear].concat(C.rows.map((r, i) => r[pick[i]][0])).concat([C.love, name]).forEach(l => { const d = document.createElement('div'); d.textContent = l; msg.appendChild(d); }); };
+    C.rows.forEach((r, i) => { const row = document.createElement('div'); row.className = 'pcRow';
+      r.forEach((o, j) => { if (o[2] && !has(o[2])) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'pcOpt' + (pick[i] === j ? ' on' : ''); b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = o[0]; b.querySelector('small').textContent = o[1];
+        b.onclick = () => { pick[i] = j; row.querySelectorAll('.pcOpt').forEach(x => x.classList.remove('on')); b.classList.add('on'); draw(); A().line('me', o[0], o[1]); }; row.appendChild(b); });
+      rows.appendChild(row); });
+    draw();
+    el.querySelector('.pcOk').onclick = () => { s.cardText = pick; el.classList.remove('show'); flag('cardWritten'); A().reward(15); caption(C.steps.box); A().refreshMarkers(); };
+    el.classList.add('show');
+  }
+  function postIt() {
+    const C = SD().card; A().line('me', C.postedLine[0], C.postedLine[1]);
+    const s = st(); s.sentDay = A().today(); flag('cardSent'); A().reward(30);
+    setTimeout(() => caption(C.posted), 1600); A().refreshMarkers();
+  }
   /* ---------- branchements : le jeu demande à l'histoire si elle veut prendre la main ---------- */
   window.PVStory = {
     /* au lancement de la ville : true si l'histoire s'en occupe (carte de départ ou reprise) */
@@ -221,11 +318,19 @@
       if (s.step === 'lie' && T) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'c2intro' && T) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'done' && (s.ch || 1) < 2) setTimeout(() => { const t = st(); if (t && t.step === 'done' && (t.ch || 1) < 2 && !busy) startCh2(); }, 4000);
+      setTimeout(() => { if (!busy && $('stCard').classList.contains('hidden') && $('stCap').classList.contains('hidden') && !document.body.classList.contains('dlg-open')) PVStory.remind(); }, 9000);
       carnet(); return s.step !== 'done';
     },
     active: () => { const s = st(); return !!(s && !s.off && s.step !== 'done'); },
     busy: () => busy,
-    choose, has, marks, restart,
+    choose, has, marks, restart, applyLook,
+    /* (29/11) l'argent et la carte postale */
+    coin() { if (!unlocked()) return false; addMoney(1); const l = SD().coin; A().line('me', l[0], l[1] + ' (+£1)'); return true; },
+    wage() { if (!unlocked()) return false; addMoney(2); const l = SD().wage; A().line('tom', l[0], l[1] + ' (+£2)', S1().pitch.tom); return true; },
+    wantsPhoto() { return cardStep() === 'photo'; },
+    photoTaken() { if (cardStep() === 'post') { const C = SD().card; setTimeout(() => caption(C.steps.post), 600); carnet(); A().refreshMarkers(); } },
+    shopMarks() { const k = cardStep(); return k === 'post' || k === 'mail' ? ['post'] : k === 'box' ? ['postbox'] : []; },
+    remind() { const s = st(); if (!s || s.off || busy || !s.has || !s.has.call || s.has.cardAsk || s.has.cardSent) return false; flag('cardAsk'); caption(SD().card.remind); return true; },
     /* fin d'un dialogue de l'histoire */
     dlgEnd() { const f = after; after = null; if (f) setTimeout(f, 250); },
     /* toucher un habitant : true si l'histoire répond à sa place */
@@ -249,9 +354,12 @@
     bakerTalk() { return bakerTalk(); },
     obj(id) {
       const s = st(); if (!s || s.off || busy) return false;
+      if (id === 'bookshop' && unlocked()) { shop(); return true; }
+      if (id === 'post' && cardStep()) return postOffice();
+      if (id === 'postbox' && cardStep() === 'box') { postIt(); return true; }
       if (s.step === 'errands' && id === 'pharmacy' && !s.has.brush) return this.npc('okafor');
       if (s.step === 'errands' && id === 'townhall' && !s.has.police) return this.npc('jones');
-      if (s.step === 'phone' && id === 'phonebox') { talk('operator', 'operator', () => caption(S1().cap.mum, () => { set('step', 'clue'); objective('clue'); })); return true; }
+      if (s.step === 'phone' && id === 'phonebox') { talk('operator', 'operator', () => caption(S1().cap.mum, () => { flag('cardAsk'); set('step', 'clue'); objective('clue'); })); return true; }
       return false;
     },
     /* entrer dans un lieu */
