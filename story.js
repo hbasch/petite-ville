@@ -35,6 +35,7 @@
   }
   function carnet() {
     ui(); const s = st();
+    document.body.classList.toggle('story-on', !!(s && !s.off && s.step !== 'prologue'));
     if (!s || s.off || !s.obj || s.step === 'prologue') { $('carnet').classList.add('hidden'); return; }
     $('carnetTxt').textContent = s.obj;
     const sl = sideLine(); $('carnetSide').textContent = sl || ''; $('carnetSide').classList.toggle('hidden', !sl); $('carnetMail').classList.toggle('hidden', !sl);
@@ -268,7 +269,7 @@
       s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id;
       A().save(); carnet(); applyLook(true); if (A().gift) A().gift(it.e, Fr, SD().shop.got, 'buy'); A().reward(10);
     };
-    A().openStory('shop', S1().who.shop, prep(fillV(SD().buy)), S1().pitch.shop);
+    A().openStory('fiona', S1().who.fiona, prep(fillV(SD().buy)), S1().pitch.fiona);
   }
   /* la carte postale : où en est-on ? */
   function cardStep() {
@@ -285,10 +286,10 @@
     const k = cardStep(), C = SD().card;
     if (k === 'photo') { caption(C.noPhoto); return true; }
     if (k === 'post') { if (money() < 2) { caption(SD().noMoney.replace('{p}', 2).replace('{c}', money())); return true; }
-      talk('clerk', 'postCard', () => { if (has('cardBought')) { addMoney(-2); writeCard(); } }); return true; }
+      talk('brodie', 'postCard', () => { if (has('cardBought')) { addMoney(-2); writeCard(); } }); return true; }
     if (k === 'write') { writeCard(); return true; }
     if (k === 'box') { caption(C.steps.box); return true; }
-    if (k === 'mail') { talk('clerk', 'postMail', () => { if (has('mailGot')) caption(C.reply, () => { addMoney(5); A().reward(20); }); }); return true; }
+    if (k === 'mail') { talk('brodie', 'postMail', () => { if (has('mailGot')) caption(C.reply, () => { addMoney(5); A().reward(20); }); }); return true; }
     return false;
   }
   /* écrire la carte : une phrase par ligne, en anglais ; on entend chaque phrase en la touchant */
@@ -342,6 +343,9 @@
     active: () => { const s = st(); return !!(s && !s.off && s.step !== 'done'); },
     busy: () => busy,
     choose, has, marks, restart, applyLook,
+    /* (29/11) l'armoire, pour le sac « Mes affaires » */
+    wardrobe() { const s = st(); if (!s || !s.items) return []; s.wear = s.wear || {}; return SD().items.filter(it => !it.food && s.items[it.id]).map(it => ({ id: it.id, e: it.e, name: it.fr[0].toUpperCase() + it.fr.slice(1), on: s.wear[it.slot] === it.id })); },
+    toggleWear(id) { const s = st(), it = SD().items.find(x => x.id === id); if (!s || !it) return; s.wear = s.wear || {}; if (s.wear[it.slot] === id) delete s.wear[it.slot]; else s.wear[it.slot] = id; A().save(); applyLook(true); },
     /* (29/11) l'argent et la carte postale */
     coin() { if (!unlocked()) return false; addMoney(1); const l = SD().coin; A().line('me', l[0], l[1] + ' (+£1)'); return true; },
     wage() { if (!unlocked()) return false; addMoney(2); const l = SD().wage; A().line('tom', l[0], l[1] + ' (+£2)', S1().pitch.tom); return true; },
@@ -354,6 +358,9 @@
     /* toucher un habitant : true si l'histoire répond à sa place */
     npc(id) {
       const s = st(); if (!s || s.off || busy) return false;
+      /* (29/11) Mrs Brodie devant la poste, Fiona devant la boutique de souvenirs */
+      if (id === 'brodie') { if (cardStep() && postOffice()) return true; A().line('brodie', SD().brodie[0], SD().brodie[1], S1().pitch.brodie); return true; }
+      if (id === 'fiona') { if (unlocked()) { shop(); return true; } A().line('fiona', SD().fiona[0], SD().fiona[1], S1().pitch.fiona); return true; }
       if (s.step === 'errands' && id === 'okafor' && !s.has.brush) { talk('okafor', 'okafor', () => { if (!has('brush') && !has('coins2')) caption(S1().cap.noMoney); errands(); }); return true; }
       if (s.step === 'errands' && id === 'jones' && !s.has.police) { talk('jones', 'jones', errands); return true; }
       if (s.step === 'clue' && id === 'maya') { talk('maya', 'maya', () => { if (has('photo')) { set('step', 'lie'); objective('lie'); town().actor('pemberton', { show: true, home: true }); } }); return true; }

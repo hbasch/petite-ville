@@ -11,7 +11,7 @@
 <meta name="description" content="Apprends l'anglais ou le polonais en parlant aux habitants d'une petite ville en 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -84,6 +84,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <button type="button" class="pill timePill" id="timeBtn" aria-label="Heure" aria-expanded="false"><svg><use href="#i-sun" id="timeIco"/></svg><span id="timeTxt">12:00</span></button>
  <button type="button" class="pill photoPill" id="photoBtn" aria-label="Photo"><svg><use href="#i-cam"/></svg><span class="txt" data-i="photo"></span></button>
  <button type="button" class="pill placePill" id="placeBtn"><span id="placeName"></span><svg><use href="#i-down"/></svg></button>
+ <button type="button" class="pill bagPill" id="bagBtn" aria-label="Mes affaires">🎒</button>
 </div>
 
 <!-- ===== feuilles ===== -->
@@ -121,6 +122,13 @@ if (/[?&]debug\b/.test(location.search)) {
  <div class="progRow"><span data-i="found"></span><b id="fc">0</b></div>
  <div class="bar"><i id="fb"></i></div>
  <div class="progRow hidden" id="collRow"><span id="collName"></span><b id="collN"></b></div>
+</section>
+
+<section id="bagSheet" class="sheet hidden">
+ <div class="handle"></div>
+ <button class="x" type="button" data-close="bagSheet" aria-label="Fermer">×</button>
+ <h2 data-i="bagTitle"></h2>
+ <div id="bagIn"></div>
 </section>
 
 <section id="mapSheet" class="sheet hidden">
@@ -162,6 +170,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <b data-i="helpTitle"></b>
  <ul><li data-i="helpTap"></li><li data-i="helpDrag"></li><li data-i="helpKeys"></li><li data-i="helpTalk"></li><li data-i="helpZoom"></li></ul>
  <div class="helpBtns"><button class="btn sm" id="helpOk" type="button" data-i="helpOk"></button><button class="btn sm ghost" id="bugBtn" type="button" data-i="bugBtn"></button></div>
+ <div class="helpBtns"><button class="btn sm ghost" id="musicTgl" type="button"></button><button class="btn sm ghost" id="sfxTgl" type="button"></button></div>
  <div class="helpBtns"><button class="btn sm ghost" id="restartStory" type="button" data-i="restartStory"></button><button class="btn sm ghost" id="restartAll" type="button" data-i="restartAll"></button></div>
 </div>
 <div id="timePop" class="hidden" role="dialog" aria-label="Heure">
@@ -307,12 +316,12 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="config.js?v=10"></script>
 <script src="data.js?v=33"></script>
-<script src="story-data.js?v=8"></script>
-<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=2"></script>
+<script src="story-data.js?v=9"></script>
+<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=3"></script>
 <script src="clay.js?v=21"></script>
 <script src="scene.js?v=28"></script>
-<script src="town.js?v=77"></script>
-<script src="story.js?v=10"></script>
-<script src="app.js?v=52"></script>
+<script src="town.js?v=78"></script>
+<script src="story.js?v=11"></script>
+<script src="app.js?v=53"></script>
 </body>
 </html>

@@ -979,9 +979,12 @@ const STORY_ACTORS = {
   thief: [{ skin: SK[1], hair: '#2a1a12', style: 'cap', hat: '#f2c200', outfit: 'hoodie', shirt: '#f2c200', pants: '#2f3a5a', shoes: '#2a2a30' }, G, 13.5],
   jones: [{ skin: SK[1], hair: '#3a2418', style: 'cap', hat: '#1d2a4a', shirt: '#1d2a4a', pants: '#1d2a4a', shoes: '#111118' }, angOf('townhall') + .22, 8.4],
   okafor: [{ skin: SK[3], hair: '#1a1a22', style: 'short', shirt: '#ffffff', apron: '#e8f2ee', pants: '#3a4a5a', shoes: '#2a2a30' }, angOf('pharmacy') - .05, 8.4],
-  pemberton: [{ skin: SK[0], hair: '#9a9a9a', style: 'flatcap', hat: '#3a3a44', mustache: true, shirt: '#5a5a6a', outfit: 'cardigan', pants: '#3a3a44', shoes: '#1a1a20' }, angOf('cafe') + .1, 8.4]
+  pemberton: [{ skin: SK[0], hair: '#9a9a9a', style: 'flatcap', hat: '#3a3a44', mustache: true, shirt: '#5a5a6a', outfit: 'cardigan', pants: '#3a3a44', shoes: '#1a1a20' }, angOf('cafe') + .1, 8.4],
+  /* (29/11) les commerçants devant leur porte, en attendant les intérieurs : Mrs Brodie (la poste) et Fiona (les souvenirs) */
+  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf('post') + .06, 8.5],
+  fiona: [{ skin: SK[0], hair: '#e0b25a', style: 'short', lashes: true, shirt: '#b8322f', outfit: 'dress', pants: '#2a3a2a', shoes: '#3a2a22' }, angOf('bookshop') + .06, 8.5]
 };
-Object.keys(STORY_ACTORS).forEach(id => { const [lk, a, r] = STORY_ACTORS[id], [x, z] = spotAt(a, r); const o = person(id, lk, 'idle', x, z, a + Math.PI); o.story = true; o.home = [x, z, a + Math.PI]; o.grp.visible = false; });
+Object.keys(STORY_ACTORS).forEach(id => { const [lk, a, r] = STORY_ACTORS[id], [x, z] = spotAt(a, r); const o = person(id, lk, 'idle', x, z, a + Math.PI); o.story = true; o.home = [x, z, a + Math.PI]; o.grp.visible = id === 'brodie' || id === 'fiona'; });
 /* déplacement scénarisé (le voleur qui court, Tom qui arrive) : une liste de points, puis un rappel */
 function goStep(o, P, dt) {
   const G2 = o.go, g = o.grp.position, [tx, tz] = G2.pts[G2.i], dx = tx - g.x, dz = tz - g.z, L = Math.hypot(dx, dz);
@@ -1681,8 +1684,9 @@ canvas.addEventListener('pointercancel', e => { lift(e); down = null; });
 const joyEl = $('joy'); let joy = null;
 function joyMove(dx, dy) {
   if (locked || talking) return;
-  const L = Math.hypot(dx, dy), k = Math.min(1, L / 70), ux = L ? dx / L : 0, uy = L ? dy / L : 0; joy = { x: ux * k, y: uy * k }; target = null;
-  if (joyEl && down) { joyEl.style.left = down.x + 'px'; joyEl.style.top = down.y + 'px'; joyEl.classList.remove('hidden'); joyEl.firstElementChild.style.transform = 'translate(' + (ux * k * 34) + 'px,' + (uy * k * 34) + 'px)'; }
+  /* (29/11) plus on glisse loin, plus on va vite : marche jusqu'à 80 px, puis on court (jusqu'à 1,45 fois) vers 150 px */
+  const L = Math.hypot(dx, dy), k = L < 80 ? L / 80 : Math.min(1.45, 1 + (L - 80) / 155), ux = L ? dx / L : 0, uy = L ? dy / L : 0; joy = { x: ux * k, y: uy * k }; target = null;
+  if (joyEl && down) { joyEl.style.left = down.x + 'px'; joyEl.style.top = down.y + 'px'; joyEl.classList.remove('hidden'); joyEl.firstElementChild.style.transform = 'translate(' + (ux * Math.min(1, k) * 34) + 'px,' + (uy * Math.min(1, k) * 34) + 'px)'; }
 }
 function joyEnd() { joy = null; if (joyEl) joyEl.classList.add('hidden'); }
 canvas.addEventListener('pointerup', e => {
@@ -1792,7 +1796,7 @@ function groundPick(e) {
   for (let s = .5; s < 80; s += .2) { const x = o.x + d.x * s, y = o.y + d.y * s, z = o.z + d.z * s; if (y <= .02 - bendDrop(x, z)) return { x, z }; }
   return null;
 }
-canvas.addEventListener('wheel', e => { if (photo) return; e.preventDefault(); setZoom(zoomT * (1 + Math.max(-.2, Math.min(.2, e.deltaY * .0012)))); }, { passive: false });
+canvas.addEventListener('wheel', e => { if (photo) return; e.preventDefault(); const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); setZoom(zoomT * (1 + Math.max(-.2, Math.min(.2, dy * .0012)))); }, { passive: false });
 canvas.addEventListener('pointerleave', () => { tip.classList.add('hidden'); });
 
 /* ---------- mode photo : vue aérienne en maquette ---------- */
@@ -2205,7 +2209,7 @@ function loop() {
   if (joy) { wish.set(0, 0, 0).addScaledVector(right, joy.x).addScaledVector(fwd, -joy.y); }
   if (locked || talking) wish.set(0, 0, 0);
   const SPEED = 3.3; /* (29/11) 2,6 : trop lent */
-  if (wish.lengthSq() > 0) { target = null; pendingTalk = null; const wl = Math.min(1, wish.length()); wish.normalize().multiplyScalar(SPEED * (joy ? Math.max(.35, wl) : 1)); }
+  if (wish.lengthSq() > 0) { target = null; pendingTalk = null; const wl = Math.min(joy ? 1.45 : 1, wish.length()); wish.normalize().multiplyScalar(SPEED * (joy ? Math.max(.35, wl) : 1)); }
   else if (target) { const ddx = target.x - pos.x, ddz = target.z - pos.z, L = Math.hypot(ddx, ddz); if (L < .08) target = null; else { const sp = Math.min(SPEED, L * 2.2); wish.set(ddx / L * sp, 0, ddz / L * sp); } }
   vel.lerp(wish, 1 - Math.exp(-dt * (wish.lengthSq() > 0 ? 7 : 9)));
   const px = pos.x, pz = pos.z;

@@ -238,6 +238,38 @@ const PVSFX = window.PVSFX = (() => {
   return name => { if (!on() || !P[name]) return; try { primeAudio(); if (actx && actx.state === 'running') P[name](actx, actx.currentTime + .01); } catch (e) { /* */ } };
 })();
 document.addEventListener('pointerdown', () => { try { primeAudio(); } catch (e) { /* */ } }, { once: true, capture: true });
+/* (29/11) le zoom du navigateur (Ctrl + molette, pincement du pavé tactile) agrandissait la page et piégeait l'écran (Firefox) : on le bloque, la molette zoome la caméra */
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
+/* (29/11) musique : « Afternoon in the Village » en ville, « Two Chairs » pendant les discussions, en fondu.
+   Passe par le contexte audio (sur iPhone, le volume d'un <audio> ne se règle pas) ; se tait pendant que le micro écoute.
+   Coupée avec localStorage pv_music = '0' (réglage dans « Progrès »). */
+const PVMUS = window.PVMUS = (() => {
+  const on = () => { try { return localStorage.getItem('pv_music') !== '0'; } catch (e) { return true; } };
+  const TR = { town: { src: 'assets/musique/village.mp3', vol: .3 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .22 } };
+  let cur = null, ducked = false, ready = false;
+  function node(k) {
+    const t = TR[k]; if (t.el) return t; if (!actx) return null;
+    t.el = new Audio(t.src); t.el.loop = true; t.el.preload = 'auto';
+    try { t.g = actx.createGain(); t.g.gain.value = 0; actx.createMediaElementSource(t.el).connect(t.g); t.g.connect(actx.destination); } catch (e) { t.g = null; }
+    return t;
+  }
+  function apply() {
+    if (!ready) return;
+    Object.keys(TR).forEach(k => {
+      const t = node(k); if (!t) return; const want = on() && !document.hidden && k === cur && !ducked ? t.vol : 0;
+      if (t.g) t.g.gain.setTargetAtTime(want, actx.currentTime, want ? .6 : .35); else t.el.volume = want;
+      if (want && t.el.paused) t.el.play().catch(() => {});
+      clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.el.pause(); }, 1600);
+    });
+  }
+  const want = () => document.body.classList.contains('dlg-open') ? 'talk' : 'town';
+  function update() { const k = want(); if (k !== cur) { cur = k; apply(); } }
+  document.addEventListener('pointerdown', () => { primeAudio(); if (!actx) return; ready = true; cur = want(); const t = node('talk'); if (t && t.el) t.el.play().then(() => { if (cur !== 'talk') t.el.pause(); }).catch(() => {}); apply(); }, { once: true });
+  new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', apply);
+  return { duck(d) { ducked = !!d; apply(); }, set(v) { try { localStorage.setItem('pv_music', v ? '1' : '0'); } catch (e) { /* */ } apply(); }, on };
+})();
 /* le détecteur de silence a besoin d'un AudioContext, lancé pendant l'appui (sinon l'iPhone le laisse en pause) */
 function primeAudio() {
   try { if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); } if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
@@ -277,7 +309,7 @@ function listenEL(onInterim, onFinal, onError, onEnd, early, o) {
   let startT = 0, spoke = 0, floor = Infinity, peak = 0, reopened = false, mime = '';
   const hist = []; /* [temps, niveau] de chaque mesure */
   const lvl = v => document.body.style.setProperty('--miclvl', v.toFixed(2));
-  const cleanup = () => { clearInterval(tick); clearTimeout(hard); try { if (src) src.disconnect(); } catch (e) { /* */ } try { if (an) { if (an.port) an.port.onmessage = null; an.disconnect(); } } catch (e) { /* */ } src = an = null; lvl(0); };
+  const cleanup = () => { if (window.PVMUS) PVMUS.duck(false); clearInterval(tick); clearTimeout(hard); try { if (src) src.disconnect(); } catch (e) { /* */ } try { if (an) { if (an.port) an.port.onmessage = null; an.disconnect(); } } catch (e) { /* */ } src = an = null; lvl(0); };
   const endUp = () => { if (ended) return; ended = true; cleanup(); if (sess === me) sess = null; if (onEnd) onEnd(); };
   const fail = err => { if (done) return; done = true; cleanup(); try { if (mr && mr.state !== 'inactive') { mr.onstop = null; mr.stop(); } } catch (e) { /* */ } onError(err); endUp(); };
   const stopRec = why => { if (!mr || mr.state === 'inactive' || done) return; mlog('fin (' + why + (an ? ', crête ' + peak.toFixed(3) + ', fond ' + (floor === Infinity ? '?' : floor.toFixed(4)) : '') + ')'); clearInterval(tick); clearTimeout(hard); try { mr.stop(); } catch (e) { fail('audio-capture'); } };
@@ -380,7 +412,7 @@ function listenEL(onInterim, onFinal, onError, onEnd, early, o) {
       if (done || sess !== me) return;
       startMeter(useWk);
       hard = setTimeout(() => stopRec('12 s'), 12000);
-      try { mr.start(); } catch (e) { mlog('démarrage refusé ' + (e && e.name)); fail('audio-capture'); }
+      if (window.PVMUS) PVMUS.duck(true); try { mr.start(); } catch (e) { mlog('démarrage refusé ' + (e && e.name)); fail('audio-capture'); }
     };
     if (primeAudio.wk) Promise.race([primeAudio.wk, new Promise(r => setTimeout(() => r(false), 600))]).then(ok => begin(!!ok)); else begin(false);
   };
@@ -725,7 +757,8 @@ $('enter').onclick = () => { $('intro').classList.add('hidden'); if (place === '
 function setPlaceUI() {
   const inB = place === 'bakery';
   $('timeBtn').classList.toggle('hidden', inB); if (inB) timePop(false);
-  $('placeName').textContent = inB ? '← ' + U.backToSquare : '🗺️ ' + (U.mapTip || U.placeSquare); /* (29/11) on ne voyait pas que ce bouton ouvre la carte */
+  /* (29/11) on ne voyait pas que ce bouton ouvre la carte ; sur téléphone, l'icône seule (tout tient sur une ligne) */
+  $('placeName').innerHTML = ''; $('placeName').append(el('span', 'ic', inB ? '←' : '🗺️'), el('span', 'lbl', ' ' + (inB ? U.backToSquare : (U.mapTip || U.placeSquare)))); $('placeBtn').classList.toggle('mapMode', !inB);
   $('ct').classList.toggle('hidden', inB); $('c').classList.toggle('hidden', !inB);
   $('photoBtn').classList.toggle('hidden', inB); $('exitBtn').classList.toggle('hidden', !inB);
 }
@@ -762,10 +795,38 @@ $('phClose').onclick = () => { town.setPhoto(false); document.body.classList.rem
 /* aide aux commandes : s'affiche la première fois que la ville apparaît, puis avec le bouton « ? » */
 function helpShow(on) { $('ctrlHelp').classList.toggle('hidden', !on); if (!on) store.set('pv_help', '1'); }
 $('helpBtn').onclick = e => { e.stopPropagation(); helpShow($('ctrlHelp').classList.contains('hidden')); };
+setTimeout(() => { try { updToggles(); } catch (e) { /* */ } }, 0);
 $('helpOk').onclick = () => helpShow(false);
 $('restartStory').onclick = () => { helpShow(false); if (window.PVStory) PVStory.restart(false); };
 $('restartAll').onclick = () => { helpShow(false); if (window.PVStory) PVStory.restart(true); };
 /* rapport de bug : appareil, écran, carte graphique, dernières erreurs ; copié pour être collé dans la conversation */
+/* (29/11) le sac « Mes affaires » : argent, objets reçus, vêtements (à mettre ou enlever), ton chat ; en bas, l'aide et les réglages */
+function renderBag() {
+  const box = $('bagIn'); box.innerHTML = ''; const s = L.story && !L.story.off ? L.story : null, h = (s && s.has) || {};
+  const row = (ico, txt, sub, on) => { const r = el('div', 'bagRow'); r.append(el('i', null, ico), el('b', null, txt)); if (sub) r.appendChild(el('small', null, sub)); if (on) { r.classList.add('tap'); r.onclick = on; } return r; };
+  const sec = t => { const d = el('div', 'bagSec'); d.appendChild(el('h4', null, t)); box.appendChild(d); return d; };
+  if (s) sec(U.bagMoney).appendChild(row('👛', '£' + (s.coins || 0)));
+  const it = [];
+  if (P.items && P.items.rose) it.push(row('🌹', U.bagRose));
+  if (h.photo) it.push(row('📸', U.bagPhoto, '', () => { show(null); PVA.photoCard(U.bagPhoto); }));
+  if (h.key) it.push(row('🗝️', U.bagKey));
+  if (h.mailGot) it.push(row('💌', U.bagMail));
+  if (cardPhoto && !h.cardSent) it.push(row('🖼️', U.bagCard));
+  if (L.catFood) it.push(row('🥫', L.catFood + ' ' + U.bagFood));
+  const si = sec(U.bagItems); if (it.length) it.forEach(r => si.appendChild(r)); else si.appendChild(el('p', 'bagEmpty', U.bagEmpty));
+  const wr = window.PVStory && PVStory.wardrobe ? PVStory.wardrobe() : [];
+  if (wr.length) { const sw = sec(U.bagWear); sw.appendChild(el('p', 'bagEmpty', U.bagTapWear)); wr.forEach(w => { const r = row(w.e, w.name, w.on ? '✓' : '', () => { PVStory.toggleWear(w.id); renderBag(); }); if (w.on) r.classList.add('on'); sw.appendChild(r); }); }
+  const sc = sec(U.bagCat);
+  if (L.myCat) sc.appendChild(row('🐈', L.myCat.name, L.cats && L.cats[L.myCat.id] === today() ? U.bagFed : U.bagHungry)); else sc.appendChild(el('p', 'bagEmpty', U.bagNoCat));
+  const hb = el('button', 'btn sm ghost', U.bagHelp); hb.type = 'button'; hb.onclick = () => { show(null); helpShow(true); }; box.appendChild(hb);
+}
+$('bagBtn').onclick = () => { renderBag(); show('bagSheet'); };
+function updToggles() {
+  const m = PVMUS.on(), f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })();
+  $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
+}
+$('musicTgl').onclick = () => { PVMUS.set(!PVMUS.on()); updToggles(); };
+$('sfxTgl').onclick = () => { const f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })(); try { localStorage.setItem('pv_sfx', f ? '0' : '1'); } catch (e) { /* */ } updToggles(); if (!f) PVSFX('ok'); };
 $('bugBtn').onclick = () => {
   let gpu = '?'; try { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; try { const lc = g && g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e2) { /* */ } } catch (e) { /* */ }
   const lines = ['Rapport Chatterville ' + new Date().toISOString(), location.href, navigator.userAgent, 'écran ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio, 'GPU ' + gpu, 'lieu ' + place + ' · mode compatible ' + (window.PVClay && PVClay.SAFE ? 'oui' : 'non'), 'images/s ' + (window.PVFPS || '?') + ' · écran ' + screen.width + 'x' + screen.height, 'micro ' + (useEL() ? 'ElevenLabs (' + (recMime() || '?') + ')' : 'navigateur') + ' · reconnaissance du navigateur ' + (SR ? (window.SpeechRecognition ? 'oui' : 'webkit') : 'non') + (noMic() ? ' · mode sans micro' : ''), 'erreurs :'].concat((window.PVLOG || []).slice(-15), ['micro :'], MICLOG.slice(-40));
@@ -821,7 +882,7 @@ function showTab(t) {
 document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
 /* ---------- feuilles ---------- */
-const SHEETS = ['card', 'dlg', 'misSheet', 'mapSheet'];
+const SHEETS = ['card', 'dlg', 'misSheet', 'mapSheet', 'bagSheet'];
 function show(id) {
   /* (29/11) on ferme une discussion : l'habitant se tait aussi (avant, sa voix continuait) */
   if (id !== 'dlg' && !$('dlg').classList.contains('hidden')) shush();

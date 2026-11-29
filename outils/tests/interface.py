@@ -30,6 +30,11 @@ def run(b):
     time.sleep(1)
     logs.append('carnet : ' + json.dumps(box('#carnet')) + ' · photo : ' + json.dumps(box('#photoBtn')) + ' · lieu : ' + json.dumps(box('#placeBtn')))
     shot('1_ville')
+    logs.append('HUD visible : ' + json.dumps(pg.evaluate("[...document.querySelectorAll('#hud > *, #hud .hudRight > *')].filter(e=>e.offsetParent && getComputedStyle(e).display!=='none').map(e=>e.id||e.className)")))
+    pg.click('#bagBtn'); time.sleep(.6); logs.append('sac : ' + pg.inner_text('#bagIn').replace('\n',' | ')[:300]); shot('1b_sac'); pg.evaluate('show(null)'); time.sleep(.3)
+    logs.append('commerçantes : ' + json.dumps([p for p in pg.evaluate('PVDBG.ppl()') if p[0] in ('brodie', 'fiona')]))
+    pg.evaluate("PVT.openNpc('fiona')"); time.sleep(.8); logs.append('Fiona ouvre : ' + (pg.inner_text('#stCard h2') if pg.is_visible('#stCard') else '(rien)')); pg.evaluate("document.getElementById('stCard').classList.add('hidden')")
+    logs.append('musique : ' + json.dumps(pg.evaluate("(()=>{ try { return [PVMUS.on(), [...document.querySelectorAll('audio')].length] } catch(e) { return String(e) } })()")))
     pg.click('#carnet'); time.sleep(.5); logs.append('carnet déplié : ' + json.dumps(box('#carnet'))); shot('2_carnet_ouvert')
     pg.click('#carnet'); time.sleep(.3)
     # policier toujours là

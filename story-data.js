@@ -65,6 +65,9 @@ PV.STORY1 = {
      Toujours un besoin réel de voyageur : demander un prix, payer, envoyer du courrier, épeler son nom. */
   side: {
     coin: ['One pound!', 'Une livre !'],
+    /* (29/11) les commerçantes devant leur porte (en attendant les intérieurs) */
+    brodie: ['Hello, love! Stamps, letters, parcels: I’m here all day.', 'Bonjour ! Timbres, lettres, colis : je suis là toute la journée.'],
+    fiona: ['Hiya! Scarves, caps, cat food… Come and have a look!', 'Bonjour ! Écharpes, casquettes, pâtée pour chat… Venez voir !'],
     wage: ["Good job! Here's two pounds.", 'Bon travail ! Voici deux livres.'],
     noMoney: "Tu n'as pas assez d'argent (il te faut £{p}, tu as £{c}). Ramasse les pièces qui brillent par terre, ou sers des clients à la boulangerie de Tom : deux livres par client.",
     /* acheter un accessoire : {it} = scarf, {en} = a tartan scarf, {the} = the tartan scarf, {w} = four pounds, {W} = Four pounds,
@@ -120,8 +123,8 @@ PV.STORY1 = {
   },
   skip: 'Passer le test',
   level: { title: 'Ton niveau estimé : {c}', A0: 'Grand débutant : l’histoire commence en version débutant, avec l’aide en français.', A1: 'Tu connais les bases : l’histoire commence en version débutant.', A2: 'Tu te débrouilles : l’histoire passe en version confirmée.', B1: 'Tu parles déjà bien : version confirmée (B1 ou plus). Tu pourras couper l’aide en français.', note: 'Pour changer de version, recommence l’histoire depuis l’aide « ? ».' },
-  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", shop: 'Fiona · la vendeuse de souvenirs au kilt', clerk: 'Mrs Brodie · la postière à lunettes', maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
-  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, maya: 1.15, pemberton: .82 },
+  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", shop: 'Fiona · la vendeuse de souvenirs en robe rouge', clerk: 'Mrs Brodie · la postière au gilet rouge', fiona: 'Fiona · la vendeuse de souvenirs en robe rouge', brodie: 'Mrs Brodie · la postière au gilet rouge', maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
+  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, fiona: 1.12, brodie: 1.0, maya: 1.15, pemberton: .82 },
   /* allure des clients de la boulangerie */
   looks: {
     jack: { skin: '#eec2a2', hair: '#c2752e', style: 'short', shirt: '#4b8fd8', pants: '#2f3a5a', shoes: '#f4efe6', scale: .78 },
