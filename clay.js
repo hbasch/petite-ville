@@ -718,9 +718,19 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
       const ball = mk(sph(.17, 16), C(lk.balloon, { roughness: .25, bumpScale: 0, emissive: lk.balloon, emissiveIntensity: .12 }), 0, 1.53, 0, bl); ball.scale.set(1, 1.15, 1);
       mk(G_('knot', () => cyl(.02, .035, .04, 8)), C(lk.balloon, { bumpScale: 0 }), 0, 1.35, 0, bl);
     }
+    if (lk.rose) addRose({ P });
     DET = pDET;
     return { g, P };
   }
-  PVClay.char = makeChar;
+  /* (29/11) la rose offerte par Rosa, portée à la boutonnière (côté gauche du torse) ; s'ajoute aussi à un personnage déjà fait */
+  function addRose(c) {
+    if (!c || !c.P || c.P.rose) return;
+    const y = .25, r = new THREE.Group(); r.position.set(.1, y, torsoR(y) * .8 + .015); c.P.body.add(r); c.P.rose = r;
+    const red = C('#d8323f', { roughness: .45 }), dk = C('#a51f2c', { roughness: .5 }), lf = C('#4f8a3c', { roughness: .6 });
+    mk(sph(.042, 12), red, 0, 0, 0, r).scale.set(1, .85, .8);
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; mk(sph(.026, 8), k % 2 ? dk : red, Math.cos(a) * .032, Math.sin(a) * .028, -.006, r).scale.set(1, 1, .6); }
+    mk(sph(.03, 8), lf, -.035, -.045, -.01, r).scale.set(1.2, .5, .35); mk(sph(.03, 8), lf, .035, -.05, -.01, r).scale.set(1.2, .5, .35);
+  }
+  PVClay.char = makeChar; PVClay.addRose = addRose;
   PVClay.shade = shade;
 })();

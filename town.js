@@ -407,7 +407,7 @@ function building(sp, ang, rad) {
   if (sp.hall) {
     mk(rbox(2.5, 2.5, .26, .3, 4), C(shade(sp.color, -.12)), 0, 1.25, d / 2, g);
     mk(rbox(2.0, 2.2, .16, .28, 4), C('#5a3a2a'), 0, 1.1, d / 2 + .08, g);
-    mk(rbox(1.6, .9, .1, .2, 3), shopGlass, 0, 1.9, d / 2 + .12, g);
+    mk(rbox(1.3, .62, .06, .16, 3), shopGlass, 0, 1.72, d / 2 + .2, g); /* (29/11) devant la porte (face avant à +0,16), plus de scintillement */
     [-1, 1].forEach(sg => windowAt(g, sg * sp.w * .36, 1.25, d / 2, sp, true));
     mk(rbox(3.4, .2, .7, .08, 2), C(shade(PAL.ground, -.12)), 0, .1, d / 2 + .3, g);
   }
@@ -1237,6 +1237,104 @@ const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5
   cat.userData.breath = breath; cat.userData.head = hd;
   var catObj = cat;
 }
+/* ---------- chats (29/11) : assis devant les boutiques et près de la fontaine ; ils regardent, remuent la queue,
+   clignent des yeux. On les touche : « Caresser » (ronron, cœurs) ou « Nourrir » (une gamelle, une fois par jour et par chat) ---------- */
+const cats = [];
+function makeCat(id, ang, r, ry, look) {
+  const g = item('cat'); g.position.set(Math.sin(ang) * r, 0, Math.cos(ang) * r); g.rotation.y = ry;
+  const fur = C(look.fur), belly = C(look.belly || '#fbe6c8'), dark = C('#2a1e1a', { bumpScale: 0 }), pink = C('#e88a98', { bumpScale: 0 });
+  const body = new THREE.Group(); g.add(body);
+  mk(G_('csB', () => lump(sph(.13, 14), .005)), fur, 0, .12, .03, body).scale.set(1, 1.1, 1.2);
+  mk(G_('csC', () => lump(sph(.1, 12), .004)), fur, 0, .23, -.05, body).scale.set(.95, 1.25, .9);
+  mk(G_('csW', () => sph(.07, 10)), belly, 0, .2, -.115, body).scale.set(.85, 1.3, .55);
+  if (look.stripe) { const sm = C(look.stripe); [-.02, .06].forEach(z => { const st = mk(G_('csS', () => new THREE.TorusGeometry(.125, .013, 4, 14, Math.PI)), sm, 0, .13, z, body); st.rotation.set(0, Math.PI / 2, 0); st.scale.set(1, 1.05, 1.15); }); }
+  if (look.spot) mk(G_('csP', () => sph(.06, 8)), C(look.spot), .07, .17, .07, body).scale.set(.6, 1, 1.2);
+  [-1, 1].forEach(sg => mk(G_('csF', () => sph(.032, 8)), belly, sg * .045, .03, -.13, g).scale.set(1, .7, 1.4));
+  [-1, 1].forEach(sg => mk(G_('csH', () => sph(.05, 8)), fur, sg * .085, .05, .06, g).scale.set(.8, .6, 1.3));
+  const head = new THREE.Group(); head.position.set(0, .37, -.08); body.add(head);
+  mk(G_('csHd', () => lump(sph(.088, 14), .004)), fur, 0, 0, 0, head).scale.set(1.08, .92, .96);
+  mk(G_('csMz', () => sph(.036, 8)), belly, 0, -.03, -.072, head).scale.set(1.15, .75, .75);
+  mk(G_('csNo', () => sph(.011, 6)), pink, 0, -.01, -.1, head);
+  const eyes = [], ears = [];
+  [-1, 1].forEach(sg => {
+    const e = mk(G_('csEa', () => new THREE.ConeGeometry(.034, .07, 4)), fur, sg * .05, .075, .005, head); e.rotation.z = -sg * .3; ears.push(e);
+    mk(G_('csEi', () => new THREE.ConeGeometry(.018, .04, 4)), pink, sg * .05, .072, -.012, head).rotation.z = -sg * .3;
+    const ey = mk(G_('csEy', () => sph(.017, 8)), C(look.eye || '#7fae3a', { bumpScale: 0, roughness: .3 }), sg * .034, .012, -.077, head); ey.scale.set(1, 1.15, .6);
+    mk(G_('csPu', () => sph(.008, 6)), dark, sg * .034, .012, -.087, head).scale.set(.6, 1.6, .6);
+    eyes.push(ey);
+    [-.01, .008].forEach(dy => { const w = mk(G_('csWh', () => new THREE.CylinderGeometry(.0018, .0018, .09, 3)), C('#fff8ee', { bumpScale: 0 }), sg * .055, -.03 + dy, -.085, head); w.rotation.z = Math.PI / 2 + sg * dy * 6; });
+  });
+  /* queue : 6 boules en chaîne, qui ondule */
+  const tail = []; let par = g; const t0 = new THREE.Group(); t0.position.set(0, .06, .17); g.add(t0); par = t0;
+  for (let k = 0; k < 6; k++) { const sgm = new THREE.Group(); sgm.position.set(0, k ? .05 : 0, k ? .0 : 0); par.add(sgm); mk(G_('csT', () => sph(.028, 8)), k === 5 && look.tip ? C(look.tip) : fur, 0, .025, 0, sgm); tail.push(sgm); par = sgm; }
+  const cat = { id, g, body, head, eyes, ears, tail, t: rnd(0, 10), blink: rnd(1, 4), pet: 0, eat: 0, bowl: null, ry };
+  g.userData.cat = cat; cats.push(cat); return cat;
+}
+makeCat('cat1', angOf('cafe') + .07, 8.7, angOf('cafe') + Math.PI - .4, { fur: '#8d929c', stripe: '#5e626b', belly: '#eef0f2', eye: '#e2b53a' });
+makeCat('cat2', angOf('florist') - .06, 8.6, angOf('florist') + Math.PI + .5, { fur: '#2c2b33', belly: '#f4efe6', eye: '#9ccf4a', tip: '#f4efe6' });
+makeCat('cat3', G + .9, 2.7, G + .9 + Math.PI, { fur: '#f4ead8', spot: '#d98a3a', belly: '#fffaf0', eye: '#5fa8d8' });
+const catBowlM = C('#3f8fd0', { roughness: .4 }), catFoodM = C('#b5733e');
+function catHearts(at) {
+  for (let k = 0; k < 3; k++) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartT, transparent: true, depthWrite: false })); sp.scale.setScalar(.16);
+    sp.position.set(at.x + rnd(-.12, .12), .55, at.z + rnd(-.12, .12)); scene.add(sp);
+    const t0 = performance.now() + k * 220;
+    const up = () => { const u = (performance.now() - t0) / 1300; if (u < 0) { requestAnimationFrame(up); return; } if (u > 1) { scene.remove(sp); sp.material.dispose(); return; } sp.position.y = .55 + u * .55; sp.material.opacity = 1 - u; requestAnimationFrame(up); };
+    requestAnimationFrame(up);
+  }
+}
+function catAct(c, kind) {
+  if (kind === 'pet') { c.pet = 2.6; catHearts(c.g.position); }
+  if (kind === 'feed') {
+    c.eat = 3.2;
+    if (!c.bowl) { const b = new THREE.Group(); mk(G_('cbowl', () => cyl(.075, .06, .04, 14)), catBowlM, 0, .02, 0, b); mk(G_('cfood', () => sph(.06, 10)), catFoodM, 0, .035, 0, b).scale.set(1, .35, 1); c.g.add(b); b.position.set(0, 0, -.27); c.bowl = b; }
+    c.bowl.visible = true; c.bowlT = 9; catHearts(c.g.position);
+  }
+}
+function updateCats(dt, t) {
+  cats.forEach(c => {
+    c.t += dt;
+    const dx = pos.x - c.g.position.x, dz = pos.z - c.g.position.z, dist = Math.hypot(dx, dz);
+    /* queue qui ondule (plus vite quand on le caresse), oreilles qui frémissent */
+    const sw = c.pet > 0 ? 3.2 : 1.3, amp = c.pet > 0 ? .35 : .22;
+    c.tail.forEach((s, k) => { s.rotation.x = k === 0 ? .9 : .32 + Math.sin(c.t * .7 + k) * .05; s.rotation.z = Math.sin(c.t * sw - k * .55) * amp; });
+    if (Math.random() < .004) c.ears[(Math.random() * 2) | 0].userData.tw = .25;
+    c.ears.forEach((e, i) => { const tw = e.userData.tw || 0; if (tw > 0) e.userData.tw = tw - dt; e.rotation.x = tw > 0 ? -.35 : 0; });
+    /* tête : regarde le joueur s'il est près, sinon regarde autour ; mange : tête baissée ; caressé : penchée, yeux fermés */
+    let hy = Math.sin(c.t * .35) * .5, hx = Math.sin(c.t * .5) * .06, hz = 0;
+    if (dist < 4.5) { const want = Math.atan2(dx, dz) - c.g.rotation.y - Math.PI; hy = Math.max(-1, Math.min(1, Math.atan2(Math.sin(want), Math.cos(want)))); hx = -.12; }
+    if (c.eat > 0) { c.eat -= dt; hx = .75 + Math.abs(Math.sin(c.t * 9)) * .12; hy = 0; }
+    if (c.pet > 0) { c.pet -= dt; hz = Math.sin(c.t * 2.4) * .28; hx = -.25; c.body.rotation.z = Math.sin(c.t * 2.4) * .06; c.body.scale.set(1, 1 + Math.sin(c.t * 40) * .008, 1); } else { c.body.rotation.z *= .9; c.body.scale.set(1, 1 + Math.sin(c.t * 1.8) * .012, 1); }
+    c.head.rotation.y += (hy - c.head.rotation.y) * Math.min(1, dt * 4); c.head.rotation.x += (hx - c.head.rotation.x) * Math.min(1, dt * 5); c.head.rotation.z += (hz - c.head.rotation.z) * Math.min(1, dt * 5);
+    /* clignement, et yeux fermés de plaisir quand on le caresse */
+    c.blink -= dt; const shut = c.pet > 0 || c.blink < 0; if (c.blink < -.14) c.blink = rnd(2, 5);
+    c.eyes.forEach(e => { e.scale.y += ((shut ? .12 : 1.15) - e.scale.y) * .5; });
+    if (c.bowl && c.bowlT != null) { c.bowlT -= dt; if (c.bowlT < 0) { c.bowl.visible = false; c.bowlT = null; } }
+  });
+}
+/* petit menu au-dessus d'un chat : Caresser / Nourrir */
+const catMenu = document.createElement('div'); catMenu.id = 'catMenu'; catMenu.className = 'hidden'; document.body.appendChild(catMenu);
+let catFor = null;
+catMenu.addEventListener('pointerdown', e => e.stopPropagation());
+function catMenuOpen(c) {
+  catFor = c; catMenu.innerHTML = '';
+  const labs = (H.catLabels && H.catLabels()) || { pet: 'Caresser', feed: 'Nourrir' };
+  [['pet', '🤚 ' + labs.pet], ['feed', '🐟 ' + labs.feed]].forEach(([k, l]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = l;
+    b.onclick = e => { e.stopPropagation(); const ok = H.catAct ? H.catAct(c.id, k) : true; if (ok !== false) catAct(c, k); catMenuClose(); };
+    catMenu.appendChild(b);
+  });
+  catMenu.classList.remove('hidden');
+}
+function catMenuClose() { catFor = null; catMenu.classList.add('hidden'); }
+const _cm = new THREE.Vector3();
+function placeCatMenu() {
+  if (!catFor) return;
+  if (Math.hypot(pos.x - catFor.g.position.x, pos.z - catFor.g.position.z) > 3.5 || talking) { catMenuClose(); return; }
+  _cm.set(catFor.g.position.x, .75, catFor.g.position.z); _cm.y -= bendDrop(_cm.x, _cm.z); _cm.project(cam);
+  const r = canvas.getBoundingClientRect(); catMenu.style.left = ((_cm.x + 1) / 2 * r.width + r.left) + 'px'; catMenu.style.top = ((1 - _cm.y) / 2 * r.height + r.top) + 'px';
+}
+
 
 tmark('habitants');
 /* ---------- nuages et petites îles ---------- */
@@ -1563,6 +1661,15 @@ canvas.addEventListener('pointerup', e => {
   if (ACCAM && (!p || p.id === 'square')) { const g = groundPick(e); if (g) { target = new THREE.Vector3(g.x, 1.45, g.z); return; } }
   if (!p) return;
   if (p.id === 'square') { target = new THREE.Vector3(p.point.x, 1.45, p.point.z); return; }
+  /* (29/11) un chat : on s'approche s'il est loin, puis le petit menu Caresser / Nourrir */
+  if (p.id === 'cat') {
+    let o = p.obj; while (o && !o.userData.cat && o.parent) o = o.parent;
+    const c = o && o.userData.cat;
+    if (!c) { H.catAct && H.catAct('cat0', 'pet'); catHearts(p.obj.position || pos); return; }
+    const d = Math.hypot(c.g.position.x - pos.x, c.g.position.z - pos.z);
+    if (d > 1.8) { const L = d || 1; target = new THREE.Vector3(c.g.position.x + (pos.x - c.g.position.x) / L * 1.1, 1.45, c.g.position.z + (pos.z - c.g.position.z) / L * 1.1); pendingCat = c; return; }
+    catMenuOpen(c); return;
+  }
   /* façon Animal Crossing : on touche un habitant éloigné, ton personnage va jusqu'à lui, puis la discussion s'ouvre */
   if (ACCAM && !TALKWALK && String(p.id).startsWith('npc:')) {
     const o = people.find(q => 'npc:' + q.id === p.id);
@@ -1575,7 +1682,7 @@ canvas.addEventListener('pointerup', e => {
   }
   H.pick(p.id, p.obj);
 });
-let pendingTalk = null;
+let pendingTalk = null, pendingCat = null;
 /* mots des objets : quand ton personnage passe tout près d'un objet, une étiquette apparaît au-dessus ; on la touche pour voir le mot */
 const wordTag = document.createElement('button'); wordTag.type = 'button'; wordTag.id = 'wordTag'; wordTag.className = 'hidden'; document.body.appendChild(wordTag);
 let tagFor = null, tagT = 0, tagLab = ''; const _tq = new THREE.Vector3(), _tp = new THREE.Vector3();
@@ -1588,13 +1695,15 @@ function updWordTag(t, spd, dt) {
   /* moins d'encombrement : l'étiquette d'un objet n'apparaît que si tu t'arrêtes tout près (?tags : toujours, comme avant) */
   stillT = spd < .3 ? stillT + (dt || .016) : 0;
   if (t - tagT > .2) {
-    tagT = t; let best = null, bd = ALLTAGS ? 1.7 : 1.2;
-    if (!talking && (ALLTAGS || stillT > .5)) hits.forEach(o => {
+    tagT = t; let best = null, bd = 99;
+    /* (29/11) les lieux de la mission (cabine, pharmacie, mairie…) montrent leur étiquette dès 3,5 m, sans devoir s'arrêter */
+    if (!talking) hits.forEach(o => {
       const id = o.userData.id; if (!id || id === 'square' || id.startsWith('npc:') || !o.visible) return;
       if (!OBJTAGS && !TAG_KEEP.has(id)) return; /* objets non touchables pour l'instant : seules les étiquettes des lieux restent */
+      const mis = questIds.has(id), lim = mis ? 3.5 : ALLTAGS ? 1.7 : 1.2; if (!mis && !ALLTAGS && stillT <= .5) return;
       if (!o.userData.box) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); }
       const b = o.userData.box; if (b.isEmpty()) return;
-      _tq.set(pos.x, (b.min.y + b.max.y) / 2, pos.z); const d = b.distanceToPoint(_tq); if (d < bd) { bd = d; best = o; }
+      _tq.set(pos.x, (b.min.y + b.max.y) / 2, pos.z); const d = b.distanceToPoint(_tq) - (mis ? 1 : 0); if (d < lim && d < bd) { bd = d; best = o; }
     });
     const lab = best ? H.label(best.userData.id) : '';
     if (best !== tagFor || lab !== tagLab) { tagFor = best; tagLab = lab; wordTag.textContent = lab; wordTag.classList.toggle('unknown', lab === '?'); wordTag.classList.toggle('hidden', !best); }
@@ -1607,7 +1716,8 @@ function updWordTag(t, spd, dt) {
   _tp.y -= bendDrop(_tp.x, _tp.z); _tp.project(cam);
   if (_tp.z > 1) { wordTag.style.visibility = 'hidden'; return; }
   const r = canvas.getBoundingClientRect(); wordTag.style.visibility = '';
-  wordTag.style.left = ((_tp.x + 1) / 2 * r.width + r.left) + 'px'; wordTag.style.top = ((1 - _tp.y) / 2 * r.height + r.top) + 'px';
+  const tw = (wordTag.offsetWidth || 120) / 2 + 10;
+  wordTag.style.left = Math.max(r.left + tw, Math.min(r.right - tw, (_tp.x + 1) / 2 * r.width + r.left)) + 'px'; wordTag.style.top = Math.max(r.top + 60, (1 - _tp.y) / 2 * r.height + r.top) + 'px';
 }
 /* l'horizon arrondi abaisse ce qui est loin : pour viser juste, on applique la même descente aux calculs du toucher */
 function bendDrop(x, z) { if (!ACCAM || photo) return 0; const bd = (x - pos.x) * -Math.sin(camYaw) + (z - pos.z) * -Math.cos(camYaw); return BENDK * bd * bd; }
@@ -1856,6 +1966,8 @@ function updatePeople(dt, t) {
     if (P.balloon) { P.hands[1].getWorldPosition(_hv); o.c.g.worldToLocal(_hv); P.balloon.position.copy(_hv); P.balloon.rotation.set(Math.sin(o.t * 1.3) * .12 - (o.mode === 'walk' && o.pause <= 0 ? .15 : 0), 0, Math.sin(o.t * 1.7) * .1); }
     if (o.dog) updateDog(o, dt, t);
   });
+  /* (29/11) on s'éloigne pendant une discussion : elle se ferme (avant, l'habitant continuait à parler et à se tourner vers toi) */
+  if (talking && !talking.appr && Math.hypot(pos.x - talking.grp.position.x, pos.z - talking.grp.position.z) > 5.5 && window.PVWalkAway) window.PVWalkAway(talking.id);
   catObj.userData.breath.scale.y = 1 + Math.sin(t * 1.6) * .05; catObj.userData.head.rotation.x = Math.sin(t * .3) > .97 ? .15 : 0;
   if (talking && !ACCAM) { const want = Math.atan2(-(talking.grp.position.x - pos.x), -(talking.grp.position.z - pos.z)); let d = want - tYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); tYaw += d * .08; tPitch += (-.3 - tPitch) * .08; }
 }
@@ -2066,6 +2178,8 @@ function loop() {
   const spd = Math.hypot(vel.x, vel.z);
   if (target && wish.lengthSq() > .25 && spd < .2) { if ((stuckT += dt) > .7) { target = null; stuckT = 0; } } else stuckT = 0;
   if (pendingTalk && !target && !talking) { const pt = pendingTalk; pendingTalk = null; H.pick(pt.id, pt.obj); }
+  if (pendingCat && !target && !talking) { const pc = pendingCat; pendingCat = null; catMenuOpen(pc); }
+  updateCats(dt, t); placeCatMenu();
   if (ACCAM) updateTPS(dt, t, spd); else {
   yaw += (tYaw - yaw) * (1 - Math.exp(-dt * 16)); pitch += (tPitch - pitch) * (1 - Math.exp(-dt * 16));
   bob += dt * spd * 3.4;
@@ -2104,11 +2218,11 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), [bx, bz] = S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet,
+  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); },
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

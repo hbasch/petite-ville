@@ -647,9 +647,21 @@ function start() {
   if (!micOK()) $('dMic').disabled = true;
   updHud(); updMission(); renderDeck(); renderMap();
   if (!started && window.THREE && window.buildTown) {
-    const H = { palette: palette(), country: country(), label: id => L.found.includes(id) ? W[id][T] : '?',
+    /* (29/11) les lieux des missions montrent toujours leur nom (avant : « ? » tant que le mot n'était pas appris) */
+    const H = { palette: palette(), country: country(), label: id => (L.found.includes(id) || PLACE_TAGS.has(id)) && W[id] ? W[id][T] : '?',
       pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id)) { /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
-      active: () => place === 'town' && !document.hidden };
+      active: () => place === 'town' && !document.hidden,
+      /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
+      catLabels: () => ui === 'pl' ? { pet: 'Pogłaskaj', feed: 'Nakarm' } : { pet: 'Caresser', feed: 'Nourrir' },
+      catAct: (id, kind) => {
+        L.cats = L.cats || {};
+        const lines = T === 'pl' ? { pet: ['Dobry kotek!', 'Gentil chat !'], feed: ['Proszę, kotku!', 'Tiens, minou !'], full: ['Już jadłeś dzisiaj!', 'Tu as déjà mangé aujourd’hui !'] }
+          : { pet: ['Good kitty!', 'Gentil chat !'], feed: ['Here you are, kitty!', 'Tiens, minou !'], full: ['You already ate today!', 'Tu as déjà mangé aujourd’hui !'] };
+        if (kind === 'feed' && L.cats[id] === today()) { say(lines.full[0], { who: 'me' }); toast('« ' + lines.full[0] + ' » — ' + lines.full[1]); return false; }
+        if (kind === 'feed') { L.cats[id] = today(); addXP(5); save(); }
+        const l = lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
+      } };
+    if (P.items && P.items.rose) PVClay.playerLook.rose = true;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { town = window.buildTown(H); refreshMarkers(); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
   }
   started = true;
@@ -762,6 +774,8 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showTab(
 /* ---------- feuilles ---------- */
 const SHEETS = ['card', 'dlg', 'misSheet', 'mapSheet'];
 function show(id) {
+  /* (29/11) on ferme une discussion : l'habitant se tait aussi (avant, sa voix continuait) */
+  if (id !== 'dlg' && !$('dlg').classList.contains('hidden')) shush();
   SHEETS.forEach(p => $(p).classList.toggle('hidden', p !== id));
   document.body.classList.toggle('dlg-open', id === 'dlg');
   if (id !== 'dlg' && town && town.endTalk) town.endTalk();
@@ -901,6 +915,7 @@ function choose(o, spoken) {
   if (spoken) { spokenSession++; P.spoken++; if (!o.tip) { addXP(5); praise(true); } setTimeout(() => questProgress('say'), 1500); }
   else if (!o.tip) praise(false);
   updMission();
+  if (o.give) setTimeout(() => giveItem(o.give), 1600);
   if (o.to === 'END') {
     const e = (o.self && o.self[curNpc]) || o.reply || DD().nodes.end; render(e[0], e[1], null); lastWho = whoNow(); say(fill(e[0], CV()), { queue: true, pitch: voiceP(), who: lastWho });
     if (dlgMode === 'first') celebrateFirst();
@@ -1008,6 +1023,17 @@ function finishNpc(id) {
   L.talked[id] = today(); friendUp(id, !first);
   setTimeout(() => questProgress('talk', id), 1400);
 }
+const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox']);
+/* ---------- cadeaux (29/11) : ce qu'un habitant t'offre se voit (la rose de Rosa à ta veste) ---------- */
+const ITEMS = { rose: { e: '🌹', name: { fr: 'Rosa t’offre une rose', pl: 'Rosa daje ci różę' }, sub: { fr: 'Tu la portes à ta veste.', pl: 'Nosisz ją przy kurtce.' }, again: { fr: 'Tu portes déjà sa rose.', pl: 'Już nosisz jej różę.' }, wear: 'rose' } };
+function giveItem(id) {
+  const it = ITEMS[id]; if (!it || !P) return; P.items = P.items || {}; const first = !P.items[id]; if (first) { P.items[id] = today(); save(true); }
+  if (it.wear === 'rose') { PVClay.playerLook.rose = true; if (town && town.wearRose) town.wearRose(); }
+  const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' });
+  el.innerHTML = '<i>' + it.e + '</i><b></b><span></span>'; el.querySelector('b').textContent = first ? (it.name[ui] || it.name.fr) : (it.again[ui] || it.again.fr); el.querySelector('span').textContent = first ? (it.sub[ui] || it.sub.fr) : '';
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400);
+  if (first) { addXP(10); confetti(); }
+}
 /* ---------- les habitants viennent te voir ---------- */
 let idleT = 0, lastVisit = 0, visits = 0;
 const busyUI = () => (window.PVStory && PVStory.busy()) || SHEETS.some(p => !$(p).classList.contains('hidden')) || ['intro', 'win', 'onb', 'authOv'].some(p => $(p) && !$(p).classList.contains('hidden')) || document.body.classList.contains('photo');
@@ -1052,7 +1078,7 @@ function announceQuest() { const q = questToday(); if (!q || L.quest.told || L.q
 /* pendant le chapitre en cours, pas de demande du jour en parallèle : une seule mission à la fois */
 function refreshMarkers() { if (!town || !town.marker) return; const sto = L.story && !L.story.off && L.story.step !== 'done', q = sto ? null : questToday(), sm = (window.PVStory && PVStory.marks) ? PVStory.marks() : []; Object.keys(PV.NPCS).forEach(id => town.marker(id, sm.includes(id) || (q && q.giver === id && !L.quest.told && !L.quest.done) ? 'quest' : null));
   /* boutiques à visiter : la boulangerie quand l'histoire t'envoie travailler, la cible d'une quête « trouve » en cours */
-  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && s.step === 'work') ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); town.shopMarks(ids); } }
+  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || (s.step === 'c2' && !(s.has && s.has.g_tom)))) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); town.shopMarks(ids); } }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;
@@ -1336,8 +1362,18 @@ async function loadBoard() {
 
 boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove('hidden'); });
 /* accès pour l'histoire (story.js) */
+/* (29/11) on s'éloigne d'un habitant en pleine discussion : on ferme (comme le bouton ×) */
+window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
   L: () => L, P: () => P, save: () => save(), town: () => town,
+  /* (29/11) une photo montrée par un habitant (la photo de Maya) : un polaroïd qu'on touche pour fermer */
+  photoCard(cap) {
+    const el = $('photoCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'photoCard' });
+    el.innerHTML = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`; el.querySelector('p').textContent = cap || '';
+    el.classList.add('show'); el.onclick = () => el.classList.remove('show'); clearTimeout(el.h); el.h = setTimeout(() => el.classList.remove('show'), 7000);
+  },
+  /* une seule réplique, sans ouvrir de discussion (habitant déjà vu dans l'histoire) */
+  line(who, en, tr, pitch) { if (town && town.wave) town.wave(who); say(en, { who, pitch: pitch || 1 }); toast('« ' + en + ' »' + (tr ? ' — ' + tr : '')); },
   openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
   closeDlg() { const who = curNpc; show(null); finishNpc(who); },
   freeStart() { if (!L.found.some(id => TOWN.has(id))) showIntro('town'); },
@@ -1354,5 +1390,5 @@ window.PVA = {
   }
 };
 /* tests automatiques seulement (?test) */
-if (/[?&]test\b/.test(location.search)) window.PVT = { review: rv => { L.rev = rv; L.revDay = null; maybeReview(); }, trOn: () => $('dlg').classList.contains('tr'), openNpc, opts: () => curOpts, markMaybe, enterBakery, exitBakery, story: () => L && L.story, dlgOpen: () => !$('dlg').classList.contains('hidden') };
+if (/[?&]test\b/.test(location.search)) window.PVT = { give: id => giveItem(id), review: rv => { L.rev = rv; L.revDay = null; maybeReview(); }, trOn: () => $('dlg').classList.contains('tr'), openNpc, opts: () => curOpts, markMaybe, enterBakery, exitBakery, story: () => L && L.story, dlgOpen: () => !$('dlg').classList.contains('hidden') };
 }

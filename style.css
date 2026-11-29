@@ -417,13 +417,16 @@ body:not(.nomic) #dUseMic{display:none}
 /* réponses entre lesquelles le micro a hésité */
 #dlg .opt.maybe{border-color:#f2b53a;background:#fff3cf;box-shadow:0 0 0 3px rgba(242,181,58,.45)}
 /* étiquette du mot d'un objet tout proche (remplace le toucher sur les objets) */
-#wordTag{position:fixed;z-index:6;transform:translate(-50%,-100%);border:0;border-radius:99px;padding:6px 14px 7px;background:#fff8e6;color:#5a4a3a;font:800 15px Nunito,sans-serif;box-shadow:0 3px 0 #d9a93e,0 6px 14px rgba(74,58,42,.25);cursor:pointer;white-space:nowrap;animation:tagIn .25s ease-out}
-#wordTag::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff8e6}
+/* (29/11) étiquettes plus visibles : fond sombre, texte clair, plus grandes, petite main « touche-moi » */
+#wordTag{position:fixed;z-index:6;transform:translate(-50%,-100%);border:3px solid #fff8ee;border-radius:99px;padding:8px 18px 9px 14px;background:#1d2142;color:#fff8ee;font:800 18px Nunito,sans-serif;box-shadow:0 4px 0 #0e1130,0 8px 18px rgba(20,16,40,.4);cursor:pointer;white-space:nowrap;animation:tagIn .25s ease-out}
+#wordTag::before{content:'👆';margin-right:7px;font-size:16px}
+#wordTag::after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff8ee}
 #wordTag.unknown{background:#ffffff;color:#6a5f7a;min-width:38px;box-shadow:0 3px 0 #cfc6d8,0 6px 14px rgba(74,58,42,.25)}
 #wordTag.unknown::after{border-top-color:#ffffff}
 /* objectif de mission : doré, comme les « ! » au-dessus des habitants à voir */
-#wordTag.mission{background:#ffb547;color:#1d2142;box-shadow:0 3px 0 #c9851c,0 6px 14px rgba(74,58,42,.25)}
-#wordTag.mission::after{border-top-color:#ffb547}
+#wordTag.mission{background:#ffb547;color:#1d2142;box-shadow:0 4px 0 #c9851c,0 8px 18px rgba(74,58,42,.35);animation:tagIn .25s ease-out,tagPulse 1.4s ease-in-out .3s infinite}
+#wordTag.mission::after{border-top-color:#fff8ee}
+@keyframes tagPulse{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.08)}}
 #wordTag.hidden{display:none}
 body.dlg-open #wordTag,body.photo #wordTag{display:none}
 @keyframes tagIn{from{opacity:0;transform:translate(-50%,-80%)}}
@@ -475,3 +478,23 @@ body.storyDlg #dlg [data-close="dlg"]{display:none}
 
 /* bouton « Entrer » devant la porte de la boulangerie */
 .enterBtn{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;font-size:18px;padding:14px 26px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+/* (29/11) cadeau d'un habitant : carte qui monte au centre (même famille que les autres cartes) */
+#gift{position:fixed;left:50%;top:30%;z-index:40;transform:translate(-50%,-30%) scale(.6);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 26px 16px;border-radius:24px;background:#fff8ee;color:#3a2e26;box-shadow:0 6px 0 #e7c58a,0 16px 34px rgba(40,28,20,.3);text-align:center;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+#gift.show{opacity:1;transform:translate(-50%,-30%) scale(1)}
+#gift i{font-style:normal;font-size:46px;line-height:1}
+#gift b{font:800 19px Nunito,sans-serif}
+#gift span{font:700 15px Nunito,sans-serif;color:#7a6650}
+
+/* (29/11) la photo de Maya : polaroïd légèrement penché */
+#photoCard{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(20,16,40,.35);cursor:pointer}
+#photoCard.show{display:flex;animation:tagIn .3s ease-out}
+#photoCard .pol{width:min(78vw,340px);padding:12px 12px 14px;background:#fffdf8;border-radius:6px;box-shadow:0 14px 34px rgba(20,16,40,.4);transform:rotate(-3deg)}
+#photoCard svg{display:block;width:100%;height:auto;border-radius:3px}
+#photoCard p{margin:10px 4px 0;font:700 15px Nunito,sans-serif;color:#4a3a2e;text-align:center}
+
+/* (29/11) menu d'un chat : deux boutons au-dessus de lui */
+#catMenu{position:fixed;z-index:7;transform:translate(-50%,-110%);display:flex;gap:8px;animation:tagIn .2s ease-out}
+#catMenu.hidden{display:none}
+#catMenu button{border:3px solid #fff8ee;border-radius:99px;padding:8px 14px;background:#1d2142;color:#fff8ee;font:800 16px Nunito,sans-serif;box-shadow:0 4px 0 #0e1130,0 8px 16px rgba(20,16,40,.35);cursor:pointer}
+body.dlg-open #catMenu,body.photo #catMenu{display:none}

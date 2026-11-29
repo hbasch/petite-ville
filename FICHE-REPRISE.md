@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 28 novembre 2026, 21 h 55)
+# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 2 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -60,15 +60,28 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Attention RLS** : un invité anonyme a le rôle `authenticated`, il peut donc écrire sa propre ligne dans `scores` (comme un compte créé sans confirmer l'e-mail). À resserrer si le classement est spammé.
 - **Crédits ElevenLabs** : le compte relié est en **offre gratuite** (8 928 / 10 000, remise à zéro vers le 2/12), pas à 5 €/mois comme écrit plus haut. À régler avant de générer les voix (licence commerciale).
 
+## Nuit du 28 au 29/11 : retours de l'utilisateur après une partie
+
+- **Habitants qui « suivent »** et **parole à distance** : une discussion se ferme si tu t'éloignes à plus de 5,5 m (avant, l'habitant continuait à parler et à se tourner vers toi), et fermer une discussion coupe aussi la voix.
+- **Maya ne recommence plus** « where is the post office » après la photo : pendant un chapitre, un habitant déjà vu dans l'histoire (Maya, le pharmacien, le policier) dit une seule réplique (`after` dans `story-data.js`).
+- **Pourquoi aller voir Maya** : le policier te conseille de lui parler (elle photographie la place tous les jours) ; ta mère demande « qui savait que tu arrivais ? » ; l'objectif la décrit (sweat vert). **Maya montre vraiment la photo** : un polaroïd dessiné (Pemberton au café avec l'homme au ciré jaune).
+- **La rose de Rosa** : une carte « Rosa t'offre une rose · Tu la portes à ta veste », et la rose se voit à la boutonnière de ton personnage, en ville et dans la boulangerie (gardée dans `P.items`). Les vêtements spéciaux restent une idée (voir chantiers).
+- **Étiquettes plus visibles** : fond sombre, texte clair, plus grandes, petite main ; les lieux de la mission s'affichent dès 3,5 m sans devoir s'arrêter, en orange qui pulse, avec leur nom (plus de « ? ») ; l'étiquette reste dans l'écran. Consignes réécrites (« approche-toi et touche l'étiquette orange »).
+- **Mairie** : la vitre de la porte était à 1 cm du bois (scintillement en « drap déchiré », surtout la nuit) ; elle est devant maintenant.
+- **Chats** : trois nouveaux chats (tigré gris devant le café, noir à plastron blanc chez la fleuriste, crème taché de roux sur le bord de la fontaine) qui regardent, remuent la queue, clignent des yeux ; on les touche → « Caresser » (ronron, cœurs, yeux fermés) ou « Nourrir » (gamelle, une fois par jour et par chat, +5 XP). Le chat roux endormi sur le banc se caresse aussi.
+- **Chapitre 2 « Les garants »** (première version jouable, test `outils/tests/chapitre2.py`) : à la fin du chapitre 1, la carte propose le chapitre 2. Pemberton explique (pas de papiers, il faut trois garants), légende de la maison sur la colline avec Marmalade derrière la vitre ; Tom (lire le prix d'un croissant au tableau, dans la boulangerie), Leo (ses lunettes rouges : « under the bench »), Rosa (les roses jaunes d'Arthur) signent ; Pemberton donne une clé provisoire ; légendes : la maison, la cassette (« my dear », « the garden », « yellow roses »), la lettre de Mr Crane ; carte de fin. La maison n'existe pas encore en 3D : légendes à la place.
+- **Pas fait** : réduire la place. Les boutiques sont déjà côte à côte (5,6 m entre deux, la mairie fait 6,4 m) : la rendre plus petite demande de refaire la disposition (bâtiments plus étroits, ou moins de bâtiments, ou une seconde rangée), avec des rendus. À faire en début de chantier 2.
+
 ## À trancher ou à valider par l'utilisateur
-- Le micro sur iPhone Safari et Brave (avec ta voix) : s'arrête-t-il bien tout seul ? Accepte-t-il assez ?
-- Rosa dans le jeu : lumière du soir, sans bouche, gestes en parlant.
+- Le micro sur iPhone Safari et Brave (avec ta voix).
+- Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
+- La place plus petite : quelle piste (bâtiments plus étroits, moins de bâtiments, ou une seconde rangée) ?
 - Passer à l'offre ElevenLabs payante avant de générer les voix.
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. Tout de suite : l'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre et le teste, puis les 7 autres. En parallèle : chantier 4 (histoire : début du chapitre 2 avec la maison et Marmalade, choix à une seule option, Maya plus motivée), puis 2 (améliorer les bâtiments faits en code), 1 (sensations), 5 (voix, en dernier).
+Voir `CHANTIERS.md`. L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 5 (« Le faux de Crane » : la promesse de vente fausse, la chasse au trésor des garants, le journal sous le rosier jaune, Finn qui témoigne, la réunion à la mairie), puis la fête.
 
 ## Leçons apprises
 
@@ -81,6 +94,8 @@ Voir `CHANTIERS.md`. Tout de suite : l'utilisateur fait **Tom dans Meshy** (prom
 - Ne jamais saisir une clé à la place de l'utilisateur : lui faire poser les secrets lui-même.
 - Une réponse faite seulement de petits mots (« Got it! ») n'était jamais « sûre » pour le micro : garder un cas pour les phrases sans mot important (bancs `comparaison*.js`).
 - Le test `chapitre1.py` suit les légendes une par une : en ajouter une dans l'histoire = ajouter un `cap()` dans le test.
+- Une discussion restait ouverte quand on partait : l'habitant parlait dans le vide et se tournait vers toi (on croyait qu'il suivait). Fermer à distance.
+- Deux faces à moins de 2 cm l'une de l'autre scintillent de loin (la vitre de la mairie) : toujours laisser un vrai écart.
 
 ## Façon de travailler
 
