@@ -99,6 +99,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
+- **Script détaillé du chapitre 3 « Le faux de Crane »** dans le Doc (Crane, son chien Duke, Finn ; le carnet de Rosa ; Okafor et l'hôpital) : à valider avant de le fabriquer. Nom complet d'Arthur proposé : Arthur Mackenzie.
+- La prochaine langue (discutée le 29/11) : traduire d'abord l'interface du jeu anglais (espagnol, portugais, allemand, italien) pour d'autres marchés, puis un jeu espagnol avec une ville et une histoire entièrement nouvelles. Réponses GitHub : fichiers bloqués au-delà de 100 Mo, dépôt conseillé sous 1 Go (le nôtre : environ 85 Mo, surtout l'ancienne rue en gaussian splat) ; GitHub Pages n'accepte pas un site qui vend un abonnement : il faudra un vrai hébergeur avant de faire payer.
 - Le carnet compact, la carte, le chat adopté, les sons (à essayer sur iPhone).
 - Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
