@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 18 h)
+# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 19 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -96,10 +96,16 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Carte de la ville** : le bouton « 🗺️ Carte » (l'ancien « La place du marché ») ouvre un plan dessiné : les façades avec icône et nom anglais, les lieux de mission en orange, toi, ton chat, les pièces du jour ; toucher un bâtiment = y aller.
 - **Adopter un chat** : menu du chat → « Adopter » → choisir son nom (Nessie, Haggis, Shortbread, Tartan) ; il te suit partout ; sa pâtée (£1 la boîte) s'achète à la boutique de souvenirs, en anglais ; une boîte par jour. Test `outils/tests/interface.py`.
 
+## 29/11 soir : cap international
+
+- **Décidé** : public international. Ordre : 1) le jeu anglais avec l'interface dans d'autres langues ; 2) un jeu espagnol dans un quartier de Mexico, histoire entièrement nouvelle (pistes A « la fonda de tía Lupita », B « les lettres du Día de Muertos », C « l'alebrije volé » dans le Doc ; ma proposition : A + B en final) ; 3) le français pour les anglophones (pistes Provence ou Montmartre). Le script du chapitre 3 est **validé** (Arthur Mackenzie, Finn accusable). Changement d'hébergeur : plus tard.
+- **Fait** : interface et 60 mots en **espagnol, portugais (Brésil), italien, allemand**, plus l'interface **anglaise** pour le futur jeu français (`i18n/*.js`, fusion dans `i18n/merge.js`) ; choix de la langue en liste déroulante à l'accueil et dans les réglages ; langue du navigateur détectée. **L'histoire n'existe encore qu'en français** : dans une autre langue d'interface, le jeu passe en mode libre (`PV.STORY_UI = ['fr']`). Les aides des dialogues (habitants, histoire) restent à traduire : sans traduction, rien ne s'affiche (pas de français par erreur).
+- **Nettoyé** : la rue en gaussian splat (`rue/`, 78 Mo) est retirée du site ; les lieux « Bientôt » ne sont plus dans le menu de la carte ; le nom affiché est partout « Chatterville ». L'historique Git garde encore les fichiers de la rue (dépôt à 83 Mo) : les purger demanderait de réécrire l'historique (à faire seulement si besoin).
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
-- **Script détaillé du chapitre 3 « Le faux de Crane »** dans le Doc (Crane, son chien Duke, Finn ; le carnet de Rosa ; Okafor et l'hôpital) : à valider avant de le fabriquer. Nom complet d'Arthur proposé : Arthur Mackenzie.
+- Le jeu espagnol : choisir la piste (A, B, C ou A + B) et Mexique d'abord ? Le jeu français : Provence ou Montmartre ?
 - La prochaine langue (discutée le 29/11) : traduire d'abord l'interface du jeu anglais (espagnol, portugais, allemand, italien) pour d'autres marchés, puis un jeu espagnol avec une ville et une histoire entièrement nouvelles. Réponses GitHub : fichiers bloqués au-delà de 100 Mo, dépôt conseillé sous 1 Go (le nôtre : environ 85 Mo, surtout l'ancienne rue en gaussian splat) ; GitHub Pages n'accepte pas un site qui vend un abonnement : il faudra un vrai hébergeur avant de faire payer.
 - Le carnet compact, la carte, le chat adopté, les sons (à essayer sur iPhone).
 - Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
@@ -110,7 +116,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
+Voir `CHANTIERS.md`. **Prochaine séance : fabriquer le chapitre 3 (script validé), puis traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand).** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 
