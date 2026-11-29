@@ -342,7 +342,7 @@ PLANTS.forEach(([x,z,s])=>{const g=new THREE.Group();g.position.set(x,0,z);g.sca
 /* ---------- tapis tressé rond devant le comptoir (anneaux de couleurs), là où l'on attend son tour ---------- */
 {const rT=tex(256,256,(g,w,h)=>{const C=['#c96a42','#f1e2c6','#8fae7a','#e2b04a','#f1e2c6','#c96a42','#d99b8c','#f1e2c6','#8fae7a'];for(let i=0;i<C.length;i++){g.fillStyle=C[i];g.beginPath();g.arc(w/2,h/2,w/2*(1-i/C.length),0,7);g.fill()}
   g.strokeStyle='rgba(60,30,10,.18)';g.lineWidth=2;for(let r=8;r<w/2;r+=7){g.beginPath();g.arc(w/2,h/2,r,0,7);g.stroke()}});
- const rug=mk(new THREE.CylinderGeometry(1,1,.02,48),M('#ffffff',{map:rT,roughness:1,bumpScale:.01}),.6,.012,1.6);rug.scale.set(1.15,1,.82);rug.userData.noShadow=true;rug.receiveShadow=true}
+ const rug=mk(new THREE.CylinderGeometry(1,1,.02,48),M('#ffffff',{map:rT,roughness:1,bumpScale:.01}),.6,.034,1.6);/* (29/11) plus haut : les lattes du parquet passaient à travers */rug.scale.set(1.15,1,.82);rug.userData.noShadow=true;rug.receiveShadow=true}
 
 /* ---------- lumière : soleil rasant par la fenêtre de gauche (seul endroit où il entre : son carreau tombe devant le comptoir), suspensions chaudes,
    lumière douce de la vitrine derrière soi, et le reflet chaud du carreau de soleil sur le sol ---------- */

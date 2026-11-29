@@ -12,6 +12,7 @@ const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m));
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const icon = (id) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + id); s.appendChild(u); return s; };
 
+document.body.classList.add('tab-town');
 /* (29/11) langue de l'interface : celle du navigateur si on la propose (français, espagnol, portugais, italien, allemand, polonais), sinon le français */
 const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
 let ui = store.get('pv_ui') || ((PV.UI_LANGS || ['fr', 'pl']).includes(NAV_UI) ? NAV_UI : 'fr');
@@ -235,7 +236,29 @@ const PVSFX = window.PVSFX = (() => {
     meow: (c, t) => { tone(c, 620, t, .42, 'triangle', .06, 980); tone(c, 980, t + .3, .25, 'triangle', .05, 560); },
     post: (c, t) => { tone(c, 900, t, .35, 'sine', .05, 160); tone(c, 1568, t + .3, .2, 'sine', .04); }
   };
-  return name => { if (!on() || !P[name]) return; try { primeAudio(); if (actx && actx.state === 'running') P[name](actx, actx.currentTime + .01); } catch (e) { /* */ } };
+  /* (29/11) de vrais bruitages (générés avec ElevenLabs) s'ils sont dans assets/sons/ ; sinon, le son synthétisé ci-dessus */
+  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { purr: .9, meow: .8, door: .7, tap: .5 };
+  /* assets/sons/sons.json liste les fichiers présents : une seule requête, pas de 404 en série tant qu'ils ne sont pas là */
+  let LIST = null;
+  const listP = () => LIST || (LIST = fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).catch(() => []));
+  function load(name) {
+    const f = FILES[name]; if (!f || BUF[name] !== undefined || !actx) return; BUF[name] = null;
+    listP().then(l => { if (!l.includes(f)) { BUF[name] = false; return; } fetchBuf(name, f); });
+  }
+  function fetchBuf(name, f) {
+    fetch('assets/sons/' + f + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => new Promise((ok, ko) => actx.decodeAudioData(a, ok, ko))).then(b => { BUF[name] = b; }).catch(() => { BUF[name] = false; });
+  }
+  document.addEventListener('pointerdown', () => { setTimeout(() => { primeAudio(); Object.keys(FILES).forEach(load); }, 50); }, { once: true });
+  return name => {
+    if (!on()) return;
+    try {
+      primeAudio(); if (!actx || actx.state !== 'running') return;
+      const b = BUF[name];
+      if (b) { const src = actx.createBufferSource(), g = actx.createGain(); g.gain.value = VOL[name] || .75; src.buffer = b; src.connect(g); g.connect(actx.destination); src.start(); return; }
+      if (b === undefined) load(name);
+      if (P[name]) P[name](actx, actx.currentTime + .01);
+    } catch (e) { /* */ }
+  };
 })();
 document.addEventListener('pointerdown', () => { try { primeAudio(); } catch (e) { /* */ } }, { once: true, capture: true });
 /* (29/11) le zoom du navigateur (Ctrl + molette, pincement du pavé tactile) agrandissait la page et piégeait l'écran (Firefox) : on le bloque, la molette zoome la caméra */
@@ -763,6 +786,7 @@ function setPlaceUI() {
   $('photoBtn').classList.toggle('hidden', inB); $('exitBtn').classList.toggle('hidden', !inB);
 }
 function enterBakery() {
+  PVSFX('door');
   place = 'bakery'; show(null); setPlaceUI();
   if (!bakeryBuilt && window.THREE) {
     bakeryBuilt = true;
@@ -865,7 +889,7 @@ $('phShoot').onclick = () => {
 
 /* ---------- onglets ---------- */
 function showTab(t) {
-  tab = t;
+  tab = t; document.body.classList.toggle('tab-town', t === 'town'); /* (29/11) l'étiquette « bakery » restait affichée dans « Mots » */
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $('pgStories').classList.toggle('hidden', t !== 'stories');
   $('pgWords').classList.toggle('hidden', t !== 'words');
@@ -955,26 +979,56 @@ const PLAN_ICO = { bakeryShop: '🥐', cafe: '☕', pharmacy: '💊', post: '✉
 function renderPlan() {
   const box = $('townPlan'); box.innerHTML = ''; if (!town || !town.plan || place !== 'town') { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
-  /* bande du haut : les façades (icône + nom anglais, un nom sur deux décalé pour ne pas se chevaucher) ; dessous : la place */
-  const P0 = town.plan(), W = 300, Hh = 210, umax = P0.umax, sx = u => (u + umax) / (2 * umax) * (W - 16) + 8;
-  const BT = 6, BB = 52, ST = 84, vTop = P0.front + .3, vBot = -7.5, sy = v => ST + (vTop - v) / (vTop - vBot) * (Hh - 8 - ST);
+  /* (29/11) une vraie petite carte illustrée : façades avec toit et auvent, rue pavée, arbres, fontaine, bancs, habitants,
+     lieux de mission en orange, pièces, ton chat, toi avec ta direction ; toucher un bâtiment = y aller */
+  const P0 = town.plan(), W = 320, Hh = 250, umax = P0.umax, sx = u => (u + umax) / (2 * umax) * (W - 16) + 8;
+  const BT = 14, BB = 66, ST = 104, vTop = P0.front + .3, vBot = -8, sy = v => ST + (vTop - v) / (vTop - vBot) * (Hh - 14 - ST), inMap = v => v <= vTop + .6 && v >= vBot - .3;
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'plan');
   const add = (tag, at, txt, par) => { const e = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; (par || svg).appendChild(e); return e; };
-  add('rect', { x: 0, y: 0, width: W, height: Hh, rx: 14, fill: '#9fcf7a' });
-  add('rect', { x: 4, y: BB - 4, width: W - 8, height: sy(-2.5) - BB + 4, rx: 10, fill: '#efe2c6' });
-  const quest = new Set(questMarks());
+  const defs = add('defs', {});
+  const pat = add('pattern', { id: 'cob', width: 10, height: 8, patternUnits: 'userSpaceOnUse' }, null, defs);
+  add('rect', { width: 10, height: 8, fill: '#ecdcbd' }, null, pat); add('ellipse', { cx: 3, cy: 3, rx: 2.4, ry: 1.7, fill: '#e2cfab' }, null, pat); add('ellipse', { cx: 8, cy: 7, rx: 2.2, ry: 1.6, fill: '#e2cfab' }, null, pat);
+  const gr = add('pattern', { id: 'grs', width: 14, height: 14, patternUnits: 'userSpaceOnUse' }, null, defs);
+  add('rect', { width: 14, height: 14, fill: '#a4d27e' }, null, gr); add('path', { d: 'M3 10 l1-3 l1 3 M10 5 l1-3 l1 3', stroke: '#8cc067', 'stroke-width': 1, fill: 'none' }, null, gr);
+  add('rect', { x: 0, y: 0, width: W, height: Hh, rx: 16, fill: 'url(#grs)' });
+  add('path', { d: `M6 ${BB - 2} H${W - 6} V${sy(-2.6)} Q${W / 2} ${sy(-3.6)} 6 ${sy(-2.6)} Z`, fill: 'url(#cob)', stroke: '#d6c09a', 'stroke-width': 1.5 });
+  const quest = new Set(questMarks()), qNpc = new Set((window.PVStory && PVStory.marks) ? PVStory.marks() : []);
+  /* arbres, étal, repères */
+  (P0.trees || []).filter(t => inMap(t[1])).forEach(t => { add('circle', { cx: sx(t[0]) + 1.5, cy: sy(t[1]) + 2, r: 7, fill: 'rgba(40,70,30,.18)' }); add('circle', { cx: sx(t[0]), cy: sy(t[1]), r: 7, fill: '#5f9d48', stroke: '#467a35', 'stroke-width': 1.5 }); add('circle', { cx: sx(t[0]) - 2, cy: sy(t[1]) - 2, r: 2.6, fill: '#7dbb5c' }); });
+  (P0.stall || []).filter(t => inMap(t[1])).forEach(t => add('text', { x: sx(t[0]), y: sy(t[1]) + 1, class: 'ico sm' }, '🍎'));
+  P0.marks.filter(m => inMap(m.v)).forEach(m => { if (m.id === 'fountain') { add('circle', { cx: sx(m.u), cy: sy(m.v), r: 9, fill: '#bfe3f2', stroke: '#8fbcd0', 'stroke-width': 2 }); add('circle', { cx: sx(m.u), cy: sy(m.v), r: 3, fill: '#fff' }); } else add('text', { x: sx(m.u), y: sy(m.v) + 1, class: 'ico sm' + (quest.has(m.id) ? ' q' : '') }, PLAN_ICO[m.id] || '•'); });
+  /* façades */
   P0.bld.sort((a, b) => a.u - b.u).forEach((b, k) => {
-    const x0 = sx(b.u - b.w / 2 + .2), x1 = sx(b.u + b.w / 2 - .2), cx = (x0 + x1) / 2, g = add('g', { class: 'pb' + (quest.has(b.id) ? ' quest' : '') });
-    add('rect', { x: x0, y: BT, width: x1 - x0, height: BB - BT, rx: 5, fill: b.col || '#e8d8b8' }, null, g);
-    add('text', { x: cx, y: (BT + BB) / 2 + 1, class: 'ico' }, PLAN_ICO[b.id] || '🏠', g);
-    const w = W_LABEL(b.id); if (w) add('text', { x: cx, y: BB + 12 + (k % 2) * 13, class: 'lab' }, w, g);
-    g.addEventListener('click', () => { if (town.walkToBld && town.walkToBld(b.id)) { show(null); toast((U.goingTo || 'En route : ') + (w || '')); } });
+    const x0 = sx(b.u - b.w / 2 + .2), x1 = sx(b.u + b.w / 2 - .2), cx = (x0 + x1) / 2, wd = x1 - x0, g = add('g', { class: 'pb' + (quest.has(b.id) ? ' quest' : '') });
+    add('path', { d: `M${x0 - 2} ${BT + 12} L${cx} ${BT - 4} L${x1 + 2} ${BT + 12} Z`, fill: b.roof || '#b5654a', stroke: 'rgba(60,30,20,.35)', 'stroke-width': 1 }, null, g);
+    add('rect', { x: x0, y: BT + 10, width: wd, height: BB - BT - 10, rx: 3, fill: b.col || '#e8d8b8', class: 'wall' }, null, g);
+    if (b.awning) for (let i = 0; i < 6; i++) add('rect', { x: x0 + wd * i / 6, y: BB - 16, width: wd / 6 + .2, height: 6, fill: i % 2 ? '#fff8ee' : b.awning }, null, g);
+    add('rect', { x: cx - 4, y: BB - 10, width: 8, height: 10, rx: 3, fill: 'rgba(60,40,30,.55)' }, null, g);
+    add('circle', { cx, cy: BT + 24, r: 10, fill: '#fff8ee', stroke: 'rgba(60,40,30,.2)' }, null, g);
+    add('text', { x: cx, y: BT + 25, class: 'ico' }, PLAN_ICO[b.id] || '🏠', g);
+    const w = W_LABEL(b.id) || '?', ly = BB + 12 + (k % 2) * 15, tw = Math.max(26, w.length * 6.2 + 10);
+    add('rect', { x: cx - tw / 2, y: ly - 9, width: tw, height: 14, rx: 7, fill: quest.has(b.id) ? '#ff8a3d' : '#fff8ee', stroke: 'rgba(60,40,30,.25)' }, null, g);
+    add('text', { x: cx, y: ly + 1, class: 'lab' + (quest.has(b.id) ? ' on' : '') }, w, g);
+    g.addEventListener('click', () => { if (town.walkToBld && town.walkToBld(b.id)) { show(null); toast((U.goingTo || 'En route : ') + w); } });
   });
-  P0.marks.forEach(m => add('text', { x: sx(m.u), y: sy(m.v) + 1, class: 'ico sm' + (quest.has(m.id) ? ' q' : '') }, PLAN_ICO[m.id] || '•'));
-  (P0.coins || []).forEach(c => add('circle', { cx: sx(c[0]), cy: sy(c[1]), r: 4.5, fill: '#f2c94c', stroke: '#a8781a', 'stroke-width': 1.5 }));
+  /* habitants (initiale dans une pastille de couleur), pièces, chat */
+  const NPC_COL = { tom: '#e8a33a', rosa: '#e98aa0', leo: '#9a6a44', maya: '#2fae86', sam: '#c8322f', jones: '#1d2a4a', okafor: '#2a7a8a', pemberton: '#5a5a6a', fiona: '#b8322f', brodie: '#c8322f', thief: '#e2b400' };
+  (P0.people || []).filter(p => inMap(p.v)).forEach(p => {
+    const nm = ((PV.NPCS[p.id] && PV.NPCS[p.id].name) || (PV.STORY1 && PV.STORY1.who && PV.STORY1.who[p.id] ? PV.STORY1.who[p.id].split(' · ')[0] : p.id)).replace(/^(Mrs?|PC|Dr)\.? /, ''), x = sx(p.u), y = sy(p.v), q = qNpc.has(p.id);
+    if (q) add('circle', { cx: x, cy: y, r: 11, fill: 'none', stroke: '#ff8a3d', 'stroke-width': 3, class: 'pulse' });
+    add('circle', { cx: x, cy: y, r: 6.5, fill: NPC_COL[p.id] || '#7a6a8a', stroke: '#fff', 'stroke-width': 1.8 });
+    add('text', { x, y: y + 2.6, class: 'ini' }, nm[0]);
+    add('text', { x, y: y + 15, class: 'nm' + (q ? ' on' : '') }, nm);
+  });
+  (P0.coins || []).forEach(c => { add('circle', { cx: sx(c[0]), cy: sy(c[1]), r: 4.5, fill: '#f2c94c', stroke: '#a8781a', 'stroke-width': 1.5 }); add('text', { x: sx(c[0]), y: sy(c[1]) + 2.2, class: 'ini dk' }, '£'); });
   if (P0.cat) add('text', { x: sx(P0.cat[0]), y: sy(P0.cat[1]) + 1, class: 'ico sm' }, '🐈');
-  add('circle', { cx: sx(P0.me[0]), cy: Math.max(ST, sy(P0.me[1])), r: 8, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 3 });
-  add('text', { x: sx(P0.me[0]), y: Math.max(ST, sy(P0.me[1])) + 20, class: 'lab me' }, U.you || 'Toi');
+  /* toi : pastille orange + flèche de direction */
+  const mx = sx(P0.me[0]), my = Math.max(ST - 6, Math.min(Hh - 10, sy(P0.me[1]))), dl = Math.hypot(P0.dir[0], P0.dir[1]) || 1, ax = P0.dir[0] / dl, ay = -P0.dir[1] / dl;
+  add('path', { d: `M${mx + ax * 16} ${my + ay * 16} L${mx - ay * 6 + ax * 6} ${my + ax * 6 + ay * 6} L${mx + ay * 6 + ax * 6} ${my - ax * 6 + ay * 6} Z`, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 1.5 });
+  add('circle', { cx: mx, cy: my, r: 8, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 3 });
+  add('text', { x: mx, y: my + 22, class: 'nm me' }, U.you || 'Toi');
+  /* boussole */
+  add('circle', { cx: W - 20, cy: Hh - 20, r: 11, fill: 'rgba(255,248,238,.85)', stroke: 'rgba(60,40,30,.25)' }); add('path', { d: `M${W - 20} ${Hh - 29} L${W - 16} ${Hh - 20} L${W - 24} ${Hh - 20} Z`, fill: '#c8322f' }); add('text', { x: W - 20, y: Hh - 12, class: 'ini dk' }, 'N');
   box.appendChild(svg);
 }
 const W_LABEL = id => (W[id] && (L.found.includes(id) || PLACE_TAGS.has(id))) ? W[id][T] : '';

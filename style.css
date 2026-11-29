@@ -598,3 +598,18 @@ body.story-on #misBtn{display:none!important}
 .bagRow.on{border-color:#16806f;background:#f1fbf7}
 .bagEmpty{margin:0 0 6px;font:600 13px Nunito,sans-serif;color:#8a7258}
 @media(max-width:640px){.placePill.mapMode .lbl,.placePill.mapMode svg{display:none}.placePill.mapMode{padding:0 11px;font-size:17px}}
+/* (29/11) hors de l'onglet Ville : pas d'étiquette, de bouton Entrer ni de menu du chat qui flottent */
+body:not(.tab-town) #wordTag,body:not(.tab-town) #enterBtn,body:not(.tab-town) #catMenu{display:none!important}
+/* (29/11) liste des langues lisible (sous Windows, le menu déroulant est sombre) */
+.uiPick select option{color:#1d2142;background:#fff8ee}
+/* (29/11) carte illustrée */
+#townPlan .pb .wall{stroke:rgba(60,40,20,.35);stroke-width:1.2}
+#townPlan .pb.quest .wall{stroke:#ff8a3d;stroke-width:3.5;animation:planPulse 1.2s ease-in-out infinite}
+#townPlan .lab{font:800 9.5px Nunito,sans-serif;text-anchor:middle;dominant-baseline:middle;fill:#3a2e22;stroke:none;paint-order:normal}
+#townPlan .lab.on{fill:#fff}
+#townPlan .ini{font:900 7.5px Nunito,sans-serif;text-anchor:middle;fill:#fff}
+#townPlan .ini.dk{fill:#6b4a12}
+#townPlan .nm{font:800 7.5px Nunito,sans-serif;text-anchor:middle;fill:#3a2e22;paint-order:stroke;stroke:#fff8ee;stroke-width:2.5px}
+#townPlan .nm.on,#townPlan .nm.me{fill:#c2551a}
+#townPlan .pulse{animation:planPulseR 1.2s ease-in-out infinite}
+@keyframes planPulseR{50%{stroke-width:1;opacity:.5}}

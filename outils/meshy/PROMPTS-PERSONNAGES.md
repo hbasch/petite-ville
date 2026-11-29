@@ -166,3 +166,16 @@ Négatif :
 ```
 realistic, long coat, long dress, long apron, fused legs, props, bag, backpack, briefcase, open mouth, glossy, text
 ```
+
+## Le personnage du joueur → `player.glb` (ajouté le 29/11)
+
+Attention : les accessoires achetés dans le jeu (casquettes, écharpe, sac à dos, tote bag, rose) se posent aujourd'hui sur le personnage fait en code. Avec un modèle Meshy, il faudra des points d'accroche (tête, cou, dos, main) : garder les cheveux courts et rien sur la tête.
+
+**Gemini** (joindre l'image de face de Rosa) :
+
+Create FOUR SEPARATE IMAGES of the same character, one image per view (do not put the views together on one sheet): 1) front view, 2) left side view, 3) back view, 4) right side view. Same character, same scale, same pose and same framing in all four.
+Character: a friendly young traveller who has just arrived in a new town, gender-neutral, for a cosy village life-sim game. Style: handmade plasticine / claymation miniature, slightly imperfect hand-sculpted surfaces, soft fingerprints, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Proportions like a Nintendo village life-sim character: big round head about 40% of total height, small rounded body, short stubby legs clearly separated with a visible gap between them, small mitten hands. Pose: neutral A-pose, arms about 35 degrees away from the body, palms facing the thighs, feet slightly apart pointing forward. Face: curious friendly expression, small closed smile, rosy cheeks. Outfit: short tousled brown hair, close to the head (a cap must fit on it later), nothing on the head; mustard-yellow hoodie with the hood down, no strings; blue jeans; white sneakers. No bag, no backpack, no scarf, nothing in the hands, nothing hanging. Full body visible, plain light grey background, soft even lighting, no text, no letters, no logo.
+
+**Meshy direct** :
+
+Stylised claymation young traveller, gender-neutral, hand-sculpted plasticine look, matte clay, muted warm colours. Big round head (40% of height), small round body, short stubby legs with a clear gap between them, mitten hands. A-pose, arms 35 degrees away from body, feet slightly apart. Curious friendly face, small closed smile, rosy cheeks. Short tousled brown hair close to the head, nothing on the head. Mustard-yellow hoodie, hood down, no strings. Blue jeans, white sneakers. No bag, no scarf, no props, nothing hanging, nothing in hands.

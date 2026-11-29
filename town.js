@@ -814,7 +814,7 @@ if (COUNTRY === 'gb') {
   }
   /* cabine téléphonique rouge */
   {
-    const [x, z] = polar(postAng + .21, 9.25), b = at('phonebox', x, z, postAng + .21 + Math.PI), red = C('#c8202a'), gl = C('#d8e6ea', { roughness: .2 });
+    const [x, z] = polar(postAng + .23, 8.05), b = at('phonebox', x, z, postAng + .23 + Math.PI) /* (29/11) plus devant : elle rentrait dans l'auvent de la poste */, red = C('#c8202a'), gl = C('#d8e6ea', { roughness: .2 });
     mk(rbox(.92, .14, .92, .05, 2), red, 0, .07, 0, b); mk(rbox(.82, 2.25, .82, .06, 2), red, 0, 1.25, 0, b);
     [0, Math.PI / 2, -Math.PI / 2].forEach(ry => { const f = new THREE.Group(); f.rotation.y = ry; b.add(f); mk(G_('pbgl', () => rbox(.56, 1.5, .02, .01, 1)), gl, 0, 1.22, .42, f); for (let k = 1; k < 8; k++) mk(G_('pbh', () => rbox(.56, .03, .03, .005, 1)), red, 0, .47 + k * .19, .43, f); [-1, 1].forEach(sg => mk(G_('pbv', () => rbox(.03, 1.5, .03, .005, 1)), red, sg * .1, 1.22, .43, f)); mk(G_('pbsign', () => rbox(.6, .14, .02, .01, 1)), C('#f6efe2', { emissive: '#f6efe2', emissiveIntensity: .1 }), 0, 2.2, .42, f); });
     mk(rbox(.92, .12, .92, .05, 2), red, 0, 2.42, 0, b); const dome = mk(new THREE.CylinderGeometry(.44, .44, .9, 16, 1, false, 0, Math.PI), red, 0, 2.48, 0, b); dome.rotation.set(0, 0, Math.PI / 2); dome.scale.set(.35, 1, 1);
@@ -953,7 +953,8 @@ function person(id, lk, mode, x, z, rot, extra) {
   const c = makeChar(lk), grp = item(id === 'passerby' ? 'npc:passerby' : 'npc:' + id);
   grp.add(c.g); grp.position.set(x, 0, z); grp.rotation.y = rot;
   let bub = null;
-  if (id !== 'passerby') { bub = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleT, depthWrite: false })); bub.scale.set(.42, .42, 1); bub.position.set(0, 1.78, 0); grp.add(bub); }
+  /* (29/11) la bulle se pose au-dessus du chapeau ou du chignon (à 1,78 m fixe, elle rentrait dans la casquette de Leo) et passe devant la tête */
+  if (id !== 'passerby') { bub = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleT, depthWrite: false, depthTest: false })); bub.renderOrder = 20; bub.scale.set(.42, .42, 1); const bb = new THREE.Box3().setFromObject(grp); bub.position.set(0, Math.max(1.78, (bb.max.y - grp.position.y) + .32), 0); grp.add(bub); }
   grp.userData.dyn = true;
   const o = Object.assign({ id, grp, c, mode, base: rot, bub, t: rnd(0, 10), blink: rnd(1, 4), wave: 0, talk: false, waved: false }, extra || {});
   if (mode === 'sit') { c.P.legs.forEach(l => { l.rotation.x = -1.45; }); c.g.position.y = .12; c.P.shadow.visible = false; } else c.g.position.y = .03;
@@ -1657,7 +1658,7 @@ function pick(e) {
 /* doigts et souris : un doigt = regarder (glisser) ou marcher / toucher (tap) ; deux doigts = zoom (pincer) ;
    molette = zoom. Pendant un geste à deux doigts, ni rotation ni clic parasite. */
 const touches = new Map(); let pinch = null, multi = false, zoomT = 1, zoomV = 1;
-const ZMIN = .5, ZMAX = 1.15, setZoom = z => { zoomT = Math.max(ZMIN, Math.min(ZMAX, z)); };
+const ZMIN = .75, ZMAX = 1.15, /* (29/11) .5 : la caméra finissait collée aux têtes */ setZoom = z => { zoomT = Math.max(ZMIN, Math.min(ZMAX, z)); };
 const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
 canvas.addEventListener('pointerdown', e => {
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { canvas.setPointerCapture(e.pointerId); } catch (er) { /* */ }
@@ -2256,9 +2257,14 @@ function loop() {
    (u le long des façades, v vers elles ; la courbure est retirée pour dessiner une rue droite) */
 function plan() {
   const flat = (x, z) => { const [u, v] = W2S(x, z); return [+u.toFixed(2), +(v - CURV * u * u).toFixed(2)]; }, out = { umax: UMAX, front: RAD - 2.2, bld: [], marks: [], me: flat(pos.x, pos.z) };
-  B.forEach((sp, i) => { if (OPEN(i)) return; const g = hits.find(h => h.userData.id === sp.id && h.parent === scene); if (!g) return; const [u, v] = flat(g.position.x, g.position.z); out.bld.push({ id: sp.id, u, v, w: sp.w, col: sp.color }); });
+  B.forEach((sp, i) => { if (OPEN(i)) return; const g = hits.find(h => h.userData.id === sp.id && h.parent === scene); if (!g) return; const [u, v] = flat(g.position.x, g.position.z); out.bld.push({ id: sp.id, u, v, w: sp.w, col: sp.color, roof: sp.roof, awning: sp.awning }); });
   ['phonebox', 'postbox', 'fountain', 'bench'].forEach(id => hits.filter(h => h.userData.id === id).forEach(h => { const p = h.getWorldPosition(new THREE.Vector3()); const [u, v] = flat(p.x, p.z); out.marks.push({ id, u, v }); }));
   out.coins = coins.map(c => flat(c.g.position.x, c.g.position.z)); if (myCat) out.cat = flat(myCat.g.position.x, myCat.g.position.z);
+  /* (29/11) carte plus riche : arbres, étal, habitants visibles, direction du joueur */
+  out.trees = hits.filter(h => h.userData.id === 'tree').map(h => { const p = h.getWorldPosition(new THREE.Vector3()); return flat(p.x, p.z); });
+  out.stall = hits.filter(h => h.userData.id === 'stall').map(h => { const p = h.getWorldPosition(new THREE.Vector3()); return flat(p.x, p.z); });
+  out.people = people.filter(p => p.grp.visible && p.id !== 'passerby').map(p => { const [u, v] = flat(p.grp.position.x, p.grp.position.z); return { id: p.id, u, v }; });
+  { const fy = me ? me.g.rotation.y : yaw, [u1, v1] = flat(pos.x + Math.sin(fy), pos.z + Math.cos(fy)); out.dir = [u1 - out.me[0], v1 - out.me[1]]; }
   return out;
 }
 /* aller devant un bâtiment (depuis la carte) */

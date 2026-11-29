@@ -111,6 +111,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Glisser loin pour courir** (jusqu'à 1,45 fois la marche) ; **zoom du navigateur bloqué** (Ctrl + molette ou pincement : l'écran restait agrandi dans Firefox ; Ctrl + 0 le remet) ; molette de Firefox corrigée.
 - **Renommer le dépôt en `chatterville`** : le jeton GitHub de la session ne le permet pas. À faire par l'utilisateur (Settings › General › Repository name). Le site passera à `hbasch.github.io/chatterville/` (l'ancienne adresse ne redirige pas) ; penser à mettre la nouvelle adresse dans Supabase (Authentication › URL Configuration). Ensuite, mettre à jour les liens de la fiche et du README.
 
+## 29/11, 18 h 40 : retours en jeu, bruitages, carte illustrée
+
+- **Corrigé** : la cabine téléphonique sortie de l'auvent de la poste ; la caméra ne s'approche plus autant (zoom mini 0,75) ; la bulle de dialogue au-dessus de la tête (et plus dedans) ; le tapis de la boulangerie au-dessus du sol ; l'étiquette « bakery » ne reste plus affichée dans l'onglet Mots ; la liste des langues lisible (texte foncé sur fond clair).
+- **Carte de la ville illustrée** : maisons avec toit et auvent, icône et nom de chaque lieu, arbres, fontaine, habitants avec leur prénom, quêtes qui pulsent, pièces, ton chat, ta flèche, une boussole ; toucher un lieu t'y emmène.
+- **Bruitages ElevenLabs** : 10 sons générés (1 prise chacun, 500 crédits, forfait gratuit, **usage non commercial**) dans le flow `hBmFotzoOlMYdSUG4pja` : pièce, caisse, étape, cadeau, ronron, miaou, carte postée, clochette de porte, clic, erreur. **Je n'ai pas pu les télécharger** (le site d'ElevenLabs est bloqué depuis l'espace de travail et depuis le PC par le relais). À faire par l'utilisateur : les télécharger depuis le flow dans `Documents\Chatterville - reprise\sons\` avec les noms `piece.mp3, caisse.mp3, etape.mp3, cadeau.mp3, ronron.mp3, miaou.mp3, poste.mp3, clochette.mp3, clic.mp3, erreur.mp3`. Le code est prêt : il lit `assets/sons/sons.json` et joue les fichiers listés, sinon le son synthétisé.
+- **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
+- **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
@@ -121,11 +129,12 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
 - La place plus petite : quelle piste (bâtiments plus étroits, moins de bâtiments, ou une seconde rangée) ?
-- Passer à l'offre ElevenLabs payante avant de générer les voix.
+- Passer à l'offre ElevenLabs payante avant de générer les voix (il reste environ 530 crédits gratuits ; les sons du 29/11 seront à refaire sur l'offre payante avant de vendre).
+- Acheter chatterville.com (registrar au choix : Cloudflare, Porkbun, OVH).
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. **Prochaines séances : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; des vrais bruitages (l'utilisateur peut les générer).** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
+Voir `CHANTIERS.md`. **Prochaines séances : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; brancher les vrais bruitages dès que l'utilisateur a déposé les fichiers dans `sons\`.** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 
