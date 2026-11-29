@@ -1,0 +1,35 @@
+# Voix anglaises : distribution et budget (29/11, offre Starter)
+
+Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mode libre **et de l'histoire** (chapitres 1 et 2, boutique, poste) et les compare à `audio/en/index.json`.
+
+- 758 répliques, 23 840 caractères. Déjà enregistrées : 331 (offre gratuite, donc **pas utilisables pour vendre ni pour la promotion**).
+- Coût mesuré : eleven_v4 = 1 crédit par caractère ; flash (mots) ≈ 0,5.
+- Tout refaire : environ 22 800 crédits (sur 30 534 par mois). Seulement les manquantes : environ 14 100.
+- Les répliques avec ton prénom ({n}, épellation) restent en voix du navigateur (11 répliques).
+
+| Qui | Voix ElevenLabs | voice_id | Répliques | Caractères |
+|---|---|---|---|---|
+| Tom (boulanger, `tom` et `baker`) | Pete Gates, Glaswegian chaleureux | eVKQybPTL0poBPxBa8L6 | 80 | 3 144 |
+| Rosa | Anna, Édimbourg | uNrshbzdyxF1WMdteTyB | 49 | 2 013 |
+| Leo | Sinclair, calme et posé | s4PhRwAGIyeEpXr8rZJf | 46 | 1 973 |
+| Maya | Piper Monroe, jeune et douce | InE4naNnowIxWA78Z5kE | 46 | 1 910 |
+| Sam | Kev, enjoué | EGujxig4hSterFerZs3X | 37 | 1 471 |
+| Passants | Jenny | VGEVi3E0hARQ99wIXvJG | 5 | 58 |
+| Mots (flash) | John | h194bY5xBKzOKQYzA1N5 | 120 | 2 148 |
+| Joueur (`you`, `me`) | Steven | wnbtVuRBgnPmE1cCeLUN | 173 | 3 939 |
+| **Nouveaux** | | | | |
+| Mr Pemberton (notaire) | Angus, calme et mesuré | lpJ712UnnFDmLdkFINx5 | 48 | 2 191 |
+| PC Jones (policier) | Derek Robinson, Glasgow, direct | 7sZVLqr2ZW4afp4vkx7N | 48 | 1 711 |
+| Mr Okafor (pharmacien) | Obinna, nigérian, posé | ideEOMYLgcyF9rr94ycz | 43 | 1 473 |
+| Fiona (souvenirs) | Alba Mac, Édimbourg, animée | eh9GHWIaYsZB3Alk8wrY | 20 | 584 |
+| Mrs Brodie (poste) | Iona, chaleureuse, humour | r3jX8PdCqoCV8ddsyMEg | 15 | 525 |
+| Mrs Patel (cliente) | Tina, indienne, accent britannique | KrfvGW2D1x6nS5QnRj2q | 8 | 247 |
+| L'opératrice | Isla Skye, claire | TVmbglAk3F1GkiCoOq47 | 7 | 185 |
+| Le voleur (ciré jaune) | Ewan, jeune écossais | vMIed7vJke9L7ACW0REf | 7 | 134 |
+| Jack (petit garçon) | voix du navigateur (pas de voix d'enfant dans la bibliothèque) | | 6 | 134 |
+
+## Méthode (voir aussi `outils/README.md`)
+1. Une prise par personnage, toutes ses répliques séparées par une ligne vide, une seule variation.
+2. Transcription Scribe de chaque prise (heure de chaque mot).
+3. Récupération : le site elevenlabsusercontent.com est bloqué depuis l'espace de travail et depuis le shell du PC. Passer par Chrome (onglet sur un des fichiers, `fetch` de tous, un seul fichier JSON en base64 téléchargé), puis **le dossier Téléchargements doit être connecté** à la conversation (bouton « Ajouter un dossier » de l'appli Claude), ou déplacer le fichier dans `Documents\Chatterville - reprise\`.
+4. `align.py` coupe et recale chaque réplique, écrit `audio/en/<qui>-NN.mp3` et `index.json`.

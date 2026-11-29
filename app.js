@@ -269,10 +269,14 @@ document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, 
    Coupée avec localStorage pv_music = '0' (réglage dans « Progrès »). */
 const PVMUS = window.PVMUS = (() => {
   const on = () => { try { return localStorage.getItem('pv_music') !== '0'; } catch (e) { return true; } };
-  const TR = { town: { src: 'assets/musique/village.mp3', vol: .3 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .22 } };
+  const TR = { town: { src: 'assets/musique/village.mp3', vol: .16 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .12 } };
+  /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
+  const AMB = { src: 'assets/sons/ambiance.mp3', vol: .2 }; let ambOk = false;
+  fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { ambOk = Array.isArray(l) && l.includes('ambiance'); apply(); }).catch(() => {});
+  const sfxOn = () => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } };
   let cur = null, ducked = false, ready = false;
   function node(k) {
-    const t = TR[k]; if (t.el) return t; if (!actx) return null;
+    const t = k === 'amb' ? AMB : TR[k]; if (t.el) return t; if (!actx) return null;
     t.el = new Audio(t.src); t.el.loop = true; t.el.preload = 'auto';
     try { t.g = actx.createGain(); t.g.gain.value = 0; actx.createMediaElementSource(t.el).connect(t.g); t.g.connect(actx.destination); } catch (e) { t.g = null; }
     return t;
@@ -285,13 +289,20 @@ const PVMUS = window.PVMUS = (() => {
       if (want && t.el.paused) t.el.play().catch(() => {});
       clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.el.pause(); }, 1600);
     });
+    if (!ambOk) return;
+    const a = node('amb'); if (!a) return;
+    const out = place === 'town' && tab === 'town' && !document.body.classList.contains('sheet-open');
+    const av = sfxOn() && out && !document.hidden && !ducked ? AMB.vol * (cur === 'talk' ? .45 : 1) : 0;
+    if (a.g) a.g.gain.setTargetAtTime(av, actx.currentTime, av ? 1.2 : .4); else a.el.volume = av;
+    if (av && a.el.paused) a.el.play().catch(() => {});
+    clearTimeout(a.h); if (!av) a.h = setTimeout(() => { if (a.g && a.g.gain.value < .01) a.el.pause(); }, 2500);
   }
   const want = () => document.body.classList.contains('dlg-open') ? 'talk' : 'town';
-  function update() { const k = want(); if (k !== cur) { cur = k; apply(); } }
+  function update() { cur = want(); apply(); }
   document.addEventListener('pointerdown', () => { primeAudio(); if (!actx) return; ready = true; cur = want(); const t = node('talk'); if (t && t.el) t.el.play().then(() => { if (cur !== 'talk') t.el.pause(); }).catch(() => {}); apply(); }, { once: true });
   new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', apply);
-  return { duck(d) { ducked = !!d; apply(); }, set(v) { try { localStorage.setItem('pv_music', v ? '1' : '0'); } catch (e) { /* */ } apply(); }, on };
+  return { refresh: () => apply(), duck(d) { ducked = !!d; apply(); }, set(v) { try { localStorage.setItem('pv_music', v ? '1' : '0'); } catch (e) { /* */ } apply(); }, on };
 })();
 /* le détecteur de silence a besoin d'un AudioContext, lancé pendant l'appui (sinon l'iPhone le laisse en pause) */
 function primeAudio() {
@@ -778,6 +789,7 @@ $('enter').onclick = () => { $('intro').classList.add('hidden'); if (place === '
 
 /* ---------- la place et la boulangerie ---------- */
 function setPlaceUI() {
+  if (window.PVMUS) setTimeout(() => PVMUS.refresh(), 0);
   const inB = place === 'bakery';
   $('timeBtn').classList.toggle('hidden', inB); if (inB) timePop(false);
   /* (29/11) on ne voyait pas que ce bouton ouvre la carte ; sur téléphone, l'icône seule (tout tient sur une ligne) */
@@ -850,7 +862,7 @@ function updToggles() {
   $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
 }
 $('musicTgl').onclick = () => { PVMUS.set(!PVMUS.on()); updToggles(); };
-$('sfxTgl').onclick = () => { const f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })(); try { localStorage.setItem('pv_sfx', f ? '0' : '1'); } catch (e) { /* */ } updToggles(); if (!f) PVSFX('ok'); };
+$('sfxTgl').onclick = () => { const f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })(); try { localStorage.setItem('pv_sfx', f ? '0' : '1'); } catch (e) { /* */ } updToggles(); PVMUS.refresh(); if (!f) PVSFX('ok'); };
 $('bugBtn').onclick = () => {
   let gpu = '?'; try { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; try { const lc = g && g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e2) { /* */ } } catch (e) { /* */ }
   const lines = ['Rapport Chatterville ' + new Date().toISOString(), location.href, navigator.userAgent, 'écran ' + innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio, 'GPU ' + gpu, 'lieu ' + place + ' · mode compatible ' + (window.PVClay && PVClay.SAFE ? 'oui' : 'non'), 'images/s ' + (window.PVFPS || '?') + ' · écran ' + screen.width + 'x' + screen.height, 'micro ' + (useEL() ? 'ElevenLabs (' + (recMime() || '?') + ')' : 'navigateur') + ' · reconnaissance du navigateur ' + (SR ? (window.SpeechRecognition ? 'oui' : 'webkit') : 'non') + (noMic() ? ' · mode sans micro' : ''), 'erreurs :'].concat((window.PVLOG || []).slice(-15), ['micro :'], MICLOG.slice(-40));

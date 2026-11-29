@@ -184,6 +184,20 @@ PVClay.bake(baker);
 const head=BP.head;
 const bubT=tex(128,128,(g)=>{g.fillStyle='#ffc845';g.beginPath();g.arc(64,58,50,0,Math.PI*2);g.fill();g.beginPath();g.moveTo(50,100);g.lineTo(64,124);g.lineTo(78,100);g.fill();g.fillStyle='#2a1a12';g.font='700 66px Fredoka,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Hi!',64,60)});
 const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:bubT,depthTest:false}));bubble.scale.set(.36,.36,1);bubble.position.set(0,2.62,0);baker.add(bubble);
+/* (29/11) Tom modelé (Meshy) : remplace le boulanger fait en code quand le fichier est là ; squelette automatique et matière
+   partagés avec la place (window.PVGlb, town.js). Accoudé au comptoir : bras vers l'avant ; il respire, hoche la tête en parlant. */
+let TG=null;
+function loadTom(){if(TG||!THREE.GLTFLoader||!window.PVGlb||/[?&]glb=0/.test(location.search))return;TG={};
+ new THREE.GLTFLoader().load(PVGlb.cfg('tom').url,gl=>{try{
+  const cfg=PVGlb.cfg('tom'),m=gl.scene,box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),s=2.0/sz.y;/* même taille que l'ancien boulanger (agrandi 1,12, sur une marche) */
+  m.scale.setScalar(s);m.position.set(-(box.min.x+box.max.x)/2*s,-box.min.y*s+.12,-(box.min.z+box.max.z)/2*s);
+  let mesh=null;m.traverse(c=>{if(!c.isMesh)return;if(!mesh)mesh=c;c.castShadow=!mobile;c.receiveShadow=true;PVGlb.mat(c.material);});
+  baker.traverse(c=>{if(c.isMesh)c.visible=false;});
+  const w=new THREE.Group();w.add(m);baker.add(w);
+  const rg=PVGlb.rig(mesh,cfg);rg.sk.traverse(c=>{c.userData.id='baker';});
+  TG={rg,w};
+ }catch(e){console.warn('tom',e);TG=null;}},undefined,()=>{TG=null;});}
+setTimeout(loadTom,300);if(/[?&]debug\b/.test(location.search))window.__TG=()=>({TG:TG&&Object.keys(TG),glb:!!window.PVGlb});
 
 /* ---------- four à pain : briques en coussins de pâte posées une à une, voûte autour de la gueule, braises ---------- */
 const oven=item('oven');
@@ -504,6 +518,13 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  const mo=talking?.4+Math.abs(Math.sin(t*14))*.9:.01;BP.open.scale.y+=(mo-BP.open.scale.y)*.4;BP.smile.visible=BP.open.scale.y<.3;
  BP.brows[0].position.y+=(BP.browY+(talking?.015+.015*Math.sin(t*5):0)-BP.brows[0].position.y)*.2;
  if(!reduce)BP.body.scale.y=1+Math.sin(t*2.2)*.012;
+ if(!TG)loadTom();/* la boulangerie peut être construite avant la place (window.PVGlb) */
+ if(TG&&TG.rg){const r=TG.rg,tk=talking?1:0,br=reduce?0:Math.sin(t*2.1);
+  r.chest.scale.set(1+br*.005,1+br*.012,1+br*.006);r.head.scale.set(1/r.chest.scale.x,1/r.chest.scale.y,1/r.chest.scale.z);
+  r.head.rotation.set(.06+tk*Math.sin(t*4.3)*.07,Math.sin(t*.6)*.1+tk*Math.sin(t*1.3)*.1,tk*Math.sin(t*1.9)*.06);
+  const g=tk*Math.max(0,Math.sin(t*.9));
+  r.armL.rotation.set(-.85-g*.45,0,-.42);r.armR.rotation.set(-.85,0,.42);
+  r.chest.rotation.set(.05,tk*Math.sin(t*1.6)*.05,0);}
  /* marche : clavier (ZQSD / WASD / flèches) ou point visé par un tap, avec élan et freinage */
  if(ACI)yaw=0;else PVClay.U.clipOn.value=0;
  fwd.set(-Math.sin(yaw),0,-Math.cos(yaw));right.set(Math.cos(yaw),0,-Math.sin(yaw));wish.set(0,0,0);

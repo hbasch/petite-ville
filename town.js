@@ -1143,7 +1143,13 @@ function rigGlb(mesh, cfg) {
    fade: hauteur du fondu de la cuisse, w: largeur max d'une jambe } ; à omettre pour un personnage en robe longue.
    waist : hauteur de la taille (bas du buste qui respire). L'ancienne Rosa (v1, sans jambes) reste dans assets/rosa_v1.glb. */
 const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12, y: .555, ay: .47, s: .6, f: .04 }, legs: true, waist: .43, mouth: false,
-  mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' } };
+  mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' },
+  /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
+     mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
+  tom: { url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 } };
+/* partagé avec la boulangerie (scene.js) : le même squelette automatique et la même matière */
+const glbMat = mt => { mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); };
+window.PVGlb = { rig: (mesh, cfg) => rigGlb(mesh, cfg), mat: glbMat, cfg: id => GLB_CHARS[id] };
 /* chargés juste après la première image (la version en code s'affiche d'abord) : le décodage et le « squelette »
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
 let glbAsked = false;
@@ -1157,10 +1163,10 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
       m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile; c.receiveShadow = true;
-        const mt = c.material; mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4;
+        const mt = c.material;
         /* la texture Meshy est déjà sculptée : peu de relief en plus (sinon des taches sombres de près), liseré moins rouge,
            et la lumière d'appoint des personnages (visible le soir, dos aux vitrines) */
-        mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); });
+        glbMat(mt); });
       let rig = null; try { let mesh = null; m.traverse(c => { if (c.isMesh && !mesh) mesh = c; }); if (mesh) rig = rigGlb(mesh, cfg); } catch (e) { console.warn('rig', e); }
       /* le pivot sert aux mouvements : on bascule autour des pieds, comme une figurine qu'on déplace */
       const pivot = new THREE.Group(); pivot.add(m); o.grp.add(pivot);

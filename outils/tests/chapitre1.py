@@ -65,7 +65,8 @@ def run(b):
     logs.append(f"carte fin visible={pg.is_visible('#stCard')} " + (pg.inner_text('#stCard h2') if pg.is_visible('#stCard') else '')); shot('12_card')
     logs.append('étape ' + json.dumps(pg.evaluate('PVT.story()'), ensure_ascii=False))
     pg.click('#stCard .btn >> nth=1'); time.sleep(.5)  # « Plus tard » (le premier bouton ouvre le chapitre 2)
-    pg.click('#helpBtn'); time.sleep(.6); pg.click('#restartStory'); time.sleep(.6); shot('13_restart')
+    pg.click('#bagBtn'); time.sleep(.6); pg.get_by_text('Aide et réglages').click(); time.sleep(.6);  # (29/11) l'aide est dans le sac
+    pg.click('#restartStory'); time.sleep(.6); shot('13_restart')
     pg.click('#stCard .btn >> nth=0'); time.sleep(9)
     logs.append(f"après recommencer : carte de départ={pg.is_visible('#stCard')} histoire={pg.evaluate('PVT.story()')}")
     ctx.close()

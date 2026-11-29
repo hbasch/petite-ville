@@ -119,6 +119,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 29/11, 19 h 15 : Tom en 3D, offre ElevenLabs payante, ambiance de place
+
+- **Tom (Meshy « Clay Chef Mascot »)** dans le jeu : sur la place (`GLB_CHARS.tom`, town.js) et **derrière le comptoir de la boulangerie** (scene.js, accoudé, il respire et hoche la tête en parlant). Le squelette automatique et la matière sont partagés (`window.PVGlb`). Fichier optimisé : 5,5 Mo → 112 Ko (`assets/tom.glb`). Mesures relevées sur un rendu de face et de profil (nez .755, menton .645, épaules .53, taille .41, entrejambe trouvé seul à .21). La boulangerie charge le modèle dès que la place est prête.
+- **Musique moins forte** (ville .16, discussions .12, au lieu de .3 et .22).
+- **ElevenLabs Starter acheté** (30 534 crédits par mois, licence commerciale). **Bruitages refaits** sur l'offre payante (10 sons + une **ambiance de place en boucle de 30 s** : oiseaux, fontaine, pas, conversations lointaines, une mouette) : 270 crédits, flow `DiCzDCsGdTop3UNbJpzT`. Le code de l'ambiance est prêt (dehors seulement, avec le réglage « Sons », plus bas pendant les discussions).
+- **Blocage** : Chrome a téléchargé `chatterville-sons.json` (1,4 Mo, les 11 sons) dans **Téléchargements**, mais je n'ai pas accès à ce dossier (demande refusée par le système). À faire : déplacer ce fichier dans `Documents\Chatterville - reprise\sons\`, ou ajouter le dossier Téléchargements à la conversation. Ensuite : décoder, copier dans `assets/sons/`, remplir `sons.json`.
+- **Voix** : inventaire fait (`outils/voix/inventaire.js`, distribution et budget dans `outils/voix/CASTING.md`) : 758 répliques, 23 840 caractères ; les 331 déjà faites sont en licence gratuite. Tout refaire ≈ 22 800 crédits, seulement les manquantes ≈ 14 100. **En attente de l'accord de l'utilisateur** (distribution des 8 nouvelles voix, et chapitre 2 à valider avant).
+- **Nom « Chatterville »** : aucun jeu ni appli de ce nom trouvé. Une marque américaine « CHATTERVILLE.COM » (2012, réseau social, jeux exclus) est **abandonnée** depuis 2014. Noms voisins : ChatVille (chat vidéo Facebook de 2010, marque annulée en 2017), **Chatterbug** (langues, Berlin, un concurrent au préfixe proche), ChitterChatter, Chatterbox. À faire avant de déposer : recherche officielle EUIPO / UKIPO / TMview (conseil d'un juriste).
+- **Avis donné : un style graphique par pays** : oui, mais une même famille « diorama de jouets » (même interface, mêmes proportions de personnages, même logo) ; on change la matière, la palette, la lumière, la musique : Édimbourg en pâte à modeler, Mexico en bois peint et papier mâché (alebrijes, papel picado), la France en papier aquarelle ou en feutrine.
+- **Place plus cozy** : angle proposé, en attente (voir « À trancher »).
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
@@ -128,8 +139,9 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
-- La place plus petite : quelle piste (bâtiments plus étroits, moins de bâtiments, ou une seconde rangée) ?
-- Passer à l'offre ElevenLabs payante avant de générer les voix (il reste environ 530 crédits gratuits ; les sons du 29/11 seront à refaire sur l'offre payante avant de vendre).
+- **La petite place cozy** (demandée le 29/11) : ma proposition = une place ronde fermée de tous côtés, deux fois plus petite, pavée partout (moins de pelouse), fontaine au centre, maisons d'Édimbourg plus hautes et plus étroites, deux arbres, terrasse du café, étal, ruelles qui partent vers la colline d'Arthur, le jardin et le pub. Autres pistes : garder la rue courbe en la raccourcissant, ou une ruelle à deux rangées.
+- **Les voix** : tout refaire (≈ 22 800 crédits) ou seulement les manquantes (≈ 14 100) ; valider les 8 nouvelles voix (`outils/voix/CASTING.md`) ; valider le chapitre 2 avant.
+- ElevenLabs : offre Starter prise le 29/11 (30 534 crédits par mois, 270 utilisés).
 - Acheter chatterville.com (registrar au choix : Cloudflare, Porkbun, OVH).
 
 ## Prochaines étapes
