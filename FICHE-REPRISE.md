@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 19 h)
+# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 19 h 30)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -102,6 +102,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Fait** : interface et 60 mots en **espagnol, portugais (Brésil), italien, allemand**, plus l'interface **anglaise** pour le futur jeu français (`i18n/*.js`, fusion dans `i18n/merge.js`) ; choix de la langue en liste déroulante à l'accueil et dans les réglages ; langue du navigateur détectée. **L'histoire n'existe encore qu'en français** : dans une autre langue d'interface, le jeu passe en mode libre (`PV.STORY_UI = ['fr']`). Les aides des dialogues (habitants, histoire) restent à traduire : sans traduction, rien ne s'affiche (pas de français par erreur).
 - **Nettoyé** : la rue en gaussian splat (`rue/`, 78 Mo) est retirée du site ; les lieux « Bientôt » ne sont plus dans le menu de la carte ; le nom affiché est partout « Chatterville ». L'historique Git garde encore les fichiers de la rue (dépôt à 83 Mo) : les purger demanderait de réécrire l'historique (à faire seulement si besoin).
 
+## 29/11, 19 h : lisibilité, musique, commerçantes
+
+- **Une seule rangée en haut** : niveau, objectif du jour, carte (icône seule sur téléphone), photo, sac 🎒 ; puis le carnet. Retirés du haut : la série (dans « Progrès »), l'aide « ? » (dans le sac), l'heure (dans le mode photo), les missions du mode libre pendant l'histoire.
+- **Sac « Mes affaires »** (🎒) : argent, objets reçus (rose, photo de Maya à revoir, clé, carte de maman, pâtée), vêtements à mettre ou enlever, ton chat (a mangé ou a faim) ; en bas, « Aide et réglages » avec **Musique oui/non** et **Sons oui/non**.
+- **Musique** (fichiers de l'utilisateur, faits avec Suno, réencodés en 96 kb/s dans `assets/musique/`) : « Afternoon in the Village » en ville, « Two Chairs » pendant les discussions, en fondu ; elle se tait pendant que le micro écoute. Licence Suno à vérifier avant de vendre (selon l'offre utilisée pour les créer).
+- **Fiona et Mrs Brodie** attendent devant la boutique de souvenirs et la poste (on les touche pour acheter ou poster), **en attendant les intérieurs** (demandés : boutique de souvenirs avec caisse, poste).
+- **Glisser loin pour courir** (jusqu'à 1,45 fois la marche) ; **zoom du navigateur bloqué** (Ctrl + molette ou pincement : l'écran restait agrandi dans Firefox ; Ctrl + 0 le remet) ; molette de Firefox corrigée.
+- **Renommer le dépôt en `chatterville`** : le jeton GitHub de la session ne le permet pas. À faire par l'utilisateur (Settings › General › Repository name). Le site passera à `hbasch.github.io/chatterville/` (l'ancienne adresse ne redirige pas) ; penser à mettre la nouvelle adresse dans Supabase (Authentication › URL Configuration). Ensuite, mettre à jour les liens de la fiche et du README.
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
@@ -116,7 +125,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. **Prochaine séance : fabriquer le chapitre 3 (script validé), puis traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand).** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
+Voir `CHANTIERS.md`. **Prochaines séances : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; des vrais bruitages (l'utilisateur peut les générer).** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 

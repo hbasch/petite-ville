@@ -14,6 +14,7 @@ Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mett
 | 1b | Micro | Reconnaissance vocale qui marche sur tous les navigateurs (Brave, Safari, Firefox) | Essai sur iPhone Safari et Brave | En ligne et testé pour de vrai le 28/11 (ElevenLabs Scribe via la fonction Supabase `ecoute`, 1,0 s aller-retour) ; comparaison plus indulgente (« Got it », « I'm trying »). **À valider** : iPhone Safari et Brave avec ta voix. Idées : resserrer la règle RLS de `scores` pour les invités anonymes ; mode « en direct » si l'attente gêne |
 | 5 | Voix | Voix ElevenLabs du chapitre 1, une prise par personnage | Seulement quand 3 et 4 sont validés | En attente. À prévoir : cri « Oh no!! » du joueur au vol et bruit de fuite du voleur ; répliques nouvelles du 28/11 |
 | 6 | Révision du jour, vocabulaire Cambridge, chapitre 2 | Voir la fiche de reprise | | Plus tard |
+| 8 | Intérieurs | Boutique de souvenirs (caisse, Fiona derrière le comptoir) et poste (Mrs Brodie au guichet), sur le modèle de la boulangerie | Rendus sans écran + essai | Demandé le 29/11 ; en attendant, les deux commerçantes sont devant leur porte |
 | 7 | International | Le jeu anglais dans plusieurs langues d'interface, puis l'espagnol (Mexico) et le français pour les anglophones | Captures sans écran dans chaque langue ; essai de l'utilisateur | Interface et mots en es, pt, it, de (+ en) faits le 29/11. **À faire** : traduire les aides des dialogues et l'histoire (puis ouvrir l'histoire à ces langues) ; choisir la piste du jeu mexicain ; le jeu français |
 
 ## Idées notées (29/11)
