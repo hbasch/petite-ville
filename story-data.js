@@ -42,21 +42,20 @@ PV.STORY1 = {
     done: 'Chapitre 1 terminé. Explore la ville en attendant la suite !'
   },
   endCard: { title: 'Chapitre 1 terminé !', text: "Tu n'as plus rien, mais tu as un toit, un travail, un premier ami, et une piste : un ciré jaune. Le chapitre 2 t'attend : « Les garants ».", ok: 'Chapitre 2 ›', later: 'Plus tard' },
-  /* ---------- chapitre 2 « Les garants » (29/11, première version jouable) ----------
-     Sans papiers, Pemberton ne peut pas te remettre la maison. Trois habitants qui ont connu Arthur doivent se porter garants :
-     Tom (lire un prix au tableau), Leo (retrouver ses lunettes : sous / sur / à côté), Rosa (les roses jaunes d'Arthur).
-     Puis la clé provisoire, la maison, Marmalade, la cassette, et une lettre de Mr Crane. */
+  /* ---------- chapitre 2 « Le double des clés » (29/11, remplace « Les garants », trop abstrait pour des débutants) ----------
+     Pemberton n'a pas d'autre clé, mais Arthur avait confié un double à un ami. Chaîne simple : Tom (le prix d'un croissant)
+     t'envoie chez Rosa (les roses jaunes d'Arthur), qui t'envoie chez Leo (ses lunettes, « under the bench »), qui a la clé.
+     Puis la maison, Marmalade, la cassette, et une lettre de Mr Crane. */
   c2: {
-    card: { title: 'Chapitre 2 · Les garants', text: "Sans papiers, Mr Pemberton ne peut rien te remettre. Mais si trois habitants qui ont connu Arthur se portent garants pour toi, il te donnera une clé provisoire.", ok: 'Commencer' },
+    card: { title: 'Chapitre 2 · Le double des clés', text: "Mr Pemberton n'a pas d'autre clé. Mais Arthur avait confié un double à un ami. Lequel ? Demande aux habitants qui l'ont connu.", ok: 'Commencer' },
     obj: {
-      intro: 'Chapitre 2 : va voir Mr Pemberton, devant le café.',
-      find: 'Trouve trois garants qui ont connu Arthur : {list}.',
-      key: 'Tu as tes trois garants ! Retourne voir Mr Pemberton, devant le café.',
+      intro: 'Chapitre 2 : va voir Mr Pemberton, le notaire à la casquette grise, devant le café.',
+      tom: 'Qui a le double des clés ? Demande à Tom, le boulanger moustachu à la toque, dans la boulangerie.',
+      rosa: 'Tom t’envoie chez Rosa, la fleuriste au chignon roux, devant sa boutique de fleurs.',
+      leo: 'Rosa a vu Arthur donner la clé à Leo, le grand-père à la casquette assis sur le banc.',
     },
-    names: { tom: 'Tom (boulangerie)', leo: 'Leo (le banc)', rosa: 'Rosa (fleuriste)' },
     cap: {
-      house: "Pemberton t'emmène jusqu'à la maison d'Arthur, sur la colline. Volets bleus, rosier jaune, porte fermée à clé. Derrière la vitre, un gros chat roux te regarde : Marmalade, le chat d'Arthur.",
-      inside: "La clé tourne. La maison sent la poussière et le thé. Marmalade descend de l'escalier et se frotte à tes jambes.",
+      inside: "Tu montes la colline jusqu'à la maison d'Arthur : volets bleus, rosier jaune. La clé tourne. Ça sent la poussière et le thé. Un gros chat roux descend l'escalier et se frotte à tes jambes : Marmalade, le chat d'Arthur.",
       cassette: "Le soir, tu réécoutes la cassette d'Arthur. Des mots ressortent : « my dear »… « the garden »… « yellow roses ». Arthur parle d'un jardin.",
       crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Cette maison m'a été promise par Arthur. » Une promesse de vente, signée…",
     },
@@ -64,7 +63,7 @@ PV.STORY1 = {
   },
   skip: 'Passer le test',
   level: { title: 'Ton niveau estimé : {c}', A0: 'Grand débutant : l’histoire commence en version débutant, avec l’aide en français.', A1: 'Tu connais les bases : l’histoire commence en version débutant.', A2: 'Tu te débrouilles : l’histoire passe en version confirmée.', B1: 'Tu parles déjà bien : version confirmée (B1 ou plus). Tu pourras couper l’aide en français.', note: 'Pour changer de version, recommence l’histoire depuis l’aide « ? ».' },
-  who: { leo: 'Leo · le grand-père du banc', rosa: 'Rosa · la fleuriste', thief: 'Un jeune homme', tom: 'Tom · le boulanger', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien', jones: 'PC Jones · la police', operator: "L'opératrice", maya: 'Maya · l’étudiante', pemberton: 'Mr Pemberton · le notaire' },
+  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
   pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, maya: 1.15, pemberton: .82 },
   /* allure des clients de la boulangerie */
   looks: {
@@ -73,49 +72,49 @@ PV.STORY1 = {
   },
   restart: { title: 'Recommencer ?', story: "L'histoire repart du prologue. Tes mots appris restent.", all: 'Tout est effacé : progression, mots, réglages. Tu repars comme un nouveau joueur.', yes: 'Recommencer', no: 'Annuler' },
   dlg: {
-    /* chapitre 2 */
+    /* chapitre 2 : le double des clés */
     pem2: { nodes: {
       start: ["Good morning! I'm so sorry about the keys.", { fr: 'Bonjour ! Je suis vraiment désolé pour les clés.' }, 'a', "Good morning. Dreadful business with those keys, I'm so sorry.", { fr: 'Bonjour. Quelle histoire, ces clés, je suis navré.' }],
-      p2: ["Not without papers. But three people who knew Arthur can vouch for you.", { fr: 'Pas sans papiers. Mais trois personnes qui ont connu Arthur peuvent se porter garantes pour toi.' }, 'b', "I'm afraid not, without papers. However, if three people who knew Arthur vouch for you, I can give you a temporary key.", { fr: 'Hélas non, sans papiers. Mais si trois personnes qui ont connu Arthur se portent garantes pour vous, je peux vous donner une clé provisoire.' }],
-      p3: ['Ask Tom, Leo on the bench, and Rosa the florist.', { fr: 'Demande à Tom, à Leo sur le banc, et à Rosa la fleuriste.' }, 'c', 'Try Tom at the bakery, old Leo on the bench, and Rosa at the flower shop.', { fr: 'Essayez Tom à la boulangerie, le vieux Leo sur le banc, et Rosa chez la fleuriste.' }],
+      p2: ['No, I am sorry. But Arthur gave a spare key to a friend.', { fr: 'Non, désolé. Mais Arthur a donné un double à un ami.' }, 'b', "I'm afraid not. But Arthur left a spare key with a friend, I'm sure of it.", { fr: 'Hélas non. Mais Arthur a laissé un double chez un ami, j’en suis sûr.' }],
+      p3: ["I don't know! Ask Tom, at the bakery. He knew Arthur well.", { fr: 'Je ne sais pas ! Demande à Tom, à la boulangerie. Il connaissait bien Arthur.' }, 'c', "I couldn't say. Ask Tom at the bakery, he knew Arthur better than anyone.", { fr: 'Aucune idée. Demandez à Tom, à la boulangerie : il connaissait Arthur mieux que personne.' }],
       end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
-        a: [{ t: 'Can I go to the house?', tc: 'Can I get into the house?', tr: { fr: 'Je peux aller à la maison ?' }, trc: { fr: 'Est-ce que je peux entrer dans la maison ?' }, to: 'p2' }],
-        b: [{ t: 'Who knew Arthur?', tc: 'Who knew Arthur well?', tr: { fr: 'Qui connaissait Arthur ?' }, trc: { fr: 'Qui connaissait bien Arthur ?' }, to: 'p3' }],
-        c: [{ t: 'Thank you!', tr: { fr: 'Merci !' }, to: 'END', flag: 'c2go', reply: ['Come back when you have three signatures.', { fr: 'Reviens quand tu auras trois signatures.' }] }]
+        a: [{ t: 'Have you got another key?', tc: "Haven't you got another key?", tr: { fr: 'Vous avez une autre clé ?' }, trc: { fr: 'Vous n’avez pas une autre clé ?' }, to: 'p2' }],
+        b: [{ t: 'Which friend?', tc: 'Which friend was it?', tr: { fr: 'Quel ami ?' }, trc: { fr: 'C’était quel ami ?' }, to: 'p3' }],
+        c: [{ t: 'Thank you!', tr: { fr: 'Merci !' }, to: 'END', flag: 'c2go', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
-    tomG: { nodes: {
-      start: ["Vouch for you? Of course! Arthur came here every morning.", { fr: 'Me porter garant ? Bien sûr ! Arthur venait ici tous les matins.' }, 'a', "Vouch for you? With pleasure. Arthur was in here every single morning.", { fr: 'Me porter garant ? Avec plaisir. Arthur venait ici chaque matin.' }],
-      t2: ['He always had a croissant. Look at the board: how much is a croissant?', { fr: 'Il prenait toujours un croissant. Regarde le tableau : combien coûte un croissant ?' }, 'b'],
-      end: ['There! I signed. Good luck!', { fr: 'Voilà ! J’ai signé. Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+    tomK: { nodes: {
+      start: ['Hello! Arthur? He came here every morning for a croissant.', { fr: 'Salut ! Arthur ? Il venait tous les matins pour un croissant.' }, 'a', "Morning! Arthur? He was in here every morning for his croissant.", { fr: 'Bonjour ! Arthur ? Il venait chaque matin pour son croissant.' }],
+      t2: ['No, sorry. But you work here now: how much is a croissant? Look at the board!', { fr: 'Non, désolé. Mais tu travailles ici maintenant : combien coûte un croissant ? Regarde le tableau !' }, 'b'],
+      t3: ['Very good! Arthur went to see Rosa every Friday. Ask her!', { fr: 'Très bien ! Arthur allait voir Rosa tous les vendredis. Demande-lui !' }, 'c', "Spot on! Arthur popped into Rosa's every Friday. Ask her!", { fr: 'Exactement ! Arthur passait chez Rosa tous les vendredis. Demande-lui !' }],
+      end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
-        a: [{ t: 'Thank you, Tom!', tr: { fr: 'Merci, Tom !' }, to: 't2' }],
-        b: [{ t: 'One pound twenty.', tc: "It's one pound twenty.", tr: { fr: 'Une livre vingt.' }, to: 'END', flag: 'g_tom', reply: ['Exactly! There, I signed. Good luck!', { fr: 'Exactement ! Voilà, j’ai signé. Bonne chance !' }] },
-            { t: 'Twelve pounds.', tr: { fr: 'Douze livres.' }, to: 't2', reply: ['Twelve pounds? Ha ha! Look again.', { fr: 'Douze livres ? Ha ha ! Regarde encore.' }], tip: { fr: '£1.20 se dit « one pound twenty ».' } }]
+        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Tu as la clé d’Arthur ?' }, to: 't2' }],
+        b: [{ t: 'One pound twenty.', tc: "It's one pound twenty.", tr: { fr: 'Une livre vingt.' }, to: 't3' },
+            { t: 'Twelve pounds.', tr: { fr: 'Douze livres.' }, to: 't2', reply: ['Twelve pounds? Ha ha! Look again.', { fr: 'Douze livres ? Ha ha ! Regarde encore.' }], tip: { fr: '£1.20 se dit « one pound twenty ».' } }],
+        c: [{ t: 'Thanks, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'k_tom', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
-    leoG: { nodes: {
-      start: ["Arthur? My old friend! We played chess here every Sunday.", { fr: 'Arthur ? Mon vieil ami ! On jouait aux échecs ici tous les dimanches.' }, 'a', "Arthur? Dear old Arthur! We played chess on this bench every Sunday.", { fr: 'Arthur ? Ce cher Arthur ! On jouait aux échecs sur ce banc tous les dimanches.' }],
-      l2: ["Of course I will. But I can't read without my glasses! They're red. Can you see them?", { fr: 'Bien sûr. Mais je ne peux pas lire sans mes lunettes ! Elles sont rouges. Tu les vois ?' }, 'b', "Gladly. Only I can't read a thing without my glasses. Red ones. Can you see them anywhere?", { fr: 'Volontiers. Seulement, je ne vois rien sans mes lunettes. Des rouges. Vous les voyez quelque part ?' }],
-      end: ['Thank you! There, I signed.', { fr: 'Merci ! Voilà, j’ai signé.' }], huh: ['Eh?', { fr: 'Hein ?' }] },
+    rosaK: { nodes: {
+      start: ['Hello! Arthur bought roses here every Friday, for your grandmother.', { fr: 'Bonjour ! Arthur achetait des roses ici tous les vendredis, pour ta grand-mère.' }, 'a', "Hello! Arthur came in every Friday for roses, for your grandmother.", { fr: 'Bonjour ! Arthur venait chaque vendredi chercher des roses pour ta grand-mère.' }],
+      r2: ['No. But tell me: what colour were his roses?', { fr: 'Non. Mais dis-moi : de quelle couleur étaient ses roses ?' }, 'b'],
+      r3: ['Yes! And one Friday, he gave a key to Leo, on the bench.', { fr: 'Oui ! Et un vendredi, il a donné une clé à Leo, sur le banc.' }, 'c', "Yellow, yes! And one Friday I saw him hand a key to Leo, on the bench.", { fr: 'Jaunes, oui ! Et un vendredi, je l’ai vu donner une clé à Leo, sur le banc.' }],
+      end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
-        a: [{ t: 'Can you vouch for me?', tc: 'Would you vouch for me?', tr: { fr: 'Vous pouvez vous porter garant pour moi ?' }, to: 'l2' }],
-        b: [{ t: "They're under the bench!", tr: { fr: 'Elles sont sous le banc !' }, to: 'END', flag: 'g_leo', reply: ['Under the bench! Thank you! There, I signed.', { fr: 'Sous le banc ! Merci ! Voilà, j’ai signé.' }] },
-            { t: "They're on your head!", tr: { fr: 'Elles sont sur ta tête !' }, to: 'l2', reply: ['On my head? No, that\'s my cap!', { fr: 'Sur ma tête ? Non, ça, c’est ma casquette !' }], tip: { fr: 'Regarde bien : elles sont sous le banc, « under the bench ».' } }]
+        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Tu as la clé d’Arthur ?' }, to: 'r2' }],
+        b: [{ t: 'Yellow!', tc: 'They were yellow.', tr: { fr: 'Jaunes !' }, to: 'r3' },
+            { t: 'Red!', tr: { fr: 'Rouges !' }, to: 'r2', reply: ['Red? No, think of the sun!', { fr: 'Rouges ? Non, pense au soleil !' }], tip: { fr: 'Le soleil est jaune : « yellow ».' } }],
+        c: [{ t: 'Thank you, Rosa!', tr: { fr: 'Merci, Rosa !' }, to: 'END', flag: 'k_rosa', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
-    rosaG: { nodes: {
-      start: ["Arthur bought roses here every Friday, for your grandmother.", { fr: 'Arthur achetait des roses ici tous les vendredis, pour ta grand-mère.' }, 'a', "Arthur came in every Friday for roses, for your grandmother. Every single Friday!", { fr: 'Arthur venait chaque vendredi chercher des roses pour ta grand-mère. Tous les vendredis !' }],
-      r2: ['Yes, I will! Tell me, what colour were his roses?', { fr: 'Oui, d’accord ! Dis-moi, de quelle couleur étaient ses roses ?' }, 'b', "Of course! Now, do you know what colour his roses were?", { fr: 'Bien sûr ! Alors, tu sais de quelle couleur étaient ses roses ?' }],
-      end: ['Lovely! There, I signed.', { fr: 'Parfait ! Voilà, j’ai signé.' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+    leoK: { nodes: {
+      start: ['Arthur? My old friend! We played chess here every Sunday.', { fr: 'Arthur ? Mon vieil ami ! On jouait aux échecs ici tous les dimanches.' }, 'a', "Arthur? Dear old Arthur! We played chess on this bench every Sunday.", { fr: 'Arthur ? Ce cher Arthur ! On jouait aux échecs sur ce banc tous les dimanches.' }],
+      l2: ["Yes! It's in my bag. But I can't see without my glasses! They're red. Where are they?", { fr: 'Oui ! Elle est dans mon sac. Mais je ne vois rien sans mes lunettes ! Elles sont rouges. Où sont-elles ?' }, 'b', "I have! It's in my bag somewhere. Only I can't see a thing without my glasses. Red ones. Where are they?", { fr: 'Oui ! Elle est quelque part dans mon sac. Mais je ne vois rien sans mes lunettes. Des rouges. Où sont-elles ?' }],
+      l3: ["Under the bench! Thank you. Here is Arthur's key.", { fr: 'Sous le banc ! Merci. Voici la clé d’Arthur.' }, 'c'],
+      end: ['Welcome home!', { fr: 'Bienvenue chez toi !' }], huh: ['Eh?', { fr: 'Hein ?' }] },
       opts: {
-        a: [{ t: 'Can you vouch for me?', tc: 'Could you vouch for me, please?', tr: { fr: 'Tu peux te porter garante pour moi ?' }, to: 'r2' }],
-        b: [{ t: 'Yellow!', tc: 'They were yellow.', tr: { fr: 'Jaunes !' }, to: 'END', flag: 'g_rosa', reply: ['Yellow, yes! His garden is full of them. There, I signed.', { fr: 'Jaunes, oui ! Son jardin en est plein. Voilà, j’ai signé.' }] },
-            { t: 'Red!', tr: { fr: 'Rouges !' }, to: 'r2', reply: ['Red? No, think of the sun!', { fr: 'Rouges ? Non, pense au soleil !' }], tip: { fr: 'Le soleil est jaune : « yellow ».' } }]
-      } },
-    pemKey: { nodes: {
-      start: ['Three signatures! Wonderful. Here is a temporary key.', { fr: 'Trois signatures ! Formidable. Voici une clé provisoire.' }, 'a', 'Three signatures, all in order. Splendid! Here is a temporary key.', { fr: 'Trois signatures, tout est en ordre. Splendide ! Voici une clé provisoire.' }],
-      end: ['Welcome home!', { fr: 'Bienvenue chez toi !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
-      opts: {
-        a: [{ t: 'Thank you so much!', tc: 'Thank you so much, Mr Pemberton!', tr: { fr: 'Merci beaucoup !' }, to: 'END', flag: 'key', reply: ['Welcome home!', { fr: 'Bienvenue chez toi !' }] }]
+        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Vous avez la clé d’Arthur ?' }, to: 'l2' }],
+        b: [{ t: "They're under the bench!", tr: { fr: 'Elles sont sous le banc !' }, to: 'l3' },
+            { t: "They're on your head!", tr: { fr: 'Elles sont sur ta tête !' }, to: 'l2', reply: ["On my head? No, that's my cap!", { fr: 'Sur ma tête ? Non, ça, c’est ma casquette !' }], tip: { fr: 'Regarde bien : elles sont sous le banc, « under the bench ».' } }],
+        c: [{ t: 'Thank you, Leo!', tr: { fr: 'Merci, Leo !' }, to: 'END', flag: 'key', reply: ['Welcome home!', { fr: 'Bienvenue chez toi !' }] }]
       } },
 
     /* le voleur : il te distrait en demandant l'heure */

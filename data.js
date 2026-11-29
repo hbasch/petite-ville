@@ -380,7 +380,7 @@ PV.NPCS = {
  pemberton: { name: 'Mr Pemberton', role: { fr: 'le notaire', pl: 'le notaire' }, pitch: 0.82,
   dlg: { en: { nodes: { start: ['Ah, good day to you!', { fr: 'Ah, bonne journée à vous !' }, 'a'], end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
     opts: { a: [{ t: 'Good day, Mr Pemberton.', tr: { fr: 'Bonne journée, Mr Pemberton.' }, to: 'END', reply: ['Indeed, indeed!', { fr: 'Absolument !' }] }] } } } },
- rosa: { name: 'Rosa', role: { fr: 'la fleuriste', pl: 'kwiaciarka' }, pitch: 1.18,
+ rosa: { name: 'Rosa', role: { fr: 'la fleuriste au chignon roux', pl: 'kwiaciarka' }, pitch: 1.18,
   dlg: {
    en: { nodes: {
      start: ["Hi! I'm Rosa. What's your name?", { fr: "Salut ! Je suis Rosa. Comment tu t'appelles ?", pl: 'Cześć! Jestem Rosa. Jak masz na imię?' }, 'a'],
@@ -406,7 +406,7 @@ PV.NPCS = {
      b: [ { t: 'Tak, uwielbiam kwiaty!', tr: { fr: "Oui, j'adore les fleurs !" }, to: 'END', give: 'rose', reply: ['Ja też! Weź tę różę, to prezent. Do zobaczenia!', { fr: "Moi aussi ! Prends cette rose, c'est un cadeau. À bientôt !" }] },
           { t: 'Nie bardzo.', tr: { fr: 'Pas trop.' }, to: 'END', reply: ['Och! To może ciasto? Piekarnia jest tuż obok. Pa!', { fr: 'Oh ! Alors peut-être un gâteau ? La boulangerie est juste là. Salut !' }] },
           { t: 'Ja lubić.', tr: { fr: 'Moi aimer.' }, to: 'q2', reply: ['Słucham? Lubisz kwiaty?', { fr: 'Pardon ? Tu aimes les fleurs ?' }], tip: { fr: "Conjugue le verbe : « Tak, lubię » (oui, j'aime)." } } ] } } } },
- leo: { name: 'Leo', role: { fr: 'le grand-père du banc', pl: 'dziadek z ławki' }, pitch: .78,
+ leo: { name: 'Leo', role: { fr: 'le grand-père à la casquette, sur le banc', pl: 'dziadek z ławki' }, pitch: .78,
   dlg: {
    en: { nodes: {
      start: ['Good afternoon! How are you today?', { fr: "Bonjour ! Comment allez-vous aujourd'hui ?", pl: 'Dzień dobry! Jak się dziś masz?' }, 'a'],
@@ -432,7 +432,7 @@ PV.NPCS = {
      b: [ { t: 'Tak, dzisiaj jest pięknie!', tr: { fr: "Oui, il fait très beau aujourd'hui !" }, to: 'END', reply: ['Prawda. Przychodzę tu codziennie karmić gołębie. Miłego spaceru!', { fr: 'Oui. Je viens ici tous les jours nourrir les pigeons. Bonne promenade !' }] },
           { t: 'Tak, ale trochę zimno.', tr: { fr: 'Oui, mais un peu froid.' }, to: 'END', reply: ['Ha ha, załóż szalik, jak ja! Miłego spaceru!', { fr: 'Ha ha, mets une écharpe, comme moi ! Bonne promenade !' }] },
           { t: 'Pogoda jest tak.', tr: { fr: 'Le temps est oui.' }, to: 'q2', reply: ['Co? Pogoda jest ładna czy nie?', { fr: 'Hein ? Il fait beau, ou pas ?' }], tip: { fr: "Réponds avec un adjectif : « Tak, jest pięknie »." } } ] } } } },
- maya: { name: 'Maya', role: { fr: "l'étudiante", pl: 'studentka' }, pitch: 1.3,
+ maya: { name: 'Maya', role: { fr: "l'étudiante au sweat vert", pl: 'studentka' }, pitch: 1.3,
   dlg: {
    en: { nodes: {
      start: ['Excuse me, where is the post office?', { fr: 'Excuse-moi, où est la poste ?', pl: 'Przepraszam, gdzie jest poczta?' }, 'a'],
@@ -456,7 +456,7 @@ PV.NPCS = {
           { t: 'To jest piekarnia.', tr: { fr: "C'est une boulangerie." }, to: 'start', reply: ['Tak, ale gdzie jest poczta?', { fr: 'Oui, mais où est la poste ?' }], tip: { fr: "On te demande où est la poste : « Tam, obok… » (là-bas, à côté de…)." } } ],
      b: [ { t: 'Powodzenia!', tr: { fr: 'Bonne chance !' }, to: 'END' },
           { t: 'To miłe!', tr: { fr: "C'est gentil !" }, to: 'END' } ] } } } },
- sam: { name: 'Sam', role: { fr: 'le marchand de fruits', pl: 'sprzedawca owoców' }, pitch: .95,
+ sam: { name: 'Sam', role: { fr: 'le marchand de fruits à la casquette rouge', pl: 'sprzedawca owoców' }, pitch: .95,
   dlg: {
    en: { nodes: {
      start: ['Hello! Fresh apples, two for a pound!', { fr: 'Bonjour ! Pommes fraîches, deux pour une livre !', pl: 'Dzień dobry! Świeże jabłka, dwa za funta!' }, 'a'],

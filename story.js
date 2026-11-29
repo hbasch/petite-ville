@@ -158,7 +158,7 @@
   }
   function bakerTalk() {
     const s = st(); if (!s || s.off || busy || ['prologue', 'tom', 'work'].includes(s.step)) return false;
-    if (s.step === 'c2' && !has('g_tom')) { talk('tom', 'tomG', c2obj); return true; }
+    if (s.step === 'c2tom') { talk('tom', 'tomK', () => { if (has('k_tom')) c2step('c2rosa'); }); return true; }
     talk('tom', 'tomLater', () => { const t = st(); if (t.has && t.has.rework) { delete t.has.rework; A().save(); replayWork(); } });
     return true;
   }
@@ -178,18 +178,13 @@
     }));
   }
 
-  /* ---------- chapitre 2 « Les garants » (29/11) ---------- */
-  const C2 = () => S1().c2, G3 = ['tom', 'leo', 'rosa'];
+  /* ---------- chapitre 2 « Le double des clés » (29/11) : Pemberton → Tom → Rosa → Leo, qui a la clé ---------- */
+  const C2 = () => S1().c2;
   function startCh2() {
     const c = C2().card;
     card(c.title, c.text, [[c.ok, () => { const s = st(); s.ch = 2; s.step = 'c2intro'; A().save(); objective(C2().obj.intro); const T = town(); if (T) T.actor('pemberton', { show: true, home: true }); }]]);
   }
-  function c2obj() {
-    const s = st(), left = G3.filter(g => !(s.has && s.has['g_' + g]));
-    if (!left.length) { set('step', 'c2key'); objective(C2().obj.key); return; }
-    const list = G3.map(g => (s.has && s.has['g_' + g] ? '✓ ' : '') + C2().names[g]).join(' · ');
-    objective(C2().obj.find.replace('{list}', list));
-  }
+  function c2step(step) { set('step', step); objective(C2().obj[step.slice(2)]); }
   function c2end() {
     const T = town(); busy = true; const c = C2().cap;
     caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => {
@@ -199,8 +194,8 @@
   }
   function marks() {
     const s = st(); if (!s || s.off) return [];
-    if (s.step === 'c2intro' || s.step === 'c2key') return ['pemberton'];
-    if (s.step === 'c2') return ['leo', 'rosa'].filter(g => !(s.has && s.has['g_' + g]));
+    if (s.step === 'c2intro') return ['pemberton'];
+    if (s.step === 'c2rosa') return ['rosa']; if (s.step === 'c2leo') return ['leo'];
     if (s.step === 'errands') return [!s.has.police && 'jones', !s.has.brush && 'okafor'].filter(Boolean);
     if (s.step === 'clue') return ['maya']; if (s.step === 'lie') return ['pemberton'];
     return [];
@@ -224,7 +219,7 @@
       if (s.step === 'tom') { tom(); return true; }
       if (s.step === 'errands') errands();
       if (s.step === 'lie' && T) T.actor('pemberton', { show: true, home: true });
-      if (['c2intro', 'c2', 'c2key'].includes(s.step) && T) T.actor('pemberton', { show: true, home: true });
+      if (s.step === 'c2intro' && T) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'done' && (s.ch || 1) < 2) setTimeout(() => { const t = st(); if (t && t.step === 'done' && (t.ch || 1) < 2 && !busy) startCh2(); }, 4000);
       carnet(); return s.step !== 'done';
     },
@@ -241,11 +236,10 @@
       if (s.step === 'clue' && id === 'maya') { talk('maya', 'maya', () => { if (has('photo')) { set('step', 'lie'); objective('lie'); town().actor('pemberton', { show: true, home: true }); } }); return true; }
       if (s.step === 'lie' && id === 'pemberton') { talk('pemberton', 'pemberton', () => { if (has('truth')) end(); else caption(S1().cap.lied); }); return true; }
       if (s.step === 'work' && id === 'baker') { work(); return true; }
-      if (s.step === 'c2intro' && id === 'pemberton') { talk('pemberton', 'pem2', () => { if (has('c2go')) { set('step', 'c2'); caption(C2().cap.house, c2obj); } }); return true; }
-      if (s.step === 'c2' && id === 'baker' && !has('g_tom')) { talk('tom', 'tomG', c2obj); return true; }
-      if (s.step === 'c2' && id === 'leo' && !has('g_leo')) { talk('leo', 'leoG', c2obj); return true; }
-      if (s.step === 'c2' && id === 'rosa' && !has('g_rosa')) { talk('rosa', 'rosaG', c2obj); return true; }
-      if (s.step === 'c2key' && id === 'pemberton') { talk('pemberton', 'pemKey', () => { if (has('key')) c2end(); }); return true; }
+      if (s.step === 'c2intro' && id === 'pemberton') { talk('pemberton', 'pem2', () => { if (has('c2go')) { c2step('c2tom'); const T = town(); if (T) T.actor('pemberton', { show: false }); } }); return true; }
+      if (s.step === 'c2tom' && id === 'baker') { talk('tom', 'tomK', () => { if (has('k_tom')) c2step('c2rosa'); }); return true; }
+      if (s.step === 'c2rosa' && id === 'rosa') { talk('rosa', 'rosaK', () => { if (has('k_rosa')) c2step('c2leo'); }); return true; }
+      if (s.step === 'c2leo' && id === 'leo') { talk('leo', 'leoK', () => { if (has('key')) c2end(); }); return true; }
       /* (29/11) habitant déjà vu pendant le chapitre : une réplique, pas une nouvelle discussion (Maya reprenait « where is the post office ») */
       const seen = { okafor: s.has && s.has.brush, jones: s.has && s.has.police, maya: s.has && s.has.photo };
       if (s.step !== 'done' && seen[id] && S1().after && S1().after[id]) { const l = S1().after[id]; A().line(id, l[0], l[1], S1().pitch[id]); return true; }

@@ -1078,7 +1078,7 @@ function announceQuest() { const q = questToday(); if (!q || L.quest.told || L.q
 /* pendant le chapitre en cours, pas de demande du jour en parallèle : une seule mission à la fois */
 function refreshMarkers() { if (!town || !town.marker) return; const sto = L.story && !L.story.off && L.story.step !== 'done', q = sto ? null : questToday(), sm = (window.PVStory && PVStory.marks) ? PVStory.marks() : []; Object.keys(PV.NPCS).forEach(id => town.marker(id, sm.includes(id) || (q && q.giver === id && !L.quest.told && !L.quest.done) ? 'quest' : null));
   /* boutiques à visiter : la boulangerie quand l'histoire t'envoie travailler, la cible d'une quête « trouve » en cours */
-  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || (s.step === 'c2' && !(s.has && s.has.g_tom)))) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); town.shopMarks(ids); } }
+  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); town.shopMarks(ids); } }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;
