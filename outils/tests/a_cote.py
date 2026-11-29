@@ -47,7 +47,7 @@ def run(b):
             k = next((i for w in want for i, t in enumerate(txts) if w in t), 0)
             said.append(txts[k][:32]); opts[k].click(); n += 1; time.sleep(.8)
         time.sleep(3); return who + ' ' + str(said)
-    side = lambda: pg.inner_text('#carnetSide') if pg.is_visible('#carnetSide') else '(pas de ligne)'
+    side = lambda: pg.evaluate("(()=>{const e=document.getElementById('carnetSide'); return e && !e.classList.contains('hidden') ? e.textContent : '(pas de ligne)'})()")
     # 1. les lunettes de Leo sous le banc
     pg.evaluate("PVT.openNpc('leo')"); time.sleep(2.5); shot('1_leo_lunettes')
     logs.append('leo : ' + dialog(["Have you got", "under the bench", "Thank you"]))

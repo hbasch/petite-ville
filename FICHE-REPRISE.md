@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 3 h)
+# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 18 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -85,10 +85,21 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Essai de style « papier imprimé »** (vidéo de l'utilisateur) : page à part https://hbasch.github.io/petite-ville/styles/papier.html (diorama : motifs folk sur les façades et les arbres, sol en hexagones de papier découpé, personnages en carton, flou de maquette, modes jour / soir / croquis). **À juger** avant d'aller plus loin.
 - **Doc histoire** : nouvelle section « La suite, chapitre par chapitre » (Crane, chapitres 3 à 7, la maison-collection, l'argent, les incohérences réglées, 3 questions).
 
+## 29/11 après-midi : retours après une partie sur iPhone
+
+- **Décidé** : la grand-mère est vivante (à Lyon avec maman) et vient à la fête finale ; le restaurant sera dans le pub (The Thistle Inn) ; **pas de style « papier » pour l'instant** (l'essai reste à part, `styles/papier.html`).
+- **Carnet compact** : une ligne (📖 objectif… ✉️ 👛 £5) rangée **dans le HUD**, sous les boutons du haut ; on le touche pour le déplier (il se replie seul) ; il se déplie 5 s avec un petit son quand l'objectif change. Il était posé par-dessus la 2e rangée de boutons : **c'est pour ça que l'appareil photo « ne s'affichait pas »**. Caché hors de l'onglet Ville et pendant les discussions.
+- **Moins de superpositions** : une feuille ouverte en bas cache l'étiquette flottante, le gros bouton « Entrer », le carnet et le menu du chat ; devant la boulangerie, la feuille n'a plus qu'un bouton (« Entrer · Tom ») ; les petits messages s'affichent sous le carnet.
+- **Le policier et le pharmacien restent** dans la ville après leur scène.
+- **Le perso va plus vite** (vitesse 3,3 au lieu de 2,6).
+- **Sons de retour** synthétisés (aucun fichier) : pièce, achat, étape franchie, cadeau, chat qui ronronne ou miaule, carte postée. Coupables avec `localStorage pv_sfx = '0'` (pas encore de bouton).
+- **Carte de la ville** : le bouton « 🗺️ Carte » (l'ancien « La place du marché ») ouvre un plan dessiné : les façades avec icône et nom anglais, les lieux de mission en orange, toi, ton chat, les pièces du jour ; toucher un bâtiment = y aller.
+- **Adopter un chat** : menu du chat → « Adopter » → choisir son nom (Nessie, Haggis, Shortbread, Tartan) ; il te suit partout ; sa pâtée (£1 la boîte) s'achète à la boutique de souvenirs, en anglais ; une boîte par jour. Test `outils/tests/interface.py`.
+
 ## À trancher ou à valider par l'utilisateur
 - Le micro sur iPhone Safari et Brave (avec ta voix).
-- L'essai de style « papier imprimé » : on garde l'idée (et pour quoi : tout le jeu, les zones pas encore visitées en croquis, ou rien) ?
-- La suite de l'histoire (Doc) : ta grand-mère vivante qui vient à la fête ? Le restaurant dans le pub existant ? Inverser papiers et jardin ?
+- La suite de l'histoire (Doc) : inverser papiers et jardin ?
+- Le carnet compact, la carte, le chat adopté, les sons (à essayer sur iPhone).
 - Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?

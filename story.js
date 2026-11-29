@@ -16,10 +16,13 @@
     const cap = document.createElement('div'); cap.id = 'stCap'; cap.className = 'hidden';
     cap.innerHTML = '<p id="stCapTxt"></p><button type="button" id="stCapGo">Continuer ›</button>';
     document.body.appendChild(cap);
+    /* (29/11) le carnet tient sur une ligne, rangé sous les boutons du haut (il cachait l'appareil photo et la ville) ;
+       on le touche pour le déplier, il se replie tout seul */
+    const row = document.createElement('div'); row.id = 'carnetRow';
     const nb = document.createElement('button'); nb.type = 'button'; nb.id = 'carnet'; nb.className = 'hidden';
-    nb.innerHTML = '<b>Carnet</b><span id="carnetTxt"></span><small id="carnetSide" class="hidden"></small><i id="carnetCoins"></i>';
-    nb.onclick = e => { if (e.target.id === 'carnetSide') { sideTap(); return; } if (st() && st().obj) caption(st().obj); };
-    document.body.appendChild(nb);
+    nb.innerHTML = '<b>📖</b><span id="carnetTxt"></span><em id="carnetMail" class="hidden">✉️</em><i id="carnetCoins"></i><small id="carnetSide" class="hidden"></small>';
+    nb.onclick = e => { if (e.target.id === 'carnetSide') { sideTap(); return; } carnetOpen(!nb.classList.contains('open'), 9000); };
+    row.appendChild(nb); ($('hud') || document.body).appendChild(row);
     const card = document.createElement('div'); card.id = 'stCard'; card.className = 'hidden';
     document.body.appendChild(card);
   }
@@ -32,12 +35,17 @@
     ui(); const s = st();
     if (!s || s.off || !s.obj || s.step === 'prologue') { $('carnet').classList.add('hidden'); return; }
     $('carnetTxt').textContent = s.obj;
-    const sl = sideLine(); $('carnetSide').textContent = sl || ''; $('carnetSide').classList.toggle('hidden', !sl);
-    /* « Argent : £5 » : avec le seul « £5 », on ne comprenait pas ce que c'était (28/11) */
-    $('carnetCoins').textContent = (S1().money || 'Argent') + ' : £' + (s.coins || 0) + (s.has && s.has.photo ? ' · 📷' : '');
+    const sl = sideLine(); $('carnetSide').textContent = sl || ''; $('carnetSide').classList.toggle('hidden', !sl); $('carnetMail').classList.toggle('hidden', !sl);
+    /* « Argent : £5 » : avec le seul « £5 », on ne comprenait pas ce que c'était (28/11) ; replié : « 👛 £5 » */
+    $('carnetCoins').innerHTML = '<span class="lbl"></span><span class="pur">👛 </span>£' + (s.coins || 0); $('carnetCoins').querySelector('.lbl').textContent = (S1().money || 'Argent') + ' : ';
     $('carnet').classList.remove('hidden');
   }
-  function objective(key) { const s = st(); s.obj = S1().obj[key] || key; A().save(); carnet(); setTimeout(remark, 50); }
+  function carnetOpen(on, ms) {
+    const nb = $('carnet'); if (!nb) return; nb.classList.toggle('open', !!on); clearTimeout(carnetOpen.h);
+    if (on && ms) carnetOpen.h = setTimeout(() => nb.classList.remove('open'), ms);
+  }
+  function objective(key) { const s = st(), o = S1().obj[key] || key, changed = s.obj !== o; s.obj = o; A().save(); carnet(); setTimeout(remark, 50); if (changed && started) { carnetOpen(true, 5500); if (window.PVSFX) PVSFX('step'); } }
+  let started = false; setTimeout(() => { started = true; }, 4000);
   function card(title, text, buttons) {
     ui(); const c = $('stCard'); c.innerHTML = '';
     const box = document.createElement('div'); box.className = 'stBox';
@@ -165,8 +173,8 @@
   }
   function errands() {
     const s = st(), T = town();
-    if (s.has.police && s.has.brush) { T && T.actor('jones', { show: false }); T && T.actor('okafor', { show: false }); set('step', 'phone'); objective('phone'); return; }
-    if (T) { T.actor('jones', { show: !s.has.police, home: true }); T.actor('okafor', { show: !s.has.brush, home: true }); }
+    if (s.has.police && s.has.brush) { set('step', 'phone'); objective('phone'); return; }
+    if (T) { T.actor('jones', { show: true, home: true }); T.actor('okafor', { show: true, home: true }); }
     objective(s.has.police ? 'brush' : s.has.brush ? 'police' : 'errands');
   }
   function end() {
@@ -232,12 +240,13 @@
     const grid = document.createElement('div'); grid.className = 'shopGrid';
     s.items = s.items || {}; s.wear = s.wear || {};
     D.items.forEach(it => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'shopIt' + (s.items[it.id] ? ' mine' : '') + (s.wear[it.slot] === it.id ? ' on' : '');
+      const own = !it.food && s.items[it.id];
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'shopIt' + (own ? ' mine' : '') + (own && s.wear[it.slot] === it.id ? ' on' : '');
       b.innerHTML = '<i></i><b></b><small></small><em></em>';
       b.querySelector('i').textContent = it.e; b.querySelector('b').textContent = it.en.replace(/^an? /, ''); b.querySelector('small').textContent = it.fr;
-      b.querySelector('em').textContent = s.items[it.id] ? (s.wear[it.slot] === it.id ? D.shop.mine : D.shop.off) : '£' + it.price;
+      b.querySelector('em').textContent = own ? (s.wear[it.slot] === it.id ? D.shop.mine : D.shop.off) : '£' + it.price + (it.food && A().catFood() ? ' · ' + D.shop.have.replace('{n}', A().catFood()) : '');
       b.onclick = () => {
-        if (s.items[it.id]) { if (s.wear[it.slot] === it.id) { delete s.wear[it.slot]; A().line('me', D.offLine[0], D.shop.removed); } else { s.wear[it.slot] = it.id; A().line('me', D.wearLine[0], D.shop.on); } A().save(); applyLook(true); shop(); return; }
+        if (own) { if (s.wear[it.slot] === it.id) { delete s.wear[it.slot]; A().line('me', D.offLine[0], D.shop.removed); } else { s.wear[it.slot] = it.id; A().line('me', D.wearLine[0], D.shop.on); } A().save(); applyLook(true); shop(); return; }
         if (money() < it.price) { c.classList.add('hidden'); caption(D.noMoney.replace('{p}', it.price).replace('{c}', money())); return; }
         c.classList.add('hidden'); buy(it);
       };
@@ -248,12 +257,14 @@
   }
   /* acheter = une vraie petite conversation : demander le prix, le prendre (ou le trouver trop cher), payer (textes dans story-data, side.buy) */
   function buy(it) {
-    const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '' };
-    const fillV = x => typeof x === 'string' ? x.replace(/\{(it|en|the|w|W|fr|ce|n|s)\}/g, (m, k) => V[k]) : Array.isArray(x) ? x.map(fillV) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fillV(v)])) : x;
+    const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '', thx: SD().thanks[it.food ? 'food' : 'wear'][0], thxFr: SD().thanks[it.food ? 'food' : 'wear'][1] };
+    const fillV = x => typeof x === 'string' ? x.replace(/\{(it|en|the|w|W|fr|ce|n|s|thx|thxFr)\}/g, (m, k) => V[k]) : Array.isArray(x) ? x.map(fillV) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fillV(v)])) : x;
     after = () => {
       const s = st(); if (!s.has || !s.has.buy) return; delete s.has.buy;
-      s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id; s.coins = Math.max(0, (s.coins || 0) - n);
-      A().save(); carnet(); applyLook(true); if (A().gift) A().gift(it.e, it.fr[0].toUpperCase() + it.fr.slice(1), SD().shop.got); A().reward(10);
+      s.coins = Math.max(0, (s.coins || 0) - n); const Fr = it.fr[0].toUpperCase() + it.fr.slice(1);
+      if (it.food) { A().addFood(1); A().save(); carnet(); A().gift(it.e, Fr, SD().shop.gotFood.replace('{n}', A().catFood()), 'buy'); A().reward(5); return; }
+      s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id;
+      A().save(); carnet(); applyLook(true); if (A().gift) A().gift(it.e, Fr, SD().shop.got, 'buy'); A().reward(10);
     };
     A().openStory('shop', S1().who.shop, prep(fillV(SD().buy)), S1().pitch.shop);
   }
@@ -299,7 +310,7 @@
     el.classList.add('show');
   }
   function postIt() {
-    const C = SD().card; A().line('me', C.postedLine[0], C.postedLine[1]);
+    const C = SD().card; A().line('me', C.postedLine[0], C.postedLine[1]); if (window.PVSFX) PVSFX('post');
     const s = st(); s.sentDay = A().today(); flag('cardSent'); A().reward(30);
     setTimeout(() => caption(C.posted), 1600); A().refreshMarkers();
   }
@@ -317,6 +328,8 @@
       setTimeout(remark, 600);
       if (s.step === 'tom') { tom(); return true; }
       if (s.step === 'errands') errands();
+      /* (29/11) une fois rencontrés, le policier (devant la mairie) et le pharmacien restent dans la ville */
+      if (T && !['tom', 'work', 'errands'].includes(s.step)) { T.actor('jones', { show: true, home: true }); T.actor('okafor', { show: true, home: true }); }
       if (s.step === 'lie' && T) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'c2intro' && T) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'done' && (s.ch || 1) < 2) setTimeout(() => { const t = st(); if (t && t.step === 'done' && (t.ch || 1) < 2 && !busy) startCh2(); }, 4000);

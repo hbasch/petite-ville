@@ -540,3 +540,42 @@ body.dlg-open #catMenu,body.photo #catMenu{display:none}
 #photoCard .note{position:absolute;transform:translate(70%,-160%) rotate(10deg);font:800 22px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#e8352a;text-shadow:0 1px 0 #fff;opacity:0;transition:opacity .4s .5s}
 #photoCard.show .ring,#photoCard.show .note{opacity:1}
 #photoCard.zoom .zw{transform:scale(2.1)}
+/* (29/11) carnet compact : une ligne sous les boutons du haut, on le touche pour le déplier */
+#carnetRow{order:50;flex-basis:100%;display:flex;min-width:0;pointer-events:none}
+#carnet{position:static;pointer-events:auto;display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;max-width:100%;min-width:0;padding:6px 11px;border-radius:14px;font:700 13px/1.3 Nunito,sans-serif;background:rgba(255,253,245,.93);box-shadow:0 3px 0 #d9a93e,0 6px 14px rgba(42,34,51,.18);color:#4a3a2a;text-align:left}
+#carnet b{background:none;padding:0;font-size:14px}
+#carnetTxt{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#carnet i{font-size:13px}
+#carnet i .lbl{display:none}
+#carnetMail{font-style:normal;flex:none}
+#carnetMail.hidden{display:none}
+#carnet:not(.open) #carnetSide{display:none}
+#carnet.open{flex-wrap:wrap;padding:9px 13px;font-size:14px}
+#carnet.open #carnetTxt{white-space:normal;flex-basis:calc(100% - 30px)}
+#carnet.open i .lbl{display:inline}
+#carnet.open i .pur,#carnet.open #carnetMail{display:none}
+#carnet.open #carnetSide{flex-basis:100%}
+@media(max-width:640px){#carnet{font-size:12.5px;padding:5px 10px}#carnet.open{font-size:13.5px}}
+/* (29/11) une feuille ouverte en bas : on cache ce qui flottait par-dessus (étiquette, bouton Entrer, carnet, menu du chat) */
+body.sheet-open #wordTag,body.sheet-open #enterBtn,body.sheet-open #carnetRow,body.sheet-open #catMenu{display:none!important}
+/* (29/11) menu du chat : son nom en tête, « Adopter » ; et le choix du nom */
+#catMenu{flex-wrap:wrap;justify-content:center;max-width:92vw;width:max-content}
+#catMenu>b{flex-basis:100%;text-align:center;font:800 15px "Baloo 2",Nunito,sans-serif;color:#1d2142;background:#fff8ee;border-radius:99px;padding:3px 12px;box-shadow:0 3px 0 #d9a93e}
+@media(max-width:640px){#catMenu button{font-size:14px;padding:7px 11px}}
+.catNames{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* (29/11) carte de la ville dans la feuille des lieux */
+#townPlan{margin:4px 0 12px}
+#townPlan.hidden{display:none}
+#townPlan svg.plan{width:100%;height:auto;display:block;border-radius:16px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06)}
+#townPlan .pb{cursor:pointer}
+#townPlan .pb rect{stroke:rgba(60,40,20,.35);stroke-width:1.5}
+#townPlan .pb.quest rect{stroke:#ff8a3d;stroke-width:4;animation:planPulse 1.2s ease-in-out infinite}
+@keyframes planPulse{50%{stroke-width:1.5}}
+#townPlan .ico{font-size:17px;text-anchor:middle;dominant-baseline:middle}
+#townPlan .ico.sm{font-size:12px}
+#townPlan .ico.q{font-size:17px;animation:planPulseT 1.2s ease-in-out infinite}
+@keyframes planPulseT{50%{opacity:.45}}
+/* (29/11) les petits messages s'affichent sous le carnet (ils cachaient les boutons du haut) */
+.toast{top:calc(150px + var(--safeT, 0px))}
+#townPlan .lab{font:800 11px Nunito,sans-serif;text-anchor:middle;fill:#3a2e22;paint-order:stroke;stroke:#fff8ee;stroke-width:3px}
+#townPlan .lab.me{fill:#c2551a}

@@ -73,16 +73,17 @@ PV.STORY1 = {
       start: ['Hello! Can I help you?', { fr: 'Bonjour ! Je peux vous aider ?' }, 'a', 'Hiya! Are you looking for anything in particular?', { fr: 'Bonjour ! Vous cherchez quelque chose en particulier ?' }],
       p2: ["This {it}? It's {w}.", { fr: '{ce} ? {n} livre{s}.' }, 'b'],
       p3: ['Lovely! {W}, please.', { fr: "Très bien ! {n} livre{s}, s'il vous plaît." }, 'c'],
-      end: ['Thank you! It looks lovely on you!', { fr: 'Merci ! Ça vous va très bien !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      end: ['Thank you! {thx}', { fr: 'Merci ! {thxFr}' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
         a: [{ t: 'How much is {en}?', tc: 'How much is {the}, please?', tr: { fr: 'Combien coûte {fr} ?' }, to: 'p2' }],
         b: [{ t: "I'll take it!", tc: "Great, I'll take it.", tr: { fr: 'Je le prends !' }, trc: { fr: 'Super, je le prends.' }, to: 'p3' },
             { t: "It's too expensive.", tc: "Hmm, it's a bit too expensive.", tr: { fr: 'C’est trop cher.' }, trc: { fr: 'Hum, c’est un peu trop cher.' }, to: 'END', reply: ['No problem! Maybe next time.', { fr: 'Pas de souci ! Une autre fois peut-être.' }] }],
-        c: [{ t: 'Here you are.', tc: 'Here you go.', tr: { fr: 'Voilà.' }, to: 'END', flag: 'buy', reply: ['Thank you! It looks lovely on you!', { fr: 'Merci ! Ça vous va très bien !' }] }]
+        c: [{ t: 'Here you are.', tc: 'Here you go.', tr: { fr: 'Voilà.' }, to: 'END', flag: 'buy', reply: ['Thank you! {thx}', { fr: 'Merci ! {thxFr}' }] }]
       } },
+    thanks: { wear: ['It looks lovely on you!', 'Ça vous va très bien !'], food: ['Your cat will love it!', 'Votre chat va adorer !'] },
     numbers: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], pound: ['pound', 'pounds'],
     wearLine: ['I love it!', 'J’adore !'], offLine: ['Not today.', 'Pas aujourd’hui.'],
-    shop: { title: 'Boutique de souvenirs', sub: 'Tu as £{c}. Touche un objet pour le demander en anglais. Un objet déjà à toi : touche-le pour le porter ou l’enlever.', close: 'Fermer', mine: 'porté', off: 'à toi', got: 'ajouté à tes affaires · tu le portes', on: 'Tu le portes.', removed: 'Tu l’as enlevé.' },
+    shop: { title: 'Boutique de souvenirs', sub: 'Tu as £{c}. Touche un objet pour le demander en anglais. Un objet déjà à toi : touche-le pour le porter ou l’enlever.', close: 'Fermer', mine: 'porté', off: 'à toi', got: 'ajouté à tes affaires · tu le portes', gotFood: 'ajoutée à tes affaires · tu en as {n}', have: 'tu en as {n}', on: 'Tu le portes.', removed: 'Tu l’as enlevé.' },
     /* look : ce que le personnage du joueur porte (mêmes réglages que les habitants) ; slot : un seul objet par place */
     items: [
       { id: 'scarf', e: '🧣', en: 'a tartan scarf', it: 'scarf', fr: 'une écharpe écossaise', price: 4, slot: 'neck', look: { scarf: '#b8322f' } },
@@ -90,8 +91,14 @@ PV.STORY1 = {
       { id: 'cap', e: '🧢', en: 'a blue cap', it: 'cap', fr: 'une casquette bleue', price: 3, slot: 'head', look: { style: 'cap', hat: '#2f5f9a' } },
       { id: 'beret', e: '👒', en: 'a red beret', it: 'beret', fr: 'un béret rouge', price: 4, slot: 'head', look: { style: 'beret', hat: '#c8322f' } },
       { id: 'tote', e: '👜', en: 'a tote bag', it: 'bag', fr: 'un tote bag', price: 2, slot: 'hand', look: { tote: '#e98aa0' } },
-      { id: 'backpack', e: '🎒', en: 'a green backpack', it: 'backpack', fr: 'un sac à dos vert', price: 6, slot: 'back', look: { backpack: '#2f8f5f' } }
+      { id: 'backpack', e: '🎒', en: 'a green backpack', it: 'backpack', fr: 'un sac à dos vert', price: 6, slot: 'back', look: { backpack: '#2f8f5f' } },
+      /* (29/11) la pâtée du chat adopté : on en rachète, une boîte par repas */
+      { id: 'catfood', e: '🥫', en: 'a tin of cat food', it: 'tin', fr: 'une boîte de pâtée pour chat', price: 1, food: true }
     ],
+    /* (29/11) adopter un des chats de la place : on choisit son nom, il te suit, on le nourrit chaque jour */
+    cat: { title: 'Adopter ce chat ?', text: 'Il te suivra partout dans la ville. Il lui faudra une boîte de pâtée par jour (la boutique de souvenirs en vend). Choisis son nom :', names: ['Nessie', 'Haggis', 'Shortbread', 'Tartan'], later: 'Pas maintenant',
+      hello: ['Hello, {n}! You live with me now!', 'Salut, {n} ! Tu vis avec moi maintenant !'], petMine: ['Good {n}!', 'Gentil {n} !'], feedMine: ['Here you are, {n}! Yummy!', 'Tiens, {n} ! Miam !'],
+      noFood: '« Meow! » {n} a faim, mais tu n’as plus de pâtée : la boutique de souvenirs en vend (£1 la boîte).', got: 'Adopté ! Il te suit partout' },
     /* la carte postale : la photo prise avec l'appareil, achetée et timbrée à la poste, écrite en anglais, postée dans la boîte rouge */
     card: {
       remind: "Tu repenses à ce que maman t'a dit au téléphone : « Envoie-moi une carte postale avec une photo de la ville ! » Tu as un appareil photo 📷 en haut de l'écran.",

@@ -1305,9 +1305,28 @@ function catAct(c, kind) {
     c.bowl.visible = true; c.bowlT = 9; catHearts(c.g.position);
   }
 }
+/* (29/11) le chat adopté suit le joueur : il marche derrière lui, un peu de côté, et s'assoit quand on s'arrête */
+let myCat = null;
+function adoptCat(id) {
+  const c = cats.find(k => k.id === id); if (!c) return; myCat = c; c.g.position.y = 0; c.home = null;
+  catHearts(c.g.position);
+}
+function followCat(c, dt) {
+  const fy = me ? me.g.rotation.y : yaw, side = c.side || (c.side = Math.random() < .5 ? -1 : 1);
+  const tx = pos.x - Math.sin(fy) * 1.0 + Math.cos(fy) * .55 * side, tz = pos.z - Math.cos(fy) * 1.0 - Math.sin(fy) * .55 * side;
+  const dx = tx - c.g.position.x, dz = tz - c.g.position.z, d = Math.hypot(dx, dz);
+  if (d > 14) { c.g.position.set(tx, 0, tz); return false; }
+  if (d < .25) { c.walk = Math.max(0, (c.walk || 0) - dt * 4); c.body.position.y = 0; return false; }
+  const sp = Math.min(d * 2.6, 4.2), ny = Math.atan2(-dx, -dz);
+  c.g.position.x += dx / d * sp * dt; c.g.position.z += dz / d * sp * dt; c.g.position.y = 0;
+  const dy = Math.atan2(Math.sin(ny - c.g.rotation.y), Math.cos(ny - c.g.rotation.y)); c.g.rotation.y += dy * Math.min(1, dt * 8);
+  c.walk = Math.min(1, (c.walk || 0) + dt * 4); c.body.position.y = Math.abs(Math.sin(c.t * 14)) * .025 * c.walk;
+  return true;
+}
 function updateCats(dt, t) {
   cats.forEach(c => {
     c.t += dt;
+    if (c === myCat && !talking) followCat(c, dt);
     const dx = pos.x - c.g.position.x, dz = pos.z - c.g.position.z, dist = Math.hypot(dx, dz);
     /* queue qui ondule (plus vite quand on le caresse), oreilles qui frémissent */
     const sw = c.pet > 0 ? 3.2 : 1.3, amp = c.pet > 0 ? .35 : .22;
@@ -1332,10 +1351,13 @@ let catFor = null;
 catMenu.addEventListener('pointerdown', e => e.stopPropagation());
 function catMenuOpen(c) {
   catFor = c; catMenu.innerHTML = '';
-  const labs = (H.catLabels && H.catLabels()) || { pet: 'Caresser', feed: 'Nourrir' };
-  [['pet', '🤚 ' + labs.pet], ['feed', '🐟 ' + labs.feed]].forEach(([k, l]) => {
+  const labs = (H.catLabels && H.catLabels()) || { pet: 'Caresser', feed: 'Nourrir' }, info = (H.catInfo && H.catInfo(c.id)) || {};
+  if (info.name) { const h = document.createElement('b'); h.textContent = '🐾 ' + info.name; catMenu.appendChild(h); }
+  const acts = [['pet', '🤚 ' + labs.pet], ['feed', (info.mine ? '🥫 ' : '🐟 ') + labs.feed + (info.mine && info.food != null ? ' (' + info.food + ')' : '')]];
+  if (info.canAdopt) acts.push(['adopt', '🏠 ' + (labs.adopt || 'Adopter')]);
+  acts.forEach(([k, l]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = l;
-    b.onclick = e => { e.stopPropagation(); const ok = H.catAct ? H.catAct(c.id, k) : true; if (ok !== false) catAct(c, k); catMenuClose(); };
+    b.onclick = e => { e.stopPropagation(); const ok = H.catAct ? H.catAct(c.id, k) : true; if (ok !== false && k !== 'adopt') catAct(c, k); catMenuClose(); };
     catMenu.appendChild(b);
   });
   catMenu.classList.remove('hidden');
@@ -2182,7 +2204,7 @@ function loop() {
   if (!ACCAM && keys.arrowright) tYaw -= 1.6 * dt;
   if (joy) { wish.set(0, 0, 0).addScaledVector(right, joy.x).addScaledVector(fwd, -joy.y); }
   if (locked || talking) wish.set(0, 0, 0);
-  const SPEED = 2.6;
+  const SPEED = 3.3; /* (29/11) 2,6 : trop lent */
   if (wish.lengthSq() > 0) { target = null; pendingTalk = null; const wl = Math.min(1, wish.length()); wish.normalize().multiplyScalar(SPEED * (joy ? Math.max(.35, wl) : 1)); }
   else if (target) { const ddx = target.x - pos.x, ddz = target.z - pos.z, L = Math.hypot(ddx, ddz); if (L < .08) target = null; else { const sp = Math.min(SPEED, L * 2.2); wish.set(ddx / L * sp, 0, ddz / L * sp); } }
   vel.lerp(wish, 1 - Math.exp(-dt * (wish.lengthSq() > 0 ? 7 : 9)));
@@ -2226,6 +2248,20 @@ function loop() {
   if (DBG) dbgFrame();
   if (frameN < 5) { frameN++; tmark('image ' + frameN + ' : ' + Math.round(performance.now() - f0) + ' ms, ' + R.info.programs.length + ' shaders'); }
 }
+/* (29/11) la carte de la ville : les bâtiments, les repères, le joueur, son chat et les pièces du jour, en coordonnées de rue
+   (u le long des façades, v vers elles ; la courbure est retirée pour dessiner une rue droite) */
+function plan() {
+  const flat = (x, z) => { const [u, v] = W2S(x, z); return [+u.toFixed(2), +(v - CURV * u * u).toFixed(2)]; }, out = { umax: UMAX, front: RAD - 2.2, bld: [], marks: [], me: flat(pos.x, pos.z) };
+  B.forEach((sp, i) => { if (OPEN(i)) return; const g = hits.find(h => h.userData.id === sp.id && h.parent === scene); if (!g) return; const [u, v] = flat(g.position.x, g.position.z); out.bld.push({ id: sp.id, u, v, w: sp.w, col: sp.color }); });
+  ['phonebox', 'postbox', 'fountain', 'bench'].forEach(id => hits.filter(h => h.userData.id === id).forEach(h => { const p = h.getWorldPosition(new THREE.Vector3()); const [u, v] = flat(p.x, p.z); out.marks.push({ id, u, v }); }));
+  out.coins = coins.map(c => flat(c.g.position.x, c.g.position.z)); if (myCat) out.cat = flat(myCat.g.position.x, myCat.g.position.z);
+  return out;
+}
+/* aller devant un bâtiment (depuis la carte) */
+function walkToBld(id) {
+  const g = hits.find(h => h.userData.id === id && h.parent === scene); if (!g || !ACCAM) return false;
+  const [u] = W2S(g.position.x, g.position.z), [x, z] = S2W(u, frontV(u) - 1.3); target = new THREE.Vector3(x, 1.45, z); pendingTalk = null; return true;
+}
 /* (29/11) des pièces qui brillent par terre : trois par jour, aux mêmes places toute la journée ; on les ramasse en passant dessus */
 const coins = [], coinM = C('#f2c94c', { metalness: .55, roughness: .32, emissive: new THREE.Color('#5a3a00') }), coinM2 = C('#d9a520', { metalness: .55, roughness: .4 });
 function placeCoins() {
@@ -2246,6 +2282,7 @@ function placeCoins() {
   }
 }
 placeCoins();
+if (H.myCat && H.myCat()) adoptCat(H.myCat());
 function updateCoins(dt, t) {
   for (let k = coins.length - 1; k >= 0; k--) {
     const c = coins[k]; c.g.rotation.y += dt * 2.4; c.g.position.y = .34 + Math.sin(t * 3 + k * 2) * .05;
@@ -2289,11 +2326,11 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2)]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), [bx, bz] = S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto,
+  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

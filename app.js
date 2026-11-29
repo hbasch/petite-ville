@@ -211,6 +211,30 @@ const useEL = () => CAN_EL && !(elDown >= 2 && SR);
 const micOK = () => useEL() || !!SR;
 const SIL = 1100; /* silence (ms) qui termine la phrase : les débutants hésitent, on ne coupe pas trop tôt */
 let actx = null, micSB = null;
+/* (29/11) petits sons de retour, synthétisés (aucun fichier) : pièce, achat, étape franchie, cadeau, chat, poste.
+   Coupés avec localStorage pv_sfx = '0'. Le contexte audio se débloque au premier toucher (iPhone). */
+const PVSFX = window.PVSFX = (() => {
+  const on = () => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } };
+  function tone(c, f, t0, d, type, vol, f2) {
+    const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + d * .8);
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .015); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + .03);
+  }
+  const P = {
+    coin: (c, t) => { tone(c, 988, t, .1, 'square', .045); tone(c, 1319, t + .08, .28, 'square', .045); },
+    buy: (c, t) => { [523, 659, 784, 1047].forEach((f, i) => tone(c, f, t + i * .07, .22, 'triangle', .09)); tone(c, 2093, t + .3, .25, 'sine', .04); },
+    step: (c, t) => { [587, 740, 880].forEach((f, i) => tone(c, f, t + i * .1, .3, 'sine', .08)); tone(c, 1175, t + .32, .55, 'sine', .07); },
+    gift: (c, t) => { [784, 988, 1175, 1568].forEach((f, i) => tone(c, f, t + i * .065, .35, 'sine', .07)); },
+    ok: (c, t) => { tone(c, 880, t, .09, 'sine', .06); tone(c, 1320, t + .07, .16, 'sine', .06); },
+    no: (c, t) => { tone(c, 330, t, .14, 'triangle', .07); tone(c, 247, t + .12, .22, 'triangle', .07); },
+    purr: (c, t) => { for (let i = 0; i < 7; i++) tone(c, i % 2 ? 62 : 54, t + i * .1, .11, 'sawtooth', .025); },
+    meow: (c, t) => { tone(c, 620, t, .42, 'triangle', .06, 980); tone(c, 980, t + .3, .25, 'triangle', .05, 560); },
+    post: (c, t) => { tone(c, 900, t, .35, 'sine', .05, 160); tone(c, 1568, t + .3, .2, 'sine', .04); }
+  };
+  return name => { if (!on() || !P[name]) return; try { primeAudio(); if (actx && actx.state === 'running') P[name](actx, actx.currentTime + .01); } catch (e) { /* */ } };
+})();
+document.addEventListener('pointerdown', () => { try { primeAudio(); } catch (e) { /* */ } }, { once: true, capture: true });
 /* le détecteur de silence a besoin d'un AudioContext, lancé pendant l'appui (sinon l'iPhone le laisse en pause) */
 function primeAudio() {
   try { if (!actx) { const C = window.AudioContext || window.webkitAudioContext; if (C) actx = new C(); } if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
@@ -654,15 +678,28 @@ function start() {
       /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
       /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
       coins: () => ({ day: today(), got: L.coinDay === today() ? (L.coinGot || []) : [] }),
-      coin: i => { if (L.coinDay !== today()) { L.coinDay = today(); L.coinGot = []; } L.coinGot.push(i); save(); if (!(window.PVStory && PVStory.coin && PVStory.coin())) { addXP(3); say(T === 'pl' ? 'Moneta!' : 'A coin!', { who: 'me' }); } },
-      catLabels: () => ui === 'pl' ? { pet: 'Pogłaskaj', feed: 'Nakarm' } : { pet: 'Caresser', feed: 'Nourrir' },
+      coin: i => { PVSFX('coin'); if (L.coinDay !== today()) { L.coinDay = today(); L.coinGot = []; } L.coinGot.push(i); save(); if (!(window.PVStory && PVStory.coin && PVStory.coin())) { addXP(3); say(T === 'pl' ? 'Moneta!' : 'A coin!', { who: 'me' }); } },
+      catLabels: () => ui === 'pl' ? { pet: 'Pogłaskaj', feed: 'Nakarm', adopt: 'Adoptuj' } : { pet: 'Caresser', feed: 'Nourrir', adopt: 'Adopter' },
+      /* (29/11) adopter un chat : il te suit ; sa pâtée s'achète à la boutique de souvenirs (une boîte par jour) */
+      myCat: () => L.myCat && L.myCat.id,
+      catInfo: id => { const mine = !!(L.myCat && L.myCat.id === id); return { mine, name: mine ? L.myCat.name : '', food: L.catFood || 0, canAdopt: !L.myCat && id !== 'cat0' }; },
       catAct: (id, kind) => {
         L.cats = L.cats || {};
         const lines = T === 'pl' ? { pet: ['Dobry kotek!', 'Gentil chat !'], feed: ['Proszę, kotku!', 'Tiens, minou !'], full: ['Już jadłeś dzisiaj!', 'Tu as déjà mangé aujourd’hui !'] }
           : { pet: ['Good kitty!', 'Gentil chat !'], feed: ['Here you are, kitty!', 'Tiens, minou !'], full: ['You already ate today!', 'Tu as déjà mangé aujourd’hui !'] };
-        if (kind === 'feed' && L.cats[id] === today()) { say(lines.full[0], { who: 'me' }); toast('« ' + lines.full[0] + ' » — ' + lines.full[1]); return false; }
-        if (kind === 'feed') { L.cats[id] = today(); addXP(5); save(); }
-        const l = lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
+        const mine = !!(L.myCat && L.myCat.id === id), nm = mine ? L.myCat.name : '';
+        if (kind === 'adopt') { adoptCard(id); return false; }
+        if (kind === 'feed' && L.cats[id] === today()) { PVSFX('no'); say(lines.full[0], { who: 'me' }); toast('« ' + lines.full[0] + ' » — ' + lines.full[1]); return false; }
+        if (kind === 'feed' && mine) {
+          /* ton chat mange sa pâtée ; sans pâtée (et si l'argent existe dans ta partie), on te dit où en acheter */
+          const story = window.PVStory && L.story && !L.story.off && L.story.has && L.story.has.paid;
+          if (!(L.catFood > 0) && story) { PVSFX('meow'); toast(CAT_TXT().noFood.replace('{n}', nm)); return false; }
+          if (L.catFood > 0) { L.catFood--; addXP(10); } else addXP(5);
+          L.cats[id] = today(); save(); PVSFX('ok'); const l = [CAT_TXT().feedMine[0].replace('{n}', nm), CAT_TXT().feedMine[1].replace('{n}', nm)]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
+        }
+        if (kind === 'feed') { L.cats[id] = today(); addXP(5); save(); PVSFX('ok'); }
+        if (kind === 'pet') PVSFX('purr');
+        const l = mine && kind === 'pet' ? [CAT_TXT().petMine[0].replace('{n}', nm), CAT_TXT().petMine[1]] : lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
       } };
     if (P.items && P.items.rose) PVClay.playerLook.rose = true;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
@@ -684,7 +721,7 @@ $('enter').onclick = () => { $('intro').classList.add('hidden'); if (place === '
 function setPlaceUI() {
   const inB = place === 'bakery';
   $('timeBtn').classList.toggle('hidden', inB); if (inB) timePop(false);
-  $('placeName').textContent = inB ? '← ' + U.backToSquare : U.placeSquare;
+  $('placeName').textContent = inB ? '← ' + U.backToSquare : '🗺️ ' + (U.mapTip || U.placeSquare); /* (29/11) on ne voyait pas que ce bouton ouvre la carte */
   $('ct').classList.toggle('hidden', inB); $('c').classList.toggle('hidden', !inB);
   $('photoBtn').classList.toggle('hidden', inB); $('exitBtn').classList.toggle('hidden', !inB);
 }
@@ -786,6 +823,7 @@ function show(id) {
   if (id !== 'dlg' && !$('dlg').classList.contains('hidden')) shush();
   SHEETS.forEach(p => $(p).classList.toggle('hidden', p !== id));
   document.body.classList.toggle('dlg-open', id === 'dlg');
+  document.body.classList.toggle('sheet-open', !!id && id !== 'dlg');
   if (id !== 'dlg' && town && town.endTalk) town.endTalk();
   if (id !== 'dlg' && id !== 'card' && sess) sess.cancel();
 }
@@ -820,13 +858,15 @@ function showWord(id) {
   $('wPron').classList.add('hidden'); $('wRepeat').disabled = !micOK();
   const canEnter = place === 'town' && (id === 'bakeryShop' || id === 'cafe');
   $('wEnter').classList.toggle('hidden', !canEnter);
+  /* (29/11) devant une boutique où l'on entre : un seul gros bouton (« Répéter » et « Garder » faisaient trop de boutons) */
+  $('wRepeat').classList.toggle('hidden', canEnter); $('wSave').classList.toggle('hidden', canEnter);
   if (canEnter) $('wEnterTxt').textContent = id === 'cafe' ? U.soon : U.enterBtn + ' · ' + S.baker;
   updSave(); show('card'); say(w[T], { who: 'word' });
 }
 function updSave() { $('wSaveTxt').textContent = L.cards[curWord] ? U.saved : U.save; }
 /* gros bouton « Entrer » quand on est devant la porte de la boulangerie (plus simple que l'étiquette) */
 $('enterBtn').onclick = () => { $('enterBtn').classList.add('hidden'); enterBakery(); };
-setInterval(() => { const ok = started && town && town.nearDoor && tab === 'town' && place === 'town' && !document.body.classList.contains('dlg-open') && town.nearDoor(); $('enterBtn').classList.toggle('hidden', !ok); }, 300);
+setInterval(() => { const ok = started && town && town.nearDoor && tab === 'town' && place === 'town' && !document.body.classList.contains('dlg-open') && !document.body.classList.contains('sheet-open') && town.nearDoor(); $('enterBtn').classList.toggle('hidden', !ok); }, 300);
 $('wEnter').onclick = () => { if (curWord === 'bakeryShop') enterBakery(); else toast(U.soon); }; /* pas de paiement pour l'instant : le café arrive bientôt, gratuit */
 $('wListen').onclick = () => { const w = W[curWord]; say(w[T], { who: 'word' }); say(w.ex[T], { queue: true, who: 'word' }); };
 $('wSave').onclick = () => { if (L.cards[curWord]) delete L.cards[curWord]; else L.cards[curWord] = { box: 1, due: dayNum() }; save(); updSave(); updHud(); };
@@ -844,7 +884,39 @@ function wRepeatGo() {
 }
 
 /* plan de la ville */
+/* (29/11) la carte de la ville : la rue vue d'en haut, toi, ton chat, les lieux de mission (en orange), les pièces du jour ;
+   toucher un bâtiment = y aller */
+const PLAN_ICO = { bakeryShop: '🥐', cafe: '☕', pharmacy: '💊', post: '✉️', florist: '🌷', townhall: '🏛️', bookshop: '🎁', pub: '🍺', house: '🏠', phonebox: '☎️', postbox: '📮', fountain: '⛲', bench: '🪑' };
+function renderPlan() {
+  const box = $('townPlan'); box.innerHTML = ''; if (!town || !town.plan || place !== 'town') { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  /* bande du haut : les façades (icône + nom anglais, un nom sur deux décalé pour ne pas se chevaucher) ; dessous : la place */
+  const P0 = town.plan(), W = 300, Hh = 210, umax = P0.umax, sx = u => (u + umax) / (2 * umax) * (W - 16) + 8;
+  const BT = 6, BB = 52, ST = 84, vTop = P0.front + .3, vBot = -7.5, sy = v => ST + (vTop - v) / (vTop - vBot) * (Hh - 8 - ST);
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'plan');
+  const add = (tag, at, txt, par) => { const e = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; (par || svg).appendChild(e); return e; };
+  add('rect', { x: 0, y: 0, width: W, height: Hh, rx: 14, fill: '#9fcf7a' });
+  add('rect', { x: 4, y: BB - 4, width: W - 8, height: sy(-2.5) - BB + 4, rx: 10, fill: '#efe2c6' });
+  const quest = new Set(questMarks());
+  P0.bld.sort((a, b) => a.u - b.u).forEach((b, k) => {
+    const x0 = sx(b.u - b.w / 2 + .2), x1 = sx(b.u + b.w / 2 - .2), cx = (x0 + x1) / 2, g = add('g', { class: 'pb' + (quest.has(b.id) ? ' quest' : '') });
+    add('rect', { x: x0, y: BT, width: x1 - x0, height: BB - BT, rx: 5, fill: b.col || '#e8d8b8' }, null, g);
+    add('text', { x: cx, y: (BT + BB) / 2 + 1, class: 'ico' }, PLAN_ICO[b.id] || '🏠', g);
+    const w = W_LABEL(b.id); if (w) add('text', { x: cx, y: BB + 12 + (k % 2) * 13, class: 'lab' }, w, g);
+    g.addEventListener('click', () => { if (town.walkToBld && town.walkToBld(b.id)) { show(null); toast((U.goingTo || 'En route : ') + (w || '')); } });
+  });
+  P0.marks.forEach(m => add('text', { x: sx(m.u), y: sy(m.v) + 1, class: 'ico sm' + (quest.has(m.id) ? ' q' : '') }, PLAN_ICO[m.id] || '•'));
+  (P0.coins || []).forEach(c => add('circle', { cx: sx(c[0]), cy: sy(c[1]), r: 4.5, fill: '#f2c94c', stroke: '#a8781a', 'stroke-width': 1.5 }));
+  if (P0.cat) add('text', { x: sx(P0.cat[0]), y: sy(P0.cat[1]) + 1, class: 'ico sm' }, '🐈');
+  add('circle', { cx: sx(P0.me[0]), cy: Math.max(ST, sy(P0.me[1])), r: 8, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 3 });
+  add('text', { x: sx(P0.me[0]), y: Math.max(ST, sy(P0.me[1])) + 20, class: 'lab me' }, U.you || 'Toi');
+  box.appendChild(svg);
+}
+const W_LABEL = id => (W[id] && (L.found.includes(id) || PLACE_TAGS.has(id))) ? W[id][T] : '';
+const NPC_AT = { rosa: 'florist', tom: 'bakeryShop', okafor: 'pharmacy', jones: 'townhall', pemberton: 'cafe', leo: 'bench', maya: 'fountain' };
+function questMarks() { const ids = []; try { if (window.PVStory && PVStory.marks) PVStory.marks().forEach(i => ids.push(NPC_AT[i] || i)); const st0 = L.story; if (st0 && !st0.off && st0.step === 'phone') ids.push('phonebox'); if (st0 && !st0.off && st0.step === 'c2tom') ids.push('bakeryShop'); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); const s = L.story; if (s && !s.off && s.step === 'work') ids.push('bakeryShop'); } catch (e) { /* */ } return ids; }
 function renderMap() {
+  renderPlan();
   const box = $('places'); box.innerHTML = '';
   PV.PLACES.forEach(pl => {
     const cur = (pl.id === 'square' && place === 'town') || (pl.id === 'bakery' && place === 'bakery'), open = pl.status === 'open' || pl.status === 'square';
@@ -1033,6 +1105,20 @@ function finishNpc(id) {
 }
 /* la photo de Maya dessinée (secours si la vraie prise de vue échoue) */
 const PHOTO_SVG = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`;
+/* (29/11) adopter un chat : choisir son nom (en anglais, des noms écossais), puis il te suit */
+const CAT_TXT = () => (PV.STORY1 && PV.STORY1.side && PV.STORY1.side.cat) || { title: 'Adopter ce chat ?', text: 'Il te suivra partout. Choisis son nom :', names: ['Nessie', 'Haggis', 'Shortbread', 'Tartan'], later: 'Pas maintenant', hello: ['Hello, {n}! You live with me now!', 'Salut, {n} ! Tu vis avec moi maintenant !'], petMine: ['Good {n}!', 'Gentil chat !'], feedMine: ['Here you are, {n}!', 'Tiens, {n} !'], noFood: '« Meow! » {n} a faim, mais tu n’as plus de pâtée : la boutique de souvenirs en vend (£1 la boîte).', got: 'Adopté !' };
+function adoptCard(id) {
+  const X = CAT_TXT(), c = $('stCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'stCard' });
+  c.innerHTML = ''; const box = el('div', 'stBox'); box.append(el('h2', null, X.title), el('p', null, X.text));
+  const row = el('div', 'catNames');
+  X.names.forEach(n => { const b = el('button', 'btn', n); b.type = 'button'; b.onclick = () => {
+    c.classList.add('hidden'); L.myCat = { id, name: n, since: today() }; save(); if (town && town.adoptCat) town.adoptCat(id);
+    const l = [X.hello[0].replace('{n}', n), X.hello[1].replace('{n}', n)]; say(l[0], { who: 'me' });
+    PVA.gift('🐈', n, X.got, 'gift'); addXP(20); setTimeout(() => toast('« ' + l[0] + ' » — ' + l[1]), 1200);
+  }; row.appendChild(b); });
+  const no = el('button', 'btn ghost', X.later); no.type = 'button'; no.onclick = () => c.classList.add('hidden');
+  box.append(row, no); c.appendChild(box); c.classList.remove('hidden');
+}
 const PV_SIDE_KEPT = () => (PV.STORY1 && PV.STORY1.side ? PV.STORY1.side.card.kept : '📷');
 const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox', 'post', 'bookshop']);
 /* ---------- cadeaux (29/11) : ce qu'un habitant t'offre se voit (la rose de Rosa à ta veste) ---------- */
@@ -1042,7 +1128,7 @@ function giveItem(id) {
   if (it.wear === 'rose') { PVClay.playerLook.rose = true; if (town && town.wearRose) town.wearRose(); }
   const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' });
   el.innerHTML = '<i>' + it.e + '</i><b></b><span></span>'; el.querySelector('b').textContent = first ? (it.name[ui] || it.name.fr) : (it.again[ui] || it.again.fr); el.querySelector('span').textContent = first ? (it.sub[ui] || it.sub.fr) : '';
-  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400);
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); PVSFX('gift');
   if (first) { addXP(10); confetti(); }
 }
 /* ---------- les habitants viennent te voir ---------- */
@@ -1378,8 +1464,9 @@ boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove
 window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
   L: () => L, P: () => P, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto,
+  addFood(n) { L.catFood = Math.max(0, (L.catFood || 0) + n); save(); }, catFood: () => L.catFood || 0, hasCat: () => !!L.myCat,
   /* (29/11) une petite carte « objet ajouté » (accessoire acheté, cadeau) */
-  gift(e, title, sub) { const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' }); el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('i').textContent = e; el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub || ''; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); confetti(); },
+  gift(e, title, sub, snd) { const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' }); el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('i').textContent = e; el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub || ''; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); confetti(); PVSFX(snd || 'gift'); },
   /* (29/11) une photo montrée par un habitant (la photo de Maya) : un polaroïd qu'on touche pour fermer */
   photoCard(cap) {
     const el = $('photoCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'photoCard' });
