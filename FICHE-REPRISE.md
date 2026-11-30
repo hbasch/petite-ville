@@ -128,6 +128,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Étiquette « dog »** : elle restait là où le chien était au début ; les objets qui bougent (chien, chats) recalculent leur boîte.
 - **Prompts** : train, porte commune, plan peint (avec `outils/carte/plan_vue_dessus.png`, vue de dessus exacte 2400 × 1000) dans `outils/meshy/PROMPTS-OBJETS.md`. Le mode « carte peinte » est prêt dans le code (`MAP_IMG_URL` dans app.js, `town.planImg`) : dès que l'image existe, on met son adresse et seuls les personnages sont posés par-dessus.
 - **Audit de performance** : `docs/audit-perf-30-11.md` (39 à 215 appels de dessin, 150 000 à 495 000 triangles, 8,7 Mo téléchargés dont 4,2 Mo de musique ; prochaines économies : fusionner le décor fixe, alléger les pains de la boulangerie, réencoder la musique).
+- **Plan de la ville remis à l'endroit** : il était en miroir (la boutique de souvenirs à gauche alors qu'elle est à droite quand on regarde les façades) ; maintenant fleuriste à gauche, boutique de souvenirs et gare à droite, comme dans le jeu et comme la vue de dessus.
 - **Mode en ligne** : réponse donnée (faisable avec Supabase Realtime, par étapes : voir les autres joueurs et des phrases toutes faites d'abord, puis du texte filtré ; la voix entre inconnus est le plus délicat).
 
 ## 30/11, 14 h : chat, cabine et vélo Meshy, gestes, musique sans coupure, histoires dans la boulangerie
