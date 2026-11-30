@@ -15,7 +15,7 @@ const RX=3.8,RZ0=-3,FZ=4,DX=1.5,CZ=-.5,RZC=(RZ0+FZ)/2,RD=FZ-RZ0;
 /* vue d'en haut : tout ce qui dépasse CLIPZ (façade, rebord de la vitrine) est effacé */
 const CLIPZ=FZ-.24;
 /* vue d'intérieur façon jeu de village : caméra haute et fixe, plafond et façade effacés (?cam=fp : ancienne vue) */
-const ACI=!/[?&]cam=fp\b/.test(location.search);
+const ACI=!(/[?&]cam=fp\b/.test(location.search) || (() => { try { return localStorage.getItem('pv_cam') === 'fp' && !/[?&]cam=ac\b/.test(location.search); } catch (e) { return false; } })());
 /* champ de vision comme sur la place (plus large sur téléphone) ; le zoom le multiplie */
 const FOV=mobile?70:62;
 /* réglages de la caméra libre : champ, distance, élévation (rad), suivi en x/z (part du déplacement), décalages ; ?debug permet de les changer (PVBAK.cam*) */
@@ -466,6 +466,8 @@ const clock=new THREE.Clock();const tmp=new THREE.Vector3();let bkBlink=2;
 /* ton personnage, et la caméra d'intérieur : haute (environ 50°), elle montre toute la pièce et suit doucement tes pas ;
    pendant une conversation, elle se rapproche du boulanger, cadré dans le haut de l'écran */
 const me=ACI?PVClay.char(PVClay.playerLook,{}):null;
+/* (30/11) ton personnage modelé (Meshy) aussi dans la boulangerie : même modèle que sur la place (window.PVGlb.player, town.js) */
+let meG=null;
 if(me){PVClay.bake(me.g);scene.add(me.g);me.yaw=Math.PI;const sh=new THREE.Mesh(new THREE.CircleGeometry(.36,24),new THREE.MeshBasicMaterial({color:'#3a2418',transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.012;me.g.add(sh)}
 /* ---------- s'asseoir à une table (28/11) ----------
    chaque chaise (dans l'ordre de CHR) connaît sa table : on marche jusqu'à elle, puis on s'assoit face à la table,
@@ -515,7 +517,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  if(!reduce){for(let i=0;i<MOTES;i++){const k=moteS[i];moteP[i*3]+=Math.sin(t*.4+k)*dt*.03;moteP[i*3+1]+=(Math.sin(t*.3+k*1.7)*.04-.012)*dt;moteP[i*3+2]+=Math.cos(t*.35+k)*dt*.03;if(moteP[i*3+1]<.15)mote(i)}moteG.attributes.position.needsUpdate=true}
  /* le boulanger respire, cligne des yeux ; quand il parle, la bouche s'ouvre et les sourcils montent */
  bkBlink-=dt;const shut=bkBlink<0;if(bkBlink<-.12)bkBlink=1.5+Math.random()*3.5;BP.lids[0].rotation.x+=((shut?1.45:-1.25)-BP.lids[0].rotation.x)*.6;
- const mo=talking?.4+Math.abs(Math.sin(t*14))*.9:.01;BP.open.scale.y+=(mo-BP.open.scale.y)*.4;BP.smile.visible=BP.open.scale.y<.3;
+ const mo=talking?.4+Math.abs(Math.sin(t*14))*.9:.01;BP.open.scale.y+=(mo-BP.open.scale.y)*.4;if(!(TG&&TG.rg))BP.smile.visible=BP.open.scale.y<.3;/* (30/11) sinon la bouche de l'ancien boulanger réapparaissait sur Tom modelé */
  BP.brows[0].position.y+=(BP.browY+(talking?.015+.015*Math.sin(t*5):0)-BP.brows[0].position.y)*.2;
  if(!reduce)BP.body.scale.y=1+Math.sin(t*2.2)*.012;
  if(!TG)loadTom();/* la boulangerie peut être construite avant la place (window.PVGlb) */
@@ -546,7 +548,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  if(!gone&&Math.abs(pos.x-DX)<.5&&pos.z>FZ-.5&&wish.z>.1){leave();return}
  yaw+=(tYaw-yaw)*(1-Math.exp(-dt*16));pitch+=(tPitch-pitch)*(1-Math.exp(-dt*16));bob+=dt*spd*3.4;zoomV+=(zoomT-zoomV)*(1-Math.exp(-dt*12));
  if(ACI){placeAC(dt);if(job){const dl=document.body.classList.contains('dlg-open')&&!job.cust,w=dl?Math.atan2(SV.x-baker.position.x,SV.z-baker.position.z)*.75:0;baker.rotation.y+=(w-baker.rotation.y)*(1-Math.exp(-dt*4))}
-  if(me){me.g.visible=!job;me.g.position.set(pos.x,0,pos.z);const dlg=document.body.classList.contains('dlg-open');let want=me.yaw;if(job)want=0;else if(seat)want=seat.yaw;else if(dlg){baker.getWorldPosition(_bk);want=Math.atan2(_bk.x-pos.x,_bk.z-pos.z)}else if(spd>.2)want=Math.atan2(vel.x,vel.z);PVClay.walk(me,dt,t,seat?0:spd,want);if(seat)sitPose(me,t)}
+  if(me){me.g.visible=!job;me.g.position.set(pos.x,0,pos.z);const dlg=document.body.classList.contains('dlg-open');let want=me.yaw;if(job)want=0;else if(seat)want=seat.yaw;else if(dlg){baker.getWorldPosition(_bk);want=Math.atan2(_bk.x-pos.x,_bk.z-pos.z)}else if(spd>.2)want=Math.atan2(vel.x,vel.z);PVClay.walk(me,dt,t,seat?0:spd,want);if(seat)sitPose(me,t);if(!meG&&window.PVGlb&&PVGlb.player)meG=PVGlb.player(i=>i.attach(me));if(meG&&meG.rg&&meG.w.parent===me.g)meG.anim(me,dt,t,seat?0:spd)}
   if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI)}}
  else{place();{const f=FOV*zoomV;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}}}
  /* le boulanger tourne la tête vers nous */

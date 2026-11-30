@@ -16,7 +16,7 @@ PV.STORY1 = {
   photo: 'La photo de Maya : Mr Pemberton au café, en train de parler à un homme en ciré jaune.',
   start: {
     title: 'Chatterville',
-    text: "Ton grand-père Arthur, un Écossais, t'a laissé sa maison à Édimbourg. Tu ne l'as presque pas connu, et tu ne parles pas sa langue. Dans le bus, tu as écouté la cassette qu'il t'a laissée, sur son vieux baladeur : tu n'as rien compris. Aujourd'hui, tu arrives.",
+    text: "Ton grand-père Arthur, un Écossais, t'a laissé sa maison à Édimbourg. Tu ne l'as presque pas connu, et tu ne parles pas sa langue. Dans le train, tu as écouté la cassette qu'il t'a laissée, sur son vieux baladeur : tu n'as rien compris. Aujourd'hui, tu arrives.",
     deb: 'Je débute en anglais', test: 'Je parle déjà un peu (petit test)', free: 'Jouer sans histoire (pratique libre)'
   },
   cap: {
@@ -26,7 +26,7 @@ PV.STORY1 = {
     mum: "« Allô ? Mon cœur ! On t'a volé ta valise ?! … Bon. Je t'envoie un colis avec des vêtements et un peu d'argent. Il mettra quelques jours. Et envoie-moi une carte postale avec une photo de la ville, je veux voir où tu es ! Mais dis-moi… qui savait que tu arrivais aujourd'hui ? Courage, tu vas y arriver. »",
     lied: "Il ment… Tu as une preuve dans ton carnet.",
     end: "Le ciré jaune ! Il file vers la sortie de la ville… Cette fois, je sais qui chercher.",
-    /* la cassette d'Arthur (décidé le 28/11) : rien compris dans le bus, quelques mots à la fin du chapitre 1, un peu plus à chaque chapitre, tout à la fin du jeu */
+    /* la cassette d'Arthur (décidé le 28/11) : rien compris dans le train (le bus est devenu un train le 30/11), quelques mots à la fin du chapitre 1, un peu plus à chaque chapitre, tout à la fin du jeu */
     cassette: "Le soir, chez Tom, tu réécoutes la cassette d'Arthur. Cette fois, des mots ressortent : « house »… « bakery »… « thank you ». C'est un début.",
     noMoney: "Tu n'as pas d'argent. Il faut d'abord travailler chez Tom."
   },

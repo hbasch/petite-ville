@@ -871,9 +871,12 @@ function renderBag() {
 $('bagBtn').onclick = () => { renderBag(); show('bagSheet'); };
 function updToggles() {
   const m = PVMUS.on(), f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })();
-  $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
+  $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('camTgl').textContent = '🎥 ' + (U.camLbl || 'Vue') + ' : ' + (camFP() ? (U.camFP || '1re personne') : (U.camAC || '3e personne')); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
 }
 $('musicTgl').onclick = () => { PVMUS.set(!PVMUS.on()); updToggles(); };
+/* (30/11) vue : à la troisième personne (on voit son personnage, par défaut) ou à la première personne (par ses yeux) ; on recharge la page */
+const camFP = () => { try { return localStorage.getItem('pv_cam') === 'fp'; } catch (e) { return false; } };
+$('camTgl').onclick = () => { try { localStorage.setItem('pv_cam', camFP() ? 'ac' : 'fp'); } catch (e) { /* */ } save(); location.reload(); };
 $('sfxTgl').onclick = () => { const f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })(); try { localStorage.setItem('pv_sfx', f ? '0' : '1'); } catch (e) { /* */ } updToggles(); PVMUS.refresh(); if (!f) PVSFX('ok'); };
 $('bugBtn').onclick = () => {
   let gpu = '?'; try { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; try { const lc = g && g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e2) { /* */ } } catch (e) { /* */ }

@@ -119,6 +119,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 13 h : retours de l'utilisateur (train, porte de la mairie, vue à la 1re personne, bugs)
+
+- **Carte postale** : on ne pouvait pas la mettre dans la boîte aux lettres. Deux causes : l'étiquette des objets de mission était filtrée (seuls les lieux gardaient leur étiquette), et la pharmacie voisine passait devant. Corrigé : l'objet de la mission montre toujours son étiquette et passe avant le reste. Vérifié sans écran (carte postée).
+- **Boulangerie** : ton personnage Meshy y est aussi (`PVGlb.player`, un modèle par scène, avec les accessoires) ; la bouche de l'ancien boulanger ne réapparaît plus sur Tom à la fin des discussions.
+- **Vue à la première personne** : bouton « Vue » dans l'aide (sac → Aide et réglages), mémorisé (`pv_cam`), la page se recharge. Marche sur la place et dans la boulangerie.
+- **Le bus devient un train** : voie ferrée (ballast, traverses, rails) à la place de la route, petite halte au bord de la voie (quai, auvent vert, banc, panneau STATION), un petit train (locomotive verte, deux voitures crème) passe toutes les 50 s et s'arrête 5 s. L'intro dit maintenant « Dans le train, tu as écouté la cassette ».
+- **Porte de la mairie** : vraie porte à deux battants bleus à panneaux, poignées dorées, imposte en demi-cercle, marche.
+- **Prompts Meshy** : le chat (animé dans le code), la cabine (bande sans lettres), le vélo : `outils/meshy/PROMPTS-OBJETS.md` et tableau blanc.
+- **Renommage GitHub en `chatterville`** : pas fait. Chrome (connecté à GitHub) n'était pas joignable et le navigateur de l'appli n'est pas connecté à GitHub. À faire par l'utilisateur (Settings → Repository name), puis Claude met à jour le dépôt local et les liens. L'adresse deviendra https://hbasch.github.io/chatterville/ (l'ancienne ne redirige pas : on peut garder un petit dépôt `petite-ville` qui redirige). Les sauvegardes restent (même domaine hbasch.github.io). Supabase : mettre la nouvelle adresse comme « Site URL » (liens des e-mails d'inscription).
+- **Domaine** : acheter chatterville.com ajouté à `CHANTIERS.md` (chantier 9, Lancement).
+
 ## 30/11, 12 h : sons en place, chats qu'on peut toucher, bras baissés
 
 - **Les 13 sons sont dans le jeu** (`assets/sons/`, `sons.json`) : récupérés dans Téléchargements (dossier connecté à la conversation le 30/11) et importés avec `outils/sons/importe.py`. Niveaux mesurés (volumedetect) et égalisés : effets autour de −30 dB, ambiance, marché et fontaine environ 10 dB sous la musique.

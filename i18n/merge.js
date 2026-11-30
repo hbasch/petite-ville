@@ -22,6 +22,10 @@
     en: { bagTitle: 'My things', bagMoney: 'Money', bagItems: 'Items', bagWear: 'Clothes and accessories', bagCat: 'My cat', bagNoCat: 'No cat yet: tap a cat on the square, then “Adopt”.', bagFed: 'has eaten today', bagHungry: 'is hungry', bagFood: 'tin(s) of cat food', bagEmpty: 'Nothing yet: missions will give you items.', bagHelp: '❓ Help and settings', musicLbl: 'Music', sfxLbl: 'Sounds', onTxt: 'on', offTxt: 'off', bagRose: 'Rosa’s rose (on your jacket)', bagPhoto: 'Maya’s photo', bagKey: 'The key to Arthur’s house', bagMail: 'Mum’s postcard', bagCard: 'Your photo for the postcard', bagTapWear: 'Tap a piece of clothing to put it on or take it off.' }
   };
   Object.keys(BAG).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], BAG[l]); });
+  /* (30/11) réglage de la vue */
+  const CAM = { fr: ['Vue', '1re personne', '3e personne'], en: ['View', 'first person', 'third person'], es: ['Vista', 'primera persona', 'tercera persona'], pt: ['Vista', 'primeira pessoa', 'terceira pessoa'],
+    it: ['Visuale', 'prima persona', 'terza persona'], de: ['Ansicht', 'Ich-Perspektive', 'Verfolgerkamera'], pl: ['Widok', 'pierwsza osoba', 'trzecia osoba'] };
+  Object.keys(CAM).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], { camLbl: CAM[l][0], camFP: CAM[l][1], camAC: CAM[l][2] }); });
   ['es', 'pt', 'it', 'de', 'en'].forEach(l => { if (PV.UI[l]) PV.UI[l] = Object.assign({}, PV.UI.fr, PV.UI.en || {}, PV.UI[l]); });
   Object.keys(PV.UI).forEach(l => { PV.UI[l].langs = Object.assign({}, names); });
   PV.UI_LANGS = ['fr', 'es', 'pt', 'it', 'de', 'pl'];

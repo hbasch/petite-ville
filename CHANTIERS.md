@@ -16,6 +16,7 @@ Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mett
 | 6 | Révision du jour, vocabulaire Cambridge, chapitre 2 | Voir la fiche de reprise | | Plus tard |
 | 8 | Intérieurs | Boutique de souvenirs (caisse, Fiona derrière le comptoir) et poste (Mrs Brodie au guichet), sur le modèle de la boulangerie | Rendus sans écran + essai | Demandé le 29/11 ; en attendant, les deux commerçantes sont devant leur porte |
 | 7 | International | Le jeu anglais dans plusieurs langues d'interface, puis l'espagnol (Mexico) et le français pour les anglophones | Captures sans écran dans chaque langue ; essai de l'utilisateur | Interface et mots en es, pt, it, de (+ en) faits le 29/11. **À faire** : traduire les aides des dialogues et l'histoire (puis ouvrir l'histoire à ces langues) ; choisir la piste du jeu mexicain ; le jeu français |
+| 9 | Lancement | **Acheter le domaine chatterville.com** (Cloudflare, Porkbun ou OVH ; vérifier la marque dans TMview avant) ; renommer le dépôt GitHub en `chatterville` ; puis transfert du site vers chatterville.com (hébergement, Supabase : adresse du site) | Le site s'ouvre sur chatterville.com, connexion et inscription marchent | À faire par l'utilisateur : le domaine et le renommage (Claude n'a pas accès au compte GitHub dans le navigateur) |
 
 ## Idées notées (29/11)
 - Les habitants offrent des vêtements spéciaux (une casquette de Sam, un tablier de Tom…) qu'on porte : plus intéressant qu'un inventaire. (Fait en partie : accessoires achetés à la boutique.)
