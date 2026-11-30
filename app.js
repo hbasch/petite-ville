@@ -1006,7 +1006,7 @@ function renderBag() {
   if (wr.length) { const sw = sec(U.bagWear); sw.appendChild(el('p', 'bagEmpty', U.bagTapWear)); wr.forEach(w => { const r = row(w.e, w.name, w.on ? '✓' : '', () => { PVStory.toggleWear(w.id); renderBag(); }); if (w.on) r.classList.add('on'); sw.appendChild(r); }); }
   const sc = sec(U.bagCat);
   if (L.myCat) sc.appendChild(row('🐈', L.myCat.name, L.cats && L.cats[L.myCat.id] === today() ? U.bagFed : U.bagHungry)); else sc.appendChild(el('p', 'bagEmpty', U.bagNoCat));
-  const hb = el('button', 'btn sm ghost bagHelp', U.bagHelp); hb.type = 'button'; hb.onclick = () => { show(null); helpShow(true); }; box.appendChild(hb);
+  /* (30/11) « Aide et réglages » est passé dans le menu du bas */
 }
 $('bagBtn').onclick = () => { renderBag(); show('bagSheet'); };
 function updToggles() {
@@ -1070,7 +1070,7 @@ function showTab(t) {
   if (t === 'words') renderDeck();
   if (t === 'progress') renderProgress();
 }
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => { if (b.dataset.tab === 'help') { show(null); helpShow(true); return; } showTab(b.dataset.tab); });
 
 /* ---------- feuilles ---------- */
 const SHEETS = ['card', 'dlg', 'misSheet', 'mapSheet', 'bagSheet'];

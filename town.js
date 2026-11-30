@@ -716,7 +716,7 @@ const spoutTip = new THREE.Vector3(), splashAt = new THREE.Vector3();
 const colliders = [{ x: 0, z: 0, r: 2.4 }]; sblob(0, 0, 2.75);
 const woodM = C('#b5794a'), iron = C('#3a3a48', { metalness: .25 });
 [0, 1, 2, 3].forEach(i => {
-  const a = G + [1.2, -1.2, 2.4, -2.4][i], b = item('bench'); b.position.set(Math.sin(a) * 4.1, 0, Math.cos(a) * 4.1); b.rotation.y = a + Math.PI; blob(0, 0, 1.1, b, .068);
+  const a = G + [1.2, -1.2, 2.4, -2.4][i], b = item('bench'); b.position.set(Math.sin(a) * 4.8, 0, Math.cos(a) * 4.8); /* (30/11) 4,1 → 4,8 : on passe enfin entre la fontaine et les bancs */ b.rotation.y = a + Math.PI; blob(0, 0, 1.1, b, .068);
   mk(rbox(1.8, .16, .62, .07, 2), woodM, 0, .5, 0, b);
   const bk = mk(rbox(1.8, .5, .14, .07, 2), woodM, 0, .9, .3, b); bk.rotation.x = -.18;
   [-.75, .75].forEach(x => { mk(rbox(.12, .5, .55, .05, 2), iron, x, .25, 0, b); const p = mk(rbox(.1, .62, .1, .04, 2), iron, x, .78, .25, b); p.rotation.x = -.18; }); /* (30/11) montants : le dossier flottait */
@@ -834,10 +834,10 @@ function stall(a, r, cA, goods, sign) {
     GOODS[g[0]](crate);
     const lab = mk(new THREE.PlaneGeometry(.44, .16), new THREE.MeshBasicMaterial({ map: labelTex(g[1], 256, 92), transparent: true }), 0, .1, .256, crate); lab.userData.keep = true;
   });
-  colliders.push({ x: s.position.x, z: s.position.z, r: 1.45 }); sblob(s.position.x, s.position.z, 1.7, .85, a);
+  colliders.push({ x: s.position.x, z: s.position.z, r: 1.25 }); sblob(s.position.x, s.position.z, 1.7, .85, a);
 }
-stall(G - .55, 5.6, PAL.accent, [['apple', 'apples'], ['orange', 'oranges'], ['pear', 'pears']], 'FRESH FRUIT');
-stall(G + .55, 5.6, R_[0], [['tomato', 'tomatoes'], ['carrot', 'carrots'], ['lettuce', 'lettuce']], 'VEGETABLES');
+stall(G - .66, 6.0, PAL.accent, /* (30/11) un peu plus loin de la fontaine et des bancs */ [['apple', 'apples'], ['orange', 'oranges'], ['pear', 'pears']], 'FRESH FRUIT');
+stall(G + .66, 6.0, R_[0], [['tomato', 'tomatoes'], ['carrot', 'carrots'], ['lettuce', 'lettuce']], 'VEGETABLES');
 
 /* ---------- arbres ---------- */
 function tree(x, z, s) {
@@ -896,7 +896,7 @@ if (COUNTRY === 'gb') {
   }
   /* statue d'un petit terrier fidèle, sur son piédestal de granit, près de la fontaine */
   {
-    const [x, z] = polar(G + .34, 3.45), st = at('statue', x, z, G + .34 + Math.PI), granite = C('#8a8a90'), br = C('#6a5638', { metalness: .55, roughness: .4 });
+    const [x, z] = polar(G + 1.8, 4.7), st = at('statue', x, z, G + 1.8 + Math.PI), /* (30/11) entre deux bancs : collée à la fontaine, elle fermait le passage avec l'étal */ granite = C('#8a8a90'), br = C('#6a5638', { metalness: .55, roughness: .4 });
     mk(rbox(.62, .18, .62, .05, 2), granite, 0, .09, 0, st); mk(rbox(.46, .85, .46, .06, 2), granite, 0, .6, 0, st); mk(rbox(.56, .1, .56, .04, 2), granite, 0, 1.07, 0, st);
     const dg = new THREE.Group(); dg.position.y = 1.12; st.add(dg);
     mk(lump(sph(.12, 12), .008), br, 0, .14, 0, dg).scale.set(.8, .75, 1.25); mk(lump(sph(.085, 12), .006), br, 0, .27, .13, dg); mk(sph(.04, 8), br, 0, .25, .21, dg).scale.set(1, .8, 1.2);
@@ -1041,7 +1041,7 @@ const glasses = new THREE.Group();
   const gm = C('#e0332a'); [-.13, .13].forEach(x => { mk(new THREE.TorusGeometry(.1, .026, 8, 20), gm, x, 0, 0, glasses).rotation.x = -Math.PI / 2; });
   mk(rbox(.09, .03, .03, .01, 1), gm, 0, 0, -.06, glasses); [-1, 1].forEach(sd => mk(rbox(.03, .03, .26, .01, 1), gm, sd * .23, 0, -.15, glasses));
   glasses.visible = false; scene.add(glasses); }
-const MAYA_A = G + .62; /* (30/11) Maya attend près de la fontaine */
+const MAYA_A = G - 1.8; /* (30/11) Maya attend près de la fontaine, entre deux bancs (à G + .62 elle bouchait l'étal des légumes) */
 person('maya', { skin: SK[3], hair: '#1a1a22', style: 'curly', lashes: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#9fd8bf', /* (29/11) vert menthe : en jaune on la confondait avec le voleur */ backpack: PAL.accent, pants: '#2f3a5a', shoes: '#f4efe6' }, 'idle', Math.sin(MAYA_A) * 4.7, Math.cos(MAYA_A) * 4.7, MAYA_A + Math.PI); /* (30/11) Maya ne marche plus : elle suivait le promeneur au chien sur le même cercle (« trop creepy ») ; elle attend au bord de la place */
 { const a = G - .55, r = 5.6 - .95; person('sam', { skin: SK[2], hair: '#3a2418', style: 'cap', hat: PAL.roofs[0], mustache: true, eyes: '#3a2418', shirt: '#f3efe6', stripes: PAL.roofs[0], rolled: true, apron: '#c99a62' }, 'idle', Math.sin(a) * r, Math.cos(a) * r, a); }
 [[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
@@ -1751,7 +1751,7 @@ const DROPS = 50, dropP = new Float32Array(DROPS * 3), drops = [];
 for (let i = 0; i < DROPS; i++) drops.push({ a: rnd(0, TAU), t: rnd(0, 1), v: rnd(.8, 1.2) });
 const dropGeo = new THREE.BufferGeometry(); dropGeo.setAttribute('position', new THREE.BufferAttribute(dropP, 3));
 const dropsPts = new THREE.Points(dropGeo, new THREE.PointsMaterial({ map: dotT, size: .07, transparent: true, opacity: .8, depthWrite: false, color: '#dff4ff' })); scene.add(dropsPts);
-colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.position.x, z: p.grp.position.z, r: .45, npc: 1 })));
+colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.position.x, z: p.grp.position.z, r: .45, npc: 1, o: p }))); /* (30/11) o : un habitant caché (personnage de l'histoire pas encore là) ne bloque plus le passage */
 
 tmark('ambiance');
 /* (30/11) le petit train (à la place de la route du bus) : posé dans la rue déroulée, animé dans la boucle (updTrain) */
@@ -1866,7 +1866,7 @@ if (RONDE) {
     for (let v = -6.6; v <= 11; v += 1.6) { if (Math.abs(v - V_PARK) < 2.2) continue; [-.8, 0, .8].forEach(dv => { const [ax, az] = S2W(U_PARK, v + dv); groundAO.push([ax, az, .32, .4]); }); const g = new THREE.Group(), [x, z] = S2W(U_PARK, v); scene.add(g); g.position.set(x, 0, z); g.rotation.y = G + Math.PI / 2;
       mk(G_('fpost', () => rbox(.16, .9, .16, .05, 2)), woodD, -.8, .45, 0, g); mk(G_('frail', () => rbox(1.6, .1, .08, .03, 1)), wood, 0, .62, 0, g); mk(G_('frail2', () => rbox(1.6, .1, .08, .03, 1)), wood, 0, .32, 0, g); } }
   /* les deux bouts de la rue : arbres (le parc derrière la barrière), buissons et massifs de fleurs, un banc et un réverbère près de l'arrêt */
-  const ENDS_T = [[-18.5, 8.2, 1.1], [-17, -5.6, .95], [-23.5, -5, 1.0], [-30, 7, 1.2], [-30.5, -2, 1.05], [-27, 12, 1.0],
+  const ENDS_T = [[-23.2, 9.6, 1.1], /* (30/11) déplacé : il bouchait le passage avec l'étal de la boutique de souvenirs */ [-17, -5.6, .95], [-23.5, -5, 1.0], [-30, 7, 1.2], [-30.5, -2, 1.05], [-27, 12, 1.0],
     [24.2, 10.6, 1.05], [17.5, -5.4, .95], /* (29/11) l'arbre de 18.5 / 8.6 cachait Rosa et sa boutique */ [25.5, 4.8, 1.15], [27.5, -1.5, 1.05], [25, -6, 1.0], [30, 7.5, 1.2], [29.5, 1.5, .95]];
   ENDS_T.forEach(([u, v, sc]) => { const [x, z] = S2W(u, v); tree(x, z, sc); });
   const FL = ['#ff6f91', '#ffd35a', '#fff4e2', PAL.walls[4], PAL.accent];
@@ -1879,7 +1879,7 @@ if (RONDE) {
     for (let j = 0; j < 8; j++) { const L0 = lumps[j % 3], a = j * 2.4 + k, rr = L0[2] * (.25 + .5 * ((j * 37) % 10) / 10), fx = x + L0[0] + Math.cos(a) * rr, fz = z + L0[1] + Math.sin(a) * rr, fy = L0[3] * .55 + L0[3] * .85 * Math.sqrt(Math.max(0, 1 - (rr / L0[2]) ** 2)) + .01, col = C(FL[(j + k) % 5]);
       mk(ctrG, ctrM, fx, fy + .015, fz); for (let q = 0; q < 5; q++) { const b = q / 5 * TAU; mk(petG, col, fx + Math.cos(b) * .055, fy, fz + Math.sin(b) * .055); } }
     colliders.push({ x, z, r: .8 }); });
-  { const b = new THREE.Group(), [x, z] = S2W(U_BUS + 4.6, V_BUS + 4.0); scene.add(b); b.position.set(x, 0, z); b.rotation.y = G; /* (30/11) hors du chemin (il était posé dessus) */
+  { const b = new THREE.Group(), [x, z] = S2W(U_BUS + 2.2, V_BUS - 3.6); scene.add(b); b.position.set(x, 0, z); b.rotation.y = G; /* (30/11) hors du chemin (il était posé dessus) */
     mk(rbox(1.6, .14, .55, .06, 2), woodM, 0, .48, 0, b); const bk = mk(rbox(1.6, .42, .12, .06, 2), woodM, 0, .84, -.24, b); bk.rotation.x = .16; [-.65, .65].forEach(dx => { mk(rbox(.1, .48, .5, .04, 2), iron, dx, .24, 0, b); const p = mk(rbox(.09, .5, .09, .04, 2), iron, dx, .7, -.21, b); p.rotation.x = .16; });
     colliders.push({ x, z, r: .85 }); sblob(x, z, 1.0, .5, G); }
   /* petites touffes d'herbe groupées (pied des arbres, des massifs, de la haie, de la clôture, au bord du chemin) : plus en vrac dans l'herbe */
@@ -2033,7 +2033,7 @@ function collide(p) {
   { let [u, v] = W2S(p.x, p.z); u = Math.max(-UMAX, Math.min(UMAX, u)); v = Math.max(-7, Math.min(frontV(u), v)); const [x, z] = S2W(u, v); p.x = x; p.z = z; }
   { const ex = p.x - dog.d.position.x, ez = p.z - dog.d.position.z, dd = Math.hypot(ex, ez); if (dd < .6 && dd > 1e-4) { p.x = dog.d.position.x + ex / dd * .6; p.z = dog.d.position.z + ez / dd * .6; } }
   people.forEach(o => { if (o.mode !== 'walk') return; const ex = p.x - o.grp.position.x, ez = p.z - o.grp.position.z, dd = Math.hypot(ex, ez), rr = .75; if (dd < rr && dd > 1e-4) { p.x = o.grp.position.x + ex / dd * rr; p.z = o.grp.position.z + ez / dd * rr; } });
-  for (let it = 0; it < 4; it++) colliders.forEach(c => { const ex = p.x - c.x, ez = p.z - c.z, dd = Math.hypot(ex, ez), rr = c.r + .25; if (dd < rr && dd > 1e-4) { p.x = c.x + ex / dd * rr; p.z = c.z + ez / dd * rr; } });
+  for (let it = 0; it < 4; it++) colliders.forEach(c => { if (c.o && !c.o.grp.visible) return; const ex = p.x - c.x, ez = p.z - c.z, dd = Math.hypot(ex, ez), rr = c.r + .25; if (dd < rr && dd > 1e-4) { p.x = c.x + ex / dd * rr; p.z = c.z + ez / dd * rr; } });
 }
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), tip = $('hover');
 canvas.style.cursor = PVClay.cursor.hand;
@@ -2750,7 +2750,7 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], cols: () => colliders.filter(c => !(c.o && !c.o.grp.visible)).map(c => [+c.x.toFixed(2), +c.z.toFixed(2), +c.r.toFixed(2), c.npc ? 1 : 0]), net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {

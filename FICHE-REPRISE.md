@@ -119,6 +119,11 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 21 h : place plus dégagée, Réglages dans le menu du bas
+
+- **Passages bloquants** : analyse de tous les obstacles (`PVDBG.cols()`, écarts de moins de 45 cm une fois le joueur compté). Corrigé : bancs de la fontaine de 4,1 à 4,8 m du centre ; statue (Bobby) déplacée entre deux bancs (collée à la fontaine, elle fermait le passage avec l'étal des légumes) ; étals un peu plus loin (6 m, angle ± 0,66) et moins encombrants ; Maya entre deux bancs de l'autre côté ; l'arbre devant la boutique de souvenirs et le banc du bout de rue déplacés ; **les habitants cachés (personnages de l'histoire pas encore là) ne bloquent plus** (avant, ils gardaient un obstacle invisible).
+- **« Aide et réglages »** : un 4e bouton « Réglages » (roue dentée) dans le menu du bas ; retiré du fond du sac. Le test du chapitre 1 passe par `#navHelp`.
+
 ## 30/11, 20 h 30 : cabine débloquée, étal de la boutique, décor arrangé
 
 - **Chapitre 1 débloqué** : l'étiquette orange de la cabine avait disparu. Cause : le grand regroupement du décor (`bigBake`) emportait les morceaux en code de la cabine avant l'arrivée du modèle Meshy ; la boîte mesurée était vide, d'où pas d'étiquette et des proportions bizarres. `glbProp` mesure et cache maintenant les morceaux tout de suite (vaut pour la cabine, le vélo et le train).

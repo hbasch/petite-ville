@@ -20,7 +20,7 @@
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
   var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
   document.documentElement.dataset.font = k; })();</script>
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -63,6 +63,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <symbol id="i-town" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4h11a3 3 0 0 1 3 3v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -221,6 +222,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <!-- onglet « Histoires » retiré (28/11) : l'histoire se joue dans la ville --><button type="button" data-tab="stories" hidden><svg><use href="#i-book"/></svg><span data-i="navStories"></span></button>
  <button type="button" data-tab="words"><svg><use href="#i-cards"/></svg><span data-i="navWords"></span><span class="badge hidden" id="dueBadge"></span></button>
  <button type="button" data-tab="progress"><svg><use href="#i-star"/></svg><span data-i="navProgress"></span></button>
+ <!-- (30/11) « Aide et réglages » dans le menu du bas (avant : au fond du sac) --><button type="button" data-tab="help" id="navHelp"><svg><use href="#i-gear"/></svg><span data-i="navHelp"></span></button>
 </nav>
 
 <!-- ===== accueil (sans compte) ===== -->
@@ -326,11 +328,11 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="config.js?v=10"></script>
 <script src="data.js?v=34"></script>
 <script src="story-data.js?v=10"></script>
-<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=7"></script>
+<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=8"></script>
 <script src="clay.js?v=24"></script>
 <script src="scene.js?v=34"></script>
-<script src="town.js?v=89"></script>
+<script src="town.js?v=90"></script>
 <script src="story.js?v=14"></script>
-<script src="app.js?v=66"></script>
+<script src="app.js?v=67"></script>
 </body>
 </html>
