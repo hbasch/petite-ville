@@ -22,6 +22,16 @@
     en: { bagTitle: 'My things', bagMoney: 'Money', bagItems: 'Items', bagWear: 'Clothes and accessories', bagCat: 'My cat', bagNoCat: 'No cat yet: tap a cat on the square, then “Adopt”.', bagFed: 'has eaten today', bagHungry: 'is hungry', bagFood: 'tin(s) of cat food', bagEmpty: 'Nothing yet: missions will give you items.', bagHelp: '❓ Help and settings', musicLbl: 'Music', sfxLbl: 'Sounds', onTxt: 'on', offTxt: 'off', bagRose: 'Rosa’s rose (on your jacket)', bagPhoto: 'Maya’s photo', bagKey: 'The key to Arthur’s house', bagMail: 'Mum’s postcard', bagCard: 'Your photo for the postcard', bagTapWear: 'Tap a piece of clothing to put it on or take it off.' }
   };
   Object.keys(BAG).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], BAG[l]); });
+  /* (30/11) la ligue de la semaine */
+  const LG = {
+    fr: { weekTitle: 'Ligue de la semaine', weekLeft: 'fin dans {n} j', passX: 'Encore {n} XP pour dépasser {p} !', firstPlace: 'Tu es en tête cette semaine. Garde ta place !', rankShort: '{n}e' },
+    en: { weekTitle: 'Weekly league', weekLeft: 'ends in {n} d', passX: '{n} more XP to pass {p}!', firstPlace: 'You are first this week. Keep your place!', rankShort: '#{n}' },
+    es: { weekTitle: 'Liga de la semana', weekLeft: 'termina en {n} d', passX: '¡{n} XP más para pasar a {p}!', firstPlace: 'Vas primero esta semana. ¡Mantén tu puesto!', rankShort: '{n}.º' },
+    pt: { weekTitle: 'Liga da semana', weekLeft: 'termina em {n} d', passX: 'Mais {n} XP para passar {p}!', firstPlace: 'Você está em primeiro esta semana. Mantenha o lugar!', rankShort: '{n}.º' },
+    it: { weekTitle: 'Lega della settimana', weekLeft: 'finisce tra {n} g', passX: 'Ancora {n} XP per superare {p}!', firstPlace: 'Sei primo questa settimana. Tieni il posto!', rankShort: '{n}º' },
+    de: { weekTitle: 'Wochenliga', weekLeft: 'endet in {n} T', passX: 'Noch {n} XP, um {p} zu überholen!', firstPlace: 'Du bist diese Woche vorne. Halte den Platz!', rankShort: '{n}.' },
+    pl: { weekTitle: 'Liga tygodnia', weekLeft: 'koniec za {n} d', passX: 'Jeszcze {n} XP, żeby wyprzedzić: {p}!', firstPlace: 'Prowadzisz w tym tygodniu. Utrzymaj miejsce!', rankShort: '{n}.' } };
+  Object.keys(LG).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], LG[l]); });
   /* (30/11) les histoires de la boulangerie */
   const STO = {
     fr: { backBakery: 'Retour à la boulangerie', storiesWhy: 'La première lecture complète d’une histoire rapporte une livre.', storyPaid: 'Histoire lue jusqu’au bout : +£1', bookTip: '📖 Un livre d’histoires t’attend sur la table du fond : touche-le pour lire.' },

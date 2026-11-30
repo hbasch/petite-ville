@@ -36,3 +36,35 @@ Create FOUR SEPARATE IMAGES of the same object (front, left side, back, right si
 **Meshy direct** :
 
 Stylised claymation vintage city bicycle, hand-sculpted plasticine look, chunky rounded tubes, matte clay, muted warm colours. Mint green step-through frame, chunky dark tyres, wheels with few thick spokes, brown leather saddle, curved handlebar with cream grips and small brass bell, wicker front basket with a baguette and flowers, mudguards, standing on its kickstand. No rider, single object.
+
+## Le train → `train.glb` (30/11)
+
+Un seul modèle avec la locomotive et deux voitures, alignés, roues posées sur une même ligne (on le fait rouler dans le code). Viser 15 000 triangles.
+
+**Gemini** :
+
+Create FOUR SEPARATE IMAGES of the same object (front, left side, back, right side), same scale and framing. Object: a small cute steam train for a cozy village life-sim game: one locomotive and two passenger carriages coupled in a straight line. Style: handmade plasticine / claymation miniature, chunky rounded shapes, slightly wobbly hand-sculpted lines, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Locomotive: deep green with a round boiler, a short black chimney, gold bands, a red front bumper with a round lamp, a small cab with windows at the back. Carriages: cream with a maroon lower band, rounded grey roofs, four square windows on each side with pale blue glass, small doors. Chunky black wheels, all wheels on the same flat line. No rails, no people, no smoke, no text. Single object, plain light grey background, soft even lighting.
+
+**Meshy direct** :
+
+Stylised claymation small steam train, hand-sculpted plasticine look, matte clay, muted warm colours. One deep green locomotive (round boiler, short black chimney, gold bands, red front bumper with round lamp, small cab) and two cream passenger carriages with maroon lower band, rounded grey roofs, square pale blue windows, coupled in a straight line. Chunky black wheels on one flat line. No rails, no people, no smoke, no text.
+
+## Une porte commune à tous les bâtiments → `door.glb` (30/11)
+
+Une seule porte, vue de face, que le code redimensionne et recolore pour chaque bâtiment (mairie en double porte, boutiques en simple). Plate derrière (elle se colle au mur).
+
+**Gemini** :
+
+Create TWO SEPARATE IMAGES of the same object: 1) straight front view, 2) side view. Object: a single front door of a Georgian Edinburgh townhouse for a cozy village life-sim game, with its stone frame, a rectangular fanlight window above the door, and one stone step. Style: handmade plasticine / claymation miniature, chunky rounded edges, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Door: painted deep teal blue, six raised panels, a round brass knob, a brass letter slot and a small brass number plate without numbers. Frame: pale sandstone with a simple cornice on top. The back of the object is flat (it is fixed on a wall). Single object, plain light grey background, soft even lighting, no text, no letters, no numbers.
+
+**Meshy direct** :
+
+Stylised claymation Georgian front door with pale sandstone frame, simple cornice, rectangular fanlight window above, one stone step. Deep teal blue door with six raised panels, round brass knob, brass letter slot. Chunky rounded edges, matte clay, flat back (mounted on a wall). Single object, no text, no numbers.
+
+## Le plan de la ville (carte peinte) → `assets/carte/plan.jpg` (30/11)
+
+À faire avec Gemini (ou un autre générateur d'images qui accepte une image de départ), **en joignant `outils/carte/plan_vue_dessus.png`** (une vue de dessus exacte du jeu, 2400 × 1000). Il faut que la carte garde exactement les mêmes positions : ensuite, le jeu pose seulement les personnages qui bougent par-dessus (toi, les habitants, ton chat). Garder le même cadrage et le même format (2400 × 1000, ou au moins 12:5).
+
+**Prompt** :
+
+Repaint this exact top-down view as a beautiful illustrated storybook map of a cozy little Scottish town square, keeping EXACTLY the same composition, framing, aspect ratio (12:5) and the same position, size and shape of every building, path, tree, bench, the round fountain, the two market stalls, the small station and the railway on the right. Do not move, add or remove anything. Style: hand-painted gouache and watercolour on warm paper, soft textures, cozy pastel colours, gentle shading, slightly hand-drawn ink outlines, like a children's picture book map. Draw the rooftops seen from above with tiles and chimneys, colourful shop awnings, cobblestones on the path, flower pots, soft green lawn with little flowers, the fountain as a big teacup with a teapot in the middle. Keep the small round shop icons where they are. No characters, no people, no animals, no text, no labels, no compass, no border, no frame.

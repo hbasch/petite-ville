@@ -119,6 +119,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 14 h 45 : fontaine théière, ligue de la semaine, train, porte, plan, audit
+
+- **Fontaine théière** : une théière géante (vert d'eau à pois) posée sur trois morceaux de sucre verse un filet d'eau dans une tasse géante (bandeau bleu, liseré doré, anse) sur sa soucoupe ; les gouttes éclaboussent au point de chute. La licorne à collectionner est sur le bord de la soucoupe.
+- **Ligue de la semaine** (comme Duolingo) : en haut de « Tes progrès », trophée, médailles pour les 3 premiers, « Encore N XP pour dépasser X », fin dans N jours ; ton rang à côté du niveau en haut à gauche (« Niv. 6 · 🏆 3e »), rafraîchi toutes les 3 minutes. Les XP de la semaine vont dans une ligne à part de la table `scores` (month = « W2026-48 », upsert sur `user_id,month`) ; si la table n'a pas cette clé, rien n'est écrasé et le classement du mois s'affiche à la place. **À vérifier dans Supabase** : la table `scores` doit avoir une clé unique (user_id, month).
+- **Train** : voie de 104 m (il ne disparaît plus en bout de voie), passage de −48 à +53 m ; traverses fusionnées.
+- **Mairie** : porte refaite simple (l'arc se voyait en marron derrière les battants) ; à remplacer par une porte Meshy commune.
+- **Étiquette « dog »** : elle restait là où le chien était au début ; les objets qui bougent (chien, chats) recalculent leur boîte.
+- **Prompts** : train, porte commune, plan peint (avec `outils/carte/plan_vue_dessus.png`, vue de dessus exacte 2400 × 1000) dans `outils/meshy/PROMPTS-OBJETS.md`. Le mode « carte peinte » est prêt dans le code (`MAP_IMG_URL` dans app.js, `town.planImg`) : dès que l'image existe, on met son adresse et seuls les personnages sont posés par-dessus.
+- **Audit de performance** : `docs/audit-perf-30-11.md` (39 à 215 appels de dessin, 150 000 à 495 000 triangles, 8,7 Mo téléchargés dont 4,2 Mo de musique ; prochaines économies : fusionner le décor fixe, alléger les pains de la boulangerie, réencoder la musique).
+- **Mode en ligne** : réponse donnée (faisable avec Supabase Realtime, par étapes : voir les autres joueurs et des phrases toutes faites d'abord, puis du texte filtré ; la voix entre inconnus est le plus délicat).
+
 ## 30/11, 14 h : chat, cabine et vélo Meshy, gestes, musique sans coupure, histoires dans la boulangerie
 
 - **Chat, cabine, vélo Meshy** (`assets/cat.glb`, `phonebox.glb`, `bicycle.glb`, 86 à 246 Ko) : `glbProp(groupe, url)` cache l'objet en code (étiquette, collisions, toucher gardés) et pose le modèle à sa taille. Le chat a un petit squelette fait maison (`rigCat` : tête et queue) ; teintes : gris, sombre, roux. La cabine était sortie de l'anneau déroulé (r 8,05 → au milieu de la pelouse) : remise à côté de la poste (r 8,6).

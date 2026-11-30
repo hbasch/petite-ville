@@ -409,16 +409,18 @@ function building(sp, ang, rad) {
     mk(rbox(1.3, .14, .5, .06, 2), C(shade(PAL.ground, -.12)), 0, .07, d / 2 + .25, g);
   }
   if (sp.hall) {
-    /* (30/11) une vraie porte de mairie : encadrement de pierre en arc, deux battants à panneaux, poignées dorées, imposte vitrée en demi-cercle */
-    const stoneF = C(shade(sp.color, -.14)), leaf = C('#2c4a5e'), panel = C('#3b6178'), brass = C('#e2b64a', { roughness: .3, metalness: .4 }), z0 = d / 2;
-    mk(rbox(2.7, 2.35, .26, .06, 2), stoneF, 0, 1.17, z0, g);
-    const arch = mk(new THREE.CylinderGeometry(1.35, 1.35, .26, 28, 1, false, -Math.PI / 2, Math.PI), stoneF, 0, 2.3, z0, g); arch.rotation.x = Math.PI / 2;
-    const fan = mk(new THREE.CylinderGeometry(.98, .98, .06, 28, 1, false, -Math.PI / 2, Math.PI), shopGlass, 0, 2.3, z0 + .12, g); fan.rotation.x = Math.PI / 2;
-    [-.5, 0, .5].forEach(k => { const bar = mk(rbox(.05, .95, .04, .02, 1), C('#f3ead8'), Math.sin(k) * .45, 2.3 + Math.cos(k) * .47, z0 + .16, g); bar.rotation.z = -k; });
-    mk(rbox(2.06, .08, .08, .02, 1), C('#f3ead8'), 0, 2.3, z0 + .15, g);
+    /* (30/11) porte de mairie, version simple et propre (l'arc en demi-cercle se voyait en marron derrière les battants) :
+       encadrement de pierre, corniche, imposte vitrée rectangulaire, deux battants bleus à panneaux, poignées dorées, marche.
+       (À remplacer par une porte Meshy commune à tous les bâtiments, adaptée à chaque taille.) */
+    const stoneF = C(shade(sp.color, -.1)), leaf = C('#2c4a5e'), panel = C('#3b6178'), brass = C('#e2b64a', { roughness: .3, metalness: .4 }), z0 = d / 2;
+    mk(rbox(2.7, 3.05, .24, .05, 2), stoneF, 0, 1.52, z0, g);
+    mk(rbox(3.0, .2, .4, .05, 2), C(shade(sp.color, -.04)), 0, 3.08, z0 + .05, g);
+    mk(rbox(2.1, .62, .05, .03, 1), shopGlass, 0, 2.62, z0 + .13, g);
+    [-.35, .35].forEach(dx => mk(rbox(.05, .62, .04, .01, 1), C('#f3ead8'), dx, 2.62, z0 + .16, g));
+    mk(rbox(2.16, .07, .06, .02, 1), C('#f3ead8'), 0, 2.29, z0 + .15, g);
     [-1, 1].forEach(sg => {
-      mk(rbox(.98, 2.2, .12, .04, 2), leaf, sg * .51, 1.16, z0 + .1, g);
-      [.62, 1.62].forEach(y => mk(rbox(.66, .74, .04, .03, 2), panel, sg * .51, y, z0 + .18, g));
+      mk(rbox(1.0, 2.2, .12, .04, 2), leaf, sg * .52, 1.16, z0 + .1, g);
+      [.62, 1.62].forEach(y => mk(rbox(.66, .74, .04, .03, 2), panel, sg * .52, y, z0 + .18, g));
       mk(sph(.055, 10), brass, sg * .13, 1.12, z0 + .2, g);
     });
     mk(rbox(.04, 2.2, .14, .01, 1), C('#1d3342'), 0, 1.16, z0 + .11, g);
@@ -642,20 +644,42 @@ tmark('maisons');
 /* ---------- fontaine, bancs, réverbères ---------- */
 const stone = C(shade(PAL.ground, -.05));
 const fountain = item('fountain');
-mk(new THREE.TorusGeometry(1.85, .3, 14, 40), stone, 0, .42, 0, fountain).rotation.x = Math.PI / 2;
-mk(cyl(1.9, 1.95, .4, 40), stone, 0, .2, 0, fountain);
-/* socle en boudin au pied du bassin : la fontaine se pose sur les pavés au lieu de les couper net */
-{ const pl = mk(lump(new THREE.TorusGeometry(2.0, .16, 8, mobile ? 56 : 80), .01), stone, 0, .04, 0, fountain); pl.rotation.x = Math.PI / 2; pl.scale.z = .55; }
-const water = mk(cyl(1.62, 1.62, .08, 40), C('#5fb0cf', { unique: true, roughness: .12, emissive: '#1f5f7a', emissiveIntensity: .25, bumpScale: .04 }), 0, .48, 0, fountain);
-mk(lump(cyl(.26, .36, 1.4, 16), .02), stone, 0, .9, 0, fountain);
-mk(sph(.78, 20), stone, 0, 1.6, 0, fountain).scale.set(1, .32, 1);
-mk(cyl(.68, .68, .05, 24), water.material, 0, 1.78, 0, fountain);
-mk(sph(.2, 14), C(PAL.accent), 0, 1.98, 0, fountain);
+/* (30/11) une fontaine qu'on ne voit nulle part ailleurs : une théière géante qui verse de l'eau dans une tasse (le thé, très
+   britannique), posée sur une soucoupe et des morceaux de sucre. Les gouttes éclaboussent là où le filet tombe. */
+const china = C('#f7f1e6', { roughness: .45 }), blueP = C('#5b86c4', { roughness: .5 }), goldR = C('#e2b64a', { roughness: .3, metalness: .35 });
+{ const sc = mk(cyl(2.4, 2.25, .16, 48), china, 0, .08, 0, fountain); sc.receiveShadow = true;
+  mk(new THREE.TorusGeometry(2.33, .05, 6, 64), blueP, 0, .16, 0, fountain).rotation.x = Math.PI / 2;
+  /* la tasse : paroi évasée (profil tourné), bandeau bleu, liseré doré, anse */
+  const prof = [[1.45, 0], [1.6, .05], [1.78, .3], [1.92, .62], [1.98, .74], [1.86, .74], [1.75, .5], [1.6, .2]].map(([x, y]) => new THREE.Vector2(x, y));
+  mk(new THREE.LatheGeometry(prof, 56), china, 0, .16, 0, fountain);
+  mk(cyl(1.62, 1.5, .2, 48), china, 0, .26, 0, fountain);
+  mk(new THREE.TorusGeometry(1.86, .045, 6, 64), blueP, 0, .62, 0, fountain).rotation.x = Math.PI / 2;
+  mk(new THREE.TorusGeometry(1.92, .035, 6, 64), goldR, 0, .9, 0, fountain).rotation.x = Math.PI / 2;
+  /* pois bleus : fusionnés en un seul objet (un seul appel de dessin au lieu de 14) */
+  { const L = []; for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; L.push(sph(.07, 8).scale(1, 1, .4).rotateY(a).translate(Math.sin(a) * 1.83, .5, Math.cos(a) * 1.83)); } const dm = mk(mergeGeos(L), blueP, 0, 0, 0, fountain); dm.userData.noCast = true; dm.castShadow = false; }
+  const hd = mk(new THREE.TorusGeometry(.42, .12, 10, 24, Math.PI * 1.25), china, 0, .52, 0, fountain); hd.position.set(Math.sin(G + 2.2) * 2.15, .5, Math.cos(G + 2.2) * 2.15); hd.rotation.set(0, G + 2.2 + Math.PI / 2, -.6);
+}
+const water = mk(cyl(1.74, 1.74, .06, 48), C('#5fb0cf', { unique: true, roughness: .12, emissive: '#1f5f7a', emissiveIntensity: .25, bumpScale: .04 }), 0, .8, 0, fountain);
+/* trois morceaux de sucre empilés, et la théière penchée dessus */
+[[0, .98, 0, .1], [.08, 1.42, -.04, -.25], [-.05, 1.86, .05, .4]].forEach(([x, y, z, r]) => { const c = mk(rbox(.62, .44, .62, .1, 3), C('#fffaf1', { roughness: .8, bumpScale: .03 }), x, y, z, fountain); c.rotation.y = r; });
+const pot = new THREE.Group(); fountain.add(pot); pot.position.set(0, 2.55, 0); pot.rotation.set(0, G + Math.PI, 0); /* le bec de profil vu de la caméra */
+const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = -.42; /* penchée vers le bec */
+{ const potM = C('#8fc1b5', { roughness: .4 }), dotM = C('#fff8ee', { roughness: .45 });
+  const body = mk(sph(.62, 26), potM, 0, 0, 0, potT); body.scale.set(1, .82, 1);
+  { const L = []; for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, e = (k % 2 ? .25 : -.05); L.push(sph(.07, 8).scale(.5, 1, 1).rotateY(-a).translate(Math.cos(a) * .6 * Math.cos(e), Math.sin(e) * .5, Math.sin(a) * .6 * Math.cos(e))); } const dm = mk(mergeGeos(L), dotM, 0, 0, 0, potT); dm.castShadow = false; }
+  mk(cyl(.36, .42, .1, 24), potM, 0, .5, 0, potT); mk(cyl(.32, .3, .12, 24), dotM, 0, .58, 0, potT); mk(sph(.1, 12), goldR, 0, .7, 0, potT);
+  const sp = new THREE.CatmullRomCurve3([new THREE.Vector3(.48, -.08, 0), new THREE.Vector3(.78, .02, 0), new THREE.Vector3(.98, .26, 0), new THREE.Vector3(1.12, .42, 0)]);
+  mk(new THREE.TubeGeometry(sp, 14, .09, 10, false), potM, 0, 0, 0, potT); mk(new THREE.TorusGeometry(.09, .025, 6, 12), goldR, 1.12, .42, 0, potT).rotation.y = Math.PI / 2;
+  const hdl = mk(new THREE.TorusGeometry(.32, .07, 8, 20, Math.PI * 1.3), potM, -.62, .05, 0, potT); hdl.rotation.z = Math.PI * .55;
+}
 const streams = [];
-/* six filets d'eau en arc, de la vasque au bassin (même parabole que les gouttes), réunis en un seul objet */
-{ const arcs = [];
-  for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .26, cv = new THREE.Curve(); cv.getPoint = (t, o) => (o || new THREE.Vector3()).set(Math.sin(a) * (.66 + t * .93), 1.73 + t * .5 - t * t * 1.73, Math.cos(a) * (.66 + t * .93)); arcs.push(new THREE.TubeGeometry(cv, 12, .04, 6, false)); }
-  const st = mk(mergeGeos(arcs), C('#bfe8f7', { transparent: true, opacity: .55, roughness: .08, emissive: '#bfe8f7', emissiveIntensity: .15, bumpScale: .01 }), 0, 0, 0, fountain); st.userData.keep = true; st.userData.noCast = true; streams.push(st); }
+/* le filet d'eau, du bec à la tasse (parabole calculée depuis le bout du bec, dans le repère de la place) */
+const spoutTip = new THREE.Vector3(), splashAt = new THREE.Vector3();
+{ fountain.updateMatrixWorld(true); potT.localToWorld(spoutTip.set(1.16, .44, 0)); fountain.worldToLocal(spoutTip);
+  const dir = new THREE.Vector3(spoutTip.x, 0, spoutTip.z).normalize(), y0 = spoutTip.y, yEnd = .82, T = 1;
+  const cv = new THREE.Curve(); cv.getPoint = (t, o) => { const hx = .35 * t; return (o || new THREE.Vector3()).set(spoutTip.x + dir.x * hx, y0 + .12 * t - (y0 - yEnd + .12) * t * t, spoutTip.z + dir.z * hx); };
+  splashAt.copy(cv.getPoint(1));
+  const st = mk(new THREE.TubeGeometry(cv, 16, .06, 8, false), C('#bfe8f7', { transparent: true, opacity: .6, roughness: .08, emissive: '#bfe8f7', emissiveIntensity: .18, bumpScale: .01 }), 0, 0, 0, fountain); st.userData.keep = true; st.userData.noCast = true; streams.push(st); }
 const colliders = [{ x: 0, z: 0, r: 2.4 }]; sblob(0, 0, 2.75);
 const woodM = C('#b5794a'), iron = C('#3a3a48', { metalness: .25 });
 [0, 1, 2, 3].forEach(i => {
@@ -847,7 +871,7 @@ if (COUNTRY === 'gb') {
     mk(G_('ttail', () => cyl(.015, .01, .09, 6)), br, 0, .22, -.15, dg).rotation.x = -.6;
     colliders.push({ x, z, r: .45 }); sblob(x, z, .5);
   }
-  collectibles.push(['unicorn', 0, 0, 2.15, G], ['unicorn', ...polar(4.37 + .05, 9.15), 0, 4.37], ['unicorn', ...polar(G - 2.4, 4.1), .6, G - 2.4 + Math.PI], ['unicorn', ...polar(G + 1.3 + .1, 8.1), 0, G]);
+  collectibles.push(['unicorn', ...polar(G + .9, 2.28), .17, G + .9] /* (30/11) sur le bord de la soucoupe (avant : en haut de l'ancienne fontaine) */, ['unicorn', ...polar(4.37 + .05, 9.15), 0, 4.37], ['unicorn', ...polar(G - 2.4, 4.1), .6, G - 2.4 + Math.PI], ['unicorn', ...polar(G + 1.3 + .1, 8.1), 0, G]);
 } else if (COUNTRY === 'pl') {
   /* pręgierz : la colonne gothique de la place */
   {
@@ -1366,7 +1390,7 @@ function animGlb(o, dt, talk) {
 
 /* ---------- un chien en laisse (avec un passant) et un chat qui dort sur un banc ---------- */
 function makeDog() {
-  const d = item('dog'), tan = C('#c98a4a'), dark = C('#8a5a32'), white = C('#f6efe2'), P = {};
+  const d = item('dog'); d.userData.moves = true; const tan = C('#c98a4a'), dark = C('#8a5a32'), white = C('#f6efe2'), P = {};
   d.userData.dyn = true;
   const body = mk(G_('dbody', () => lump(sph(.16, 16), .006)), tan, 0, .3, 0, d); body.scale.set(.8, .72, 1.35);
   mk(G_('dchest', () => sph(.1, 12)), white, 0, .3, .14, d).scale.set(.9, .9, .8);
@@ -1410,7 +1434,7 @@ const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5
    clignent des yeux. On les touche : « Caresser » (ronron, cœurs) ou « Nourrir » (une gamelle, une fois par jour et par chat) ---------- */
 const cats = [], CAT_HIT = new THREE.MeshBasicMaterial({ visible: false });
 function makeCat(id, ang, r, ry, look) {
-  const g = item('cat'); g.position.set(Math.sin(ang) * r, 0, Math.cos(ang) * r); g.rotation.y = ry;
+  const g = item('cat'); g.userData.moves = true; g.position.set(Math.sin(ang) * r, 0, Math.cos(ang) * r); g.rotation.y = ry;
   const fur = C(look.fur), belly = C(look.belly || '#fbe6c8'), dark = C('#2a1e1a', { bumpScale: 0 }), pink = C('#e88a98', { bumpScale: 0 });
   const body = new THREE.Group(); g.add(body);
   mk(G_('csB', () => lump(sph(.13, 14), .005)), fur, 0, .12, .03, body).scale.set(1, 1.1, 1.2);
@@ -1588,7 +1612,7 @@ function updTrain(t) {
   if (!trainG) return;
   const c = t % 50; let v = null;
   if (trainForce != null) { const [x, z] = S2W(trainU, trainForce); trainG.position.set(x, 0, z); trainG.visible = true; return; }
-  if (c < 7) { const k = c / 7; v = -22 + 25.2 * (1 - (1 - k) * (1 - k)); } else if (c < 12) v = 3.2; else if (c < 19) { const k = (c - 12) / 7; v = 3.2 + 30 * k * k; }
+  if (c < 8) { const k = c / 8; v = -48 + 51.2 * (1 - (1 - k) * (1 - k)); } else if (c < 13) v = 3.2; else if (c < 22) { const k = (c - 13) / 9; v = 3.2 + 50 * k * k; }
   if (v === null) { trainG.visible = false; return; }
   const [x, z] = S2W(trainU, v); trainG.position.set(x, 0, z); trainG.visible = true;
 }
@@ -1637,10 +1661,14 @@ if (RONDE) {
   /* (30/11) la voie ferrée, au-delà du bout droit de la rue (à la place de la route du bus) : ballast, traverses, deux rails ;
      et une petite halte au bord de la voie (quai, auvent, banc tourné vers les rails, panneau STATION lisible de la caméra) */
   { const RU = U_BUS - 3.6, [x, z] = S2W(RU, 2); trainU = RU;
-    const bed = mk(new THREE.PlaneGeometry(2.7, 34, 1, 34).rotateX(-Math.PI / 2), C('#a49a8b', { roughness: .95, bumpScale: .02 }), x, .022, z); bed.rotation.y = G; bed.receiveShadow = true; bed.userData.noCast = true;
+    /* (30/11) voie bien plus longue (le train ne surgit plus et ne disparaît plus en bout de voie) ; traverses fusionnées en un seul objet */
+    const VL = 104, bed = mk(new THREE.PlaneGeometry(2.7, VL, 1, VL).rotateX(-Math.PI / 2), C('#a49a8b', { roughness: .95, bumpScale: .02 }), x, .022, z); bed.rotation.y = G; bed.receiveShadow = true; bed.userData.noCast = true;
     const sleeper = C('#7a5a3e', { roughness: .9 }), rail = C('#6c6f7c', { roughness: .35, metalness: .3 });
-    for (let k = -27; k <= 27; k++) { const [sx, sz] = S2W(RU, 2 + k * .6); const sl = mk(G_('sleeper', () => rbox(2.0, .07, .26, .02, 1)), sleeper, sx, .06, sz); sl.rotation.y = G; sl.userData.noCast = true; }
-    [-1, 1].forEach(sg => { const [rx, rz] = S2W(RU + sg * .62, 2); const r = mk(rbox(.09, .1, 34, .02, 1), rail, rx, .14, rz); r.rotation.y = G; r.userData.noCast = true; });
+    { const one = new THREE.BoxGeometry(2.0, .07, .26).toNonIndexed(), n1 = one.attributes.position.count, K = Math.floor(VL / .6), pos = new Float32Array(n1 * 3 * K), nor = new Float32Array(n1 * 3 * K);
+      for (let k = 0; k < K; k++) { const dz = -VL / 2 + .3 + k * .6; for (let i = 0; i < n1; i++) { pos[(k * n1 + i) * 3] = one.attributes.position.getX(i); pos[(k * n1 + i) * 3 + 1] = one.attributes.position.getY(i); pos[(k * n1 + i) * 3 + 2] = one.attributes.position.getZ(i) + dz; nor.set([one.attributes.normal.getX(i), one.attributes.normal.getY(i), one.attributes.normal.getZ(i)], (k * n1 + i) * 3); } }
+      const gS = new THREE.BufferGeometry(); gS.setAttribute('position', new THREE.BufferAttribute(pos, 3)); gS.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      const sl = mk(gS, sleeper, x, .06, z); sl.rotation.y = G; sl.userData.noCast = true; sl.receiveShadow = true; }
+    [-1, 1].forEach(sg => { const [rx, rz] = S2W(RU + sg * .62, 2); const r = mk(new THREE.BoxGeometry(.09, .1, VL, 1, 1, VL), rail, rx, .14, rz); r.rotation.y = G; r.userData.noCast = true; });
     /* la halte : quai le long de la voie */
     const PU = RU + 2.35, stone = C('#cfc3ad', { roughness: .9, bumpScale: .012 }), green = C('#2f6b4f'), cream = C('#f3e7cf'), dark = C('#3a3a48');
     const at = (u, v, y, geo, m) => { const [px, pz] = S2W(u, v); const o = mk(geo, m, px, y, pz); o.rotation.y = G; return o; };
@@ -1947,7 +1975,8 @@ function updWordTag(t, spd, dt) {
       const id = o.userData.id; if (!id || id === 'square' || id.startsWith('npc:') || !o.visible) return;
       if (!OBJTAGS && !TAG_KEEP.has(id) && !questIds.has(id)) return; /* objets non touchables pour l'instant : seules les étiquettes des lieux restent… et celles de la mission (la boîte aux lettres, 30/11) */
       const mis = questIds.has(id), lim = mis ? 3.5 : ALLTAGS ? 1.7 : 1.2; if (!mis && !ALLTAGS && stillT <= .5) return;
-      if (!o.userData.box) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); }
+      /* (30/11) objets qui bougent (le chien, les chats) : la boîte est recalculée, sinon l'étiquette restait là où ils étaient au début */
+      if (!o.userData.box || o.userData.moves) { o.updateWorldMatrix(true, true); o.userData.box = (o.userData.box || new THREE.Box3()).setFromObject(o); }
       const b = o.userData.box; if (b.isEmpty()) return;
       _tq.set(pos.x, (b.min.y + b.max.y) / 2, pos.z); const d = b.distanceToPoint(_tq) - (mis ? 1 : 0);
       if (mis) { if (d < lim && d < bdM) { bdM = d; bestM = o; } } else if (d < lim && d < bd) { bd = d; best = o; }
@@ -1959,6 +1988,7 @@ function updWordTag(t, spd, dt) {
     wordTag.classList.toggle('mission', !!(best && questIds.has(best.userData.id)));
   }
   if (!tagFor) return;
+  if (tagFor.userData.moves) { tagFor.updateWorldMatrix(true, true); tagFor.userData.box.setFromObject(tagFor); }
   const b = tagFor.userData.box;
   if (tagFor.userData.tagAt) { tagFor.updateMatrixWorld(); _tp.copy(tagFor.userData.tagAt).applyMatrix4(tagFor.matrixWorld); }
   else _tp.set((b.min.x + b.max.x) / 2, Math.min(b.max.y, 2.4) + .3, (b.min.z + b.max.z) / 2);
@@ -2257,7 +2287,7 @@ function updateFx(dt, t) {
   birds.forEach(b => { b.a += b.sp * dt; b.b.position.set(Math.sin(b.a) * b.r, b.y + Math.sin(t * .8 + b.ph) * .6, Math.cos(b.a) * b.r); b.b.rotation.y = b.a + Math.PI / 2; const f = Math.sin(t * 9 + b.ph) * .7; b.wings[0].rotation.z = f; b.wings[1].rotation.z = -f; });
   if (snow) { const p3 = snow.geometry.attributes.position, v = snow.userData.v; for (let k = 0; k < v.length; k++) { let y = p3.getY(k) - v[k] * dt, x = p3.getX(k) + Math.sin(t * .7 + k) * dt * .25, z = p3.getZ(k); if (y < 0) { y = 12; x = pos.x + rnd(-14, 14); z = pos.z + rnd(-14, 14); } p3.setXYZ(k, x, y, z); } p3.needsUpdate = true; }
   const dp = dropGeo.attributes.position;
-  drops.forEach((d, i) => { d.t += dt * .9 * d.v; if (d.t > 1) { d.t = 0; d.a = rnd(0, TAU); } const r = .65 + d.t * .95, y = 1.75 + d.t * .5 - d.t * d.t * 1.75; dp.setXYZ(i, Math.sin(d.a) * r, y, Math.cos(d.a) * r); });
+  drops.forEach((d, i) => { d.t += dt * 1.6 * d.v; if (d.t > 1) { d.t = 0; d.a = rnd(0, TAU); } const r = d.t * .32 * d.v, y = .84 + Math.sin(d.t * Math.PI) * .3 * d.v; dp.setXYZ(i, splashAt.x + Math.sin(d.a) * r, y, splashAt.z + Math.cos(d.a) * r); });
   dp.needsUpdate = true;
 }
 
@@ -2467,6 +2497,16 @@ function loop() {
 }
 /* (29/11) la carte de la ville : les bâtiments, les repères, le joueur, son chat et les pièces du jour, en coordonnées de rue
    (u le long des façades, v vers elles ; la courbure est retirée pour dessiner une rue droite) */
+/* (30/11) la carte peinte : elle est repeinte d'après une vue de dessus fixe (outils/carte/plan_vue_dessus.png, 2400 × 1000) :
+   centre (u −1,5 ; v 3), 54 m de large, 22,5 m de haut, les façades en haut, la gare à droite. mapXY donne la place d'un point
+   du monde sur cette image (de 0 à 1) ; planImg rend ce qui bouge (toi, les habitants, ton chat) pour le poser par-dessus */
+const MAPV = (() => { const c = S2W(-1.5, 3), a = S2W(0, 0), v1 = S2W(0, 1), u1 = S2W(1, 0); return { c, ux: u1[0] - a[0], uz: u1[1] - a[1], vx: v1[0] - a[0], vz: v1[1] - a[1] }; })();
+function mapXY(x, z) { const dx = x - MAPV.c[0], dz = z - MAPV.c[1], along = dx * MAPV.ux + dz * MAPV.uz, up = dx * MAPV.vx + dz * MAPV.vz; return [.5 - along / 54, .5 - up / 22.5]; }
+function planImg() {
+  const fy = me ? me.g.rotation.y : yaw, m0 = mapXY(pos.x, pos.z), m1 = mapXY(pos.x + Math.sin(fy), pos.z + Math.cos(fy));
+  return { me: m0, ang: Math.atan2(m1[0] - m0[0], -(m1[1] - m0[1])), cat: myCat ? mapXY(myCat.g.position.x, myCat.g.position.z) : null,
+    people: people.filter(p => p.grp.visible && p.id !== 'passerby').map(p => { const [x, y] = mapXY(p.grp.position.x, p.grp.position.z); return { id: p.id, x, y }; }) };
+}
 function plan() {
   const flat = (x, z) => { const [u, v] = W2S(x, z); return [+u.toFixed(2), +(v - CURV * u * u).toFixed(2)]; }, out = { umax: UMAX, front: RAD - 2.2, bld: [], marks: [], me: flat(pos.x, pos.z) };
   B.forEach((sp, i) => { if (OPEN(i)) return; const g = hits.find(h => h.userData.id === sp.id && h.parent === scene); if (!g) return; const [u, v] = flat(g.position.x, g.position.z); out.bld.push({ id: sp.id, u, v, w: sp.w, col: sp.color, roof: sp.roof, awning: sp.awning }); });
@@ -2542,6 +2582,9 @@ function stagePhoto() {
 }
 /* horizon arrondi aussi pour les matières qui ne sont pas en pâte : AVANT la première image
    (fait après, chaque matière concernée était compilée deux fois : 8 shaders de trop au démarrage) */
+/* (30/11) performance : les tout petits objets (pois, fruits, pots, cailloux…) ne projettent plus d'ombre ; leur ombre ne se voyait
+   presque pas, mais chacun coûtait un dessin de plus dans la carte d'ombres */
+{ let off = 0; const _s = new THREE.Vector3(); scene.updateMatrixWorld(true); scene.traverse(o => { if (!o.isMesh || !o.castShadow || o.isSkinnedMesh) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); o.getWorldScale(_s); if (g.boundingSphere.radius * Math.max(_s.x, _s.y, _s.z) < .2) { o.castShadow = false; off++; } }); if (/[?&]debug\b/.test(location.search)) console.log('ombres coupées', off); }
 if (ACCAM) scene.traverse(o => { if (o === stars || o === sky) return; (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => PVClay.bendify(m)); });
 tmark('fin de construction');
 loop();
@@ -2552,7 +2595,7 @@ if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapsho
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
+  planImg, setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

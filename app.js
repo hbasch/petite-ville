@@ -7,6 +7,10 @@ const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 const today = () => ymd(new Date());
 const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
 const monthKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+/* (30/11) ligue de la semaine, comme Duolingo : semaine ISO (lundi → dimanche), rangée à part dans la table scores (month = « W2026-48 ») */
+const weekKey = () => { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7); return 'W' + y + '-' + String(w).padStart(2, '0'); };
+const weekDaysLeft = () => { const d = new Date().getDay(); return d === 0 ? 1 : 8 - d; };
+let weekBroken = false, myRank = null;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }, del(k) { try { localStorage.removeItem(k); } catch (e) { /* */ } } };
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] ?? m));
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -628,6 +632,8 @@ function save(now) {
       if (r1.error) console.warn(r1.error);
       const r2 = await SB.from('scores').upsert({ user_id: user.id, pseudo: (P.pseudo || 'Anonyme').slice(0, 24), month: P.month, xp: P.monthXp, updated_at: new Date().toISOString() });
       if (r2.error) console.warn(r2.error);
+      /* la semaine : une ligne de plus (clé user_id + month) ; si la table n'a pas cette clé, on arrête sans rien écraser */
+      if (!weekBroken && P.week) { const r3 = await SB.from('scores').upsert({ user_id: user.id, pseudo: (P.pseudo || 'Anonyme').slice(0, 24), month: P.week, xp: P.weekXp || 0, updated_at: new Date().toISOString() }, { onConflict: 'user_id,month' }); if (r3.error) { weekBroken = true; console.warn('classement de la semaine', r3.error.message); } }
     }
   };
   if (now) return run();
@@ -639,10 +645,11 @@ function touchDay() {
   if (P.dailyDay !== t) { P.dailyXp = 0; P.dailyDay = t; }
   if (P.secDay !== t) { P.secToday = 0; P.secDay = t; }
   if (P.month !== monthKey()) { P.month = monthKey(); P.monthXp = 0; }
+  if (P.week !== weekKey()) { P.week = weekKey(); P.weekXp = 0; }
 }
 function addXP(n, msg) {
   const before = levelOf(P.xp);
-  P.xp += n; P.dailyXp += n; P.monthXp += n; xpSession += n;
+  P.xp += n; P.dailyXp += n; P.monthXp += n; P.weekXp = (P.weekXp || 0) + n; xpSession += n;
   const after = levelOf(P.xp);
   if (msg) toast(msg);
   if (after > before) setTimeout(() => toast(fill(U.levelUp, { l: U.levelNames[after] })), msg ? 1600 : 0);
@@ -653,7 +660,7 @@ function updHud() {
   const lv = levelOf(P.xp), lo = PV.LEVELS[lv], hi = PV.LEVELS[lv + 1];
   $('ring').style.setProperty('--p', hi ? Math.round((P.xp - lo) / (hi - lo) * 100) : 100);
   $('av').textContent = ((P.pseudo || U.levelNames[lv])[0] || '?').toUpperCase();
-  $('lvlTxt').textContent = U.level + ' ' + (lv + 1);
+  $('lvlTxt').textContent = U.level + ' ' + (lv + 1) + (myRank ? ' · 🏆 ' + fill(U.rankShort || '{n}e', { n: myRank }) : '');
   $('stN').textContent = P.streak;
   const min = Math.floor(P.secToday / 60);
   $('goalTxt').textContent = Math.min(min, P.goal) + '/' + P.goal + ' ' + U.minUnit;
@@ -1023,12 +1030,24 @@ function wRepeatGo() {
 /* (29/11) la carte de la ville : la rue vue d'en haut, toi, ton chat, les lieux de mission (en orange), les pièces du jour ;
    toucher un bâtiment = y aller */
 const PLAN_ICO = { bakeryShop: '🥐', cafe: '☕', pharmacy: '💊', post: '✉️', florist: '🌷', townhall: '🏛️', bookshop: '🎁', pub: '🍺', house: '🏠', phonebox: '☎️', postbox: '📮', fountain: '⛲', bench: '🪑' };
+/* (30/11) carte peinte (à faire avec Gemini d'après outils/carte/plan_vue_dessus.png) : mettre ici son adresse quand elle existe ;
+   seuls les personnages (toi, les habitants, ton chat) sont posés par-dessus */
+const MAP_IMG_URL = null; /* 'assets/carte/plan.jpg' */
+function renderPlanImg(box) {
+  const P = town.planImg(), qNpc = new Set((window.PVStory && PVStory.marks) ? PVStory.marks() : []), wrap = el('div', 'planImg'), im = el('img'); im.src = MAP_IMG_URL; im.alt = ''; wrap.appendChild(im);
+  const dot = (x, y, cls, txt) => { const d = el('span', 'pDot ' + cls, txt || ''); d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%'; wrap.appendChild(d); return d; };
+  P.people.forEach(p => { const nm = ((PV.NPCS[p.id] && PV.NPCS[p.id].name) || (PV.STORY1 && PV.STORY1.who && PV.STORY1.who[p.id] ? PV.STORY1.who[p.id].split(' · ')[0] : p.id)).replace(/^(Mrs?|PC|Dr)\.? /, ''); const d = dot(p.x, p.y, 'npc' + (qNpc.has(p.id) ? ' quest' : ''), nm[0]); d.appendChild(el('small', null, nm)); });
+  if (P.cat) dot(P.cat[0], P.cat[1], 'cat', '🐈');
+  const me = dot(P.me[0], P.me[1], 'me', '▲'); me.style.transform = 'translate(-50%,-50%) rotate(' + P.ang + 'rad)';
+  box.appendChild(wrap);
+}
 function renderPlan() {
   const box = $('townPlan'); box.innerHTML = ''; if (!town || !town.plan || place !== 'town') { box.classList.add('hidden'); return; }
   box.classList.remove('hidden');
+  if (MAP_IMG_URL && town.planImg) { renderPlanImg(box); return; }
   /* (29/11) une vraie petite carte illustrée : façades avec toit et auvent, rue pavée, arbres, fontaine, bancs, habitants,
      lieux de mission en orange, pièces, ton chat, toi avec ta direction ; toucher un bâtiment = y aller */
-  const P0 = town.plan(), W = 320, Hh = 250, umax = P0.umax, sx = u => (u + umax) / (2 * umax) * (W - 16) + 8;
+  const P0 = town.plan(), W = 320, Hh = 250, umax = P0.umax, sx = u => (umax - u) / (2 * umax) * (W - 16) + 8; /* (30/11) +u est à gauche quand on regarde les façades : la carte était en miroir */
   const BT = 14, BB = 66, ST = 104, vTop = P0.front + .3, vBot = -8, sy = v => ST + (vTop - v) / (vTop - vBot) * (Hh - 14 - ST), inMap = v => v <= vTop + .6 && v >= vBot - .3;
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'plan');
   const add = (tag, at, txt, par) => { const e = document.createElementNS(ns, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; (par || svg).appendChild(e); return e; };
@@ -1046,7 +1065,7 @@ function renderPlan() {
   P0.marks.filter(m => inMap(m.v)).forEach(m => { if (m.id === 'fountain') { add('circle', { cx: sx(m.u), cy: sy(m.v), r: 9, fill: '#bfe3f2', stroke: '#8fbcd0', 'stroke-width': 2 }); add('circle', { cx: sx(m.u), cy: sy(m.v), r: 3, fill: '#fff' }); } else add('text', { x: sx(m.u), y: sy(m.v) + 1, class: 'ico sm' + (quest.has(m.id) ? ' q' : '') }, PLAN_ICO[m.id] || '•'); });
   /* façades */
   P0.bld.sort((a, b) => a.u - b.u).forEach((b, k) => {
-    const x0 = sx(b.u - b.w / 2 + .2), x1 = sx(b.u + b.w / 2 - .2), cx = (x0 + x1) / 2, wd = x1 - x0, g = add('g', { class: 'pb' + (quest.has(b.id) ? ' quest' : '') });
+    const x0 = sx(b.u + b.w / 2 - .2), x1 = sx(b.u - b.w / 2 + .2), cx = (x0 + x1) / 2, wd = x1 - x0, g = add('g', { class: 'pb' + (quest.has(b.id) ? ' quest' : '') });
     add('path', { d: `M${x0 - 2} ${BT + 12} L${cx} ${BT - 4} L${x1 + 2} ${BT + 12} Z`, fill: b.roof || '#b5654a', stroke: 'rgba(60,30,20,.35)', 'stroke-width': 1 }, null, g);
     add('rect', { x: x0, y: BT + 10, width: wd, height: BB - BT - 10, rx: 3, fill: b.col || '#e8d8b8', class: 'wall' }, null, g);
     if (b.awning) for (let i = 0; i < 6; i++) add('rect', { x: x0 + wd * i / 6, y: BB - 16, width: wd / 6 + .2, height: 6, fill: i % 2 ? '#fff8ee' : b.awning }, null, g);
@@ -1070,7 +1089,7 @@ function renderPlan() {
   (P0.coins || []).forEach(c => { add('circle', { cx: sx(c[0]), cy: sy(c[1]), r: 4.5, fill: '#f2c94c', stroke: '#a8781a', 'stroke-width': 1.5 }); add('text', { x: sx(c[0]), y: sy(c[1]) + 2.2, class: 'ini dk' }, '£'); });
   if (P0.cat) add('text', { x: sx(P0.cat[0]), y: sy(P0.cat[1]) + 1, class: 'ico sm' }, '🐈');
   /* toi : pastille orange + flèche de direction */
-  const mx = sx(P0.me[0]), my = Math.max(ST - 6, Math.min(Hh - 10, sy(P0.me[1]))), dl = Math.hypot(P0.dir[0], P0.dir[1]) || 1, ax = P0.dir[0] / dl, ay = -P0.dir[1] / dl;
+  const mx = sx(P0.me[0]), my = Math.max(ST - 6, Math.min(Hh - 10, sy(P0.me[1]))), dl = Math.hypot(P0.dir[0], P0.dir[1]) || 1, ax = -P0.dir[0] / dl, ay = -P0.dir[1] / dl;
   add('path', { d: `M${mx + ax * 16} ${my + ay * 16} L${mx - ay * 6 + ax * 6} ${my + ax * 6 + ay * 6} L${mx + ay * 6 + ax * 6} ${my - ax * 6 + ay * 6} Z`, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 1.5 });
   add('circle', { cx: mx, cy: my, r: 8, fill: '#ff8a3d', stroke: '#fff', 'stroke-width': 3 });
   add('text', { x: mx, y: my + 22, class: 'nm me' }, U.you || 'Toi');
@@ -1538,6 +1557,14 @@ function renderProgress() {
   const s3 = el('div', 'stats3');
   [[L.found.length, U.wordsLearned], [Object.keys(L.met || {}).length, U.friends], [Object.keys(L.stories).length, U.storiesRead], [L.missions, U.missionsDone]].forEach(([n, t]) => { const d = el('div'); d.append(el('b', null, n), el('span', null, t)); s3.appendChild(d); });
   pc.appendChild(s3); box.appendChild(pc);
+  /* (30/11) le classement en haut, mis en avant (ligue de la semaine) */
+  if (SB) {
+    const bc = section(null); bc.classList.add('league');
+    const hd = el('div', 'lgHead'); hd.append(el('span', 'lgCup', '🏆'), el('b', 'lgT', U.weekTitle || U.boardTitle), el('small', 'lgLeft', fill(U.weekLeft || '', { n: weekDaysLeft() })));
+    const ol = el('ol', 'board'); ol.id = 'boardList'; ol.appendChild(el('li', null, U.boardLoading));
+    bc.append(hd, ol); const nx = el('p', 'lgNext'); nx.id = 'boardNext'; bc.appendChild(nx); if (!user) bc.appendChild(subP(U.boardGuest, '10px 0 0'));
+    box.appendChild(bc); loadBoard();
+  }
   /* objectif + série */
   const two = el('div', 'two');
   const gc = section(U.goalTitle); const gb = el('div', 'goalBox');
@@ -1580,12 +1607,6 @@ function renderProgress() {
   });
   qc.appendChild(qo); if (doneQ) qc.appendChild(subP(U.quizDone, '10px 0 0'));
   box.appendChild(qc);
-  /* classement */
-  if (SB) {
-    const bc = section(U.boardTitle); const ol = el('ol', 'board'); ol.id = 'boardList'; ol.appendChild(el('li', null, U.boardLoading));
-    bc.appendChild(ol); if (!user) bc.appendChild(subP(U.boardGuest, '10px 0 0'));
-    box.appendChild(bc); loadBoard();
-  }
   /* compte */
   const ac = section(U.accTitle);
   if (user) {
@@ -1613,16 +1634,31 @@ function renderProgress() {
   box.appendChild(el('p', 'credit', U.voiceCredit));
 }
 async function loadBoard() {
-  let res;
-  try { res = await SB.from('scores').select('user_id,pseudo,xp').eq('month', monthKey()).order('xp', { ascending: false }).limit(20); } catch (e) { res = { error: e }; }
+  /* la semaine d'abord ; s'il n'y a encore personne (ou si la table ne garde pas les semaines), le mois */
+  const q = k => SB.from('scores').select('user_id,pseudo,xp').eq('month', k).order('xp', { ascending: false }).limit(20);
+  let res, weekly = true;
+  try { res = await q(weekKey()); if (res.error || !res.data || !res.data.length) { weekly = false; res = await q(monthKey()); } } catch (e) { res = { error: e }; }
   const ol = $('boardList'); if (!ol) return; ol.innerHTML = '';
+  const t = document.querySelector('.league .lgT'), lf = document.querySelector('.league .lgLeft'); if (t) t.textContent = weekly ? (U.weekTitle || U.boardTitle) : U.boardTitle; if (lf) lf.classList.toggle('hidden', !weekly);
   if (res.error || !res.data || !res.data.length) { ol.appendChild(el('li', null, U.boardEmpty)); return; }
+  const MED = ['🥇', '🥈', '🥉']; let mi = -1;
   res.data.forEach((r, i) => {
-    const li = el('li', user && r.user_id === user.id ? 'me' : null);
-    li.append(el('span', 'rk', i + 1), el('span', null, r.pseudo || '—'), el('span', 'xp', r.xp + ' XP'));
+    const me = user && r.user_id === user.id; if (me) mi = i;
+    const li = el('li', (me ? 'me ' : '') + (i < 3 ? 'top' : ''));
+    li.append(el('span', 'rk', MED[i] || String(i + 1)), el('span', null, r.pseudo || '—'), el('span', 'xp', r.xp + ' XP'));
     ol.appendChild(li);
   });
+  const nx = $('boardNext');
+  if (mi > 0 && nx) nx.textContent = fill(U.passX || '', { n: res.data[mi - 1].xp - res.data[mi].xp + 1, p: res.data[mi - 1].pseudo || '—' });
+  else if (mi === 0 && nx) nx.textContent = U.firstPlace || '';
+  if (weekly && mi >= 0) { myRank = mi + 1; updHud(); }
 }
+/* ton rang de la semaine (affiché à côté du niveau, en haut à gauche) : rafraîchi au démarrage puis toutes les 3 minutes */
+async function refreshRank() {
+  if (!SB || !user || weekBroken) return;
+  try { const r = await SB.from('scores').select('user_id', { count: 'exact', head: true }).eq('month', weekKey()).gt('xp', P.weekXp || 0); if (!r.error && r.count != null) { myRank = r.count + 1; updHud(); } } catch (e) { /* */ }
+}
+setInterval(refreshRank, 180000); setTimeout(refreshRank, 6000);
 
 boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove('hidden'); });
 /* accès pour l'histoire (story.js) */

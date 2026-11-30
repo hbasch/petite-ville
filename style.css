@@ -613,3 +613,24 @@ body:not(.tab-town) #wordTag,body:not(.tab-town) #enterBtn,body:not(.tab-town) #
 #townPlan .nm.on,#townPlan .nm.me{fill:#c2551a}
 #townPlan .pulse{animation:planPulseR 1.2s ease-in-out infinite}
 @keyframes planPulseR{50%{stroke-width:1;opacity:.5}}
+
+/* (30/11) ligue de la semaine, mise en avant en haut de « Tes progrès » */
+.league{background:linear-gradient(160deg,#fff4d6,#fffaf0);border:3px solid #ffd27a}
+.lgHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lgCup{font-size:30px;filter:drop-shadow(0 2px 0 #d9a93e)}
+.lgT{font:800 22px var(--disp)}
+.lgLeft{margin-left:auto;color:var(--muted);font-weight:700}
+.board li.top{background:#fff0c2}
+.board li.top .rk{font-size:22px}
+.lgNext{margin:10px 0 0;font-weight:800;color:var(--coralD)}
+.lgNext:empty{display:none}
+
+/* (30/11) carte peinte : l'image, et les personnages par-dessus */
+.planImg{position:relative;width:100%;border-radius:14px;overflow:hidden}
+.planImg img{display:block;width:100%;height:auto}
+.pDot{position:absolute;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;background:#fff8ee;border:3px solid #1d2142;font:800 11px Nunito,sans-serif;display:grid;place-items:center;color:#1d2142}
+.pDot small{position:absolute;top:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 10px Nunito,sans-serif;background:#fff8ee;border-radius:99px;padding:0 5px}
+.pDot.quest{border-color:#ff8a3d;animation:pulse 1.2s infinite}
+.pDot.cat{border-color:#8c8fb3;font-size:12px}
+.pDot.me{background:#ff8a3d;border-color:#fff8ee;color:#fff8ee;width:22px;height:22px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,.6)}50%{box-shadow:0 0 0 6px rgba(255,138,61,0)}}
