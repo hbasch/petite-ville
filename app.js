@@ -271,12 +271,30 @@ const PVMUS = window.PVMUS = (() => {
   const on = () => { try { return localStorage.getItem('pv_music') !== '0'; } catch (e) { return true; } };
   const TR = { town: { src: 'assets/musique/village.mp3', vol: .16 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .12 } };
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
-  const AMB = { src: 'assets/sons/ambiance.mp3', vol: .2 }; let ambOk = false;
-  fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { ambOk = Array.isArray(l) && l.includes('ambiance'); apply(); }).catch(() => {});
+  /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
+     plus forte quand on s'en approche. Lues en tampons WebAudio (boucle sans trou : on saute le silence du début du mp3). */
+  const LAY = { ambiance: { vol: .12 }, marche: { vol: .11 }, fontaine: { vol: .3, near: true } }; let layOk = [];
+  fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { layOk = Object.keys(LAY).filter(k => Array.isArray(l) && l.includes(k)); apply(); }).catch(() => {});
+  function layNode(k) {
+    const L = LAY[k]; if (L.g) return L; if (L.loading || !actx) return null; L.loading = true;
+    fetch('assets/sons/' + k + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => new Promise((ok, ko) => actx.decodeAudioData(a, ok, ko))).then(b => {
+      const d = b.getChannelData(0), n = d.length; let i0 = 0, i1 = n - 1; while (i0 < n / 4 && Math.abs(d[i0]) < 2e-4) i0++; while (i1 > n * .75 && Math.abs(d[i1]) < 2e-4) i1--;
+      const src = actx.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = i0 / b.sampleRate; src.loopEnd = (i1 + 1) / b.sampleRate;
+      L.g = actx.createGain(); L.g.gain.value = 0; src.connect(L.g); L.g.connect(actx.destination); src.start(0, src.loopStart); applyLay();
+    }).catch(() => { L.loading = false; layOk = layOk.filter(x => x !== k); });
+    return null;
+  }
+  function applyLay() {
+    if (!layOk.length || !actx) return;
+    const out = place === 'town' && tab === 'town' && !document.body.classList.contains('sheet-open'), live = sfxOn() && out && !document.hidden && !ducked;
+    const fd = window.PVTownDist ? PVTownDist() : 8, near = Math.max(.12, Math.min(1, 1 - (fd - 2.5) / 9));
+    layOk.forEach(k => { const L = layNode(k); if (!L) return; const v = live ? L.vol * (L.near ? near : 1) * (cur === 'talk' ? .45 : 1) : 0; L.g.gain.setTargetAtTime(v, actx.currentTime, v ? .8 : .35); });
+  }
+  setInterval(() => { if (layOk.length && LAY.fontaine.g) applyLay(); }, 400);
   const sfxOn = () => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } };
   let cur = null, ducked = false, ready = false;
   function node(k) {
-    const t = k === 'amb' ? AMB : TR[k]; if (t.el) return t; if (!actx) return null;
+    const t = TR[k]; if (t.el) return t; if (!actx) return null;
     t.el = new Audio(t.src); t.el.loop = true; t.el.preload = 'auto';
     try { t.g = actx.createGain(); t.g.gain.value = 0; actx.createMediaElementSource(t.el).connect(t.g); t.g.connect(actx.destination); } catch (e) { t.g = null; }
     return t;
@@ -289,13 +307,7 @@ const PVMUS = window.PVMUS = (() => {
       if (want && t.el.paused) t.el.play().catch(() => {});
       clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.el.pause(); }, 1600);
     });
-    if (!ambOk) return;
-    const a = node('amb'); if (!a) return;
-    const out = place === 'town' && tab === 'town' && !document.body.classList.contains('sheet-open');
-    const av = sfxOn() && out && !document.hidden && !ducked ? AMB.vol * (cur === 'talk' ? .45 : 1) : 0;
-    if (a.g) a.g.gain.setTargetAtTime(av, actx.currentTime, av ? 1.2 : .4); else a.el.volume = av;
-    if (av && a.el.paused) a.el.play().catch(() => {});
-    clearTimeout(a.h); if (!av) a.h = setTimeout(() => { if (a.g && a.g.gain.value < .01) a.el.pause(); }, 2500);
+    applyLay();
   }
   const want = () => document.body.classList.contains('dlg-open') ? 'talk' : 'town';
   function update() { cur = want(); apply(); }

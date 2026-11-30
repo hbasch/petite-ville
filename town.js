@@ -32,6 +32,9 @@ const COUNTRY = ['fr', 'gb', 'pl'].includes(H.country) ? H.country : 'fr';
 const DA_AC = !/[?&]da=old\b/.test(location.search);
 /* caméra à la troisième personne, vue de trois quarts au-dessus de ton personnage (?cam=fp : ancienne vue à la première personne) */
 const ACCAM = !/[?&]cam=fp\b/.test(location.search);
+/* (29/11) essai « petite place ronde » (?place=ronde) : les maisons restent sur leur cercle d'origine, fermé presque tout autour,
+   au lieu d'être déroulées en rue ; seulement pour regarder l'ambiance (l'histoire, la carte et les pièces ne sont pas adaptées) */
+const RONDE = /[?&]place=ronde\b/.test(location.search);
 const CITY_PALS = {
   gb: { walls: ['#cdbfa6', '#b3a99a', '#e9dfcc', '#c98a64', '#a9b6bc'], roofs: ['#4a505c', '#5e5550'], ground: '#9d978e', leaf: '#5f8a4a', accent: '#2f4f8a' },
   pl: { walls: ['#f0b8a8', '#a8d4b8', '#f2d27c', '#9cc4e0', '#e8a8c8'], roofs: ['#b5452f', '#8a3a2a'], ground: '#c2b29c', leaf: '#6a9a4a', accent: '#a8323c' }
@@ -539,7 +542,7 @@ if (COUNTRY === 'gb') {
 }
 /* bâtiments plus bas, comme dans un jeu de village : les deux du bout (côté caméra) n'ont qu'un étage, pour ne pas boucher la vue */
 B[0].h = Math.min(B[0].h, B[0].shop ? 5.0 : 4.6); B[B.length - 1].h = Math.min(B[B.length - 1].h, B[B.length - 1].shop ? 5.0 : 4.6);
-const RAD = 11.6, span = 250 * Math.PI / 180, a0 = G + Math.PI - span / 2;
+const RAD = 11.6, span = (RONDE ? 316 : 250) * Math.PI / 180, a0 = G + Math.PI - span / 2;
 /* place façon village (Animal Crossing) : les maisons, posées en cercle par le code d'origine, sont « déroulées » en une rue
    face à la caméra (u = de gauche à droite, v = vers le fond), légèrement courbe. Le côté caméra reste ouvert. */
 const BKV = [Math.sin(G + Math.PI), Math.cos(G + Math.PI)], RTV = [Math.cos(G + Math.PI), -Math.sin(G + Math.PI)], KU = RAD, CURV = .006, UMAX = 21;
@@ -547,10 +550,10 @@ const S2W = (u, v) => [RTV[0] * u + BKV[0] * v, RTV[1] * u + BKV[1] * v];
 const W2S = (x, z) => [x * RTV[0] + z * RTV[1], x * BKV[0] + z * BKV[1]];
 function toStreet(x, z) { const r = Math.hypot(x, z), a = Math.atan2(x, z), d = Math.atan2(Math.sin(a - G - Math.PI), Math.cos(a - G - Math.PI)), u = d * KU; const [nx, nz] = S2W(u, r + CURV * u * u); return { x: nx, z: nz, dr: -d }; }
 const frontV = u => RAD - 2.2 + CURV * u * u;
-const walkable = (x, z) => { const [u, v] = W2S(x, z); return Math.abs(u) < UMAX && v > -7 && v < frontV(u); };
+const walkable = (x, z) => { if (RONDE) return Math.hypot(x, z) < RAD - 2.5; const [u, v] = W2S(x, z); return Math.abs(u) < UMAX && v > -7 && v < frontV(u); };
 const bld = {};
 /* comme dans un jeu de village, le côté caméra (vers l'entrée) reste ouvert : pas de maison aux deux bouts, la caméra ne se coince plus contre une façade */
-const OPEN = i => i === 0 || i === B.length - 1, BLDC = [];
+const OPEN = i => !RONDE && (i === 0 || i === B.length - 1), BLDC = [];
 B.forEach((sp, i) => { if (OPEN(i)) return; const ang = a0 + span * i / (B.length - 1); const g = building(sp, ang, RAD + (sp.id === 'townhall' ? .3 : 0)); BLDC.push({ x: g.position.x, z: g.position.z, r: sp.w / 2 + 2.4 }); if (sp.id === 'bakeryShop') bld.bakery = { g, ang }; if (sp.id === 'townhall') bld.hall = { g, sp }; });
 
 /* enseignes peintes dans la langue du pays (toutes dans une texture, une seule géométrie) */
@@ -1013,7 +1016,7 @@ function rewear() {
   n.g.position.copy(o.g.position); n.g.rotation.copy(o.g.rotation); n.yaw = o.yaw; n.ph = o.ph; n.blinkT = 2; n.g.userData.id = 'me';
   n.g.traverse(c => { if (c.isMesh && c !== n.P.shadow) c.castShadow = true; });
   o.g.children.slice().forEach(c => { if (c.userData && c.userData.carried) n.g.add(c); });
-  scene.add(n.g); scene.remove(o.g); me = n;
+  scene.add(n.g); scene.remove(o.g); me = n; meGlbAttach(n);
 }
 const walkers = [];
 
@@ -1146,10 +1149,54 @@ const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12,
   mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' },
   /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
      mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
-  tom: { url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 } };
+  tom: { url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
+  /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */
+  player: { url: 'assets/player.glb?v=1', h: 1.55, arms: { x: .15, y: .56, ay: .46, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .785, chinY: .66, mouthY: .733 } };
 /* partagé avec la boulangerie (scene.js) : le même squelette automatique et la même matière */
 const glbMat = mt => { mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); };
+/* distance à la fontaine (centre de la place), pour le son de l'eau (app.js) */
+window.PVTownDist = () => { try { return Math.hypot(pos.x, pos.z); } catch (e) { return 8; } };
 window.PVGlb = { rig: (mesh, cfg) => rigGlb(mesh, cfg), mat: glbMat, cfg: id => GLB_CHARS[id] };
+/* (30/11) le joueur modelé : le personnage fait en code reste dessous, invisible, et continue d'être animé (PVClay.walk) ;
+   le modèle recopie ses jambes, ses bras et sa tête. Les accessoires achetés (marqués « wear » dans clay.js) sont repris du
+   personnage en code et posés sur la tête et le buste du modèle. ?glb=0 : l'ancien personnage. */
+let meGlb = null;
+const underOf = (m, root) => { for (let q = m; q; q = q.parent) if (q === root) return true; return false; };
+const carriedOf = m => { for (let q = m; q; q = q.parent) if (q.userData && q.userData.carried) return true; return false; };
+function meGlbAttach(c) {
+  if (!meGlb || !meGlb.rg || !c) return;
+  const { w, hc, bc } = meGlb;
+  [hc, bc].forEach(k => k.children.slice().forEach(x => k.remove(x)));
+  c.g.add(w); c.g.updateMatrixWorld(true);
+  const ih = c.P.head.matrixWorld.clone().invert(), ib = c.P.body.matrixWorld.clone().invert(), wear = [];
+  c.g.traverse(m => { if (!m.isMesh || underOf(m, w)) return; if (m.userData.wear) wear.push(m); else if (m !== c.P.shadow && !carriedOf(m)) { m.visible = false; m.castShadow = false; } });
+  wear.forEach(m => { const inH = underOf(m, c.P.head), rel = new THREE.Matrix4().multiplyMatrices(inH ? ih : ib, m.matrixWorld); rel.decompose(m.position, m.quaternion, m.scale); (inH ? hc : bc).add(m); m.castShadow = true; });
+}
+function animMeGlb(dt, t, spd) {
+  const rg = meGlb.rg, P = me.P, w = Math.min(1, spd / 2.2), br = reduce ? 0 : Math.sin(t * 2.1) * .014, cl = (v, m) => Math.max(-m, Math.min(m, v));
+  rg.chest.scale.set(1 + br * .35, 1 + br * .8, 1 + br * .5); rg.head.scale.set(1 / rg.chest.scale.x, 1 / rg.chest.scale.y, 1 / rg.chest.scale.z);
+  rg.chest.rotation.set(w * .05, Math.sin(me.ph || 0) * w * .07, 0);
+  rg.head.rotation.set(cl(P.head.rotation.x * .9, .3), cl(P.head.rotation.y * .8, .45), cl(P.head.rotation.z, .2));
+  if (rg.legs) { rg.legL.rotation.x = cl(P.legs[1].rotation.x * .75, .6); rg.legR.rotation.x = cl(P.legs[0].rotation.x * .75, .6); }
+  /* bras un peu rentrés (le modèle est en A) et qui balancent à l'opposé des jambes */
+  if (rg.arms) { rg.armL.rotation.set(cl(P.arms[1].rotation.x * .7, .5), 0, -.28); rg.armR.rotation.set(cl(P.arms[0].rotation.x * .7, .5), 0, .28); }
+  meGlb.w.position.y = w * Math.abs(Math.sin(me.ph || 0)) * .025;
+}
+if (me && THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) new THREE.GLTFLoader().load(GLB_CHARS.player.url, gl => {
+  try {
+    const cfg = GLB_CHARS.player, m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
+    m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
+    let mesh = null; m.traverse(x => { if (!x.isMesh) return; if (!mesh) mesh = x; x.castShadow = true; x.receiveShadow = true; glbMat(x.material); });
+    const w = new THREE.Group(); w.add(m); w.userData.glbPlayer = true;
+    const rg = rigGlb(mesh, cfg); w.updateMatrixWorld(true);
+    /* repères des accessoires : la tête du personnage en code (rayon .3) posée sur celle du modèle, son buste (écharpe à .56) au cou du modèle */
+    const hc = new THREE.Group(), bc = new THREE.Group(); rg.head.add(hc); rg.chest.add(bc);
+    const put = (k, bone, wy, ks) => { const q = new THREE.Vector3(0, wy, 0); w.localToWorld(q); bone.worldToLocal(q); k.position.copy(q); k.scale.setScalar(ks / s); };
+    const kh = (1 - cfg.chinY) / 2 * cfg.h * 1.12 / .3, kb = .85;
+    put(hc, rg.head, (cfg.chinY + 1) / 2 * cfg.h - .01, kh); put(bc, rg.chest, cfg.chinY * cfg.h - .02 - .56 * kb, kb);
+    meGlb = { w, rg, hc, bc }; meGlbAttach(me);
+  } catch (e) { console.warn('joueur', e); meGlb = null; }
+}, undefined, () => {});
 /* chargés juste après la première image (la version en code s'affiche d'abord) : le décodage et le « squelette »
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
 let glbAsked = false;
@@ -1430,7 +1477,12 @@ colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.pos
 
 tmark('ambiance');
 /* ---------- la rue : on déroule tout ce qui est posé sur l'anneau des façades ---------- */
-{
+if (RONDE) {
+  /* essai de place ronde : un anneau de pavés devant les façades et quelques arbres dans les ruelles entre les maisons */
+  const ring = new THREE.RingGeometry(4.1, RAD - 1.2, 128, 4).rotateX(-Math.PI / 2);
+  const rm = mk(ring, C('#cdb48a', { roughness: .9, bumpScale: .012 }), 0, .014, 0); rm.receiveShadow = true; rm.userData.noCast = true;
+  B.forEach((sp, i) => { if (i === B.length - 1) return; const a = a0 + span * (i + .5) / (B.length - 1), r = RAD + .6; const t = tree(Math.sin(a) * r, Math.cos(a) * r, .8); if (t) t.userData.ronde = true; });
+} else {
   const inBand = (x, z) => { const r = Math.hypot(x, z); return r > 8.15 && r < 13.4; };
   const kept = (i, k) => i >= KEEP0[k] && i < KEEP1[k];
   scene.children.slice().forEach((o, i) => {
@@ -1637,7 +1689,7 @@ let hourOverride = null;
 applyHour(realHour());
 
 /* ---------- déplacement à la première personne ---------- */
-const pos = new THREE.Vector3(...(() => { const [x, z] = S2W(-UMAX + 2.5, 1); return [x, 1.45, z]; })());
+const pos = new THREE.Vector3(...(() => { const [x, z] = RONDE ? S2W(0, -4.5) : S2W(-UMAX + 2.5, 1); return [x, 1.45, z]; })());
 let yaw = G, pitch = -.06, tYaw = G, tPitch = -.06, target = null, bob = 0;
 let camYaw = G, camPitch = .66, camInit = false; const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), _cw = new THREE.Vector3(), _cl = new THREE.Vector3();
 const vel = new THREE.Vector3(), wish = new THREE.Vector3();
@@ -2184,6 +2236,7 @@ function updateTPS(dt, t, spd) {
   if (talking) want = Math.atan2(talking.grp.position.x - pos.x, talking.grp.position.z - pos.z);
   else if (spd > .2) want = Math.atan2(vel.x, vel.z);
   PVClay.walk(me, dt, t, spd, want);
+  if (meGlb && meGlb.w.parent === me.g) animMeGlb(dt, t, spd);
 }
 function loop() {
   requestAnimationFrame(loop);
@@ -2342,8 +2395,8 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
-function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), [bx, bz] = S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
   setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,

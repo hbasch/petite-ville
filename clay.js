@@ -437,6 +437,8 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
     return (mats[key] = PVClay.apply(m, amt, sss));
   }
   function mk(geo, mat, x, y, z, p) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); p.add(m); return m; }
+  /* (30/11) accessoires achetés (casquettes, écharpe, sacs) : marqués pour pouvoir les poser sur le joueur modelé (Meshy) */
+  function wk(geo, mat, x, y, z, p) { const m = mk(geo, mat, x, y, z, p); m.userData.wear = true; return m; }
   function rbox(w, h, d, r, sg) {
     sg = sg || 3; r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001);
     const g = new THREE.BoxGeometry(w, h, d, sg, sg, sg), p = g.attributes.position, v = new THREE.Vector3(), q = new THREE.Vector3();
@@ -538,9 +540,9 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
     if (lk.style === 'bob') { [-1, 1].forEach(sg => mk(G_('bob3', () => paint(lump(sph(.16, 14), .006), (x, y) => .8 + .2 * sstep(-.2, .1, y))), m, sg * .225, -.07, -.06, head).scale.set(.62, 1.2, 1.05)); mk(G_('bobb2', () => paint(sph(.2, 14), (x, y) => .82 + .18 * sstep(-.2, .1, y))), m, 0, -.04, -.17, head).scale.set(1.22, 1.05, .7); }
     if (lk.style === 'short') mk(G_('side', () => sph(.12, 10)), m, .2, .1, .03, head).scale.set(.55, .7, 1.1);
     if (lk.style === 'beret' || lk.style === 'flatcap') [-1, 1].forEach(sg => mk(G_('tuft2', () => paint(lump(sph(.075, 10), .006), (x, y) => .85 + .15 * sstep(-.05, .05, y))), m, sg * .262, -.01, -.05, head));
-    if (lk.style === 'beret') { const b = mk(G_('beret', () => lump(cyl(.26, .28, .08, 22), .004)), C(lk.hat), .03, .28, -.02, head); b.rotation.z = .22; mk(sph(.035, 8), C(lk.hat), .07, .34, -.02, head); }
-    if (lk.style === 'flatcap') { const fc = mk(G_('fcap2', () => paint(lump(sph(.3, 18), .004), (x, y) => .85 + .15 * sstep(-.05, .1, y))), C(lk.hat), 0, .2, -.03, head); fc.scale.set(1.05, .42, 1.1); const v = mk(G_('fvis2', () => paint(cyl(.17, .17, .028, 16), (x, y) => y < 0 ? .75 : 1)), C(shade(lk.hat, -.06)), 0, .17, .21, head); v.scale.set(1, 1, .55); v.rotation.x = .16; }
-    if (lk.style === 'cap') { mk(G_('capdome3', () => paint(new THREE.SphereGeometry(.315, 22, 10, 0, TAU, 0, Math.PI * .46), (x, y) => .82 + .18 * sstep(.04, .2, y))), C(lk.hat), 0, .11, 0, head); const v = mk(G_('visor2', () => paint(cyl(.2, .2, .03, 18), (x, y) => y < 0 ? .72 : 1)), C(shade(lk.hat, -.05)), 0, .145, .2, head); v.scale.set(1, 1, .7); v.rotation.x = .18; mk(sph(.03, 8), C(shade(lk.hat, .1)), 0, .425, 0, head); }
+    if (lk.style === 'beret') { const b = wk(G_('beret', () => lump(cyl(.26, .28, .08, 22), .004)), C(lk.hat), .03, .28, -.02, head); b.rotation.z = .22; wk(sph(.035, 8), C(lk.hat), .07, .34, -.02, head); }
+    if (lk.style === 'flatcap') { const fc = wk(G_('fcap2', () => paint(lump(sph(.3, 18), .004), (x, y) => .85 + .15 * sstep(-.05, .1, y))), C(lk.hat), 0, .2, -.03, head); fc.scale.set(1.05, .42, 1.1); const v = wk(G_('fvis2', () => paint(cyl(.17, .17, .028, 16), (x, y) => y < 0 ? .75 : 1)), C(shade(lk.hat, -.06)), 0, .17, .21, head); v.scale.set(1, 1, .55); v.rotation.x = .16; }
+    if (lk.style === 'cap') { wk(G_('capdome3', () => paint(new THREE.SphereGeometry(.315, 22, 10, 0, TAU, 0, Math.PI * .46), (x, y) => .82 + .18 * sstep(.04, .2, y))), C(lk.hat), 0, .11, 0, head); const v = wk(G_('visor2', () => paint(cyl(.2, .2, .03, 18), (x, y) => y < 0 ? .72 : 1)), C(shade(lk.hat, -.05)), 0, .145, .2, head); v.scale.set(1, 1, .7); v.rotation.x = .18; wk(sph(.03, 8), C(shade(lk.hat, .1)), 0, .425, 0, head); }
     if (lk.style === 'toque') {
       /* toque de boulanger : bandeau roulé et dessus bouffant fait de boules de pâte écrasées les unes contre les autres */
       const w = C('#fbf8f2');
@@ -667,8 +669,8 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
     }
     if (lk.stripes) for (let i = 0; i < 3; i++) { const y = .16 + i * .12, r = torsoR(y + .05) + .004; const s = mk(G_('stripe' + i, () => tube(Array.from({ length: 20 }, (_, k) => { const a = k / 20 * TAU; return [Math.sin(a) * r, 0, Math.cos(a) * r]; }), 32, 6, .019, true)), K(lk.stripes), 0, y + .05, 0, body); s.scale.z = .8; }
     if (lk.buttons) for (let i = 0; i < 3; i++) { const y = .12 + i * .12; mk(btnGeo(), K(lk.buttons), 0, y, front(y) + .004, body); }
-    if (lk.scarf) { const sc = mk(G_('scarf2', () => paint(lump(new THREE.TorusGeometry(.15, .065, 10, 20), .005), (x, y, z) => .85 + .15 * Math.abs(Math.sin(Math.atan2(y, x) * 5)))), K(lk.scarf), 0, .56, 0, body); sc.rotation.x = Math.PI / 2; const tail = mk(G_('scarfT', () => paint(rbox(.11, .28, .05, .024, 3), (x, y) => y < -.11 ? .82 : 1)), K(lk.scarf), .09, .4, .19, body); tail.rotation.z = .15; }
-    if (lk.backpack) { mk(G_('bp', () => paint(rbox(.34, .38, .17, .08, 3), (x, y, z) => z > .05 && y > .1 ? .85 : 1)), K(lk.backpack), 0, .3, -.24, body); [-1, 1].forEach(sg => mk(G_('bpS', () => rbox(.045, .38, .03, .014, 2)), K(shade(lk.backpack, -.15)), sg * .12, .32, .19, body)); }
+    if (lk.scarf) { const sc = wk(G_('scarf2', () => paint(lump(new THREE.TorusGeometry(.15, .065, 10, 20), .005), (x, y, z) => .85 + .15 * Math.abs(Math.sin(Math.atan2(y, x) * 5)))), K(lk.scarf), 0, .56, 0, body); sc.rotation.x = Math.PI / 2; const tail = wk(G_('scarfT', () => paint(rbox(.11, .28, .05, .024, 3), (x, y) => y < -.11 ? .82 : 1)), K(lk.scarf), .09, .4, .19, body); tail.rotation.z = .15; }
+    if (lk.backpack) { wk(G_('bp', () => paint(rbox(.34, .38, .17, .08, 3), (x, y, z) => z > .05 && y > .1 ? .85 : 1)), K(lk.backpack), 0, .3, -.24, body); [-1, 1].forEach(sg => wk(G_('bpS', () => rbox(.045, .38, .03, .014, 2)), K(shade(lk.backpack, -.15)), sg * .12, .32, .19, body)); }
     P.hands = [];
     const sl = dress ? 'puff' : lk.rolled ? 'rolled' : 'std', handY = sl === 'puff' ? -.355 : -.36;
     P.arms = [-1, 1].map(sg => {
@@ -708,9 +710,9 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
     hair(lk, head, hairM);
     if (lk.tote) {
       const t = new THREE.Group(); t.position.set(-.3, .08, -.1); t.rotation.z = .08; body.add(t);
-      mk(G_('tote', () => paint(rbox(.22, .24, .07, .03, 3), (x, y) => .85 + .15 * sstep(-.12, .05, y))), C(lk.tote), 0, 0, 0, t);
-      mk(G_('toteS', () => rbox(.03, .46, .02, .01, 1)), C(shade(lk.tote, -.1)), .06, .26, -.01, t).rotation.z = -.35;
-      const bq = mk(G_('bag', () => paint(cyl(.022, .022, .46, 8), (x, y) => Math.abs(Math.sin(y * 40)) < .25 ? .75 : 1)), C('#d9a05a'), -.03, .2, .01, t); bq.rotation.z = .3; bq.scale.set(1.15, 1, 1.15);
+      wk(G_('tote', () => paint(rbox(.22, .24, .07, .03, 3), (x, y) => .85 + .15 * sstep(-.12, .05, y))), C(lk.tote), 0, 0, 0, t);
+      wk(G_('toteS', () => rbox(.03, .46, .02, .01, 1)), C(shade(lk.tote, -.1)), .06, .26, -.01, t).rotation.z = -.35;
+      const bq = wk(G_('bag', () => paint(cyl(.022, .022, .46, 8), (x, y) => Math.abs(Math.sin(y * 40)) < .25 ? .75 : 1)), C('#d9a05a'), -.03, .2, .01, t); bq.rotation.z = .3; bq.scale.set(1.15, 1, 1.15);
     }
     if (lk.balloon) {
       const bl = new THREE.Group(); g.add(bl); P.balloon = bl;

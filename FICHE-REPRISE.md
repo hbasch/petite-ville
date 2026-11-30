@@ -119,6 +119,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 4 h : le joueur en 3D, essai de place ronde, fontaine et marché
+
+- **Le joueur (Meshy « Clay Hoodie Boy »)** : `assets/player.glb` (5 Mo → 116 Ko), `GLB_CHARS.player` dans town.js. Le personnage fait en code reste dessous, invisible, et continue d'être animé ; le modèle recopie jambes, bras et tête (`animMeGlb`). **Les accessoires achetés suivent** : marqués `wear` dans clay.js (`wk(…)`), ils sont repris du personnage en code et posés sur la tête et le buste du modèle (`meGlbAttach`, aussi après chaque achat). `?glb=0` : l'ancien personnage.
+- **Essai de place ronde** : `?place=ronde` (https://hbasch.github.io/petite-ville/?place=ronde). Les maisons restent sur leur cercle d'origine (316°), on entre par une ruelle, la place est pavée autour de la fontaine. Juste pour regarder l'ambiance : l'histoire, la carte et les pièces ne sont pas encore adaptées. Captures envoyées à l'utilisateur.
+- **Sons cozy** : fontaine en boucle (plus forte quand on s'en approche, `window.PVTownDist`) et murmure de marché en boucle, en plus de l'ambiance de place : 167 crédits. Les trois couches sont lues en tampons WebAudio (boucle sans trou). Tout est prêt dans le code.
+- **Toujours bloqué : les fichiers son.** Chrome a téléchargé `chatterville-sons-2.json` (2,5 Mo, les 13 sons, il remplace le premier) dans **Téléchargements**. À faire par l'utilisateur : le déplacer dans `Documents\Chatterville - reprise\sons\`. Ensuite : `python3 -I outils/sons/importe.py <fichier>` puis pousser.
+- **Jeu de données Hugging Face « Fable-Kawaii-3D-ThreeJS »** (3 822 dioramas kawaii en Three.js, licence MIT, données d'entraînement) : utile seulement comme réserve d'idées et de morceaux de code (eau, ciel de nuit, petits objets en code), pas comme pack d'objets prêts à l'emploi.
+- **Voix** : l'utilisateur a choisi d'attendre (valider le chapitre 2 et la distribution d'abord).
+
 ## 29/11, 19 h 15 : Tom en 3D, offre ElevenLabs payante, ambiance de place
 
 - **Tom (Meshy « Clay Chef Mascot »)** dans le jeu : sur la place (`GLB_CHARS.tom`, town.js) et **derrière le comptoir de la boulangerie** (scene.js, accoudé, il respire et hoche la tête en parlant). Le squelette automatique et la matière sont partagés (`window.PVGlb`). Fichier optimisé : 5,5 Mo → 112 Ko (`assets/tom.glb`). Mesures relevées sur un rendu de face et de profil (nez .755, menton .645, épaules .53, taille .41, entrejambe trouvé seul à .21). La boulangerie charge le modèle dès que la place est prête.
@@ -139,7 +148,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Le chapitre 2 refait, la boutique, la carte postale, la photo de Maya.
 - Rosa, la rose à la veste, les chats, les étiquettes, Maya et la photo, le chapitre 2.
 - Le nom du jeu reste-t-il Chatterville (la ville étant Édimbourg) ?
-- **La petite place cozy** (demandée le 29/11) : ma proposition = une place ronde fermée de tous côtés, deux fois plus petite, pavée partout (moins de pelouse), fontaine au centre, maisons d'Édimbourg plus hautes et plus étroites, deux arbres, terrasse du café, étal, ruelles qui partent vers la colline d'Arthur, le jardin et le pub. Autres pistes : garder la rue courbe en la raccourcissant, ou une ruelle à deux rangées.
+- **La petite place cozy** (demandée le 29/11 ; essai visible avec `?place=ronde` depuis le 30/11) : ma proposition = une place ronde fermée de tous côtés, deux fois plus petite, pavée partout (moins de pelouse), fontaine au centre, maisons d'Édimbourg plus hautes et plus étroites, deux arbres, terrasse du café, étal, ruelles qui partent vers la colline d'Arthur, le jardin et le pub. Autres pistes : garder la rue courbe en la raccourcissant, ou une ruelle à deux rangées.
 - **Les voix** : tout refaire (≈ 22 800 crédits) ou seulement les manquantes (≈ 14 100) ; valider les 8 nouvelles voix (`outils/voix/CASTING.md`) ; valider le chapitre 2 avant.
 - ElevenLabs : offre Starter prise le 29/11 (30 534 crédits par mois, 270 utilisés).
 - Acheter chatterville.com (registrar au choix : Cloudflare, Porkbun, OVH).
