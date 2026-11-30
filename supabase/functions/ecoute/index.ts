@@ -10,7 +10,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ORIGINS = ['https://hbasch.github.io', 'http://localhost', 'http://127.0.0.1', 'http://pv.test'];
+const ORIGINS = ['https://hbasch.github.io', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1', 'http://pv.test']; /* (30/11) chatterville.com prévu : à redéployer au moment du transfert */
 const MAX_BYTES = 600_000;
 const MAX_PER_DAY = 400;
 const MODEL = 'scribe_v2';

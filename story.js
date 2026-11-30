@@ -347,6 +347,8 @@
     wardrobe() { const s = st(); if (!s || !s.items) return []; s.wear = s.wear || {}; return SD().items.filter(it => !it.food && s.items[it.id]).map(it => ({ id: it.id, e: it.e, name: it.fr[0].toUpperCase() + it.fr.slice(1), on: s.wear[it.slot] === it.id })); },
     toggleWear(id) { const s = st(), it = SD().items.find(x => x.id === id); if (!s || !it) return; s.wear = s.wear || {}; if (s.wear[it.slot] === id) delete s.wear[it.slot]; else s.wear[it.slot] = id; A().save(); applyLook(true); },
     /* (29/11) l'argent et la carte postale */
+    /* (30/11) une histoire lue jusqu'au bout pour la première fois : une livre */
+    bonus(n) { if (!unlocked()) return false; addMoney(n || 1); return true; },
     coin() { if (!unlocked()) return false; addMoney(1); const l = SD().coin; A().line('me', l[0], l[1] + ' (+£1)'); return true; },
     wage() { if (!unlocked()) return false; addMoney(2); const l = SD().wage; A().line('tom', l[0], l[1] + ' (+£2)', S1().pitch.tom); return true; },
     wantsPhoto() { return cardStep() === 'photo'; },

@@ -269,7 +269,9 @@ document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, 
    Coupée avec localStorage pv_music = '0' (réglage dans « Progrès »). */
 const PVMUS = window.PVMUS = (() => {
   const on = () => { try { return localStorage.getItem('pv_music') !== '0'; } catch (e) { return true; } };
-  const TR = { town: { src: 'assets/musique/village.mp3', vol: .16 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .12 } };
+  /* (30/11) boucle sans trou : les morceaux Suno finissent par un fondu ; deux lecteurs par morceau, le second repart du début
+     quand le premier entre dans son fondu final (loopAt, mesuré : −4 s et −5 s), et le premier s'éteint tout seul */
+  const TR = { town: { src: 'assets/musique/village.mp3', vol: .16, loopAt: 179.6 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .12, loopAt: 172.7 } };
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
   /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
      plus forte quand on s'en approche. Lues en tampons WebAudio (boucle sans trou : on saute le silence du début du mp3). */
@@ -294,27 +296,43 @@ const PVMUS = window.PVMUS = (() => {
   const sfxOn = () => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } };
   let cur = null, ducked = false, ready = false;
   function node(k) {
-    const t = TR[k]; if (t.el) return t; if (!actx) return null;
-    t.el = new Audio(t.src); t.el.loop = true; t.el.preload = 'auto';
-    try { t.g = actx.createGain(); t.g.gain.value = 0; actx.createMediaElementSource(t.el).connect(t.g); t.g.connect(actx.destination); } catch (e) { t.g = null; }
+    const t = TR[k]; if (t.els) return t; if (!actx) return null;
+    try { t.g = actx.createGain(); t.g.gain.value = 0; t.g.connect(actx.destination); } catch (e) { t.g = null; }
+    t.cur = 0; t.els = [0, 1].map(i => {
+      const el = new Audio(t.src); el.preload = i ? 'none' : 'auto'; let g = null;
+      try { if (t.g) { g = actx.createGain(); actx.createMediaElementSource(el).connect(g); g.connect(t.g); } } catch (e) { g = null; }
+      el.addEventListener('timeupdate', () => { if (i === t.cur && el.currentTime >= t.loopAt) handoff(t); });
+      el.addEventListener('ended', () => { if (i === t.cur) handoff(t); });
+      return { el, g };
+    });
+    t.el = t.els[0].el;
     return t;
+  }
+  function handoff(t) {
+    const n = t.els[1 - t.cur]; t.cur = 1 - t.cur; t.el = n.el;
+    try { n.el.currentTime = 0; } catch (e) { /* */ }
+    if (n.g) { n.g.gain.cancelScheduledValues(actx.currentTime); n.g.gain.setValueAtTime(0, actx.currentTime); n.g.gain.linearRampToValueAtTime(1, actx.currentTime + .8); }
+    if (t.want) n.el.play().catch(() => {});
   }
   function apply() {
     if (!ready) return;
     Object.keys(TR).forEach(k => {
-      const t = node(k); if (!t) return; const want = on() && !document.hidden && k === cur && !ducked ? t.vol : 0;
-      if (t.g) t.g.gain.setTargetAtTime(want, actx.currentTime, want ? .6 : .35); else t.el.volume = want;
+      const t = node(k); if (!t) return; const want = on() && !document.hidden && k === cur && !ducked ? t.vol : 0; t.want = !!want;
+      if (t.g) t.g.gain.setTargetAtTime(want, actx.currentTime, want ? .6 : .35); else t.els.forEach(p => { p.el.volume = want; });
       if (want && t.el.paused) t.el.play().catch(() => {});
-      clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.el.pause(); }, 1600);
+      clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.els.forEach(p => p.el.pause()); }, 1600);
     });
     applyLay();
   }
   const want = () => document.body.classList.contains('dlg-open') ? 'talk' : 'town';
   function update() { cur = want(); apply(); }
-  document.addEventListener('pointerdown', () => { primeAudio(); if (!actx) return; ready = true; cur = want(); const t = node('talk'); if (t && t.el) t.el.play().then(() => { if (cur !== 'talk') t.el.pause(); }).catch(() => {}); apply(); }, { once: true });
+  document.addEventListener('pointerdown', () => { primeAudio(); if (!actx) return; ready = true; cur = want();
+    /* iPhone : chaque lecteur doit avoir joué une fois pendant un geste, sinon le relais de la boucle serait bloqué */
+    Object.keys(TR).forEach(k => { const t = node(k); if (t) t.els.forEach((p, i) => { if (k === cur && i === t.cur) return; const v = p.el.volume; p.el.muted = true; p.el.play().then(() => { p.el.pause(); p.el.muted = false; p.el.currentTime = 0; p.el.volume = v; }).catch(() => { p.el.muted = false; }); }); });
+    apply(); }, { once: true });
   new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', apply);
-  return { refresh: () => apply(), duck(d) { ducked = !!d; apply(); }, set(v) { try { localStorage.setItem('pv_music', v ? '1' : '0'); } catch (e) { /* */ } apply(); }, on };
+  return { _tr: TR, refresh: () => apply(), duck(d) { ducked = !!d; apply(); }, set(v) { try { localStorage.setItem('pv_music', v ? '1' : '0'); } catch (e) { /* */ } apply(); }, on };
 })();
 /* le détecteur de silence a besoin d'un AudioContext, lancé pendant l'appui (sinon l'iPhone le laisse en pause) */
 function primeAudio() {
@@ -811,12 +829,14 @@ function setPlaceUI() {
 }
 function enterBakery() {
   PVSFX('door');
+  /* (30/11) la première fois (hors du travail du chapitre 1) : où sont les histoires */
+  setTimeout(() => { const sw = L.story && !L.story.off && L.story.step === 'work'; if (!L.bookTip && !sw && place === 'bakery') { L.bookTip = 1; save(); toast(U.bookTip || '📖'); } }, 2600);
   place = 'bakery'; show(null); setPlaceUI();
   if (!bakeryBuilt && window.THREE) {
     bakeryBuilt = true;
     const H = { board: S.board, open: S.open, flour: S.flour, pal: (PV.PALS || {})[palette()],
       label: id => L.found.includes(id) ? W[id][T] : '?', found: id => L.found.includes(id),
-      pick: id => { if (tab !== 'town' || place !== 'bakery') return; if (id === 'baker') { if (!(window.PVStory && PVStory.bakerTalk && PVStory.bakerTalk())) openDlg(); } else if (OBJ_ON) showWord(id); },
+      pick: id => { if (tab !== 'town' || place !== 'bakery') return; if (id === 'book') { openStories(); return; } if (id === 'baker') { if (!(window.PVStory && PVStory.bakerTalk && PVStory.bakerTalk())) openDlg(); } else if (OBJ_ON) showWord(id); },
       busy: () => toast(U.busyJob || 'Pas maintenant : les clients attendent !'),
       bubble: () => !tasks.pay, active: () => place === 'bakery' && !document.hidden, exit: () => { if (place === 'bakery') exitBakery(); } };
     window.buildScene(H);
@@ -1388,12 +1408,15 @@ $('again').onclick = () => { $('win').classList.add('hidden'); tasks.order = tas
 $('explore').onclick = () => $('win').classList.add('hidden');
 
 /* ---------- histoires lues à voix haute ---------- */
-let reading = null, playing = false, playTok = 0, slow = false, curSent = 0;
+let reading = null, playing = false, playTok = 0, slow = false, curSent = 0, storiesFrom = null;
+function openStories() { storiesFrom = place; reading = null; showTab('stories'); renderStories(); }
 function stopStory() { playing = false; playTok++; try { speechSynthesis.cancel(); } catch (e) { /* none */ } }
 function renderStories() {
   const box = $('storiesIn'); box.innerHTML = '';
   if (reading) { renderReader(); return; }
-  box.append(el('h1', null, U.storiesTitle), el('p', 'lead', U.storiesSub));
+  /* (30/11) les histoires se lisent dans la boulangerie (le livre sur la table du fond) : un bouton pour y retourner */
+  if (storiesFrom) { const bk = el('button', 'btn sm'); bk.type = 'button'; bk.append(icon('back'), document.createTextNode(' ' + (U.backBakery || 'Retour à la boulangerie'))); bk.onclick = () => { stopStory(); reading = null; storiesFrom = null; showTab('town'); }; box.appendChild(bk); }
+  box.append(el('h1', null, U.storiesTitle), el('p', 'lead', U.storiesSub + (U.storiesWhy ? ' ' + U.storiesWhy : '')));
   const grid = el('div', 'stories');
   PV.STORIES[T].forEach(st => {
     const b = el('button', 'story'); b.type = 'button';
@@ -1453,7 +1476,7 @@ function speakFrom(i) {
   if (!reading) return;
   if (i >= reading.s.length) {
     playing = false; curSent = 0; updPlay(); highlightSent(-1);
-    if (!L.stories[reading.id]) { L.stories[reading.id] = 1; addXP(20, U.storyDone); }
+    if (!L.stories[reading.id]) { L.stories[reading.id] = 1; addXP(20, U.storyDone); if (window.PVStory && PVStory.bonus && PVStory.bonus(1)) toast('📖 ' + (U.storyPaid || 'Histoire lue jusqu’au bout : +£1')); }
     return;
   }
   curSent = i; highlightSent(i); const tok = ++playTok;
@@ -1633,6 +1656,7 @@ window.PVA = {
   freeStart() { if (!L.found.some(id => TOWN.has(id))) showIntro('town'); },
   reward(n) { addXP(n); },
   refreshMarkers: () => refreshMarkers(),
+  stories: () => openStories(),
   /* recommencer : l'histoire seule (les mots restent), ou tout (nouveau joueur) */
   restart(all) {
     if (all) { P = normalizeP({ ui: P.ui, t: P.t }); ['pv_help', 'pv_nomic', 'pv_micInfo'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* */ } }); }

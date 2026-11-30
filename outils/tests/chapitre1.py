@@ -67,7 +67,14 @@ def run(b):
     pg.click('#stCard .btn >> nth=1'); time.sleep(.5)  # « Plus tard » (le premier bouton ouvre le chapitre 2)
     pg.click('#bagBtn'); time.sleep(.6); pg.get_by_text('Aide et réglages').click(); time.sleep(.6);  # (29/11) l'aide est dans le sac
     pg.click('#restartStory'); time.sleep(.6); shot('13_restart')
-    pg.click('#stCard .btn >> nth=0'); time.sleep(9)
+    pg.click('#stCard .btn >> nth=0')
+    # (30/11) « recommencer » recharge la page : on attend la nouvelle page et PVT au lieu d'un délai fixe
+    for _ in range(90):
+        time.sleep(1)
+        try:
+            if pg.evaluate("document.readyState === 'complete' && typeof window.PVT === 'object' && !!window.PVA"): break
+        except Exception: pass
+    time.sleep(3)
     logs.append(f"après recommencer : carte de départ={pg.is_visible('#stCard')} histoire={pg.evaluate('PVT.story()')}")
     ctx.close()
 with sync_playwright() as p:

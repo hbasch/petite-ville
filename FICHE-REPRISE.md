@@ -119,6 +119,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 14 h : chat, cabine et vélo Meshy, gestes, musique sans coupure, histoires dans la boulangerie
+
+- **Chat, cabine, vélo Meshy** (`assets/cat.glb`, `phonebox.glb`, `bicycle.glb`, 86 à 246 Ko) : `glbProp(groupe, url)` cache l'objet en code (étiquette, collisions, toucher gardés) et pose le modèle à sa taille. Le chat a un petit squelette fait maison (`rigCat` : tête et queue) ; teintes : gris, sombre, roux. La cabine était sortie de l'anneau déroulé (r 8,05 → au milieu de la pelouse) : remise à côté de la poste (r 8,6).
+- **Gestes du joueur** : mains vivantes à l'arrêt (balancement, mains frottées ou derrière le dos de temps en temps), bras qui balancent plus en marchant ; « coucou » de la main en début de discussion et en saluant un passant ; accroupi pour caresser un chat (il se tourne vers lui).
+- **Musique sans coupure** : deux lecteurs par morceau ; le second repart du début quand le premier entre dans son fondu final (village : 179,6 s, discussions : 172,7 s). À ajuster si on change de morceau (`loopAt` dans app.js).
+- **Histoires** : un livre ouvert sur la table du fond de la boulangerie ouvre la page des histoires (bouton « Retour à la boulangerie ») ; la première lecture complète rapporte £1 dans l'histoire (et 20 XP) ; une astuce à la première visite. Trois histoires de plus (le train, le samedi de Rosa, les chats de la place) : 5 en tout.
+- **Passants** : ils contournent les habitants debout (une passante traversait Rosa, capture de l'utilisateur).
+- **Test du chapitre 1** : la fin (recommencer, la page se recharge) attend maintenant la nouvelle page ; tout passe. Chapitre 2 et interface passent aussi.
+- **ElevenLabs** : 445 crédits utilisés ce mois-ci sur 30 534 (remise à zéro vers le 30 décembre), pas de dépassement. Le détail : elevenlabs.io/app/usage (Developers → Analytics → Usage).
+- **Supabase** : guide donné à l'utilisateur pour le renommage (Authentication → URL Configuration). La fonction `ecoute` accepte déjà hbasch.github.io (le chemin ne compte pas) ; chatterville.com ajouté dans le code, à redéployer au moment du transfert.
+
 ## 30/11, 13 h : retours de l'utilisateur (train, porte de la mairie, vue à la 1re personne, bugs)
 
 - **Carte postale** : on ne pouvait pas la mettre dans la boîte aux lettres. Deux causes : l'étiquette des objets de mission était filtrée (seuls les lieux gardaient leur étiquette), et la pharmacie voisine passait devant. Corrigé : l'objet de la mission montre toujours son étiquette et passe avant le reste. Vérifié sans écran (carte postée).

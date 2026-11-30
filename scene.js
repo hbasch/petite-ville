@@ -332,6 +332,9 @@ CHR.forEach(([x,z,ry])=>{const chair=item('chair');chair.position.set(x,0,z);cha
 const cupI=item('cup');cupI.position.set(TBL[0][0]+.1,-.02,TBL[0][1]-.08);
 mk(cyl(.075,.075,.008,24),M('#ffffff',{roughness:.2}),0,.785,0,cupI);mk(cyl(.042,.034,.07,20),M('#ffffff',{roughness:.2}),0,.825,0,cupI);
 mk(cyl(.038,.038,.004,20),M('#7a4a22',{roughness:.2}),0,.858,0,cupI);mk(new THREE.TorusGeometry(.02,.006,8,16),M('#ffffff',{roughness:.2}),.05,.83,0,cupI);
+/* (30/11) le livre d'histoires, ouvert sur la table du fond : le toucher ouvre les histoires à lire */
+{const bk=item('book');bk.position.set(TBL[1][0]+.2,.765,TBL[1][1]+.12);bk.rotation.y=-.5;mk(new THREE.BoxGeometry(.3,.014,.21),M('#b8463a',{roughness:.6}),0,.007,0,bk);
+ [-1,1].forEach(sg=>{const pg=mk(new THREE.BoxGeometry(.135,.012,.19),M('#fbf3e1',{roughness:.8}),sg*.069,.02,0,bk);pg.rotation.z=-sg*.1;});mk(new THREE.BoxGeometry(.012,.02,.19),M('#8a3028'),0,.016,0,bk);}
 {const pl=item('croissant');pl.position.set(TBL[1][0]-.05,.765,TBL[1][1]-.06);mk(cyl(.11,.09,.014,24),M('#ffffff',{roughness:.32}),0,.007,0,pl);mk(crG,crM,0,.03,.02,pl).rotation.y=2.2}
 
 /* ---------- présentoir en caisse de bois sous la fenêtre de droite : deux corbeilles de petits pains ---------- */

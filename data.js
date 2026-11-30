@@ -148,6 +148,43 @@ PV.STORIES = {
    ['Then he laughs and points at the basket.', { fr: 'Puis il rit et montre le panier.', pl: 'Potem się śmieje i pokazuje koszyk.' }],
    ['The red umbrella is next to the baguettes!', { fr: 'Le parapluie rouge est à côté des baguettes !', pl: 'Czerwony parasol stoi obok bagietek!' }],
    ['"Thank you, Tom! Can I have a cup of tea, too?"', { fr: '« Merci, Tom ! Je peux aussi avoir une tasse de thé ? »', pl: '„Dziękuję, Tom! Czy mogę też prosić filiżankę herbaty?”' }]
+  ] },
+  /* (30/11) trois histoires de plus, liées à la ville : le train, Rosa, les chats (lues dans la boulangerie, sur le livre de la table) */
+  { id: 'train', icon: 'town', bg: '#7fb69a', title: 'The little train', tr: { fr: 'Le petit train', pl: 'Mały pociąg' }, min: 2, s: [
+   ['Every morning, a little green train comes to town.', { fr: 'Chaque matin, un petit train vert arrive en ville.', pl: 'Każdego ranka do miasta przyjeżdża mały zielony pociąg.' }],
+   ['It stops at the station for five minutes.', { fr: "Il s'arrête à la gare pendant cinq minutes.", pl: 'Zatrzymuje się na stacji na pięć minut.' }],
+   ['Some people get off with big bags.', { fr: 'Des gens descendent avec de gros sacs.', pl: 'Niektórzy ludzie wysiadają z dużymi torbami.' }],
+   ['Other people get on with a coffee in their hand.', { fr: "D'autres montent avec un café à la main.", pl: 'Inni wsiadają z kawą w ręce.' }],
+   ['"A ticket to the city centre, please," says a woman.', { fr: '« Un billet pour le centre-ville, s\'il vous plaît », dit une femme.', pl: '„Poproszę bilet do centrum” – mówi pewna kobieta.' }],
+   ['"Single or return?" asks the man at the window.', { fr: '« Aller simple ou aller-retour ? » demande l\'homme au guichet.', pl: '„W jedną stronę czy powrotny?” – pyta mężczyzna w okienku.' }],
+   ['"Return, please. I come back tonight."', { fr: '« Aller-retour, s\'il vous plaît. Je reviens ce soir. »', pl: '„Powrotny, proszę. Wracam wieczorem.”' }],
+   ['The driver rings the bell: ding, ding!', { fr: 'Le conducteur sonne la cloche : ding, ding !', pl: 'Maszynista dzwoni dzwonkiem: dzyń, dzyń!' }],
+   ['The train leaves slowly, then faster and faster.', { fr: 'Le train part lentement, puis de plus en plus vite.', pl: 'Pociąg rusza powoli, potem coraz szybciej.' }],
+   ['On the platform, a cat watches it go.', { fr: 'Sur le quai, un chat le regarde partir.', pl: 'Na peronie kot patrzy, jak odjeżdża.' }],
+  ] },
+  { id: 'flowers', icon: 'star', bg: '#e98aa0', title: "Rosa's busy Saturday", tr: { fr: 'Le samedi chargé de Rosa', pl: 'Pracowita sobota Rosy' }, min: 2, s: [
+   ['On Saturday, Rosa opens her flower shop at eight.', { fr: 'Le samedi, Rosa ouvre sa boutique de fleurs à huit heures.', pl: 'W sobotę Rosa otwiera kwiaciarnię o ósmej.' }],
+   ['She puts the roses and the tulips outside.', { fr: 'Elle met les roses et les tulipes dehors.', pl: 'Wystawia róże i tulipany na zewnątrz.' }],
+   ['A young man comes in. He looks nervous.', { fr: 'Un jeune homme entre. Il a l\'air nerveux.', pl: 'Wchodzi młody mężczyzna. Wygląda na zdenerwowanego.' }],
+   ['"I need flowers for my girlfriend," he says.', { fr: '« J\'ai besoin de fleurs pour ma copine », dit-il.', pl: '„Potrzebuję kwiatów dla mojej dziewczyny” – mówi.' }],
+   ['"What is her favourite colour?" asks Rosa.', { fr: '« Quelle est sa couleur préférée ? » demande Rosa.', pl: '„Jaki jest jej ulubiony kolor?” – pyta Rosa.' }],
+   ['"I don\'t know… yellow, maybe?"', { fr: '« Je ne sais pas… le jaune, peut-être ? »', pl: '„Nie wiem… może żółty?”' }],
+   ['Rosa smiles and makes a small yellow bouquet.', { fr: 'Rosa sourit et fait un petit bouquet jaune.', pl: 'Rosa się uśmiecha i robi mały żółty bukiet.' }],
+   ['"How much is it?" "Six pounds, please."', { fr: '« C\'est combien ? » « Six livres, s\'il vous plaît. »', pl: '„Ile to kosztuje?” „Sześć funtów, proszę.”' }],
+   ['In the evening, the young man comes back.', { fr: 'Le soir, le jeune homme revient.', pl: 'Wieczorem młody mężczyzna wraca.' }],
+   ['"She loves them! Thank you so much!"', { fr: '« Elle les adore ! Merci beaucoup ! »', pl: '„Uwielbia je! Bardzo dziękuję!”' }],
+  ] },
+  { id: 'cats', icon: 'moon', bg: '#8c8fb3', title: 'The cats of the square', tr: { fr: 'Les chats de la place', pl: 'Koty z placu' }, min: 2, s: [
+   ['Three cats live on the square.', { fr: 'Trois chats vivent sur la place.', pl: 'Na placu mieszkają trzy koty.' }],
+   ['The grey cat sleeps in front of the café.', { fr: 'Le chat gris dort devant le café.', pl: 'Szary kot śpi przed kawiarnią.' }],
+   ['The black cat likes the flower shop.', { fr: 'Le chat noir aime la boutique de fleurs.', pl: 'Czarny kot lubi kwiaciarnię.' }],
+   ['The ginger cat sits near the fountain all day.', { fr: 'Le chat roux reste assis près de la fontaine toute la journée.', pl: 'Rudy kot cały dzień siedzi przy fontannie.' }],
+   ['They don\'t have a home, but everybody knows them.', { fr: 'Ils n\'ont pas de maison, mais tout le monde les connaît.', pl: 'Nie mają domu, ale wszyscy je znają.' }],
+   ['Tom gives them a little milk in the morning.', { fr: 'Tom leur donne un peu de lait le matin.', pl: 'Tom rano daje im trochę mleka.' }],
+   ['Fiona sells cat food at the gift shop.', { fr: 'Fiona vend de la pâtée pour chat à la boutique de souvenirs.', pl: 'Fiona sprzedaje karmę dla kotów w sklepie z pamiątkami.' }],
+   ['"Would you like a cat?" she asks a visitor.', { fr: '« Vous voulez un chat ? » demande-t-elle à une visiteuse.', pl: '„Chciałaby pani kota?” – pyta pewną turystkę.' }],
+   ['"Yes! But which one?"', { fr: '« Oui ! Mais lequel ? »', pl: '„Tak! Ale którego?”' }],
+   ['The three cats look at her and say: "Meow!"', { fr: 'Les trois chats la regardent et disent : « Miaou ! »', pl: 'Trzy koty patrzą na nią i mówią: „Miau!”' }],
   ] }
  ],
  pl: [

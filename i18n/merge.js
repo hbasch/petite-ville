@@ -22,6 +22,16 @@
     en: { bagTitle: 'My things', bagMoney: 'Money', bagItems: 'Items', bagWear: 'Clothes and accessories', bagCat: 'My cat', bagNoCat: 'No cat yet: tap a cat on the square, then “Adopt”.', bagFed: 'has eaten today', bagHungry: 'is hungry', bagFood: 'tin(s) of cat food', bagEmpty: 'Nothing yet: missions will give you items.', bagHelp: '❓ Help and settings', musicLbl: 'Music', sfxLbl: 'Sounds', onTxt: 'on', offTxt: 'off', bagRose: 'Rosa’s rose (on your jacket)', bagPhoto: 'Maya’s photo', bagKey: 'The key to Arthur’s house', bagMail: 'Mum’s postcard', bagCard: 'Your photo for the postcard', bagTapWear: 'Tap a piece of clothing to put it on or take it off.' }
   };
   Object.keys(BAG).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], BAG[l]); });
+  /* (30/11) les histoires de la boulangerie */
+  const STO = {
+    fr: { backBakery: 'Retour à la boulangerie', storiesWhy: 'La première lecture complète d’une histoire rapporte une livre.', storyPaid: 'Histoire lue jusqu’au bout : +£1', bookTip: '📖 Un livre d’histoires t’attend sur la table du fond : touche-le pour lire.' },
+    en: { backBakery: 'Back to the bakery', storiesWhy: 'Reading a story to the end for the first time earns you a pound.', storyPaid: 'Story read to the end: +£1', bookTip: '📖 A storybook is waiting on the back table: tap it to read.' },
+    es: { backBakery: 'Volver a la panadería', storiesWhy: 'Leer una historia hasta el final por primera vez te da una libra.', storyPaid: 'Historia leída hasta el final: +£1', bookTip: '📖 Hay un libro de historias en la mesa del fondo: tócalo para leer.' },
+    pt: { backBakery: 'Voltar à padaria', storiesWhy: 'Ler uma história até o fim pela primeira vez dá uma libra.', storyPaid: 'História lida até o fim: +£1', bookTip: '📖 Há um livro de histórias na mesa do fundo: toque nele para ler.' },
+    it: { backBakery: 'Torna al forno', storiesWhy: 'Leggere una storia fino alla fine la prima volta ti fa guadagnare una sterlina.', storyPaid: 'Storia letta fino alla fine: +£1', bookTip: '📖 Sul tavolo in fondo c’è un libro di storie: toccalo per leggere.' },
+    de: { backBakery: 'Zurück zur Bäckerei', storiesWhy: 'Eine Geschichte zum ersten Mal ganz zu lesen bringt ein Pfund.', storyPaid: 'Geschichte zu Ende gelesen: +£1', bookTip: '📖 Auf dem hinteren Tisch liegt ein Geschichtenbuch: tippe darauf, um zu lesen.' },
+    pl: { backBakery: 'Wróć do piekarni', storiesWhy: 'Pierwsze przeczytanie historii do końca daje funta.', storyPaid: 'Historia przeczytana do końca: +£1', bookTip: '📖 Na stoliku w głębi czeka książka z historiami: dotknij jej, żeby czytać.' } };
+  Object.keys(STO).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], STO[l]); });
   /* (30/11) réglage de la vue */
   const CAM = { fr: ['Vue', '1re personne', '3e personne'], en: ['View', 'first person', 'third person'], es: ['Vista', 'primera persona', 'tercera persona'], pt: ['Vista', 'primeira pessoa', 'terceira pessoa'],
     it: ['Visuale', 'prima persona', 'terza persona'], de: ['Ansicht', 'Ich-Perspektive', 'Verfolgerkamera'], pl: ['Widok', 'pierwsza osoba', 'trzecia osoba'] };
