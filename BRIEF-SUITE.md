@@ -12,7 +12,7 @@ Pour démarrer : `/chatterville-reprise`, ou coller : « Reprends Chatterville :
 
 ## Les retours du 30/11 au soir, à traiter (par chantier, un par conversation)
 
-### Chantier 1 : chapitre 1 au propre (bugs et textes) — à faire en premier
+### Chantier 1 : chapitre 1 au propre (bugs et textes) — **fait le 1er/12, à valider** (voir la fiche)
 
 **Bugs**
 1. **Cabine téléphonique** : l'étiquette de mission n'est pas orange, on voit juste « 👆 phone box ». La remplacer par une **grande affiche simple et orange** au-dessus de la cabine, toujours visible pendant l'étape `phone`, qui ne dépende pas de l'étiquette de proximité (`updWordTag`, `questIds`, `TAG_KEEP` dans town.js). Et **le personnage entre dans la cabine pour téléphoner** : il marche jusqu'à la porte, la porte s'ouvre, il se place dedans, combiné à l'oreille, puis ressort.

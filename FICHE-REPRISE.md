@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 29 novembre 2026, 19 h 30)
+# Chatterville : fiche de reprise (à jour au 1er décembre 2026, 1 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -119,6 +119,25 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 1er/12, 1 h : chantier 1 du brief fait (chapitre 1 au propre) — **à valider dans le jeu**
+
+En ligne : commits `e64380b` (cabine) puis `6c7f00b` (le reste). Les 4 tests sans écran passent (`chapitre1.py`, `chapitre2.py`, `interface.py`, `a_cote.py`).
+- **Cabine** : grande affiche orange « 📞 Téléphone ici » au-dessus de la cabine pendant l'étape `phone`, visible de loin, sous le carnet (`setSign`/`updSign` dans town.js, appelée par `refreshMarkers` dans app.js). La toucher : on y va, puis la scène se lance. **On entre dans la cabine** : marche jusqu'à la porte, la porte s'ouvre (découpée dans le modèle Meshy par `splitDoor`), on entre, on se retourne, main droite à l'oreille avec un combiné noir (geste `phone`), caméra cadrée de face par la porte ; après l'appel on ressort et la porte se referme (`boothGo`/`boothOut`/`updBooth`).
+- **Pemberton** : le chat du café (à 0,5 m de lui) est déplacé à 1,9 m (`spreadCats`), et un habitant tout près du doigt passe avant un chat. Il **reste devant le café** (fin du chapitre 1, chapitre 2) avec une réplique selon le moment (`after.pemberton`, `pem2`, `pemDone`). Maya dit « in front of the café ».
+- **Photo de Maya** : image fixe `assets/photo-maya.jpg` (scène posée devant le café, rendue sans l'horizon arrondi ; outil `outils/tests/harnais/photo-maya.py`), préchargée, affichée tout de suite.
+- **Voix coupées** : une discussion qui se termine attend que la voix ait fini (`whenQuiet`, au moins 3,2 s, au plus 12 s) ; avant, la fermeture coupait la dernière phrase (« … for you », le policier qui parle de Maya). Le harnais simule la voix du navigateur (sans écran, la vraie ne finit jamais).
+- **Béret** : posé au moment où l'on paie Fiona (`payHook`), avant « It looks lovely on you! ».
+- « **Let's wait for a customer.** » (dialogues `shop` et `tomLater`).
+- **Boulangerie, première entrée** : « La boulangerie ouvre ses portes… » avec un croissant qui sautille (CSS, il bouge même pendant la construction), le voile se lève après les premières images (`veil(fn, msg)`), traduit dans les 7 langues (`bakeryOpening`).
+- **Mode photo** : grosse croix « ✕ Retour ».
+- **Carte postale** : après l'appel, une légende donne les 3 étapes (photo, poste, phrases) ; le bouton 📷 Photo clignote en orange tant qu'il faut une photo ; à la poste sans photo, Mrs Brodie le dit. L'écran du choix des phrases marche (vérifié par `a_cote.py` et une capture).
+- **Textes** (nouvelles répliques anglaises **à valider avant les voix**) :
+  - « ton grand-père » / « your grandfather » à côté d'Arthur partout (chapitres 1 et 2), « Have you got my grandfather's key? ».
+  - **Tom** (première rencontre) : « Your suitcase? Oh no! Wait… Are you Arthur's grandchild? Your grandfather told me about you! » → « You knew my grandfather? » → « Yes! He was my best friend. He came here every morning, for a croissant and a chat. » → « Every morning? » → « Every morning! But last spring, he was worried. He never told me why. » → « That's strange… » (après le test de niveau, on reprend à « Wait… »). Chapitre 2 : « But you work here now » remplacé par « every morning, he put the exact money for his croissant here. How much is a croissant? ».
+  - **Brosse à dents** : Tom « buy a toothbrush: you have nothing now! » ; Mr Okafor « Your toothbrush was in your suitcase? Oh dear. Here you are. » (registre confirmé : « News travels fast here »).
+  - **Mystère** : PC Jones « Funny… Yesterday, a man asked me about your grandfather's house. » → « A man? Who? » → « I don't know. He didn't say his name. » (c'est Mr Crane, sans le nommer) ; Tom et l'inquiétude d'Arthur au printemps (le faux est daté du 14 mars, quand Arthur était à l'hôpital).
+  - **Fin du chapitre 1** : deux légendes de plus pour comprendre (Pemberton au café → le ciré jaune a entendu → il voulait les clés : « Pourquoi ? Et pour qui ? »), carte de fin avec ces questions.
+
 ## 30/11, 21 h 15 : fin de séance — **brief pour la suite dans `BRIEF-SUITE.md`**
 
 - L'utilisateur a joué le chapitre 1 et 2 et a donné une longue liste de retours (cabine, Pemberton, photo de Maya, voix coupées, béret, écran de chargement de la boulangerie, textes de Tom, Arthur « ton grand-père », transition nuit entre les chapitres, chapitre 2 renouvelé, chien perdu, teaser du chapitre 3, tous les personnages en Meshy, scénario plus mystérieux). **Tout est classé en chantiers dans `BRIEF-SUITE.md` : commencer par le chantier 1 (chapitre 1 au propre).**
@@ -234,6 +253,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Place plus cozy** : angle proposé, en attente (voir « À trancher »).
 
 ## À trancher ou à valider par l'utilisateur
+- **Chantier 1 (1er/12)** : jouer le chapitre 1 et valider la cabine (affiche, entrée, porte), Pemberton, la photo de Maya, les voix, le béret, l'entrée dans la boulangerie, la croix Retour, la carte postale, et **les nouvelles répliques anglaises** (liste dans la section du 1er/12).
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
 - Le jeu espagnol : choisir la piste (A, B, C ou A + B) et Mexique d'abord ? Le jeu français : Provence ou Montmartre ?
@@ -249,7 +269,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. **Prochaines séances : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; brancher les vrais bruitages dès que l'utilisateur a déposé les fichiers dans `sons\`.** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
+Voir `CHANTIERS.md`. **Prochaine séance : le chantier 2 du brief (passage au chapitre 2 et chapitre 2 renouvelé), une fois le chantier 1 validé.** Avant le brief : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; brancher les vrais bruitages dès que l'utilisateur a déposé les fichiers dans `sons\`.** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 
@@ -268,6 +288,12 @@ Voir `CHANTIERS.md`. **Prochaines séances : les intérieurs de la boutique de s
 - `PVA` (app.js) n'existe qu'à la fin du script : ce que `story.js` fait au démarrage via `A()` doit attendre (par exemple dans le `.then` qui construit la ville).
 - En test, ne cliquer `#onbGo` que s'il est visible : le cliquer en douce recrée un profil et efface l'état injecté.
 - Clés de `PVDBG` : les noms `people` et `bld` sont déjà pris plus loin dans l'objet (la dernière clé gagne) : utiliser `ppl`, `bpos`.
+
+- La cabine : on ne peut pas ouvrir une porte d'un modèle Meshy d'une seule pièce, mais on peut **découper** ses triangles (face avant, entre les montants) en un morceau qui pivote ; mettre la matière en double face pour voir l'intérieur.
+- Une prise de vue en direct pour une photo dans le jeu passe par l'horizon arrondi et l'ajourage réglés pour la caméra du jeu : couper `bendK`, `cutOn`, `clipOn` le temps du rendu, ou mieux, préparer une image fixe.
+- Fermer une discussion coupe la voix (`shush`) : attendre la fin de la voix (`whenQuiet`) avant de fermer tout seul.
+- Un bouton qui s'anime (CSS) n'est jamais « stable » pour Playwright : le toucher avec `element.click()` dans `evaluate`.
+- Le dépôt doit être ajouté à la session pour pousser (`add_repo` avec l'accès « push »).
 
 ## Façon de travailler
 

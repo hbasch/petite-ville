@@ -22,7 +22,7 @@ Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mett
 ## Brief du 30/11 au soir (détail dans `BRIEF-SUITE.md`)
 | Ordre | Chantier | Contenu |
 |---|---|---|
-| 1 | Chapitre 1 au propre | Affiche orange de la cabine + entrer dans la cabine ; Pemberton (menu du chat, disparition, « in front of the café ») ; photo de Maya ; voix coupées ; béret ; « Let's wait for a customer » ; écran de chargement boulangerie ; croix du mode photo ; carte postale ; textes (Arthur « ton grand-père », Tom et son amitié avec Arthur, brosse à dents, plus de mystère) |
+| 1 | Chapitre 1 au propre | **Fait le 1er/12, à valider dans le jeu** (détail dans la fiche) : cabine (affiche orange, on entre, porte qui s'ouvre, combiné), Pemberton (chat écarté, il reste devant le café, « in front of the café »), photo de Maya fixe, voix plus coupées, béret, « Let's wait for a customer », écran d'entrée de la boulangerie, croix Retour, carte postale expliquée, textes (ton grand-père, Tom ami d'Arthur, brosse à dents, fin plus lente, mystère : l'homme qui posait des questions sur la maison). Nouvelles répliques anglaises à valider avant les voix |
 | 2 | Chapitre 2 renouvelé | Fondu et nuit entre les chapitres, réveil devant la maison ; nouveaux clients ; explication de la poste ; dame qui a perdu son chien (affiches) ; teaser du chapitre 3 |
 | 3 | Personnages Meshy | Pemberton, Jones, Brodie, Fiona, Sam, voleur, Rosie, clients (prompts prêts pour la plupart) |
 
