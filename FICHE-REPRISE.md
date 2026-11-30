@@ -119,6 +119,13 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 20 h 30 : cabine débloquée, étal de la boutique, décor arrangé
+
+- **Chapitre 1 débloqué** : l'étiquette orange de la cabine avait disparu. Cause : le grand regroupement du décor (`bigBake`) emportait les morceaux en code de la cabine avant l'arrivée du modèle Meshy ; la boîte mesurée était vide, d'où pas d'étiquette et des proportions bizarres. `glbProp` mesure et cache maintenant les morceaux tout de suite (vaut pour la cabine, le vélo et le train).
+- **Étal devant la boutique de souvenirs** : table sous un auvent bleu et blanc avec les vrais objets (écharpe écossaise, casquette plate, casquette bleue, béret, tote bag, sac à dos, boîtes de pâtée). Toucher un objet le demande à Fiona (ou le met / l'enlève s'il est déjà à toi) ; avant que la boutique soit ouverte dans l'histoire, Fiona dit sa phrase d'accueil (`story.js` : `shopItem`, ids `gift:…`).
+- **Décor** : vélo sorti du pot de fleurs (devant la boulangerie) ; banc du bout de rue sorti du chemin ; les dossiers des bancs ont des montants ; buissons fleuris plus jolis (trois boules de feuillage, petites fleurs à cinq pétales) ; porte de mairie avancée devant la corniche, son bloc rouge peint de la couleur de la façade.
+- **Rose** remontée sur la veste ; **cheveux de la passante rose** châtain foncé au lieu de noir.
+
 ## 30/11, 19 h : carte peinte, porte Meshy, Okafor et Leo, passants variés, essai à 2 joueurs réussi
 
 - **Carte peinte** (Gemini, d'après la vue de dessus) dans le jeu : `assets/carte/plan.jpg` (1200 × 500, 146 Ko ; original 2400 dans `outils/carte/plan_peint_2400.jpg`) ; seuls les personnages sont posés dessus (toi en flèche orange, ton chat, les habitants ; noms écrits seulement pour ceux d'une mission, points trop proches écartés).

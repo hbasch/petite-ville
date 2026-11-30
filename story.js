@@ -271,6 +271,15 @@
     };
     A().openStory('fiona', S1().who.fiona, prep(fillV(SD().buy)), S1().pitch.fiona);
   }
+  function shopItem(key) {
+    const s = st(), D = SD(), it = D.items.find(x => x.id === key); if (!it) return;
+    if (!unlocked()) { A().line('fiona', SD().fiona[0], SD().fiona[1], S1().pitch.fiona); return; }
+    s.items = s.items || {}; s.wear = s.wear || {};
+    const own = !it.food && s.items[it.id];
+    if (own) { if (s.wear[it.slot] === it.id) { delete s.wear[it.slot]; A().line('me', D.offLine[0], D.shop.removed); } else { s.wear[it.slot] = it.id; A().line('me', D.wearLine[0], D.shop.on); } A().save(); applyLook(true); return; }
+    if (money() < it.price) { caption(D.noMoney.replace('{p}', it.price).replace('{c}', money())); return; }
+    buy(it);
+  }
   /* la carte postale : où en est-on ? */
   function cardStep() {
     const s = st(); if (!s || s.off || !s.has || !s.has.call) return null;
@@ -380,6 +389,8 @@
     /* toucher l'étiquette d'un objet : la cabine rouge */
     bakerTalk() { return bakerTalk(); },
     obj(id) {
+      /* (30/11) l'étal devant la boutique de souvenirs : toucher un objet le demande à Fiona (ou le met / l'enlève s'il est déjà à toi) */
+      if (id && id.startsWith('gift:')) { if (busy) return true; shopItem(id.slice(5)); return true; }
       const s = st(); if (!s || s.off || busy) return false;
       if (id === 'bookshop' && unlocked()) { shop(); return true; }
       if (id === 'post' && cardStep()) return postOffice();

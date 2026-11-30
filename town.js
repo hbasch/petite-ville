@@ -15,7 +15,7 @@ function putDoor(dg) {
   const o = dg.userData.doorSpot, g = dg.parent; if (!o || !g || dg.userData.doorDone) return; dg.userData.doorDone = true;
   const s = o.h / (doorBox.max.y - doorBox.min.y), dep = doorBox.max.z - doorBox.min.z, w = doorTpl.clone(true);
   w.scale.set(s * (o.sx || 1), s, s);
-  w.position.set(o.x - (doorBox.min.x + doorBox.max.x) / 2 * s * (o.sx || 1), o.y0 - doorBox.min.y * s, o.z0 + .15 - (doorBox.max.z - dep * .23) * s);
+  w.position.set(o.x - (doorBox.min.x + doorBox.max.x) / 2 * s * (o.sx || 1), o.y0 - doorBox.min.y * s, o.z0 + .3 - (doorBox.max.z - dep * .23) * s); /* (30/11) devant la corniche de la façade, qui barrait l'imposte */
   dg.visible = false; w.userData.isDoor = true; g.add(w); w.updateMatrixWorld(true);
 }
 /* le décor peut être copié ou regroupé après sa construction : on marque la place de la porte, et on cherche les marques dans la scène au chargement */
@@ -26,6 +26,9 @@ function glbDoor(g, dg, o) {
   if (doorAsked) return; doorAsked = true;
   new THREE.GLTFLoader().load('assets/door.glb?v=1', gl => {
     doorTpl = gl.scene; doorTpl.updateMatrixWorld(true); doorBox = new THREE.Box3().setFromObject(doorTpl);
+    const wallC = (spots0 => { for (const n of spots0) if (n.userData.doorSpot.wall) return n.userData.doorSpot.wall; return null; })((() => { const a = []; scene.traverse(n => { if (n.userData && n.userData.doorSpot) a.push(n); }); return a; })());
+    /* le bloc de mur rouge du modèle prend la couleur de la façade : ses bords ne se voient plus */
+    if (wallC) { const c = new THREE.Color(wallC), hsl = {}; c.getHSL(hsl); doorTpl.traverse(x => { if (x.isMesh && x.material.map) recolorMap(x.material, { from: [-1, -1], red: true, hue: hsl.h * 360, sat: hsl.s, light: hsl.l, skin: 1 }); }); }
     doorTpl.traverse(x => { if (x.isMesh) { x.castShadow = false; x.receiveShadow = false; if (typeof propMat === 'function') propMat(x.material); x.material.color.setScalar(1.3); x.material.envMapIntensity = 1; } }); /* plus clair : sous la corniche, la porte paraissait presque noire */
     const spots = []; scene.traverse(n => { if (n.userData && n.userData.doorSpot) spots.push(n); });
     spots.forEach(n => { try { putDoor(n); } catch (e) { console.warn('porte', e); } });
@@ -453,7 +456,7 @@ function building(sp, ang, rad) {
     });
     mk(rbox(.04, 2.2, .14, .01, 1), C('#1d3342'), 0, 1.16, z0 + .11, hg);
     /* (30/11) la porte Meshy commune, en plus grand et un peu élargie pour la mairie */
-    glbDoor(g, hg, { x: 0, y0: .28, z0, h: 3.0, sx: 1.25 });
+    glbDoor(g, hg, { x: 0, y0: .28, z0, h: 3.0, sx: 1.25, wall: sp.color });
     mk(rbox(3.2, .12, .5, .04, 2), C(shade(PAL.ground, -.06)), 0, .22, z0 + .32, g);
     [-1, 1].forEach(sg => windowAt(g, sg * sp.w * .36, 1.25, d / 2, sp, true));
     mk(rbox(3.4, .2, .7, .08, 2), C(shade(PAL.ground, -.12)), 0, .1, d / 2 + .3, g);
@@ -716,7 +719,7 @@ const woodM = C('#b5794a'), iron = C('#3a3a48', { metalness: .25 });
   const a = G + [1.2, -1.2, 2.4, -2.4][i], b = item('bench'); b.position.set(Math.sin(a) * 4.1, 0, Math.cos(a) * 4.1); b.rotation.y = a + Math.PI; blob(0, 0, 1.1, b, .068);
   mk(rbox(1.8, .16, .62, .07, 2), woodM, 0, .5, 0, b);
   const bk = mk(rbox(1.8, .5, .14, .07, 2), woodM, 0, .9, .3, b); bk.rotation.x = -.18;
-  [-.75, .75].forEach(x => mk(rbox(.12, .5, .55, .05, 2), iron, x, .25, 0, b));
+  [-.75, .75].forEach(x => { mk(rbox(.12, .5, .55, .05, 2), iron, x, .25, 0, b); const p = mk(rbox(.1, .62, .1, .04, 2), iron, x, .78, .25, b); p.rotation.x = -.18; }); /* (30/11) montants : le dossier flottait */
   colliders.push({ x: b.position.x, z: b.position.z, r: .95 });
 });
 function lamp(x, z, light) {
@@ -761,7 +764,7 @@ const KEEP1 = { ch: scene.children.length, bl: sblobs.length, co: colliders.leng
 
 /* vélo près de la boulangerie */
 {
-  const ba = bld.bakery.ang + .19, bike = item('bicycle'); glbProp(bike, 'assets/bicycle.glb?v=1'); /* (30/11) modèle Meshy */ bike.position.set(Math.sin(ba) * 9.45, 0, Math.cos(ba) * 9.45); /* contre le mur : on ne se coince plus entre le vélo et le réverbère */ bike.rotation.y = ba; /* (30/11) de profil, le long du mur : on le voit en entier */
+  const ba = bld.bakery.ang + .06, bike = item('bicycle'); /* (30/11) déplacé : il était dans le pot de fleurs */ glbProp(bike, 'assets/bicycle.glb?v=1'); /* (30/11) modèle Meshy */ bike.position.set(Math.sin(ba) * 9.45, 0, Math.cos(ba) * 9.45); /* contre le mur : on ne se coince plus entre le vélo et le réverbère */ bike.rotation.y = ba; /* (30/11) de profil, le long du mur : on le voit en entier */
   const red = C(PAL.accent), tyre = C('#2a2a30');
   [-.55, .55].forEach(x => { mk(new THREE.TorusGeometry(.33, .05, 8, 24), tyre, x, .38, 0, bike); mk(sph(.06, 8), red, x, .38, 0, bike); });
   const bar = (x1, y1, x2, y2) => { const m = mk(cyl(.035, .035, Math.hypot(x2 - x1, y2 - y1), 8), red, (x1 + x2) / 2, (y1 + y2) / 2, 0, bike); m.rotation.z = Math.atan2(x1 - x2, y2 - y1); };
@@ -1055,6 +1058,24 @@ const STORY_ACTORS = {
   brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf('post') + .06, 8.5],
   fiona: [{ skin: SK[0], hair: '#e0b25a', style: 'short', lashes: true, shirt: '#b8322f', outfit: 'dress', pants: '#2a3a2a', shoes: '#3a2a22' }, angOf('bookshop') + .06, 8.5]
 };
+/* (30/11) un étal devant la boutique de souvenirs : les vrais objets en vente, posés sur une table sous un petit auvent ;
+   toucher un objet le demande à Fiona (story.js, obj → shopItem) */
+{ const a = angOf('bookshop') - .085, [x, z] = spotAt(a, 9.25), st = new THREE.Group(); scene.add(st); st.position.set(x, 0, z); st.rotation.y = a + Math.PI;
+  const wood = C('#b98a5a', { roughness: .8 }), dark = C('#7a5a3e'), HIT = new THREE.MeshBasicMaterial({ visible: false });
+  mk(rbox(2.3, .1, .78, .04, 2), wood, 0, .82, 0, st); mk(rbox(2.3, .5, .05, .02, 1), C('#2f5f9a'), 0, .6, .38, st);
+  [[-1.05, -.32], [1.05, -.32], [-1.05, .32], [1.05, .32]].forEach(([lx, lz]) => mk(rbox(.08, .8, .08, .03, 1), dark, lx, .4, lz, st));
+  [-1.05, 1.05].forEach(lx => mk(rbox(.06, 1.25, .06, .02, 1), dark, lx, 1.45, -.36, st));
+  for (let k = 0; k < 8; k++) mk(rbox(2.4 / 8 + .01, .05, .9, .02, 1), C(k % 2 ? '#fff8ee' : '#2f6fb3'), -1.2 + 2.4 * (k + .5) / 8, 2.08, -.02, st).rotation.x = .28;
+  const put = (key, dx, build) => { const g = item('gift:' + key, st); g.position.set(dx, .87, .05); g.scale.setScalar(1.2); build(g); const h = mk(G_('ghit', () => new THREE.SphereGeometry(.2, 8, 6)), HIT, 0, .1, 0, g); h.userData.noCast = true; };
+  put('scarf', -.92, g => { mk(rbox(.34, .07, .24, .03, 1), C('#b8322f'), 0, .035, 0, g); [-.08, .06].forEach(o => mk(rbox(.35, .075, .025, .01, 1), C('#2a3a5a'), 0, .036, o, g)); mk(rbox(.35, .076, .015, .005, 1), C('#f2d27c'), 0, .037, -.01, g); });
+  put('flatcap', -.6, g => { mk(sph(.13, 14), C('#7a6248'), 0, .04, -.01, g).scale.set(1, .32, 1.05); mk(rbox(.18, .02, .1, .01, 1), C('#6a5238'), 0, .02, .12, g); });
+  put('cap', -.3, g => { mk(sph(.12, 14), C('#2f5f9a'), 0, 0, 0, g).scale.set(1, .75, 1); mk(cyl(.11, .11, .015, 16), C('#2a5288'), 0, .01, .12, g).scale.set(1, 1, .6); mk(sph(.018, 8), C('#2a5288'), 0, .09, 0, g); });
+  put('beret', 0, g => { mk(sph(.14, 14), C('#c8322f'), 0, .04, 0, g).scale.set(1, .3, 1); mk(cyl(.012, .012, .04, 6), C('#a8282a'), 0, .09, 0, g); });
+  put('tote', .3, g => { mk(rbox(.22, .26, .06, .02, 1), C('#e98aa0'), 0, .13, 0, g); const hd = mk(new THREE.TorusGeometry(.06, .012, 6, 14, Math.PI), C('#d0708a'), 0, .26, 0, g); });
+  put('backpack', .62, g => { mk(rbox(.24, .3, .15, .06, 2), C('#2f8f5f'), 0, .15, 0, g); mk(rbox(.17, .12, .05, .03, 1), C('#2a7a52'), 0, .1, .09, g); mk(rbox(.04, .22, .02, .01, 1), C('#24704a'), -.07, .17, -.085, g); });
+  put('catfood', .92, g => { [[-.05, 0], [.05, 0], [0, .09]].forEach(([tx, ty]) => { mk(cyl(.045, .045, .08, 14), C('#c9ccd6', { metalness: .4, roughness: .35 }), tx, .04 + ty, 0, g); mk(cyl(.046, .046, .04, 14), C('#e8423a'), tx, .04 + ty, 0, g); }); });
+  colliders.push({ x: x + Math.cos(a) * .7, z: z - Math.sin(a) * .7, r: .6 }, { x: x - Math.cos(a) * .7, z: z + Math.sin(a) * .7, r: .6 }); sblob(x, z, 1.4, .5, a);
+}
 Object.keys(STORY_ACTORS).forEach(id => { const [lk, a, r] = STORY_ACTORS[id], [x, z] = spotAt(a, r); const o = person(id, lk, 'idle', x, z, a + Math.PI); o.story = true; o.home = [x, z, a + Math.PI]; o.grp.visible = id === 'brodie' || id === 'fiona'; });
 /* déplacement scénarisé (le voleur qui court, Tom qui arrive) : une liste de points, puis un rappel */
 function goStep(o, P, dt) {
@@ -1349,12 +1370,15 @@ const netApi = { add: netAdd, move: netMove, say: netSay, gest: netGest, del: ne
 const propMat = mt => { mt.metalness = 0; mt.roughness = .6; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; PVClay.apply(mt, .01, [.2, .1, .05]); if (ACCAM) PVClay.bendify(mt); };
 function glbProp(group, url, opt) {
   opt = opt || {}; if (!group || !THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return;
+  /* (30/11) la boîte de l'objet en code est mesurée tout de suite, et ses morceaux sont cachés tout de suite : sinon le grand
+     regroupement du décor (bigBake) les emportait avant l'arrivée du modèle (cabine aux proportions bizarres, étiquette disparue) */
+  group.updateMatrixWorld(true);
+  const inv = group.matrixWorld.clone().invert(), tb = new THREE.Box3(), old = [], hid = [];
+  group.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.visible !== false) { o.geometry.computeBoundingBox(); tb.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld))); } });
+  group.children.forEach(ch => old.push(ch));
+  group.traverse(o => { if (o.isMesh && o.visible) { o.visible = false; hid.push(o); } });
   new THREE.GLTFLoader().load(url, gl => {
     try {
-      group.updateMatrixWorld(true);
-      const inv = group.matrixWorld.clone().invert(), tb = new THREE.Box3(), old = [];
-      group.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.visible !== false) { o.geometry.computeBoundingBox(); tb.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld))); } });
-      group.children.forEach(ch => old.push(ch));
       const m = gl.scene, w = new THREE.Group(), r0 = new THREE.Group(); r0.add(m); w.add(r0);
       let mb = new THREE.Box3().setFromObject(m); const ms = mb.getSize(new THREE.Vector3()), ts = tb.getSize(new THREE.Vector3());
       r0.rotation.y = opt.rot != null ? opt.rot : ((ts.x > ts.z) !== (ms.x > ms.z) ? Math.PI / 2 : 0);
@@ -1366,8 +1390,8 @@ function glbProp(group, url, opt) {
       w.position.set((tb.min.x + tb.max.x) / 2, tb.min.y, (tb.min.z + tb.max.z) / 2);
       m.traverse(x => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; if (opt.noCut) x.userData.noCut = true; propMat(x.material); } });
       old.forEach(ch => { ch.visible = false; }); group.add(w); group.userData.box = null; group.userData.glb = true;
-    } catch (e) { console.warn('objet', url, e); }
-  }, undefined, () => {});
+    } catch (e) { console.warn('objet', url, e); hid.forEach(o => { o.visible = true; }); }
+  }, undefined, () => { hid.forEach(o => { o.visible = true; }); /* modèle absent : l'objet en code revient */ });
 }
 /* le chat modelé : un petit squelette fait ici (le rigging de Meshy est pour les personnages à deux jambes) :
    la tête (avant et haut du corps) et la queue (arrière et haut) ; le reste suit la racine */
@@ -1417,7 +1441,7 @@ if (meGlb && GLB_ON) { hideCode(me); setTimeout(() => { if (!meGlb.rg) showCode(
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
 /* (30/11) variations sans nouveau modèle Meshy : les passants reprennent le modèle de Maya, avec une autre couleur de sweat
    (les pixels verts menthe changent de teinte) et une autre couleur de peau (les pixels de peau s'éclaircissent) */
-const GLB_VARS = [{ base: 'maya', from: [120, 190], hue: 205, skin: 1.45 }, { base: 'maya', from: [120, 190], hue: 330, skin: 1.9 }, { base: 'maya', from: [120, 190], hue: 265, skin: 1 }];
+const GLB_VARS = [{ base: 'maya', from: [120, 190], hue: 205, skin: 1.45 }, { base: 'maya', from: [120, 190], hue: 330, skin: 1.9, hair: true /* (30/11) cheveux châtain foncé : en noir, c'était trop dur avec la peau claire */ }, { base: 'maya', from: [120, 190], hue: 265, skin: 1 }];
 function recolorMap(mt, v) {
   const img = mt.map && mt.map.image; if (!img || !img.width) return;
   try {
@@ -1427,7 +1451,9 @@ function recolorMap(mt, v) {
       const r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn + 1e-6;
       let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360;
       let s = mx > 0 ? d / mx : 0, val = mx; const cloth = h >= v.from[0] && h <= v.from[1] && s > .18 && val > .25;
-      if (cloth) h = v.hue; else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); } else continue;
+      if (v.red) { if (!((h < 18 || h > 340) && s > .35 && val > .3)) continue; h = v.hue; s = Math.min(1, v.sat * 1.1); val = Math.min(1, v.light * 1.08 + .04); }
+      else if (cloth) h = v.hue; else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); }
+      else if (v.hair && val < .2) { h = 22; s = .62; val = .2 + val * .6; } else continue;
       const c = val * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = val - c, k = Math.floor(h / 60) % 6;
       const rgb = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
       a[i] = (rgb[0] + m) * 255; a[i + 1] = (rgb[1] + m) * 255; a[i + 2] = (rgb[2] + m) * 255;
@@ -1845,9 +1871,16 @@ if (RONDE) {
   ENDS_T.forEach(([u, v, sc]) => { const [x, z] = S2W(u, v); tree(x, z, sc); });
   const FL = ['#ff6f91', '#ffd35a', '#fff4e2', PAL.walls[4], PAL.accent];
   const BEDS = [[-14, -4.6], [-9, -5.6], [9, -5.6], [14, -4.6], [-20.5, 7.5], [20.5, 7.5], [-19.5, -2.5], [19.5, -2.8], [24, 9.5], [-24, 9]];
-  BEDS.forEach(([u, v], k) => { const [x, z] = S2W(u, v); mk(lump(sph(.55, 12), .04, 2), C(shade(PAL.leaf, -.05)), x, .2, z).scale.set(1.3, .45, 1); for (let j = 0; j < 7; j++) { const a = j / 7 * TAU; mk(G_('fl2', () => sph(.09, 8)), C(FL[(j + k) % 5]), x + Math.cos(a) * .5, .38, z + Math.sin(a) * .35); } colliders.push({ x, z, r: .7 }); });
-  { const b = new THREE.Group(), [x, z] = S2W(U_BUS + 3.1, V_BUS + .6); scene.add(b); b.position.set(x, 0, z); b.rotation.y = G;
-    mk(rbox(1.6, .14, .55, .06, 2), woodM, 0, .48, 0, b); const bk = mk(rbox(1.6, .42, .12, .06, 2), woodM, 0, .84, -.24, b); bk.rotation.x = .16; [-.65, .65].forEach(dx => mk(rbox(.1, .48, .5, .04, 2), iron, dx, .24, 0, b));
+  /* (30/11) buissons fleuris plus jolis (en attendant un modèle Meshy) : trois boules de feuillage de verts différents, plus hautes et rondes,
+     et de petites fleurs à cinq pétales posées dessus (au lieu d'une galette verte à pois) */
+  const petG = G_('pet2', () => sph(.05, 6).scale(1, .45, 1)), ctrG = G_('ctr2', () => sph(.04, 6)), ctrM = C('#ffd35a');
+  BEDS.forEach(([u, v], k) => { const [x, z] = S2W(u, v), lumps = [[0, 0, .5, .62], [.42, .12, .36, .46], [-.4, -.1, .38, .5]];
+    lumps.forEach(([dx, dz, r, h], j) => { const m = mk(lump(sph(r, 14), .05, 3), C(shade(PAL.leaf, [-.04, .05, -.1][j] + rnd(-.03, .03))), x + dx, h * .55, z + dz); m.scale.set(1, h / r * .85, 1); });
+    for (let j = 0; j < 8; j++) { const L0 = lumps[j % 3], a = j * 2.4 + k, rr = L0[2] * (.25 + .5 * ((j * 37) % 10) / 10), fx = x + L0[0] + Math.cos(a) * rr, fz = z + L0[1] + Math.sin(a) * rr, fy = L0[3] * .55 + L0[3] * .85 * Math.sqrt(Math.max(0, 1 - (rr / L0[2]) ** 2)) + .01, col = C(FL[(j + k) % 5]);
+      mk(ctrG, ctrM, fx, fy + .015, fz); for (let q = 0; q < 5; q++) { const b = q / 5 * TAU; mk(petG, col, fx + Math.cos(b) * .055, fy, fz + Math.sin(b) * .055); } }
+    colliders.push({ x, z, r: .8 }); });
+  { const b = new THREE.Group(), [x, z] = S2W(U_BUS + 4.6, V_BUS + 4.0); scene.add(b); b.position.set(x, 0, z); b.rotation.y = G; /* (30/11) hors du chemin (il était posé dessus) */
+    mk(rbox(1.6, .14, .55, .06, 2), woodM, 0, .48, 0, b); const bk = mk(rbox(1.6, .42, .12, .06, 2), woodM, 0, .84, -.24, b); bk.rotation.x = .16; [-.65, .65].forEach(dx => { mk(rbox(.1, .48, .5, .04, 2), iron, dx, .24, 0, b); const p = mk(rbox(.09, .5, .09, .04, 2), iron, dx, .7, -.21, b); p.rotation.x = .16; });
     colliders.push({ x, z, r: .85 }); sblob(x, z, 1.0, .5, G); }
   /* petites touffes d'herbe groupées (pied des arbres, des massifs, de la haie, de la clôture, au bord du chemin) : plus en vrac dans l'herbe */
   { const spots = [];
@@ -2009,7 +2042,7 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, cam);
   const hs = ray.intersectObjects(hits, true); if (!hs.length) return null;
   /* les objets ne se touchent plus (ça gênait la marche) : on passe à travers jusqu'au sol ou à un habitant */
-  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id === 'cat' || id.startsWith('npc:')) return { id, point: h.point, dist: h.distance, obj: o }; }
+  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id === 'cat' || id.startsWith('npc:') || id.startsWith('gift:')) return { id, point: h.point, dist: h.distance, obj: o }; }
   /* (30/11) sauf les chats : on doit pouvoir les toucher pour les caresser, les nourrir, les adopter (sinon l'adoption était introuvable) */
   return null;
 }

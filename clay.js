@@ -728,7 +728,7 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
   /* (29/11) la rose offerte par Rosa, portée à la boutonnière (côté gauche du torse) ; s'ajoute aussi à un personnage déjà fait */
   function addRose(c) {
     if (!c || !c.P || c.P.rose) return;
-    const y = .25, r = new THREE.Group(); r.position.set(.1, y, torsoR(y) * .8 + .015); c.P.body.add(r); c.P.rose = r;
+    const y = .35, r = new THREE.Group(); r.position.set(.1, y, torsoR(y) * .8 + .05); /* (30/11) plus haut sur la veste (elle était au niveau de la poche), un peu plus en avant pour sortir du sweat Meshy */ c.P.body.add(r); c.P.rose = r;
     const red = C('#d8323f', { roughness: .45 }), dk = C('#a51f2c', { roughness: .5 }), lf = C('#4f8a3c', { roughness: .6 });
     mk(sph(.042, 12), red, 0, 0, 0, r).scale.set(1, .85, .8);
     for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; mk(sph(.026, 8), k % 2 ? dk : red, Math.cos(a) * .032, Math.sin(a) * .028, -.006, r).scale.set(1, 1, .6); }
