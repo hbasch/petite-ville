@@ -27,7 +27,7 @@ PV.UI.it = {
   noCards: 'Ancora nessuna parola salvata. In paese, tocca un oggetto e poi «Salva».', howSay: 'Come si dice…?',
   reviewDone: 'Ripasso finito per oggi. Torna domani!', dueN: '{n} da ripassare oggi',
   storiesTitle: 'Storie', storiesSub: 'Brevi storie lette ad alta voce, parola per parola. Tocca una frase per tradurla.',
-  beginner: 'Principiante', minRead: '{n} min', readDone: 'Letta', play: 'Ascolta', pause: 'Pausa', slow: 'Più lento', back: 'Indietro',
+  beginner: 'Principiante', minRead: '{n} min', readDone: 'Letta', play: 'Ascolta', pause: 'Pausa', slow: 'Più lento', back: 'Indietro', bakeryOpening: 'Il forno apre le sue porte…',
   storyDone: 'Storia finita! +20 XP', tapHint: 'Tocca una frase per vedere la traduzione.',
   progTitle: 'I tuoi progressi', goalTitle: 'Obiettivo del giorno', minUnit: 'min', goalPick: 'Il mio obiettivo quotidiano', goalDone: 'Obiettivo del giorno raggiunto! +20 XP',
   streakTitle: 'giorni di fila', streakHint: 'Torna ogni giorno per tenere accesa la fiamma.',

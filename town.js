@@ -1737,6 +1737,12 @@ function updateCats(dt, t) {
       const wk = c.walk || 0, st = Math.sin(c.t * 14) * .5 * wk; if (r.legs) r.legs.forEach((l, k) => { l.rotation.x = (k === 0 || k === 3 ? st : -st); }); }
   });
 }
+/* (01/12) les chats ne s'assoient plus aux pieds des personnages de l'histoire : le chat du café, à 0,5 m de Mr Pemberton, prenait
+   le toucher à sa place ; il va à 1,9 m sur sa droite, au bord de l'allée (mesuré : rien ne le gêne là) */
+function spreadCats() {
+  const pem = people.find(q => q.id === 'pemberton'), c1 = cats.find(c => c.id === 'cat1');
+  if (pem && pem.home && c1 && Math.hypot(c1.g.position.x - pem.home[0], c1.g.position.z - pem.home[1]) < 1.6) c1.g.position.set(pem.home[0] + 1.9, c1.g.position.y, pem.home[1] + .15);
+}
 /* petit menu au-dessus d'un chat : Caresser / Nourrir */
 const catMenu = document.createElement('div'); catMenu.id = 'catMenu'; catMenu.className = 'hidden'; document.body.appendChild(catMenu);
 let catFor = null;
@@ -2150,6 +2156,8 @@ canvas.addEventListener('pointerup', e => {
   if (ACCAM && (!p || p.id === 'square')) { const g = groundPick(e); if (g) { target = new THREE.Vector3(g.x, 1.45, g.z); return; } }
   if (!p) return;
   if (p.id === 'square') { target = new THREE.Vector3(p.point.x, 1.45, p.point.z); return; }
+  /* (01/12) un habitant tout près du doigt passe avant le chat (Mr Pemberton ouvrait le menu du chat assis à ses pieds) */
+  if (ACCAM && p.id === 'cat') { const q = nearPick(e, mobile ? 64 : 36); if (q) p = q; }
   /* (29/11) un chat : on s'approche s'il est loin, puis le petit menu Caresser / Nourrir */
   if (p.id === 'cat') {
     let o = p.obj; while (o && !o.userData.cat && o.parent) o = o.parent;
@@ -2596,6 +2604,7 @@ function setSign(id, text) {
   const o = hits.find(h => h.userData.id === id && h.parent === scene); if (!o) return;
   qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
 }
+updSign.n = 0;
 function updSign() {
   if (!qSignFor) return; const o = qSignFor.obj;
   if (pendingSign && !target) { const ps = pendingSign; pendingSign = null; if (!talking && !booth) H.pick(ps.id, ps.obj); }
@@ -2606,7 +2615,9 @@ function updSign() {
   const r = canvas.getBoundingClientRect(), tw = (qSign.offsetWidth || 160) / 2 + 8, th = qSign.offsetHeight || 60;
   let x = (_qp.x + 1) / 2 * r.width + r.left, y = (1 - _qp.y) / 2 * r.height + r.top; if (_qp.z > 1) { x = r.left + r.width - x; y = r.bottom; } /* derrière la caméra : on la garde au bord */
   qSign.style.visibility = '';
-  qSign.style.left = Math.max(r.left + tw, Math.min(r.right - tw, x)) + 'px'; qSign.style.top = Math.max(r.top + 70 + th, Math.min(r.bottom - 90, y)) + 'px';
+  /* jamais par-dessus le haut de l'écran (boutons, carnet de l'objectif) : on mesure leur bas de temps en temps */
+  if (!(updSign.n++ % 20)) { let b = r.top + 64; ['carnet', 'hud'].forEach(id => { const e = document.getElementById(id); if (e && e.offsetParent !== null) { const q = e.getBoundingClientRect(); if (q.height && q.bottom < r.top + r.height * .4) b = Math.max(b, q.bottom); } }); updSign.top = b + 12; }
+  qSign.style.left = Math.max(r.left + tw, Math.min(r.right - tw, x)) + 'px'; qSign.style.top = Math.max((updSign.top || r.top + 70) + th, Math.min(r.bottom - 90, y)) + 'px';
 }
 /* (01/12) on entre dans la cabine pour téléphoner : le personnage marche jusqu'à la porte, la porte s'ouvre, il entre, se retourne,
    combiné à l'oreille ; onIn lance l'appel, puis boothOut le fait ressortir et la porte se referme */
@@ -2753,7 +2764,7 @@ function loop() {
   zoomV += (zoomT - zoomV) * (1 - Math.exp(-dt * 12)); { const f = (mobile ? 70 : 62) * zoomV; if (Math.abs(cam.fov - f) > .01) { cam.fov = f; cam.updateProjectionMatrix(); } }
   }
   if (ACCAM) { if (booth) hideTag(); else updWordTag(t, spd, dt); updSign(); }
-  if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; setTimeout(loadGlbChars, 30); });
+  if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; spreadCats(); setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
   if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
@@ -2848,7 +2859,9 @@ function stagePhoto() {
   pc.position.set(cx, 1.7, cz); pc.lookAt(mx, 1.1, mz);
   let res = null;
   try {
-    scene.updateMatrixWorld(true); clayEnv(); R.render(scene, pc);
+    /* (01/12) sans l'horizon arrondi ni l'ajourage (réglés pour la caméra du jeu) : la photo montrait un mur et un cadre vide */
+    const U = PVClay.U, sv = [U.bendK.value, U.cutOn.value, U.clipOn.value]; U.bendK.value = 0; U.cutOn.value = 0; U.clipOn.value = 0;
+    scene.updateMatrixWorld(true); clayEnv(); R.render(scene, pc); [U.bendK.value, U.cutOn.value, U.clipOn.value] = sv;
     const ch = Math.min(Hh, W * .75), cw = ch / .75, ox = (W - cw) / 2, oy = (Hh - ch) / 2;
     const out = document.createElement('canvas'); out.width = 640; out.height = 480; const g = out.getContext('2d');
     g.drawImage(R.domElement, ox, oy, cw, ch, 0, 0, 640, 480);

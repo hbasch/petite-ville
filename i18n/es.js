@@ -27,7 +27,7 @@ PV.UI.es = {
   noCards: 'Todavía no has guardado ninguna palabra. En el pueblo, toca un objeto y luego «Guardar».', howSay: '¿Cómo se dice…?',
   reviewDone: 'Repaso terminado por hoy. ¡Vuelve mañana!', dueN: '{n} por repasar hoy',
   storiesTitle: 'Historias', storiesSub: 'Historias cortas leídas en voz alta, palabra por palabra. Toca una frase para traducirla.',
-  beginner: 'Principiante', minRead: '{n} min', readDone: 'Leída', play: 'Escuchar', pause: 'Pausa', slow: 'Más lento', back: 'Volver',
+  beginner: 'Principiante', minRead: '{n} min', readDone: 'Leída', play: 'Escuchar', pause: 'Pausa', slow: 'Más lento', back: 'Volver', bakeryOpening: 'La panadería abre sus puertas…',
   storyDone: '¡Historia terminada! +20 XP', tapHint: 'Toca una frase para ver la traducción.',
   progTitle: 'Tu progreso', goalTitle: 'Objetivo del día', minUnit: 'min', goalPick: 'Mi objetivo diario', goalDone: '¡Objetivo del día cumplido! +20 XP',
   streakTitle: 'días seguidos', streakHint: 'Vuelve cada día para mantener tu llama.',

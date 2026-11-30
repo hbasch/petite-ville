@@ -27,7 +27,7 @@ PV.UI.en = {
   noCards: 'No words kept yet. In the town, tap an object, then “Keep”.', howSay: 'How do you say…',
   reviewDone: 'Review done for today. Come back tomorrow!', dueN: '{n} to review today',
   storiesTitle: 'Stories', storiesSub: 'Short stories read aloud, word by word. Tap a sentence to translate it.',
-  beginner: 'Beginner', minRead: '{n} min', readDone: 'Read', play: 'Listen', pause: 'Pause', slow: 'Slower', back: 'Back',
+  beginner: 'Beginner', minRead: '{n} min', readDone: 'Read', play: 'Listen', pause: 'Pause', slow: 'Slower', back: 'Back', bakeryOpening: 'The bakery is opening its doors…',
   storyDone: 'Story finished! +20 XP', tapHint: 'Tap a sentence to see the translation.',
   progTitle: 'Your progress', goalTitle: 'Daily goal', minUnit: 'min', goalPick: 'My daily goal', goalDone: 'Daily goal reached! +20 XP',
   streakTitle: 'days in a row', streakHint: 'Come back every day to keep your flame going.',

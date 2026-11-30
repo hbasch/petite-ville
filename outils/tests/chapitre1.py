@@ -61,10 +61,14 @@ def run(b):
     for _ in range(40):
         if (pg.evaluate('PVT.story()') or {}).get('step') == 'clue': break
         time.sleep(.25)
+    time.sleep(1.6)
+    if pg.is_visible('#stCap'): logs.append('carte (marche à suivre): ' + cap())  # (01/12) les 3 étapes de la carte pour maman
     logs.append('avant maya ' + json.dumps(pg.evaluate("[PVT.story().step, document.body.className, document.getElementById('dlg').className, (document.getElementById('cap')||{}).className]")))
     pg.evaluate("PVT.openNpc('maya')"); logs.append('maya: ' + dialog(None, [0,0]))
     pg.evaluate("PVT.openNpc('pemberton')"); logs.append('notaire: ' + dialog('10_lie', [0,0,0]))
     logs.append('fin: ' + cap('11_end')); time.sleep(.8)
+    logs.append('récap 1: ' + cap()); time.sleep(.6)  # (01/12) deux légendes pour comprendre la fin
+    logs.append('récap 2: ' + cap()); time.sleep(.6)
     logs.append('cassette: ' + cap('11b_cassette')); time.sleep(.8)
     logs.append(f"carte fin visible={pg.is_visible('#stCard')} " + (pg.inner_text('#stCard h2') if pg.is_visible('#stCard') else '')); shot('12_card')
     logs.append('étape ' + json.dumps(pg.evaluate('PVT.story()'), ensure_ascii=False))

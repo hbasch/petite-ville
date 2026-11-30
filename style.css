@@ -264,6 +264,9 @@ body.photo #hud,body.photo #nav,body.photo .sheet{display:none!important}
 .phRow b{font:800 20px var(--disp);color:var(--honey);margin-right:auto}
 #phSlider{width:100%;accent-color:var(--honey);height:32px}
 .phBtns{display:flex;align-items:center;gap:14px}
+/* (01/12) une vraie croix « Retour », grosse et lisible, pour quitter le mode photo */
+.phBack{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 14px;border:3px solid #fff8ee;border-radius:99px;background:#fff8ee;color:#1d2142;font:800 18px var(--body);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.phBack b{font-size:22px;line-height:1}
 .phHint{font-size:13px;color:var(--lav2)}
 .shutter{width:66px;height:66px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;cursor:pointer}
 .shutter span{display:block;width:100%;height:100%;border-radius:50%;background:#fff}
@@ -650,6 +653,15 @@ body:not(.tab-town) #wordTag,body:not(.tab-town) #enterBtn,body:not(.tab-town) #
 /* (30/11) fondu entre la place et la boulangerie */
 #veil{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 45%,#fff8ee 0%,#f6e7cf 100%);opacity:0;pointer-events:none;transition:opacity .45s ease}
 #veil.on{opacity:1;pointer-events:auto;transition-duration:.22s}
+/* (01/12) première entrée dans la boulangerie : un message et un croissant qui sautille (animation en transform : elle continue pendant la construction) */
+#veil .vIn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#6b4a2a;font:800 21px var(--body);text-align:center;width:min(320px,86vw)}
+#veil .vIco{display:block;font-size:64px;line-height:1;animation:vHop .9s ease-in-out infinite;will-change:transform}
+#veil .vIn p{margin:0}
+#veil .vDots{display:flex;gap:8px}
+#veil .vDots b{width:10px;height:10px;border-radius:50%;background:#d99a4e;animation:vDot 1s ease-in-out infinite;will-change:transform}
+#veil .vDots b:nth-child(2){animation-delay:.15s}#veil .vDots b:nth-child(3){animation-delay:.3s}
+@keyframes vHop{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes vDot{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
 
 /* (30/11) carte de fin d'histoire */
 .storyEnd{margin:18px auto 8px;max-width:420px;background:#fff8ee;border:3px solid #f2c94c;border-radius:22px;padding:16px 18px;text-align:center;color:#4a3a2a;box-shadow:0 8px 24px rgba(40,30,10,.18);animation:pop .3s ease-out}
@@ -692,3 +704,7 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 
 /* (30/11) question d'écoute : bouton pour voir le texte */
 .lsnBtn{margin-left:8px;border:2px solid #e6d3a8;background:#fff;color:#4a3a2a;border-radius:99px;padding:2px 10px;font:800 13px var(--body);cursor:pointer;vertical-align:middle}
+
+/* (01/12) le bouton 📷 Photo, quand il faut une photo pour la carte de maman */
+#photoBtn.needed{background:#ff9a2e;color:#1d2142;box-shadow:0 0 0 0 rgba(255,154,46,.7);animation:needPulse 1.4s ease-out infinite}
+@keyframes needPulse{0%{box-shadow:0 0 0 0 rgba(255,154,46,.75)}100%{box-shadow:0 0 0 14px rgba(255,154,46,0)}}

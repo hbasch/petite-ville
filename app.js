@@ -74,6 +74,8 @@ function say(t, o) {
   if (voxBusy) voxQ.push(it); else runVox(it);
 }
 window.PVSpeaking = () => (!vox.paused && !vox.ended && vox.src.indexOf('data:') !== 0) || speechSynthesis.speaking;
+/* (01/12) attendre que les voix (en cours et en file) se taisent : au moins min ms, au plus max ms */
+function whenQuiet(fn, min, max) { const t0 = Date.now(), tick = () => { const e = Date.now() - t0; if (e >= max || (e >= min && !voxBusy && !voxQ.length && !window.PVSpeaking())) fn(); else setTimeout(tick, 150); }; setTimeout(tick, Math.min(min, 300)); }
 function shush() { voxGen++; voxQ = []; voxBusy = false; try { vox.pause(); } catch (e) { /* none */ } try { speechSynthesis.cancel(); } catch (e) { /* none */ } }
 
 /* ---------- reconnaissance vocale ---------- */
@@ -845,13 +847,24 @@ function setPlaceUI() {
 }
 /* (30/11) fondu crème quand on entre ou qu'on sort : le changement de lieu ne se fait plus d'un coup */
 let veilBusy = false;
-function veil(fn) {
+/* msg : un message et une petite animation (en CSS, elle tourne même pendant que la page construit), et le voile ne se lève
+   qu'après les premières images de la nouvelle scène (01/12 : à la première entrée dans la boulangerie, le fondu restait blanc) */
+function veil(fn, msg) {
   let v = $('veil'); if (!v) { v = el('div'); v.id = 'veil'; document.body.appendChild(v); }
-  if (veilBusy) return; if (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
-  veilBusy = true; v.classList.add('on');
-  setTimeout(() => { try { fn(); } finally { setTimeout(() => { v.classList.remove('on'); veilBusy = false; }, 80); } }, 240);
+  if (veilBusy) return; if (!msg && matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+  v.innerHTML = msg ? '<div class="vIn"><span class="vIco" aria-hidden="true">🥐</span><p></p><i class="vDots" aria-hidden="true"><b></b><b></b><b></b></i></div>' : '';
+  if (msg) v.querySelector('p').textContent = msg;
+  veilBusy = true; v.classList.toggle('msg', !!msg); v.classList.add('on');
+  const off = () => { v.classList.remove('on'); veilBusy = false; };
+  setTimeout(() => {
+    const t0 = Date.now();
+    try { fn(); } finally {
+      if (msg) requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(off, Math.max(200, 900 - (Date.now() - t0))))));
+      else setTimeout(off, 80);
+    }
+  }, msg ? 450 : 240);
 }
-function enterBakery() { veil(enterBakeryNow); }
+function enterBakery() { veil(enterBakeryNow, !bakeryBuilt && window.THREE ? (U.bakeryOpening || 'La boulangerie ouvre ses portes…') : null); }
 function enterBakeryNow() {
   PVSFX('door');
   /* (30/11) la première fois (hors du travail du chapitre 1) : où sont les histoires */
@@ -1304,8 +1317,10 @@ function choose(o, spoken) {
   if (o.to === 'END') {
     const e = (o.self && o.self[curNpc]) || o.reply || DD().nodes.end; render(e[0], e[1], null); lastWho = whoNow(); say(fill(e[0], CV()), { queue: true, pitch: voiceP(), who: lastWho });
     if (dlgMode === 'first') celebrateFirst();
-    if (curNpc) { const who = curNpc; setTimeout(() => { if (curNpc === who) { show(null); finishNpc(who); } }, 3200); return; }
-    setTimeout(() => { if (tasks.order && tasks.pay) win(); else show(null); }, 2400); return;
+    /* (01/12) on ferme quand l'habitant a fini de parler (au moins 3,2 s, au plus 12 s) : fermer coupait sa dernière phrase
+       (« … for you », le policier qui parle de Maya) quand on touchait vite */
+    if (curNpc) { const who = curNpc; whenQuiet(() => { if (curNpc === who) { show(null); finishNpc(who); } }, 3200, 12000); return; }
+    whenQuiet(() => { if (tasks.order && tasks.pay) win(); else show(null); }, 2400, 12000); return;
   }
   go(o.to, (o.self && o.self[curNpc]) || o.reply, true, o.again);
 }
@@ -1409,6 +1424,8 @@ function finishNpc(id) {
   setTimeout(() => questProgress('talk', id), 1400);
 }
 /* la photo de Maya dessinée (secours si la vraie prise de vue échoue) */
+const MAYA_PHOTO = { url: 'assets/photo-maya.jpg?v=1', x: .374, y: .532 };
+setTimeout(() => { try { new Image().src = MAYA_PHOTO.url; } catch (e) { /* */ } }, 6000); /* préchargée : la photo de Maya s'affiche sans attendre */
 const PHOTO_SVG = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`;
 /* (29/11) adopter un chat : choisir son nom (en anglais, des noms écossais), puis il te suit */
 const CAT_TXT = () => (PV.STORY1 && PV.STORY1.side && PV.STORY1.side.cat) || { title: 'Adopter ce chat ?', text: 'Il te suivra partout. Choisis son nom :', names: ['Nessie', 'Haggis', 'Shortbread', 'Tartan'], later: 'Pas maintenant', hello: ['Hello, {n}! You live with me now!', 'Salut, {n} ! Tu vis avec moi maintenant !'], petMine: ['Good {n}!', 'Gentil chat !'], feedMine: ['Here you are, {n}!', 'Tiens, {n} !'], noFood: '« Meow! » {n} a faim, mais tu n’as plus de pâtée : la boutique de souvenirs en vend (£1 la boîte).', got: 'Adopté !' };
@@ -1818,11 +1835,13 @@ window.PVA = {
     const el = $('photoCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'photoCard' });
     /* (29/11) une vraie photo prise dans la ville (Pemberton et le ciré jaune devant le café), entourée au feutre par Maya,
        puis on zoome sur le ciré jaune ; dessin de secours si la prise de vue échoue */
-    const sh = town && town.stagePhoto ? town.stagePhoto() : null;
+    /* (01/12) image fixe préparée une fois (la scène posée devant le café, rendue sans l'horizon arrondi) : elle s'affiche tout de suite ;
+       la prise de vue en direct montrait un mur et mettait longtemps */
+    const sh = MAYA_PHOTO;
     if (sh) {
       const X = Math.max(.12, Math.min(.88, sh.x)) * 100, Y = Math.max(.15, Math.min(.85, sh.y)) * 100;
       el.innerHTML = `<div class="pol"><div class="shot"><div class="zw" style="transform-origin:${X}% ${Y}%"><img alt=""><span class="ring" style="left:${X}%;top:${Y}%"></span><span class="note" style="left:${X}%;top:${Y}%">?!</span></div></div><p></p></div>`;
-      el.querySelector('img').src = sh.url;
+      const im = el.querySelector('img'); im.onerror = () => { el.innerHTML = PHOTO_SVG; el.querySelector('p').textContent = cap || ''; }; im.src = sh.url;
     } else el.innerHTML = PHOTO_SVG;
     el.querySelector('p').textContent = cap || '';
     el.classList.remove('zoom'); el.classList.add('show'); el.onclick = () => el.classList.remove('show', 'zoom');

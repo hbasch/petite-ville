@@ -37,7 +37,7 @@
     ui(); const s = st();
     document.body.classList.toggle('story-on', !!(s && !s.off && s.step !== 'prologue'));
     if (!s || s.off || !s.obj || s.step === 'prologue') { $('carnet').classList.add('hidden'); return; }
-    $('carnetTxt').textContent = s.obj;
+    $('carnetTxt').textContent = s.obj; photoHint(cardStep() === 'photo');
     const sl = sideLine(); $('carnetSide').textContent = sl || ''; $('carnetSide').classList.toggle('hidden', !sl); $('carnetMail').classList.toggle('hidden', !sl);
     /* « Argent : £5 » : avec le seul « £5 », on ne comprenait pas ce que c'était (28/11) ; replié : « 👛 £5 » */
     $('carnetCoins').innerHTML = '<span class="lbl"></span><span class="pur">👛 </span>£' + (s.coins || 0); $('carnetCoins').querySelector('.lbl').textContent = (S1().money || 'Argent') + ' : ';
@@ -99,10 +99,12 @@
   /* niveau du cadre européen : le plus haut niveau dont tous les niveaux en dessous sont validés */
   function cefr() { let L = 0; for (let k = 1; k <= 3; k++) { if ((test.ok[k] || 0) >= 2 && !test.fail[k]) L = k; else break; } return ['A0', 'A1', 'A2', 'B1'][L]; }
   function levelCard(c, cb) { const m = S1().level; card(m.title.replace('{c}', c === 'B1' ? 'B1 ou plus' : c), m[c] + ' ' + m.note, [['OK', cb]]); }
+  let payHook = null; /* (01/12) au moment où l'on paie Fiona : le béret va sur la tête avant « It looks lovely on you! » */
   function flag(f) {
     const s = st(); s.has = s.has || {}; s.has[f] = 1;
     if (f === 'brush') s.coins = Math.max(0, (s.coins || 0) - 2);
     if (f === 'paid') s.coins = (s.coins || 0) + 5;
+    if (f === 'buy' && payHook) { const h = payHook; payHook = null; h(); }
     if (f === 'photo' && A().photoCard) setTimeout(() => A().photoCard(S1().photo), 2600); /* (29/11) Maya te montre vraiment la photo */
     A().save(); carnet();
   }
@@ -148,7 +150,7 @@
       go();
     });
     function afterApproach() {
-      if (st().test) { test = { ok: {}, fail: {}, ans: {} }; talk('tom', 'test', () => { const c = test.skip ? 'A0' : cefr(), r = c === 'A2' || c === 'B1' ? 'conf' : 'deb'; test = null; skipBtn(false); set('reg', r); set('cefr', c); levelCard(c, () => talkFrom('tom', 'tomHelp', 'j2', toWork)); }); /* (30/11) après le test, Tom ne recommence pas par « Oh dear, are you all right? » : on vient de parler */ setTimeout(() => skipBtn(true), 600); }
+      if (st().test) { test = { ok: {}, fail: {}, ans: {} }; talk('tom', 'test', () => { const c = test.skip ? 'A0' : cefr(), r = c === 'A2' || c === 'B1' ? 'conf' : 'deb'; test = null; skipBtn(false); set('reg', r); set('cefr', c); levelCard(c, () => talkFrom('tom', 'tomHelp', 'f1', toWork)); /* (01/12) Tom parle d'abord de son amitié avec ton grand-père */ }); /* (30/11) après le test, Tom ne recommence pas par « Oh dear, are you all right? » : on vient de parler */ setTimeout(() => skipBtn(true), 600); }
       else talk('tom', 'tomHelp', toWork);
     }
   }
@@ -182,13 +184,15 @@
     objective(s.has.police ? 'brush' : s.has.brush ? 'police' : 'errands');
   }
   function end() {
-    const T = town(); busy = true; T.lock(true); T.actor('pemberton', { show: false });
+    const T = town(); busy = true; T.lock(true); /* (01/12) Mr Pemberton reste devant le café (il disparaissait d'un coup) */
     const ex = T.exitPt(9.8), ex2 = T.exitPt(14);
     T.actor('thief', { show: true, at: ex }); T.goTo('thief', [ex2], 4.5, () => T.actor('thief', { show: false }));
-    caption(S1().cap.end, () => caption(S1().cap.cassette || '', () => {
+    /* (01/12) la fin allait trop vite : deux légendes pour remettre les morceaux dans l'ordre, avant la cassette */
+    const C = S1().cap, then = (k, f) => C[k] ? () => caption(C[k], f) : f;
+    caption(C.end, then('recap', then('recap2', () => caption(C.cassette || '', () => {
       busy = false; T.lock(false); set('step', 'done'); objective('done'); A().reward(40);
       const c = S1().endCard; card(c.title, c.text, [[c.ok, startCh2], [c.later || 'Plus tard', () => {}, 'btn ghost']]);
-    }));
+    }))));
   }
 
   /* ---------- chapitre 2 « Le double des clés » (29/11) : Pemberton → Tom → Rosa → Leo, qui a la clé ---------- */
@@ -201,7 +205,7 @@
   function c2end() {
     const T = town(); busy = true; const c = C2().cap;
     caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => {
-      busy = false; set('step', 'done'); objective('Chapitre 2 terminé. Explore ta nouvelle ville !'); A().reward(60); if (T) T.actor('pemberton', { show: false });
+      busy = false; set('step', 'done'); objective('Chapitre 2 terminé. Explore ta nouvelle ville !'); A().reward(60);
       const e = C2().endCard; card(e.title, e.text, [[e.ok, () => {}]]);
     })));
   }
@@ -263,8 +267,9 @@
   function buy(it) {
     const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '', thx: SD().thanks[it.food ? 'food' : 'wear'][0], thxFr: SD().thanks[it.food ? 'food' : 'wear'][1] };
     const fillV = x => typeof x === 'string' ? x.replace(/\{(it|en|the|w|W|fr|ce|n|s|thx|thxFr)\}/g, (m, k) => V[k]) : Array.isArray(x) ? x.map(fillV) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fillV(v)])) : x;
+    payHook = it.food ? null : () => { const s = st(); s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id; applyLook(true); };
     after = () => {
-      const s = st(); if (!s.has || !s.has.buy) return; delete s.has.buy;
+      payHook = null; const s = st(); if (!s.has || !s.has.buy) return; delete s.has.buy;
       s.coins = Math.max(0, (s.coins || 0) - n); const Fr = it.fr[0].toUpperCase() + it.fr.slice(1);
       if (it.food) { A().addFood(1); A().save(); carnet(); A().gift(it.e, Fr, SD().shop.gotFood.replace('{n}', A().catFood()), 'buy'); A().reward(5); return; }
       s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id;
@@ -290,11 +295,13 @@
     if (h.cardWritten) return 'box'; if (h.cardBought) return 'write';
     return A().cardPhoto() ? 'post' : 'photo';
   }
+  /* (01/12) le bouton 📷 Photo clignote en orange tant qu'il faut une photo pour la carte de maman */
+  function photoHint(on) { const b = $('photoBtn'); if (b) b.classList.toggle('needed', !!on && cardStep() === 'photo'); }
   function sideLine() { const k = cardStep(); return k ? SD().card.steps[k] : ''; }
   function sideTap() { const k = cardStep(), C = SD().card; if (k === 'write') writeCard(); else if (k) caption(k === 'photo' ? C.noPhoto : C.steps[k]); }
   function postOffice() {
     const k = cardStep(), C = SD().card;
-    if (k === 'photo') { caption(C.noPhoto); return true; }
+    if (k === 'photo') { if (C.noPhotoLine) A().line('brodie', C.noPhotoLine[0], C.noPhotoLine[1], S1().pitch.brodie); setTimeout(() => caption(C.noPhoto), 400); photoHint(true); return true; }
     if (k === 'post') { if (money() < 2) { caption(SD().noMoney.replace('{p}', 2).replace('{c}', money())); return true; }
       talk('brodie', 'postCard', () => { if (has('cardBought')) { addMoney(-2); writeCard(); } }); return true; }
     if (k === 'write') { writeCard(); return true; }
@@ -344,8 +351,8 @@
       if (s.step === 'errands') errands();
       /* (29/11) une fois rencontrés, le policier (devant la mairie) et le pharmacien restent dans la ville */
       if (T && !['tom', 'work', 'errands'].includes(s.step)) { T.actor('jones', { show: true, home: true }); T.actor('okafor', { show: true, home: true }); }
-      if (s.step === 'lie' && T) T.actor('pemberton', { show: true, home: true });
-      if (s.step === 'c2intro' && T) T.actor('pemberton', { show: true, home: true });
+      /* (01/12) une fois rencontré, Mr Pemberton reste devant le café (chapitre 1 fini, chapitre 2) */
+      if (T && (s.step === 'lie' || s.step === 'done' || (s.ch || 1) >= 2)) T.actor('pemberton', { show: true, home: true });
       if (s.step === 'done' && (s.ch || 1) < 2) setTimeout(() => { const t = st(); if (t && t.step === 'done' && (t.ch || 1) < 2 && !busy) startCh2(); }, 4000);
       setTimeout(() => { if (!busy && $('stCard').classList.contains('hidden') && $('stCap').classList.contains('hidden') && !document.body.classList.contains('dlg-open')) PVStory.remind(); }, 9000);
       carnet(); return s.step !== 'done';
@@ -378,10 +385,11 @@
       if (s.step === 'clue' && id === 'maya') { talk('maya', 'maya', () => { if (has('photo')) { set('step', 'lie'); objective('lie'); town().actor('pemberton', { show: true, home: true }); } }); return true; }
       if (s.step === 'lie' && id === 'pemberton') { talk('pemberton', 'pemberton', () => { if (has('truth')) end(); else caption(S1().cap.lied); }); return true; }
       if (s.step === 'work' && id === 'baker') { work(); return true; }
-      if (s.step === 'c2intro' && id === 'pemberton') { talk('pemberton', 'pem2', () => { if (has('c2go')) { c2step('c2tom'); const T = town(); if (T) T.actor('pemberton', { show: false }); } }); return true; }
+      if (s.step === 'c2intro' && id === 'pemberton') { talk('pemberton', 'pem2', () => { if (has('c2go')) c2step('c2tom'); }); /* (01/12) il reste là */ return true; }
       if (s.step === 'c2tom' && id === 'baker') { talk('tom', 'tomK', () => { if (has('k_tom')) c2step('c2rosa'); }); return true; }
       if (s.step === 'c2rosa' && id === 'rosa') { talk('rosa', 'rosaK', () => { if (has('k_rosa')) c2step('c2leo'); }); return true; }
       if (s.step === 'c2leo' && id === 'leo') { talk('leo', 'leoK', () => { if (has('key')) c2end(); }); return true; }
+      if (id === 'pemberton' && ((s.ch || 1) >= 2 || s.step === 'done')) { const a = S1().after, l = (s.ch || 1) < 2 ? a.pemberton : s.step === 'done' ? a.pemDone : a.pem2; A().line('pemberton', l[0], l[1], S1().pitch.pemberton); return true; }
       /* (29/11) habitant déjà vu pendant le chapitre : une réplique, pas une nouvelle discussion (Maya reprenait « where is the post office ») */
       const seen = { okafor: s.has && s.has.brush, jones: s.has && s.has.police, maya: s.has && s.has.photo };
       if (s.step !== 'done' && seen[id] && S1().after && S1().after[id]) { const l = S1().after[id]; A().line(id, l[0], l[1], S1().pitch[id]); return true; }
@@ -400,7 +408,7 @@
       if (s.step === 'errands' && id === 'townhall' && !s.has.police) return this.npc('jones');
       if (s.step === 'phone' && id === 'phonebox') {
         /* (01/12) on entre dans la cabine (porte qui s'ouvre, combiné à l'oreille), puis on ressort après l'appel */
-        const call = () => talk('operator', 'operator', () => caption(S1().cap.mum, () => { const done = () => { flag('cardAsk'); set('step', 'clue'); objective('clue'); }; const tw = town(); if (tw && tw.boothOut) tw.boothOut(done); else done(); }));
+        const call = () => talk('operator', 'operator', () => caption(S1().cap.mum, () => { const done = () => { flag('cardAsk'); set('step', 'clue'); objective('clue'); setTimeout(() => { if (cardStep() === 'photo') { caption(SD().card.how); photoHint(true); } }, 900); }; const tw = town(); if (tw && tw.boothOut) tw.boothOut(done); else done(); }));
         const tw = town(); if (!(tw && tw.booth && tw.booth(call))) call();
         return true;
       }

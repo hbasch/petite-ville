@@ -20,7 +20,7 @@
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
   var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
   document.documentElement.dataset.font = k; })();</script>
-<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="style.css?v=56">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -192,7 +192,7 @@ if (/[?&]debug\b/.test(location.search)) {
  <div class="phRow"><span data-i="hourLbl"></span> <b id="phHour">12:00</b><button class="btn sm" id="phReal" type="button" data-i="realTime"></button></div>
  <div class="phPal"><span data-i="palette"></span><button type="button" data-pal="a" style="--c1:#d9774b;--c2:#9db58a" aria-label="Palette A"></button><button type="button" data-pal="b" style="--c1:#d9a62e;--c2:#3f6b5a" aria-label="Palette B"></button><button type="button" data-pal="c" style="--c1:#f28c28;--c2:#2f5fb3" aria-label="Palette C"></button><button type="button" data-pal="d" style="--c1:#f0a77a;--c2:#b7a3d6" aria-label="Palette D"></button></div>
  <input type="range" id="phSlider" min="0" max="24" step="0.25" value="12" aria-label="Heure">
- <div class="phBtns"><button class="ib" id="phClose" type="button" aria-label="Fermer">×</button><button class="shutter" id="phShoot" type="button" aria-label="Prendre la photo"><span></span></button><span class="phHint" data-i="photoHint"></span></div>
+ <div class="phBtns"><button class="phBack" id="phClose" type="button" aria-label="Fermer"><b aria-hidden="true">✕</b> <span data-i="back">Retour</span></button><button class="shutter" id="phShoot" type="button" aria-label="Prendre la photo"><span></span></button><span class="phHint" data-i="photoHint"></span></div>
 </div>
 <div id="flashFx" class="hidden"></div>
 
@@ -326,13 +326,13 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="config.js?v=10"></script>
-<script src="data.js?v=34"></script>
-<script src="story-data.js?v=10"></script>
-<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=9"></script>
+<script src="data.js?v=35"></script>
+<script src="story-data.js?v=11"></script>
+<script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=9"></script>
 <script src="clay.js?v=24"></script>
 <script src="scene.js?v=35"></script>
-<script src="town.js?v=93"></script>
-<script src="story.js?v=16"></script>
-<script src="app.js?v=69"></script>
+<script src="town.js?v=94"></script>
+<script src="story.js?v=17"></script>
+<script src="app.js?v=70"></script>
 </body>
 </html>

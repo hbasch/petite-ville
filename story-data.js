@@ -10,7 +10,11 @@ PV.STORY1 = {
   after: {
     okafor: ['Hello again! I hope you find your suitcase.', 'Re-bonjour ! J’espère que tu retrouveras ta valise.'],
     jones: ['Your number is two, four, seven. Good luck!', 'Ton numéro est le 247. Bonne chance !'],
-    maya: ['Go and talk to Mr Pemberton, at the café!', 'Va parler à Mr Pemberton, devant le café !'],
+    maya: ['Go and talk to Mr Pemberton, in front of the café!', 'Va parler à Mr Pemberton, devant le café !'],
+    /* (01/12) Mr Pemberton reste devant le café après le chapitre 1 (il disparaissait d'un coup) : une réplique selon le moment */
+    pemberton: ['I am so sorry about your suitcase. I talk too much…', 'Je suis vraiment désolé pour ta valise. Je parle trop…'],
+    pem2: ['Good luck with the spare key!', 'Bonne chance pour le double des clés !'],
+    pemDone: ['Your grandfather Arthur would be proud of you.', 'Ton grand-père Arthur serait fier de toi.'],
   },
   /* la photo de Maya (montrée quand elle te la tend) */
   photo: 'La photo de Maya : Mr Pemberton au café, en train de parler à un homme en ciré jaune.',
@@ -20,14 +24,17 @@ PV.STORY1 = {
     deb: 'Je débute en anglais', test: 'Je parle déjà un peu (petit test)', free: 'Jouer sans histoire (pratique libre)'
   },
   cap: {
-    arrive: "Édimbourg, enfin. La maison d'Arthur est quelque part là-haut, sur la colline. Tu as ta valise rouge, avec les clés, tes papiers, ton téléphone…",
+    arrive: "Édimbourg, enfin. La maison de ton grand-père Arthur est quelque part là-haut, sur la colline. Tu as ta valise rouge, avec les clés, tes papiers, ton téléphone…",
     stolen: "Ma valise ! Les clés de la maison, mes papiers, mon téléphone… Tout était dedans. Et sans téléphone, pas de traducteur.",
     someone: "Quelqu'un arrive en courant de la boulangerie…",
     mum: "« Allô ? Mon cœur ! On t'a volé ta valise ?! … Bon. Je t'envoie un colis avec des vêtements et un peu d'argent. Il mettra quelques jours. Et envoie-moi une carte postale avec une photo de la ville, je veux voir où tu es ! Mais dis-moi… qui savait que tu arrivais aujourd'hui ? Courage, tu vas y arriver. »",
     lied: "Il ment… Tu as une preuve dans ton carnet.",
     end: "Le ciré jaune ! Il file vers la sortie de la ville… Cette fois, je sais qui chercher.",
+    /* (01/12) la fin du chapitre 1 allait trop vite : on remet les morceaux dans l'ordre, et on laisse une question ouverte */
+    recap: "Tu reprends ton souffle et tu remets les morceaux dans l'ordre. Hier, au café, Mr Pemberton a raconté à tout le monde que le petit-enfant d'Arthur arrivait aujourd'hui, avec les clés de la maison. Le jeune homme en ciré jaune a tout entendu. Ce matin, il t'attendait sur la place, et il a pris ta valise.",
+    recap2: "Un voleur ordinaire aurait pris ton téléphone et filé. Lui savait exactement quoi chercher : les clés de la maison de ton grand-père. Pourquoi ? Et pour qui ?",
     /* la cassette d'Arthur (décidé le 28/11) : rien compris dans le train (le bus est devenu un train le 30/11), quelques mots à la fin du chapitre 1, un peu plus à chaque chapitre, tout à la fin du jeu */
-    cassette: "Le soir, chez Tom, tu réécoutes la cassette d'Arthur. Cette fois, des mots ressortent : « house »… « bakery »… « thank you ». C'est un début.",
+    cassette: "Le soir, dans ta petite chambre au-dessus de la boulangerie, tu réécoutes la cassette de ton grand-père Arthur. Cette fois, des mots ressortent : « house »… « bakery »… « thank you ». C'est un début.",
     noMoney: "Tu n'as pas d'argent. Il faut d'abord travailler chez Tom."
   },
   obj: {
@@ -36,30 +43,30 @@ PV.STORY1 = {
     errands: 'Déclare le vol au policier, devant la mairie · Achète une brosse à dents à la pharmacie',
     police: 'Déclare le vol au policier, devant la mairie.',
     brush: 'Achète une brosse à dents à la pharmacie.',
-    phone: 'Appelle ta mère depuis la cabine rouge : approche-toi et touche l’étiquette orange.',
+    phone: 'Appelle ta mère depuis la cabine rouge : touche la grande affiche orange « Téléphone ici ».',
     clue: 'Qui savait que tu arrivais aujourd’hui ? Va voir Maya, l’étudiante au sweat vert qui photographie la place (le policier te l’a conseillé).',
     lie: 'Parle à Mr Pemberton, le notaire, devant le café.',
     done: 'Chapitre 1 terminé. Explore la ville en attendant la suite !'
   },
-  endCard: { title: 'Chapitre 1 terminé !', text: "Tu n'as plus rien, mais tu as un toit, un travail, un premier ami, et une piste : un ciré jaune. Le chapitre 2 t'attend : « Le double des clés ».", ok: 'Chapitre 2 ›', later: 'Plus tard' },
+  endCard: { title: 'Chapitre 1 terminé !', text: "Tu n'as plus de valise, mais tu as un toit, un travail, et un ami : Tom, le meilleur ami de ton grand-père. Et des questions : pourquoi le voleur voulait-il les clés de la maison ? Qui posait des questions sur elle avant ton arrivée ? Le chapitre 2 t'attend : « Le double des clés ».", ok: 'Chapitre 2 ›', later: 'Plus tard' },
   /* ---------- chapitre 2 « Le double des clés » (29/11, remplace « Les garants », trop abstrait pour des débutants) ----------
      Pemberton n'a pas d'autre clé, mais Arthur avait confié un double à un ami. Chaîne simple : Tom (le prix d'un croissant)
      t'envoie chez Rosa (les roses jaunes d'Arthur), qui t'envoie chez Leo (ses lunettes, « under the bench »), qui a la clé.
      Puis la maison, Marmalade, la cassette, et une lettre de Mr Crane. */
   c2: {
-    card: { title: 'Chapitre 2 · Le double des clés', text: "Mr Pemberton n'a pas d'autre clé. Mais Arthur avait confié un double à un ami. Lequel ? Demande aux habitants qui l'ont connu.", ok: 'Commencer' },
+    card: { title: 'Chapitre 2 · Le double des clés', text: "Mr Pemberton n'a pas d'autre clé. Mais ton grand-père Arthur avait confié un double à un ami. Lequel ? Demande aux habitants qui l'ont connu.", ok: 'Commencer' },
     obj: {
       intro: 'Chapitre 2 : va voir Mr Pemberton, le notaire à la casquette grise, devant le café.',
       tom: 'Qui a le double des clés ? Demande à Tom, le boulanger moustachu à la toque, dans la boulangerie.',
       rosa: 'Tom t’envoie chez Rosa, la fleuriste au chignon roux, devant sa boutique de fleurs.',
-      leo: 'Rosa a vu Arthur donner la clé à Leo, le grand-père à la casquette assis sur le banc.',
+      leo: 'Rosa a vu ton grand-père donner la clé à Leo, le grand-père à la casquette assis sur le banc.',
     },
     cap: {
-      inside: "Tu montes la colline jusqu'à la maison d'Arthur : volets bleus, rosier jaune. La clé tourne. Ça sent la poussière et le thé. Un gros chat roux descend l'escalier et se frotte à tes jambes : Marmalade, le chat d'Arthur.",
-      cassette: "Le soir, tu réécoutes la cassette d'Arthur. Des mots ressortent : « my dear »… « the garden »… « yellow roses ». Arthur parle d'un jardin.",
-      crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Cette maison m'a été promise par Arthur. » Une promesse de vente, signée…",
+      inside: "Tu montes la colline jusqu'à la maison de ton grand-père Arthur : volets bleus, rosier jaune. La clé tourne. Ça sent la poussière et le thé. Un gros chat roux descend l'escalier et se frotte à tes jambes : Marmalade, le chat de ton grand-père.",
+      cassette: "Le soir, tu réécoutes la cassette de ton grand-père Arthur. Des mots ressortent : « my dear »… « the garden »… « yellow roses ». Ton grand-père parle d'un jardin.",
+      crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Cette maison m'a été promise par Arthur. » (Arthur, ton grand-père.) Une promesse de vente, signée…",
     },
-    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme qu'Arthur lui a promis la maison. La suite arrive bientôt : « Le faux de Crane ».", ok: 'Continuer à explorer' },
+    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme que ton grand-père lui a promis la maison. La suite arrive bientôt : « Le faux de Crane ».", ok: 'Continuer à explorer' },
   },
   /* ---------- à côté de l'histoire (29/11) : gagner et dépenser de l'argent, la carte postale pour maman ----------
      Toujours un besoin réel de voyageur : demander un prix, payer, envoyer du courrier, épeler son nom. */
@@ -107,13 +114,16 @@ PV.STORY1 = {
       remind: "Tu repenses à ce que maman t'a dit au téléphone : « Envoie-moi une carte postale avec une photo de la ville ! » Tu as un appareil photo 📷 en haut de l'écran.",
       steps: { photo: '✉️ Carte pour maman : prends une photo de la ville (bouton 📷)', post: '✉️ Carte pour maman : va à la poste, à côté de la fleuriste', write: '✉️ Carte pour maman : écris-la (touche ici)', box: '✉️ Carte pour maman : mets-la dans la boîte aux lettres rouge', mail: '✉️ Du courrier t’attend à la poste !' },
       kept: '📷 Photo gardée pour la carte de maman !',
+      /* (01/12) après l'appel : la marche à suivre, en clair (l'utilisateur n'avait pas vu l'écran où l'on choisit les phrases) */
+      how: '✉️ La carte pour maman, en 3 étapes : 1. prends une photo de la ville (bouton 📷 Photo, en haut de l’écran) ; 2. va à la poste, à côté de la fleuriste : Mrs Brodie te vend la carte ; 3. choisis les phrases de ta carte, en anglais, puis poste-la dans la boîte rouge.',
+      noPhotoLine: ['A photo first, love! Take one with your camera.', 'D’abord une photo, mon petit ! Prends-en une avec ton appareil.'],
       noPhoto: "Il te faut d'abord une photo de la ville : touche l'appareil 📷 en haut de l'écran, cadre, et appuie sur le déclencheur.",
       writeTitle: 'Écris ta carte (en anglais !)', writeSub: 'Choisis une phrase par ligne. Touche une phrase pour l’entendre.', writeOk: 'C’est écrit !',
       dear: 'Dear Mum,', love: 'Love,',
       rows: [
         [['I’m fine.', 'Je vais bien.'], ['I miss you.', 'Tu me manques.'], ['I’m a bit tired.', 'Je suis un peu fatigué(e).']],
         [['Edinburgh is beautiful.', 'Édimbourg est magnifique.'], ['It’s very windy here!', 'Il y a beaucoup de vent ici !'], ['It rains a lot.', 'Il pleut beaucoup.']],
-        [['I work at a bakery.', 'Je travaille dans une boulangerie.'], ['I have a new friend, Tom.', 'J’ai un nouvel ami, Tom.'], ['I found Arthur’s house!', 'J’ai trouvé la maison d’Arthur !', 'key']]
+        [['I work at a bakery.', 'Je travaille dans une boulangerie.'], ['I have a new friend, Tom.', 'J’ai un nouvel ami, Tom.'], ['I found Grandad’s house!', 'J’ai trouvé la maison de mon grand-père !', 'key']]
       ],
       address: ['Mum', '12 rue des Lilas', '69001 Lyon', 'FRANCE'],
       posted: "Ta carte glisse dans la fente de la boîte rouge. Direction la France ! Elle arrivera dans trois jours… Dans le jeu : reviens demain à la poste.",
@@ -160,8 +170,8 @@ PV.STORY1 = {
     /* chapitre 2 : le double des clés */
     pem2: { nodes: {
       start: ["Good morning! I'm so sorry about the keys.", { fr: 'Bonjour ! Je suis vraiment désolé pour les clés.' }, 'a', "Good morning. Dreadful business with those keys, I'm so sorry.", { fr: 'Bonjour. Quelle histoire, ces clés, je suis navré.' }],
-      p2: ['No, I am sorry. But Arthur gave a spare key to a friend.', { fr: 'Non, désolé. Mais Arthur a donné un double à un ami.' }, 'b', "I'm afraid not. But Arthur left a spare key with a friend, I'm sure of it.", { fr: 'Hélas non. Mais Arthur a laissé un double chez un ami, j’en suis sûr.' }],
-      p3: ["I don't know! Ask Tom, at the bakery. He knew Arthur well.", { fr: 'Je ne sais pas ! Demande à Tom, à la boulangerie. Il connaissait bien Arthur.' }, 'c', "I couldn't say. Ask Tom at the bakery, he knew Arthur better than anyone.", { fr: 'Aucune idée. Demandez à Tom, à la boulangerie : il connaissait Arthur mieux que personne.' }],
+      p2: ['No, I am sorry. But your grandfather gave a spare key to a friend.', { fr: 'Non, désolé. Mais ton grand-père a donné un double à un ami.' }, 'b', "I'm afraid not. But your grandfather left a spare key with a friend, I'm sure of it.", { fr: 'Hélas non. Mais votre grand-père a laissé un double chez un ami, j’en suis sûr.' }],
+      p3: ["I don't know! Ask Tom, at the bakery. He knew your grandfather well.", { fr: 'Je ne sais pas ! Demande à Tom, à la boulangerie. Il connaissait bien ton grand-père.' }, 'c', "I couldn't say. Ask Tom at the bakery, he knew your grandfather better than anyone.", { fr: 'Aucune idée. Demandez à Tom, à la boulangerie : il connaissait votre grand-père mieux que personne.' }],
       end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
         a: [{ t: 'Have you got another key?', tc: "Haven't you got another key?", tr: { fr: 'Vous avez une autre clé ?' }, trc: { fr: 'Vous n’avez pas une autre clé ?' }, to: 'p2' }],
@@ -169,34 +179,35 @@ PV.STORY1 = {
         c: [{ t: 'Thank you!', tr: { fr: 'Merci !' }, to: 'END', flag: 'c2go', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
     tomK: { nodes: {
-      start: ['Hello! Arthur? He came here every morning for a croissant.', { fr: 'Salut ! Arthur ? Il venait tous les matins pour un croissant.' }, 'a', "Morning! Arthur? He was in here every morning for his croissant.", { fr: 'Bonjour ! Arthur ? Il venait chaque matin pour son croissant.' }],
-      t2: ['No, sorry. But you work here now: how much is a croissant? Look at the board!', { fr: 'Non, désolé. Mais tu travailles ici maintenant : combien coûte un croissant ? Regarde le tableau !' }, 'b'],
-      t3: ['Very good! Arthur went to see Rosa every Friday. Ask her!', { fr: 'Très bien ! Arthur allait voir Rosa tous les vendredis. Demande-lui !' }, 'c', "Spot on! Arthur popped into Rosa's every Friday. Ask her!", { fr: 'Exactement ! Arthur passait chez Rosa tous les vendredis. Demande-lui !' }],
+      start: ['Hello! The key? Your grandfather Arthur came here every morning…', { fr: 'Salut ! La clé ? Ton grand-père Arthur venait ici tous les matins…' }, 'a', "Morning! A key? Your grandfather was in here every single morning, you know…", { fr: 'Bonjour ! Une clé ? Ton grand-père venait ici tous les matins, tu sais…' }],
+      /* (01/12) « But you work here now » était trop brutal : Tom se souvient de son ami (la question du prix reste) */
+      t2: ['No, sorry. But every morning, he put the exact money for his croissant here. How much is a croissant? Look at the board!', { fr: 'Non, désolé. Mais tous les matins, il posait ici le compte juste pour son croissant. Combien coûte un croissant ? Regarde l’ardoise !' }, 'b', "I'm afraid not. But every morning for twenty years, he put the exact money for his croissant on this counter. Go on: how much is a croissant? It's on the board.", { fr: 'Hélas non. Mais chaque matin pendant vingt ans, il a posé le compte juste pour son croissant sur ce comptoir. Vas-y : combien coûte un croissant ? C’est sur l’ardoise.' }],
+      t3: ['Very good! Just like him. And every Friday, he went to see Rosa, the florist. Ask her!', { fr: 'Très bien ! Comme lui. Et tous les vendredis, il allait voir Rosa, la fleuriste. Demande-lui !' }, 'c', "Spot on! Just like him. And every Friday he popped into Rosa's, the florist. Ask her!", { fr: 'Exactement ! Comme lui. Et chaque vendredi, il passait chez Rosa, la fleuriste. Demande-lui !' }],
       end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
-        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Tu as la clé d’Arthur ?' }, to: 't2' }],
+        a: [{ t: "Have you got my grandfather's key?", tr: { fr: 'Tu as la clé de mon grand-père ?' }, to: 't2' }],
         b: [{ t: 'One pound twenty.', tc: "It's one pound twenty.", tr: { fr: 'Une livre vingt.' }, to: 't3' },
             { t: 'Twelve pounds.', tr: { fr: 'Douze livres.' }, to: 't2', reply: ['Twelve pounds? Ha ha! Look again.', { fr: 'Douze livres ? Ha ha ! Regarde encore.' }], tip: { fr: '£1.20 se dit « one pound twenty ».' } }],
         c: [{ t: 'Thanks, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'k_tom', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
     rosaK: { nodes: {
-      start: ['Hello! Arthur came here every Friday. He bought roses: your grandmother loved them.', { fr: 'Bonjour ! Arthur venait ici tous les vendredis. Il achetait des roses : ta grand-mère les adorait.' }, 'a', "Hello! Arthur came in every Friday for roses. Your grandmother's favourite, he always said.", { fr: 'Bonjour ! Arthur venait chaque vendredi chercher des roses. Les préférées de ta grand-mère, disait-il toujours.' }],
+      start: ['Hello! Your grandfather Arthur came here every Friday. He bought roses: your grandmother loved them.', { fr: 'Bonjour ! Ton grand-père Arthur venait ici tous les vendredis. Il achetait des roses : ta grand-mère les adorait.' }, 'a', "Hello! Your grandfather came in every Friday for roses. Your grandmother's favourite, he always said.", { fr: 'Bonjour ! Ton grand-père venait chaque vendredi chercher des roses. Les préférées de ta grand-mère, disait-il toujours.' }],
       r2: ['No. But tell me: what colour were his roses?', { fr: 'Non. Mais dis-moi : de quelle couleur étaient ses roses ?' }, 'b'],
       r3: ['Yes! And one Friday, he gave a key to Leo, on the bench.', { fr: 'Oui ! Et un vendredi, il a donné une clé à Leo, sur le banc.' }, 'c', "Yellow, yes! And one Friday I saw him hand a key to Leo, on the bench.", { fr: 'Jaunes, oui ! Et un vendredi, je l’ai vu donner une clé à Leo, sur le banc.' }],
       end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
-        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Tu as la clé d’Arthur ?' }, to: 'r2' }],
+        a: [{ t: "Have you got my grandfather's key?", tr: { fr: 'Tu as la clé de mon grand-père ?' }, to: 'r2' }],
         b: [{ t: 'Yellow!', tc: 'They were yellow.', tr: { fr: 'Jaunes !' }, to: 'r3' },
             { t: 'Red!', tr: { fr: 'Rouges !' }, to: 'r2', reply: ['Red? No, think of the sun!', { fr: 'Rouges ? Non, pense au soleil !' }], tip: { fr: 'Le soleil est jaune : « yellow ».' } }],
         c: [{ t: 'Thank you, Rosa!', tr: { fr: 'Merci, Rosa !' }, to: 'END', flag: 'k_rosa', reply: ['Good luck!', { fr: 'Bonne chance !' }] }]
       } },
     leoK: { nodes: {
-      start: ['Arthur? My old friend! We played chess here every Sunday.', { fr: 'Arthur ? Mon vieil ami ! On jouait aux échecs ici tous les dimanches.' }, 'a', "Arthur? Dear old Arthur! We played chess on this bench every Sunday.", { fr: 'Arthur ? Ce cher Arthur ! On jouait aux échecs sur ce banc tous les dimanches.' }],
+      start: ['Your grandfather Arthur? My old friend! We played chess here every Sunday.', { fr: 'Ton grand-père Arthur ? Mon vieil ami ! On jouait aux échecs ici tous les dimanches.' }, 'a', "Your grandfather? Dear old Arthur! We played chess on this bench every Sunday.", { fr: 'Ton grand-père ? Ce cher Arthur ! On jouait aux échecs sur ce banc tous les dimanches.' }],
       l2: ["Yes! It's in my bag. But I can't see without my glasses! They're red. Where are they?", { fr: 'Oui ! Elle est dans mon sac. Mais je ne vois rien sans mes lunettes ! Elles sont rouges. Où sont-elles ?' }, 'b', "I have! It's in my bag somewhere. Only I can't see a thing without my glasses. Red ones. Where are they?", { fr: 'Oui ! Elle est quelque part dans mon sac. Mais je ne vois rien sans mes lunettes. Des rouges. Où sont-elles ?' }],
-      l3: ["Under the bench! Thank you. Here is Arthur's key.", { fr: 'Sous le banc ! Merci. Voici la clé d’Arthur.' }, 'c'],
+      l3: ["Under the bench! Thank you. Here is your grandfather's key.", { fr: 'Sous le banc ! Merci. Voici la clé de ton grand-père.' }, 'c'],
       end: ['Welcome home!', { fr: 'Bienvenue chez toi !' }], huh: ['Eh?', { fr: 'Hein ?' }] },
       opts: {
-        a: [{ t: "Have you got Arthur's key?", tr: { fr: 'Vous avez la clé d’Arthur ?' }, to: 'l2' }],
+        a: [{ t: "Have you got my grandfather's key?", tr: { fr: 'Vous avez la clé de mon grand-père ?' }, to: 'l2' }],
         b: [{ t: "They're under the bench!", tr: { fr: 'Elles sont sous le banc !' }, to: 'l3' },
             { t: "They're on your head!", tr: { fr: 'Elles sont sur ta tête !' }, to: 'l2', reply: ["On my head? No, that's my cap!", { fr: 'Sur ma tête ? Non, ça, c’est ma casquette !' }], tip: { fr: 'Regarde bien : elles sont sous le banc, « under the bench ».' } }],
         c: [{ t: 'Thank you, Leo!', tr: { fr: 'Merci, Leo !' }, to: 'END', flag: 'key', reply: ['Welcome home!', { fr: 'Bienvenue chez toi !' }] }]
@@ -235,24 +246,32 @@ PV.STORY1 = {
       end: ['See you later!', { fr: 'À plus tard !' }] },
       opts: {
         a: [{ t: 'Thank you, Tom! See you later.', tr: { fr: 'Merci, Tom ! À plus tard.' }, to: 'END' },
-            { t: 'Can I help in the shop again?', tr: { fr: 'Je peux encore aider au magasin ?' }, to: 'END', flag: 'rework', reply: ['Of course! Come behind the counter. Here comes a customer.', { fr: 'Bien sûr ! Passe derrière le comptoir. Voilà un client.' }] }]
+            { t: 'Can I help in the shop again?', tr: { fr: 'Je peux encore aider au magasin ?' }, to: 'END', flag: 'rework', reply: ["Of course! Come behind the counter. Let's wait for a customer.", { fr: 'Bien sûr ! Passe derrière le comptoir. Attendons un client.' }] }]
       } },
     tomHelp: { nodes: {
       start: ["Oh no! Are you OK? I'm Tom, the baker.", { fr: 'Oh non ! Ça va ? Je suis Tom, le boulanger.' }, 'a', "Oh dear, are you all right? I'm Tom — I run the bakery over there.", { fr: 'Oh là là, ça va ? Je suis Tom, je tiens la boulangerie, là-bas.' }],
+      /* (01/12) Tom, le meilleur ami de ton grand-père : des souvenirs, et une première question sans réponse */
+      f1: ["Wait… Are you Arthur's grandchild? Your grandfather told me about you!", { fr: 'Attends… Tu es le petit-enfant d’Arthur ? Ton grand-père m’a parlé de toi !' }, 'f', "Hang on. You're Arthur's grandchild, aren't you? Your grandfather talked about you all the time!", { fr: 'Attends. Tu es le petit-enfant d’Arthur, non ? Ton grand-père parlait de toi tout le temps !' }],
+      f2: ['Yes! He was my best friend. He came here every morning, for a croissant and a chat.', { fr: 'Oui ! C’était mon meilleur ami. Il venait ici tous les matins, pour un croissant et pour discuter.' }, 'g', "Knew him? He was my best friend! Every morning at seven: one croissant, one cup of tea, and a good long chat.", { fr: 'Si je le connaissais ? C’était mon meilleur ami ! Tous les matins à sept heures : un croissant, une tasse de thé, et une bonne discussion.' }],
+      f3: ['Every morning! But last spring, he was worried. He never told me why.', { fr: 'Tous les matins ! Mais au printemps dernier, il était inquiet. Il ne m’a jamais dit pourquoi.' }, 'h', "Every single one. But last spring, something was worrying him. He never told me what.", { fr: 'Sans exception. Mais au printemps dernier, quelque chose le tracassait. Il ne m’a jamais dit quoi.' }],
       j2: ['You have nothing? You can sleep above my bakery.', { fr: 'Tu n’as plus rien ? Tu peux dormir au-dessus de ma boulangerie.' }, 'b', "You've got nothing at all? Right — you can stay in the little room above my bakery.", { fr: 'Tu n’as plus rien du tout ? Bon : tu peux loger dans la petite chambre au-dessus de ma boulangerie.' }],
       j3: ['And you help me in the mornings. OK?', { fr: 'Et tu m’aides le matin. D’accord ?' }, 'c', 'In exchange, you give me a hand in the shop. Deal?', { fr: 'En échange, tu me donnes un coup de main à la boutique. Marché conclu ?' }],
       end: ['Great! Come to the bakery.', { fr: 'Super ! Viens à la boulangerie.' }],
       huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
         a: [{ t: "Sorry, could you say that again?", tr: { fr: 'Pardon, vous pouvez répéter ?' }, to: 'start', again: 1 },
-            { t: 'No! A man took my suitcase!', tc: 'Not really. Someone just stole my suitcase!', tr: { fr: 'Non ! Un homme a pris ma valise !' }, trc: { fr: 'Pas vraiment. Quelqu’un vient de voler ma valise !' }, to: 'j2' }],
+            { t: 'No! A man took my suitcase!', tc: 'Not really. Someone just stole my suitcase!', tr: { fr: 'Non ! Un homme a pris ma valise !' }, trc: { fr: 'Pas vraiment. Quelqu’un vient de voler ma valise !' }, to: 'f1',
+              reply: ["Your suitcase? Oh no! Wait… Are you Arthur's grandchild? Your grandfather told me about you!", { fr: 'Ta valise ? Oh non ! Attends… Tu es le petit-enfant d’Arthur ? Ton grand-père m’a parlé de toi !' }, "Your suitcase? Oh, you poor thing… Hang on. You're Arthur's grandchild, aren't you? Your grandfather talked about you all the time!", { fr: 'Ta valise ? Oh, mon pauvre… Attends. Tu es le petit-enfant d’Arthur, non ? Ton grand-père parlait de toi tout le temps !' }] }],
+        f: [{ t: 'You knew my grandfather?', tc: 'You knew my grandfather?', tr: { fr: 'Vous connaissiez mon grand-père ?' }, to: 'f2' }],
+        g: [{ t: 'Every morning?', tc: 'Every single morning?', tr: { fr: 'Tous les matins ?' }, trc: { fr: 'Vraiment tous les matins ?' }, to: 'f3' }],
+        h: [{ t: "That's strange…", tc: "That's strange. I didn't know.", tr: { fr: 'C’est bizarre…' }, trc: { fr: 'C’est bizarre. Je ne savais pas.' }, to: 'j2' }],
         b: [{ t: 'Really? Thank you!', tc: "Really? That's so kind of you!", tr: { fr: 'C’est vrai ? Merci !' }, trc: { fr: 'C’est vrai ? C’est très gentil !' }, to: 'j3' }],
         c: [{ t: 'OK! Thank you, Tom.', tc: 'Deal! When do I start?', tr: { fr: 'D’accord ! Merci, Tom.' }, trc: { fr: 'Marché conclu ! Je commence quand ?' }, to: 'END', reply: ['Great! Come to the bakery.', { fr: 'Super ! Viens à la boulangerie.' }, 'Right now! Come on, the bakery is just there.', { fr: 'Tout de suite ! Allez, la boulangerie est juste là.' }] }]
       } },
     shop: { nodes: {
       start: ['You serve the customers. The prices are on the board.', { fr: 'Tu sers les clients. Les prix sont sur l’ardoise.' }, 'a', "Right, you're on the till. Prices are on the board — take your time.", { fr: 'Bon, tu tiens la caisse. Les prix sont sur l’ardoise, prends ton temps.' }],
-      end: ['Here is a customer!', { fr: 'Voilà un client !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
-      opts: { a: [{ t: 'OK!', tc: 'Got it!', tr: { fr: 'D’accord !' }, trc: { fr: 'Compris !' }, to: 'END', reply: ['Here is a customer!', { fr: 'Voilà un client !' }, 'Here comes your first customer!', { fr: 'Voilà ton premier client !' }] }] } },
+      end: ["Let's wait for a customer.", { fr: 'Attendons un client.' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: { a: [{ t: 'OK!', tc: 'Got it!', tr: { fr: 'D’accord !' }, trc: { fr: 'Compris !' }, to: 'END', reply: ["Let's wait for a customer.", { fr: 'Attendons un client.' }, "Right, let's wait for your first customer.", { fr: 'Bon, attendons ton premier client.' }] }] } },
     jack: { nodes: {
       start: ['Hello! One croissant, please.', { fr: 'Bonjour ! Un croissant, s’il vous plaît.' }, 'a', 'Hiya! Can I have a croissant, please?', { fr: 'Salut ! Je peux avoir un croissant, s’il vous plaît ?' }],
       k2: ['Here you are. Thank you!', { fr: 'Voilà. Merci !' }, 'b'],
@@ -276,10 +295,11 @@ PV.STORY1 = {
     pay: { nodes: {
       start: ["Well done! Here's five pounds for you.", { fr: 'Bravo ! Voilà cinq livres pour toi.' }, 'a', "Brilliant, you're a natural! Here's a fiver for this morning.", { fr: 'Génial, tu es doué ! Voilà un billet de cinq livres pour ce matin.' }],
       end: ['Now go to the police!', { fr: 'Maintenant, va voir la police !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
-      opts: { a: [{ t: 'Thank you, Tom!', tc: 'Cheers, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'paid', reply: ['Now go to the police. And buy a toothbrush!', { fr: 'Maintenant, va voir la police. Et achète une brosse à dents !' }, 'Now go and report that theft. And get yourself a toothbrush!', { fr: 'Maintenant, va déclarer ce vol. Et achète-toi une brosse à dents !' }] }] } },
+      opts: { a: [{ t: 'Thank you, Tom!', tc: 'Cheers, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'paid', reply: ['Now go to the police. And buy a toothbrush: you have nothing now!', { fr: 'Maintenant, va voir la police. Et achète une brosse à dents : tu n’as plus rien !' }, 'Now go and report that theft. And get yourself a toothbrush: everything you had was in that suitcase!', { fr: 'Maintenant, va déclarer ce vol. Et achète-toi une brosse à dents : tout ce que tu avais était dans cette valise !' }] }] } },
     okafor: { nodes: {
-      start: ['Hello! Can I help you?', { fr: 'Bonjour ! Je peux vous aider ?' }, 'a', 'Hello there! What can I get you?', { fr: 'Bonjour ! Qu’est-ce qu’il vous faut ?' }],
-      o1: ['Of course. Here you are.', { fr: 'Bien sûr. Voilà.' }, 'p', 'Of course. Here we are.'],
+      start: ['Hello! Can I help you?', { fr: 'Bonjour ! Je peux vous aider ?' }, 'a', "Hello there! You're the one with the stolen suitcase, aren't you? News travels fast here. What can I get you?", { fr: 'Bonjour ! C’est vous, la valise volée ? Ici, les nouvelles vont vite. Qu’est-ce qu’il vous faut ?' }],
+      /* (01/12) pourquoi une brosse à dents : tout était dans la valise volée, Mr Okafor le dit */
+      o1: ['Of course. Your toothbrush was in your suitcase? Oh dear. Here you are.', { fr: 'Bien sûr. Ta brosse à dents était dans ta valise ? Oh là là. Voilà.' }, 'p', 'Of course. Everything was in that suitcase, I suppose? Here we are, then.', { fr: 'Bien sûr. Tout était dans cette valise, je suppose ? Voilà, alors.' }],
       o2: ['Two pounds, please.', { fr: 'Deux livres, s’il vous plaît.' }, 'b', "That's two pounds, please."],
       end: ['Goodbye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
@@ -296,15 +316,18 @@ PV.STORY1 = {
       j4: ["What's your name?", { fr: 'Comment tu t’appelles ?' }, 'd', 'Right. And your name, please?', { fr: 'Bien. Et votre nom, s’il vous plaît ?' }],
       j5: ['Can you spell it, please?', { fr: 'Tu peux l’épeler, s’il te plaît ?' }, 'e'],
       j6: ['Thank you. Your number is two, four, seven.', { fr: 'Merci. Ton numéro de dossier est le 247.' }, 'f', "Thank you. Your crime number is two-four-seven. Don't lose it!", { fr: 'Merci. Votre numéro de plainte est le 247. Ne le perdez pas !' }],
+      /* (01/12) un mystère : avant ton arrivée, un homme posait déjà des questions sur la maison */
+      j7: ["Funny… Yesterday, a man asked me about your grandfather's house.", { fr: 'Bizarre… Hier, un homme m’a posé des questions sur la maison de ton grand-père.' }, 'g', "Funny thing… Only yesterday, a gentleman was asking me about your grandfather's house. Who lives there now, that sort of thing.", { fr: 'C’est drôle… Pas plus tard qu’hier, un monsieur me posait des questions sur la maison de ton grand-père. Qui y habite maintenant, ce genre de choses.' }],
       end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
       opts: {
+        g: [{ t: 'A man? Who?', tc: 'A man? Who was he?', tr: { fr: 'Un homme ? Qui ?' }, trc: { fr: 'Un homme ? C’était qui ?' }, flag: 'police', to: 'END', reply: ["I don't know. He didn't say his name. Talk to Maya, the student in the green hoodie. She takes photos of the square every day.", { fr: 'Je ne sais pas. Il n’a pas dit son nom. Parle à Maya, l’étudiante au sweat vert. Elle photographie la place tous les jours.' }, "No idea. He didn't leave a name. Have a word with Maya, the student in the green hoodie: she photographs the square every day.", { fr: 'Aucune idée. Il n’a pas laissé de nom. Va voir Maya, l’étudiante au sweat vert : elle photographie la place tous les jours.' }] }],
         a: [{ t: 'Excuse me. A man took my suitcase.', tc: 'Excuse me. Someone stole my suitcase by the fountain.', tr: { fr: 'Excusez-moi. Un homme a pris ma valise.' }, trc: { fr: 'Excusez-moi. Quelqu’un a volé ma valise près de la fontaine.' }, to: 'j2' },
             { t: "I'm hungry.", tr: { fr: 'J’ai faim.' }, to: 'start', reply: ['Sorry? What happened?', { fr: 'Pardon ? Qu’est-ce qui s’est passé ?' }] }],
         b: [{ t: "It's red.", tr: { fr: 'Elle est rouge.' }, to: 'j3' }, { t: "It's blue.", tr: { fr: 'Elle est bleue.' }, to: 'j2', reply: ['Blue? Are you sure?', { fr: 'Bleue ? Tu es sûr ?' }], tip: { fr: 'Ta valise est rouge : « It’s red ».' } }],
         c: [{ t: 'Big.', tc: "It's quite big.", tr: { fr: 'Grande.' }, to: 'j4' }, { t: 'Small.', tr: { fr: 'Petite.' }, to: 'j4' }],
         d: [{ t: 'My name is {n}.', tr: { fr: 'Je m’appelle {n}.' }, to: 'j5' }],
         e: [{ t: '{sp}', tr: { fr: '(ton prénom, lettre par lettre)' }, to: 'j6' }, { t: '{sw}', tr: { fr: '(lettres dans le désordre)' }, to: 'j5', reply: ['Sorry? Again, please.', { fr: 'Pardon ? Encore, s’il te plaît.' }], tip: { fr: 'Épelle ton prénom lettre par lettre, dans l’ordre.' } }],
-        f: [{ t: 'Two, four, seven. Thank you!', tr: { fr: 'Deux, quatre, sept. Merci !' }, flag: 'police', to: 'END', reply: ['Good luck! And talk to Maya, the student in the green hoodie. She takes photos of the square every day.', { fr: 'Bonne chance ! Et parle à Maya, l’étudiante au sweat vert. Elle photographie la place tous les jours.' }] },
+        f: [{ t: 'Two, four, seven. Thank you!', tr: { fr: 'Deux, quatre, sept. Merci !' }, to: 'j7' },
             { t: 'Two, seven, four?', tr: { fr: 'Deux, sept, quatre ?' }, to: 'j6', reply: ['No: two, four, seven.', { fr: 'Non : deux, quatre, sept.' }] }]
       } },
     operator: { nodes: {
@@ -336,7 +359,7 @@ PV.STORY1 = {
             { t: 'Did you talk about me?', tc: 'Did you tell anyone I was arriving today?', tr: { fr: 'Vous avez parlé de moi ?' }, trc: { fr: 'Vous avez dit à quelqu’un que j’arrivais aujourd’hui ?' }, to: 'p2' }],
         b: [{ t: 'Look at this photo.', tc: 'Then how do you explain this photo?', tr: { fr: 'Regardez cette photo.' }, trc: { fr: 'Alors comment expliquez-vous cette photo ?' }, need: 'photo', to: 'p3' },
             { t: 'OK, sorry.', tr: { fr: 'D’accord, pardon.' }, to: 'END', flag: 'lied', reply: ['Good day!', { fr: 'Bonne journée !' }] }],
-        c: [{ t: "A yellow coat? That's the thief!", tc: "A yellow raincoat? That's the man who stole my suitcase!", tr: { fr: 'Un ciré jaune ? C’est le voleur !' }, trc: { fr: 'Un ciré jaune ? C’est l’homme qui a volé ma valise !' }, to: 'END', flag: 'truth', reply: ["Oh dear! I'm so sorry! And the house keys were in your suitcase. I don't have another key!", { fr: 'Oh là là ! Je suis vraiment désolé ! Et les clés de la maison étaient dans ta valise. Je n’ai pas d’autre clé !' }, "Good heavens… I'm terribly sorry. And Arthur's keys were in that suitcase: the only set. We must get them back.", { fr: 'Grands dieux… Je suis vraiment navré. Et les clés d’Arthur étaient dans cette valise : les seules. Il faut les retrouver.' }] }]
+        c: [{ t: "A yellow coat? That's the thief!", tc: "A yellow raincoat? That's the man who stole my suitcase!", tr: { fr: 'Un ciré jaune ? C’est le voleur !' }, trc: { fr: 'Un ciré jaune ? C’est l’homme qui a volé ma valise !' }, to: 'END', flag: 'truth', reply: ["Oh dear! I'm so sorry! And the house keys were in your suitcase. I don't have another key!", { fr: 'Oh là là ! Je suis vraiment désolé ! Et les clés de la maison étaient dans ta valise. Je n’ai pas d’autre clé !' }, "Good heavens… I'm terribly sorry. And your grandfather's keys were in that suitcase: the only set. We must get them back.", { fr: 'Grands dieux… Je suis vraiment navré. Et les clés de votre grand-père étaient dans cette valise : les seules. Il faut les retrouver.' }] }]
       } }
   }
 };

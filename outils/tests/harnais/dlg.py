@@ -10,6 +10,8 @@ class FakeSR { constructor(){ this.phrases=[]; this._on=false; }
   setTimeout(()=>{ if(!this._on) return; const r=[Object.assign([{transcript:q}],{isFinal:true})]; this.onresult&&this.onresult({results:r}); setTimeout(()=>this._end(),100); },700); }
  _end(){ if(!this._on) return; this._on=false; this.onend&&this.onend(); }
  stop(){ setTimeout(()=>this._end(),30); } abort(){ setTimeout(()=>{ if(!this._on) return; this.onerror&&this.onerror({error:'aborted'}); this._end(); },10); } }
+/* (01/12) voix du navigateur simulée : sans écran, la vraie ne finit jamais, et les discussions attendent maintenant la fin de la voix */
+try { const ss=window.speechSynthesis; if(ss){ let sp=false; ss.speak=u=>{ sp=true; setTimeout(()=>{ sp=false; u.onend&&u.onend(); }, 300+String(u.text).length*12); }; ss.cancel=()=>{ sp=false; }; Object.defineProperty(ss,'speaking',{get:()=>sp}); } } catch(e){}
 window.webkitSpeechRecognition=FakeSR; window.SpeechRecognition=FakeSR; window.SpeechRecognitionPhrase=function(p,b){this.phrase=p;this.boost=b;};
 navigator.mediaDevices && (navigator.mediaDevices.getUserMedia=()=>Promise.resolve({getAudioTracks:()=>[{readyState:'live',muted:false}],getTracks:()=>[]}));
 """

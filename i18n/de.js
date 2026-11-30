@@ -27,7 +27,7 @@ PV.UI.de = {
   noCards: 'Noch keine Wörter gemerkt. Tippe in der Stadt auf einen Gegenstand und dann auf „Merken“.', howSay: 'Wie sagt man…?',
   reviewDone: 'Wiederholung für heute fertig. Komm morgen wieder!', dueN: '{n} heute zu wiederholen',
   storiesTitle: 'Geschichten', storiesSub: 'Kurze Geschichten, Wort für Wort vorgelesen. Tippe auf einen Satz, um ihn zu übersetzen.',
-  beginner: 'Anfänger', minRead: '{n} Min.', readDone: 'Gelesen', play: 'Anhören', pause: 'Pause', slow: 'Langsamer', back: 'Zurück',
+  beginner: 'Anfänger', minRead: '{n} Min.', readDone: 'Gelesen', play: 'Anhören', pause: 'Pause', slow: 'Langsamer', back: 'Zurück', bakeryOpening: 'Die Bäckerei öffnet ihre Türen…',
   storyDone: 'Geschichte fertig! +20 XP', tapHint: 'Tippe auf einen Satz, um die Übersetzung zu sehen.',
   progTitle: 'Dein Fortschritt', goalTitle: 'Tagesziel', minUnit: 'Min.', goalPick: 'Mein tägliches Ziel', goalDone: 'Tagesziel erreicht! +20 XP',
   streakTitle: 'Tage in Folge', streakHint: 'Komm jeden Tag wieder, damit deine Flamme brennt.',
