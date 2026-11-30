@@ -58,6 +58,10 @@ def run(b):
     time.sleep(1); logs.append('étape ' + json.dumps(pg.evaluate('PVT.story()'), ensure_ascii=False))
     pg.evaluate("PVStory.obj('phonebox')"); logs.append('cabine: ' + dialog(None, [0,0,0]))
     logs.append('maman: ' + cap('9_mum'))
+    for _ in range(40):
+        if (pg.evaluate('PVT.story()') or {}).get('step') == 'clue': break
+        time.sleep(.25)
+    logs.append('avant maya ' + json.dumps(pg.evaluate("[PVT.story().step, document.body.className, document.getElementById('dlg').className, (document.getElementById('cap')||{}).className]")))
     pg.evaluate("PVT.openNpc('maya')"); logs.append('maya: ' + dialog(None, [0,0]))
     pg.evaluate("PVT.openNpc('pemberton')"); logs.append('notaire: ' + dialog('10_lie', [0,0,0]))
     logs.append('fin: ' + cap('11_end')); time.sleep(.8)

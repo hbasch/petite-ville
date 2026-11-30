@@ -25,5 +25,5 @@ Mesuré sans écran (Chromium, rendu logiciel), écran de téléphone 390 × 760
 1. **Fusionner le décor qui ne bouge pas** (par matière) sur la place, comme dans la boulangerie : environ deux fois moins d'appels de dessin au centre et à la gare.
 2. **Boulangerie** : moins de segments sur les pains et viennoiseries en code (les sphères bosselées font l'essentiel des 470 000 triangles).
 3. **Musique** : réencoder les deux morceaux à 64 kb/s (−1,4 Mo) et ne charger celle des discussions qu'à la première discussion.
-4. **Retirer `assets/rosa_v1.glb`** (557 Ko, plus utilisé).
+4. ~~Retirer `assets/rosa_v1.glb`~~ : fait le 30/11.
 5. Essayer sur iPhone avec `?debug` à la gare et au centre (les deux vues les plus lourdes).

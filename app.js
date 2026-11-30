@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const CFG = window.PV_CONFIG || {};
 const SB = (CFG.url && CFG.key && window.supabase) ? window.supabase.createClient(CFG.url, CFG.key) : null;
+const ONLINE = /[?&]enligne\b/.test(location.search); /* (30/11) place en ligne (essai) : sans histoire, rien n'est enregistré */
 const W = PV.WORDS, IDS = Object.keys(W), GOAL = 12;
 const ymd = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 const today = () => ymd(new Date());
@@ -32,7 +33,7 @@ function applyUI() {
   document.querySelectorAll('[data-i]').forEach(e => { const v = U[e.dataset.i]; if (typeof v === 'string') e.textContent = v; });
   if ($('uiSel')) $('uiSel').value = ui;
 }
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), 2200); }
+function toast(msg) { const t = $('toast'); const m = /^« ([\s\S]+) » — ([\s\S]+)$/.exec(msg || ''); if (m) { t.textContent = ''; t.appendChild(document.createTextNode('« ' + m[1] + ' »')); t.appendChild(el('small', null, m[2])); } else t.textContent = msg; t.classList.remove('hidden'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), Math.min(5200, 2200 + String(msg || '').length * 30)); }
 
 /* ---------- voix ---------- */
 let voice = null, lastAct = Date.now();
@@ -275,6 +276,7 @@ const PVMUS = window.PVMUS = (() => {
   const on = () => { try { return localStorage.getItem('pv_music') !== '0'; } catch (e) { return true; } };
   /* (30/11) boucle sans trou : les morceaux Suno finissent par un fondu ; deux lecteurs par morceau, le second repart du début
      quand le premier entre dans son fondu final (loopAt, mesuré : −4 s et −5 s), et le premier s'éteint tout seul */
+  const SILENCE = 'assets/musique/silence.mp3';
   const TR = { town: { src: 'assets/musique/village.mp3', vol: .16, loopAt: 179.6 }, talk: { src: 'assets/musique/dialogue.mp3', vol: .12, loopAt: 172.7 } };
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
   /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
@@ -302,18 +304,23 @@ const PVMUS = window.PVMUS = (() => {
   function node(k) {
     const t = TR[k]; if (t.els) return t; if (!actx) return null;
     try { t.g = actx.createGain(); t.g.gain.value = 0; t.g.connect(actx.destination); } catch (e) { t.g = null; }
+    /* (30/11) musique plus légère : seul le lecteur qui joue tout de suite charge le morceau ; les autres reçoivent un silence de 0,3 s
+       (assez pour être « débloqués » sur iPhone pendant le premier toucher) et le vrai fichier seulement quand il en faut :
+       la musique des discussions à la première discussion, le second lecteur 15 s avant le raccord de la boucle */
     t.cur = 0; t.els = [0, 1].map(i => {
-      const el = new Audio(t.src); el.preload = i ? 'none' : 'auto'; let g = null;
+      const first = k === 'town' && i === 0, el = new Audio(first ? t.src : SILENCE); el.preload = first ? 'auto' : 'none'; let g = null;
       try { if (t.g) { g = actx.createGain(); actx.createMediaElementSource(el).connect(g); g.connect(t.g); } } catch (e) { g = null; }
-      el.addEventListener('timeupdate', () => { if (i === t.cur && el.currentTime >= t.loopAt) handoff(t); });
-      el.addEventListener('ended', () => { if (i === t.cur) handoff(t); });
-      return { el, g };
+      const p = { el, g, real: first };
+      el.addEventListener('timeupdate', () => { if (i !== t.cur || !p.real) return; if (el.currentTime >= t.loopAt - 15) arm(t, 1 - i); if (el.currentTime >= t.loopAt) handoff(t); });
+      el.addEventListener('ended', () => { if (i === t.cur && p.real) handoff(t); });
+      return p;
     });
     t.el = t.els[0].el;
     return t;
   }
+  function arm(t, i) { const p = t.els[i]; if (p.real) return; p.real = true; try { p.el.src = t.src; p.el.preload = 'auto'; p.el.load(); } catch (e) { /* */ } }
   function handoff(t) {
-    const n = t.els[1 - t.cur]; t.cur = 1 - t.cur; t.el = n.el;
+    arm(t, 1 - t.cur); const n = t.els[1 - t.cur]; t.cur = 1 - t.cur; t.el = n.el;
     try { n.el.currentTime = 0; } catch (e) { /* */ }
     if (n.g) { n.g.gain.cancelScheduledValues(actx.currentTime); n.g.gain.setValueAtTime(0, actx.currentTime); n.g.gain.linearRampToValueAtTime(1, actx.currentTime + .8); }
     if (t.want) n.el.play().catch(() => {});
@@ -323,7 +330,7 @@ const PVMUS = window.PVMUS = (() => {
     Object.keys(TR).forEach(k => {
       const t = node(k); if (!t) return; const want = on() && !document.hidden && k === cur && !ducked ? t.vol : 0; t.want = !!want;
       if (t.g) t.g.gain.setTargetAtTime(want, actx.currentTime, want ? .6 : .35); else t.els.forEach(p => { p.el.volume = want; });
-      if (want && t.el.paused) t.el.play().catch(() => {});
+      if (want) arm(t, t.cur); if (want && t.el.paused) t.el.play().catch(() => {});
       clearTimeout(t.h); if (!want) t.h = setTimeout(() => { if (!(on() && k === cur && !ducked && !document.hidden)) t.els.forEach(p => p.el.pause()); }, 1600);
     });
     applyLay();
@@ -624,6 +631,7 @@ function normalizeP(d) {
 const levelOf = xp => { let i = 0; PV.LEVELS.forEach((t, k) => { if (xp >= t) i = k; }); return i; };
 let saveH = null;
 function save(now) {
+  if (ONLINE) return;
   clearTimeout(saveH);
   const run = async () => {
     store.set('pv_guest', P);
@@ -768,7 +776,7 @@ async function boot() {
 
 /* ---------- démarrage ---------- */
 function start() {
-  ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui);
+  ui = P.ui; T = 'en'; P.t = T; store.set('pv_ui', ui); /* (30/11) version polonaise retirée : tout le monde apprend l'anglais */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
   touchDay(); applyUI(); save();
   $('onb').classList.add('hidden');
@@ -809,11 +817,11 @@ function start() {
         const l = mine && kind === 'pet' ? [CAT_TXT().petMine[0].replace('{n}', nm), CAT_TXT().petMine[1]] : lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
       } };
     if (P.items && P.items.rose) PVClay.playerLook.rose = true;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); if (PVNet) setTimeout(() => PVNet.start(), 800); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
   }
   started = true;
 }
-function showIntro(kind) {
+function showIntro(kind) { if (ONLINE) return; /* (30/11) pas de tutoriel sur la place en ligne */
   const t = kind === 'town';
   $('introTitleTxt').textContent = t ? U.townIntroTitle : U.introTitle;
   $('shopName').textContent = t ? 'Petite Ville' : '';
@@ -827,14 +835,23 @@ $('enter').onclick = () => { $('intro').classList.add('hidden'); if (place === '
 /* ---------- la place et la boulangerie ---------- */
 function setPlaceUI() {
   if (window.PVMUS) setTimeout(() => PVMUS.refresh(), 0);
-  const inB = place === 'bakery';
+  const inB = place === 'bakery'; document.body.classList.toggle('inBakery', inB);
   $('timeBtn').classList.toggle('hidden', inB); if (inB) timePop(false);
   /* (29/11) on ne voyait pas que ce bouton ouvre la carte ; sur téléphone, l'icône seule (tout tient sur une ligne) */
   $('placeName').innerHTML = ''; $('placeName').append(el('span', 'ic', inB ? '←' : '🗺️'), el('span', 'lbl', ' ' + (inB ? U.backToSquare : (U.mapTip || U.placeSquare)))); $('placeBtn').classList.toggle('mapMode', !inB);
   $('ct').classList.toggle('hidden', inB); $('c').classList.toggle('hidden', !inB);
   $('photoBtn').classList.toggle('hidden', inB); $('exitBtn').classList.toggle('hidden', !inB);
 }
-function enterBakery() {
+/* (30/11) fondu crème quand on entre ou qu'on sort : le changement de lieu ne se fait plus d'un coup */
+let veilBusy = false;
+function veil(fn) {
+  let v = $('veil'); if (!v) { v = el('div'); v.id = 'veil'; document.body.appendChild(v); }
+  if (veilBusy) return; if (matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { fn(); return; }
+  veilBusy = true; v.classList.add('on');
+  setTimeout(() => { try { fn(); } finally { setTimeout(() => { v.classList.remove('on'); veilBusy = false; }, 80); } }, 240);
+}
+function enterBakery() { veil(enterBakeryNow); }
+function enterBakeryNow() {
   PVSFX('door');
   /* (30/11) la première fois (hors du travail du chapitre 1) : où sont les histoires */
   setTimeout(() => { const sw = L.story && !L.story.off && L.story.step === 'work'; if (!L.bookTip && !sw && place === 'bakery') { L.bookTip = 1; save(); toast(U.bookTip || '📖'); } }, 2600);
@@ -842,8 +859,8 @@ function enterBakery() {
   if (!bakeryBuilt && window.THREE) {
     bakeryBuilt = true;
     const H = { board: S.board, open: S.open, flour: S.flour, pal: (PV.PALS || {})[palette()],
-      label: id => L.found.includes(id) ? W[id][T] : '?', found: id => L.found.includes(id),
-      pick: id => { if (tab !== 'town' || place !== 'bakery') return; if (id === 'book') { openStories(); return; } if (id === 'baker') { if (!(window.PVStory && PVStory.bakerTalk && PVStory.bakerTalk())) openDlg(); } else if (OBJ_ON) showWord(id); },
+      label: id => L.found.includes(id) ? W[id][T] : '?', found: id => L.found.includes(id), objOn: OBJ_ON,
+      pick: id => { if (tab !== 'town' || place !== 'bakery') return; if (id === 'book') { openStories(); return; } if (id === 'baker' || id === 'till') /* (30/11) la caisse : on paie chez Tom */ { if (!(window.PVStory && PVStory.bakerTalk && PVStory.bakerTalk())) openDlg(); } else if (OBJ_ON) showWord(id); },
       busy: () => toast(U.busyJob || 'Pas maintenant : les clients attendent !'),
       bubble: () => !tasks.pay, active: () => place === 'bakery' && !document.hidden, exit: () => { if (place === 'bakery') exitBakery(); } };
     window.buildScene(H);
@@ -852,8 +869,85 @@ function enterBakery() {
   if (!(window.PVStory && PVStory.place('bakery')) && !L.found.some(id => !TOWN.has(id))) showIntro('bakery');
   say(T === 'pl' ? 'Dzień dobry!' : 'Hello!', { who: 'passerby' });
 }
-function exitBakery() { place = 'town'; show(null); if (town) town.placeAtBakery(); setPlaceUI(); }
+function exitBakery() { veil(exitBakeryNow); }
+function exitBakeryNow() { place = 'town'; show(null); if (town) town.placeAtBakery(); setPlaceUI(); }
 
+
+/* ---------- (30/11) place en ligne (essai) : ?enligne ----------
+   Une place à part, sans l'histoire et sans rien enregistrer. On y voit les autres joueurs (Supabase Realtime : « présence » pour
+   savoir qui est là, « broadcast » pour les déplacements, 3 par seconde au plus et seulement quand on bouge), on leur fait coucou et
+   on leur parle avec des phrases anglaises toutes prêtes (pas de texte libre : rien à modérer). */
+const NET_PH = [["Hello!", {"fr": "Bonjour !", "es": "¡Hola!", "pt": "Olá!", "it": "Ciao!", "de": "Hallo!", "pl": "Cześć!"}],
+  ["Hi! How are you?", {"fr": "Salut ! Ça va ?", "es": "¡Hola! ¿Qué tal?", "pt": "Oi! Tudo bem?", "it": "Ciao! Come stai?", "de": "Hallo! Wie geht's?", "pl": "Cześć! Jak się masz?"}],
+  ["I'm fine, thanks! And you?", {"fr": "Ça va bien, merci ! Et toi ?", "es": "Bien, ¡gracias! ¿Y tú?", "pt": "Tudo bem, obrigado! E você?", "it": "Bene, grazie! E tu?", "de": "Gut, danke! Und dir?", "pl": "Dobrze, dzięki! A ty?"}],
+  ["What's your name?", {"fr": "Comment tu t'appelles ?", "es": "¿Cómo te llamas?", "pt": "Como você se chama?", "it": "Come ti chiami?", "de": "Wie heißt du?", "pl": "Jak masz na imię?"}],
+  ["My name is {name}.", {"fr": "Je m'appelle {name}.", "es": "Me llamo {name}.", "pt": "Meu nome é {name}.", "it": "Mi chiamo {name}.", "de": "Ich heiße {name}.", "pl": "Mam na imię {name}."}],
+  ["Nice to meet you!", {"fr": "Enchanté(e) !", "es": "¡Encantado/a!", "pt": "Prazer em conhecer!", "it": "Piacere!", "de": "Freut mich!", "pl": "Miło cię poznać!"}],
+  ["Where are you from?", {"fr": "Tu viens d'où ?", "es": "¿De dónde eres?", "pt": "De onde você é?", "it": "Di dove sei?", "de": "Woher kommst du?", "pl": "Skąd jesteś?"}],
+  ["I'm learning English.", {"fr": "J'apprends l'anglais.", "es": "Estoy aprendiendo inglés.", "pt": "Estou aprendendo inglês.", "it": "Sto imparando l'inglese.", "de": "Ich lerne Englisch.", "pl": "Uczę się angielskiego."}],
+  ["Do you like this town?", {"fr": "Tu aimes cette ville ?", "es": "¿Te gusta este pueblo?", "pt": "Você gosta desta cidade?", "it": "Ti piace questa città?", "de": "Gefällt dir die Stadt?", "pl": "Podoba ci się to miasteczko?"}],
+  ["Yes, I love it!", {"fr": "Oui, j'adore !", "es": "¡Sí, me encanta!", "pt": "Sim, eu adoro!", "it": "Sì, la adoro!", "de": "Ja, ich liebe sie!", "pl": "Tak, uwielbiam je!"}],
+  ["Follow me!", {"fr": "Suis-moi !", "es": "¡Sígueme!", "pt": "Me segue!", "it": "Seguimi!", "de": "Folge mir!", "pl": "Chodź za mną!"}],
+  ["Let's go to the bakery!", {"fr": "Allons à la boulangerie !", "es": "¡Vamos a la panadería!", "pt": "Vamos à padaria!", "it": "Andiamo al forno!", "de": "Lass uns zur Bäckerei gehen!", "pl": "Chodźmy do piekarni!"}],
+  ["Thank you!", {"fr": "Merci !", "es": "¡Gracias!", "pt": "Obrigado!", "it": "Grazie!", "de": "Danke!", "pl": "Dziękuję!"}],
+  ["Goodbye! See you soon!", {"fr": "Au revoir ! À bientôt !", "es": "¡Adiós! ¡Hasta pronto!", "pt": "Tchau! Até logo!", "it": "Ciao! A presto!", "de": "Tschüss! Bis bald!", "pl": "Do widzenia! Do zobaczenia!"}]];
+const PVNet = (() => {
+  if (!ONLINE) return null;
+  let ch = null, myId = null, joined = false, last = 0, lastSent = null, count = 1, failed = false;
+  const names = {}, myName = () => String(P.pseudo || 'Player').slice(0, 14);
+  const netId = () => { try { let v = sessionStorage.getItem('pv_netid'); if (!v) { v = 'g' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('pv_netid', v); } return v; } /* un identifiant par onglet : deux onglets du même ordinateur se voient */ catch (e) { return 'g' + Math.random().toString(36).slice(2, 10); } };
+  const phText = (k, nm) => (NET_PH[k] ? NET_PH[k][0] : '').replace('{name}', nm || '');
+  const phTr = (k, nm) => (NET_PH[k] && NET_PH[k][1][ui] ? NET_PH[k][1][ui] : '').replace('{name}', nm || '');
+  function bar() {
+    let b = $('netBar'); if (!b) {
+      b = el('div', null); b.id = 'netBar'; document.body.appendChild(b);
+      const tl = el('div', 'nbT'), q = el('button', 'nbQ', '✕'); q.type = 'button'; q.setAttribute('aria-label', U.netQuit || 'Quitter'); q.onclick = leave; b.append(tl, q);
+      const acts = el('div', null); acts.id = 'netActs'; const w = el('button', 'btn honey', '👋 ' + (U.netWave || 'Coucou')), t = el('button', 'btn honey', '💬 ' + (U.netTalk || 'Parler'));
+      w.type = t.type = 'button'; w.onclick = wave; t.onclick = phrases; acts.append(w, t); document.body.appendChild(acts);
+    }
+    b.querySelector('.nbT').textContent = '🌍 ' + (U.netTitle || 'Place en ligne') + ' · ' + (failed ? (U.netOff || 'hors ligne') : count > 1 ? fill(U.netN || '{n}', { n: count }) : (U.netOne || ''));
+    b.classList.toggle('off', failed);
+  }
+  function leave() { try { if (ch) ch.unsubscribe(); } catch (e) { /* */ } location.href = location.pathname + location.search.replace(/([?&])enligne\b&?/, '$1').replace(/[?&]$/, ''); }
+  function sync() {
+    const st = ch.presenceState(), ids = Object.keys(st).filter(k => k !== myId);
+    ids.forEach(k => { const p = (st[k] && st[k][0]) || {}; names[k] = p.name || '?'; town.net.add(k, { name: names[k], x: p.x, z: p.z }); });
+    town.net.ids().forEach(k => { if (!ids.includes(k)) town.net.del(k); });
+    count = ids.length + 1; bar();
+  }
+  function start() {
+    bar(); toast(U.netNoSave || '');
+    if (!SB || !town || !town.net) { failed = true; bar(); return; }
+    myId = netId();
+    ch = SB.channel('chatterville-place-essai', { config: { presence: { key: myId }, broadcast: { self: false } } });
+    ch.on('presence', { event: 'sync' }, sync)
+      .on('presence', { event: 'join' }, ({ key, newPresences }) => { if (key === myId) return; lastSent = null; const p = newPresences && newPresences[0]; if (p && p.name && !names[key]) toast(fill(U.netJoin || '{name}', { name: p.name })); })
+      .on('presence', { event: 'leave' }, ({ key }) => { if (key !== myId && names[key]) toast(fill(U.netLeave || '{name}', { name: names[key] })); })
+      .on('broadcast', { event: 'mv' }, ({ payload: p }) => { if (p && p.id && p.id !== myId) town.net.move(p.id, +p.x || 0, +p.z || 0, +p.r || 0); })
+      .on('broadcast', { event: 'say' }, ({ payload: p }) => { if (!p || p.id === myId || !NET_PH[p.k]) return; const nm = String(p.n || '').slice(0, 14); town.net.say(p.id, phText(p.k, nm), phTr(p.k, nm)); say(phText(p.k, nm), { who: 'passerby' }); })
+      .on('broadcast', { event: 'emo' }, ({ payload: p }) => { if (p && p.id !== myId && p.k === 'wave') town.net.gest(p.id, 'wave'); })
+      .subscribe(s => {
+        if (s === 'SUBSCRIBED') { joined = true; failed = false; const m = town.net.me(); ch.track({ name: myName(), x: +m.x.toFixed(2), z: +m.z.toFixed(2) }); bar(); }
+        else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') { joined = false; failed = true; bar(); }
+      });
+    setInterval(tick, 330);
+  }
+  function tick() {
+    if (!joined || document.hidden || place !== 'town') return;
+    const m = town.net.me(), now = Date.now(), moved = !lastSent || Math.hypot(m.x - lastSent.x, m.z - lastSent.z) > .08 || Math.abs(m.r - lastSent.r) > .25;
+    if (moved || now - last > 5000) { ch.send({ type: 'broadcast', event: 'mv', payload: { id: myId, x: +m.x.toFixed(2), z: +m.z.toFixed(2), r: +m.r.toFixed(2) } }); last = now; lastSent = m; }
+  }
+  function wave() { town.net.wave(); if (joined) ch.send({ type: 'broadcast', event: 'emo', payload: { id: myId, k: 'wave' } }); }
+  function send(k) { const sh = $('netSheet'); if (sh) sh.classList.add('hidden'); const nm = myName(); town.net.sayMe(phText(k, nm), phTr(k, nm)); say(phText(k, nm), { who: 'me' }); if (joined) ch.send({ type: 'broadcast', event: 'say', payload: { id: myId, k, n: nm } }); }
+  function phrases() {
+    let sh = $('netSheet'); if (!sh) { sh = el('div', 'hidden'); sh.id = 'netSheet'; sh.setAttribute('role', 'dialog'); document.body.appendChild(sh); }
+    sh.innerHTML = ''; const inner = el('div', 'netList'); inner.appendChild(el('h2', null, '💬 ' + (U.netTalk || 'Parler')));
+    NET_PH.forEach((p, k) => { const b = el('button', 'netPh'); b.type = 'button'; b.append(el('b', null, phText(k, myName())), el('small', null, phTr(k, myName()))); b.onclick = () => send(k); inner.appendChild(b); });
+    const x = el('button', 'btn sm ghost netClose', '✕'); x.type = 'button'; x.onclick = () => sh.classList.add('hidden'); inner.appendChild(x);
+    sh.appendChild(inner); sh.classList.remove('hidden');
+  }
+  return { start, send, wave, phrases };
+})();
 /* ---------- mode photo ---------- */
 /* pays de la ville : celui de la langue apprise (anglais → Édimbourg, polonais → Wrocław) ; ?pays=fr|gb|pl pour tester */
 function country() { const q = (location.search.match(/[?&]pays=(fr|gb|pl)\b/) || [])[1]; return q || ({ en: 'gb', pl: 'pl' })[T] || 'fr'; }
@@ -869,6 +963,20 @@ $('phReal').onclick = () => { town.setHour(null); const h = town.hour(); $('phSl
 $('phClose').onclick = () => { town.setPhoto(false); document.body.classList.remove('photo'); $('photoBar').classList.add('hidden'); updTime(); };
 /* aide aux commandes : s'affiche la première fois que la ville apparaît, puis avec le bouton « ? » */
 function helpShow(on) { $('ctrlHelp').classList.toggle('hidden', !on); if (!on) store.set('pv_help', '1'); }
+/* (30/11) entrée de la place en ligne (essai) dans « Aide et réglages » */
+(() => { const box = $('ctrlHelp'); if (!box) return; const u = U || {}, row = el('div', 'helpBtns'), b = el('button', 'btn sm ghost', ONLINE ? (u.netQuit || 'Quitter') : (u.netEnter || '🌍')); b.type = 'button'; b.id = 'netGo'; b.dataset.i = ONLINE ? 'netQuit' : 'netEnter';
+  b.onclick = () => { const q = location.search; location.href = location.pathname + (ONLINE ? q.replace(/([?&])enligne\b&?/, '$1').replace(/[?&]$/, '') : (q ? q + '&enligne' : '?enligne')); };
+  row.appendChild(b); const last = box.querySelectorAll('.helpBtns'); if (last.length) last[last.length - 1].after(row); else box.appendChild(row); if (ONLINE) document.body.classList.add('online'); })();
+/* (30/11) bouton « retour » du navigateur ou du téléphone : il ne quitte plus le jeu (on arrivait sur l'onglet vide) ;
+   il ferme ce qui est ouvert (discussion, fenêtre), sinon il ramène de la boulangerie à la place */
+(() => { try { history.replaceState({ pv: 0 }, ''); history.pushState({ pv: 1 }, ''); } catch (e) { return; }
+  addEventListener('popstate', () => {
+    const ns = $('netSheet'), open = SHEETS.some(p => $(p) && !$(p).classList.contains('hidden'));
+    if (ns && !ns.classList.contains('hidden')) ns.classList.add('hidden');
+    else if (open) show(null);
+    else if (place === 'bakery') exitBakery();
+    try { history.pushState({ pv: 1 }, ''); } catch (e) { /* */ }
+  }); })();
 $('helpBtn').onclick = e => { e.stopPropagation(); helpShow($('ctrlHelp').classList.contains('hidden')); };
 setTimeout(() => { try { updToggles(); } catch (e) { /* */ } }, 0);
 $('helpOk').onclick = () => helpShow(false);
@@ -893,7 +1001,7 @@ function renderBag() {
   if (wr.length) { const sw = sec(U.bagWear); sw.appendChild(el('p', 'bagEmpty', U.bagTapWear)); wr.forEach(w => { const r = row(w.e, w.name, w.on ? '✓' : '', () => { PVStory.toggleWear(w.id); renderBag(); }); if (w.on) r.classList.add('on'); sw.appendChild(r); }); }
   const sc = sec(U.bagCat);
   if (L.myCat) sc.appendChild(row('🐈', L.myCat.name, L.cats && L.cats[L.myCat.id] === today() ? U.bagFed : U.bagHungry)); else sc.appendChild(el('p', 'bagEmpty', U.bagNoCat));
-  const hb = el('button', 'btn sm ghost', U.bagHelp); hb.type = 'button'; hb.onclick = () => { show(null); helpShow(true); }; box.appendChild(hb);
+  const hb = el('button', 'btn sm ghost bagHelp', U.bagHelp); hb.type = 'button'; hb.onclick = () => { show(null); helpShow(true); }; box.appendChild(hb);
 }
 $('bagBtn').onclick = () => { renderBag(); show('bagSheet'); };
 function updToggles() {
@@ -1099,7 +1207,7 @@ function renderPlan() {
 }
 const W_LABEL = id => (W[id] && (L.found.includes(id) || PLACE_TAGS.has(id))) ? W[id][T] : '';
 const NPC_AT = { rosa: 'florist', tom: 'bakeryShop', okafor: 'pharmacy', jones: 'townhall', pemberton: 'cafe', leo: 'bench', maya: 'fountain' };
-function questMarks() { const ids = []; try { if (window.PVStory && PVStory.marks) PVStory.marks().forEach(i => ids.push(NPC_AT[i] || i)); const st0 = L.story; if (st0 && !st0.off && st0.step === 'phone') ids.push('phonebox'); if (st0 && !st0.off && st0.step === 'c2tom') ids.push('bakeryShop'); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); const s = L.story; if (s && !s.off && s.step === 'work') ids.push('bakeryShop'); } catch (e) { /* */ } return ids; }
+function questMarks() { const ids = []; if (ONLINE) return ids; try { if (window.PVStory && PVStory.marks) PVStory.marks().forEach(i => ids.push(NPC_AT[i] || i)); const st0 = L.story; if (st0 && !st0.off && st0.step === 'phone') ids.push('phonebox'); if (st0 && !st0.off && st0.step === 'c2tom') ids.push('bakeryShop'); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); const s = L.story; if (s && !s.off && s.step === 'work') ids.push('bakeryShop'); } catch (e) { /* */ } return ids; }
 function renderMap() {
   renderPlan();
   const box = $('places'); box.innerHTML = '';
@@ -1302,7 +1410,7 @@ function adoptCard(id) {
   box.append(row, no); c.appendChild(box); c.classList.remove('hidden');
 }
 const PV_SIDE_KEPT = () => (PV.STORY1 && PV.STORY1.side ? PV.STORY1.side.card.kept : '📷');
-const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox', 'post', 'bookshop']);
+const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox', 'post', 'bookshop', 'cafe', 'florist', 'pub', 'milkbar']); /* (30/11) le café et le fleuriste gardaient un « ? » pour toujours : on ne peut pas encore découvrir leur mot */
 /* ---------- cadeaux (29/11) : ce qu'un habitant t'offre se voit (la rose de Rosa à ta veste) ---------- */
 const ITEMS = { rose: { e: '🌹', name: { fr: 'Rosa t’offre une rose', pl: 'Rosa daje ci różę' }, sub: { fr: 'Tu la portes à ta veste.', pl: 'Nosisz ją przy kurtce.' }, again: { fr: 'Tu portes déjà sa rose.', pl: 'Już nosisz jej różę.' }, wear: 'rose' } };
 function giveItem(id) {
@@ -1397,6 +1505,7 @@ function confetti(title) {
   document.body.appendChild(box); setTimeout(() => box.remove(), 3400);
 }
 function firstWin() {
+  if (ONLINE) return; /* (30/11) pas de première leçon sur la place en ligne */
   if (!town) { setTimeout(firstWin, 300); return; }
   curNpc = 'rosa'; curDlg = PV.FIRST[T]; dlgMode = 'first';
   $('dWho').textContent = PV.NPCS.rosa.name + ' · ' + (PV.NPCS.rosa.role[ui] || '');
@@ -1442,7 +1551,7 @@ function renderStories() {
     const cov = el('div', 'cover'); cov.style.background = st.bg; cov.appendChild(icon(st.icon));
     if (L.stories[st.id]) cov.appendChild(el('span', 'readTag', U.readDone + ' ✓'));
     const meta = el('div', 'meta'); meta.append(el('b', null, st.title), el('small', null, (st.tr[ui] || '') + ' · ' + U.beginner + ' · ' + fill(U.minRead, { n: st.min })));
-    b.append(cov, meta); b.onclick = () => { reading = st; curSent = 0; renderStories(); };
+    b.append(cov, meta); b.onclick = () => { reading = st; curSent = 0; readSeen = new Set(); renderStories(); };
     grid.appendChild(b);
   });
   box.appendChild(grid);
@@ -1490,15 +1599,33 @@ function boundary(i) {
     s.querySelectorAll('.w.hl').forEach(w => w.classList.remove('hl')); if (pick) pick.classList.add('hl');
   };
 }
-function speakOne(i) { highlightSent(i); say(reading.s[i][0], { rate: slow ? .7 : .9, onboundary: boundary(i) }); }
+/* (30/11) fin d'histoire : chaque phrase entendue compte (en lecture continue ou en touchant les phrases une à une) ;
+   quand toutes l'ont été, une carte de fin s'affiche sous le texte (son, récompense la 1re fois, relire / autres histoires) */
+let readSeen = new Set();
+function seenSent(i) { if (!reading) return; readSeen.add(i); if (readSeen.size >= reading.s.length && !reading.endShown) { reading.endShown = true; setTimeout(finishStory, 900); } }
+function finishStory() {
+  if (!reading || !$('storiesIn').querySelector('.reader')) return;
+  const st = reading, first = !L.stories[st.id], box = $('storiesIn'); let paid = false;
+  if (first) { L.stories[st.id] = 1; addXP(20, U.storyDone); paid = !!(window.PVStory && PVStory.bonus && PVStory.bonus(1)); save(); }
+  const old = box.querySelector('.storyEnd'); if (old) old.remove();
+  const card = el('div', 'storyEnd'); card.append(el('div', 'seIco', '🎉'), el('b', null, U.storyEnd || 'Bravo !'), el('p', null, first ? '+20 XP' + (paid ? ' · +£1' : '') : (U.storyAgainDone || '')));
+  const row = el('div', 'seBtns'), again = el('button', 'btn sm ghost', U.storyAgain || '↺'), more = el('button', 'btn sm honey', U.storyMore || '📚');
+  again.type = more.type = 'button';
+  again.onclick = () => { stopStory(); readSeen = new Set(); st.endShown = false; curSent = 0; renderStories(); const r = $('storiesIn').querySelector('.reader'); if (r) r.scrollIntoView({ block: 'start' }); };
+  more.onclick = () => { stopStory(); st.endShown = false; reading = null; renderStories(); };
+  row.append(again, more); card.appendChild(row); box.appendChild(card);
+  PVSFX('gift'); if (first && window.PVA && PVA.gift) PVA.gift('📖', st.title, (U.storyEnd || '') + ' +20 XP' + (paid ? ' · +£1' : ''), 'gift');
+  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function speakOne(i) { highlightSent(i); seenSent(i); say(reading.s[i][0], { rate: slow ? .7 : .9, onboundary: boundary(i) }); }
 function speakFrom(i) {
   if (!reading) return;
   if (i >= reading.s.length) {
     playing = false; curSent = 0; updPlay(); highlightSent(-1);
-    if (!L.stories[reading.id]) { L.stories[reading.id] = 1; addXP(20, U.storyDone); if (window.PVStory && PVStory.bonus && PVStory.bonus(1)) toast('📖 ' + (U.storyPaid || 'Histoire lue jusqu’au bout : +£1')); }
+    if (!reading.endShown) { reading.endShown = true; finishStory(); }
     return;
   }
-  curSent = i; highlightSent(i); const tok = ++playTok;
+  curSent = i; highlightSent(i); seenSent(i); const tok = ++playTok;
   say(reading.s[i][0], { rate: slow ? .7 : .9, onboundary: boundary(i), onend: () => { if (tok !== playTok || !playing) return; setTimeout(() => { if (tok === playTok && playing) speakFrom(i + 1); }, 300); } });
 }
 
@@ -1625,7 +1752,7 @@ function renderProgress() {
   const lc = section(U.langTitle); const lt = el('div', 'two');
   const f1 = el('label', 'f'); f1.appendChild(el('span', null, U.speak)); const s1 = el('select'); (PV.UI_LANGS || ['fr', 'pl']).forEach(k => s1.add(new Option(U.langs[k] || k, k, false, k === ui))); f1.appendChild(s1);
   const f2 = el('label', 'f'); f2.appendChild(el('span', null, U.learn)); const s2 = el('select'); f2.appendChild(s2);
-  const fillT = () => { s2.innerHTML = ''; ['en', 'pl'].forEach(k => { const o = new Option(U.learnLangs[k], k, false, k === T); o.disabled = k === 'pl' && s1.value === 'pl'; s2.add(o); }); if (s1.value === 'pl') s2.value = 'en'; };
+  const fillT = () => { s2.innerHTML = ''; ['en'].forEach(k => { const o = new Option(U.learnLangs[k], k, false, k === T); s2.add(o); }); s2.value = 'en'; };
   fillT(); s1.onchange = fillT;
   lt.append(f1, f2); lc.appendChild(lt);
   const ch = el('button', 'btn line', U.saveLang); ch.type = 'button';

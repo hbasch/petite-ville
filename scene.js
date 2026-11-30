@@ -186,8 +186,10 @@ const bubT=tex(128,128,(g)=>{g.fillStyle='#ffc845';g.beginPath();g.arc(64,58,50,
 const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:bubT,depthTest:false}));bubble.scale.set(.36,.36,1);bubble.position.set(0,2.62,0);baker.add(bubble);
 /* (29/11) Tom modelé (Meshy) : remplace le boulanger fait en code quand le fichier est là ; squelette automatique et matière
    partagés avec la place (window.PVGlb, town.js). Accoudé au comptoir : bras vers l'avant ; il respire, hoche la tête en parlant. */
-let TG=null;
-function loadTom(){if(TG||!THREE.GLTFLoader||!window.PVGlb||/[?&]glb=0/.test(location.search))return;TG={};
+let TG=null,tomTries=0;
+/* (30/11) l'ancien boulanger en code ne se montre plus pendant le chargement de Tom */
+if(THREE.GLTFLoader&&window.PVGlb&&!/[?&]glb=0/.test(location.search)){BK.g.visible=false;setTimeout(()=>{if(!(TG&&TG.rg))BK.g.visible=true},8000)}
+function loadTom(){if(TG||tomTries>=3||!THREE.GLTFLoader||!window.PVGlb||/[?&]glb=0/.test(location.search))return;TG={};tomTries++;
  new THREE.GLTFLoader().load(PVGlb.cfg('tom').url,gl=>{try{
   const cfg=PVGlb.cfg('tom'),m=gl.scene,box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),s=2.0/sz.y;/* même taille que l'ancien boulanger (agrandi 1,12, sur une marche) */
   m.scale.setScalar(s);m.position.set(-(box.min.x+box.max.x)/2*s,-box.min.y*s+.12,-(box.min.z+box.max.z)/2*s);
@@ -196,7 +198,7 @@ function loadTom(){if(TG||!THREE.GLTFLoader||!window.PVGlb||/[?&]glb=0/.test(loc
   const w=new THREE.Group();w.add(m);baker.add(w);
   const rg=PVGlb.rig(mesh,cfg);rg.sk.traverse(c=>{c.userData.id='baker';});
   TG={rg,w};
- }catch(e){console.warn('tom',e);TG=null;}},undefined,()=>{TG=null;});}
+ }catch(e){console.warn('tom',e);TG=null;if(tomTries>=3)BK.g.visible=true;}},undefined,()=>{TG=null;if(tomTries>=3)BK.g.visible=true;});}
 setTimeout(loadTom,300);if(/[?&]debug\b/.test(location.search))window.__TG=()=>({TG:TG&&Object.keys(TG),glb:!!window.PVGlb});
 
 /* ---------- four à pain : briques en coussins de pâte posées une à une, voûte autour de la gueule, braises ---------- */
@@ -416,7 +418,10 @@ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),pickables=hits.concat(fl
 function pick(e){const r=canvas.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);
  const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
  const hs=ray.intersectObjects(pickables,true).filter(h=>!h.object.userData.glass&&!(ACI&&!job&&h.point.z>CLIPZ)&&shown(h.object));if(!hs.length)return null;
- let o=hs[0].object;if(o.userData.keep)return{walk:true,point:hs[0].point};while(o&&!o.userData.id)o=o.parent;return o?{obj:o}:null}
+ let o=hs[0].object;if(o.userData.keep)return{walk:true,point:hs[0].point};while(o&&!o.userData.id)o=o.parent;
+ /* (30/11) objets sans rôle (four, étagère…) : plus d'éclairage ni de « ? » au survol, un toucher fait juste marcher vers eux */
+ if(o&&!H.objOn&&!LIVE.has(o.userData.id))return{walk:true,point:hs[0].point};return o?{obj:o}:null}
+const LIVE=new Set(['baker','book','door','chair','till']);
 function hl(g,on){if(!g)return;g.traverse(o=>{if(o.isMesh&&o.material.emissive&&!o.userData.glow&&(!o.userData.baked||o.userData.own)){if(on){if(o.userData.e===undefined)o.userData.e=o.material.emissive.getHex();o.material.emissive.setHex(0x3a2410)}else if(o.userData.e!==undefined)o.material.emissive.setHex(o.userData.e)}})}
 const exitLab=()=>{const b=$('exitBtn');return '← '+(b?b.textContent.trim():'')};
 function leave(){if(gone)return;gone=true;target=null;vel.set(0,0,0);for(const k in keys)keys[k]=false;hl(hov,false);hov=null;tip.classList.add('hidden');H.exit&&H.exit()}
@@ -433,7 +438,7 @@ canvas.addEventListener('pointermove',e=>{if(touches.has(e.pointerId))touches.se
  /* survol à la souris : l'objet s'éclaire et son nom s'affiche */
  const p=pick(e),g=p&&p.obj||null;if(g!==hov){hl(hov,false);hov=g;hl(hov,true)}
  canvas.style.cursor=hov?PVClay.cursor.hover:PVClay.cursor.hand;
- if(hov){const id=hov.userData.id;tip.textContent=id==='door'?exitLab():H.label(id);tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.remove('hidden')}else tip.classList.add('hidden')});
+ if(hov){const id=hov.userData.id;tip.textContent=id==='door'?exitLab():({till:'💷 Tom',baker:'👋 Tom',book:'📖',chair:'🪑'})[id]||H.label(id);tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.remove('hidden')}else tip.classList.add('hidden')});
 function lift(e){touches.delete(e.pointerId);if(touches.size<2)pinch=null;if(multi){if(!touches.size)multi=false;down=null;return true}return false}
 canvas.addEventListener('pointercancel',e=>{lift(e);down=null});
 canvas.addEventListener('pointerup',e=>{if(lift(e))return;if(!down||down.id!==e.pointerId){down=null;return}const mv=down.moved;down=null;if(mv>8)return;
@@ -471,7 +476,9 @@ const clock=new THREE.Clock();const tmp=new THREE.Vector3();let bkBlink=2;
 const me=ACI?PVClay.char(PVClay.playerLook,{}):null;
 /* (30/11) ton personnage modelé (Meshy) aussi dans la boulangerie : même modèle que sur la place (window.PVGlb.player, town.js) */
 let meG=null;
-if(me){PVClay.bake(me.g);scene.add(me.g);me.yaw=Math.PI;const sh=new THREE.Mesh(new THREE.CircleGeometry(.36,24),new THREE.MeshBasicMaterial({color:'#3a2418',transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.012;me.g.add(sh)}
+if(me){PVClay.bake(me.g);scene.add(me.g);me.yaw=Math.PI;const sh=new THREE.Mesh(new THREE.CircleGeometry(.36,24),new THREE.MeshBasicMaterial({color:'#3a2418',transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.012;me.g.add(sh);
+ /* (30/11) ton modèle est préparé dès l'entrée, et l'ancien personnage en code reste caché pendant ce temps (on voyait les deux se succéder) */
+ if(window.PVGlb&&PVGlb.player&&PVGlb.on){PVGlb.hideCode(me,sh);meG=PVGlb.player(i=>i.attach(me),()=>PVGlb.showCode(me));setTimeout(()=>{if(!(meG&&meG.rg))PVGlb.showCode(me)},8000)}}
 /* ---------- s'asseoir à une table (28/11) ----------
    chaque chaise (dans l'ordre de CHR) connaît sa table : on marche jusqu'à elle, puis on s'assoit face à la table,
    cuisses à l'horizontale sur le coussin (dessus vers 0,55 m : hanche à 0,64 m, soit le personnage relevé de 0,21 m) */

@@ -11,7 +11,7 @@
 <meta name="description" content="Apprends l'anglais ou le polonais en parlant aux habitants d'une petite ville en 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -236,7 +236,7 @@ if (/[?&]debug\b/.test(location.search)) {
   <div style="font:800 14px Nunito,sans-serif" data-i="learnQ"></div>
   <div class="learnCards">
    <button type="button" class="learnCard" data-t="en"><span class="ln"></span><small></small></button>
-   <button type="button" class="learnCard" data-t="pl"><span class="ln"></span><small></small></button>
+   <!-- (30/11) version polonaise retirée : on n'apprend que l'anglais pour l'instant -->
   </div>
   <p style="font-size:13px;color:var(--muted);margin:-8px 0 12px" data-i="soonLangs"></p>
   <button class="btn honey wide" id="onbGo" type="button" data-i="enterTown"></button>
@@ -317,11 +317,11 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="config.js?v=10"></script>
 <script src="data.js?v=34"></script>
 <script src="story-data.js?v=10"></script>
-<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=6"></script>
-<script src="clay.js?v=22"></script>
-<script src="scene.js?v=32"></script>
-<script src="town.js?v=85"></script>
-<script src="story.js?v=12"></script>
-<script src="app.js?v=61"></script>
+<script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=7"></script>
+<script src="clay.js?v=23"></script>
+<script src="scene.js?v=33"></script>
+<script src="town.js?v=86"></script>
+<script src="story.js?v=13"></script>
+<script src="app.js?v=62"></script>
 </body>
 </html>

@@ -68,3 +68,39 @@ Stylised claymation Georgian front door with pale sandstone frame, simple cornic
 **Prompt** :
 
 Repaint this exact top-down view as a beautiful illustrated storybook map of a cozy little Scottish town square, keeping EXACTLY the same composition, framing, aspect ratio (12:5) and the same position, size and shape of every building, path, tree, bench, the round fountain, the two market stalls, the small station and the railway on the right. Do not move, add or remove anything. Style: hand-painted gouache and watercolour on warm paper, soft textures, cozy pastel colours, gentle shading, slightly hand-drawn ink outlines, like a children's picture book map. Draw the rooftops seen from above with tiles and chimneys, colourful shop awnings, cobblestones on the path, flower pots, soft green lawn with little flowers, the fountain as a big teacup with a teapot in the middle. Keep the small round shop icons where they are. No characters, no people, no animals, no text, no labels, no compass, no border, no frame.
+
+## La fontaine théière → `fountain.glb` (30/11)
+
+Remplace la fontaine faite en code (même idée : une théière qui verse dans une tasse géante). L'eau qui coule et les gouttes restent faites dans le jeu : le modèle ne doit pas avoir d'eau qui coule, seulement de l'eau calme dans la tasse. Viser 20 000 triangles.
+
+**Gemini** :
+
+Create FOUR SEPARATE IMAGES of the same object (front, left side, back, top view), same scale and framing. Object: a whimsical fountain for the centre of a cozy village square in a life-sim game: a giant porcelain teacup on its saucer, filled with calm pale blue water, and above it a giant teapot tilted forward on top of three big sugar cubes standing in the cup, its spout pointing down into the cup. Style: handmade plasticine / claymation miniature, chunky rounded shapes, slightly wobbly hand-sculpted lines, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Teapot: soft sage green with white polka dots, round lid with a little knob, curved handle. Cup: cream white with a blue band and a thin gold rim, big handle; saucer cream with a blue edge. No water stream, no splashes, no people, no text. Single object, plain light grey background, soft even lighting.
+
+**Meshy direct** :
+
+Stylised claymation fountain: giant cream porcelain teacup with blue band and gold rim on a saucer, filled with calm pale blue water; a giant sage green teapot with white polka dots tilted forward above it, standing on three big sugar cubes, spout pointing into the cup. Hand-sculpted plasticine look, chunky rounded shapes, matte clay, muted warm colours. No water stream, no people, no text.
+
+## Le buisson fleuri → `bush.glb` (30/11)
+
+Un seul buisson, posé au sol, que le jeu répète (avec des couleurs de fleurs différentes) partout où il y a des buissons. Viser 3 000 à 5 000 triangles : il y en a beaucoup.
+
+**Gemini** :
+
+Create TWO SEPARATE IMAGES of the same object: 1) front view, 2) top view. Object: a small round flowering shrub for a cozy village life-sim game, about knee height, made of a few big soft rounded leaf clumps, with small five-petal flowers dotted on top (pink, white and pale yellow). Style: handmade plasticine / claymation miniature, chunky rounded shapes, visible soft fingerprints, matte clay, muted fresh greens, not realistic, not glossy, same style as the attached reference character. Flat base sitting on the ground, no pot, no soil, no grass around it. Single object, plain light grey background, soft even lighting, no text.
+
+**Meshy direct** :
+
+Stylised claymation small round flowering shrub, knee height, a few big soft rounded leaf clumps in fresh muted green, small five-petal flowers in pink, white and pale yellow dotted on top. Hand-sculpted plasticine look, matte clay. Flat base, no pot, no soil. Single object.
+
+## La caisse enregistreuse → `till.glb` (30/11)
+
+Pour le comptoir de la boulangerie. Petit objet vu de près : viser 5 000 triangles, c'est léger pour le jeu (un modèle Meshy optimisé pèse environ 150 Ko).
+
+**Gemini** :
+
+Create FOUR SEPARATE IMAGES of the same object (front, left side, back, top view). Object: a small vintage cash register for a cozy bakery counter in a life-sim game: rounded body, a little paper roll on top, a slanted keyboard with chunky round keys, a small cash drawer at the bottom, a curved top sign without text. Style: handmade plasticine / claymation miniature, chunky rounded shapes, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Colours: soft mint green body with brass-coloured details and cream keys. No text, no numbers, no letters. Single object, plain light grey background, soft even lighting.
+
+**Meshy direct** :
+
+Stylised claymation small vintage cash register, rounded soft mint green body, brass details, slanted keyboard with chunky cream round keys, paper roll on top, small drawer at the bottom, curved blank sign on top. Hand-sculpted plasticine look, matte clay. No text, no numbers.
