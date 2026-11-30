@@ -54,26 +54,36 @@ PV.STORY1 = {
      t'envoie chez Rosa (les roses jaunes d'Arthur), qui t'envoie chez Leo (ses lunettes, « under the bench »), qui a la clé.
      Puis la maison, Marmalade, la cassette, et une lettre de Mr Crane. */
   c2: {
-    card: { title: 'Chapitre 2 · Le double des clés', text: "Mr Pemberton n'a pas d'autre clé. Mais ton grand-père Arthur avait confié un double à un ami. Lequel ? Demande aux habitants qui l'ont connu.", ok: 'Commencer' },
+    card: { title: 'Chapitre 2 · Le double des clés', text: "Un nouveau jour commence. Tom compte sur toi à la boulangerie. Et Mr Pemberton n'a pas d'autre clé… mais ton grand-père Arthur avait confié un double à un ami. Lequel ?", ok: 'Commencer' },
     obj: {
-      intro: 'Chapitre 2 : va voir Mr Pemberton, le notaire à la casquette grise, devant le café.',
+      /* (01/12) chapitre renouvelé : la matinée chez Tom avec de nouveaux clients, le chien perdu de Mrs MacLeod, puis les clés */
+      morning: 'Aide Tom à la boulangerie ce matin : approche-toi et touche l’étiquette orange « bakery ».',
+      posters: 'Colle les affiches « Lost dog » de Mrs MacLeod : touche l’affiche orange ({n}/3).',
+      intro: 'Mr Pemberton a des nouvelles de tes clés : va le voir devant le café (le notaire à la casquette grise).',
       tom: 'Qui a le double des clés ? Demande à Tom, le boulanger moustachu à la toque, dans la boulangerie.',
       rosa: 'Tom t’envoie chez Rosa, la fleuriste au chignon roux, devant sa boutique de fleurs.',
       leo: 'Rosa a vu ton grand-père donner la clé à Leo, le grand-père à la casquette assis sur le banc.',
     },
     cap: {
+      night: "La nuit tombe sur Édimbourg. Dans la petite chambre au-dessus de la boulangerie, tu t'endors en pensant à la maison de ton grand-père, là-haut sur la colline…",
+      morning: "Le lendemain matin. Ça sent le pain chaud : Tom a déjà ouvert la boulangerie.",
+      poster: "Tu colles l'affiche : « LOST DOG · Biscuit · petit, blanc, collier rouge ». ({n}/3)",
+      postersDone: "Les trois affiches sont collées. Pourvu que quelqu'un ait vu Biscuit… Mrs MacLeod a l'air si seule sans lui.",
+      teaser: "À suivre… Mr Crane a une promesse de vente signée par Arthur, datée du vendredi 14 mars. Mais ce jour-là, où était ton grand-père ? Et Biscuit, le petit chien blanc de Mrs MacLeod, reste introuvable.",
       inside: "Tu montes la colline jusqu'à la maison de ton grand-père Arthur : volets bleus, rosier jaune. La clé tourne. Ça sent la poussière et le thé. Un gros chat roux descend l'escalier et se frotte à tes jambes : Marmalade, le chat de ton grand-père.",
       cassette: "Le soir, tu réécoutes la cassette de ton grand-père Arthur. Des mots ressortent : « my dear »… « the garden »… « yellow roses ». Ton grand-père parle d'un jardin.",
       crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Cette maison m'a été promise par Arthur. » (Arthur, ton grand-père.) Une promesse de vente, signée…",
     },
-    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme que ton grand-père lui a promis la maison. La suite arrive bientôt : « Le faux de Crane ».", ok: 'Continuer à explorer' },
+    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme que ton grand-père lui a promis la maison, et Biscuit n'est toujours pas rentré. Prochain chapitre : « Le faux de Crane ».", ok: 'Continuer à explorer' },
   },
   /* ---------- à côté de l'histoire (29/11) : gagner et dépenser de l'argent, la carte postale pour maman ----------
      Toujours un besoin réel de voyageur : demander un prix, payer, envoyer du courrier, épeler son nom. */
   side: {
     coin: ['One pound!', 'Une livre !'],
     /* (29/11) les commerçantes devant leur porte (en attendant les intérieurs) */
-    brodie: ['Hello, love! Stamps, letters, parcels: I’m here all day.', 'Bonjour ! Timbres, lettres, colis : je suis là toute la journée.'],
+    /* (01/12) Mrs Brodie explique à quoi sert la poste (le brief) */
+    brodie: ['Hello, love! Here, you can send your photos as postcards. Take a new photo, and you can write a new postcard!', 'Bonjour ! Ici, tu peux envoyer tes photos en carte postale. Prends une nouvelle photo, et tu pourras écrire une nouvelle carte !'],
+    brodiePoster: ['A lost dog? Oh, poor Mrs MacLeod! Put it right here, love.', 'Un chien perdu ? Oh, pauvre Mrs MacLeod ! Colle-la juste ici, mon petit.'],
     fiona: ['Hiya! Scarves, caps, cat food… Come and have a look!', 'Bonjour ! Écharpes, casquettes, pâtée pour chat… Venez voir !'],
     wage: ["Good job! Here's two pounds.", 'Bon travail ! Voici deux livres.'],
     noMoney: "Tu n'as pas assez d'argent (il te faut £{p}, tu as £{c}). Ramasse les pièces qui brillent par terre, ou sers des clients à la boulangerie de Tom : deux livres par client.",
@@ -114,6 +124,8 @@ PV.STORY1 = {
       remind: "Tu repenses à ce que maman t'a dit au téléphone : « Envoie-moi une carte postale avec une photo de la ville ! » Tu as un appareil photo 📷 en haut de l'écran.",
       steps: { photo: '✉️ Carte pour maman : prends une photo de la ville (bouton 📷)', post: '✉️ Carte pour maman : va à la poste, à côté de la fleuriste', write: '✉️ Carte pour maman : écris-la (touche ici)', box: '✉️ Carte pour maman : mets-la dans la boîte aux lettres rouge', mail: '✉️ Du courrier t’attend à la poste !' },
       kept: '📷 Photo gardée pour la carte de maman !',
+      again: '✉️ Nouvelle photo : tu peux l’envoyer en carte postale (à la poste)',
+      postedAgain: "Ta carte glisse dans la fente de la boîte rouge. Direction la France : maman va l'ajouter sur son frigo !",
       /* (01/12) après l'appel : la marche à suivre, en clair (l'utilisateur n'avait pas vu l'écran où l'on choisit les phrases) */
       how: '✉️ La carte pour maman, en 3 étapes : 1. prends une photo de la ville (bouton 📷 Photo, en haut de l’écran) ; 2. va à la poste, à côté de la fleuriste : Mrs Brodie te vend la carte ; 3. choisis les phrases de ta carte, en anglais, puis poste-la dans la boîte rouge.',
       noPhotoLine: ['A photo first, love! Take one with your camera.', 'D’abord une photo, mon petit ! Prends-en une avec ton appareil.'],
@@ -133,12 +145,16 @@ PV.STORY1 = {
   },
   skip: 'Passer le test',
   level: { title: 'Ton niveau estimé : {c}', A0: 'Grand débutant : l’histoire commence en version débutant, avec l’aide en français.', A1: 'Tu connais les bases : l’histoire commence en version débutant.', A2: 'Tu te débrouilles : l’histoire passe en version confirmée.', B1: 'Tu parles déjà bien : version confirmée (B1 ou plus). Tu pourras couper l’aide en français.', note: 'Pour changer de version, recommence l’histoire depuis l’aide « ? ».' },
-  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", shop: 'Fiona · la vendeuse de souvenirs en robe rouge', clerk: 'Mrs Brodie · la postière au gilet rouge', fiona: 'Fiona · la vendeuse de souvenirs en robe rouge', brodie: 'Mrs Brodie · la postière au gilet rouge', maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise' },
-  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, fiona: 1.12, brodie: 1.0, maya: 1.15, pemberton: .82 },
+  who: { leo: 'Leo · le grand-père à la casquette, sur le banc', rosa: 'Rosa · la fleuriste au chignon roux', thief: 'Un jeune homme en ciré jaune', tom: 'Tom · le boulanger moustachu', jack: 'Jack · un petit garçon', patel: 'Mrs Patel · une cliente', okafor: 'Mr Okafor · le pharmacien en blouse blanche', jones: 'PC Jones · le policier en bleu marine', operator: "L'opératrice", shop: 'Fiona · la vendeuse de souvenirs en robe rouge', clerk: 'Mrs Brodie · la postière au gilet rouge', fiona: 'Fiona · la vendeuse de souvenirs en robe rouge', brodie: 'Mrs Brodie · la postière au gilet rouge', maya: 'Maya · l’étudiante au sweat vert', pemberton: 'Mr Pemberton · le notaire à la casquette grise', fraser: 'Mr Fraser · un ouvrier en gilet orange', macleod: 'Mrs MacLeod · la dame au manteau vert', ewan: 'Ewan · un lycéen en sweat violet' },
+  pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, fiona: 1.12, brodie: 1.0, maya: 1.15, pemberton: .82, fraser: .85, macleod: 1.05, ewan: 1.1 },
   /* allure des clients de la boulangerie */
   looks: {
     jack: { skin: '#eec2a2', hair: '#c2752e', style: 'short', shirt: '#4b8fd8', pants: '#2f3a5a', shoes: '#f4efe6', scale: .78 },
-    patel: { skin: '#c38866', hair: '#d8d8d8', style: 'bun', outfit: 'cardigan', shirt: '#c94f7c', pants: '#5a4a3a', shoes: '#3a2a22' }
+    patel: { skin: '#c38866', hair: '#d8d8d8', style: 'bun', outfit: 'cardigan', shirt: '#c94f7c', pants: '#5a4a3a', shoes: '#3a2a22' },
+    /* (01/12) les clients du chapitre 2 (en code en attendant leurs modèles Meshy : prompts dans outils/meshy/PROMPTS-PERSONNAGES.md) */
+    fraser: { skin: '#e8b892', hair: '#6a4a2a', style: 'short', mustache: true, shirt: '#ff8a1e', pants: '#4a5468', shoes: '#5a4030', scale: 1.05 },
+    macleod: { skin: '#f0c8a8', hair: '#ece8e4', style: 'bun', outfit: 'cardigan', shirt: '#3f6b5a', pants: '#5a3a4a', shoes: '#2a2222' },
+    ewan: { skin: '#8a5a3a', hair: '#1a1a1a', style: 'short', shirt: '#7a4fc9', pants: '#2f3a5a', shoes: '#f4efe6', scale: .9 }
   },
   restart: { title: 'Recommencer ?', story: "L'histoire repart du prologue. Tes mots appris restent.", all: 'Tout est effacé : progression, mots, réglages. Tu repars comme un nouveau joueur.', yes: 'Recommencer', no: 'Annuler' },
   dlg: {
@@ -167,6 +183,56 @@ PV.STORY1 = {
             { t: '{sw}', tr: { fr: 'On épelle son prénom, lettre par lettre.' }, to: 'p2', reply: ["Hmm, I haven't got that name. Again?", { fr: 'Hum, je n’ai pas ce nom. Encore une fois ?' }], tip: { fr: 'Deux lettres sont inversées : écoute bien.' } }],
         c: [{ t: 'Thank you!', tr: { fr: 'Merci !' }, to: 'END', flag: 'mailGot', reply: ['Have a nice day!', { fr: 'Bonne journée !' }] }]
       } },
+    /* (01/12) chapitre 2 renouvelé : la matinée chez Tom, de nouveaux clients et de nouvelles commandes (prix de l'ardoise :
+       croissant 1,20 · baguette 2,10 · pain 2,80 · beignet 1,50 · cupcake 1,80) */
+    shop2: { nodes: {
+      start: ['Good morning, {n}! Did you sleep well?', { fr: 'Bonjour, {n} ! Tu as bien dormi ?' }, 'a', 'Morning, {n}! Sleep all right up there?', { fr: 'Bonjour, {n} ! Bien dormi, là-haut ?' }],
+      s2: ['Great! New day, new customers. The prices are on the board.', { fr: 'Super ! Nouveau jour, nouveaux clients. Les prix sont sur l’ardoise.' }, 'b', 'Good! Right, the morning rush. Same board, new faces.', { fr: 'Bien ! Allez, le coup de feu du matin. Même ardoise, nouvelles têtes.' }],
+      end: ["Let's wait for a customer.", { fr: 'Attendons un client.' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'Yes, thank you!', tc: 'Yes, thanks. It was very quiet.', tr: { fr: 'Oui, merci !' }, trc: { fr: 'Oui, merci. C’était très calme.' }, to: 's2' },
+            { t: 'Not really. I was cold.', tr: { fr: 'Pas vraiment. J’avais froid.' }, to: 's2', reply: ["Cold? I'll give you another blanket tonight. Now: new day, new customers. The prices are on the board.", { fr: 'Froid ? Je te donnerai une autre couverture ce soir. Bon : nouveau jour, nouveaux clients. Les prix sont sur l’ardoise.' }] }],
+        b: [{ t: "OK! I'm ready.", tc: "I'm ready!", tr: { fr: 'D’accord ! Je suis prêt(e).' }, trc: { fr: 'Je suis prêt(e) !' }, to: 'END', reply: ["Let's wait for a customer.", { fr: 'Attendons un client.' }] }]
+      } },
+    fraser: { nodes: {
+      start: ['Morning! Two doughnuts, please.', { fr: 'Bonjour ! Deux beignets, s’il vous plaît.' }, 'a', 'Morning! Two doughnuts, please. Long day on the building site!', { fr: 'Bonjour ! Deux beignets, s’il vous plaît. Longue journée sur le chantier !' }],
+      f2: ['Lovely. How much is that?', { fr: 'Parfait. Ça fait combien ?' }, 'b'],
+      end: ['Cheers!', { fr: 'Merci !' }], huh: ['Sorry, pal?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'Two doughnuts. Here you are.', tr: { fr: 'Deux beignets. Voilà.' }, to: 'f2' },
+            { t: 'Two cupcakes. Here you are.', tr: { fr: 'Deux cupcakes. Voilà.' }, to: 'start', reply: ['No, doughnuts! The round ones!', { fr: 'Non, des beignets ! Les ronds !' }], tip: { fr: '« Doughnuts » : les beignets.' } }],
+        b: [{ t: 'Three pounds, please.', tc: "That's three pounds, please.", tr: { fr: 'Trois livres, s’il vous plaît.' }, to: 'END', reply: ['Here you are. Cheers!', { fr: 'Tenez. Merci !' }] },
+            { t: 'One pound fifty, please.', tr: { fr: 'Une livre cinquante, s’il vous plaît.' }, to: 'f2', reply: ['For two doughnuts?', { fr: 'Pour deux beignets ?' }], tip: { fr: 'Deux beignets : 2 × 1,50 = 3 livres.' } }]
+      } },
+    macleod: { nodes: {
+      start: ['Hello, dear. A baguette and a cupcake, please.', { fr: 'Bonjour, mon petit. Une baguette et un cupcake, s’il vous plaît.' }, 'a', 'Hello, dear. One baguette and a cupcake, please.', { fr: 'Bonjour, mon petit. Une baguette et un cupcake, s’il vous plaît.' }],
+      m2: ['Thank you. How much is that?', { fr: 'Merci. Ça fait combien ?' }, 'b'],
+      m3: ["Here you are. Oh, I'm sorry, I'm very sad today. My dog, Biscuit, ran away this morning.", { fr: 'Tenez. Oh, pardon, je suis très triste aujourd’hui. Mon chien, Biscuit, s’est enfui ce matin.' }, 'c', "There you are. Oh, forgive me, dear, I'm in such a state. My little dog Biscuit ran off this morning.", { fr: 'Voilà. Oh, pardonnez-moi, je suis toute retournée. Mon petit chien Biscuit s’est sauvé ce matin.' }],
+      m4: ['Oh, thank you! I made posters. Can you put them up? At the post office, the café and the fountain.', { fr: 'Oh, merci ! J’ai fait des affiches. Tu peux les coller ? À la poste, au café et à la fontaine.' }, 'd', "Bless you! I've made some posters. Could you put them up for me? The post office, the café and the fountain.", { fr: 'Que tu es gentil ! J’ai fait des affiches. Tu pourrais les coller pour moi ? À la poste, au café et à la fontaine.' }],
+      end: ['Thank you, dear!', { fr: 'Merci, mon petit !' }], huh: ['Sorry, dear?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'A baguette and a cupcake. Here you are.', tr: { fr: 'Une baguette et un cupcake. Voilà.' }, to: 'm2' },
+            { t: 'A loaf and a doughnut. Here you are.', tr: { fr: 'Un pain et un beignet. Voilà.' }, to: 'start', reply: ['No, dear: a baguette and a cupcake.', { fr: 'Non, mon petit : une baguette et un cupcake.' }], tip: { fr: 'Elle a dit « a baguette and a cupcake ».' } }],
+        b: [{ t: 'Three pounds ninety, please.', tc: "That's three pounds ninety, please.", tr: { fr: 'Trois livres quatre-vingt-dix, s’il vous plaît.' }, to: 'm3' },
+            { t: 'Two pounds ten, please.', tr: { fr: 'Deux livres dix, s’il vous plaît.' }, to: 'm2', reply: ['Only for the baguette?', { fr: 'Seulement pour la baguette ?' }], tip: { fr: 'Baguette 2,10 + cupcake 1,80 = 3,90 livres.' } }],
+        c: [{ t: 'Oh no! Can I help?', tc: 'Oh no! Can I help you look for him?', tr: { fr: 'Oh non ! Je peux aider ?' }, trc: { fr: 'Oh non ! Je peux vous aider à le chercher ?' }, to: 'm4' }],
+        d: [{ t: 'Of course! I can do that.', tc: 'Of course. Leave it to me!', tr: { fr: 'Bien sûr ! Je peux faire ça.' }, trc: { fr: 'Bien sûr. Comptez sur moi !' }, to: 'END', flag: 'posters', reply: ['Thank you, dear! He is small and white, with a red collar.', { fr: 'Merci, mon petit ! Il est petit et blanc, avec un collier rouge.' }, "Thank you, dear. He's a little white thing with a red collar. He can't be far…", { fr: 'Merci, mon petit. C’est une petite boule blanche avec un collier rouge. Il ne peut pas être loin…' }] }]
+      } },
+    /* pour « aider encore au comptoir » à partir du chapitre 2 (pas Mrs MacLeod : son histoire ne se rejoue pas) */
+    ewan: { nodes: {
+      start: ['Hi! A croissant and a doughnut, please.', { fr: 'Salut ! Un croissant et un beignet, s’il te plaît.' }, 'a', 'Hiya! Can I get a croissant and a doughnut, please?', { fr: 'Salut ! Je peux avoir un croissant et un beignet, s’il te plaît ?' }],
+      e2: ['Cool. How much?', { fr: 'Cool. C’est combien ?' }, 'b'],
+      end: ['Thanks! Bye!', { fr: 'Merci ! Salut !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: {
+        a: [{ t: 'A croissant and a doughnut. Here you are.', tr: { fr: 'Un croissant et un beignet. Voilà.' }, to: 'e2' },
+            { t: 'A croissant and a cupcake. Here you are.', tr: { fr: 'Un croissant et un cupcake. Voilà.' }, to: 'start', reply: ['No, a doughnut, please!', { fr: 'Non, un beignet, s’il te plaît !' }], tip: { fr: '« Doughnut » : un beignet.' } }],
+        b: [{ t: 'Two pounds seventy, please.', tc: "That's two pounds seventy, please.", tr: { fr: 'Deux livres soixante-dix, s’il te plaît.' }, to: 'END', reply: ['Here you go. Thanks!', { fr: 'Tiens. Merci !' }] },
+            { t: 'One pound twenty, please.', tr: { fr: 'Une livre vingt, s’il te plaît.' }, to: 'e2', reply: ['Just for the croissant?', { fr: 'Juste pour le croissant ?' }], tip: { fr: 'Croissant 1,20 + beignet 1,50 = 2,70 livres.' } }]
+      } },
+    pay2: { nodes: {
+      start: ["Well done! Here's five pounds. Poor Mrs MacLeod…", { fr: 'Bravo ! Voilà cinq livres. Pauvre Mrs MacLeod…' }, 'a', "Nicely done! Here's your fiver. Poor Mrs MacLeod: that dog is all she has.", { fr: 'Bien joué ! Voilà ton billet. Pauvre Mrs MacLeod : ce chien, c’est tout ce qu’elle a.' }],
+      end: ['Good luck!', { fr: 'Bonne chance !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
+      opts: { a: [{ t: 'Thank you, Tom!', tc: 'Cheers, Tom!', tr: { fr: 'Merci, Tom !' }, to: 'END', flag: 'paid2', reply: ['Put up her posters. Then go and see Mr Pemberton: he has news about your keys.', { fr: 'Colle ses affiches. Ensuite, va voir Mr Pemberton : il a des nouvelles de tes clés.' }, 'Go on, put those posters up. And Mr Pemberton was looking for you: something about your keys.', { fr: 'Allez, va coller ces affiches. Et Mr Pemberton te cherchait : une histoire de clés.' }] }] } },
     /* chapitre 2 : le double des clés */
     pem2: { nodes: {
       start: ["Good morning! I'm so sorry about the keys.", { fr: 'Bonjour ! Je suis vraiment désolé pour les clés.' }, 'a', "Good morning. Dreadful business with those keys, I'm so sorry.", { fr: 'Bonjour. Quelle histoire, ces clés, je suis navré.' }],

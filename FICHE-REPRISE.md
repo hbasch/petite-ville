@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 1er décembre 2026, 1 h)
+# Chatterville : fiche de reprise (à jour au 1er décembre 2026, 2 h)
 
 À lire au début de chaque conversation, avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -118,6 +118,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Bruitages ElevenLabs** : 10 sons générés (1 prise chacun, 500 crédits, forfait gratuit, **usage non commercial**) dans le flow `hBmFotzoOlMYdSUG4pja` : pièce, caisse, étape, cadeau, ronron, miaou, carte postée, clochette de porte, clic, erreur. **Je n'ai pas pu les télécharger** (le site d'ElevenLabs est bloqué depuis l'espace de travail et depuis le PC par le relais). À faire par l'utilisateur : les télécharger depuis le flow dans `Documents\Chatterville - reprise\sons\` avec les noms `piece.mp3, caisse.mp3, etape.mp3, cadeau.mp3, ronron.mp3, miaou.mp3, poste.mp3, clochette.mp3, clic.mp3, erreur.mp3`. Le code est prêt : il lit `assets/sons/sons.json` et joue les fichiers listés, sinon le son synthétisé.
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
+
+## 1er/12, 2 h : chantier 2 du brief fait (passage au chapitre 2, chapitre 2 renouvelé) — **à valider dans le jeu**
+
+Fait dans la même conversation que le chantier 1, à la demande de l'utilisateur (« ok go »). Les 4 tests passent (`chapitre2.py` refait pour le nouveau déroulé).
+- **La nuit entre les chapitres** : après « Chapitre 2 › », fondu bleu nuit (lune, texte, « z z z »), la ville passe à 22 h 30 puis à 7 h 30, tu te réveilles devant la boulangerie (`night()` dans story.js, `#nightFx`), légende du matin, puis la carte du chapitre 2. L'heure du matin reste jusqu'au prochain chargement (bouton « Heure réelle » pour revenir).
+- **Nouveau déroulé du chapitre 2** : `c2morning` (matinée chez Tom, démarre en entrant dans la boulangerie) → `c2posters` (3 affiches) → `c2intro` (Pemberton et les clés) → `c2tom` → `c2rosa` → `c2leo` → maison, cassette, lettre de Crane, **teaser du chapitre 3**. Les parties déjà commencées en `c2intro` ou après continuent comme avant.
+- **Nouveaux clients et commandes** (prix de l'ardoise) : Mr Fraser, l'ouvrier en gilet orange (deux beignets, 3 livres) ; Mrs MacLeod, la dame au manteau vert (une baguette et un cupcake, 3,90 livres), qui a perdu son chien **Biscuit** (petit, blanc, collier rouge, différent du chien qui se promène sur la place) ; Ewan, le lycéen en sweat violet (pour « aider encore au comptoir » à partir du chapitre 2, avec Mr Fraser). Tom paie 5 livres (`paid2`). En code pour l'instant ; prompts Meshy dans `outils/meshy/PROMPTS-PERSONNAGES.md` (Mrs MacLeod en priorité).
+- **Les affiches « Lost dog »** : trois poteaux près de Mrs Brodie (poste), de Mr Pemberton (café) et devant la fontaine, places choisies là où rien ne gêne (`makePosters`/`posters` dans town.js, dessin de l'affiche en canvas) ; la grande affiche orange « 📌 Colle l'affiche ici » montre le suivant (`PVStory.sign()`, qui gère aussi la cabine). Une fois collées, les affiches restent. Biscuit n'est pas retrouvé : c'est pour la suite de l'histoire (à placer dans le Doc).
+- **Mrs Brodie explique la poste** : « Here, you can send your photos as postcards. Take a new photo, and you can write a new postcard! ». Après la première carte, une nouvelle photo permet une nouvelle carte (sans réponse de maman ; compteurs `photoN`/`cardN`).
+- **Teaser** : « Mr Crane a une promesse de vente signée par Arthur, datée du vendredi 14 mars. Mais ce jour-là, où était ton grand-père ? Et Biscuit… reste introuvable. » Carte de fin : prochain chapitre « Le faux de Crane ».
+- **Nouvelles répliques anglaises à valider** (avant les voix) : dialogues `shop2`, `fraser`, `macleod`, `ewan`, `pay2`, et les répliques `brodie`, `brodiePoster` dans `story-data.js`.
 
 ## 1er/12, 1 h : chantier 1 du brief fait (chapitre 1 au propre) — **à valider dans le jeu**
 
@@ -253,6 +264,7 @@ En ligne : commits `e64380b` (cabine) puis `6c7f00b` (le reste). Les 4 tests san
 - **Place plus cozy** : angle proposé, en attente (voir « À trancher »).
 
 ## À trancher ou à valider par l'utilisateur
+- **Chantier 2 (1er/12)** : jouer le passage au chapitre 2 (nuit, matin), la matinée chez Tom, Mrs MacLeod et les affiches, la poste, le teaser ; valider les nouvelles répliques anglaises et le personnage de Mrs MacLeod et Biscuit (à intégrer à la suite du Doc).
 - **Chantier 1 (1er/12)** : jouer le chapitre 1 et valider la cabine (affiche, entrée, porte), Pemberton, la photo de Maya, les voix, le béret, l'entrée dans la boulangerie, la croix Retour, la carte postale, et **les nouvelles répliques anglaises** (liste dans la section du 1er/12).
 - Le micro sur iPhone Safari et Brave (avec ta voix).
 - La suite de l'histoire (Doc) : inverser papiers et jardin ?
@@ -269,7 +281,7 @@ En ligne : commits `e64380b` (cabine) puis `6c7f00b` (le reste). Les 4 tests san
 
 ## Prochaines étapes
 
-Voir `CHANTIERS.md`. **Prochaine séance : le chantier 2 du brief (passage au chapitre 2 et chapitre 2 renouvelé), une fois le chantier 1 validé.** Avant le brief : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; brancher les vrais bruitages dès que l'utilisateur a déposé les fichiers dans `sons\`.** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
+Voir `CHANTIERS.md`. **Prochaine séance : le chantier 3 du brief (tous les personnages en Meshy : dire à l'utilisateur lesquels générer en priorité, Mrs MacLeod comprise), une fois les chantiers 1 et 2 validés.** Avant le brief : les intérieurs de la boutique de souvenirs (avec caisse) et de la poste ; fabriquer le chapitre 3 (script validé) ; traduire les dialogues et l'histoire (espagnol, portugais, italien, allemand) ; brancher les vrais bruitages dès que l'utilisateur a déposé les fichiers dans `sons\`.** L'utilisateur fait **Tom dans Meshy** (prompts sur le tableau blanc) et le dépose dans `Documents\Chatterville - reprise\modeles` ; Claude l'intègre. Ensuite : **la maison d'Arthur en 3D** (sur la colline, puis l'intérieur avec Marmalade) pour remplacer les légendes du chapitre 2 ; **la place plus petite** ; les chapitres 3 à 7 tels que rédigés dans le Doc histoire (le faux de Crane, les papiers, le jardin, le restaurant, la réunion à la mairie), puis la fête ; la maison-collection (étagères des souvenirs, armoire des accessoires).
 
 ## Leçons apprises
 
@@ -294,6 +306,7 @@ Voir `CHANTIERS.md`. **Prochaine séance : le chantier 2 du brief (passage au ch
 - Fermer une discussion coupe la voix (`shush`) : attendre la fin de la voix (`whenQuiet`) avant de fermer tout seul.
 - Un bouton qui s'anime (CSS) n'est jamais « stable » pour Playwright : le toucher avec `element.click()` dans `evaluate`.
 - Le dépôt doit être ajouté à la session pour pousser (`add_repo` avec l'accès « push »).
+- Une légende de plus dans l'histoire = un `cap()` de plus dans les tests (`chapitre1.py`, `chapitre2.py`, `a_cote.py`), sinon l'étape suivante ne démarre pas.
 
 ## Façon de travailler
 

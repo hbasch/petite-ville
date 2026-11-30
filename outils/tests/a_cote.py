@@ -51,7 +51,7 @@ def run(b):
     # 1. les lunettes de Leo sous le banc
     pg.evaluate("PVT.openNpc('leo')"); time.sleep(2.5); shot('1_leo_lunettes')
     logs.append('leo : ' + dialog(["Have you got", "under the bench", "Thank you"]))
-    for k in range(3): cap()
+    for k in range(4): cap()  # (01/12) + le teaser du chapitre 3
     time.sleep(1)
     if pg.is_visible('#stCard'): pg.click('#stCard .btn >> nth=0'); time.sleep(.6)
     logs.append('étape après Leo : ' + st()['step'] + ' · argent £' + str(st()['coins']))

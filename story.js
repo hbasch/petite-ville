@@ -103,7 +103,7 @@
   function flag(f) {
     const s = st(); s.has = s.has || {}; s.has[f] = 1;
     if (f === 'brush') s.coins = Math.max(0, (s.coins || 0) - 2);
-    if (f === 'paid') s.coins = (s.coins || 0) + 5;
+    if (f === 'paid' || f === 'paid2') s.coins = (s.coins || 0) + 5;
     if (f === 'buy' && payHook) { const h = payHook; payHook = null; h(); }
     if (f === 'photo' && A().photoCard) setTimeout(() => A().photoCard(S1().photo), 2600); /* (29/11) Maya te montre vraiment la photo */
     A().save(); carnet();
@@ -169,10 +169,19 @@
     const B = window.PVBakery || {}, LK = S1().looks;
     if (B.jobStart) B.jobStart();
     const custom = (who, cb) => B.cust ? B.cust(LK[who], () => talk(who, who, () => B.custLeave(cb))) : talk(who, who, cb);
-    custom('jack', () => custom('patel', () => { if (B.jobEnd) B.jobEnd(); busy = false; }));
+    const two = (st().ch || 1) >= 2 ? ['fraser', 'ewan'] : ['jack', 'patel']; /* (01/12) au chapitre 2, d'autres clients */
+    custom(two[0], () => custom(two[1], () => { if (B.jobEnd) B.jobEnd(); busy = false; }));
+  }
+  /* (01/12) chapitre 2 : la matinée chez Tom, de nouveaux clients ; Mrs MacLeod a perdu son chien */
+  function work2() {
+    if (busy) return; busy = true;
+    const B = window.PVBakery || {}, LK = S1().looks;
+    if (B.jobStart) B.jobStart();
+    const custom = (who, cb) => B.cust ? B.cust(LK[who], () => talk(who, who, () => B.custLeave(cb))) : talk(who, who, cb);
+    talk('tom', 'shop2', () => custom('fraser', () => custom('macleod', () => talk('tom', 'pay2', () => { if (B.jobEnd) B.jobEnd(); busy = false; c2posters(); }))));
   }
   function bakerTalk() {
-    const s = st(); if (!s || s.off || busy || ['prologue', 'tom', 'work'].includes(s.step)) return false;
+    const s = st(); if (!s || s.off || busy || ['prologue', 'tom', 'work', 'c2morning'].includes(s.step)) return false;
     if (s.step === 'c2tom') { talk('tom', 'tomK', () => { if (has('k_tom')) c2step('c2rosa'); }); return true; }
     talk('tom', 'tomLater', () => { const t = st(); if (t.has && t.has.rework) { delete t.has.rework; A().save(); replayWork(); } });
     return true;
@@ -197,17 +206,45 @@
 
   /* ---------- chapitre 2 « Le double des clés » (29/11) : Pemberton → Tom → Rosa → Leo, qui a la clé ---------- */
   const C2 = () => S1().c2;
+  /* (01/12) entre les chapitres : la nuit tombe (fondu, heure de la ville à 22 h 30), on dort chez Tom, le matin revient (7 h 30)
+     et on se réveille devant la boulangerie */
+  function night(cb) {
+    const T = town(), C = C2().cap; busy = true; if (T) T.lock(true);
+    let fx = $('nightFx'); if (!fx) { fx = document.createElement('div'); fx.id = 'nightFx'; fx.innerHTML = '<i aria-hidden="true">☾</i><p></p><b class="nfZ" aria-hidden="true">z z z</b>'; document.body.appendChild(fx); }
+    fx.querySelector('p').textContent = C.night || ''; void fx.offsetWidth; fx.classList.add('on');
+    setTimeout(() => { if (T && T.setHour) T.setHour(22.5); }, 1300);
+    setTimeout(() => { if (T) { if (T.setHour) T.setHour(7.5); if (T.placeAtBakery) T.placeAtBakery(); } }, 5000);
+    setTimeout(() => fx.classList.remove('on'), 5600);
+    setTimeout(() => { busy = false; if (T) T.lock(false); caption(C.morning || '', cb); }, 6900);
+  }
   function startCh2() {
-    const c = C2().card;
-    card(c.title, c.text, [[c.ok, () => { const s = st(); s.ch = 2; s.step = 'c2intro'; A().save(); objective(C2().obj.intro); const T = town(); if (T) T.actor('pemberton', { show: true, home: true }); }]]);
+    night(() => {
+      const c = C2().card;
+      card(c.title, c.text, [[c.ok, () => { const s = st(); s.ch = 2; s.step = 'c2morning'; A().save(); objective(C2().obj.morning); const T = town(); if (T) T.actor('pemberton', { show: true, home: true }); }]]);
+    });
+  }
+  /* (01/12) les affiches « Lost dog » : trois poteaux (poste, café, fontaine), la grande affiche orange montre le suivant */
+  const posterCount = () => { const h = (st() || {}).has || {}; return [0, 1, 2].filter(i => h['poster' + i]).length; };
+  function posterObjective() { objective(C2().obj.posters.replace('{n}', posterCount())); }
+  function showPosters() { const T = town(), s = st(); if (!T || !T.posters || !s || s.off) return; const h = s.has || {}; if (s.step !== 'c2posters' && !h.poster0 && !h.poster1 && !h.poster2) return; T.posters({ show: s.step === 'c2posters', stuck: [0, 1, 2].map(i => !!h['poster' + i]) }); }
+  function c2posters() { set('step', 'c2posters'); posterObjective(); showPosters(); remark(); }
+  function stickPoster(i) {
+    flag('poster' + i); showPosters(); if (window.PVSFX) PVSFX('ok');
+    if (i === 0 && SD().brodiePoster) { const l = SD().brodiePoster; A().line('brodie', l[0], l[1], S1().pitch.brodie); }
+    const n = posterCount(), C = C2().cap; busy = true; remark();
+    setTimeout(() => caption(C.poster.replace('{n}', n), () => {
+      busy = false;
+      if (n >= 3) caption(C.postersDone, () => { c2step('c2intro'); showPosters(); remark(); });
+      else { posterObjective(); remark(); }
+    }), i === 0 ? 1500 : 300);
   }
   function c2step(step) { set('step', step); objective(C2().obj[step.slice(2)]); }
   function c2end() {
     const T = town(); busy = true; const c = C2().cap;
-    caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => {
+    caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => caption(c.teaser || '', () => { /* (01/12) teaser du chapitre 3 */
       busy = false; set('step', 'done'); objective('Chapitre 2 terminé. Explore ta nouvelle ville !'); A().reward(60);
       const e = C2().endCard; card(e.title, e.text, [[e.ok, () => {}]]);
-    })));
+    }))));
   }
   function marks() {
     const s = st(); if (!s || s.off) return [];
@@ -290,20 +327,22 @@
   function cardStep() {
     const s = st(); if (!s || s.off || !s.has || !s.has.call) return null;
     const h = s.has;
-    if (h.mailGot) return null;
+    /* (01/12) après la première carte : une nouvelle photo, une nouvelle carte (sans réponse de maman cette fois) */
+    if (h.mailGot) { if (h.cardBought && !h.cardWritten) return 'write'; if (h.cardWritten && !h.cardSent) return 'box'; return (s.photoN || 0) > (s.cardN || 0) && A().cardPhoto() ? 'post' : null; }
     if (h.cardSent) return s.sentDay && s.sentDay !== A().today() ? 'mail' : null;
     if (h.cardWritten) return 'box'; if (h.cardBought) return 'write';
     return A().cardPhoto() ? 'post' : 'photo';
   }
   /* (01/12) le bouton 📷 Photo clignote en orange tant qu'il faut une photo pour la carte de maman */
   function photoHint(on) { const b = $('photoBtn'); if (b) b.classList.toggle('needed', !!on && cardStep() === 'photo'); }
-  function sideLine() { const k = cardStep(); return k ? SD().card.steps[k] : ''; }
+  function sideLine() { const k = cardStep(), h = (st() || {}).has || {}; return k ? (k === 'post' && h.mailGot && SD().card.again ? SD().card.again : SD().card.steps[k]) : ''; }
   function sideTap() { const k = cardStep(), C = SD().card; if (k === 'write') writeCard(); else if (k) caption(k === 'photo' ? C.noPhoto : C.steps[k]); }
   function postOffice() {
     const k = cardStep(), C = SD().card;
     if (k === 'photo') { if (C.noPhotoLine) A().line('brodie', C.noPhotoLine[0], C.noPhotoLine[1], S1().pitch.brodie); setTimeout(() => caption(C.noPhoto), 400); photoHint(true); return true; }
     if (k === 'post') { if (money() < 2) { caption(SD().noMoney.replace('{p}', 2).replace('{c}', money())); return true; }
-      talk('brodie', 'postCard', () => { if (has('cardBought')) { addMoney(-2); writeCard(); } }); return true; }
+      { const s = st(), h = s.has; if (h.mailGot) { delete h.cardBought; delete h.cardWritten; delete h.cardSent; } }
+      talk('brodie', 'postCard', () => { if (has('cardBought')) { const s = st(); s.cardN = s.photoN || 0; addMoney(-2); writeCard(); } }); return true; }
     if (k === 'write') { writeCard(); return true; }
     if (k === 'box') { caption(C.steps.box); return true; }
     if (k === 'mail') { talk('brodie', 'postMail', () => { if (has('mailGot')) caption(C.reply, () => { addMoney(5); A().reward(20); }); }); return true; }
@@ -331,8 +370,8 @@
   }
   function postIt() {
     const C = SD().card; A().line('me', C.postedLine[0], C.postedLine[1]); if (window.PVSFX) PVSFX('post');
-    const s = st(); s.sentDay = A().today(); flag('cardSent'); A().reward(30);
-    setTimeout(() => caption(C.posted), 1600); A().refreshMarkers();
+    const s = st(), again = !!(s.has && s.has.mailGot); s.sentDay = A().today(); flag('cardSent'); A().reward(again ? 10 : 30);
+    setTimeout(() => caption(again && C.postedAgain ? C.postedAgain : C.posted), 1600); A().refreshMarkers();
   }
   /* ---------- branchements : le jeu demande à l'histoire si elle veut prendre la main ---------- */
   window.PVStory = {
@@ -353,6 +392,7 @@
       if (T && !['tom', 'work', 'errands'].includes(s.step)) { T.actor('jones', { show: true, home: true }); T.actor('okafor', { show: true, home: true }); }
       /* (01/12) une fois rencontré, Mr Pemberton reste devant le café (chapitre 1 fini, chapitre 2) */
       if (T && (s.step === 'lie' || s.step === 'done' || (s.ch || 1) >= 2)) T.actor('pemberton', { show: true, home: true });
+      setTimeout(showPosters, 1500); /* (01/12) les affiches du chien perdu (une fois collées, elles restent) */
       if (s.step === 'done' && (s.ch || 1) < 2) setTimeout(() => { const t = st(); if (t && t.step === 'done' && (t.ch || 1) < 2 && !busy) startCh2(); }, 4000);
       setTimeout(() => { if (!busy && $('stCard').classList.contains('hidden') && $('stCap').classList.contains('hidden') && !document.body.classList.contains('dlg-open')) PVStory.remind(); }, 9000);
       carnet(); return s.step !== 'done';
@@ -369,8 +409,13 @@
     coin() { if (!unlocked()) return false; addMoney(1); const l = SD().coin; A().line('me', l[0], l[1] + ' (+£1)'); return true; },
     wage() { if (!unlocked()) return false; addMoney(2); const l = SD().wage; A().line('tom', l[0], l[1] + ' (+£2)', S1().pitch.tom); return true; },
     wantsPhoto() { return cardStep() === 'photo'; },
-    photoTaken() { if (cardStep() === 'post') { const C = SD().card; setTimeout(() => caption(C.steps.post), 600); carnet(); A().refreshMarkers(); } },
-    shopMarks() { const k = cardStep(); return k === 'post' || k === 'mail' ? ['post'] : k === 'box' ? ['postbox'] : []; },
+    photoTaken() { { const s = st(); if (s && !s.off) { s.photoN = (s.photoN || 0) + 1; A().save(); } } if (cardStep() === 'post') { const C = SD().card; setTimeout(() => caption(C.steps.post), 600); carnet(); A().refreshMarkers(); } },
+    shopMarks() { const k = cardStep(), h = (st() || {}).has || {}; return (k === 'post' && !h.mailGot) || k === 'mail' ? ['post'] : k === 'box' ? ['postbox'] : []; },
+    /* (01/12) la grande affiche orange : la cabine (appel à maman), puis les poteaux des affiches du chien perdu */
+    sign() { const s = st(); if (!s || s.off) return null;
+      if ((s.ch || 1) === 1 && s.step === 'phone') return ['phonebox', '📞 Téléphone ici'];
+      if (s.step === 'c2posters') { const h = s.has || {}, i = [0, 1, 2].find(k => !h['poster' + k]); if (i != null) return ['poster' + i, '📌 Colle l’affiche ici']; }
+      return null; },
     remind() { const s = st(); if (!s || s.off || busy || !s.has || !s.has.call || s.has.cardAsk || s.has.cardSent) return false; flag('cardAsk'); caption(SD().card.remind); return true; },
     /* fin d'un dialogue de l'histoire */
     dlgEnd() { const f = after; after = null; if (f) setTimeout(f, 250); },
@@ -385,6 +430,7 @@
       if (s.step === 'clue' && id === 'maya') { talk('maya', 'maya', () => { if (has('photo')) { set('step', 'lie'); objective('lie'); town().actor('pemberton', { show: true, home: true }); } }); return true; }
       if (s.step === 'lie' && id === 'pemberton') { talk('pemberton', 'pemberton', () => { if (has('truth')) end(); else caption(S1().cap.lied); }); return true; }
       if (s.step === 'work' && id === 'baker') { work(); return true; }
+      if (s.step === 'c2morning' && id === 'baker') { work2(); return true; }
       if (s.step === 'c2intro' && id === 'pemberton') { talk('pemberton', 'pem2', () => { if (has('c2go')) c2step('c2tom'); }); /* (01/12) il reste là */ return true; }
       if (s.step === 'c2tom' && id === 'baker') { talk('tom', 'tomK', () => { if (has('k_tom')) c2step('c2rosa'); }); return true; }
       if (s.step === 'c2rosa' && id === 'rosa') { talk('rosa', 'rosaK', () => { if (has('k_rosa')) c2step('c2leo'); }); return true; }
@@ -402,6 +448,7 @@
       if (id && id.startsWith('gift:')) { if (busy) return true; shopItem(id.slice(5)); return true; }
       const s = st(); if (!s || s.off || busy) return false;
       if (id === 'bookshop' && unlocked()) { shop(); return true; }
+      if (s.step === 'c2posters' && /^poster[0-2]$/.test(id)) { const i = +id.slice(6); if (!(s.has && s.has['poster' + i])) stickPoster(i); return true; }
       if (id === 'post' && cardStep()) return postOffice();
       if (id === 'postbox' && cardStep() === 'box') { postIt(); return true; }
       if (s.step === 'errands' && id === 'pharmacy' && !s.has.brush) return this.npc('okafor');
@@ -415,7 +462,7 @@
       return false;
     },
     /* entrer dans un lieu */
-    place(p) { const s = st(); if (!s || s.off) return false; if (p === 'bakery' && s.step === 'work') { setTimeout(work, 1200); return true; } return false; },
+    place(p) { const s = st(); if (!s || s.off) return false; if (p === 'bakery' && s.step === 'work') { setTimeout(work, 1200); return true; } if (p === 'bakery' && s.step === 'c2morning') { setTimeout(work2, 1200); return true; } return false; },
     carnet
   };
 })();

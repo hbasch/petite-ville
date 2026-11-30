@@ -37,7 +37,7 @@ Pour démarrer : `/chatterville-reprise`, ou coller : « Reprends Chatterville :
 - **La fin du chapitre 1** passe vite au niveau de l'explication (« pas si mal ») : un peu plus de temps pour comprendre.
 - **Rendre le scénario plus mystérieux**, plutôt qu'aller d'un endroit à l'autre : indices, objets d'Arthur, questions sans réponse, petits secrets des habitants.
 
-### Chantier 2 : passage au chapitre 2, et chapitre 2 renouvelé
+### Chantier 2 : passage au chapitre 2, et chapitre 2 renouvelé — **fait le 1er/12, à valider** (voir la fiche)
 - **Transition** : fondu, la nuit passe, c'est le matin, on se réveille devant la maison où on a dormi (la chambre au-dessus de la boulangerie).
 - **Mêmes clients, mêmes demandes qu'au chapitre 1** : écrire de nouveaux clients et de nouvelles commandes, avec des modèles Meshy.
 - **Mrs Brodie (la poste)** : expliquer pourquoi envoyer une carte : « La poste sert à envoyer tes photos en carte postale, et tu peux écrire une nouvelle carte postale. »

@@ -200,3 +200,36 @@ Meshy direct :
 ```
 Stylised claymation cheerful young shopkeeper, light skin, short wavy golden blonde hair, red tartan dress with a cream knitted cardigan, dark green tights, brown ankle boots, a small name badge without text. Big round head (40% of height), small rounded body, simple dot eyes, rosy cheeks, big smile. Hand-sculpted plasticine look, matte clay, muted warm colours. A-pose, arms slightly away from the body, standing straight, full body. No text.
 ```
+
+## Les clients du chapitre 2 (ajoutés le 1er/12) : Mr Fraser, Mrs MacLeod, Ewan
+
+*En code dans le jeu en attendant (allure dans `story-data.js`, `looks`). Mrs MacLeod compte le plus : c'est elle qui a perdu Biscuit, elle reviendra dans la suite de l'histoire. Si les crédits manquent : Mrs MacLeod d'abord ; Ewan peut être Maya recolorée (sweat violet, cheveux courts).*
+
+### Mrs MacLeod, la dame qui a perdu son chien → `macleod.glb`
+
+Gemini (joindre l'image de face de Rosa) :
+```
+Create FOUR SEPARATE IMAGES of the same character, one image per view (do not put the views together on one sheet): 1) front view, 2) left side view, 3) back view, 4) right side view. Same character, same scale, same pose and same framing in all four.
+Character: Mrs MacLeod, a kind elderly Scottish lady, a little worried, for a cosy village life-sim game. Style: handmade plasticine / claymation miniature, slightly imperfect hand-sculpted surfaces, soft fingerprints, matte clay, muted warm colours, not realistic, not glossy, same style as the attached reference character. Proportions like a Nintendo village life-sim character: big round head about 40% of total height, small rounded body, short stubby legs clearly separated with a visible gap between them, small mitten hands. Pose: neutral A-pose, arms about 35 degrees away from the body, palms facing the thighs, feet slightly apart pointing forward. Face: gentle expression, small closed mouth, rosy cheeks, small round glasses. Outfit: white hair in a neat round bun, not touching the shoulders; short bottle-green coat that ends at the hips, with big round buttons; plum skirt to the knees; thick grey tights; small dark brown shoes. Nothing in the hands, no bag, no lead, nothing hanging. Full body visible, plain light grey background, soft even lighting, no text, no letters, no logo.
+```
+
+Meshy direct :
+```
+Stylised claymation kind elderly Scottish lady, hand-sculpted plasticine look, matte clay, muted warm colours. Big round head (40% of height), small round body, short stubby legs with a clear gap between them, mitten hands. A-pose, arms 35 degrees away from body, feet slightly apart. Gentle face, small closed mouth, rosy cheeks, small round glasses. White hair in a neat round bun. Short bottle-green coat ending at the hips, big round buttons. Plum skirt to the knees, grey tights, small dark brown shoes. No props, nothing hanging, nothing in hands.
+```
+
+### Mr Fraser, l'ouvrier → `fraser.glb`
+
+Meshy direct :
+```
+Stylised claymation friendly builder, hand-sculpted plasticine look, matte clay, muted warm colours. Big round head (40% of height), small round body, short stubby legs with a clear gap between them, mitten hands. A-pose, arms 35 degrees away from body, feet slightly apart. Cheerful face, small closed smile, brown moustache. Short brown hair. Bright orange high-visibility vest with two pale grey stripes over a grey t-shirt. Dark blue work trousers, brown work boots. No helmet, no text, no props, nothing hanging, nothing in hands.
+```
+
+### Ewan, le lycéen → `ewan.glb`
+
+Meshy direct :
+```
+Stylised claymation cheerful teenage boy with dark brown skin, hand-sculpted plasticine look, matte clay, muted warm colours. Big round head (40% of height), small round body, short stubby legs with a clear gap between them, mitten hands. A-pose, arms 35 degrees away from body, feet slightly apart. Friendly face, small closed smile. Short black hair. Purple hoodie, hood down, no strings. Navy jeans, white sneakers. No backpack, no props, nothing hanging, nothing in hands.
+```
+
+Négatif (le même pour tous) : `realistic, long coat, long dress, long apron, fused legs, props, bag, backpack, briefcase, open mouth, glossy, text`

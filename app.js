@@ -1497,9 +1497,9 @@ function announceQuest() { const q = questToday(); if (!q || L.quest.told || L.q
 /* pendant le chapitre en cours, pas de demande du jour en parallèle : une seule mission à la fois */
 function refreshMarkers() { if (!town || !town.marker) return; if (town.prop) town.prop('glasses', !!(L.story && !L.story.off && L.story.step === 'c2leo')); const sto = L.story && !L.story.off && L.story.step !== 'done', q = sto ? null : questToday(), sm = (window.PVStory && PVStory.marks) ? PVStory.marks() : []; Object.keys(PV.NPCS).forEach(id => town.marker(id, sm.includes(id) || (q && q.giver === id && !L.quest.told && !L.quest.done) ? 'quest' : null));
   /* boutiques à visiter : la boulangerie quand l'histoire t'envoie travailler, la cible d'une quête « trouve » en cours */
-  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); town.shopMarks(ids); }
+  if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom' || s.step === 'c2morning')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); town.shopMarks(ids); }
   /* (01/12) grande affiche orange au-dessus de la cabine pendant l'appel à maman (le brief : on ne la voyait pas) */
-  if (town.sign) { const s = L.story; town.sign(s && !s.off && s.ch === 1 && s.step === 'phone' ? 'phonebox' : null, '📞 Téléphone ici'); } }
+  if (town.sign) { const sg = window.PVStory && PVStory.sign ? PVStory.sign() : null; town.sign(sg ? sg[0] : null, sg ? sg[1] : ''); } }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;

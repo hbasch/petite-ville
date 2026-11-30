@@ -2599,14 +2599,16 @@ qSign.addEventListener('click', e => {
   if (o.userData.box.distanceToPoint(_qp) < 3.5) { H.pick(qSignFor.id, o); return; }
   const fx = Math.sin(G), fz = Math.cos(G); target = { x: o.position.x + fx * 1.4, z: o.position.z + fz * 1.4 }; pendingSign = qSignFor;
 });
+let signRetry = null;
 function setSign(id, text) {
-  if (!id) { qSignFor = null; pendingSign = null; qSign.classList.add('hidden'); return; }
-  const o = hits.find(h => h.userData.id === id && h.parent === scene); if (!o) return;
-  qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
+  if (!id) { qSignFor = null; pendingSign = null; signRetry = null; qSign.classList.add('hidden'); return; }
+  const o = hits.find(h => h.userData.id === id && h.parent === scene);
+  if (!o) { qSignFor = null; qSign.classList.add('hidden'); signRetry = [id, text]; return; } /* pas encore construit (les affiches) : on réessaie */
+  signRetry = null; qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
 }
 updSign.n = 0;
 function updSign() {
-  if (!qSignFor) return; const o = qSignFor.obj;
+  if (!qSignFor) { if (signRetry && !(updSign.n++ % 30)) setSign(signRetry[0], signRetry[1]); return; } const o = qSignFor.obj;
   if (pendingSign && !target) { const ps = pendingSign; pendingSign = null; if (!talking && !booth) H.pick(ps.id, ps.obj); }
   if (booth || talking) { qSign.style.visibility = 'hidden'; return; }
   if (!o.userData.box || !o.userData.glbBox && o.userData.glb) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); if (o.userData.glb) o.userData.glbBox = true; }
@@ -2619,6 +2621,46 @@ function updSign() {
   if (!(updSign.n++ % 20)) { let b = r.top + 64; ['carnet', 'hud'].forEach(id => { const e = document.getElementById(id); if (e && e.offsetParent !== null) { const q = e.getBoundingClientRect(); if (q.height && q.bottom < r.top + r.height * .4) b = Math.max(b, q.bottom); } }); updSign.top = b + 12; }
   qSign.style.left = Math.max(r.left + tw, Math.min(r.right - tw, x)) + 'px'; qSign.style.top = Math.max((updSign.top || r.top + 70) + th, Math.min(r.bottom - 90, y)) + 'px';
 }
+/* (01/12) les affiches « Lost dog » de Mrs MacLeod (chapitre 2) : trois poteaux, près de la poste (Mrs Brodie), du café
+   (Mr Pemberton) et devant la fontaine ; chaque place est choisie parmi quelques essais, là où rien ne gêne (obstacles, chats, habitants) */
+let posterG = null;
+function posterTex() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 340; const g = c.getContext('2d');
+  g.fillStyle = '#fbf3e2'; g.fillRect(0, 0, 256, 340); g.strokeStyle = '#d9c6a0'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 334);
+  g.fillStyle = '#d23a2a'; g.fillRect(14, 14, 228, 58); g.fillStyle = '#fff8ee'; g.font = '900 44px Arial, sans-serif'; g.textAlign = 'center'; g.fillText('LOST DOG', 128, 59);
+  /* Biscuit : petit chien blanc au collier rouge */
+  g.fillStyle = '#ffffff'; g.strokeStyle = '#3a3030'; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(128, 168, 62, 40, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.beginPath(); g.arc(128, 122, 34, 0, Math.PI * 2); g.fill(); g.stroke();
+  [[-26, 1], [26, -1]].forEach(([dx, k]) => { g.beginPath(); g.ellipse(128 + dx, 104, 11, 22, k * .5, 0, Math.PI * 2); g.fillStyle = '#efe6d8'; g.fill(); g.stroke(); });
+  g.fillStyle = '#3a3030'; [[-12, 118], [12, 118]].forEach(([dx, y]) => { g.beginPath(); g.arc(128 + dx, y, 4.5, 0, Math.PI * 2); g.fill(); });
+  g.beginPath(); g.arc(128, 132, 6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#d23a2a'; g.fillRect(104, 150, 48, 9); g.fillStyle = '#f2c14e'; g.beginPath(); g.arc(128, 163, 6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#3a3030'; g.font = '900 34px Arial, sans-serif'; g.fillText('BISCUIT', 128, 248);
+  g.font = '700 19px Arial, sans-serif'; g.fillText('small · white · red collar', 128, 278); g.fillText('Mrs MacLeod · 12 Thistle St', 128, 310);
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+function makePosters() {
+  posterG = [];
+  const P = id => people.find(q => q.id === id), tx = posterTex(), pm = new THREE.MeshStandardMaterial({ map: tx, emissiveMap: tx, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .32, roughness: .92, side: THREE.DoubleSide }); /* un peu lumineuse : lisible aussi le soir */
+  if (ACCAM) PVClay.bendify(pm);
+  const postM = C('#7a5a3a'), postGeo = new THREE.CylinderGeometry(.045, .05, 2, 8), papGeo = new THREE.PlaneGeometry(.62, .82);
+  const spots = [[P('brodie'), [[1.4, -.6], [-1.4, -.6], [1.8, -.9], [-1.8, -.9]]], [P('pemberton'), [[-2.4, -.4], [-2.2, -.9], [-2.8, -.7], [2.6, -1.4]]], [null, [[0, -3.1], [1.5, -2.9], [-1.5, -2.9]]]];
+  spots.forEach(([p, offs], i) => {
+    const bx = p && p.home ? p.home[0] : 0, bz = p && p.home ? p.home[1] : 0, [u0, v0] = W2S(bx, bz); let best = null, bs = -1e9;
+    offs.forEach(([du, dv]) => {
+      const [x, z] = S2W(u0 + du, v0 + dv);
+      const clr = Math.min(9, ...colliders.filter(c => !c.npc && !(c.o && !c.o.grp.visible)).map(c => Math.hypot(c.x - x, c.z - z) - c.r), ...cats.map(c => Math.hypot(c.g.position.x - x, c.g.position.z - z) - .9), ...people.filter(q => q.home).map(q => Math.hypot(q.home[0] - x, q.home[1] - z) - .9));
+      if (clr > bs) { bs = clr; best = [x, z]; }
+    });
+    const g = item('poster' + i); g.position.set(best[0], 0, best[1]); g.rotation.y = G;
+    const post = new THREE.Mesh(postGeo, postM); post.position.y = 1; post.castShadow = true; g.add(post);
+    const pap = new THREE.Mesh(papGeo, pm); pap.position.set(0, 1.5, .06); pap.visible = false; g.add(pap); g.userData.pap = pap;
+    g.visible = false; colliders.push({ x: best[0], z: best[1], r: .16, o: { grp: g } });
+    posterG.push(g);
+  });
+}
+function posters(o) { o = o || {}; if (!posterG) makePosters(); posterG.forEach((g, i) => { const st = !!(o.stuck && o.stuck[i]); g.visible = !!o.show || st; g.userData.pap.visible = st; g.userData.box = null; }); }
 /* (01/12) on entre dans la cabine pour téléphoner : le personnage marche jusqu'à la porte, la porte s'ouvre, il entre, se retourne,
    combiné à l'oreille ; onIn lance l'appel, puis boothOut le fait ressortir et la porte se referme */
 let booth = null, boothDoor = null;
@@ -2894,7 +2936,7 @@ return {
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
   suitcase: holdSuitcase, lock: on => { if (booth) return; locked = !!on; if (on) { target = null; joyEnd(); } },
-  booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), /* (01/12) la cabine, l'affiche orange */
+  booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), posters: o => posters(o), /* (01/12) la cabine, l'affiche orange */
   mePos: () => ({ x: pos.x, z: pos.z }), spot: (id, r) => spotAt(angOf(id), r || 8.6), exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
   cheer: id => { const o = people.find(p => p.id === id); if (o) o.happy = 1.5; },
   /* devant la porte de la boulangerie (moins de 2,6 m) : l'interface montre un gros bouton « Entrer » */
