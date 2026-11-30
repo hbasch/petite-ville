@@ -19,6 +19,13 @@ Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mett
 | 9 | Lancement | **Acheter le domaine chatterville.com** (Cloudflare, Porkbun ou OVH ; vérifier la marque dans TMview avant) ; renommer le dépôt GitHub en `chatterville` ; puis transfert du site vers chatterville.com (hébergement, Supabase : adresse du site) | Le site s'ouvre sur chatterville.com, connexion et inscription marchent | À faire par l'utilisateur : le domaine et le renommage (Claude n'a pas accès au compte GitHub dans le navigateur) |
 | 10 | En ligne | Place en ligne d'essai faite le 30/11 (présence, déplacements, coucou, 14 phrases toutes prêtes) ; ligue de la semaine faite | Deux onglets se voient et se parlent | À essayer à deux ; ensuite : coop (missions à deux), puis discussion écrite filtrée seulement avec âge minimum et signalement |
 
+## Brief du 30/11 au soir (détail dans `BRIEF-SUITE.md`)
+| Ordre | Chantier | Contenu |
+|---|---|---|
+| 1 | Chapitre 1 au propre | Affiche orange de la cabine + entrer dans la cabine ; Pemberton (menu du chat, disparition, « in front of the café ») ; photo de Maya ; voix coupées ; béret ; « Let's wait for a customer » ; écran de chargement boulangerie ; croix du mode photo ; carte postale ; textes (Arthur « ton grand-père », Tom et son amitié avec Arthur, brosse à dents, plus de mystère) |
+| 2 | Chapitre 2 renouvelé | Fondu et nuit entre les chapitres, réveil devant la maison ; nouveaux clients ; explication de la poste ; dame qui a perdu son chien (affiches) ; teaser du chapitre 3 |
+| 3 | Personnages Meshy | Pemberton, Jones, Brodie, Fiona, Sam, voleur, Rosie, clients (prompts prêts pour la plupart) |
+
 ## Idées notées (29/11)
 - Les habitants offrent des vêtements spéciaux (une casquette de Sam, un tablier de Tom…) qu'on porte : plus intéressant qu'un inventaire. (Fait en partie : accessoires achetés à la boutique.)
 - La maison d'Arthur = la collection : un souvenir par quête sur les étagères (toucher = réentendre la phrase), une armoire pour les accessoires.

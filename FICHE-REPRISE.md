@@ -119,6 +119,12 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 21 h 15 : fin de séance — **brief pour la suite dans `BRIEF-SUITE.md`**
+
+- L'utilisateur a joué le chapitre 1 et 2 et a donné une longue liste de retours (cabine, Pemberton, photo de Maya, voix coupées, béret, écran de chargement de la boulangerie, textes de Tom, Arthur « ton grand-père », transition nuit entre les chapitres, chapitre 2 renouvelé, chien perdu, teaser du chapitre 3, tous les personnages en Meshy, scénario plus mystérieux). **Tout est classé en chantiers dans `BRIEF-SUITE.md` : commencer par le chantier 1 (chapitre 1 au propre).**
+- Corrigé juste avant : le vélo Meshy était resté en code (`glbProp` appelé avant de construire le vélo).
+- Harnais des tests et outils Meshy copiés dans le dépôt (`outils/tests/harnais/`, `outils/meshy/outils/`) : ils n'existaient que dans `/tmp`.
+
 ## 30/11, 21 h 45 : théière soignée, test de niveau, à-coups au démarrage
 
 - **Théière** refaite : colonne de porcelaine cannelée (filets bleus) et petite soucoupe à la place des sucres empilés de travers, corps en poire tourné, ceinture et pied dorés, couvercle bombé à bouton doré, bec qui s'affine en trois morceaux, anse ronde, pois blancs et fleurs roses.
