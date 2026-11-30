@@ -789,7 +789,7 @@ const KEEP1 = { ch: scene.children.length, bl: sblobs.length, co: colliders.leng
 
 /* vélo près de la boulangerie */
 {
-  const ba = bld.bakery.ang + .06, bike = item('bicycle'); /* (30/11) déplacé : il était dans le pot de fleurs */ glbProp(bike, 'assets/bicycle.glb?v=1'); /* (30/11) modèle Meshy */ bike.position.set(Math.sin(ba) * 9.45, 0, Math.cos(ba) * 9.45); /* contre le mur : on ne se coince plus entre le vélo et le réverbère */ bike.rotation.y = ba; /* (30/11) de profil, le long du mur : on le voit en entier */
+  const ba = bld.bakery.ang + .06, bike = item('bicycle'); /* (30/11) déplacé : il était dans le pot de fleurs */ bike.position.set(Math.sin(ba) * 9.45, 0, Math.cos(ba) * 9.45); /* contre le mur : on ne se coince plus entre le vélo et le réverbère */ bike.rotation.y = ba; /* (30/11) de profil, le long du mur : on le voit en entier */
   const red = C(PAL.accent), tyre = C('#2a2a30');
   [-.55, .55].forEach(x => { mk(new THREE.TorusGeometry(.33, .05, 8, 24), tyre, x, .38, 0, bike); mk(sph(.06, 8), red, x, .38, 0, bike); });
   const bar = (x1, y1, x2, y2) => { const m = mk(cyl(.035, .035, Math.hypot(x2 - x1, y2 - y1), 8), red, (x1 + x2) / 2, (y1 + y2) / 2, 0, bike); m.rotation.z = Math.atan2(x1 - x2, y2 - y1); };
@@ -797,6 +797,7 @@ const KEEP1 = { ch: scene.children.length, bl: sblobs.length, co: colliders.leng
   mk(rbox(.26, .08, .14, .04, 2), C('#3a2a22'), -.17, .88, 0, bike); mk(rbox(.08, .08, .5, .04, 2), C('#3a2a22'), .38, .92, 0, bike);
   mk(rbox(.34, .2, .26, .06, 2), C('#a8763e'), .62, .8, 0, bike);
   [-.45, .45].forEach(d => colliders.push({ x: bike.position.x + Math.cos(ba) * d, z: bike.position.z - Math.sin(ba) * d, r: .4 })); sblob(bike.position.x, bike.position.z, .95, .35, bike.rotation.y);
+  glbProp(bike, 'assets/bicycle.glb?v=1'); /* (30/11) modèle Meshy : appelé APRÈS le vélo en code (glbProp mesure et cache tout de suite ce qui existe ; avant, le vrai vélo restait en code) */
 }
 /* parasol de café : toile à côtes alternées, festons, mât */
 function parasol(t, col) {
