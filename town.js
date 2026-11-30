@@ -2629,7 +2629,8 @@ const MAPV = (() => { const c = S2W(-1.5, 3), a = S2W(0, 0), v1 = S2W(0, 1), u1 
 function mapXY(x, z) { const dx = x - MAPV.c[0], dz = z - MAPV.c[1], along = dx * MAPV.ux + dz * MAPV.uz, up = dx * MAPV.vx + dz * MAPV.vz; return [.5 - along / 54, .5 - up / 22.5]; }
 function planImg() {
   const fy = me ? me.g.rotation.y : yaw, m0 = mapXY(pos.x, pos.z), m1 = mapXY(pos.x + Math.sin(fy), pos.z + Math.cos(fy));
-  return { me: m0, ang: Math.atan2(m1[0] - m0[0], -(m1[1] - m0[1])), cat: myCat ? mapXY(myCat.g.position.x, myCat.g.position.z) : null,
+  const bld = []; B.forEach((sp, i) => { if (OPEN(i)) return; const g = hits.find(h => h.userData.id === sp.id && h.parent === scene); if (!g) return; const [x, y] = mapXY(g.position.x, g.position.z); bld.push({ id: sp.id, x, y }); });
+  return { bld, coins: coins.map(c => mapXY(c.g.position.x, c.g.position.z)), me: m0, ang: Math.atan2(m1[0] - m0[0], -(m1[1] - m0[1])), cat: myCat ? mapXY(myCat.g.position.x, myCat.g.position.z) : null,
     people: people.filter(p => p.grp.visible && p.id !== 'passerby').map(p => { const [x, y] = mapXY(p.grp.position.x, p.grp.position.z); return { id: p.id, x, y }; }) };
 }
 function plan() {

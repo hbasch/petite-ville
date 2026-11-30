@@ -87,6 +87,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
 .place{position:relative;text-align:left;border:0;border-radius:18px;padding:12px;min-height:104px;background:var(--paper2);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden;text-decoration:none}
 .place .roof{position:absolute;left:12px;top:12px;width:44px;height:34px;border-radius:8px 8px 4px 4px}
+.place{padding-top:54px} /* (30/11) le titre sur 2 lignes passait sous l'icône du toit */
 .place .roof::after{content:"";position:absolute;left:14px;bottom:0;width:16px;height:18px;border-radius:8px 8px 0 0;background:rgba(42,34,51,.55)}
 .place b{font:700 17px/1.15 var(--disp)}
 .place small{font-size:12px;font-weight:800;color:var(--muted)}
@@ -653,7 +654,7 @@ body:not(.tab-town) #wordTag,body:not(.tab-town) #enterBtn,body:not(.tab-town) #
 .storyEnd .btn.ghost{color:#4a3a2a;border:2px solid #e6d3a8;background:#fff}
 
 /* (30/11) place en ligne (essai) */
-#netBar{position:fixed;z-index:40;left:50%;top:calc(10px + var(--safeT, 0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#1d2142;color:#fff8ee;border-radius:99px;padding:6px 6px 6px 14px;font:800 13px var(--disp);box-shadow:0 6px 18px rgba(10,10,40,.35);max-width:92vw}
+#netBar{position:fixed;z-index:40;left:50%;bottom:calc(140px + var(--safeB, 0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#1d2142;color:#fff8ee;border-radius:99px;padding:6px 6px 6px 14px;font:800 13px var(--disp);box-shadow:0 6px 18px rgba(10,10,40,.35);max-width:92vw}
 #netBar.off{background:#7a3a3a}
 #netBar .nbT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #netBar .nbQ{border:0;background:rgba(255,248,238,.18);color:#fff8ee;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer}
@@ -674,3 +675,11 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 .netPh small{display:block;font:600 12px var(--body);opacity:.7}
 .netPh:active{transform:scale(.98)}
 #netSheet .netClose{position:absolute;right:0;top:-4px;color:#4a3a2a;border:2px solid #e6d3a8;background:#fff}
+
+/* (30/11) carte peinte : bâtiments à toucher, pièces */
+.planImg .pb{position:absolute;transform:translate(-50%,-50%);width:13%;height:30%;border:0;background:transparent;cursor:pointer;padding:0}
+.planImg .pb .lab{position:absolute;left:50%;top:22%;transform:translateX(-50%);white-space:nowrap;font:800 9px var(--body);background:rgba(255,248,238,.92);color:#4a3a2a;border-radius:99px;padding:0 6px}
+.planImg .pb.alt .lab{top:40%}
+.planImg .pb.quest .lab{background:#ff8a3d;color:#fff8ee;animation:pulse 1.2s infinite}
+.planImg .pb:active{background:rgba(255,248,238,.25);border-radius:10px}
+.pCoin{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#f2c94c;border:2px solid #b8860b;font:800 9px var(--body);color:#7a5a00;display:grid;place-items:center}

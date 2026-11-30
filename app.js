@@ -825,7 +825,7 @@ function start() {
 function showIntro(kind) { if (ONLINE) return; /* (30/11) pas de tutoriel sur la place en ligne */
   const t = kind === 'town';
   $('introTitleTxt').textContent = t ? U.townIntroTitle : U.introTitle;
-  $('shopName').textContent = t ? 'Petite Ville' : '';
+  $('shopName').textContent = t ? CV().c : ''; /* (30/11) le nom de la ville (Edinburgh), plus « Petite Ville » écrit en dur */
   $('introText').textContent = fill(t ? U.townIntroText : U.introText, { l: PV.IN_LANG[ui][T], b: S.baker });
   $('step1').textContent = t ? U.tstep1 : U.step1; $('step2').textContent = t ? U.tstep2 : U.step2;
   $('step3').textContent = fill(t ? U.tstep3 : U.step3, { b: S.baker });
@@ -976,6 +976,9 @@ function helpShow(on) { $('ctrlHelp').classList.toggle('hidden', !on); if (!on) 
     const ns = $('netSheet'), open = SHEETS.some(p => $(p) && !$(p).classList.contains('hidden'));
     if (ns && !ns.classList.contains('hidden')) ns.classList.add('hidden');
     else if (open) show(null);
+    /* (30/11) page des histoires : une histoire ouverte revient à la liste, la liste revient d'où l'on venait (boulangerie) ; Mots et Progrès reviennent à la ville */
+    else if (tab === 'stories') { stopStory(); if (reading) { reading = null; renderStories(); } else { storiesFrom = null; showTab('town'); } }
+    else if (tab !== 'town') showTab('town');
     else if (place === 'bakery') exitBakery();
     try { history.pushState({ pv: 1 }, ''); } catch (e) { /* */ }
   }); })();
@@ -1144,7 +1147,11 @@ const PLAN_ICO = { bakeryShop: '🥐', cafe: '☕', pharmacy: '💊', post: '✉
    seuls les personnages (toi, les habitants, ton chat) sont posés par-dessus */
 const MAP_IMG_URL = 'assets/carte/plan.jpg?v=1'; /* (30/11) carte peinte avec Gemini d'après la vue de dessus (originale : outils/carte/plan_peint_2400.jpg) */
 function renderPlanImg(box) {
-  const P = town.planImg(), qNpc = new Set((window.PVStory && PVStory.marks) ? PVStory.marks() : []), wrap = el('div', 'planImg'), im = el('img'); im.src = MAP_IMG_URL; im.alt = ''; wrap.appendChild(im);
+  const P = town.planImg(), qNpc = new Set((window.PVStory && PVStory.marks) ? PVStory.marks() : []), quest = new Set(questMarks()), wrap = el('div', 'planImg'), im = el('img'); im.src = MAP_IMG_URL; im.alt = ''; wrap.appendChild(im);
+  /* (30/11) les bâtiments de la carte peinte se touchent pour « y aller » (comme sur l'ancienne carte) ; ceux d'une mission ont leur nom en orange */
+  P.bld.forEach((b, k) => { const w = W_LABEL(b.id) || '?', g = el('button', 'pb' + (quest.has(b.id) ? ' quest' : '') + (k % 2 ? ' alt' : '')); g.type = 'button'; g.style.left = (b.x * 100) + '%'; g.style.top = (b.y * 100) + '%'; g.setAttribute('aria-label', w);
+    g.appendChild(el('span', 'lab' + (quest.has(b.id) ? ' on' : ''), w)); g.addEventListener('click', () => { if (town.walkToBld && town.walkToBld(b.id)) { show(null); toast((U.goingTo || 'En route : ') + w); } }); wrap.appendChild(g); });
+  (P.coins || []).forEach(c => { const d = el('span', 'pCoin', '£'); d.style.left = (c[0] * 100) + '%'; d.style.top = (c[1] * 100) + '%'; wrap.appendChild(d); });
   const dot = (x, y, cls, txt) => { const d = el('span', 'pDot ' + cls, txt || ''); d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%'; wrap.appendChild(d); return d; };
   /* deux habitants presque au même endroit : on écarte un peu le second ; seuls ceux d'une mission gardent leur nom écrit */
   const placed = [];
