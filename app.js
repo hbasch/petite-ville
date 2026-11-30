@@ -1140,11 +1140,15 @@ function wRepeatGo() {
 const PLAN_ICO = { bakeryShop: '🥐', cafe: '☕', pharmacy: '💊', post: '✉️', florist: '🌷', townhall: '🏛️', bookshop: '🎁', pub: '🍺', house: '🏠', phonebox: '☎️', postbox: '📮', fountain: '⛲', bench: '🪑' };
 /* (30/11) carte peinte (à faire avec Gemini d'après outils/carte/plan_vue_dessus.png) : mettre ici son adresse quand elle existe ;
    seuls les personnages (toi, les habitants, ton chat) sont posés par-dessus */
-const MAP_IMG_URL = null; /* 'assets/carte/plan.jpg' */
+const MAP_IMG_URL = 'assets/carte/plan.jpg?v=1'; /* (30/11) carte peinte avec Gemini d'après la vue de dessus (originale : outils/carte/plan_peint_2400.jpg) */
 function renderPlanImg(box) {
   const P = town.planImg(), qNpc = new Set((window.PVStory && PVStory.marks) ? PVStory.marks() : []), wrap = el('div', 'planImg'), im = el('img'); im.src = MAP_IMG_URL; im.alt = ''; wrap.appendChild(im);
   const dot = (x, y, cls, txt) => { const d = el('span', 'pDot ' + cls, txt || ''); d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%'; wrap.appendChild(d); return d; };
-  P.people.forEach(p => { const nm = ((PV.NPCS[p.id] && PV.NPCS[p.id].name) || (PV.STORY1 && PV.STORY1.who && PV.STORY1.who[p.id] ? PV.STORY1.who[p.id].split(' · ')[0] : p.id)).replace(/^(Mrs?|PC|Dr)\.? /, ''); const d = dot(p.x, p.y, 'npc' + (qNpc.has(p.id) ? ' quest' : ''), nm[0]); d.appendChild(el('small', null, nm)); });
+  /* deux habitants presque au même endroit : on écarte un peu le second ; seuls ceux d'une mission gardent leur nom écrit */
+  const placed = [];
+  P.people.forEach(p => { const nm = ((PV.NPCS[p.id] && PV.NPCS[p.id].name) || (PV.STORY1 && PV.STORY1.who && PV.STORY1.who[p.id] ? PV.STORY1.who[p.id].split(' · ')[0] : p.id)).replace(/^(Mrs?|PC|Dr)\.? /, '');
+    let x = p.x, y = p.y, nudged = false; placed.forEach(q => { if (Math.abs(q[0] - x) < .035 && Math.abs(q[1] - y) < .07) { x += .04; nudged = true; } }); placed.push([x, y]);
+    const qd = qNpc.has(p.id), d = dot(x, y, 'npc' + (qd ? ' pQ' : '') + (nudged ? ' up' : ''), nm[0]); d.title = nm; if (qd) d.appendChild(el('small', null, nm)); });
   if (P.cat) dot(P.cat[0], P.cat[1], 'cat', '🐈');
   const me = dot(P.me[0], P.me[1], 'me', '▲'); me.style.transform = 'translate(-50%,-50%) rotate(' + P.ang + 'rad)';
   box.appendChild(wrap);

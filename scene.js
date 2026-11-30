@@ -559,8 +559,10 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.
  yaw+=(tYaw-yaw)*(1-Math.exp(-dt*16));pitch+=(tPitch-pitch)*(1-Math.exp(-dt*16));bob+=dt*spd*3.4;zoomV+=(zoomT-zoomV)*(1-Math.exp(-dt*12));
  if(ACI){placeAC(dt);if(job){const dl=document.body.classList.contains('dlg-open')&&!job.cust,w=dl?Math.atan2(SV.x-baker.position.x,SV.z-baker.position.z)*.75:0;baker.rotation.y+=(w-baker.rotation.y)*(1-Math.exp(-dt*4))}
   if(me){me.g.visible=!job;me.g.position.set(pos.x,0,pos.z);const dlg=document.body.classList.contains('dlg-open');let want=me.yaw;if(job)want=0;else if(seat)want=seat.yaw;else if(dlg){baker.getWorldPosition(_bk);want=Math.atan2(_bk.x-pos.x,_bk.z-pos.z)}else if(spd>.2)want=Math.atan2(vel.x,vel.z);PVClay.walk(me,dt,t,seat?0:spd,want);if(seat)sitPose(me,t);if(!meG&&window.PVGlb&&PVGlb.player)meG=PVGlb.player(i=>i.attach(me));if(meG&&meG.rg&&meG.w.parent===me.g)meG.anim(me,dt,t,seat?0:spd)}
-  if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI)}}
+  }
  else{place();{const f=FOV*zoomV;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}}}
+ /* (30/11) les clients avancent aussi en vue à la 1re personne (avant, seulement en vue de dessus : « pas de client qui vient ») */
+ if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI)}
  /* le boulanger tourne la tête vers nous */
  cam.getWorldPosition(tmp);const dx=tmp.x-baker.position.x,dz=tmp.z-baker.position.z;head.rotation.y+=(Math.max(-.6,Math.min(.6,Math.atan2(dx,dz)-baker.rotation.y))-head.rotation.y)*.08;
  clayEnv();R.render(scene,cam)}

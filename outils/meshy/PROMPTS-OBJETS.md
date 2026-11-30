@@ -104,3 +104,36 @@ Create FOUR SEPARATE IMAGES of the same object (front, left side, back, top view
 **Meshy direct** :
 
 Stylised claymation small vintage cash register, rounded soft mint green body, brass details, slanted keyboard with chunky cream round keys, paper roll on top, small drawer at the bottom, curved blank sign on top. Hand-sculpted plasticine look, matte clay. No text, no numbers.
+
+## (30/11) Sept objets qui changeraient le plus l'allure du jeu
+
+Par ordre d'importance (les premiers sont répétés partout sur la place). Même style que les autres : coller la phrase de style « Hand-sculpted plasticine look, matte clay, muted warm colours, no text » si on passe par Gemini.
+
+1. **Arbre rond → `tree.glb`** (une dizaine sur la place, 5 000 triangles)
+```
+Stylised claymation small round village tree, thick short trunk in warm brown, a big soft cloud-like crown made of three or four rounded leaf clumps in fresh muted green, a few tiny pink blossoms. Hand-sculpted plasticine look, matte clay. Flat base, no ground, no grass. Single object.
+```
+2. **Banc → `bench.glb`** (autour de la fontaine et sur la place, 3 000 triangles)
+```
+Stylised claymation park bench, warm honey wooden slats with rounded edges, dark green curly cast-iron legs and armrests. Hand-sculpted plasticine look, matte clay, muted warm colours. Single object, no people, no text.
+```
+3. **Réverbère → `lamp.glb`** (une dizaine, 2 000 triangles)
+```
+Stylised claymation Victorian street lamp, slim dark navy post with a rounded base, a little curl near the top, a cream glass lantern with a small dark cap. Hand-sculpted plasticine look, matte clay. Single object, no text.
+```
+4. **Étal du marché → `stall.glb`** (les étals de la place, 8 000 triangles)
+```
+Stylised claymation small wooden market stall, rounded honey wood frame, a red and cream striped canopy with a scalloped edge, wooden crates of colourful fruit and vegetables on the counter, a small blank chalkboard. Hand-sculpted plasticine look, matte clay, muted warm colours. Single object, no people, no text.
+```
+5. **Jardinière fleurie → `planter.glb`** (devant toutes les boutiques, 3 000 triangles)
+```
+Stylised claymation terracotta flower pot, round and chunky, filled with a soft green mound and small five-petal flowers in pink, white, yellow and pale blue. Hand-sculpted plasticine look, matte clay. Single object.
+```
+6. **Boîte aux lettres → `postbox.glb`** (la mission de la carte postale, 3 000 triangles)
+```
+Stylised claymation red British pillar post box, rounded cylinder with a domed cap, a dark slot, a small blank cream plate, chunky and slightly wobbly. Hand-sculpted plasticine look, matte clay. Single object, no text, no letters, no crown.
+```
+7. **Four à pain → `oven.glb`** (dans la boulangerie, on le voit de près, 6 000 triangles)
+```
+Stylised claymation cosy bakery bread oven, rounded brick dome in warm terracotta and cream bricks, an arched opening with a warm orange glow and a few loaves inside, a short chimney, a wooden peel leaning on the side. Hand-sculpted plasticine look, matte clay. Single object, no text.
+```

@@ -11,7 +11,16 @@
 <meta name="description" content="Apprends l'anglais ou le polonais en parlant aux habitants d'une petite ville en 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=49">
+<script>/* (30/11) essai de polices moins « appli faite par une IA » : ?police=conte | main | edito (retenu sur cet appareil), ?police=base pour revenir */
+(function () { var F = { conte: ['Fraunces:opsz,wght,SOFT@9..144,600..800,100', 'Atkinson+Hyperlegible:wght@400;700', "'Fraunces',Georgia,serif", "'Atkinson Hyperlegible',system-ui,sans-serif"],
+  main: ['Gluten:wght@500..800', 'Nunito+Sans:wght@400;600;700;800', "'Gluten',cursive", "'Nunito Sans',system-ui,sans-serif"],
+  edito: ['Young+Serif', 'Instrument+Sans:wght@400;500;600;700', "'Young Serif',Georgia,serif", "'Instrument Sans',system-ui,sans-serif"] };
+  var m = /[?&]police=(\w+)/.exec(location.search), k; try { if (m) localStorage.setItem('pv_font', m[1]); k = localStorage.getItem('pv_font'); } catch (e) { k = m && m[1]; }
+  var f = F[k]; if (!f) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
+  var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
+  document.documentElement.dataset.font = k; })();</script>
+<link rel="stylesheet" href="style.css?v=50">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -233,7 +242,7 @@ if (/[?&]debug\b/.test(location.search)) {
    <label class="uiPick" aria-label="Langue"><span>🌐</span><select id="uiSel"><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="pl">Polski</option></select></label>
   </div>
   <p style="margin-top:6px" data-i="onbText"></p>
-  <div style="font:800 14px Nunito,sans-serif" data-i="learnQ"></div>
+  <div style="font:800 14px var(--body)" data-i="learnQ"></div>
   <div class="learnCards">
    <button type="button" class="learnCard" data-t="en"><span class="ln"></span><small></small></button>
    <!-- (30/11) version polonaise retirée : on n'apprend que l'anglais pour l'instant -->
@@ -319,9 +328,9 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="story-data.js?v=10"></script>
 <script src="i18n/es.js?v=2"></script><script src="i18n/pt.js?v=2"></script><script src="i18n/it.js?v=2"></script><script src="i18n/de.js?v=2"></script><script src="i18n/en.js?v=2"></script><script src="i18n/merge.js?v=7"></script>
 <script src="clay.js?v=23"></script>
-<script src="scene.js?v=33"></script>
-<script src="town.js?v=86"></script>
+<script src="scene.js?v=34"></script>
+<script src="town.js?v=87"></script>
 <script src="story.js?v=13"></script>
-<script src="app.js?v=62"></script>
+<script src="app.js?v=63"></script>
 </body>
 </html>

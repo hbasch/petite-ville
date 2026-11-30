@@ -179,3 +179,24 @@ Character: a friendly young traveller who has just arrived in a new town, gender
 **Meshy direct** :
 
 Stylised claymation young traveller, gender-neutral, hand-sculpted plasticine look, matte clay, muted warm colours. Big round head (40% of height), small round body, short stubby legs with a clear gap between them, mitten hands. A-pose, arms 35 degrees away from body, feet slightly apart. Curious friendly face, small closed smile, rosy cheeks. Short tousled brown hair close to the head, nothing on the head. Mustard-yellow hoodie, hood down, no strings. Blue jeans, white sneakers. No bag, no scarf, no props, nothing hanging, nothing in hands.
+
+## (30/11) Où on en est
+
+Déjà dans le jeu : Tom, Rosa, le joueur, Maya, Mr Okafor (« Smiling Clay Doctor »), Leo (« Grandpa Claymore »).
+Les **passants** n'ont plus besoin de modèle : le jeu reprend celui de Maya en changeant la couleur du sweat et de la peau (3 variantes, sans crédit Meshy).
+Reste à faire, par ordre d'importance : **Mr Pemberton** (chapitre 1, plus haut), **PC Jones** (plus haut), **Mrs Brodie** et **Fiona** (ci-dessous, on leur parle souvent), puis **Sam** et **le voleur**.
+Astuce crédits : un même modèle peut servir à plusieurs personnages en changeant ses couleurs dans le jeu (sweat, manteau, peau), comme pour les passants. Mieux vaut donc des tenues de couleurs franches et unies.
+
+## Mrs Brodie, la postière → `brodie.glb`
+
+Meshy direct :
+```
+Stylised claymation friendly elderly postwoman, light skin, grey hair in a neat bun, small round glasses, red cardigan over a white blouse, navy skirt, dark shoes, a small brown leather mail bag across her body. Big round head (40% of height), small rounded body, simple dot eyes, rosy cheeks, gentle smile. Hand-sculpted plasticine look, matte clay, muted warm colours. A-pose, arms slightly away from the body, standing straight, full body. No text.
+```
+
+## Fiona, la boutique de souvenirs → `fiona.glb`
+
+Meshy direct :
+```
+Stylised claymation cheerful young shopkeeper, light skin, short wavy golden blonde hair, red tartan dress with a cream knitted cardigan, dark green tights, brown ankle boots, a small name badge without text. Big round head (40% of height), small rounded body, simple dot eyes, rosy cheeks, big smile. Hand-sculpted plasticine look, matte clay, muted warm colours. A-pose, arms slightly away from the body, standing straight, full body. No text.
+```

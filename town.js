@@ -7,7 +7,32 @@ const $ = id => document.getElementById(id);
 const T0 = performance.now(), TIMES = [], tmark = n => TIMES.push([n, Math.round(performance.now() - T0)]);
 const canvas = $('ct');
 const mobile = Math.min(innerWidth, innerHeight) < 700;
-let lowShadow = false, doorW = null; /* qualité réduite activée par la boucle si le téléphone rame */
+let lowShadow = false, doorW = null;
+/* (30/11) la porte Meshy commune (door.glb, « Clay Doorway ») : chargée une fois, copiée sur chaque maison et sur la mairie.
+   Le modèle a un bloc de mur rouge derrière l'encadrement : on l'enfonce dans la façade, seuls l'encadrement et la porte dépassent. */
+let doorTpl = null, doorBox = null, doorAsked = false;
+function putDoor(dg) {
+  const o = dg.userData.doorSpot, g = dg.parent; if (!o || !g || dg.userData.doorDone) return; dg.userData.doorDone = true;
+  const s = o.h / (doorBox.max.y - doorBox.min.y), dep = doorBox.max.z - doorBox.min.z, w = doorTpl.clone(true);
+  w.scale.set(s * (o.sx || 1), s, s);
+  w.position.set(o.x - (doorBox.min.x + doorBox.max.x) / 2 * s * (o.sx || 1), o.y0 - doorBox.min.y * s, o.z0 + .15 - (doorBox.max.z - dep * .23) * s);
+  dg.visible = false; w.userData.isDoor = true; g.add(w); w.updateMatrixWorld(true);
+}
+/* le décor peut être copié ou regroupé après sa construction : on marque la place de la porte, et on cherche les marques dans la scène au chargement */
+function glbDoor(g, dg, o) {
+  dg.userData.doorSpot = o; if (!THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return;
+  /* cachée tout de suite : sinon le grand regroupement du décor (bigBake) emporte la porte en code, et on ne peut plus la cacher */
+  dg.traverse(m => { m.visible = false; }); /* chaque morceau, pas seulement le groupe : bigBake ne regarde que le morceau lui-même */
+  if (doorAsked) return; doorAsked = true;
+  new THREE.GLTFLoader().load('assets/door.glb?v=1', gl => {
+    doorTpl = gl.scene; doorTpl.updateMatrixWorld(true); doorBox = new THREE.Box3().setFromObject(doorTpl);
+    doorTpl.traverse(x => { if (x.isMesh) { x.castShadow = false; x.receiveShadow = false; if (typeof propMat === 'function') propMat(x.material); x.material.color.setScalar(1.3); x.material.envMapIntensity = 1; } }); /* plus clair : sous la corniche, la porte paraissait presque noire */
+    const spots = []; scene.traverse(n => { if (n.userData && n.userData.doorSpot) spots.push(n); });
+    spots.forEach(n => { try { putDoor(n); } catch (e) { console.warn('porte', e); } });
+    if (R.shadowMap.autoUpdate === false) R.shadowMap.needsUpdate = true;
+  }, undefined, () => { scene.traverse(n => { if (n.userData && n.userData.doorSpot) n.traverse(m => { m.visible = true; }); }); /* modèle absent : on remet la porte en code */ });
+}
+ /* qualité réduite activée par la boucle si le téléphone rame */
 const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
@@ -399,10 +424,13 @@ function building(sp, ang, rad) {
     for (let k = 0; k < nS; k++) { const sc = mk(G_('scal', () => sph(.19, 12)), C(k % 2 ? TRIM : sp.awning), -awW / 2 + awW * (k + .5) / nS, fy - .07, fz - .02, aw); sc.scale.set(1.1, .6, .5); sc.rotation.x = th1 * .6; }
     signPost(sp.shop, g, sp.w / 2 - .25, ENTER.has(sp.id) ? 3.35 : 3.0, d / 2);
   } else if (!sp.hall) {
-    mk(rbox(1.08, 1.82, .2, .14, 3), C(TRIM), 0, .91, d / 2, g); mk(rbox(.84, 1.62, .14, .12, 3), C(sp.door || shade(sp.color, -.3)), 0, .82, d / 2 + .06, g);
-    mk(sph(.06, 8), C('#e8c35a', { metalness: .6, roughness: .3 }), .28, .8, d / 2 + .15, g);
+    /* (30/11) la porte en code est rangée dans un groupe : la porte Meshy commune (door.glb) la remplace dès qu'elle est chargée */
+    const dg = new THREE.Group(); g.add(dg);
+    mk(rbox(1.08, 1.82, .2, .14, 3), C(TRIM), 0, .91, d / 2, dg); mk(rbox(.84, 1.62, .14, .12, 3), C(sp.door || shade(sp.color, -.3)), 0, .82, d / 2 + .06, dg);
+    mk(sph(.06, 8), C('#e8c35a', { metalness: .6, roughness: .3 }), .28, .8, d / 2 + .15, dg);
     const dpc = C(shade(sp.door || shade(sp.color, -.3), -.07));
-    [-1, 1].forEach(sx2 => [.48, 1.18].forEach(py => mk(G_('hpan', () => rbox(.27, py > 1 ? .5 : .56, .035, .02, 1)), dpc, sx2 * .17, py, d / 2 + .14, g)));
+    [-1, 1].forEach(sx2 => [.48, 1.18].forEach(py => mk(G_('hpan', () => rbox(.27, py > 1 ? .5 : .56, .035, .02, 1)), dpc, sx2 * .17, py, d / 2 + .14, dg)));
+    glbDoor(g, dg, { x: 0, y0: .14, z0: d / 2, h: 2.05 });
     mk(G_('plq', () => rbox(.2, .15, .03, .03, 1)), C('#2f4a7a'), .78, 1.62, d / 2 + .11, g); mk(G_('plqn', () => rbox(.07, .09, .01, .005, 1)), C('#fff8ee'), .78, 1.62, d / 2 + .13, g);
     mk(G_('mat', () => rbox(.72, .025, .34, .01, 1)), C('#9a6a46', { roughness: .9 }), 0, .155, d / 2 + .34, g);
     [-1, 1].forEach(sg => windowAt(g, sg * sp.w * .32, 1.15, d / 2, sp, Math.random() < .5));
@@ -412,18 +440,20 @@ function building(sp, ang, rad) {
     /* (30/11) porte de mairie, version simple et propre (l'arc en demi-cercle se voyait en marron derrière les battants) :
        encadrement de pierre, corniche, imposte vitrée rectangulaire, deux battants bleus à panneaux, poignées dorées, marche.
        (À remplacer par une porte Meshy commune à tous les bâtiments, adaptée à chaque taille.) */
-    const stoneF = C(shade(sp.color, -.1)), leaf = C('#2c4a5e'), panel = C('#3b6178'), brass = C('#e2b64a', { roughness: .3, metalness: .4 }), z0 = d / 2;
-    mk(rbox(2.7, 3.05, .24, .05, 2), stoneF, 0, 1.52, z0, g);
-    mk(rbox(3.0, .2, .4, .05, 2), C(shade(sp.color, -.04)), 0, 3.08, z0 + .05, g);
-    mk(rbox(2.1, .62, .05, .03, 1), shopGlass, 0, 2.62, z0 + .13, g);
-    [-.35, .35].forEach(dx => mk(rbox(.05, .62, .04, .01, 1), C('#f3ead8'), dx, 2.62, z0 + .16, g));
-    mk(rbox(2.16, .07, .06, .02, 1), C('#f3ead8'), 0, 2.29, z0 + .15, g);
+    const stoneF = C(shade(sp.color, -.1)), leaf = C('#2c4a5e'), panel = C('#3b6178'), brass = C('#e2b64a', { roughness: .3, metalness: .4 }), z0 = d / 2, hg = new THREE.Group(); g.add(hg);
+    mk(rbox(2.7, 3.05, .24, .05, 2), stoneF, 0, 1.52, z0, hg);
+    mk(rbox(3.0, .2, .4, .05, 2), C(shade(sp.color, -.04)), 0, 3.08, z0 + .05, hg);
+    mk(rbox(2.1, .62, .05, .03, 1), shopGlass, 0, 2.62, z0 + .13, hg);
+    [-.35, .35].forEach(dx => mk(rbox(.05, .62, .04, .01, 1), C('#f3ead8'), dx, 2.62, z0 + .16, hg));
+    mk(rbox(2.16, .07, .06, .02, 1), C('#f3ead8'), 0, 2.29, z0 + .15, hg);
     [-1, 1].forEach(sg => {
-      mk(rbox(1.0, 2.2, .12, .04, 2), leaf, sg * .52, 1.16, z0 + .1, g);
-      [.62, 1.62].forEach(y => mk(rbox(.66, .74, .04, .03, 2), panel, sg * .52, y, z0 + .18, g));
-      mk(sph(.055, 10), brass, sg * .13, 1.12, z0 + .2, g);
+      mk(rbox(1.0, 2.2, .12, .04, 2), leaf, sg * .52, 1.16, z0 + .1, hg);
+      [.62, 1.62].forEach(y => mk(rbox(.66, .74, .04, .03, 2), panel, sg * .52, y, z0 + .18, hg));
+      mk(sph(.055, 10), brass, sg * .13, 1.12, z0 + .2, hg);
     });
-    mk(rbox(.04, 2.2, .14, .01, 1), C('#1d3342'), 0, 1.16, z0 + .11, g);
+    mk(rbox(.04, 2.2, .14, .01, 1), C('#1d3342'), 0, 1.16, z0 + .11, hg);
+    /* (30/11) la porte Meshy commune, en plus grand et un peu élargie pour la mairie */
+    glbDoor(g, hg, { x: 0, y0: .28, z0, h: 3.0, sx: 1.25 });
     mk(rbox(3.2, .12, .5, .04, 2), C(shade(PAL.ground, -.06)), 0, .22, z0 + .32, g);
     [-1, 1].forEach(sg => windowAt(g, sg * sp.w * .36, 1.25, d / 2, sp, true));
     mk(rbox(3.4, .2, .7, .08, 2), C(shade(PAL.ground, -.12)), 0, .1, d / 2 + .3, g);
@@ -1190,6 +1220,9 @@ const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12,
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */
   player: { url: 'assets/player.glb?v=1', h: 1.55, arms: { x: .15, y: .56, ay: .46, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .785, chinY: .66, mouthY: .733 },
   /* (30/11) Maya (Meshy, « Mint Hoodie Friend ») : sweat menthe, chignon de boucles (d'où un visage plus bas) ; mesures relevées sur le profil du modèle */
+  /* (30/11) Mr Okafor (« Smiling Clay Doctor », blouse blanche) et Leo (« Grandpa Claymore », casquette et moustache) */
+  okafor: { url: 'assets/okafor.glb?v=1', h: 1.64, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .80, chinY: .70, mouthY: .745 },
+  leo: { url: 'assets/leo.glb?v=1', h: 1.52, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .38, mouth: false, noseY: .77, chinY: .69, mouthY: .725 },
   maya: { url: 'assets/maya.glb?v=1', h: 1.6, arms: { x: .145, y: .49, ay: .43, s: .6, f: .04 }, legs: true, waist: .34, mouth: false, noseY: .685, chinY: .62, mouthY: .648 } };
 /* partagé avec la boulangerie (scene.js) : le même squelette automatique et la même matière */
 const glbMat = mt => { mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); };
@@ -1382,14 +1415,37 @@ const meGlb = me ? makeGlbPlayer(i => i.attach(me), () => showCode(me)) : null;
 if (meGlb && GLB_ON) { hideCode(me); setTimeout(() => { if (!meGlb.rg) showCode(me); }, 8000); }
 /* chargés juste après la première image (la version en code s'affiche d'abord) : le décodage et le « squelette »
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
+/* (30/11) variations sans nouveau modèle Meshy : les passants reprennent le modèle de Maya, avec une autre couleur de sweat
+   (les pixels verts menthe changent de teinte) et une autre couleur de peau (les pixels de peau s'éclaircissent) */
+const GLB_VARS = [{ base: 'maya', from: [120, 190], hue: 205, skin: 1.45 }, { base: 'maya', from: [120, 190], hue: 330, skin: 1.9 }, { base: 'maya', from: [120, 190], hue: 265, skin: 1 }];
+function recolorMap(mt, v) {
+  const img = mt.map && mt.map.image; if (!img || !img.width) return;
+  try {
+    const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+    const id = cx.getImageData(0, 0, cv.width, cv.height), a = id.data;
+    for (let i = 0; i < a.length; i += 4) {
+      const r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn + 1e-6;
+      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360;
+      let s = mx > 0 ? d / mx : 0, val = mx; const cloth = h >= v.from[0] && h <= v.from[1] && s > .18 && val > .25;
+      if (cloth) h = v.hue; else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); } else continue;
+      const c = val * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = val - c, k = Math.floor(h / 60) % 6;
+      const rgb = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
+      a[i] = (rgb[0] + m) * 255; a[i + 1] = (rgb[1] + m) * 255; a[i + 2] = (rgb[2] + m) * 255;
+    }
+    cx.putImageData(id, 0, 0);
+    const t = new THREE.CanvasTexture(cv); t.flipY = mt.map.flipY; t.encoding = mt.map.encoding; t.wrapS = mt.map.wrapS; t.wrapT = mt.map.wrapT; t.anisotropy = mt.map.anisotropy;
+    mt.map = t; mt.needsUpdate = true;
+  } catch (e) { console.warn('variante', e); }
+}
 let glbAsked = false;
-if (GLB_ON) Object.keys(GLB_CHARS).forEach(id => { const o = people.find(p => p.id === id); if (!o) return; hideCode(o.c); setTimeout(() => { if (!o.glb) showCode(o.c); }, 8000); });
+if (GLB_ON) people.filter(o => GLB_CHARS[o.id] || o.id === 'passerby').forEach(o => { hideCode(o.c); setTimeout(() => { if (!o.glb) showCode(o.c); }, 8000); });
 function loadGlbChars() {
 if (glbAsked) return; glbAsked = true;
 if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
   const ld = new THREE.GLTFLoader();
-  Object.entries(GLB_CHARS).forEach(([id, cfg]) => {
-    const o = people.find(p => p.id === id); if (!o) return;
+  const jobs = Object.entries(GLB_CHARS).map(([id, cfg]) => [people.find(p => p.id === id), cfg, null]).filter(j => j[0]);
+  people.filter(p => p.id === 'passerby').forEach((o, i) => { const v = GLB_VARS[i % GLB_VARS.length]; if (v && GLB_CHARS[v.base]) jobs.push([o, GLB_CHARS[v.base], v]); });
+  jobs.forEach(([o, cfg, vari]) => {
     ld.load(cfg.url, gl => {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
@@ -1397,6 +1453,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
         const mt = c.material;
         /* la texture Meshy est déjà sculptée : peu de relief en plus (sinon des taches sombres de près), liseré moins rouge,
            et la lumière d'appoint des personnages (visible le soir, dos aux vitrines) */
+        if (vari) recolorMap(mt, vari);
         glbMat(mt); });
       let rig = null; try { let mesh = null; m.traverse(c => { if (c.isMesh && !mesh) mesh = c; }); if (mesh) rig = rigGlb(mesh, cfg); } catch (e) { console.warn('rig', e); }
       /* le pivot sert aux mouvements : on bascule autour des pieds, comme une figurine qu'on déplace */
@@ -2659,7 +2716,7 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], net: () => netApi, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
