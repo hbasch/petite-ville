@@ -237,7 +237,7 @@ const PVSFX = window.PVSFX = (() => {
     post: (c, t) => { tone(c, 900, t, .35, 'sine', .05, 160); tone(c, 1568, t + .3, .2, 'sine', .04); }
   };
   /* (29/11) de vrais bruitages (générés avec ElevenLabs) s'ils sont dans assets/sons/ ; sinon, le son synthétisé ci-dessus */
-  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { purr: .9, meow: .8, door: .7, tap: .5 };
+  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { coin: .35, no: .5, step: 1, door: .9, meow: 1, gift: 1.6, buy: 1.3, tap: 1.2, purr: 2, post: 4 }; /* (30/11) niveaux mesurés (volumedetect) pour qu'ils sonnent tous pareil */
   /* assets/sons/sons.json liste les fichiers présents : une seule requête, pas de 404 en série tant qu'ils ne sont pas là */
   let LIST = null;
   const listP = () => LIST || (LIST = fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).catch(() => []));
@@ -273,7 +273,7 @@ const PVMUS = window.PVMUS = (() => {
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
   /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
      plus forte quand on s'en approche. Lues en tampons WebAudio (boucle sans trou : on saute le silence du début du mp3). */
-  const LAY = { ambiance: { vol: .12 }, marche: { vol: .11 }, fontaine: { vol: .3, near: true } }; let layOk = [];
+  const LAY = { ambiance: { vol: .9 }, marche: { vol: .5 }, fontaine: { vol: 1.6, near: true } }; /* fichiers très doux (−35 à −45 dB) : environ 10 dB sous la musique */ let layOk = [];
   fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { layOk = Object.keys(LAY).filter(k => Array.isArray(l) && l.includes(k)); apply(); }).catch(() => {});
   function layNode(k) {
     const L = LAY[k]; if (L.g) return L; if (L.loading || !actx) return null; L.loading = true;

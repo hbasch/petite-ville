@@ -1179,7 +1179,7 @@ function animMeGlb(dt, t, spd) {
   rg.head.rotation.set(cl(P.head.rotation.x * .9, .3), cl(P.head.rotation.y * .8, .45), cl(P.head.rotation.z, .2));
   if (rg.legs) { rg.legL.rotation.x = cl(P.legs[1].rotation.x * .75, .6); rg.legR.rotation.x = cl(P.legs[0].rotation.x * .75, .6); }
   /* bras un peu rentrés (le modèle est en A) et qui balancent à l'opposé des jambes */
-  if (rg.arms) { rg.armL.rotation.set(cl(P.arms[1].rotation.x * .7, .5), 0, -.28); rg.armR.rotation.set(cl(P.arms[0].rotation.x * .7, .5), 0, .28); }
+  if (rg.arms) { const dn = .44 + Math.sin(t * 1.3) * .015; rg.armL.rotation.set(cl(P.arms[1].rotation.x * .7, .5), 0, -dn); rg.armR.rotation.set(cl(P.arms[0].rotation.x * .7, .5), 0, dn); }
   meGlb.w.position.y = w * Math.abs(Math.sin(me.ph || 0)) * .025;
 }
 if (me && THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) new THREE.GLTFLoader().load(GLB_CHARS.player.url, gl => {
@@ -1257,8 +1257,10 @@ function animGlb(o, dt, talk) {
   if (rg.arms) {
     /* en marchant, les bras balancent à l'opposé des jambes (rotation x positive = vers l'arrière) ; en parlant, une main se lève devant */
     const aw = legs ? w * sw * .32 : 0;
-    rg.armL.rotation.set(cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw - gL * .75, 0, cl((P.arms[1].rotation.z - .12) * .25, .28) - gL * .18);
-    rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75, 0, cl((P.arms[0].rotation.z + .12) * .25, .28) + gR * .18);
+    /* (30/11) bras baissés le long du corps (les modèles Meshy sont livrés en A, bras écartés) ; ils s'écartent un peu pour un geste */
+    const dn = (G.cfg && G.cfg.down != null ? G.cfg.down : .42) + Math.sin(t * 1.3) * .015;
+    rg.armL.rotation.set(cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw - gL * .75, 0, cl((P.arms[1].rotation.z - .12) * .25, .28) - dn + gL * .22);
+    rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75, 0, cl((P.arms[0].rotation.z + .12) * .25, .28) + dn - gR * .22);
   }
   /* jambes : balancement en marchant, immobiles à l'arrêt (w retombe à 0) */
   if (legs) { const lw = w * sw * .42; rg.legL.rotation.x = lw; rg.legR.rotation.x = -lw; }
@@ -1310,7 +1312,7 @@ const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5
 }
 /* ---------- chats (29/11) : assis devant les boutiques et près de la fontaine ; ils regardent, remuent la queue,
    clignent des yeux. On les touche : « Caresser » (ronron, cœurs) ou « Nourrir » (une gamelle, une fois par jour et par chat) ---------- */
-const cats = [];
+const cats = [], CAT_HIT = new THREE.MeshBasicMaterial({ visible: false });
 function makeCat(id, ang, r, ry, look) {
   const g = item('cat'); g.position.set(Math.sin(ang) * r, 0, Math.cos(ang) * r); g.rotation.y = ry;
   const fur = C(look.fur), belly = C(look.belly || '#fbe6c8'), dark = C('#2a1e1a', { bumpScale: 0 }), pink = C('#e88a98', { bumpScale: 0 });
@@ -1338,6 +1340,8 @@ function makeCat(id, ang, r, ry, look) {
   /* queue : 6 boules en chaîne, qui ondule */
   const tail = []; let par = g; const t0 = new THREE.Group(); t0.position.set(0, .06, .17); g.add(t0); par = t0;
   for (let k = 0; k < 6; k++) { const sgm = new THREE.Group(); sgm.position.set(0, k ? .05 : 0, k ? .0 : 0); par.add(sgm); mk(G_('csT', () => sph(.028, 8)), k === 5 && look.tip ? C(look.tip) : fur, 0, .025, 0, sgm); tail.push(sgm); par = sgm; }
+  /* zone de toucher invisible, plus grande que le chat (sur téléphone, il est tout petit) */
+  const hitM = mk(G_('csHit', () => sph(.42, 8)), CAT_HIT, 0, .26, 0, g); hitM.userData.noCast = true;
   const cat = { id, g, body, head, eyes, ears, tail, t: rnd(0, 10), blink: rnd(1, 4), pet: 0, eat: 0, bowl: null, ry };
   g.userData.cat = cat; cats.push(cat); return cat;
 }
@@ -1710,7 +1714,8 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, cam);
   const hs = ray.intersectObjects(hits, true); if (!hs.length) return null;
   /* les objets ne se touchent plus (ça gênait la marche) : on passe à travers jusqu'au sol ou à un habitant */
-  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id.startsWith('npc:')) return { id, point: h.point, dist: h.distance, obj: o }; }
+  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id === 'cat' || id.startsWith('npc:')) return { id, point: h.point, dist: h.distance, obj: o }; }
+  /* (30/11) sauf les chats : on doit pouvoir les toucher pour les caresser, les nourrir, les adopter (sinon l'adoption était introuvable) */
   return null;
 }
 /* doigts et souris : un doigt = regarder (glisser) ou marcher / toucher (tap) ; deux doigts = zoom (pincer) ;
