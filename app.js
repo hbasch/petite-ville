@@ -771,6 +771,7 @@ async function boot() {
   }
   const g = store.get('pv_guest');
   if (g) { P = normalizeP(g); return start(); }
+  if (ONLINE) { P = normalizeP({ ui, t: 'en' }); return start(); } /* (30/11) place en ligne : rien n'est enregistré, donc pas d'accueil à chaque visite */
   renderOnb(); $('onb').classList.remove('hidden');
 }
 
@@ -894,7 +895,8 @@ const NET_PH = [["Hello!", {"fr": "Bonjour !", "es": "¡Hola!", "pt": "Olá!", "
 const PVNet = (() => {
   if (!ONLINE) return null;
   let ch = null, myId = null, joined = false, last = 0, lastSent = null, count = 1, failed = false;
-  const names = {}, myName = () => String(P.pseudo || 'Player').slice(0, 14);
+  const names = {}, guest = (() => { try { let v = sessionStorage.getItem('pv_netname'); if (!v) { const N = ['Robin', 'Alex', 'Charlie', 'Jamie', 'Sam', 'Lou', 'Max', 'Kim', 'Noa', 'Eli']; v = N[Math.floor(Math.random() * N.length)] + ' ' + (10 + Math.floor(Math.random() * 90)); sessionStorage.setItem('pv_netname', v); } return v; } catch (e) { return 'Guest'; } })(),
+    myName = () => String(P.pseudo || guest).slice(0, 14); /* sans compte : un prénom au hasard par onglet (tout le monde s'appelait « Player ») */
   const netId = () => { try { let v = sessionStorage.getItem('pv_netid'); if (!v) { v = 'g' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('pv_netid', v); } return v; } /* un identifiant par onglet : deux onglets du même ordinateur se voient */ catch (e) { return 'g' + Math.random().toString(36).slice(2, 10); } };
   const phText = (k, nm) => (NET_PH[k] ? NET_PH[k][0] : '').replace('{name}', nm || '');
   const phTr = (k, nm) => (NET_PH[k] && NET_PH[k][1][ui] ? NET_PH[k][1][ui] : '').replace('{name}', nm || '');

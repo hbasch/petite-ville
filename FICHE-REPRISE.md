@@ -119,6 +119,19 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Personnage du joueur pour Meshy** : prompts Gemini et Meshy sur le tableau blanc (sous les autres personnages) et dans `outils/meshy/PROMPTS-PERSONNAGES.md`. Cheveux courts et rien sur la tête pour pouvoir lui poser les accessoires achetés.
 - **Réponses données** : diriger « par le nord ou le sud » : déconseillé (les commandes suivent la caméra, comme Animal Crossing ; la carte a une boussole). Nom de domaine : prendre **chatterville.com** (vérifier qu'aucune marque « Chatterville » n'existe dans les jeux ou l'éducation). PlayCanvas : mêmes performances en pratique (WebGL dans les deux cas) ; ce qui pèse chez nous, ce sont les modèles, les ombres et la taille de l'écran, qu'on peut alléger dans three.js.
 
+## 30/11, 19 h : carte peinte, porte Meshy, Okafor et Leo, passants variés, essai à 2 joueurs réussi
+
+- **Carte peinte** (Gemini, d'après la vue de dessus) dans le jeu : `assets/carte/plan.jpg` (1200 × 500, 146 Ko ; original 2400 dans `outils/carte/plan_peint_2400.jpg`) ; seuls les personnages sont posés dessus (toi en flèche orange, ton chat, les habitants ; noms écrits seulement pour ceux d'une mission, points trop proches écartés).
+- **Porte Meshy commune** (`assets/door.glb`, « Clay Doorway ») sur la mairie (3 m, élargie de 25 %). Leçon : le grand regroupement du décor (`bigBake`) emporte les morceaux visibles même si leur groupe est caché ; il faut cacher chaque morceau (`m.visible = false`) avant. Les autres boutiques ont des portes vitrées dans leur devanture : pas touchées.
+- **Mr Okafor** (« Smiling Clay Doctor ») et **Leo** (« Grandpa Claymore », assis sur son banc) en Meshy.
+- **Passants variés sans crédit Meshy** : ils reprennent le modèle de Maya, sweat recoloré (bleu, rose, lilas) et peau éclaircie (`GLB_VARS`, `recolorMap` dans town.js : les pixels menthe changent de teinte, les pixels de peau s'éclaircissent).
+- **Clients de Tom** : ils n'avançaient qu'en vue de dessus ; en vue à la 1re personne ils restaient à la porte (« pas de client qui vient »). Corrigé.
+- **Chiffres de la carte de fin** lisibles (orange sur crème, ils étaient blancs).
+- **Polices à essayer** : `?police=conte` (Fraunces + Atkinson Hyperlegible), `?police=main` (Gluten + Nunito Sans), `?police=edito` (Young Serif + Instrument Sans), `?police=base` pour revenir. Retenu sur l'appareil. Tout le texte passe par `--disp` (titres) et `--body` (texte).
+- **Place en ligne testée pour de vrai à 2 onglets** sur le site en ligne : les deux se voient (« 2 joueurs ici »), la phrase envoyée s'affiche en bulle chez l'autre, l'arrivée est annoncée. Plus d'accueil à chaque visite en ligne, et un prénom au hasard par onglet pour les invités (tout le monde s'appelait « Player »).
+- **Prompts** : Mrs Brodie et Fiona (personnages), sept objets importants (arbre, banc, réverbère, étal, jardinière, boîte aux lettres, four).
+- **« Le café de Rosie »** = le petit cadenas « La suite » de la carte de fin en mode libre : la prochaine pièce à visiter (l'intérieur du café), pas encore construite.
+
 ## 30/11, 15 h 30 : Maya et le train Meshy, chat qui marche, place en ligne (essai), musique allégée
 
 - **Nouveaux modèles** : Maya (« Mint Hoodie Friend », sweat menthe) remplace sa version en code ; le train Meshy (« Clay Train Journey ») remplace locomotive et voitures (texture 2048, 198 Ko).
