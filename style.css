@@ -433,6 +433,12 @@ body:not(.nomic) #dUseMic{display:none}
 #wordTag.mission::after{border-top-color:#fff8ee}
 @keyframes tagPulse{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.08)}}
 #wordTag.hidden{display:none}
+/* (01/12) grande affiche orange au-dessus du lieu de la mission (la cabine) : visible de loin, un doigt la touche facilement */
+#questSign{position:fixed;z-index:6;transform:translate(-50%,-100%);border:4px solid #fff8ee;border-radius:22px;padding:12px 24px 13px;background:#ff9a2e;color:#1d2142;font:900 23px var(--body);box-shadow:0 5px 0 #c66d10,0 10px 24px rgba(74,58,42,.4);cursor:pointer;white-space:nowrap;animation:signBob 1.6s ease-in-out infinite}
+#questSign .qsA{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-style:normal;font-size:24px;color:#ff9a2e;text-shadow:0 2px 0 #fff8ee,0 -2px 0 #fff8ee,2px 0 0 #fff8ee,-2px 0 0 #fff8ee;animation:signArrow .8s ease-in-out infinite alternate}
+#questSign.hidden,body.dlg-open #questSign,body.photo #questSign,body.sheet-open #questSign,body:not(.tab-town) #questSign{display:none!important}
+@keyframes signBob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+@keyframes signArrow{from{bottom:-26px}to{bottom:-36px}}
 body.dlg-open #wordTag,body.photo #wordTag{display:none}
 @keyframes tagIn{from{opacity:0;transform:translate(-50%,-80%)}}
 /* première conversation : répondre au micro ou en touchant ? */

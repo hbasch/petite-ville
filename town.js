@@ -917,7 +917,7 @@ if (COUNTRY === 'gb') {
     [0, Math.PI / 2, -Math.PI / 2].forEach(ry => { const f = new THREE.Group(); f.rotation.y = ry; b.add(f); mk(G_('pbgl', () => rbox(.56, 1.5, .02, .01, 1)), gl, 0, 1.22, .42, f); for (let k = 1; k < 8; k++) mk(G_('pbh', () => rbox(.56, .03, .03, .005, 1)), red, 0, .47 + k * .19, .43, f); [-1, 1].forEach(sg => mk(G_('pbv', () => rbox(.03, 1.5, .03, .005, 1)), red, sg * .1, 1.22, .43, f)); mk(G_('pbsign', () => rbox(.6, .14, .02, .01, 1)), C('#f6efe2', { emissive: '#f6efe2', emissiveIntensity: .1 }), 0, 2.2, .42, f); });
     mk(rbox(.92, .12, .92, .05, 2), red, 0, 2.42, 0, b); const dome = mk(new THREE.CylinderGeometry(.44, .44, .9, 16, 1, false, 0, Math.PI), red, 0, 2.48, 0, b); dome.rotation.set(0, 0, Math.PI / 2); dome.scale.set(.35, 1, 1);
     mk(sph(.07, 8), C('#e8c35a', { metalness: .5, roughness: .35 }), 0, 2.68, 0, b);
-    colliders.push({ x, z, r: .7 }); sblob(x, z, .78); glbProp(b, 'assets/phonebox.glb?v=1', { face: [Math.sin(G), Math.cos(G)], h: 3.05 }); /* (30/11) porte (face +z du modèle, côté poignée) tournée vers la caméra, et 10 % plus grande */ /* (30/11) modèle Meshy (le mot TELEPHONE reste à écrire sur la bande) */
+    colliders.push({ x, z, r: .7 }); sblob(x, z, .78); glbProp(b, 'assets/phonebox.glb?v=1', { face: [Math.sin(G), Math.cos(G)], h: 3.05, door: { z: .3, x: .4, y0: .09, y1: .8, side: 1 } }); /* (01/12) porte découpée : on entre dans la cabine pour téléphoner (boothGo) */ /* (30/11) porte (face +z du modèle, côté poignée) tournée vers la caméra, et 10 % plus grande */ /* (30/11) modèle Meshy (le mot TELEPHONE reste à écrire sur la bande) */
     collectibles.push(['unicorn', x, z, 3.08, postAng]);
   }
   /* statue d'un petit terrier fidèle, sur son piédestal de granit, près de la fontaine */
@@ -1325,7 +1325,14 @@ function makeGlbPlayer(onReady, onFail) {
         if (rg.legs) { rg.legL.rotation.x = -1.2 * e; rg.legR.rotation.x = -.35 * e; }
         if (rg.arms) { rg.armR.rotation.x += (-1.05 + Math.sin(t * 7) * .18 - rg.armR.rotation.x) * e; rg.armR.rotation.z += (.15 - rg.armR.rotation.z) * e; }
       }
-      if (G.t <= 0) inst.gest = null;
+      /* (01/12) au téléphone dans la cabine : main droite à l'oreille, combiné noir, tête penchée vers lui */
+      if (G.k === 'phone') {
+        if (rg.arms) { rg.armR.rotation.x += (-.3 - rg.armR.rotation.x) * e; rg.armR.rotation.z += (-2.2 - rg.armR.rotation.z) * e; }
+        rg.head.rotation.z += .12 * e;
+        if (!inst.hs) { const cf = GLB_CHARS.player, hr = (1 - cf.chinY) / 2 * cf.h * 1.12, hy = (cf.chinY + 1) / 2 * cf.h; inst.hs = new THREE.Mesh(rbox(.07, .24, .08, .03, 2), C('#26232b', { roughness: .5 })); inst.hs.position.set(-hr * 1.02, hy - hr * .15, hr * .12); inst.hs.rotation.z = .25; inst.hs.castShadow = true; inst.w.add(inst.hs); }
+        inst.hs.visible = e > .45;
+      } else if (inst.hs) inst.hs.visible = false;
+      if (G.t <= 0) { inst.gest = null; if (inst.hs) inst.hs.visible = false; }
     }
   };
   inst.gesture = (k, d) => { inst.gest = { k, t: d, d }; };
@@ -1394,6 +1401,29 @@ const netApi = { add: netAdd, move: netMove, say: netSay, gest: netGest, del: ne
 /* (30/11) objets modelés (Meshy) : le groupe fait en code reste (étiquette, collisions, toucher) mais il est caché ;
    le modèle prend sa place et sa taille (même hauteur, même axe long, posé au même endroit) */
 const propMat = mt => { mt.metalness = 0; mt.roughness = .6; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; PVClay.apply(mt, .01, [.2, .1, .05]); if (ACCAM) PVClay.bendify(mt); };
+/* (01/12) porte découpée dans le modèle Meshy (la cabine) : les triangles de la face avant, entre les montants et sous le bandeau,
+   deviennent un morceau à part qui pivote sur sa charnière ; l'intérieur se voit (matière double face). o : z (part de la profondeur
+   devant le centre), x (demi-largeur de la porte, en part de la largeur), y0-y1 (hauteur, en part), side (1 : charnière en +x) */
+function splitDoor(m, o, group) {
+  m.updateMatrixWorld(true); const meshes = [], inv = m.matrixWorld.clone().invert(); m.traverse(x => { if (x.isMesh) meshes.push(x); });
+  meshes.forEach(mesh => {
+    const g = mesh.geometry.clone(); glbFloat(g); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, mesh.matrixWorld));
+    const P = g.attributes.position; if (!g.index) { const a = []; for (let i = 0; i < P.count; i++) a.push(i); g.setIndex(a); }
+    g.computeBoundingBox(); const bb = g.boundingBox, sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+    const ix = g.index.array, keep = [], door = [];
+    for (let i = 0; i < ix.length; i += 3) {
+      const a = ix[i], b = ix[i + 1], d = ix[i + 2], x = (P.getX(a) + P.getX(b) + P.getX(d)) / 3, y = (P.getY(a) + P.getY(b) + P.getY(d)) / 3, z = (P.getZ(a) + P.getZ(b) + P.getZ(d)) / 3, ny = (y - bb.min.y) / sz.y;
+      (z - c.z > o.z * sz.z && Math.abs(x - c.x) < o.x * sz.x && ny > o.y0 && ny < o.y1 ? door : keep).push(a, b, d);
+    }
+    if (!door.length) return;
+    const mat = mesh.material.clone(); mat.side = THREE.DoubleSide;
+    const g1 = g.clone(); g1.setIndex(keep); const g2 = g.clone(); g2.setIndex(door);
+    const hx = c.x + o.side * o.x * sz.x, piv = new THREE.Group(), dm = new THREE.Mesh(g2, mat);
+    piv.position.set(hx, 0, bb.max.z); dm.position.set(-hx, 0, -bb.max.z); piv.add(dm);
+    mesh.parent.remove(mesh); m.add(new THREE.Mesh(g1, mat), piv);
+    group.userData.door = { piv, a: 0, to: 0, sign: o.side };
+  });
+}
 function glbProp(group, url, opt) {
   opt = opt || {}; if (!group || !THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return;
   /* (30/11) la boîte de l'objet en code est mesurée tout de suite, et ses morceaux sont cachés tout de suite : sinon le grand
@@ -1406,6 +1436,7 @@ function glbProp(group, url, opt) {
   qLoad(url, gl => {
     try {
       const m = gl.scene, w = new THREE.Group(), r0 = new THREE.Group(); r0.add(m); w.add(r0);
+      if (opt.door) splitDoor(m, opt.door, group);
       let mb = new THREE.Box3().setFromObject(m); const ms = mb.getSize(new THREE.Vector3()), ts = tb.getSize(new THREE.Vector3());
       r0.rotation.y = opt.rot != null ? opt.rot : ((ts.x > ts.z) !== (ms.x > ms.z) ? Math.PI / 2 : 0);
       /* (30/11) face : direction du monde vers laquelle doit regarder l'avant du modèle (+z), une fois la rue déroulée */
@@ -2059,7 +2090,7 @@ function collide(p) {
   { let [u, v] = W2S(p.x, p.z); u = Math.max(-UMAX, Math.min(UMAX, u)); v = Math.max(-7, Math.min(frontV(u), v)); const [x, z] = S2W(u, v); p.x = x; p.z = z; }
   { const ex = p.x - dog.d.position.x, ez = p.z - dog.d.position.z, dd = Math.hypot(ex, ez); if (dd < .6 && dd > 1e-4) { p.x = dog.d.position.x + ex / dd * .6; p.z = dog.d.position.z + ez / dd * .6; } }
   people.forEach(o => { if (o.mode !== 'walk') return; const ex = p.x - o.grp.position.x, ez = p.z - o.grp.position.z, dd = Math.hypot(ex, ez), rr = .75; if (dd < rr && dd > 1e-4) { p.x = o.grp.position.x + ex / dd * rr; p.z = o.grp.position.z + ez / dd * rr; } });
-  for (let it = 0; it < 4; it++) colliders.forEach(c => { if (c.o && !c.o.grp.visible) return; const ex = p.x - c.x, ez = p.z - c.z, dd = Math.hypot(ex, ez), rr = c.r + .25; if (dd < rr && dd > 1e-4) { p.x = c.x + ex / dd * rr; p.z = c.z + ez / dd * rr; } });
+  for (let it = 0; it < 4; it++) colliders.forEach(c => { if (c.off || (c.o && !c.o.grp.visible)) return; const ex = p.x - c.x, ez = p.z - c.z, dd = Math.hypot(ex, ez), rr = c.r + .25; if (dd < rr && dd > 1e-4) { p.x = c.x + ex / dd * rr; p.z = c.z + ez / dd * rr; } });
 }
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), tip = $('hover');
 canvas.style.cursor = PVClay.cursor.hand;
@@ -2157,6 +2188,7 @@ function updWordTag(t, spd, dt) {
     /* (29/11) les lieux de la mission (cabine, pharmacie, mairie…) montrent leur étiquette dès 3,5 m, sans devoir s'arrêter */
     if (!talking) hits.forEach(o => {
       const id = o.userData.id; if (!id || id === 'square' || id === 'dog' || id.startsWith('npc:') || !o.visible) return; /* (30/11) l'étiquette « dog » ne menait à rien : retirée */
+      if (qSignFor && o === qSignFor.obj) return; /* (01/12) la grande affiche orange la remplace */
       if (!OBJTAGS && !TAG_KEEP.has(id) && !questIds.has(id)) return; /* objets non touchables pour l'instant : seules les étiquettes des lieux restent… et celles de la mission (la boîte aux lettres, 30/11) */
       const mis = questIds.has(id), lim = mis ? 3.5 : ALLTAGS ? 1.7 : 1.2; if (!mis && !ALLTAGS && stillT <= .5) return;
       /* (30/11) objets qui bougent (le chien, les chats) : la boîte est recalculée, sinon l'étiquette restait là où ils étaient au début */
@@ -2546,6 +2578,63 @@ function clearAngle(n, ux, uz, back) {
 let camDS = 1;
 /* ?camold : ancienne caméra qui évitait les façades, pour comparer */
 const FIXCAM = !/[?&]camold\b/.test(location.search);
+/* (01/12) grande affiche orange au-dessus du lieu de la mission (la cabine, pendant l'appel à maman) : toujours visible, de loin
+   comme de près, indépendante de l'étiquette de proximité. La toucher : on y va (de loin) ou on agit tout de suite (de près) */
+const qSign = document.createElement('button'); qSign.type = 'button'; qSign.id = 'questSign'; qSign.className = 'hidden';
+qSign.innerHTML = '<span class="qsT"></span><i class="qsA" aria-hidden="true">▼</i>'; document.body.appendChild(qSign);
+let qSignFor = null, pendingSign = null; const _qp = new THREE.Vector3();
+qSign.addEventListener('pointerdown', e => e.stopPropagation());
+qSign.addEventListener('click', e => {
+  e.stopPropagation(); if (!qSignFor || locked || talking || booth) return; const o = qSignFor.obj;
+  if (!o.userData.box) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); }
+  _qp.set(pos.x, 1, pos.z);
+  if (o.userData.box.distanceToPoint(_qp) < 3.5) { H.pick(qSignFor.id, o); return; }
+  const fx = Math.sin(G), fz = Math.cos(G); target = { x: o.position.x + fx * 1.4, z: o.position.z + fz * 1.4 }; pendingSign = qSignFor;
+});
+function setSign(id, text) {
+  if (!id) { qSignFor = null; pendingSign = null; qSign.classList.add('hidden'); return; }
+  const o = hits.find(h => h.userData.id === id && h.parent === scene); if (!o) return;
+  qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
+}
+function updSign() {
+  if (!qSignFor) return; const o = qSignFor.obj;
+  if (pendingSign && !target) { const ps = pendingSign; pendingSign = null; if (!talking && !booth) H.pick(ps.id, ps.obj); }
+  if (booth || talking) { qSign.style.visibility = 'hidden'; return; }
+  if (!o.userData.box || !o.userData.glbBox && o.userData.glb) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); if (o.userData.glb) o.userData.glbBox = true; }
+  const b = o.userData.box; if (b.isEmpty()) return;
+  _qp.set((b.min.x + b.max.x) / 2, b.max.y + .55, (b.min.z + b.max.z) / 2); _qp.y -= bendDrop(_qp.x, _qp.z); _qp.project(cam);
+  const r = canvas.getBoundingClientRect(), tw = (qSign.offsetWidth || 160) / 2 + 8, th = qSign.offsetHeight || 60;
+  let x = (_qp.x + 1) / 2 * r.width + r.left, y = (1 - _qp.y) / 2 * r.height + r.top; if (_qp.z > 1) { x = r.left + r.width - x; y = r.bottom; } /* derrière la caméra : on la garde au bord */
+  qSign.style.visibility = '';
+  qSign.style.left = Math.max(r.left + tw, Math.min(r.right - tw, x)) + 'px'; qSign.style.top = Math.max(r.top + 70 + th, Math.min(r.bottom - 90, y)) + 'px';
+}
+/* (01/12) on entre dans la cabine pour téléphoner : le personnage marche jusqu'à la porte, la porte s'ouvre, il entre, se retourne,
+   combiné à l'oreille ; onIn lance l'appel, puis boothOut le fait ressortir et la porte se referme */
+let booth = null, boothDoor = null;
+function boothGo(onIn) {
+  const g = hits.find(h => h.userData.id === 'phonebox' && h.parent === scene); if (!g || booth) return false;
+  const fx = Math.sin(G), fz = Math.cos(G), cx = g.position.x, cz = g.position.z;
+  boothDoor = g.userData.door || null;
+  booth = { st: 'walk', t: 0, D: [cx + fx * 1.1, cz + fz * 1.1], I: [cx + fx * .05, cz + fz * .05], face: null, onIn, out: Math.atan2(fx, fz), inA: Math.atan2(-fx, -fz),
+    col: colliders.find(c => Math.hypot(c.x - cx, c.z - cz) < .05) || null };
+  locked = true; joyEnd(); hideTag(); pendingTalk = null; target = { x: booth.D[0], z: booth.D[1] };
+  return true;
+}
+function boothOut(cb) {
+  if (!booth) { if (cb) cb(); return; }
+  booth.cb = cb; if (meGlb && meGlb.gest && meGlb.gest.k === 'phone') meGlb.gest.t = Math.min(meGlb.gest.t, .35);
+  setTimeout(() => { if (!booth) return; booth.st = 'leave'; booth.t = 0; booth.face = null; booth.cam = false; target = { x: booth.D[0], z: booth.D[1] }; }, 400);
+}
+function updBooth(dt) {
+  if (boothDoor) { const d = boothDoor; d.a += (d.to - d.a) * (1 - Math.exp(-dt * 6)); d.piv.rotation.y = d.sign * d.a; }
+  if (!booth) return; const b = booth, at = q => Math.hypot(pos.x - q[0], pos.z - q[1]); b.t += dt;
+  if (b.st === 'walk') { if (at(b.D) < .15 || b.t > 7 || (!target && b.t > .3)) { if (at(b.D) > .15) { pos.x = b.D[0]; pos.z = b.D[1]; } target = null; vel.set(0, 0, 0); b.st = 'open'; b.t = 0; b.face = b.inA; if (boothDoor) boothDoor.to = 1.75; if (window.PVSFX) try { window.PVSFX('door'); } catch (e) {} } }
+  else if (b.st === 'open') { if (b.t > .55) { b.st = 'enter'; b.t = 0; b.free = true; if (b.col) b.col.off = true; target = { x: b.I[0], z: b.I[1] }; b.face = null; } }
+  else if (b.st === 'enter') { if (at(b.I) < .1 || b.t > 2.5 || (!target && b.t > .3)) { target = null; vel.set(0, 0, 0); pos.x = b.I[0]; pos.z = b.I[1]; b.st = 'turn'; b.t = 0; b.face = b.out; b.cam = true; } }
+  else if (b.st === 'turn') { if (b.t > .45) { b.st = 'call'; b.t = 0; if (meGlb && meGlb.gesture) meGlb.gesture('phone', 600); const f = b.onIn; b.onIn = null; if (f) setTimeout(f, 450); } }
+  else if (b.st === 'leave') { if (at(b.D) < .12 || b.t > 2.5 || (!target && b.t > .3)) { target = null; vel.set(0, 0, 0); b.st = 'close'; b.t = 0; b.free = false; if (b.col) b.col.off = false; b.face = b.out; if (boothDoor) boothDoor.to = 0; } }
+  else if (b.st === 'close') { if (b.t > .5) { const f = b.cb; booth = null; locked = false; if (f) f(); } }
+}
 function updateTPS(dt, t, spd) {
   zoomV += (zoomT - zoomV) * (1 - Math.exp(-dt * 12));
   const asp = innerWidth / innerHeight, port = asp < 1;
@@ -2565,6 +2654,11 @@ function updateTPS(dt, t, spd) {
     }
     _cw.set(n.x + vx * back, 1.0 + back * .34, n.z + vz * back);
     _cl.set(n.x, hy - (port ? .95 : .8), n.z);
+  } else if (booth && booth.cam) {
+    /* (01/12) dans la cabine : ton personnage cadré de face par la porte ouverte, dans le haut de l'écran (la bulle prend le bas) */
+    fov = port ? 44 : 30;
+    const Hv = port ? 3.7 : 3.1, back = Hv / (2 * Math.tan(fov * Math.PI / 360)), vx = Math.sin(G), vz = Math.cos(G);
+    _cw.set(pos.x + vx * back, 1.0 + back * .34, pos.z + vz * back); _cl.set(pos.x, 1.0 - (port ? .95 : .8), pos.z);
   } else {
     fov = port ? 44 : 30;
     const Wv = Math.min(13, Math.max(6.5, asp * 8)) * .86 /* (30/11) un peu plus près */, Hv = Wv / asp, dist = Hv / (2 * Math.tan(fov * Math.PI / 360)) * zoomV;
@@ -2591,16 +2685,18 @@ function updateTPS(dt, t, spd) {
   if (Math.abs(cam.fov - fov) > .05) { cam.fov += (fov - cam.fov) * k; cam.updateProjectionMatrix(); }
   PVClay.U.cutA.value.copy(cam.position);
   /* ajourage : jusqu'à ton personnage ; en conversation, jusqu'à 1,9 m avant l'habitant (ni lui ni toi ne sont ajourés) */
-  if (talking) { const n = talking.grp.position, dx = cam.position.x - n.x, dz = cam.position.z - n.z, d = Math.hypot(dx, dz) || 1, e = .7; PVClay.U.cutB.value.set(n.x + dx / d * e, 1.0, n.z + dz / d * e); }
+  if (booth && booth.cam) { const dx = cam.position.x - pos.x, dz = cam.position.z - pos.z, d = Math.hypot(dx, dz) || 1; PVClay.U.cutB.value.set(pos.x + dx / d * 1.2, 1.0, pos.z + dz / d * 1.2); }
+  else if (talking) { const n = talking.grp.position, dx = cam.position.x - n.x, dz = cam.position.z - n.z, d = Math.hypot(dx, dz) || 1, e = .7; PVClay.U.cutB.value.set(n.x + dx / d * e, 1.0, n.z + dz / d * e); }
   else PVClay.U.cutB.value.set(pos.x, 1.0, pos.z);
   PVClay.U.cutOn.value = 1; PVClay.U.clipOn.value = 0;
   PVClay.U.bend.value.set(pos.x, pos.z, -Math.sin(camYaw), -Math.cos(camYaw)); PVClay.U.bendK.value = BENDK;
-  mark.visible = !!target && !talking; if (mark.visible) { mark.position.set(target.x, .05, target.z); const sc = 1 + Math.sin(t * 6) * .12; mark.scale.set(sc, sc, sc); }
+  mark.visible = !!target && !talking && !booth; if (mark.visible) { mark.position.set(target.x, .05, target.z); const sc = 1 + Math.sin(t * 6) * .12; mark.scale.set(sc, sc, sc); }
   if (!me) return;
   /* ton personnage : se tourne vers où il va (ou vers l'habitant qui lui parle), marche, respire, cligne des yeux */
   me.g.position.set(pos.x, .03, pos.z);
   let want = me.yaw;
   if (talking) want = Math.atan2(talking.grp.position.x - pos.x, talking.grp.position.z - pos.z);
+  else if (booth && booth.face != null) want = booth.face;
   else if (spd > .2) want = Math.atan2(vel.x, vel.z);
   PVClay.walk(me, dt, t, spd, want);
   if (meGlb && meGlb.rg && meGlb.w.parent === me.g) meGlb.anim(me, dt, t, spd);
@@ -2640,7 +2736,7 @@ function loop() {
   else if (target) { const ddx = target.x - pos.x, ddz = target.z - pos.z, L = Math.hypot(ddx, ddz); if (L < .08) target = null; else { const sp = Math.min(SPEED, L * 2.2); wish.set(ddx / L * sp, 0, ddz / L * sp); } }
   vel.lerp(wish, 1 - Math.exp(-dt * (wish.lengthSq() > 0 ? 7 : 9)));
   const px = pos.x, pz = pos.z;
-  pos.addScaledVector(vel, dt); collide(pos);
+  pos.addScaledVector(vel, dt); if (!(booth && booth.free)) collide(pos); updBooth(dt);
   if (dt > 0) { vel.x = (pos.x - px) / dt; vel.z = (pos.z - pz) / dt; }
   const spd = Math.hypot(vel.x, vel.z);
   if (target && wish.lengthSq() > .25 && spd < .2) { if ((stuckT += dt) > .7) { target = null; stuckT = 0; } } else stuckT = 0;
@@ -2656,7 +2752,7 @@ function loop() {
   cam.rotation.set(pitch, yaw, 0, 'YXZ');
   zoomV += (zoomT - zoomV) * (1 - Math.exp(-dt * 12)); { const f = (mobile ? 70 : 62) * zoomV; if (Math.abs(cam.fov - f) > .01) { cam.fov = f; cam.updateProjectionMatrix(); } }
   }
-  if (ACCAM) updWordTag(t, spd, dt);
+  if (ACCAM) { if (booth) hideTag(); else updWordTag(t, spd, dt); updSign(); }
   if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
@@ -2784,7 +2880,8 @@ return {
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
-  suitcase: holdSuitcase, lock: on => { locked = !!on; if (on) { target = null; joyEnd(); } },
+  suitcase: holdSuitcase, lock: on => { if (booth) return; locked = !!on; if (on) { target = null; joyEnd(); } },
+  booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), /* (01/12) la cabine, l'affiche orange */
   mePos: () => ({ x: pos.x, z: pos.z }), spot: (id, r) => spotAt(angOf(id), r || 8.6), exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
   cheer: id => { const o = people.find(p => p.id === id); if (o) o.happy = 1.5; },
   /* devant la porte de la boulangerie (moins de 2,6 m) : l'interface montre un gros bouton « Entrer » */

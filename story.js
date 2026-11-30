@@ -398,7 +398,12 @@
       if (id === 'postbox' && cardStep() === 'box') { postIt(); return true; }
       if (s.step === 'errands' && id === 'pharmacy' && !s.has.brush) return this.npc('okafor');
       if (s.step === 'errands' && id === 'townhall' && !s.has.police) return this.npc('jones');
-      if (s.step === 'phone' && id === 'phonebox') { talk('operator', 'operator', () => caption(S1().cap.mum, () => { flag('cardAsk'); set('step', 'clue'); objective('clue'); })); return true; }
+      if (s.step === 'phone' && id === 'phonebox') {
+        /* (01/12) on entre dans la cabine (porte qui s'ouvre, combiné à l'oreille), puis on ressort après l'appel */
+        const call = () => talk('operator', 'operator', () => caption(S1().cap.mum, () => { const done = () => { flag('cardAsk'); set('step', 'clue'); objective('clue'); }; const tw = town(); if (tw && tw.boothOut) tw.boothOut(done); else done(); }));
+        const tw = town(); if (!(tw && tw.booth && tw.booth(call))) call();
+        return true;
+      }
       return false;
     },
     /* entrer dans un lieu */
