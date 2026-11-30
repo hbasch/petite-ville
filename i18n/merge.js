@@ -42,6 +42,9 @@
     de: { storyEnd: 'Super, Geschichte fertig!', storyAgain: 'Nochmal lesen', storyMore: 'Mehr Geschichten', storyAgainDone: 'Schon einmal gelesen: wieder super!', backBakery: 'Zurück zur Bäckerei', storiesWhy: 'Eine Geschichte zum ersten Mal ganz zu lesen bringt ein Pfund.', storyPaid: 'Geschichte zu Ende gelesen: +£1', bookTip: '📖 Auf dem hinteren Tisch liegt ein Geschichtenbuch: tippe darauf, um zu lesen.' },
     pl: { storyEnd: 'Brawo, historia skończona!', storyAgain: 'Czytaj jeszcze raz', storyMore: 'Więcej historii', storyAgainDone: 'Już ją czytałeś: znowu brawo!', backBakery: 'Wróć do piekarni', storiesWhy: 'Pierwsze przeczytanie historii do końca daje funta.', storyPaid: 'Historia przeczytana do końca: +£1', bookTip: '📖 Na stoliku w głębi czeka książka z historiami: dotknij jej, żeby czytać.' } };
   Object.keys(STO).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], STO[l]); });
+  /* (30/11) question d'écoute : voir le texte */
+  const SHT = {"fr": "Voir le texte", "en": "Show text", "es": "Ver el texto", "pt": "Ver o texto", "it": "Vedi il testo", "de": "Text zeigen", "pl": "Pokaż tekst"};
+  Object.keys(SHT).forEach(l => { if (PV.UI[l]) PV.UI[l].showTxt = SHT[l]; });
   /* (30/11) menu du bas : Réglages */
   const NAVH = {"fr": "Réglages", "en": "Settings", "es": "Ajustes", "pt": "Ajustes", "it": "Impostazioni", "de": "Einstellungen", "pl": "Ustawienia"};
   Object.keys(NAVH).forEach(l => { if (PV.UI[l]) PV.UI[l].navHelp = NAVH[l]; });

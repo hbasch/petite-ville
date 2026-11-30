@@ -190,7 +190,7 @@ let TG=null,tomTries=0;
 /* (30/11) l'ancien boulanger en code ne se montre plus pendant le chargement de Tom */
 if(THREE.GLTFLoader&&window.PVGlb&&!/[?&]glb=0/.test(location.search)){BK.g.visible=false;setTimeout(()=>{if(!(TG&&TG.rg))BK.g.visible=true},8000)}
 function loadTom(){if(TG||tomTries>=3||!THREE.GLTFLoader||!window.PVGlb||/[?&]glb=0/.test(location.search))return;TG={};tomTries++;
- new THREE.GLTFLoader().load(PVGlb.cfg('tom').url,gl=>{try{
+ (window.PVGlbQ||((u,a,b,c)=>new THREE.GLTFLoader().load(u,a,b,c)))(PVGlb.cfg("tom").url,gl=>{try{
   const cfg=PVGlb.cfg('tom'),m=gl.scene,box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),s=2.0/sz.y;/* même taille que l'ancien boulanger (agrandi 1,12, sur une marche) */
   m.scale.setScalar(s);m.position.set(-(box.min.x+box.max.x)/2*s,-box.min.y*s+.12,-(box.min.z+box.max.z)/2*s);
   let mesh=null;m.traverse(c=>{if(!c.isMesh)return;if(!mesh)mesh=c;c.castShadow=!mobile;c.receiveShadow=true;PVGlb.mat(c.material);});

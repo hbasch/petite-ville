@@ -8,6 +8,18 @@ const T0 = performance.now(), TIMES = [], tmark = n => TIMES.push([n, Math.round
 const canvas = $('ct');
 const mobile = Math.min(innerWidth, innerHeight) < 700;
 let lowShadow = false, doorW = null;
+/* (30/11) chargements de modèles un par un (avant : tous en même temps juste après le premier affichage, d'où des à-coups au début) ;
+   chaque modèle est lu, envoyé à la carte graphique et compilé, puis le suivant part 120 ms plus tard */
+const glbQ = []; let glbBusy = false;
+function qLoad(url, onLoad, onProg, onErr) {
+  glbQ.push([url, onLoad, onErr]); if (!glbBusy) glbPump();
+}
+function glbPump() {
+  const job = glbQ.shift(); if (!job) { glbBusy = false; return; } glbBusy = true;
+  const next = () => setTimeout(glbPump, 120);
+  new THREE.GLTFLoader().load(job[0], gl => { try { job[1](gl); } catch (e) { console.warn('modèle', job[0], e); } next(); }, undefined, e => { try { if (job[2]) job[2](e); } catch (x) { /* */ } next(); });
+}
+window.PVGlbQ = qLoad;
 /* (30/11) la porte Meshy commune (door.glb, « Clay Doorway ») : chargée une fois, copiée sur chaque maison et sur la mairie.
    Le modèle a un bloc de mur rouge derrière l'encadrement : on l'enfonce dans la façade, seuls l'encadrement et la porte dépassent. */
 let doorTpl = null, doorBox = null, doorAsked = false;
@@ -24,7 +36,7 @@ function glbDoor(g, dg, o) {
   /* cachée tout de suite : sinon le grand regroupement du décor (bigBake) emporte la porte en code, et on ne peut plus la cacher */
   dg.traverse(m => { m.visible = false; }); /* chaque morceau, pas seulement le groupe : bigBake ne regarde que le morceau lui-même */
   if (doorAsked) return; doorAsked = true;
-  new THREE.GLTFLoader().load('assets/door.glb?v=1', gl => {
+  qLoad('assets/door.glb?v=1', gl => {
     doorTpl = gl.scene; doorTpl.updateMatrixWorld(true); doorBox = new THREE.Box3().setFromObject(doorTpl);
     const wallC = (spots0 => { for (const n of spots0) if (n.userData.doorSpot.wall) return n.userData.doorSpot.wall; return null; })((() => { const a = []; scene.traverse(n => { if (n.userData && n.userData.doorSpot) a.push(n); }); return a; })());
     /* le bloc de mur rouge du modèle prend la couleur de la façade : ses bords ne se voient plus */
@@ -693,22 +705,35 @@ const china = C('#f7f1e6', { roughness: .45 }), blueP = C('#5b86c4', { roughness
   const hd = mk(new THREE.TorusGeometry(.42, .12, 10, 24, Math.PI * 1.25), china, 0, .52, 0, fountain); hd.position.set(Math.sin(G + 2.2) * 2.15, .5, Math.cos(G + 2.2) * 2.15); hd.rotation.set(0, G + 2.2 + Math.PI / 2, -.6);
 }
 const water = mk(cyl(1.74, 1.74, .06, 48), C('#5fb0cf', { unique: true, roughness: .12, emissive: '#1f5f7a', emissiveIntensity: .25, bumpScale: .04 }), 0, .8, 0, fountain);
-/* trois morceaux de sucre empilés, et la théière penchée dessus */
-[[0, .98, 0, .1], [.08, 1.42, -.04, -.25], [-.05, 1.86, .05, .4]].forEach(([x, y, z, r]) => { const c = mk(rbox(.62, .44, .62, .1, 3), C('#fffaf1', { roughness: .8, bumpScale: .03 }), x, y, z, fountain); c.rotation.y = r; });
-const pot = new THREE.Group(); fountain.add(pot); pot.position.set(0, 2.55, 0); pot.rotation.set(0, G + Math.PI, 0); /* le bec de profil vu de la caméra */
-const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = -.42; /* penchée vers le bec */
-{ const potM = C('#8fc1b5', { roughness: .4 }), dotM = C('#fff8ee', { roughness: .45 });
-  const body = mk(sph(.62, 26), potM, 0, 0, 0, potT); body.scale.set(1, .82, 1);
-  { const L = []; for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, e = (k % 2 ? .25 : -.05); L.push(sph(.07, 8).scale(.5, 1, 1).rotateY(-a).translate(Math.cos(a) * .6 * Math.cos(e), Math.sin(e) * .5, Math.sin(a) * .6 * Math.cos(e))); } const dm = mk(mergeGeos(L), dotM, 0, 0, 0, potT); dm.castShadow = false; }
-  mk(cyl(.36, .42, .1, 24), potM, 0, .5, 0, potT); mk(cyl(.32, .3, .12, 24), dotM, 0, .58, 0, potT); mk(sph(.1, 12), goldR, 0, .7, 0, potT);
-  const sp = new THREE.CatmullRomCurve3([new THREE.Vector3(.48, -.08, 0), new THREE.Vector3(.78, .02, 0), new THREE.Vector3(.98, .26, 0), new THREE.Vector3(1.12, .42, 0)]);
-  mk(new THREE.TubeGeometry(sp, 14, .09, 10, false), potM, 0, 0, 0, potT); mk(new THREE.TorusGeometry(.09, .025, 6, 12), goldR, 1.12, .42, 0, potT).rotation.y = Math.PI / 2;
-  const hdl = mk(new THREE.TorusGeometry(.32, .07, 8, 20, Math.PI * 1.3), potM, -.62, .05, 0, potT); hdl.rotation.z = Math.PI * .55;
+/* (30/11) la théière, version soignée : posée sur une colonne de porcelaine cannelée et sa petite soucoupe (les morceaux de sucre
+   empilés de travers faisaient bancal), corps en poire tourné, ceinture dorée, couvercle bombé et bouton doré, bec qui s'affine,
+   anse bien ronde, pois blancs et petites fleurs roses */
+{ const pil = [[.46, 0], [.4, .07], [.33, .25], [.3, .62], [.31, .9], [.37, 1.0], [.52, 1.08], [.52, 1.13], [0, 1.13]].map(([x, y]) => new THREE.Vector2(x, y));
+  mk(new THREE.LatheGeometry(pil, 32), china, 0, .83, 0, fountain);
+  for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; mk(G_('flute', () => rbox(.05, .62, .05, .02, 1)), blueP, Math.sin(a) * .3, 1.46, Math.cos(a) * .3, fountain); }
+  mk(cyl(.66, .52, .08, 32), china, 0, 2.0, 0, fountain); mk(new THREE.TorusGeometry(.64, .025, 6, 40), blueP, 0, 2.04, 0, fountain).rotation.x = Math.PI / 2; }
+const pot = new THREE.Group(); fountain.add(pot); pot.position.set(0, 2.52, 0); pot.rotation.set(0, G + Math.PI, 0); /* le bec de profil vu de la caméra */
+const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = -.36; /* penchée vers le bec */
+{ const potM = C('#a6d8c6', { roughness: .38 }), dotM = C('#fffaf1', { roughness: .45 }), pinkM = C('#f2a7b8', { roughness: .45 });
+  const PR = [[0, -.5], [.3, -.5], [.37, -.46], [.53, -.3], [.65, -.06], [.63, .14], [.53, .31], [.39, .42], [.35, .46], [0, .46]];
+  mk(new THREE.LatheGeometry(PR.map(([x, y]) => new THREE.Vector2(x, y)), 36), potM, 0, 0, 0, potT);
+  const rAt = y => { for (let k = 1; k < PR.length; k++) if (y <= PR[k][1]) { const [x0, y0] = PR[k - 1], [x1, y1] = PR[k]; return x0 + (x1 - x0) * (y - y0) / ((y1 - y0) || 1); } return .3; };
+  mk(new THREE.TorusGeometry(.33, .035, 6, 32), goldR, 0, -.48, 0, potT).rotation.x = Math.PI / 2;
+  mk(new THREE.TorusGeometry(rAt(-.06) + .005, .028, 6, 48), goldR, 0, -.06, 0, potT).rotation.x = Math.PI / 2;
+  { const D = [], F = []; for (let k = 0; k < 22; k++) { const a = k / 22 * TAU + (k % 2) * .12, y = k % 2 ? .18 : -.26, c = Math.cos(a), sn = Math.sin(a); if (Math.abs(sn) < .35) continue; const r = rAt(y) + .01;
+      (k % 3 ? D : F).push(sph(k % 3 ? .055 : .045, 8).scale(.45, 1, 1).rotateY(-a).translate(c * r, y, sn * r)); }
+    const dm = mk(mergeGeos(D), dotM, 0, 0, 0, potT), fm = mk(mergeGeos(F), pinkM, 0, 0, 0, potT); dm.castShadow = fm.castShadow = false; dm.userData.noCast = fm.userData.noCast = true; }
+  mk(cyl(.37, .4, .07, 28), potM, 0, .49, 0, potT); mk(sph(.33, 20), potM, 0, .5, 0, potT).scale.set(1, .42, 1); mk(new THREE.TorusGeometry(.38, .02, 6, 32), goldR, 0, .53, 0, potT).rotation.x = Math.PI / 2;
+  mk(sph(.08, 12), goldR, 0, .67, 0, potT); mk(cyl(.035, .05, .06, 10), goldR, 0, .6, 0, potT);
+  [[[.5, -.16], [.66, -.08], [.78, .01], .13], [[.76, 0], [.88, .1], [.97, .22], .1], [[.95, .2], [1.04, .31], [1.13, .43], .078]].forEach(([a, b, c, r]) => {
+    const cv = new THREE.QuadraticBezierCurve3(new THREE.Vector3(a[0], a[1], 0), new THREE.Vector3(b[0], b[1], 0), new THREE.Vector3(c[0], c[1], 0)); mk(new THREE.TubeGeometry(cv, 8, r, 12, false), potM, 0, 0, 0, potT); mk(sph(r, 12), potM, c[0], c[1], 0, potT); });
+  mk(new THREE.TorusGeometry(.08, .022, 6, 14), goldR, 1.14, .44, 0, potT).rotation.y = Math.PI / 2;
+  const hdl = mk(new THREE.TorusGeometry(.3, .065, 10, 24, Math.PI * 1.25), potM, -.66, .04, 0, potT); hdl.rotation.z = Math.PI * .6;
 }
 const streams = [];
 /* le filet d'eau, du bec à la tasse (parabole calculée depuis le bout du bec, dans le repère de la place) */
 const spoutTip = new THREE.Vector3(), splashAt = new THREE.Vector3();
-{ fountain.updateMatrixWorld(true); potT.localToWorld(spoutTip.set(1.16, .44, 0)); fountain.worldToLocal(spoutTip);
+{ fountain.updateMatrixWorld(true); potT.localToWorld(spoutTip.set(1.17, .46, 0)); fountain.worldToLocal(spoutTip);
   const dir = new THREE.Vector3(spoutTip.x, 0, spoutTip.z).normalize(), y0 = spoutTip.y, yEnd = .82, T = 1;
   const cv = new THREE.Curve(); cv.getPoint = (t, o) => { const hx = .35 * t; return (o || new THREE.Vector3()).set(spoutTip.x + dir.x * hx, y0 + .12 * t - (y0 - yEnd + .12) * t * t, spoutTip.z + dir.z * hx); };
   splashAt.copy(cv.getPoint(1));
@@ -1304,7 +1329,7 @@ function makeGlbPlayer(onReady, onFail) {
   };
   inst.gesture = (k, d) => { inst.gest = { k, t: d, d }; };
   if (!THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return inst;
-  new THREE.GLTFLoader().load(GLB_CHARS.player.url, gl => {
+  qLoad(GLB_CHARS.player.url, gl => {
     try {
       const cfg = GLB_CHARS.player, m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
@@ -1377,7 +1402,7 @@ function glbProp(group, url, opt) {
   group.traverse(o => { if (o.isMesh && o.visible && o.material && o.material.visible !== false) { o.geometry.computeBoundingBox(); tb.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld))); } });
   group.children.forEach(ch => old.push(ch));
   group.traverse(o => { if (o.isMesh && o.visible) { o.visible = false; hid.push(o); } });
-  new THREE.GLTFLoader().load(url, gl => {
+  qLoad(url, gl => {
     try {
       const m = gl.scene, w = new THREE.Group(), r0 = new THREE.Group(); r0.add(m); w.add(r0);
       let mb = new THREE.Box3().setFromObject(m); const ms = mb.getSize(new THREE.Vector3()), ts = tb.getSize(new THREE.Vector3());
@@ -1424,7 +1449,7 @@ function rigCat(mesh) {
 const CAT_TINT = { cat1: '#ffffff', cat2: '#6d6a76', cat3: '#ffc28a' };
 function glbCat(c) {
   if (!THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return;
-  new THREE.GLTFLoader().load('assets/cat.glb?v=1', gl => {
+  qLoad('assets/cat.glb?v=1', gl => {
     try {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), k = .62 / sz.y;
       let mesh = null; m.traverse(x => { if (!x.isMesh) return; if (!mesh) mesh = x; x.material = x.material.clone(); x.material.color.set(CAT_TINT[c.id] || '#ffffff'); x.castShadow = true; x.receiveShadow = true; propMat(x.material); });
@@ -1472,7 +1497,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
   const jobs = Object.entries(GLB_CHARS).map(([id, cfg]) => [people.find(p => p.id === id), cfg, null]).filter(j => j[0]);
   people.filter(p => p.id === 'passerby').forEach((o, i) => { const v = GLB_VARS[i % GLB_VARS.length]; if (v && GLB_CHARS[v.base]) jobs.push([o, GLB_CHARS[v.base], v]); });
   jobs.forEach(([o, cfg, vari]) => {
-    ld.load(cfg.url, gl => {
+    qLoad(cfg.url, gl => {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
       m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile; c.receiveShadow = true;
@@ -2321,7 +2346,7 @@ function approachStep(o, P, dt) {
   } else if (A.state === 'wait') {
     if (o.mode !== 'sit') { faceTo(o, pos.x, pos.z, .15); P.legs.forEach(l => { l.rotation.x *= .8; }); P.body.position.y = .42; }
     if (A.t > .8 && A.cb) { const cb = A.cb; A.cb = null; cb(); }
-    if (!A.cb && talking !== o && A.t > 1.6) { A.state = 'back'; A.t = 0; }
+    if (!A.cb && talking !== o && A.t > 1.6 && !A.stay) { A.state = 'back'; A.t = 0; } /* (30/11) stay : l'histoire garde l'habitant près de toi (Tom repartait à reculons entre le test et la suite) */
   } else if (o.mode === 'sit' || walkTo(A.hx, A.hz, 1.2) || A.t > 15) {
     if (o.mode !== 'sit') { g.x = A.hx; g.z = A.hz; if (o.mode === 'idle') o.grp.rotation.y = o.base; }
     o.appr = null;
@@ -2767,7 +2792,7 @@ return {
   /* boutiques à visiter pour la mission : pastille dorée « ! » et étiquette dorée */
   shopMarks: ids => { questIds.clear(); (ids || []).forEach(i => questIds.add(i)); badges.forEach(b => { b.quest = questIds.has(b.id); }); },
   marker: (id, kind, secs) => { const o = people.find(p => p.id === id); if (!o) return; if (kind === 'heart') o.heartUntil = clockT.elapsedTime + (secs || 3); else o.quest = kind === 'quest'; },
-  approach: (id, cb) => { const o = people.find(p => p.id === id); if (!o || o.appr || talking || photo) return false; o.appr = { state: 'go', t: 0, cb, hx: o.grp.position.x, hz: o.grp.position.z }; o.pause = 0; return true; },
+  approach: (id, cb, stay) => { const o = people.find(p => p.id === id); if (!o || o.appr || talking || photo) return false; o.appr = { state: 'go', t: 0, cb, stay: !!stay, hx: o.grp.position.x, hz: o.grp.position.z }; o.pause = 0; return true; },
   approaching: () => people.some(p => p.appr && p.appr.state !== 'back'),
   setHour: h => { hourOverride = h; applyHour(h == null ? realHour() : h); },
   hour: () => hourNow,

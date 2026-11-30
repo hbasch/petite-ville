@@ -84,6 +84,7 @@
   const TESTMODE = /[?&]test\b/.test(location.search);
   let after = null;
   function talk(who, key, cb) { after = cb || null; A().openStory(who, S1().who[who] || who, prep(S1().dlg[key]), S1().pitch[who] || 1); }
+  function talkFrom(who, key, from, cb) { const d = prep(S1().dlg[key]); if (d.nodes[from]) d.nodes.start = d.nodes[from]; after = cb || null; A().openStory(who, S1().who[who] || who, d, S1().pitch[who] || 1); }
 
   /* ---------- le test de niveau : deux questions par niveau (1 = A1, 2 = A2, 3 = B1) ;
      un niveau n'est validé que si ses deux réponses sont justes ; on s'arrête gentiment après le premier niveau raté ---------- */
@@ -143,11 +144,11 @@
     const T = town(); busy = true; T.lock(true);
     caption(S1().cap.someone, () => {
       T.actor('tom', { show: true, home: true });
-      const go = () => { if (!T.approach('tom', () => afterApproach())) setTimeout(go, 300); };
+      const go = () => { if (!T.approach('tom', () => afterApproach(), true)) setTimeout(go, 300); };
       go();
     });
     function afterApproach() {
-      if (st().test) { test = { ok: {}, fail: {}, ans: {} }; talk('tom', 'test', () => { const c = test.skip ? 'A0' : cefr(), r = c === 'A2' || c === 'B1' ? 'conf' : 'deb'; test = null; skipBtn(false); set('reg', r); set('cefr', c); levelCard(c, () => talk('tom', 'tomHelp', toWork)); }); setTimeout(() => skipBtn(true), 600); }
+      if (st().test) { test = { ok: {}, fail: {}, ans: {} }; talk('tom', 'test', () => { const c = test.skip ? 'A0' : cefr(), r = c === 'A2' || c === 'B1' ? 'conf' : 'deb'; test = null; skipBtn(false); set('reg', r); set('cefr', c); levelCard(c, () => talkFrom('tom', 'tomHelp', 'j2', toWork)); }); /* (30/11) après le test, Tom ne recommence pas par « Oh dear, are you all right? » : on vient de parler */ setTimeout(() => skipBtn(true), 600); }
       else talk('tom', 'tomHelp', toWork);
     }
   }

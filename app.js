@@ -1282,7 +1282,9 @@ function render(line, tr, key) {
   $('dHeard').textContent = curOpts.length ? (micOK() ? U.speakNow : U.noMic) : '';
 }
 /* slow : « Sorry, could you say that again? » → le personnage répète plus lentement ; une question d'écoute (n[3] = 'listen') ne s'affiche pas */
-function go(id, line, queue, slow) { const n = DD().nodes[id]; if (dlgMode === 'review' && n[4]) curNpc = n[4]; const l = fill(line ? line[0] : n[0], CV()); render(l, line ? line[1] : n[1], n[2]); if (!line) { qLine = l; qLineTr = fill((n[1] || {})[ui] || '', CV()); } if (!line && n[3] === 'listen') { $('dLine').textContent = '🔊 …'; $('dTrTxt').textContent = ''; } lastWho = whoNow(); say(l, { queue, pitch: voiceP(), who: lastWho, rate: slow ? .72 : undefined, slow: !!slow }); }
+function go(id, line, queue, slow) { const n = DD().nodes[id]; if (dlgMode === 'review' && n[4]) curNpc = n[4]; const l = fill(line ? line[0] : n[0], CV()); render(l, line ? line[1] : n[1], n[2]); if (!line) { qLine = l; qLineTr = fill((n[1] || {})[ui] || '', CV()); } if (!line && n[3] === 'listen') { /* (30/11) question d'écoute : le texte reste caché, mais un bouton le montre, et il s'affiche seul après 8 s (sans voix enregistrée, on ne pouvait pas répondre) */
+    const dl = $('dLine'), tok = (go.lt = (go.lt || 0) + 1), show = () => { if (go.lt === tok && dl.querySelector('.lsnBtn')) dl.textContent = l; };
+    dl.textContent = '🔊 … '; const sb = el('button', 'lsnBtn', U.showTxt || 'Voir le texte'); sb.type = 'button'; sb.onclick = e => { e.stopPropagation(); show(); }; dl.appendChild(sb); $('dTrTxt').textContent = ''; setTimeout(show, 8000); } else go.lt = (go.lt || 0) + 1; lastWho = whoNow(); say(l, { queue, pitch: voiceP(), who: lastWho, rate: slow ? .72 : undefined, slow: !!slow }); }
 function choose(o, spoken) {
   if (dlgMode === 'story' && window.PVStory) { const alt = PVStory.choose(o); if (alt) o = Object.assign({}, o, alt, { tip: null }); }
   /* une réponse touchée pendant que le micro écoute : on arrête l'écoute (sinon elle répondrait à la question suivante) */
