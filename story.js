@@ -4,6 +4,7 @@
    L'état est gardé dans la progression du joueur (L.story). Les textes sont dans story-data.js. */
 (function () {
   const S1 = () => PV.STORY1;
+  const tx = s => (PV.storyTx ? PV.storyTx(s) : s); /* (03/12) textes français écrits en dur, traduits quand l'histoire est dans une autre langue */
   const A = () => window.PVA;                       /* accès au jeu (app.js) */
   /* (29/11) l'histoire n'existe pour l'instant qu'en français : dans une autre langue d'interface, on joue en mode libre (st() vide) en attendant sa traduction */
   const gated = () => /[?&]enligne\b/.test(location.search) /* (30/11) place en ligne : pas d'histoire */ || !!(PV.STORY_UI && A().ui && !PV.STORY_UI.includes(A().ui()));
@@ -98,7 +99,7 @@
   }
   /* niveau du cadre européen : le plus haut niveau dont tous les niveaux en dessous sont validés */
   function cefr() { let L = 0; for (let k = 1; k <= 3; k++) { if ((test.ok[k] || 0) >= 2 && !test.fail[k]) L = k; else break; } return ['A0', 'A1', 'A2', 'B1'][L]; }
-  function levelCard(c, cb) { const m = S1().level; card(m.title.replace('{c}', c === 'B1' ? 'B1 ou plus' : c), m[c] + ' ' + m.note, [['OK', cb]]); }
+  function levelCard(c, cb) { const m = S1().level; card(m.title.replace('{c}', c === 'B1' ? tx('B1 ou plus') : c), m[c] + ' ' + m.note, [['OK', cb]]); }
   let payHook = null; /* (01/12) au moment où l'on paie Fiona : le béret va sur la tête avant « It looks lovely on you! » */
   function flag(f) {
     const s = st(); s.has = s.has || {}; s.has[f] = 1;
@@ -200,7 +201,7 @@
     const C = S1().cap, then = (k, f) => C[k] ? () => caption(C[k], f) : f;
     caption(C.end, then('recap', then('recap2', () => caption(C.cassette || '', () => {
       busy = false; T.lock(false); set('step', 'done'); objective('done'); A().reward(40);
-      const c = S1().endCard; card(c.title, c.text, [[c.ok, startCh2], [c.later || 'Plus tard', () => {}, 'btn ghost']]);
+      const c = S1().endCard; card(c.title, c.text, [[c.ok, startCh2], [c.later || tx('Plus tard'), () => {}, 'btn ghost']]);
     }))));
   }
 
@@ -242,7 +243,7 @@
   function c2end() {
     const T = town(); busy = true; const c = C2().cap;
     caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => caption(c.teaser || '', () => { /* (01/12) teaser du chapitre 3 */
-      busy = false; set('step', 'done'); objective('Chapitre 2 terminé. Explore ta nouvelle ville !'); A().reward(60);
+      busy = false; set('step', 'done'); objective(tx('Chapitre 2 terminé. Explore ta nouvelle ville !')); A().reward(60);
       const e = C2().endCard; card(e.title, e.text, [[e.ok, () => {}]]);
     }))));
   }
@@ -302,7 +303,7 @@
   }
   /* acheter = une vraie petite conversation : demander le prix, le prendre (ou le trouver trop cher), payer (textes dans story-data, side.buy) */
   function buy(it) {
-    const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '', thx: SD().thanks[it.food ? 'food' : 'wear'][0], thxFr: SD().thanks[it.food ? 'food' : 'wear'][1] };
+    const n = it.price, w = pounds(n), base = it.fr.replace(/^(une?) /, ''), V = { it: it.it, en: it.en, the: it.en.replace(/^an? /, 'the '), w, W: w[0].toUpperCase() + w.slice(1), fr: it.fr, ce: PV.STORY_LANG && PV.STORY_LANG !== 'fr' ? it.fr[0].toUpperCase() + it.fr.slice(1) : (/^une /.test(it.fr) ? 'Cette ' : 'Ce ') + base, n: String(n), s: n > 1 ? 's' : '', thx: SD().thanks[it.food ? 'food' : 'wear'][0], thxFr: SD().thanks[it.food ? 'food' : 'wear'][1] };
     const fillV = x => typeof x === 'string' ? x.replace(/\{(it|en|the|w|W|fr|ce|n|s|thx|thxFr)\}/g, (m, k) => V[k]) : Array.isArray(x) ? x.map(fillV) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, fillV(v)])) : x;
     payHook = it.food ? null : () => { const s = st(); s.items = s.items || {}; s.wear = s.wear || {}; s.items[it.id] = 1; s.wear[it.slot] = it.id; applyLook(true); };
     after = () => {
@@ -413,8 +414,8 @@
     shopMarks() { const k = cardStep(), h = (st() || {}).has || {}; return (k === 'post' && !h.mailGot) || k === 'mail' ? ['post'] : k === 'box' ? ['postbox'] : []; },
     /* (01/12) la grande affiche orange : la cabine (appel à maman), puis les poteaux des affiches du chien perdu */
     sign() { const s = st(); if (!s || s.off) return null;
-      if ((s.ch || 1) === 1 && s.step === 'phone') return ['phonebox', '📞 Téléphone ici'];
-      if (s.step === 'c2posters') { const h = s.has || {}, i = [0, 1, 2].find(k => !h['poster' + k]); if (i != null) return ['poster' + i, '📌 Colle l’affiche ici']; }
+      if ((s.ch || 1) === 1 && s.step === 'phone') return ['phonebox', tx('📞 Téléphone ici')];
+      if (s.step === 'c2posters') { const h = s.has || {}, i = [0, 1, 2].find(k => !h['poster' + k]); if (i != null) return ['poster' + i, tx('📌 Colle l’affiche ici')]; }
       return null; },
     remind() { const s = st(); if (!s || s.off || busy || !s.has || !s.has.call || s.has.cardAsk || s.has.cardSent) return false; flag('cardAsk'); caption(SD().card.remind); return true; },
     /* fin d'un dialogue de l'histoire */

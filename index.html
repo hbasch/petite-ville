@@ -20,7 +20,7 @@
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
   var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
   document.documentElement.dataset.font = k; })();</script>
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=58">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -43,6 +43,14 @@ if (/[?&]debug\b/.test(location.search)) {
   'Touche « FR » pour voir la traduction. Plus tu progresses, moins tu en as besoin.',
   'Reviens demain : « Hier à Édimbourg… » te fait retrouver les phrases du jour.',
   'Une réplique en pointillés : essaie de la retrouver en anglais avant de la voir.'], ti = 0, p = 0, loaded = false;
+  /* (03/12) astuces en polonais quand la langue choisie est le polonais (même ordre que TIPS) */
+  var lg = ''; try { lg = JSON.parse(localStorage.getItem('pv_ui') || 'null') || (navigator.language || '').slice(0, 2).toLowerCase(); } catch (x) {}
+  if (lg === 'pl') TIPS = ['Dziedziczysz dom dziadka Arthura w Edynburgu… ale twoja walizka znika zaraz po przyjeździe.',
+    'Odpowiadaj na głos: powiedzenie zdania na głos utrwala je w pamięci lepiej niż samo czytanie.',
+    'Nie zrozumiałeś? Powiedz „Sorry, could you say that again?”: powtórzą wolniej.',
+    'Dotknij „PL”, żeby zobaczyć tłumaczenie. Im dalej zajdziesz, tym rzadziej będzie ci potrzebne.',
+    'Wróć jutro: „Wczoraj w Edynburgu…” przypomni ci zdania z dnia.',
+    'Replika z kropek: spróbuj odgadnąć ją po angielsku, zanim ją zobaczysz.'];
   addEventListener('load', function () { loaded = true; });
   var tipEl = function () { return document.getElementById('loaderTip'); };
   var showTip = function () { var e = tipEl(); if (!e) return; e.style.opacity = 0; setTimeout(function () { e.textContent = TIPS[ti++ % TIPS.length]; e.style.opacity = 1; }, 200); };
@@ -328,11 +336,12 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="config.js?v=10"></script>
 <script src="data.js?v=35"></script>
 <script src="story-data.js?v=12"></script>
-<script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=9"></script>
+<script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=10"></script>
+<script>/* (03/12) l'histoire en polonais : chargée tout de suite si la langue choisie est le polonais, sinon à la demande (app.js) */(function(){var l='';try{l=JSON.parse(localStorage.getItem('pv_ui')||'null')||(navigator.language||'').slice(0,2).toLowerCase();}catch(x){}if(l==='pl')document.write('<script src="i18n/story-pl.js?v=1"><\/script>');})();</script>
 <script src="clay.js?v=24"></script>
 <script src="scene.js?v=35"></script>
-<script src="town.js?v=95"></script>
-<script src="story.js?v=18"></script>
-<script src="app.js?v=71"></script>
+<script src="town.js?v=97"></script>
+<script src="story.js?v=19"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>

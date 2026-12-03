@@ -31,7 +31,21 @@ let mistakes = 0, spokenSession = 0, xpSession = 0;
 function applyUI() {
   U = PV.UI[ui] || PV.UI.fr; document.documentElement.lang = ui;
   document.querySelectorAll('[data-i]').forEach(e => { const v = U[e.dataset.i]; if (typeof v === 'string') e.textContent = v; });
+  /* (03/12) les aria-label écrits en français dans index.html suivent la langue choisie (l'original est gardé dans data-ia) */
+  const ARIA = { 'Fermer': 'close', 'Photo': 'photo', 'Écouter': 'listen', 'Heure': 'hourLbl', 'Mes affaires': 'bagTitle', 'Langue': 'langTitle', 'Commandes': 'helpTitle' };
+  document.querySelectorAll('[aria-label]').forEach(e => { const o = e.dataset.ia || e.getAttribute('aria-label'); const k = ARIA[o]; if (!k) return; e.dataset.ia = o; const v = U[k]; if (typeof v === 'string') e.setAttribute('aria-label', v); });
   if ($('uiSel')) $('uiSel').value = ui;
+  storyLang();
+}
+/* (03/12) histoire dans la langue choisie : le français est l'original ; le polonais vient de i18n/story-pl.js (déjà chargé, ou chargé ici à la demande) */
+function storyLang() {
+  if (!PV.applyStoryLang) return;
+  if (PV.hasStoryLang(ui)) { PV.applyStoryLang(ui); return; }
+  if (ui === 'pl' && !storyLang.busy) {
+    storyLang.busy = true; const s = document.createElement('script'); s.src = 'i18n/story-pl.js?v=1';
+    s.onload = () => { storyLang.busy = false; if (ui === 'pl') PV.applyStoryLang('pl'); }; s.onerror = () => { storyLang.busy = false; };
+    document.head.appendChild(s);
+  } else if (ui !== 'pl') PV.applyStoryLang('fr');
 }
 function toast(msg) { const t = $('toast'); const m = /^« ([\s\S]+) » — ([\s\S]+)$/.exec(msg || ''); if (m) { t.textContent = ''; t.appendChild(document.createTextNode('« ' + m[1] + ' »')); t.appendChild(el('small', null, m[2])); } else t.textContent = msg; t.classList.remove('hidden'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.add('hidden'), Math.min(5200, 2200 + String(msg || '').length * 30)); }
 
@@ -298,7 +312,9 @@ const PVMUS = window.PVMUS = (() => {
     if (!layOk.length || !actx) return;
     const out = place === 'town' && tab === 'town' && !document.body.classList.contains('sheet-open'), live = sfxOn() && out && !document.hidden && !ducked;
     const fd = window.PVTownDist ? PVTownDist() : 8, near = Math.max(.12, Math.min(1, 1 - (fd - 2.5) / 9));
-    layOk.forEach(k => { const L = layNode(k); if (!L) return; const v = live ? L.vol * (L.near ? near : 1) * (cur === 'talk' ? .45 : 1) : 0; L.g.gain.setTargetAtTime(v, actx.currentTime, v ? .8 : .35); });
+    /* (03/12) près de la gare et de la voie, tout l'ambiance baisse peu à peu (plein volume au-delà de 14 m, 15 % à 4 m ou moins) ; le fondu de setTargetAtTime lisse le passage */
+    const td = window.PVTrainDist ? PVTrainDist() : 99, duck = 1 - .85 * Math.max(0, Math.min(1, (14 - td) / 10));
+    layOk.forEach(k => { const L = layNode(k); if (!L) return; const v = live ? L.vol * (L.near ? near : 1) * duck * (cur === 'talk' ? .45 : 1) : 0; L.g.gain.setTargetAtTime(v, actx.currentTime, v ? .8 : .35); });
   }
   setInterval(() => { if (layOk.length && LAY.fontaine.g) applyLay(); }, 400);
   const sfxOn = () => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } };
@@ -792,7 +808,7 @@ function start() {
     /* (29/11) les lieux des missions montrent toujours leur nom (avant : « ? » tant que le mot n'était pas appris) */
     const H = { palette: palette(), country: country(), label: id => (L.found.includes(id) || PLACE_TAGS.has(id)) && W[id] ? W[id][T] : '?',
       pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id)) { /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
-      active: () => place === 'town' && !document.hidden,
+      active: () => place === 'town' && tab === 'town' && !document.hidden, /* (03/12) onglets Histoires, Mots, Progrès : page opaque par-dessus, inutile de dessiner la ville derrière */
       /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
       /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
       coins: () => ({ day: today(), got: L.coinDay === today() ? (L.coinGot || []) : [] }),
@@ -876,7 +892,7 @@ function enterBakeryNow() {
       label: id => L.found.includes(id) ? W[id][T] : '?', found: id => L.found.includes(id), objOn: OBJ_ON,
       pick: id => { if (tab !== 'town' || place !== 'bakery') return; if (id === 'book') { openStories(); return; } if (id === 'baker' || id === 'till') /* (30/11) la caisse : on paie chez Tom */ { if (!(window.PVStory && PVStory.bakerTalk && PVStory.bakerTalk())) openDlg(); } else if (OBJ_ON) showWord(id); },
       busy: () => toast(U.busyJob || 'Pas maintenant : les clients attendent !'),
-      bubble: () => !tasks.pay, active: () => place === 'bakery' && !document.hidden, exit: () => { if (place === 'bakery') exitBakery(); } };
+      bubble: () => !tasks.pay, active: () => place === 'bakery' && tab === 'town' && !document.hidden, exit: () => { if (place === 'bakery') exitBakery(); } };
     window.buildScene(H);
   }
   if (window.PVBakery && PVBakery.reset) PVBakery.reset();

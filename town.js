@@ -52,6 +52,9 @@ const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: '
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+/* (03/12) rectangle du canevas gardé en mémoire : le relire à chaque image forçait le navigateur à recalculer la mise en page (lag sur iPhone) */
+let _cvR = null; const cvRect = () => _cvR || (_cvR = canvas.getBoundingClientRect());
+['resize', 'orientationchange'].forEach(ev => addEventListener(ev, () => { _cvR = null; }));
 const scene = new THREE.Scene();
 /* plan proche à 0,2 : le tampon de profondeur intermédiaire n'a que 16 bits, il faut le ménager */
 const cam = new THREE.PerspectiveCamera(mobile ? 70 : 62, innerWidth / innerHeight, .2, 420);
@@ -1385,7 +1388,7 @@ function placeLab(lab, x, z, y, r) {
 }
 function updNet(dt, t) {
   if (!netBox) return;
-  const r = R.domElement.getBoundingClientRect();
+  const r = cvRect();
   NET.forEach(o => {
     const k = 1 - Math.exp(-dt * 6), ox = o.x, oz = o.z; o.x += (o.tx - o.x) * k; o.z += (o.tz - o.z) * k;
     const spd = Math.hypot(o.x - ox, o.z - oz) / Math.max(dt, 1e-3); o.c.g.position.set(o.x, .03, o.z);
@@ -1766,7 +1769,7 @@ function placeCatMenu() {
   if (!catFor) return;
   if (Math.hypot(pos.x - catFor.g.position.x, pos.z - catFor.g.position.z) > 3.5 || talking) { catMenuClose(); return; }
   _cm.set(catFor.g.position.x, .75, catFor.g.position.z); _cm.y -= bendDrop(_cm.x, _cm.z); _cm.project(cam);
-  const r = canvas.getBoundingClientRect(); catMenu.style.left = ((_cm.x + 1) / 2 * r.width + r.left) + 'px'; catMenu.style.top = ((1 - _cm.y) / 2 * r.height + r.top) + 'px';
+  const r = cvRect(); catMenu.style.left = ((_cm.x + 1) / 2 * r.width + r.left) + 'px'; catMenu.style.top = ((1 - _cm.y) / 2 * r.height + r.top) + 'px';
 }
 
 
@@ -1819,6 +1822,8 @@ colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.pos
 tmark('ambiance');
 /* (30/11) le petit train (à la place de la route du bus) : posé dans la rue déroulée, animé dans la boucle (updTrain) */
 let trainG = null, trainU = 0, trainForce = null;
+/* (03/12) distance du joueur à la halte, ou au train s'il est plus près : l'ambiance sonore baisse progressivement près de la voie (applyLay, app.js) */
+window.PVTrainDist = () => { try { if (!trainG) return 99; const [x, z] = S2W(trainU, 3.2); let d = Math.hypot(pos.x - x, pos.z - z); if (trainG.visible) d = Math.min(d, Math.hypot(pos.x - trainG.position.x, pos.z - trainG.position.z)); return d; } catch (e) { return 99; } };
 /* un passage toutes les 50 s : arrive en ralentissant, s'arrête 5 s à la halte, repart en accélérant, puis disparaît au loin */
 function updTrain(t) {
   if (!trainG) return;
@@ -2023,6 +2028,9 @@ scene.updateMatrixWorld(true);
 { const sc = new THREE.Vector3(); scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.castShadow && o.geometry) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.getWorldScale(sc); if (o.geometry.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z) < .09) o.castShadow = false; } }); }
 grass.receiveShadow = true;
 if (mobile) { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
+/* (03/12) ordinateur : la carte d'ombres n'est refaite qu'une image sur deux (les ombres suivent les personnages sans qu'on voie la différence, gain GPU) */
+else { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
+let shF = 0;
 
 tmark('ombres');
 /* ---------- lumière qui suit l'heure ---------- */
@@ -2182,7 +2190,7 @@ canvas.addEventListener('pointerup', e => {
 let pendingTalk = null, pendingCat = null;
 /* mots des objets : quand ton personnage passe tout près d'un objet, une étiquette apparaît au-dessus ; on la touche pour voir le mot */
 const wordTag = document.createElement('button'); wordTag.type = 'button'; wordTag.id = 'wordTag'; wordTag.className = 'hidden'; document.body.appendChild(wordTag);
-let tagFor = null, tagT = 0, tagLab = ''; const _tq = new THREE.Vector3(), _tp = new THREE.Vector3();
+let tagW = null, tagWL = null; let tagFor = null, tagT = 0, tagLab = ''; const _tq = new THREE.Vector3(), _tp = new THREE.Vector3();
 wordTag.addEventListener('pointerdown', e => e.stopPropagation());
 wordTag.addEventListener('click', e => { e.stopPropagation(); if (tagFor) H.pick(tagFor.userData.id, tagFor); });
 function hideTag() { if (tagFor) { tagFor = null; wordTag.classList.add('hidden'); } }
@@ -2218,8 +2226,9 @@ function updWordTag(t, spd, dt) {
   else _tp.set((b.min.x + b.max.x) / 2, Math.min(b.max.y, 2.4) + .3, (b.min.z + b.max.z) / 2);
   _tp.y -= bendDrop(_tp.x, _tp.z); _tp.project(cam);
   if (_tp.z > 1) { wordTag.style.visibility = 'hidden'; return; }
-  const r = canvas.getBoundingClientRect(); wordTag.style.visibility = '';
-  const tw = (wordTag.offsetWidth || 120) / 2 + 10;
+  const r = cvRect(); wordTag.style.visibility = '';
+  if (tagW == null || tagWL !== tagLab) { tagWL = tagLab; tagW = wordTag.offsetWidth; } /* largeur relue seulement quand le mot change */
+  const tw = (tagW || 120) / 2 + 10;
   wordTag.style.left = Math.max(r.left + tw, Math.min(r.right - tw, (_tp.x + 1) / 2 * r.width + r.left)) + 'px'; wordTag.style.top = Math.max(r.top + 60, (1 - _tp.y) / 2 * r.height + r.top) + 'px';
 }
 /* l'horizon arrondi abaisse ce qui est loin : pour viser juste, on applique la même descente aux calculs du toucher */
@@ -2356,7 +2365,7 @@ addEventListener('resize', () => { if (fp) { fp.setSize(innerWidth, innerHeight)
 let talking = null;
 const camV = new THREE.Vector3();
 function faceTo(o, x, z, k) { const want = Math.atan2(x - o.grp.position.x, z - o.grp.position.z); let d = want - o.grp.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); o.grp.rotation.y += d * k; }
-const _hv = new THREE.Vector3(), _hv2 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+const _hv = new THREE.Vector3(), _hv2 = new THREE.Vector3(), _hv3 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 /* le chien marche à côté de son maître (côté intérieur, un peu en retrait) ; laisse tendue de la main au collier */
 function updateDog(o, dt, t) {
   const D = dog.d, Pd = dog.P, dir = o.sp > 0 ? 1 : -1;
@@ -2369,7 +2378,7 @@ function updateDog(o, dt, t) {
   Pd.tail.rotation.z = Math.sin(dog.t * (moving ? 14 : 9)) * .6;
   /* laisse */
   o.c.P.hands[0].getWorldPosition(_hv); D.localToWorld(_hv2.set(0, .4, .2));
-  const v = _hv2.clone().sub(_hv); leash.position.copy(_hv); leash.scale.set(1, v.length(), 1); leash.quaternion.setFromUnitVectors(_up, v.normalize());
+  const v = _hv3.copy(_hv2).sub(_hv); leash.position.copy(_hv); leash.scale.set(1, v.length(), 1); leash.quaternion.setFromUnitVectors(_up, v.normalize());
 }
 function approachStep(o, P, dt) {
   const A = o.appr, g = o.grp.position; A.t += dt;
@@ -2604,7 +2613,7 @@ function setSign(id, text) {
   if (!id) { qSignFor = null; pendingSign = null; signRetry = null; qSign.classList.add('hidden'); return; }
   const o = hits.find(h => h.userData.id === id && h.parent === scene);
   if (!o) { qSignFor = null; qSign.classList.add('hidden'); signRetry = [id, text]; return; } /* pas encore construit (les affiches) : on réessaie */
-  signRetry = null; qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
+  signRetry = null; updSign.w = 0; qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
 }
 updSign.n = 0;
 function updSign() {
@@ -2614,7 +2623,8 @@ function updSign() {
   if (!o.userData.box || !o.userData.glbBox && o.userData.glb) { o.updateWorldMatrix(true, true); o.userData.box = new THREE.Box3().setFromObject(o); if (o.userData.glb) o.userData.glbBox = true; }
   const b = o.userData.box; if (b.isEmpty()) return;
   _qp.set((b.min.x + b.max.x) / 2, b.max.y + .55, (b.min.z + b.max.z) / 2); _qp.y -= bendDrop(_qp.x, _qp.z); _qp.project(cam);
-  const r = canvas.getBoundingClientRect(), tw = (qSign.offsetWidth || 160) / 2 + 8, th = qSign.offsetHeight || 60;
+  const r = cvRect(); if (!(updSign.n % 20) || !updSign.w) { updSign.w = qSign.offsetWidth; updSign.h = qSign.offsetHeight; } /* taille relue 1 image sur 20 (évite un recalcul de mise en page à chaque image) */
+  const tw = (updSign.w || 160) / 2 + 8, th = updSign.h || 60;
   let x = (_qp.x + 1) / 2 * r.width + r.left, y = (1 - _qp.y) / 2 * r.height + r.top; if (_qp.z > 1) { x = r.left + r.width - x; y = r.bottom; } /* derrière la caméra : on la garde au bord */
   qSign.style.visibility = '';
   /* jamais par-dessus le haut de l'écran (boutons, carnet de l'objectif) : on mesure leur bas de temps en temps */
@@ -2768,6 +2778,7 @@ function loop() {
     streams.forEach((s, i) => { const k = 1 + Math.sin(t * 8 + i) * .02; s.scale.set(k, 1, k); });
     water.material.emissiveIntensity = .22 + Math.sin(t * 2) * .05;
   }
+  if (!mobile && !lowShadow && (++shF & 1)) R.shadowMap.needsUpdate = true;
   updateFx(dt, t);
   badges.forEach((b, i) => { b.spr.position.y = b.y + (b.quest ? Math.abs(Math.sin(t * 3.2)) * .16 : Math.sin(t * 1.8 + i * 1.3) * .06); const k = b.quest ? 1.15 : 1; b.spr.scale.set(.95 * k, 1.19 * k, 1); });
   if (t - lastBadgeCheck > .7) { lastBadgeCheck = t; badges.forEach(b => { if (H.label(b.id) !== b.lab || b.quest !== b.qd) drawBadge(b); }); }

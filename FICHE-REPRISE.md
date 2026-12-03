@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 1er décembre 2026, 2 h)
+# Chatterville : fiche de reprise (à jour au 3 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -315,3 +315,13 @@ Voir `CHANTIERS.md`. **Prochaine séance : le chantier 3 du brief (tous les pers
 - Pousser souvent, par petites étapes ; l'utilisateur teste en ligne (iPhone pas toujours disponible).
 - Valider l'angle avant toute dépense (crédits, longues générations).
 - Ne rien publier sur les réseaux sociaux sans accord.
+
+## 3/12 : polonais (interface + histoire), performance, son du train
+
+- **Polonais** : l'interface (264 textes) et les 60 mots l'étaient déjà (`PV.UI.pl`). Fait ce jour : **l'histoire des chapitres 1 et 2** (`i18n/story-pl.js`, 433 textes) et les petits textes en dur (astuces de chargement dans `index.html`, `aria-label`, 5 libellés de `story.js` via `tx()`). Méthode : `PV.applyStoryLang(langue)` (dans `i18n/merge.js`) reconstruit `PV.STORY1` à partir de l'original français (`PV.STORY1_FR`) en remplaçant chaque texte français par sa version polonaise (clé = empreinte FNV-1a du texte français) ; les textes anglais, `{n}`, couleurs et fonctions ne bougent pas. Un texte français modifié plus tard reste en français (visible, rien ne casse). Pour une autre langue : un fichier `i18n/story-<langue>.js` qui définit `PV.STORY_<LANGUE>` + une entrée dans `STORY_LANG_TABLES`. Boutique : en polonais, `{ce}` = nom de l'objet, prix en £ (pas d'accord de pluriel).
+  - **À relire par un Polonais** (traduit sans relecture). Le joueur est au masculin quand on ne peut pas l'éviter ; vouvoiement « pan(i) » avec les adultes. Pas encore de voix polonaises : les voix restent en anglais (c'est le but du jeu).
+  - Vérifié sans écran (Chromium + Playwright, langue forcée en polonais) : `PV.STORY_LANG = 'pl'`, légendes polonaises, accueil et `aria-label` en polonais, aucune erreur de page.
+- **Performance** (agent dédié, lecture du code, **rien mesuré sur iPhone**) : la ville ne se dessine plus derrière les onglets Mots/Progrès/Histoires ; `backdrop-filter` retiré du HUD, de la barre du bas et du voile (pastilles et voile un peu plus opaques) ; plus de lecture de mise en page à chaque image (`cvRect()`) ; `updateDog` sans allocation ; ombres recalculées une image sur deux sur ordinateur. **À essayer sur iPhone avec `?debug`.** Pistes non faites : fusionner le décor fixe de la place, alléger les pains de la boulangerie, antialiasing sur mobile, réencoder la musique.
+- **Son du train** : il n'existe aucun son de train (ni fichier ni code). À la demande, l'ambiance (`ambiance`, `marche`, `fontaine`) baisse progressivement près de la halte et du train (`PVTrainDist` dans `town.js`, `duck` dans `applyLay` de `app.js` : plein volume au-delà de 14 m, 15 % à 4 m). **À écouter** : si le bruit vient d'ailleurs (musique ?), le dire.
+- **Demandé, pas commencé** : une **version du jeu pour apprendre le polonais** (chantier 11 de `CHANTIERS.md`).
+- **Tests** : Python 3.13 et Playwright installés sur le PC (hors dépôt). Les scripts de `outils/tests/` cherchent Chrome dans `/usr/bin/google-chrome` : à adapter sous Windows.
