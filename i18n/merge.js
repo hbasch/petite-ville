@@ -55,6 +55,26 @@
   const CAM = { fr: ['Vue', '1re personne', '3e personne'], en: ['View', 'first person', 'third person'], es: ['Vista', 'primera persona', 'tercera persona'], pt: ['Vista', 'primeira pessoa', 'terceira pessoa'],
     it: ['Visuale', 'prima persona', 'terza persona'], de: ['Ansicht', 'Ich-Perspektive', 'Verfolgerkamera'], pl: ['Widok', 'pierwsza osoba', 'trzecia osoba'] };
   Object.keys(CAM).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], { camLbl: CAM[l][0], camFP: CAM[l][1], camAC: CAM[l][2] }); });
+  /* (03/12) réglage « Performance » : détection automatique des saccades */
+  const PRF = {
+    fr: { perfLbl: 'Performance', perf_auto: 'auto', perf_high: 'complète', perf_low: 'allégée', perfToast: 'Le jeu rame : moins de passants et d’effets (Réglages › Performance)' },
+    en: { perfLbl: 'Performance', perf_auto: 'auto', perf_high: 'full', perf_low: 'light', perfToast: 'The game is slow: fewer passers-by and effects (Settings › Performance)' },
+    es: { perfLbl: 'Rendimiento', perf_auto: 'auto', perf_high: 'completo', perf_low: 'ligero', perfToast: 'El juego va lento: menos transeúntes y efectos (Ajustes › Rendimiento)' },
+    pt: { perfLbl: 'Desempenho', perf_auto: 'auto', perf_high: 'completo', perf_low: 'leve', perfToast: 'O jogo está lento: menos pedestres e efeitos (Ajustes › Desempenho)' },
+    it: { perfLbl: 'Prestazioni', perf_auto: 'auto', perf_high: 'completo', perf_low: 'leggero', perfToast: 'Il gioco è lento: meno passanti ed effetti (Impostazioni › Prestazioni)' },
+    de: { perfLbl: 'Leistung', perf_auto: 'auto', perf_high: 'voll', perf_low: 'leicht', perfToast: 'Das Spiel ruckelt: weniger Passanten und Effekte (Einstellungen › Leistung)' },
+    pl: { perfLbl: 'Wydajność', perf_auto: 'auto', perf_high: 'pełna', perf_low: 'lekka', perfToast: 'Gra zwalnia: mniej przechodniów i efektów (Ustawienia › Wydajność)' } };
+  Object.keys(PRF).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], PRF[l]); });
+  /* (03/12) « Revenir au départ » (réglages) */
+  const RST = {
+    fr: { resetStart: 'Revenir au départ (choix de la langue)', resetSure: 'Touche encore : cet appareil sera remis à zéro' },
+    en: { resetStart: 'Back to the start (language choice)', resetSure: 'Tap again: this device will be reset' },
+    es: { resetStart: 'Volver al inicio (elegir idioma)', resetSure: 'Toca otra vez: este dispositivo se restablecerá' },
+    pt: { resetStart: 'Voltar ao início (escolher idioma)', resetSure: 'Toque de novo: este aparelho será zerado' },
+    it: { resetStart: 'Torna all’inizio (scelta della lingua)', resetSure: 'Tocca ancora: questo dispositivo verrà azzerato' },
+    de: { resetStart: 'Zurück zum Anfang (Sprachauswahl)', resetSure: 'Tippe nochmal: Dieses Gerät wird zurückgesetzt' },
+    pl: { resetStart: 'Wróć do początku (wybór języka)', resetSure: 'Dotknij jeszcze raz: to urządzenie zostanie wyzerowane' } };
+  Object.keys(RST).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], RST[l]); });
   ['es', 'pt', 'it', 'de', 'en'].forEach(l => { if (PV.UI[l]) PV.UI[l] = Object.assign({}, PV.UI.fr, PV.UI.en || {}, PV.UI[l]); });
   Object.keys(PV.UI).forEach(l => { PV.UI[l].langs = Object.assign({}, names); });
   PV.UI_LANGS = ['fr', 'es', 'pt', 'it', 'de', 'pl'];
