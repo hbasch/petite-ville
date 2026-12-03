@@ -15,7 +15,7 @@ const RX=3.8,RZ0=-3,FZ=4,DX=1.5,CZ=-.5,RZC=(RZ0+FZ)/2,RD=FZ-RZ0;
 /* vue d'en haut : tout ce qui dépasse CLIPZ (façade, rebord de la vitrine) est effacé */
 const CLIPZ=FZ-.24;
 /* vue d'intérieur façon jeu de village : caméra haute et fixe, plafond et façade effacés (?cam=fp : ancienne vue) */
-const ACI=!(/[?&]cam=fp\b/.test(location.search) || (() => { try { return localStorage.getItem('pv_cam') === 'fp' && !/[?&]cam=ac\b/.test(location.search); } catch (e) { return false; } })());
+const ACI=true; /* (03/12) la vue à la première personne est retirée */
 /* champ de vision comme sur la place (plus large sur téléphone) ; le zoom le multiplie */
 const FOV=mobile?70:62;
 /* réglages de la caméra libre : champ, distance, élévation (rad), suivi en x/z (part du déplacement), décalages ; ?debug permet de les changer (PVBAK.cam*) */

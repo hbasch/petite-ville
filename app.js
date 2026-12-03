@@ -795,7 +795,7 @@ async function boot() {
 
 /* ---------- démarrage ---------- */
 function start() {
-  ui = P.ui; T = 'en'; P.t = T; store.set('pv_ui', ui); /* (30/11) version polonaise retirée : tout le monde apprend l'anglais */
+  ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
   touchDay(); applyUI(); save();
   $('onb').classList.add('hidden');
@@ -1016,6 +1016,7 @@ setTimeout(() => { try { updToggles(); } catch (e) { /* */ } }, 0);
 $('helpOk').onclick = () => helpShow(false);
 $('restartStory').onclick = () => { helpShow(false); if (window.PVStory) PVStory.restart(false); };
 $('restartAll').onclick = () => { helpShow(false); if (window.PVStory) PVStory.restart(true); };
+/* (03/12) « Revenir au départ » : remet cet appareil à zéro (profil invité, réglages, session) puis recharge : on retombe sur l'accueil avec le choix de la langue. Deux touchers (le premier demande confirmation). Un compte en ligne garde sa progression sur le serveur : on s'en déconnecte seulement. */ $('resetStart').onclick = async () => { const b = $('resetStart'); if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = U.resetSure || 'OK ?'; clearTimeout(b.h); b.h = setTimeout(() => { delete b.dataset.sure; b.textContent = U.resetStart || ''; }, 5000); return; } try { if (SB) await SB.auth.signOut(); } catch (e) { /* */ } try { Object.keys(localStorage).filter(k => /^(pv_|sb-)/.test(k)).forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch (e) { /* */ } location.href = location.pathname; };
 /* rapport de bug : appareil, écran, carte graphique, dernières erreurs ; copié pour être collé dans la conversation */
 /* (29/11) le sac « Mes affaires » : argent, objets reçus, vêtements (à mettre ou enlever), ton chat ; en bas, l'aide et les réglages */
 function renderBag() {
@@ -1040,12 +1041,16 @@ function renderBag() {
 $('bagBtn').onclick = () => { renderBag(); show('bagSheet'); };
 function updToggles() {
   const m = PVMUS.on(), f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })();
-  $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('camTgl').textContent = '🎥 ' + (U.camLbl || 'Vue') + ' : ' + (camFP() ? (U.camFP || '1re personne') : (U.camAC || '3e personne')); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
+  $('musicTgl').textContent = '🎵 ' + U.musicLbl + ' : ' + (m ? U.onTxt : U.offTxt); $('perfTgl').textContent = '⚡ ' + (U.perfLbl || 'Performance') + ' : ' + (U['perf_' + perfMode()] || perfMode()); $('sfxTgl').textContent = '🔔 ' + U.sfxLbl + ' : ' + (f ? U.onTxt : U.offTxt);
 }
+/* (03/12) performance : auto (détecte les saccades et allège), complète, allégée. Auto → complète → allégée → auto ; on recharge pour repartir d'un état propre. */
+const perfMode = () => { try { return localStorage.getItem('pv_perf') || 'auto'; } catch (e) { return 'auto'; } };
+$('perfTgl').onclick = () => { const n = { auto: 'high', high: 'low', low: 'auto' }[perfMode()]; try { localStorage.setItem('pv_perf', n); } catch (e) { /* */ } save(); location.reload(); };
+addEventListener('pv:perf', () => { toast(U.perfToast || ''); });
 $('musicTgl').onclick = () => { PVMUS.set(!PVMUS.on()); updToggles(); };
 /* (30/11) vue : à la troisième personne (on voit son personnage, par défaut) ou à la première personne (par ses yeux) ; on recharge la page */
-const camFP = () => { try { return localStorage.getItem('pv_cam') === 'fp'; } catch (e) { return false; } };
-$('camTgl').onclick = () => { try { localStorage.setItem('pv_cam', camFP() ? 'ac' : 'fp'); } catch (e) { /* */ } save(); location.reload(); };
+
+/* (03/12) la vue à la première personne est retirée : la caméra est toujours à la troisième personne */
 $('sfxTgl').onclick = () => { const f = (() => { try { return localStorage.getItem('pv_sfx') !== '0'; } catch (e) { return true; } })(); try { localStorage.setItem('pv_sfx', f ? '0' : '1'); } catch (e) { /* */ } updToggles(); PVMUS.refresh(); if (!f) PVSFX('ok'); };
 $('bugBtn').onclick = () => {
   let gpu = '?'; try { const g = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); const x = g && g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : '?'; try { const lc = g && g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext(); } catch (e2) { /* */ } } catch (e) { /* */ }
@@ -1802,7 +1807,7 @@ function renderProgress() {
   const lc = section(U.langTitle); const lt = el('div', 'two');
   const f1 = el('label', 'f'); f1.appendChild(el('span', null, U.speak)); const s1 = el('select'); (PV.UI_LANGS || ['fr', 'pl']).forEach(k => s1.add(new Option(U.langs[k] || k, k, false, k === ui))); f1.appendChild(s1);
   const f2 = el('label', 'f'); f2.appendChild(el('span', null, U.learn)); const s2 = el('select'); f2.appendChild(s2);
-  const fillT = () => { s2.innerHTML = ''; ['en'].forEach(k => { const o = new Option(U.learnLangs[k], k, false, k === T); s2.add(o); }); s2.value = 'en'; };
+  const fillT = () => { s2.innerHTML = ''; ['en', 'pl'].forEach(k => { const o = new Option(U.learnLangs[k], k, false, k === T); o.disabled = k === 'pl' && s1.value === 'pl'; s2.add(o); }); if (s1.value === 'pl') s2.value = 'en'; };
   fillT(); s1.onchange = fillT;
   lt.append(f1, f2); lc.appendChild(lt);
   const ch = el('button', 'btn line', U.saveLang); ch.type = 'button';
@@ -1842,7 +1847,7 @@ boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove
 /* (29/11) on s'éloigne d'un habitant en pleine discussion : on ferme (comme le bouton ×) */
 window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
-  L: () => L, P: () => P, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto, ui: () => ui,
+  L: () => L, P: () => P, t: () => T, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto, ui: () => ui,
   addFood(n) { L.catFood = Math.max(0, (L.catFood || 0) + n); save(); }, catFood: () => L.catFood || 0, hasCat: () => !!L.myCat,
   /* (29/11) une petite carte « objet ajouté » (accessoire acheté, cadeau) */
   gift(e, title, sub, snd) { const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' }); el.innerHTML = '<i></i><b></b><span></span>'; el.querySelector('i').textContent = e; el.querySelector('b').textContent = title; el.querySelector('span').textContent = sub || ''; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); confetti(); PVSFX(snd || 'gift'); },

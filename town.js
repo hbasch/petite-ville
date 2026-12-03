@@ -8,6 +8,8 @@ const T0 = performance.now(), TIMES = [], tmark = n => TIMES.push([n, Math.round
 const canvas = $('ct');
 const mobile = Math.min(innerWidth, innerHeight) < 700;
 let lowShadow = false, doorW = null;
+/* (03/12) performance : réglage « Performance » (pv_perf : auto | high | low). En auto, si l'image rame, on allège par paliers (lagLvl) : 1 = un seul passant, 2 = aucun passant, 3 = ombres réduites */
+let perfMode = (() => { try { return localStorage.getItem('pv_perf') || 'auto'; } catch (e) { return 'auto'; } })(), lagLvl = 0, lagSlow = 0, lagWin = 0;
 /* (30/11) chargements de modèles un par un (avant : tous en même temps juste après le premier affichage, d'où des à-coups au début) ;
    chaque modèle est lu, envoyé à la carte graphique et compilé, puis le suivant part 120 ms plus tard */
 const glbQ = []; let glbBusy = false;
@@ -75,7 +77,7 @@ const COUNTRY = ['fr', 'gb', 'pl'].includes(H.country) ? H.country : 'fr';
 const DA_AC = !/[?&]da=old\b/.test(location.search);
 /* caméra à la troisième personne, vue de trois quarts au-dessus de ton personnage (?cam=fp : ancienne vue à la première personne) */
 /* (30/11) vue à la première personne : réglage « Vue » dans l'aide (mémorisé, pv_cam), ou ?cam=fp */
-const ACCAM = !(/[?&]cam=fp\b/.test(location.search) || (() => { try { return localStorage.getItem('pv_cam') === 'fp' && !/[?&]cam=ac\b/.test(location.search); } catch (e) { return false; } })());
+const ACCAM = true; /* (03/12) la vue à la première personne est retirée */
 /* (29/11) essai « petite place ronde » (?place=ronde) : les maisons restent sur leur cercle d'origine, fermé presque tout autour,
    au lieu d'être déroulées en rue ; seulement pour regarder l'ambiance (l'histoire, la carte et les pièces ne sont pas adaptées) */
 const RONDE = /[?&]place=ronde\b/.test(location.search);
@@ -1073,7 +1075,7 @@ const glasses = new THREE.Group();
 const MAYA_A = G - 1.8; /* (30/11) Maya attend près de la fontaine, entre deux bancs (à G + .62 elle bouchait l'étal des légumes) */
 person('maya', { skin: SK[3], hair: '#1a1a22', style: 'curly', lashes: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#9fd8bf', /* (29/11) vert menthe : en jaune on la confondait avec le voleur */ backpack: PAL.accent, pants: '#2f3a5a', shoes: '#f4efe6' }, 'idle', Math.sin(MAYA_A) * 4.7, Math.cos(MAYA_A) * 4.7, MAYA_A + Math.PI); /* (30/11) Maya ne marche plus : elle suivait le promeneur au chien sur le même cercle (« trop creepy ») ; elle attend au bord de la place */
 { const a = G - .55, r = 5.6 - .95; person('sam', { skin: SK[2], hair: '#3a2418', style: 'cap', hat: PAL.roofs[0], mustache: true, eyes: '#3a2418', shirt: '#f3efe6', stripes: PAL.roofs[0], rolled: true, apron: '#c99a62' }, 'idle', Math.sin(a) * r, Math.cos(a) * r, a); }
-[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
+[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) || i === 2 ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
 /* ---------- personnages de l'histoire (chapitre 1) : cachés tant que l'histoire n'en a pas besoin ---------- */
 const angOf = id => { const i = B.findIndex(b => b.id === id); return i < 0 ? G + Math.PI : a0 + span * i / (B.length - 1); };
 const spotAt = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];
@@ -1819,7 +1821,7 @@ const dropGeo = new THREE.BufferGeometry(); dropGeo.setAttribute('position', new
 const dropsPts = new THREE.Points(dropGeo, new THREE.PointsMaterial({ map: dotT, size: .07, transparent: true, opacity: .8, depthWrite: false, color: '#dff4ff' })); scene.add(dropsPts);
 colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.position.x, z: p.grp.position.z, r: .45, npc: 1, o: p }))); /* (30/11) o : un habitant caché (personnage de l'histoire pas encore là) ne bloque plus le passage */
 
-tmark('ambiance');
+tmark('ambiance'); if (perfMode === 'low') applyLag(3);
 /* (30/11) le petit train (à la place de la route du bus) : posé dans la rue déroulée, animé dans la boucle (updTrain) */
 let trainG = null, trainU = 0, trainForce = null;
 /* (03/12) distance du joueur à la halte, ou au train s'il est plus près : l'ambiance sonore baisse progressivement près de la voie (applyLay, app.js) */
@@ -2346,6 +2348,20 @@ function snapshot() {
 
 /* ---------- rendu à la première personne : anticrénelage, halo doux, étalonnage selon l'heure, vignette ---------- */
 let fp = null, fpFailed = false, fxaa = null, perfT = 0, perfN = 0, pr = R.getPixelRatio(), slowN = 0;
+/* (03/12) foule : niveau 0 = tous les passants, 1 = seulement le promeneur au chien, 2 = aucun (les passants sont décoratifs : ni histoire ni dialogue) */
+function setCrowd(l) { people.forEach(o => { if (o.id !== 'passerby') return; const off = l >= 2 || (l === 1 && !o.dog); o.crowdOff = off; o.grp.visible = !off; }); }
+function applyLag(l) {
+  lagLvl = l; setCrowd(l >= 2 ? 2 : l >= 1 ? 1 : 0);
+  if (l >= 3 && !lowShadow) { lowShadow = true; sun.shadow.mapSize.set(512, 512); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } R.shadowMap.autoUpdate = false; }
+}
+/* appelée toutes les 2 s avec le temps moyen d'une image : sous 28 images/s deux fois de suite, on passe au palier suivant (on ne revient pas en arrière : pas d'allers-retours) */
+function autoPerf(avg) {
+  if (perfMode !== 'auto' || document.hidden || ++lagWin < 3) return; /* on ignore les 6 premières secondes (chargement) */
+  if (avg > 1 / 28) { if (++lagSlow >= 2 && lagLvl < 3) { lagSlow = 0; applyLag(lagLvl + 1); try { window.dispatchEvent(new CustomEvent('pv:perf', { detail: { level: lagLvl } })); } catch (e) { /* */ } } } else lagSlow = 0;
+}
+function setPerf(m) { perfMode = m; if (m === 'low') applyLag(3); }
+function perfInfo() { return { mode: perfMode, level: lagLvl, passers: people.filter(o => o.id === 'passerby' && o.grp.visible).length, fps: window.PVFPS || 0 }; }
+
 function makeFP() {
   if (!THREE.EffectComposer || !THREE.ShaderPass || !THREE.GammaCorrectionShader) return null;
   const size = R.getDrawingBufferSize(new THREE.Vector2());
@@ -2427,7 +2443,7 @@ function happyPose(o, P, dt) {
 function updatePeople(dt, t) {
   let speaking = false; try { speaking = window.PVSpeaking ? window.PVSpeaking() : speechSynthesis.speaking; } catch (e) { /* none */ }
   people.forEach(o => {
-    const P = o.c.P; o.t += dt;
+    if (o.crowdOff) return; const P = o.c.P; o.t += dt;
     const dx = pos.x - o.grp.position.x, dz = pos.z - o.grp.position.z, dist = Math.hypot(dx, dz);
     const isTalk = talking === o;
     /* marche */
@@ -2826,6 +2842,7 @@ function loop() {
      on rend directement, sans étalonnage ni anticrénelage */
   if (perfT > 2 && fp && pr <= 1) { if (perfT / perfN > 1 / 34) { if (++slowN > 1 && !/[?&]debug\b/.test(location.search)) { fp = null; fpFailed = true; } } else slowN = 0; }
   if (perfT > 2) window.PVFPS = Math.round(perfN / perfT);
+  if (perfT > 2) autoPerf(perfT / perfN);
   /* téléphone qui rame encore sans effets : ombres plus petites et recalculées une image sur trois, puis résolution sous 1 */
   if (perfT > 2 && !fp && perfT / perfN > 1 / 34 && mobile) {
     if (!lowShadow) { lowShadow = true; sun.shadow.mapSize.set(512, 512); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } R.shadowMap.autoUpdate = false; }
@@ -2942,7 +2959,7 @@ if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapsho
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  net: netApi, planImg, setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
+  setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

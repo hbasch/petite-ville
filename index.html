@@ -188,8 +188,8 @@ if (/[?&]debug\b/.test(location.search)) {
  <b data-i="helpTitle"></b>
  <ul><li data-i="helpTap"></li><li data-i="helpDrag"></li><li data-i="helpKeys"></li><li data-i="helpTalk"></li><li data-i="helpZoom"></li></ul>
  <div class="helpBtns"><button class="btn sm" id="helpOk" type="button" data-i="helpOk"></button><button class="btn sm ghost" id="bugBtn" type="button" data-i="bugBtn"></button></div>
- <div class="helpBtns"><button class="btn sm ghost" id="musicTgl" type="button"></button><button class="btn sm ghost" id="sfxTgl" type="button"></button><button class="btn sm ghost" id="camTgl" type="button"></button></div>
- <div class="helpBtns"><button class="btn sm ghost" id="restartStory" type="button" data-i="restartStory"></button><button class="btn sm ghost" id="restartAll" type="button" data-i="restartAll"></button></div>
+ <div class="helpBtns"><button class="btn sm ghost" id="musicTgl" type="button"></button><button class="btn sm ghost" id="sfxTgl" type="button"></button><button class="btn sm ghost" id="perfTgl" type="button"></button></div>
+ <div class="helpBtns"><button class="btn sm ghost" id="restartStory" type="button" data-i="restartStory"></button><button class="btn sm ghost" id="restartAll" type="button" data-i="restartAll"></button><button class="btn sm ghost" id="resetStart" type="button" data-i="resetStart"></button></div>
 </div>
 <div id="timePop" class="hidden" role="dialog" aria-label="Heure">
  <div class="phRow"><span data-i="hourLbl"></span> <b id="tpHour">12:00</b><button class="btn sm" id="tpReal" type="button" data-i="realTime"></button></div>
@@ -255,7 +255,7 @@ if (/[?&]debug\b/.test(location.search)) {
   <div style="font:800 14px var(--body)" data-i="learnQ"></div>
   <div class="learnCards">
    <button type="button" class="learnCard" data-t="en"><span class="ln"></span><small></small></button>
-   <!-- (30/11) version polonaise retirée : on n'apprend que l'anglais pour l'instant -->
+   <button type="button" class="learnCard" data-t="pl"><span class="ln"></span><small></small></button> <!-- (03/12) version polonaise (Wrocław) de nouveau proposée -->
   </div>
   <p style="font-size:13px;color:var(--muted);margin:-8px 0 12px" data-i="soonLangs"></p>
   <button class="btn honey wide" id="onbGo" type="button" data-i="enterTown"></button>
@@ -336,12 +336,12 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="config.js?v=10"></script>
 <script src="data.js?v=35"></script>
 <script src="story-data.js?v=12"></script>
-<script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=10"></script>
+<script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=12"></script>
 <script>/* (03/12) l'histoire en polonais : chargée tout de suite si la langue choisie est le polonais, sinon à la demande (app.js) */(function(){var l='';try{l=JSON.parse(localStorage.getItem('pv_ui')||'null')||(navigator.language||'').slice(0,2).toLowerCase();}catch(x){}if(l==='pl')document.write('<script src="i18n/story-pl.js?v=1"><\/script>');})();</script>
 <script src="clay.js?v=24"></script>
-<script src="scene.js?v=35"></script>
-<script src="town.js?v=98"></script>
-<script src="story.js?v=19"></script>
-<script src="app.js?v=73"></script>
+<script src="scene.js?v=36"></script>
+<script src="town.js?v=100"></script>
+<script src="story.js?v=20"></script>
+<script src="app.js?v=75"></script>
 </body>
 </html>

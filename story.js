@@ -7,7 +7,7 @@
   const tx = s => (PV.storyTx ? PV.storyTx(s) : s); /* (03/12) textes français écrits en dur, traduits quand l'histoire est dans une autre langue */
   const A = () => window.PVA;                       /* accès au jeu (app.js) */
   /* (29/11) l'histoire n'existe pour l'instant qu'en français : dans une autre langue d'interface, on joue en mode libre (st() vide) en attendant sa traduction */
-  const gated = () => /[?&]enligne\b/.test(location.search) /* (30/11) place en ligne : pas d'histoire */ || !!(PV.STORY_UI && A().ui && !PV.STORY_UI.includes(A().ui()));
+  const gated = () => /[?&]enligne\b/.test(location.search) /* (30/11) place en ligne : pas d'histoire */ || (A().t && A().t() !== 'en') /* (03/12) l'histoire est celle de l'anglais (Édimbourg) : pas pour le polonais */ || !!(PV.STORY_UI && A().ui && !PV.STORY_UI.includes(A().ui()));
   const st = () => { if (gated()) return null; const L = A().L(); if (!L.story) L.story = null; return L.story; };
   const set = (k, v) => { const s = st(); s[k] = v; A().save(); };
   const $ = id => document.getElementById(id);
