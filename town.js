@@ -2094,7 +2094,7 @@ applyHour(realHour());
 /* ---------- déplacement à la première personne ---------- */
 const pos = new THREE.Vector3(...(() => { const [x, z] = RONDE ? S2W(0, -4.5) : S2W(-UMAX + 2.5, 1); return [x, 1.45, z]; })());
 let yaw = G, pitch = -.06, tYaw = G, tPitch = -.06, target = null, bob = 0;
-let camYaw = G, camPitch = .66, camInit = false; const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), _cw = new THREE.Vector3(), _cl = new THREE.Vector3();
+let camYaw = G, camPitch = .54 /* (03/12) .66 → .54 : caméra un peu plus basse, on voit plus loin devant */, camInit = false; const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), _cw = new THREE.Vector3(), _cl = new THREE.Vector3();
 const vel = new THREE.Vector3(), wish = new THREE.Vector3();
 let stuckT = 0;
 const keys = {}, fwd = new THREE.Vector3(), right = new THREE.Vector3();
@@ -2727,7 +2727,7 @@ function updateTPS(dt, t, spd) {
     const Wv = Math.min(13, Math.max(6.5, asp * 8)) * .86 /* (30/11) un peu plus près */, Hv = Wv / asp, dist = Hv / (2 * Math.tan(fov * Math.PI / 360)) * zoomV;
     const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
     /* façon Animal Crossing : angle et distance fixes, la caméra ne tourne ni ne plonge jamais ; ton personnage reste un peu sous le centre */
-    _cl.set(pos.x + fx * (port ? .6 : .4), .9, pos.z + fz * (port ? .6 : .4));
+    _cl.set(pos.x + fx * (port ? .9 : .7), .9, pos.z + fz * (port ? .9 : .7)); /* (03/12) point visé un peu plus en avant */
     /* la caméra ne passe jamais derrière les façades : si elle sortirait de la place, elle se rapproche et monte */
     /* distance permise calculée en continu (plus de marches d'escalier), puis lissée : la caméra ne fait plus d'à-coups près des bords
        et ne se colle jamais contre une maison */
