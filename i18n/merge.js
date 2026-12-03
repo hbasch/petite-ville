@@ -59,4 +59,25 @@
   Object.keys(PV.UI).forEach(l => { PV.UI[l].langs = Object.assign({}, names); });
   PV.UI_LANGS = ['fr', 'es', 'pt', 'it', 'de', 'pl'];
   PV.STORY_UI = ['fr'];
+  /* (03/12) histoire en polonais : i18n/story-pl.js (chargé à la demande) donne, pour chaque texte français de PV.STORY1,
+     sa version polonaise (clé = empreinte du texte français). On garde l'original dans PV.STORY1_FR et on reconstruit PV.STORY1 :
+     les textes anglais, les {n}, les couleurs et les fonctions ne bougent pas ; un objet { fr: … } reçoit aussi la même valeur sous la clé de la langue. */
+  const STORY_LANG_TABLES = { pl: () => PV.STORY_PL };
+  const fnv = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(36); };
+  function trStory(o, D, lang) {
+    if (typeof o === 'string') { const k = fnv(o); return Object.prototype.hasOwnProperty.call(D, k) ? D[k] : o; }
+    if (Array.isArray(o)) return o.map(x => trStory(x, D, lang));
+    if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach(k => { r[k] = trStory(o[k], D, lang); }); if (typeof o.fr === 'string') r[lang] = r.fr; return r; }
+    return o;
+  }
+  /* renvoie true si l'histoire est maintenant dans la langue demandée (false : table pas encore chargée, on garde le français) */
+  PV.applyStoryLang = function (lang) {
+    if (!PV.STORY1_FR) PV.STORY1_FR = PV.STORY1; if (!PV.STORY1_FR) return false;
+    const tab = STORY_LANG_TABLES[lang], D = tab && tab();
+    if (!D) { PV.STORY1 = PV.STORY1_FR; PV.STORY_LANG = 'fr'; return lang === 'fr'; }
+    PV.STORY1 = trStory(PV.STORY1_FR, D, lang); PV.STORY_LANG = lang; if (PV.STORY_UI && !PV.STORY_UI.includes(lang)) PV.STORY_UI.push(lang); return true;
+  };
+  /* texte français écrit en dur dans story.js : sa version dans la langue de l'histoire (sinon tel quel) */
+  PV.storyTx = s => { const t = PV.STORY_LANG && STORY_LANG_TABLES[PV.STORY_LANG], D = t && t(); if (!D) return s; const k = fnv(s); return Object.prototype.hasOwnProperty.call(D, k) ? D[k] : s; };
+  PV.hasStoryLang = lang => lang === 'fr' || !!(STORY_LANG_TABLES[lang] && STORY_LANG_TABLES[lang]());
 })();
