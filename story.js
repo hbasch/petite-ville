@@ -126,7 +126,7 @@
   let fIv = 0;
   function prologue() {
     const T = town(); if (!T || !T.actor) { setTimeout(prologue, 400); return; }
-    busy = true; T.lock(true); T.suitcase('me');
+    busy = true; T.lock(true); T.suitcase('me'); if (T.placeAtStation) T.placeAtStation(); /* (04/12) on arrive en train */
     caption(S1().cap.arrive, () => {
       busy = false; T.lock(false); objective('fountain');
       const t0 = Date.now(); clearInterval(fIv);

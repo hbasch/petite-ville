@@ -356,3 +356,9 @@ Voir `CHANTIERS.md`. **Prochaine séance : le chantier 3 du brief (tous les pers
   - **Journal des saccades** : chaque image de plus de 45 ms est notée avec le temps du script et ce qui venait d'arriver (nouveau shader, géométries, textures, onglet caché) dans `window.PVSPIKES`. Il est joint au **rapport de bug**, avec la fréquence de l'écran, et affiché avec `?debug`.
   - **La carte graphique du rapport** est maintenant celle que le jeu utilise vraiment (avant, le rapport ouvrait un autre contexte WebGL, qui pouvait tomber sur une autre puce : d'où peut-être la « GTX 980 »).
   - **À faire par l'utilisateur** : rejouer sur le PC, puis envoyer un rapport de bug (Réglages → signaler un bug) ; le journal dira si les à-coups viennent des chargements (shader, modèle) ou d'ailleurs.
+
+## 4/12 (suite 4) : le début de l'histoire à la gare, la valise visible
+
+- **Signalé par l'utilisateur** : « ça commence direct par Rosa devant son truc de fleuriste ». On apparaissait au bout de la rue, face à l'étal de la boutique de souvenirs (Fiona en robe rouge), sans rien qui dise qu'on arrive. **Corrigé** : au début de l'histoire, on est à la **halte**, à côté du panneau STATION, la voie à droite, tourné vers la place ; le train est à quai et repart 5 s plus tard (`placeAtStation`, `trainOff` dans `town.js`, appelé par `prologue()`).
+- **La valise rouge disparaissait** dès que le personnage 3D était chargé (le corps en code était caché avec tout ce qu'il portait) : la valise est maintenant marquée « portée » (`userData.carried`) et reste visible.
+- **Tests** : depuis que l'anglais est une langue d'interface (4/12), un navigateur sans langue tombe en anglais, et l'histoire (en français) ne se lance plus. Les 4 tests forcent maintenant `locale='fr-FR'`. `chapitre1.py` passe.

@@ -1119,7 +1119,7 @@ function goStep(o, P, dt) {
 /* la valise rouge du prologue */
 const suitcase = new THREE.Group();
 mk(rbox(.34, .26, .13, .04, 2), C('#c8352e'), 0, 0, 0, suitcase); mk(rbox(.12, .04, .04, .015, 1), C('#3a2a22'), 0, .15, 0, suitcase);
-suitcase.visible = false; scene.add(suitcase);
+suitcase.visible = false; suitcase.userData.carried = true; scene.add(suitcase); /* (04/12) « porté » : le personnage 3D ne la cache plus */
 function holdSuitcase(who) {
   suitcase.visible = !!who; if (!who) return;
   const g = who === 'me' ? (me && me.g) : (people.find(p => p.id === who) || {}).grp; if (!g) { suitcase.visible = false; return; }
@@ -1547,6 +1547,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
       /* le pivot sert aux mouvements : on bascule autour des pieds, comme une figurine qu'on déplace */
       const pivot = new THREE.Group(); pivot.add(m); o.grp.add(pivot);
       o.c.g.traverse(c => { if (c.isMesh && c !== o.c.P.shadow) { c.visible = false; delete c.userData.preHide; } });
+      if (suitcase.parent === o.c.g) suitcase.traverse(c => { if (c.isMesh) c.visible = true; }); /* (04/12) la valise restait cachée avec le corps en code */
       o.glb = { pivot, rig, acc: 0, px: o.grp.position.x, pz: o.grp.position.z, walk: 0, ph: 0 };
       if (R.shadowMap.autoUpdate === false) R.shadowMap.needsUpdate = true;
     }, undefined, () => { showCode(o.c); /* fichier absent ou illisible : on garde la version en code */ });
@@ -1823,13 +1824,13 @@ colliders.push(...people.filter(p => p.mode !== 'walk').map(p => ({ x: p.grp.pos
 
 tmark('ambiance'); if (perfMode === 'low') applyLag(3);
 /* (30/11) le petit train (à la place de la route du bus) : posé dans la rue déroulée, animé dans la boucle (updTrain) */
-let trainG = null, trainU = 0, trainForce = null;
+let trainG = null, trainU = 0, trainForce = null, trainOff = 0;
 /* (03/12) distance du joueur à la halte, ou au train s'il est plus près : l'ambiance sonore baisse progressivement près de la voie (applyLay, app.js) */
 window.PVTrainDist = () => { try { if (!trainG) return 99; const [x, z] = S2W(trainU, 3.2); let d = Math.hypot(pos.x - x, pos.z - z); if (trainG.visible) d = Math.min(d, Math.hypot(pos.x - trainG.position.x, pos.z - trainG.position.z)); return d; } catch (e) { return 99; } };
 /* un passage toutes les 50 s : arrive en ralentissant, s'arrête 5 s à la halte, repart en accélérant, puis disparaît au loin */
 function updTrain(t) {
   if (!trainG) return;
-  const c = t % 50; let v = null;
+  const c = (((t - trainOff) % 50) + 50) % 50; let v = null;
   if (trainForce != null) { const [x, z] = S2W(trainU, trainForce); trainG.position.set(x, 0, z); trainG.visible = true; return; }
   if (c < 8) { const k = c / 8; v = -48 + 51.2 * (1 - (1 - k) * (1 - k)); } else if (c < 13) v = 3.2; else if (c < 22) { const k = (c - 13) / 9; v = 3.2 + 50 * k * k; }
   if (v === null) { trainG.visible = false; return; }
@@ -2991,10 +2992,17 @@ loop();
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
 if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], cols: () => colliders.filter(c => !(c.o && !c.o.grp.visible)).map(c => [+c.x.toFixed(2), +c.z.toFixed(2), +c.r.toFixed(2), c.npc ? 1 : 0]), net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+/* (04/12) le début de l'histoire : on descend du train à la halte (le train est à quai, il repart 5 s plus tard), tourné vers la place,
+   au lieu d'apparaître au bout de la rue devant une boutique */
+function placeAtStation() {
+  if (RONDE || !trainG) return false;
+  const [x, z] = S2W(trainU + 3.95, 1.2), a = Math.atan2(-x, -z); /* à côté du panneau STATION, la voie à droite */ pos.set(x, 1.45, z); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camInit = false; if (me) me.yaw = a;
+  trainOff = clockT.elapsedTime - 8; return true; /* à quai encore 5 s, puis il repart pendant que tu lis */
+}
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
+  setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
