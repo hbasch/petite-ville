@@ -1024,7 +1024,9 @@ if (COUNTRY === 'gb') {
   }
   /* Fiat 126p « Maluch » garé au bord de la place */
   {
-    const ca = G - .25, [x, z] = polar(ca, 9.95), car = at('car', x, z, ca + Math.PI / 2), body = C('#8fc4dc', { roughness: .4 }), chrome = C('#d8dce0', { metalness: .6, roughness: .3 });
+    /* (04/12) elle était posée à l'angle de l'entrée : une fois la rue déroulée, elle partait à 33 m, hors de la zone où l'on marche (quête de Sam introuvable).
+       Maintenant garée le nez dans la ruelle entre le café de Rosie et les souvenirs (u ≈ −15,5 m) */
+    const ca = G + Math.PI - 1.37, [x, z] = polar(ca, 9.25), car = at('car', x, z, ca), body = C('#8fc4dc', { roughness: .4 }), chrome = C('#d8dce0', { metalness: .6, roughness: .3 });
     mk(lump(rbox(1.25, .5, 2.15, .22, 3), .006), body, 0, .48, 0, car); mk(rbox(1.08, .44, 1.1, .18, 3), body, 0, .92, -.08, car);
     mk(rbox(1.12, .34, 1.0, .12, 2), darkGlass, 0, .93, -.08, car);
     [[-1, .7], [1, .7], [-1, -.7], [1, -.7]].forEach(([sx, sz]) => { const w = mk(G_('wheel', () => cyl(.2, .2, .14, 14)), C('#1a1a22'), sx * .58, .2, sz, car); w.rotation.z = Math.PI / 2; mk(G_('hub', () => cyl(.08, .08, .16, 10)), chrome, sx * .6, .2, sz, car).rotation.z = Math.PI / 2; });
