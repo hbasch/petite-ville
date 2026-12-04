@@ -7,7 +7,7 @@ const CITY = { en: 'Edinburgh', pl: 'Wrocław' }, LOC = { en: 'w Edynburgu', pl:
 const fill = (s, L) => String(s).replace(/\{c\}/g, CITY[L]).replace(/\{cl\}/g, LOC[L]);
 const out = { en: [], pl: [] };
 function add(L, who, t) { if (!t) return; t = fill(t, L); if (!out[L].some(x => x.who === who && x.t === t)) out[L].push({ who, t }); }
-function walk(L, who, dlg, player) {
+function walk(L, who, dlg, player) { if (!dlg) return;
   Object.values(dlg.nodes || {}).forEach(n => n && add(L, who, n[0]));
   Object.values(dlg.opts || {}).forEach(arr => arr.forEach(o => { if (o.reply) add(L, who, o.reply[0]); if (player) add(L, 'you', o.t); }));
 }
@@ -30,5 +30,5 @@ for (const L of ['en', 'pl']) out[L].forEach(x => { const k = L + ':' + x.who; s
 console.log(sum);
 const tot = L => out[L].reduce((a, x) => a + x.t.length, 0);
 console.log('total en', tot('en'), 'pl', tot('pl'));
-fs.writeFileSync('/home/claude/voices/lines.json', JSON.stringify(out, null, 1));
+fs.writeFileSync('lines.json', JSON.stringify(out, null, 1));
 console.log('NPCS', NPC.map(id => id + ' ' + PV.NPCS[id].name + ' ' + PV.NPCS[id].role.fr));
