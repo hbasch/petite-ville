@@ -1,10 +1,23 @@
-# Chatterville : fiche de reprise (à jour au 4 décembre 2026, 14 h)
+# Chatterville : fiche de reprise (à jour au 4 décembre 2026, 16 h)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 4/12, 15 h 20 → 16 h : krasnale retirés du jour 1, Wrocław a son propre visage, premières optimisations — **à valider dans le jeu**
+
+- **Krasnale (décision de l'utilisateur : « supprimés du jour 1 »)** : à la fontaine, Maya enchaîne directement sur « Chcesz jeść? » puis la boulangerie (`rynek()` → `hungry()` dans `jour1-pl.js`). Les mots « krasnal » et « jeden, dwa, trzy » sortent de « Your first words » (12 mots). Les statuettes restent dans Wrocław comme **collection libre** (comme avant hors histoire). Une ancienne sauvegarde à l'étape `dwarfs` reprend sur `hungry`. Test `jour1_pl.py` à jour, passe en entier. Commit `f0f67e9`.
+- **Wrocław, une ville à part** (demande : « une ville spéciale Wrocław avec un design spécifique »), seulement `pays=pl`, Édimbourg inchangé (vérifié par rendu) :
+  - **palette propre** même en version village (`PL_AC`) : kamienice saumon, menthe, moutarde, bleu ciel, rose ; toits de tuiles rouges ; accent rouge de la ville. Avant, la palette crème d'Édimbourg s'appliquait aussi à Wrocław ;
+  - **Rynek pavé, pas de pelouse** : dalles de granit dessinées (`slabT`), couronne de pavés autour de la fontaine ;
+  - **fontaine au krasnal** à la place de la théière anglaise : bassin octogonal de grès à arcs gothiques, colonne, grand krasnal de bronze assis qui verse l'eau de sa cruche (même filet et éclaboussures) ;
+  - **ratusz** : horloge astronomique bleu nuit et or au milieu du pignon à redents, deux baies en ogive ;
+  - **lanternes à gaz** vert sombre (Wrocław a encore ses becs de gaz allumés à la main).
+  - Vues sans écran : `outils/tests/vue_large.py <étiquette> [pl|gb]`. Commit `b116d81`.
+- **Optimisation** : ambiances (`ambiance`, `marche`, `fontaine`) en mono 64 kbit/s : téléchargement 1,3 Mo → 0,64 Mo et mémoire décodée divisée par deux sur iPhone (~30 Mo → ~15 Mo) ; pavés du Rynek limités à 6 m (−65 000 triangles). Mesure sur iPhone simulé (`outils/tests/perf_scene.py`) : ~400 000 triangles dans la scène, ~250 appels de dessin. Ce qui pèse encore : les objets fixes fusionnés (~150 000 triangles : petites sphères de décoration de Noël x444, fenêtres, gables), les arbres (27 000), les habitants (12 à 19 000 chacun). Commit `03e6cc3`.
+- **À valider par l'utilisateur** : jouer `?pays=pl` sur iPhone (jour 1 sans krasnale, la ville de Wrocław) ; dire si le style de Wrocław va dans le bon sens. Pistes suivantes pour Wrocław : un tram bleu et blanc qui passe, façades plus étroites et ornées, la carte peinte de Wrocław (aujourd'hui celle d'Édimbourg). Pistes d'optimisation : simplifier les décorations de Noël et les fenêtres sur téléphone, arbres en moins de facettes.
 
 ## 4/12, 13 h → 14 h : plus de mode libre, jour 1 polonais, voix polonaises — **à valider dans le jeu**
 
