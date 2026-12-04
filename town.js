@@ -2048,6 +2048,8 @@ const KF = [
   [21, '#0e1438', '#26305e', '#10142e', '#9fb2ff', .3, '#3a4680', '#1a1630', .38, '#1d2654', 1, .9],
   [24, '#0b1033', '#1f2a5a', '#0e1228', '#9fb2ff', .28, '#3a4680', '#1a1630', .38, '#1a2350', 1, 1]
 ];
+/* (04/12) lumière différente pour la Pologne : plus saturée/contrastée (lumière d'Europe centrale) que la douceur écossaise par défaut */
+if (COUNTRY === 'pl') KF.forEach(row => row.forEach((v, i) => { if (typeof v !== 'string') return; const c = new THREE.Color(v), h = {}; c.getHSL(h); c.setHSL(h.h, Math.min(1, h.s * 1.18), h.l); row[i] = '#' + c.getHexString(); }));
 const cA = new THREE.Color(), cB = new THREE.Color();
 const lerpC = (target, a, b, t) => { cA.set(a); cB.set(b); target.copy(cA.lerp(cB, t)); return target; };
 let lightsOn = 0, hourNow = 12;

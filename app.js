@@ -20,8 +20,8 @@ const icon = (id) => { const s = document.createElementNS('http://www.w3.org/200
 document.body.classList.add('tab-town');
 /* (29/11) langue de l'interface : celle du navigateur si on la propose (français, espagnol, portugais, italien, allemand, polonais), sinon le français */
 const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
-let ui = store.get('pv_ui') || ((PV.UI_LANGS || ['fr', 'pl']).includes(NAV_UI) ? NAV_UI : 'fr');
-if (!PV.UI[ui]) ui = 'fr';
+let ui = store.get('pv_ui') || ((PV.UI_LANGS || ['fr', 'pl']).includes(NAV_UI) ? NAV_UI : 'en');
+if (!PV.UI[ui]) ui = 'en';
 let T = 'en', U = PV.UI[ui], S, D, user = null, P = null, L = null, started = false, tab = 'town', place = 'town', town = null, bakeryBuilt = false;
 const TOWN = new Set(PV.TOWN_IDS || []);
 const tasks = { talk: false, order: false, pay: false };

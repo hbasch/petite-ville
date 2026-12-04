@@ -77,7 +77,7 @@
   Object.keys(RST).forEach(l => { if (PV.UI[l]) Object.assign(PV.UI[l], RST[l]); });
   ['es', 'pt', 'it', 'de', 'en'].forEach(l => { if (PV.UI[l]) PV.UI[l] = Object.assign({}, PV.UI.fr, PV.UI.en || {}, PV.UI[l]); });
   Object.keys(PV.UI).forEach(l => { PV.UI[l].langs = Object.assign({}, names); });
-  PV.UI_LANGS = ['fr', 'es', 'pt', 'it', 'de', 'pl'];
+  PV.UI_LANGS = ['en', 'fr', 'es', 'pt', 'it', 'de', 'pl'];
   PV.STORY_UI = ['fr'];
   /* (03/12) histoire en polonais : i18n/story-pl.js (chargé à la demande) donne, pour chaque texte français de PV.STORY1,
      sa version polonaise (clé = empreinte du texte français). On garde l'original dans PV.STORY1_FR et on reconstruit PV.STORY1 :
