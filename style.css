@@ -724,3 +724,11 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 .plw{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:14px;border:2px solid #e8dcc8;background:#fffaf2;font:inherit;cursor:pointer}
 .plw i{font-style:normal;font-size:26px}.plw b{font-size:16px;color:#4a3626}.plw small{font-size:12px;color:#8a7560}
 .plw:active{transform:scale(.96);background:#fff1d8}
+/* (04/12) jour 2 polonais : la carte postale de la grand-mère, dessinée en HTML */
+.plCard{max-width:440px;text-align:center}
+.plCard .pcIntro{margin:0 0 12px}
+.pc{display:flex;gap:10px;padding:12px;margin:0 auto 14px;background:#f6ecd4;border:1px solid #d9c59c;border-radius:6px;box-shadow:0 6px 18px rgba(60,40,20,.25);transform:rotate(-2deg);text-align:left;filter:sepia(.25)}
+.pcPic{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#bcd3dc,#e9d9b6 62%,#c9a77c);border-radius:3px;min-height:120px;color:#5a4128}
+.pcPic i{font-style:normal;font-size:44px}.pcPic span{font-size:12px;letter-spacing:.06em;margin-top:4px}
+.pcTxt{flex:1;display:flex;flex-direction:column;gap:6px;border-left:1px dashed #b9a27a;padding-left:10px;color:#3d4a7a;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive}
+.pcTxt em{font-style:normal;font-size:15px;line-height:1.35}.pcTxt b{font-size:14px;margin-top:auto}.pcTxt small{font-size:28px;text-align:right}

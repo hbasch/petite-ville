@@ -20,7 +20,7 @@
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
   var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
   document.documentElement.dataset.font = k; })();</script>
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -346,7 +346,7 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="scene.js?v=36"></script>
 <script src="town.js?v=106"></script>
 <script src="story.js?v=23"></script>
-<script src="jour1-pl.js?v=1"></script>
+<script src="jour1-pl.js?v=2"></script>
 <script src="app.js?v=82"></script>
 </body>
 </html>
