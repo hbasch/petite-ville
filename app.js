@@ -20,8 +20,12 @@ const icon = (id) => { const s = document.createElementNS('http://www.w3.org/200
 document.body.classList.add('tab-town');
 /* (29/11) langue de l'interface : celle du navigateur si on la propose (français, espagnol, portugais, italien, allemand, polonais), sinon le français */
 const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
-let ui = store.get('pv_ui') || ((PV.UI_LANGS || ['fr', 'pl']).includes(NAV_UI) ? NAV_UI : 'en');
-if (!PV.UI[ui]) ui = 'en';
+/* (04/12) l'anglais reste au choix dans la liste, mais n'est plus pris tout seul : on apprend l'anglais, et l'histoire n'existe
+   qu'en français (et polonais) ; un navigateur anglais tombait sur la « pratique libre » qui commence par Rosa */
+const UI_AUTO = l => l !== 'en' && (PV.UI_LANGS || ['fr', 'pl']).includes(l);
+const UI_PICKED = !!store.get('pv_ui_pick');
+let ui = store.get('pv_ui'); if (!ui || (ui === 'en' && !UI_PICKED)) ui = UI_AUTO(NAV_UI) ? NAV_UI : 'fr';
+if (!PV.UI[ui]) ui = 'fr';
 let T = 'en', U = PV.UI[ui], S, D, user = null, P = null, L = null, started = false, tab = 'town', place = 'town', town = null, bakeryBuilt = false;
 const TOWN = new Set(PV.TOWN_IDS || []);
 const tasks = { talk: false, order: false, pay: false };
@@ -724,7 +728,7 @@ function renderOnb() {
   });
 }
 /* (29/11) six langues d'interface : une liste déroulante (les boutons ne tenaient plus) */
-if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); renderOnb(); };
+if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); store.set('pv_ui_pick', '1'); renderOnb(); };
 document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; renderOnb(); });
 $('onbGo').onclick = () => { P = normalizeP({ ui, t: onbT }); save(true); start(); };
 $('onbLogin').onclick = () => openAuth('login');
@@ -795,6 +799,7 @@ async function boot() {
 
 /* ---------- démarrage ---------- */
 function start() {
+  if (P.ui === 'en' && !UI_PICKED) P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
   touchDay(); applyUI(); save();
