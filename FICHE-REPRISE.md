@@ -9,6 +9,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 4/12, 17 h : la Maluch de Sam était introuvable
 
 - Retour de l'utilisateur : « je vois pas la voiture dont il parle ». La quête libre de Sam (`data.js`, id `car` : « Mój stary maluch stoi przy rynku ») visait une Fiat 126p posée à l'angle de l'entrée : une fois la rue déroulée, elle partait à 33 m du centre, hors de la zone où l'on marche. Elle est maintenant garée le nez dans la ruelle entre le café de Rosie et les souvenirs (Pamiątki), à gauche de la rue. Vérifié par rendu.
+- Même bug pour un krasnal de la collection (celui du bout de la rue, à 26 m) : ramené dans la rue à droite, devant le fleuriste. Le krasnal du bord de fontaine monte sur la margelle du nouveau bassin. Vérification : plus aucun objet à attraper hors de la zone de jeu (seuls les arbres, nuages et le voleur caché le sont, exprès).
 - Autre retour : « plus de mission après le boulanger ». C'est la fin prévue du jour 1 (nuit, « Your first words », puis « le jour 2 arrive bientôt »). Le jour 2 reste à écrire et à valider avant toute voix.
 
 ## 4/12, 15 h 20 → 16 h : krasnale retirés du jour 1, Wrocław a son propre visage, premières optimisations — **à valider dans le jeu**

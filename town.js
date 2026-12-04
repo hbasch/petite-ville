@@ -1033,7 +1033,8 @@ if (COUNTRY === 'gb') {
     [-1, 1].forEach(sz => mk(G_('bump', () => rbox(1.2, .07, .06, .03, 1)), chrome, 0, .32, sz * 1.08, car)); [-1, 1].forEach(sx => mk(G_('head', () => sph(.07, 8)), C('#fff8e0', { emissive: '#fff4c8', emissiveIntensity: .2 }), sx * .4, .58, 1.08, car));
     colliders.push({ x, z, r: 1.0 }); sblob(x, z, 1.3, .8, ca + Math.PI / 2);
   }
-  collectibles.push(['dwarf', ...polar(G + .3, 1.86), .72, G + .3], ['dwarf', ...polar(3.31 + .04, 9.1), 0, 3.31 + Math.PI], ['dwarf', ...polar(G + Math.PI + .2, 9.2), 0, G], ['dwarf', ...polar(a0 + span + .09, 9.3), 0, a0 + span + Math.PI]);
+  /* (04/12) le krasnal du bord de fontaine monte sur la margelle du bassin octogonal (plus haute que la théière) ; celui du bout de la rue (a0 + span + .09) partait à 26 m, hors de la zone de jeu : ramené à u ≈ 18,5 m */
+  collectibles.push(['dwarf', ...polar(G + .3, RYNEK ? 2.05 : 1.86), RYNEK ? 1.0 : .72, G + .3], ['dwarf', ...polar(3.31 + .04, 9.1), 0, 3.31 + Math.PI], ['dwarf', ...polar(G + Math.PI + .2, 9.2), 0, G], ['dwarf', ...polar(a0 + span - .58, 8.8), 0, a0 + span - .67 + Math.PI]);
 }
 /* figurines à collectionner : licornes (l'animal national écossais) ou krasnale en bronze (Wrocław) */
 collectibles.forEach(([id, x, z, y, ry], n) => {
