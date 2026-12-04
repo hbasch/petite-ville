@@ -764,7 +764,7 @@ if (!RYNEK) { const potM = C('#a6d8c6', { roughness: .38 }), dotM = C('#fffaf1',
 /* (04/12) Wrocław : bassin octogonal de grès (comme les puits gothiques du Rynek), colonne, et un grand krasnal de bronze
    assis en haut, qui verse l'eau de sa cruche dans le bassin. Même eau, même filet et mêmes éclaboussures que la théière. */
 if (RYNEK) {
-  const sand = C('#d2c3a2', { roughness: .7 }), sandD = C('#b9a982', { roughness: .7 }), br = C('#8a6a3a', { metalness: .55, roughness: .38 }), brD = C('#6e5230', { metalness: .55, roughness: .42 });
+  const sand = C('#d2c3a2', { roughness: .7 }), sandD = C('#b9a982', { roughness: .7 }), br = C('#8a6a3a', { metalness: .55, roughness: .38 }), brD = C('#6e5230', { metalness: .55, roughness: .38 }) /* même finition que br : fusionnés en un seul objet */;
   const prof = [[2.4, 0], [2.4, .78], [2.5, .84], [2.5, .96], [2.3, 1.0], [1.86, 1.0], [1.8, .94], [1.8, .6]].map(([x, y]) => new THREE.Vector2(x, y));
   const bs = mk(new THREE.LatheGeometry(prof, 8), sand, 0, 0, 0, fountain); bs.receiveShadow = true;
   mk(cyl(1.9, 1.9, .1, 8), sandD, 0, .55, 0, fountain);
@@ -2080,7 +2080,7 @@ PVClay.bake(scene);
    Les objets ne se touchent plus : on garde seulement leur boîte, pour l'étiquette du mot. ?nobigbake pour comparer. */
 (function bigBake() {
   if (/[?&]nobigbake\b/.test(location.search)) return;
-  const ids = new Set(B.filter((b, i) => !OPEN(i)).map(b => b.id).concat(['stall', 'streetlamp', 'phonebox', 'castle']));
+  const ids = new Set(B.filter((b, i) => !OPEN(i)).map(b => b.id).concat(['stall', 'streetlamp', 'phonebox', 'castle', 'bench', 'pillory']) /* (04/12) bancs et pilori : immobiles, ~8 appels de dessin de moins */);
   const root = new THREE.Group(); scene.add(root); scene.updateMatrixWorld(true);
   hits.forEach(o => {
     if (!ids.has(o.userData.id)) return;

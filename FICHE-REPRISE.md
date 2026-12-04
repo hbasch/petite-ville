@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 4/12, 17 h 15 → 18 h : jour 2 proposé (à valider), performances mesurées pour de vrai
+
+- **Jour 2 polonais « Czerwona walizka »** : script complet dans **`HISTOIRE-POLONAIS-JOUR2.md`**, **à valider par l'utilisateur, aucune voix générée**. Le train revient sans la valise ; Okafor (contrôleur) l'a déposée aux objets trouvés du ratusz ; Rosa au guichet ; quatre valises dont deux grandes rouges : on choisit par la description (duża/mała, czerwona/niebieska) puis par les numéros entendus (trzy, jeden, dwa) comparés au billet ; dans la valise, la carte postale d'une grand-mère avec une adresse à Wrocław (fil des jours suivants) ; soir au bar mleczny (« Smacznego! »). 12 nouveaux mots, ~26 répliques, deux voix polonaises de plus à choisir (Okafor, Rosa). Questions ouvertes listées en bas du fichier.
+- **Performances, mesure réelle** (`outils/tests/perf_scene.py`, iPhone simulé, modèles Meshy chargés) : **~130 appels de dessin par image**, pas 250. Les mesures précédentes comptaient par erreur les personnages en code (46 à 69 morceaux chacun) : le navigateur de test met la page en pause et les modèles Meshy ne se chargeaient pas ; l'outil réveille maintenant la page pendant l'attente. Ce n'est pas un bug du jeu.
+- Fait : bancs et pilori fusionnés avec le décor fixe (bancs 9 → 3 appels), les deux bronzes du krasnal de la fontaine fusionnés. Téléchargement au démarrage mesuré : 2,75 Mo (dont les modèles Meshy ~1,3 Mo, chargés après l'affichage).
+- **Prochaine étape perf** : le coût n'est plus le nombre d'objets mais probablement le coût par pixel (shader pâte à modeler, résolution) ; à mesurer sur le vrai iPhone : ouvrir `?debug&pays=pl` et lire les images/s du panneau.
+
 ## 4/12, 17 h : la Maluch de Sam était introuvable
 
 - Retour de l'utilisateur : « je vois pas la voiture dont il parle ». La quête libre de Sam (`data.js`, id `car` : « Mój stary maluch stoi przy rynku ») visait une Fiat 126p posée à l'angle de l'entrée : une fois la rue déroulée, elle partait à 33 m du centre, hors de la zone où l'on marche. Elle est maintenant garée le nez dans la ruelle entre le café de Rosie et les souvenirs (Pamiątki), à gauche de la rue. Vérifié par rendu.
