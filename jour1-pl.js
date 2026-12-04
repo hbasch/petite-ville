@@ -164,7 +164,7 @@
   }
   function toBakery() {
     const T = town(); busy = false; T.lock(false); step('bakery'); objective(OBJ.bakery());
-    try { const sp = T.spot && T.spot('bakery', 7.4); if (sp) T.goTo('maya', [sp], 1.5, null); } catch (e) { /* */ }
+    try { const sp = T.spot && T.spot('bakeryShop', 7.4) /* (04/12) 'bakery' n'existait pas : Maya partait vers le ratusz */; if (sp) T.goTo('maya', [sp], 1.5, null); } catch (e) { /* */ }
   }
   /* ---------- scènes 3 et 4 : chez Tom, puis un lit ---------- */
   function tom() {
@@ -213,6 +213,7 @@
   function day2() {
     const T = town(); if (!T || !T.actor) { setTimeout(day2, 400); return; }
     busy = true; T.lock(true); step('d2_morning'); if (T.suitcase) T.suitcase(null); if (T.placeAtBakery) T.placeAtBakery(); if (T.setHour) T.setHour(8.2);
+    T.actor('tom', { show: true, home: 1 }); /* (04/12) Tom était invisible : la caméra cadrait un pot de fleurs */
     K.caption(tx('☀️ The next morning. Your suitcase is big and red 🧳🟥, and the train is coming back today!', '☀️ Le lendemain matin. Ta valise est grande et rouge 🧳🟥, et le train revient aujourd’hui !'), () => talk('tom', 'tom2', mayaDoor));
   }
   function mayaDoor() {
@@ -223,6 +224,7 @@
   }
   function toStation() {
     const T = town(); step('d2_station');
+    T.actor('tom', { show: false });
     K.caption('🚆 …', () => { if (T.setHour) T.setHour(9.5); if (T.placeAtStation) T.placeAtStation(); T.actor('maya', { free: 1 }); const p = T.mePos(); T.actor('maya', { at: [p.x * .9, p.z * .9] }); station2(); });
   }
   /* scène 2 : la gare, pas de valise ; Okafor le contrôleur */
@@ -241,7 +243,7 @@
   }
   /* scène 3 : le guichet devant le ratusz, sous l'horloge ; quatre valises */
   function counter() {
-    const T = town(); busy = true; T.lock(true); step('d2_counter');
+    const T = town(); busy = true; T.lock(true); step('d2_counter'); T.actor('okafor', { show: false }); /* (04/12) il restait planté à la gare */
     K.caption(tx('🏛️ Lost and found. Four suitcases: 💼🟦 🧳🟦 🧳🟥 🧳🟥', '🏛️ Les objets trouvés. Quatre valises : 💼🟦 🧳🟦 🧳🟥 🧳🟥'), () => {
       T.actor('rosa', { show: true }); const p = T.mePos(); T.actor('rosa', { at: [p.x * .8, p.z * .8] });
       const go = () => { if (!T.approach('rosa', () => talk('rosa', 'rosa1', postcard), true)) setTimeout(go, 300); };
@@ -250,6 +252,7 @@
   /* scène 4 : la carte postale de la grand-mère (dessinée en HTML, pas d'image) */
   function postcard() {
     const T = town(); if (T.suitcase) T.suitcase('me'); T.actor('rosa', { free: 1 }); step('d2_card');
+    try { const fl = T.spot('florist', 8.4); T.goTo('rosa', [fl], 1.2, null); } catch (e) { /* */ } /* (04/12) Rosa rentre à sa boutique : Maya se superposait à elle */
     K.ui(); const c = $('stCard'); c.innerHTML = '';
     const box = document.createElement('div'); box.className = 'stBox plCard';
     box.innerHTML = '<p class="pcIntro"></p><div class="pc"><div class="pcPic"><i>🏛️</i><span>Wrocław · Rynek</span></div><div class="pcTxt"><em>Kochanie,<br>czekam na ciebie.<br>Babcia</em><b>ul. Kuźnicza 7</b><small>👵</small></div></div>';
@@ -267,6 +270,7 @@
   function evening() {
     const T = town(); busy = false; T.lock(false); T.actor('maya', { free: 1 }); if (T.suitcase) T.suitcase(null); step('d2_milk');
     if (T.setHour) T.setHour(18.6); objective(OBJ.milk());
+    try { T.actor('tom', { show: true, at: T.spot('milkbar', 9.1) }); } catch (e) { /* */ } /* (04/12) Tom t'attend devant le bar mleczny (il était invisible) */
     try { const sp = T.spot('milkbar', 7.4); T.goTo('maya', [sp], 1.5, null); } catch (e) { /* */ }
     reach('milkbar', 3.2, () => { busy = true; T.lock(true); step('d2_pierogi'); setTimeout(() => talk('tom', 'tom3', () => {
       line('maya', 'Smacznego!', 'Enjoy your meal!', 'Bon appétit !'); nightPl.next = () => words(WORDS2, tx('Your new words', 'Tes nouveaux mots'), finish2); setTimeout(nightPl, 1800); }), 600); },
@@ -274,7 +278,7 @@
   }
   function finish2() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); }
-    set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
+    if (T && T.actor) T.actor('tom', { show: false }); set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
     K.caption(tx('👵 Tomorrow, your grandmother’s address… (day 3 is coming soon). Meanwhile, walk around Wrocław and talk to people!', '👵 Demain, l’adresse de ta grand-mère… (le jour 3 arrive bientôt). En attendant, promène-toi dans Wrocław et parle aux habitants !'));
   }
 
@@ -288,7 +292,8 @@
     if (k === 'done' || k === 'd2_morning') { day2(); return; }
     if (k === 'd2_station') { T.actor('maya', { show: true }); toStation(); return; }
     if (k === 'd2_town' || k === 'd2_counter') { T.actor('maya', { show: true }); toTownhall(); return; }
-    if (k === 'd2_card' || k === 'd2_milk' || k === 'd2_pierogi') { T.actor('maya', { show: true }); evening(); return; }
+    if (k === 'd2_card') { T.actor('maya', { show: true }); postcard(); return; } /* (04/12) avant : on sautait la carte postale de Babcia */
+    if (k === 'd2_milk' || k === 'd2_pierogi') { T.actor('maya', { show: true }); evening(); return; }
     station();
   }
 

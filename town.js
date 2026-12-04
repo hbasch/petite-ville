@@ -626,7 +626,9 @@ if (COUNTRY === 'gb') {
   /* Rynek : kamienice colorées, hauts pignons (à redents ou baroques), encadrements blancs à frontons */
   const PF = ['#6a4a3e', '#3f5a4a', '#5a4a6a', '#8a6a3a', '#3a4a5a', '#6a4a3e', '#3f5a4a', '#5a4a6a', '#7a2a2e'];
   B.forEach((sp, i) => { sp.h += 1.0; if (!sp.hall) { sp.flat = false; sp.gable = i % 2 ? 'curve' : 'step'; } sp.shutters = null; sp.pedi = true; sp.front = PF[i]; });
-  Object.assign(B[8], { id: 'milkbar', shop: 'pierogi', awning: '#f4e6c8', front: '#7a2a2e', flowers: false });
+  /* (04/12) le bar mleczny prend la place de la poste : B[8], au bout de la rue, n'est jamais construit (côté caméra laissé ouvert),
+     et le soir du jour 2 y donne rendez-vous ; la boîte aux lettres reste dans la rue */
+  Object.assign(B[6], { id: 'milkbar', shop: 'pierogi', awning: '#f4e6c8', front: '#7a2a2e', flowers: false });
   B[4].color = '#e8d3a4';
 }
 /* bâtiments plus bas, comme dans un jeu de village : les deux du bout (côté caméra) n'ont qu'un étage, pour ne pas boucher la vue */
@@ -884,7 +886,7 @@ function parasol(t, col) {
 /* boîte aux lettres, tables du café, seaux du fleuriste */
 B.forEach((sp, i) => {
   const ang = a0 + span * i / (B.length - 1);
-  if (sp.id === 'post') {
+  if (sp.id === 'post' || sp.id === 'milkbar') { /* (04/12) Wrocław : la boîte aux lettres reste devant l'ancienne poste */
     const a = ang - .2, pb = item('postbox'), pc = C(CITY.postbox); pb.position.set(Math.sin(a) * 9.3, 0, Math.cos(a) * 9.3); pb.rotation.y = a + Math.PI;
     if (COUNTRY === 'gb') { mk(cyl(.27, .29, 1.15, 18), pc, 0, .62, 0, pb); mk(cyl(.31, .31, .08, 18), pc, 0, 1.22, 0, pb); mk(sph(.29, 16), pc, 0, 1.26, 0, pb).scale.set(1, .45, 1); mk(cyl(.31, .33, .1, 18), C('#1a1a22'), 0, .05, 0, pb); mk(rbox(.26, .05, .06, .02, 1), C('#1a1a22'), 0, .98, .27, pb); mk(rbox(.18, .14, .03, .02, 1), C('#fff4e2'), 0, .72, .28, pb); }
     else { mk(rbox(.55, 1.1, .45, .2, 4), pc, 0, .55, 0, pb); mk(sph(.29, 14), pc, 0, 1.1, 0, pb).scale.set(1, .5, .8); mk(rbox(.32, .06, .06, .02, 1), C('#2a2233'), 0, .85, .24, pb); }
@@ -1157,7 +1159,7 @@ const STORY_ACTORS = {
   okafor: [{ skin: SK[3], hair: '#1a1a22', style: 'short', shirt: '#ffffff', apron: '#e8f2ee', pants: '#3a4a5a', shoes: '#2a2a30' }, angOf('pharmacy') - .05, 8.4],
   pemberton: [{ skin: SK[0], hair: '#9a9a9a', style: 'flatcap', hat: '#3a3a44', mustache: true, shirt: '#5a5a6a', outfit: 'cardigan', pants: '#3a3a44', shoes: '#1a1a20' }, angOf('cafe') + .1, 8.4],
   /* (29/11) les commerçants devant leur porte, en attendant les intérieurs : Mrs Brodie (la poste) et Fiona (les souvenirs) */
-  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf('post') + .06, 8.5],
+  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf(COUNTRY === 'pl' ? 'milkbar' : 'post') + .06, 8.5] /* (04/12) à Wrocław, la poste est devenue le bar mleczny */,
   fiona: [{ skin: SK[0], hair: '#e0b25a', style: 'short', lashes: true, shirt: '#b8322f', outfit: 'dress', pants: '#2a3a2a', shoes: '#3a2a22' }, angOf('bookshop') + .06, 8.5]
 };
 /* (30/11) un étal devant la boutique de souvenirs : les vrais objets en vente, posés sur une table sous un petit auvent ;
@@ -3079,7 +3081,7 @@ return {
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
   suitcase: holdSuitcase, lock: on => { if (booth) return; locked = !!on; if (on) { target = null; joyEnd(); } },
   booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), posters: o => posters(o), /* (01/12) la cabine, l'affiche orange */
-  mePos: () => ({ x: pos.x, z: pos.z }), finds: id => hits.filter(h => h.userData.collect && h.userData.id === id).map(h => ({ cid: h.userData.collect, x: h.position.x, z: h.position.z })), /* (04/12) les figurines à trouver */ spot: (id, r) => spotAt(angOf(id), r || 8.6), exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
+  mePos: () => ({ x: pos.x, z: pos.z }), finds: id => hits.filter(h => h.userData.collect && h.userData.id === id).map(h => ({ cid: h.userData.collect, x: h.position.x, z: h.position.z })), /* (04/12) les figurines à trouver */ spot: (id, r) => { const p = spotAt(angOf(id), r || 8.6); if (RONDE) return p; const t = toStreet(p[0], p[1]); return [t.x, t.z]; }, /* (04/12) rue déroulée : le point devant la vraie façade (avant : sur le cercle d'origine, loin des boutiques du bout de la rue) */ exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
   cheer: id => { const o = people.find(p => p.id === id); if (o) o.happy = 1.5; },
   /* devant la porte de la boulangerie (moins de 2,6 m) : l'interface montre un gros bouton « Entrer » */
   nearDoor: () => { if (!doorW) { const o = hits.find(h => h.userData && h.userData.id === 'bakeryShop' && h.userData.tagAt); if (!o) return false; o.updateMatrixWorld(); doorW = o.userData.tagAt.clone().applyMatrix4(o.matrixWorld); }
