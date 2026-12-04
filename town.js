@@ -233,6 +233,8 @@ if (DA_AC) base.visible = false; /* place de village : l'herbe continue jusqu'au
   const cm = C('#ffffff', { roughness: .62 });
   const pts = [];
   for (let r = 2.12; r < 9.55; r += .29) { const n = Math.round(TAU * r / .33), off = rnd(0, TAU); for (let k = 0; k < n; k++) { const a = off + (k + rnd(-.08, .08)) / n * TAU, rr = r + rnd(-.02, .02); pts.push([Math.sin(a) * rr, Math.cos(a) * rr, a]); } }
+  /* (04/12) Rynek : les pavés seulement en couronne autour de la fontaine (au-delà, les dalles de granit du sol) : ~65 000 triangles de moins */
+  if (RYNEK) { const keep = pts.filter(([x, z]) => Math.hypot(x, z) < 6.0); pts.length = 0; keep.forEach(p => pts.push(p)); }
   if (DA_AC && !RYNEK) { const keep = pts.filter(([x, z]) => { const r = Math.hypot(x, z), d = Math.atan2(x, z) - G; return r < 3.7 || (Math.cos(d) > 0 && Math.abs(Math.sin(d) * r) < 1.05); }); pts.length = 0; keep.forEach(p => pts.push(p)); }
   const im = new THREE.InstancedMesh(cg, cm, pts.length), o = new THREE.Object3D(), col = new THREE.Color();
   pts.forEach(([x, z, a], i) => { o.position.set(x, .012, z); o.rotation.set(rnd(-.04, .04), a + rnd(-.1, .1), rnd(-.04, .04)); o.scale.set(rnd(.145, .162), rnd(.034, .05), rnd(.118, .132)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); col.set(shade(PAL.ground, RYNEK ? rnd(-.2, -.04) : rnd(-.13, .05))); col.offsetHSL(rnd(-.02, .02), rnd(-.05, .05), 0); im.setColorAt(i, col); });
