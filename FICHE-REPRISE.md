@@ -1,10 +1,22 @@
-# Chatterville : fiche de reprise (à jour au 4 décembre 2026, après-midi)
+# Chatterville : fiche de reprise (à jour au 4 décembre 2026, 14 h)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 4/12, 13 h → 14 h : plus de mode libre, jour 1 polonais, voix polonaises — **à valider dans le jeu**
+
+Demande (l'utilisateur absent) : « enlève la version libre et force l'histoire, vérifie les bugs de textes, génère quelques voix polonaises, Wrocław pour Wrocław pas Édimbourg » ; puis : « les gens qui apprennent le polonais parlent anglais, pas français ».
+- **Plus de « Jouer sans histoire »** : la carte de départ n'a plus que « Je débute » et « petit test ». Un ancien joueur en mode libre (`story.off`) revoit la carte de départ.
+- **Polonais = jour 1 imposé « Zgubiona walizka »** (`jour1-pl.js`, branché sur les crochets de `PVStory`) : arrivée en train, Maya (« Cześć! »), on la suit jusqu'à la fontaine, on trouve 3 krasnale (panneau orange sur le plus proche), Maya « Chcesz jeść? », chez Tom (croissant, pain, mauvais choix → « Nie, nie »), « Dziękuję! » à dire ou toucher, le lit, la nuit, carte **« Your first words »** (14 mots, on touche pour entendre). Ensuite promenade libre à Wrocław. Répliques cachées par défaut (« Voir le texte »), réponses en gestes/objets (`o.g` dans app.js : pas de haut-parleur, gros emoji). État : `L.dayPl`. Test : `outils/tests/jour1_pl.py` (passe en entier).
+- **Apprendre le polonais ⇒ interface en anglais** (sauf langue choisie à la main, `pv_ui_pick`) : `start()` et la carte « Polonais » de l'accueil. Tout le contenu polonais de `data.js` a maintenant une traduction `en` (182 ajouts, par un agent) ; le jour 1 est en anglais et en français.
+- **Voix polonaises du jour 1** : Maya = **Olenka** (`lTxkdSZ1hgUmv9gsIfpJ`), Tom = **Maciek** (`nZweA6MWu19LNs78aYb5`), eleven_v4, une prise chacun, **651 crédits** (flows `XnrbExH7cPGwazUq09YJ` et `pbwuNummkEl5WMQWWD4E`). 24 fichiers Maya + 9 Tom dans `audio/pl/` (clés `maya|…`, `tom|…`). Coupe : `outils/voix/cut_words.py` (heures des mots Scribe + énergie ; les silences de la prise étaient trop courts pour `split.py`).
+- **Récupérer une prise ElevenLabs** (le site est bloqué depuis l'espace de travail) : dans Chrome, page `github.com/hbasch/petite-ville/upload/main/audio/pl`, un écouteur `message` remplit le champ fichier ; un bouton injecté (clic réel = geste) ouvre l'URL du mp3 en popup ; dans la popup, `fetch` des prises puis `window.opener.postMessage` ; « Commit changes » ; `git pull`, découpe, et on retire les prises brutes du dépôt.
+- **Audit des textes** (agent) : corrigés : bouton « Continuer » des légendes (anglais/polonais), 9 traductions polonaises manquantes, fautes polonaises (Pembertona, kaszkiet, „Znowu cześć”…), `{n}` du chat, rôles polonais des habitants, « Petite Ville » → Chatterville / Edinburgh, panneau de gare DWORZEC/GARE. Wrocław : étals OWOCE/WARZYWA, pièces « zł », chats Mruczek/Filemon…, révision « Yesterday in Wrocław », astuces de chargement Wrocław, plus d'étal de Fiona (anglais).
+- **Reste de l'audit (pas fait)** : clés d'interface absentes partout (`revTitle`, `revText`, `revGo`, `later`, `revTry`, `revDone`, `recallHint`, `touchIt`, `busyJob`) ; bravos (`PRAISE`) seulement fr/pl ; bouton « Entrer · Bakery » en dur (`index.html`) ; tu/vous de Mr Okafor et de Leo en français ; « exact change » ; la carte peinte (`assets/carte/plan.jpg`) est celle d'Édimbourg pour toutes les villes.
+- **À valider par l'utilisateur** : jouer le jour 1 polonais sur iPhone (`?pays=pl` ou carte « Polonais »), écouter les voix (coupes faites sans écoute : une réplique peut être rognée), dire si l'anglais doit aussi être l'interface pour un Français qui apprend le polonais.
 
 ## Où est tout
 
