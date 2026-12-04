@@ -1192,7 +1192,7 @@ function renderPlanImg(box) {
   /* (30/11) les bâtiments de la carte peinte se touchent pour « y aller » (comme sur l'ancienne carte) ; ceux d'une mission ont leur nom en orange */
   P.bld.forEach((b, k) => { const w = W_LABEL(b.id) || '?', g = el('button', 'pb' + (quest.has(b.id) ? ' quest' : '') + (k % 2 ? ' alt' : '')); g.type = 'button'; g.style.left = (b.x * 100) + '%'; g.style.top = (b.y * 100) + '%'; g.setAttribute('aria-label', w);
     g.appendChild(el('span', 'lab' + (quest.has(b.id) ? ' on' : ''), w)); g.addEventListener('click', () => { if (town.walkToBld && town.walkToBld(b.id)) { show(null); toast((U.goingTo || 'En route : ') + w); } }); wrap.appendChild(g); });
-  (P.coins || []).forEach(c => { const d = el('span', 'pCoin', '£'); d.style.left = (c[0] * 100) + '%'; d.style.top = (c[1] * 100) + '%'; wrap.appendChild(d); });
+  (P.coins || []).forEach(c => { const d = el('span', 'pCoin', T === 'pl' ? 'zł' : '£'); d.style.left = (c[0] * 100) + '%'; d.style.top = (c[1] * 100) + '%'; wrap.appendChild(d); });
   const dot = (x, y, cls, txt) => { const d = el('span', 'pDot ' + cls, txt || ''); d.style.left = (x * 100) + '%'; d.style.top = (y * 100) + '%'; wrap.appendChild(d); return d; };
   /* deux habitants presque au même endroit : on écarte un peu le second ; seuls ceux d'une mission gardent leur nom écrit */
   const placed = [];
@@ -1413,7 +1413,7 @@ function maybeReview() {
   const pool = L.rev.filter(r => r.a && r.d !== today());
   if (pool.length < 3) return;
   const items = pool.slice().sort((a, b) => (b.miss - a.miss) || (a.seen - b.seen) || (a.d < b.d ? -1 : 1)).slice(0, 4);
-  appCard(U.revTitle || 'Hier à Édimbourg…', fill(U.revText || '{n} répliques à retrouver, environ une minute. Revoir les phrases un autre jour aide vraiment à les retenir.', { n: items.length }),
+  appCard(U.revTitle || (T === 'pl' ? (ui === 'fr' ? 'Hier à Wrocław…' : 'Yesterday in Wrocław…') : (ui === 'en' ? 'Yesterday in Edinburgh…' : 'Hier à Édimbourg…')), fill(U.revText || '{n} répliques à retrouver, environ une minute. Revoir les phrases un autre jour aide vraiment à les retenir.', { n: items.length }),
     [[U.revGo || 'C’est parti', () => startReview(items, pool)], [U.later || 'Plus tard', () => { L.revDay = today(); save(); }, 'btn ghost']]);
 }
 function appCard(title, text, buttons) {
@@ -1433,10 +1433,10 @@ function startReview(items, pool) {
     opts['k' + i] = list.sort(() => Math.random() - .5);
     r.seen = (r.seen || 0) + 1;
   });
-  nodes.end = ['Well done! See you in Edinburgh.', { [ui]: 'Bravo ! À tout de suite à Édimbourg.' }];
+  nodes.end = T === 'pl' ? ['Brawo! Do zobaczenia we Wrocławiu!', { [ui]: ui === 'fr' ? 'Bravo ! À tout de suite à Wrocław.' : 'Well done! See you in Wrocław.' }] : ['Well done! See you in Edinburgh.', { [ui]: ui === 'en' ? 'Well done! See you in Edinburgh.' : 'Bravo ! À tout de suite à Édimbourg.' }]; /* (04/12) Wrocław pour le polonais */
   nodes.huh = ['Sorry?', { [ui]: 'Pardon ?' }];
   curNpc = 'review'; curDlg = { nodes, opts }; dlgMode = 'review'; trDefault();
-  $('dWho').textContent = U.revTitle || 'Hier à Édimbourg…'; $('dMe').textContent = ''; $('dTip').classList.add('hidden');
+  $('dWho').textContent = U.revTitle || (T === 'pl' ? (ui === 'fr' ? 'Hier à Wrocław…' : 'Yesterday in Wrocław…') : (ui === 'en' ? 'Yesterday in Edinburgh…' : 'Hier à Édimbourg…')); $('dMe').textContent = ''; $('dTip').classList.add('hidden');
   show('dlg'); go('start');
 }
 function finishNpc(id) {
@@ -1456,7 +1456,8 @@ const MAYA_PHOTO = { url: 'assets/photo-maya.jpg?v=1', x: .374, y: .532 };
 setTimeout(() => { try { new Image().src = MAYA_PHOTO.url; } catch (e) { /* */ } }, 6000); /* préchargée : la photo de Maya s'affiche sans attendre */
 const PHOTO_SVG = `<div class="pol"><svg viewBox='0 0 300 210' xmlns='http://www.w3.org/2000/svg'><rect width='300' height='210' fill='#efe2cc'/><rect x='0' y='0' width='300' height='34' fill='#f6efe2'/><path d='M0 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M30 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M60 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M90 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M120 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M150 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M180 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M210 0h30v34q-15 10-30 0z' fill='#f6efe2'/><path d='M240 0h30v34q-15 10-30 0z' fill='#d8574a'/><path d='M270 0h30v34q-15 10-30 0z' fill='#f6efe2'/><rect x='196' y='54' width='84' height='72' rx='8' fill='#9cc3cf' stroke='#8a6a4a' stroke-width='6'/><path d='M238 54v72M196 90h84' stroke='#8a6a4a' stroke-width='4'/><rect x='0' y='168' width='300' height='42' fill='#c9a77c'/><rect x='58' y='112' width='56' height='64' rx='20' fill='#8a6a4a'/><rect x='76' y='118' width='20' height='40' fill='#f4efe6'/><path d='M86 120l-5 30h10z' fill='#3f6b4a'/><circle cx='86' cy='92' r='26' fill='#eec2a2'/><path d='M60 84q26-24 52 0z' fill='#6a6a72'/><rect x='58' y='80' width='60' height='8' rx='4' fill='#5a5a62'/><path d='M74 101q12 7 24 0q-12 3-24 0z' fill='#b8b8c0' stroke='#9a9aa4' stroke-width='3'/><circle cx='78' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><circle cx='95' cy='92' r='5' fill='none' stroke='#3a2e26' stroke-width='2'/><ellipse cx='150' cy='150' rx='40' ry='10' fill='#f6efe2'/><rect x='146' y='150' width='8' height='30' fill='#7a5a3a'/><rect x='134' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='156' y='136' width='12' height='12' rx='3' fill='#ffffff'/><rect x='186' y='110' width='58' height='66' rx='22' fill='#f2c230'/><circle cx='215' cy='92' r='27' fill='#f2c230'/><circle cx='208' cy='96' r='17' fill='#e0b08e'/><circle cx='203' cy='95' r='2.5' fill='#3a2e26'/><path d='M200 105q6 3 11 0' stroke='#3a2e26' stroke-width='2' fill='none'/><circle cx='206' cy='130' r='4' fill='#c99a1c'/><circle cx='206' cy='148' r='4' fill='#c99a1c'/></svg><p></p></div>`;
 /* (29/11) adopter un chat : choisir son nom (en anglais, des noms écossais), puis il te suit */
-const CAT_TXT = () => (PV.STORY1 && PV.STORY1.side && PV.STORY1.side.cat) || { title: 'Adopter ce chat ?', text: 'Il te suivra partout. Choisis son nom :', names: ['Nessie', 'Haggis', 'Shortbread', 'Tartan'], later: 'Pas maintenant', hello: ['Hello, {n}! You live with me now!', 'Salut, {n} ! Tu vis avec moi maintenant !'], petMine: ['Good {n}!', 'Gentil chat !'], feedMine: ['Here you are, {n}!', 'Tiens, {n} !'], noFood: '« Meow! » {n} a faim, mais tu n’as plus de pâtée : la boutique de souvenirs en vend (£1 la boîte).', got: 'Adopté !' };
+const CAT_PL = () => ({ title: ui === 'fr' ? 'Adopter ce chat ?' : 'Adopt this cat?', text: ui === 'fr' ? 'Il te suivra partout dans la ville. Choisis son nom :' : 'It will follow you all around town. Pick a name:', names: ['Mruczek', 'Filemon', 'Kluska', 'Pierożek'], later: ui === 'fr' ? 'Pas maintenant' : 'Not now', hello: ['Cześć, {n}! Teraz mieszkasz ze mną!', ui === 'fr' ? 'Salut, {n} ! Tu vis avec moi maintenant !' : 'Hi, {n}! You live with me now!'], petMine: ['Grzeczny kotek, {n}!', ui === 'fr' ? 'Gentil {n} !' : 'Good {n}!'], feedMine: ['Proszę, {n}! Smacznego!', ui === 'fr' ? 'Tiens, {n} ! Bon appétit !' : 'Here you are, {n}! Enjoy!'] });
+const CAT_TXT = () => T === 'pl' ? Object.assign({}, (PV.STORY1 && PV.STORY1.side && PV.STORY1.side.cat) || {}, CAT_PL()) : (PV.STORY1 && PV.STORY1.side && PV.STORY1.side.cat) || { title: 'Adopter ce chat ?', text: 'Il te suivra partout. Choisis son nom :', names: ['Nessie', 'Haggis', 'Shortbread', 'Tartan'], later: 'Pas maintenant', hello: ['Hello, {n}! You live with me now!', 'Salut, {n} ! Tu vis avec moi maintenant !'], petMine: ['Good {n}!', 'Gentil chat !'], feedMine: ['Here you are, {n}!', 'Tiens, {n} !'], noFood: '« Meow! » {n} a faim, mais tu n’as plus de pâtée : la boutique de souvenirs en vend (£1 la boîte).', got: 'Adopté !' };
 function adoptCard(id) {
   const X = CAT_TXT(), c = $('stCard') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'stCard' });
   c.innerHTML = ''; const box = el('div', 'stBox'); box.append(el('h2', null, X.title), el('p', null, X.text));

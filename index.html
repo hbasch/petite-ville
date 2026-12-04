@@ -51,6 +51,10 @@ if (/[?&]debug\b/.test(location.search)) {
     'Dotknij „PL”, żeby zobaczyć tłumaczenie. Im dalej zajdziesz, tym rzadziej będzie ci potrzebne.',
     'Wróć jutro: „Wczoraj w Edynburgu…” przypomni ci zdania z dnia.',
     'Replika z kropek: spróbuj odgadnąć ją po angielsku, zanim ją zobaczysz.'];
+  /* (04/12) on apprend le polonais (Wrocław) : astuces de Wrocław, en anglais (ou en français si l'interface est en français) */
+  var tg = ''; try { tg = (JSON.parse(localStorage.getItem('pv_guest') || 'null') || {}).t || ''; } catch (x) {}
+  if (tg === 'pl') TIPS = lg === 'fr' ? ['Ta valise est restée dans le train… Bienvenue à Wrocław !', 'Écoute d’abord : touche un geste ou un objet pour répondre.', 'Une réplique cachée ? Touche « Voir le texte » si tu veux la lire.', 'Cherche les krasnale, les petits nains de bronze de Wrocław.']
+    : ['Your suitcase stayed on the train… Welcome to Wrocław!', 'Listen first: tap a gesture or an object to answer.', 'A hidden line? Tap “Show text” if you want to read it.', 'Look for the krasnale, Wrocław’s little bronze dwarfs.'];
   addEventListener('load', function () { loaded = true; });
   var tipEl = function () { return document.getElementById('loaderTip'); };
   var showTip = function () { var e = tipEl(); if (!e) return; e.style.opacity = 0; setTimeout(function () { e.textContent = TIPS[ti++ % TIPS.length]; e.style.opacity = 1; }, 200); };
@@ -340,9 +344,9 @@ if (/[?&]debug\b/.test(location.search)) {
 <script>/* (03/12) l'histoire en polonais : chargée tout de suite si la langue choisie est le polonais, sinon à la demande (app.js) */(function(){var l='';try{l=JSON.parse(localStorage.getItem('pv_ui')||'null')||(navigator.language||'').slice(0,2).toLowerCase();}catch(x){}if(l==='pl')document.write('<script src="i18n/story-pl.js?v=2"><\/script>');})();</script>
 <script src="clay.js?v=24"></script>
 <script src="scene.js?v=36"></script>
-<script src="town.js?v=105"></script>
-<script src="story.js?v=22"></script>
+<script src="town.js?v=106"></script>
+<script src="story.js?v=23"></script>
 <script src="jour1-pl.js?v=1"></script>
-<script src="app.js?v=81"></script>
+<script src="app.js?v=82"></script>
 </body>
 </html>

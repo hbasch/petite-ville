@@ -867,8 +867,8 @@ function stall(a, r, cA, goods, sign) {
   });
   colliders.push({ x: s.position.x, z: s.position.z, r: 1.25 }); sblob(s.position.x, s.position.z, 1.7, .85, a);
 }
-stall(G - .66, 6.0, PAL.accent, /* (30/11) un peu plus loin de la fontaine et des bancs */ [['apple', 'apples'], ['orange', 'oranges'], ['pear', 'pears']], 'FRESH FRUIT');
-stall(G + .66, 6.0, R_[0], [['tomato', 'tomatoes'], ['carrot', 'carrots'], ['lettuce', 'lettuce']], 'VEGETABLES');
+stall(G - .66, 6.0, PAL.accent, /* (30/11) un peu plus loin de la fontaine et des bancs */ COUNTRY === 'pl' ? [['apple', 'jabłka'], ['orange', 'pomarańcze'], ['pear', 'gruszki']] : [['apple', 'apples'], ['orange', 'oranges'], ['pear', 'pears']], { pl: 'OWOCE', fr: 'FRUITS' }[COUNTRY] || 'FRESH FRUIT'); /* (04/12) étals dans la langue de la ville */
+stall(G + .66, 6.0, R_[0], COUNTRY === 'pl' ? [['tomato', 'pomidory'], ['carrot', 'marchewki'], ['lettuce', 'sałata']] : [['tomato', 'tomatoes'], ['carrot', 'carrots'], ['lettuce', 'lettuce']], { pl: 'WARZYWA', fr: 'LÉGUMES' }[COUNTRY] || 'VEGETABLES');
 
 /* ---------- arbres ---------- */
 function tree(x, z, s) {

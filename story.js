@@ -446,7 +446,7 @@
     bakerTalk() { return bakerTalk(); },
     obj(id) {
       /* (30/11) l'étal devant la boutique de souvenirs : toucher un objet le demande à Fiona (ou le met / l'enlève s'il est déjà à toi) */
-      if (id && id.startsWith('gift:')) { if (busy) return true; shopItem(id.slice(5)); return true; }
+      if (id && id.startsWith('gift:')) { if (!st()) return true; /* (04/12) pas l'étal de Fiona (en anglais) à Wrocław */ if (busy) return true; shopItem(id.slice(5)); return true; }
       const s = st(); if (!s || s.off || busy) return false;
       if (id === 'bookshop' && unlocked()) { shop(); return true; }
       if (s.step === 'c2posters' && /^poster[0-2]$/.test(id)) { const i = +id.slice(6); if (!(s.has && s.has['poster' + i])) stickPoster(i); return true; }
