@@ -80,7 +80,9 @@ function runVox(it) {
   /* (04/12) demandé par l'utilisateur : la voix du navigateur sonnait faux ; sans enregistrement ElevenLabs, on reste muet
      (le texte/la bulle restent affichés) plutôt que de parler avec une voix robotique */
   const viaTts = () => { h = setTimeout(() => { if (it.o.onend) it.o.onend(); next(); }, 1500 + it.t.length * 110 / (it.o.rate || .9)); };
-  const f = VOX[(it.o.who || '') + '|' + String(it.t).trim()];
+  let f = VOX[(it.o.who || '') + '|' + String(it.t).trim()];
+  /* (04/12) polonais : le haut-parleur d'une réponse à dire (« Dziękuję! », « Dobranoc! », « Smacznego! ») reprend le mot enregistré par Maya */
+  if (!f && it.o.who === 'you' && T === 'pl') f = VOX['maya|' + String(it.t).trim().replace(/[!?.…]+$/, '').toLowerCase()];
   if (!f) { viaTts(); return; }
   vox.onended = () => { if (g === voxGen && it.o.onend) it.o.onend(); next(); };
   vox.onerror = () => { if (g === voxGen && !done) viaTts(); };
@@ -1379,7 +1381,7 @@ function dMicGo() {
     /* pas sûr : on montre les réponses possibles au lieu d'un simple « pas compris » */
     const cand = r.ranked.filter(x => x.s >= .3 && x.s >= r.bs - .15).slice(0, 2);
     if (cand.length) { markMaybe(cand.map(x => x.o)); $('dTip').textContent = fill(U.maybe, { h: r.heard }); $('dTip').classList.remove('hidden'); }
-    else { micFails++; $('dTip').textContent = micFails >= 2 ? (U.touchIt || 'Pas grave : touche ta réponse, ou réessaie.') : U.notUnderstood; $('dTip').classList.remove('hidden'); say(fill(DD().nodes.huh[0], CV()), { pitch: voiceP(), who: whoNow() }); }
+    else { micFails++; $('dTip').textContent = micFails >= 2 ? (U.touchIt || 'Pas grave : touche ta réponse, ou réessaie.') : U.notUnderstood; $('dTip').classList.remove('hidden'); const hu = DD().nodes.huh; if (hu) say(fill(hu[0], CV()), { pitch: voiceP(), who: whoNow() }); } /* (04/12) les dialogues du jour 1 polonais n'ont pas de « huh » : un micro qui ne comprenait pas plantait */
   }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, curOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
   { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: curOpts.map(o => o.t), good: alts => bestOpt(alts, curOpts).sure });
 }
