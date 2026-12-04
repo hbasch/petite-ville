@@ -534,12 +534,12 @@ PV.CITY_NAME = { gb: 'Edinburgh', pl: 'Wrocław', fr: 'Petite Ville' };
 PV.CITY_LOC = { gb: 'w Edynburgu', pl: 'we Wrocławiu', fr: 'w Petite Ville' };
 PV.FIRST = {
  en: { nodes: {
-   start: ['Hi! I\'m Rosa. Welcome! Can you say "Hello"?', { fr: 'Salut ! Je suis Rosa. Bienvenue ! Tu peux dire « Hello » ?', pl: 'Cześć! Jestem Rosa. Witaj! Powiesz „Hello”?' }, 'a'],
+   start: ['Hi! I\'m Maya. Welcome! Can you say "Hello"?', { fr: 'Salut ! Je suis Maya. Bienvenue ! Tu peux dire « Hello » ?', pl: 'Cześć! Jestem Maya. Witaj! Powiesz „Hello”?' }, 'a'],
    end: ['Wonderful! You just spoke English!', { fr: 'Génial ! Tu viens de parler anglais !', pl: 'Wspaniale! Właśnie mówisz po angielsku!' }],
    huh: ['Almost! Try again: "Hello!"', { fr: 'Presque ! Essaie encore : « Hello ! »', pl: 'Prawie! Spróbuj jeszcze raz: „Hello!”' }] },
   opts: { a: [ { t: 'Hello!', tr: { fr: 'Bonjour !', pl: 'Cześć!' }, to: 'END' } ] } },
  pl: { nodes: {
-   start: ['Cześć! Jestem Rosa. Witaj! Powiesz „Dzień dobry”?', { fr: 'Salut ! Je suis Rosa. Bienvenue ! Tu peux dire « Dzień dobry » ?' }, 'a'],
+   start: ['Cześć! Jestem Maya. Witaj! Powiesz „Dzień dobry”?', { fr: 'Salut ! Je suis Maya. Bienvenue ! Tu peux dire « Dzień dobry » ?' }, 'a'],
    end: ['Wspaniale! Właśnie mówisz po polsku!', { fr: 'Génial ! Tu viens de parler polonais !' }],
    huh: ['Prawie! Spróbuj jeszcze raz: „Dzień dobry!”', { fr: 'Presque ! Essaie encore : « Dzień dobry ! »' }] },
   opts: { a: [ { t: 'Dzień dobry!', tr: { fr: 'Bonjour !' }, to: 'END' } ] } }

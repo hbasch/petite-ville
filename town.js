@@ -2433,7 +2433,7 @@ function approachStep(o, P, dt) {
   };
   if (A.state === 'go') {
     const dx = g.x - pos.x, dz = g.z - pos.z, d = Math.hypot(dx, dz) || 1;
-    if (o.mode === 'sit' || walkTo(pos.x + dx / d * 1.8, pos.z + dz / d * 1.8, 1.5) || A.t > 12) { A.state = 'wait'; A.t = 0; o.wave = 1.6; }
+    if (o.mode === 'sit' || walkTo(pos.x + dx / d * 1.8, pos.z + dz / d * 1.8, d > 10 ? 2.8 : 1.5) || A.t > 12) /* (04/12) de loin (Maya qui vient à la gare), elle presse le pas */ { A.state = 'wait'; A.t = 0; o.wave = 1.6; }
   } else if (A.state === 'wait') {
     if (o.mode !== 'sit') { faceTo(o, pos.x, pos.z, .15); P.legs.forEach(l => { l.rotation.x *= .8; }); P.body.position.y = .42; }
     if (A.t > .8 && A.cb) { const cb = A.cb; A.cb = null; cb(); }

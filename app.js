@@ -1443,7 +1443,7 @@ function finishNpc(id) {
   if (mode === 'story') { if (window.PVStory) PVStory.dlgEnd(id); return; }
   if (mode === 'review') { L.revDay = today(); addXP(10, U.revDone || 'Révision du jour faite'); save(); return; }
   if (mode === 'quest') { L.quest.told = true; refreshMarkers(); toast(U.questTitle + ' · ' + questHint()); save(); return; }
-  if (mode === 'first') { if (town && town.marker) town.marker('rosa', 'heart', 4); setTimeout(announceQuest, 3500); return; }
+  if (mode === 'first') { if (town && town.marker) town.marker(FIRST_WHO, 'heart', 4); setTimeout(announceQuest, 3500); return; }
   const first = !L.met[id];
   if (first) { L.met[id] = 1; addXP(15, fill(U.newFriend, { n: PV.NPCS[id].name })); }
   L.talked[id] = today(); friendUp(id, !first);
@@ -1564,19 +1564,26 @@ function confetti(title) {
   if (title) { const b = el('b', 'confTitle', title); box.appendChild(b); }
   document.body.appendChild(box); setTimeout(() => box.remove(), 3400);
 }
+const FIRST_WHO = 'maya';
 function firstWin() {
   if (ONLINE) return; /* (30/11) pas de première leçon sur la place en ligne */
   if (!town) { setTimeout(firstWin, 300); return; }
-  curNpc = 'rosa'; curDlg = PV.FIRST[T]; dlgMode = 'first';
-  $('dWho').textContent = PV.NPCS.rosa.name + ' · ' + (PV.NPCS.rosa.role[ui] || '');
-  $('dMe').textContent = ''; $('dTip').classList.add('hidden');
-  if (town.talkTo) town.talkTo('rosa');
-  setTimeout(() => { show('dlg'); go('start'); }, 900);
+  /* (04/12) on n'apparaît plus devant la fleuriste avec Rosa qui parle tout de suite : on arrive à la gare, et Maya vient te dire bonjour
+     (comme le jour 1 prévu pour Wrocław, HISTOIRE-POLONAIS.md) */
+  const W = FIRST_WHO, open = () => {
+    curNpc = W; curDlg = PV.FIRST[T]; dlgMode = 'first';
+    $('dWho').textContent = PV.NPCS[W].name + ' · ' + (PV.NPCS[W].role[ui] || '');
+    $('dMe').textContent = ''; $('dTip').classList.add('hidden');
+    if (town.talkTo) town.talkTo(W);
+    setTimeout(() => { show('dlg'); go('start'); }, 600);
+  };
+  if (town.placeAtStation) town.placeAtStation();
+  setTimeout(() => { if (!(town.approach && town.approach(W, open))) open(); }, 1800);
 }
 function celebrateFirst() {
-  L.firstWin = 1; L.met.rosa = 1; L.talked.rosa = today(); friendUp('rosa', false);
+  L.firstWin = 1; L.met[FIRST_WHO] = 1; L.talked[FIRST_WHO] = today(); friendUp(FIRST_WHO, false);
   confetti(U.firstWinTitle);
-  if (town && town.cheer) town.cheer('rosa');
+  if (town && town.cheer) town.cheer(FIRST_WHO);
   addXP(10, fill(U.firstWinText, { l: PV.IN_LANG[ui][T] }));
 }
 function greetPasserby(obj) {
