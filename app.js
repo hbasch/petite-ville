@@ -719,7 +719,7 @@ function renderOnb() {
   applyUI();
   if (ui === 'pl' && onbT === 'pl') onbT = 'en';
   document.querySelectorAll('.learnCard').forEach(b => {
-    const t = b.dataset.t; b.querySelector('.ln').textContent = U.learnLangs[t]; b.querySelector('small').textContent = U.learnSub[t];
+    const t = b.dataset.t; b.querySelector('.ln').textContent = (t === 'en' ? '🇬🇧 ' : t === 'pl' ? '🇵🇱 ' : '') + U.learnLangs[t]; b.querySelector('small').textContent = U.learnSub[t];
     b.disabled = (t === 'pl' && ui === 'pl'); b.classList.toggle('on', t === onbT);
   });
 }

@@ -1,7 +1,7 @@
 /* Interfaz y palabras en español (29/11) : para hispanohablantes que aprenden inglés. Mismas claves que PV.UI.fr. */
 PV.UI.es = {
   onbTitle: 'Bienvenido a Chatterville', onbText: 'Un pequeño pueblo donde aprendes un idioma hablando con sus vecinos.',
-  learnQ: 'Quiero aprender', learnSub: { en: 'El idioma más pedido del mundo', pl: 'Para vivir o viajar por Polonia' }, soonLangs: 'Pronto: francés',
+  learnQ: 'Quiero aprender', learnSub: { en: 'En Edimburgo: el idioma más pedido del mundo', pl: 'En Wrocław: para vivir o viajar por Polonia' }, soonLangs: 'Pronto: francés',
   enterTown: 'Entrar en el pueblo', noAccNeeded: 'No hace falta cuenta para probar.', signupTitle: 'Guarda tu progreso', loginTitle: '¡Qué bien verte de nuevo!',
   signupWhy: 'Recupera tus palabras y tu racha en todos tus dispositivos, y aparece en la clasificación.',
   pseudo: 'Tu nombre o apodo', email: 'Correo electrónico', password: 'Contraseña (mín. 6 caracteres)', speak: 'Hablo', learn: 'Aprendo',

@@ -1,7 +1,7 @@
 /* Interface e palavras em português do Brasil (29/11) : para lusófonos que aprendem inglês. Mesmas chaves que PV.UI.fr. */
 PV.UI.pt = {
   onbTitle: 'Bem-vindo a Chatterville', onbText: 'Uma cidadezinha onde você aprende um idioma conversando com os moradores.',
-  learnQ: 'Quero aprender', learnSub: { en: 'O idioma mais procurado do mundo', pl: 'Para morar ou viajar pela Polônia' }, soonLangs: 'Em breve: espanhol e francês',
+  learnQ: 'Quero aprender', learnSub: { en: 'Em Edimburgo: o idioma mais procurado do mundo', pl: 'Em Wrocław: para morar ou viajar pela Polônia' }, soonLangs: 'Em breve: espanhol e francês',
   enterTown: 'Entrar na cidade', noAccNeeded: 'Não precisa de conta para experimentar.', signupTitle: 'Salve seu progresso', loginTitle: 'Que bom ver você de novo!',
   signupWhy: 'Recupere suas palavras e sua sequência em todos os seus aparelhos e apareça no ranking.',
   pseudo: 'Seu nome ou apelido', email: 'E-mail', password: 'Senha (mín. 6 caracteres)', speak: 'Eu falo', learn: 'Eu aprendo',

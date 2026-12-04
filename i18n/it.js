@@ -1,7 +1,7 @@
 /* Interfaccia e parole in italiano (29/11) : per chi parla italiano e impara l'inglese. Stesse chiavi di PV.UI.fr. */
 PV.UI.it = {
   onbTitle: 'Benvenuto a Chatterville', onbText: 'Un paesino dove impari una lingua parlando con i suoi abitanti.',
-  learnQ: 'Voglio imparare', learnSub: { en: 'La lingua più richiesta al mondo', pl: 'Per vivere o viaggiare in Polonia' }, soonLangs: 'Presto: spagnolo e francese',
+  learnQ: 'Voglio imparare', learnSub: { en: 'A Edimburgo: la lingua più richiesta al mondo', pl: 'A Wrocław: per vivere o viaggiare in Polonia' }, soonLangs: 'Presto: spagnolo e francese',
   enterTown: 'Entra in paese', noAccNeeded: 'Non serve un account per provare.', signupTitle: 'Salva i tuoi progressi', loginTitle: 'Che bello rivederti!',
   signupWhy: 'Ritrova le tue parole e la tua serie su tutti i tuoi dispositivi, e compari in classifica.',
   pseudo: 'Il tuo nome o soprannome', email: 'Email', password: 'Password (min. 6 caratteri)', speak: 'Parlo', learn: 'Imparo',

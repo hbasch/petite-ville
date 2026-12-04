@@ -1,7 +1,7 @@
 /* English interface (29/11): for English speakers learning another language (the French game to come). Same keys as PV.UI.fr. */
 PV.UI.en = {
   onbTitle: 'Welcome to Chatterville', onbText: 'A little town where you learn a language by talking to the people who live there.',
-  learnQ: 'I want to learn', learnSub: { en: 'The most wanted language in the world', pl: 'To live in or travel around Poland', fr: 'To live in or travel around France' }, soonLangs: 'Coming soon: Spanish, German, Italian…',
+  learnQ: 'I want to learn', learnSub: { en: 'In Edinburgh: the most wanted language in the world', pl: 'In Wrocław: to live in or travel around Poland', fr: 'To live in or travel around France' }, soonLangs: 'Coming soon: Spanish, German, Italian…',
   enterTown: 'Enter the town', noAccNeeded: 'No account needed to try.', signupTitle: 'Save your progress', loginTitle: 'Good to see you again',
   signupWhy: 'Get your words and your streak back on all your devices, and appear on the leaderboard.',
   pseudo: 'Your first name or nickname', email: 'Email', password: 'Password (6 characters min.)', speak: 'I speak', learn: "I'm learning",

@@ -1,7 +1,7 @@
 /* Oberfläche und Wörter auf Deutsch (29/11) : für Deutschsprachige, die Englisch lernen. Gleiche Schlüssel wie PV.UI.fr. */
 PV.UI.de = {
   onbTitle: 'Willkommen in Chatterville', onbText: 'Ein kleines Städtchen, in dem du eine Sprache lernst, indem du mit den Leuten sprichst.',
-  learnQ: 'Ich möchte lernen', learnSub: { en: 'Die gefragteste Sprache der Welt', pl: 'Zum Leben oder Reisen in Polen' }, soonLangs: 'Bald: Spanisch und Französisch',
+  learnQ: 'Ich möchte lernen', learnSub: { en: 'In Edinburgh: die gefragteste Sprache der Welt', pl: 'In Wrocław: zum Leben oder Reisen in Polen' }, soonLangs: 'Bald: Spanisch und Französisch',
   enterTown: 'Ins Städtchen', noAccNeeded: 'Zum Ausprobieren brauchst du kein Konto.', signupTitle: 'Speichere deinen Fortschritt', loginTitle: 'Schön, dich wiederzusehen!',
   signupWhy: 'Finde deine Wörter und deine Serie auf all deinen Geräten wieder und erscheine in der Rangliste.',
   pseudo: 'Dein Vorname oder Spitzname', email: 'E-Mail', password: 'Passwort (mind. 6 Zeichen)', speak: 'Ich spreche', learn: 'Ich lerne',

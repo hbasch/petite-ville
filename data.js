@@ -230,7 +230,7 @@ PV.PLACES = [
 PV.UI = {
  fr: {
   onbTitle: 'Bienvenue à Chatterville', onbText: "Une petite ville où l'on apprend une langue en parlant à ses habitants.",
-  learnQ: 'Je veux apprendre', learnSub: { en: 'La langue la plus demandée au monde', pl: 'Pour vivre ou voyager en Pologne' }, soonLangs: 'Bientôt : l’espagnol, et le français pour les anglophones',
+  learnQ: 'Je veux apprendre', learnSub: { en: 'À Édimbourg : la langue la plus demandée au monde', pl: 'À Wrocław : pour vivre ou voyager en Pologne' }, soonLangs: 'Bientôt : l’espagnol, et le français pour les anglophones',
   enterTown: 'Entrer dans la ville', noAccNeeded: 'Pas besoin de compte pour essayer.',
   signupTitle: 'Sauvegarde ta progression', loginTitle: 'Content de te revoir',
   signupWhy: 'Retrouve tes mots et ta série sur tous tes appareils, et apparais au classement.',
@@ -280,7 +280,7 @@ PV.UI = {
  },
  pl: {
   onbTitle: 'Witaj w Chatterville', onbText: 'Małe miasteczko, w którym uczysz się języka, rozmawiając z mieszkańcami.',
-  learnQ: 'Chcę się uczyć', learnSub: { en: 'Najpopularniejszy język świata', pl: 'Do życia lub podróży w Polsce' }, soonLangs: 'Wkrótce: hiszpański, francuski, niemiecki, włoski…',
+  learnQ: 'Chcę się uczyć', learnSub: { en: 'W Edynburgu: najpopularniejszy język świata', pl: 'We Wrocławiu: do życia lub podróży w Polsce' }, soonLangs: 'Wkrótce: hiszpański, francuski, niemiecki, włoski…',
   enterTown: 'Wejdź do miasteczka', noAccNeeded: 'Nie potrzebujesz konta, żeby spróbować.',
   signupTitle: 'Zapisz swoje postępy', loginTitle: 'Miło cię znowu widzieć',
   signupWhy: 'Miej swoje słowa i serię na wszystkich urządzeniach i pojaw się w rankingu.',
