@@ -77,7 +77,9 @@ function tts(t, o, after) {
 function runVox(it) {
   const g = voxGen; voxBusy = true; let done = false, h = 0;
   const next = () => { if (done || g !== voxGen) return; done = true; clearTimeout(h); voxBusy = false; const n = voxQ.shift(); if (n) runVox(n); };
-  const viaTts = () => { h = setTimeout(next, 1500 + it.t.length * 110 / (it.o.rate || .9)); tts(it.t, it.o, next); };
+  /* (04/12) demandé par l'utilisateur : la voix du navigateur sonnait faux ; sans enregistrement ElevenLabs, on reste muet
+     (le texte/la bulle restent affichés) plutôt que de parler avec une voix robotique */
+  const viaTts = () => { h = setTimeout(() => { if (it.o.onend) it.o.onend(); next(); }, 1500 + it.t.length * 110 / (it.o.rate || .9)); };
   const f = VOX[(it.o.who || '') + '|' + String(it.t).trim()];
   if (!f) { viaTts(); return; }
   vox.onended = () => { if (g === voxGen && it.o.onend) it.o.onend(); next(); };
@@ -263,7 +265,7 @@ const PVSFX = window.PVSFX = (() => {
     post: (c, t) => { tone(c, 900, t, .35, 'sine', .05, 160); tone(c, 1568, t + .3, .2, 'sine', .04); }
   };
   /* (29/11) de vrais bruitages (générés avec ElevenLabs) s'ils sont dans assets/sons/ ; sinon, le son synthétisé ci-dessus */
-  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { coin: .35, no: .5, step: 1, door: .9, meow: 1, gift: 1.6, buy: 1.3, tap: 1.2, purr: 2, post: 4 }; /* (30/11) niveaux mesurés (volumedetect) pour qu'ils sonnent tous pareil */
+  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { coin: .35, no: .5, step: 1, door: .4, meow: 1, gift: 1.6, buy: 1.3, tap: 1.2, purr: 2, post: 4 }; /* (04/12) clochette des portes trop forte, baissée (.9 → .4) */ /* (30/11) niveaux mesurés (volumedetect) pour qu'ils sonnent tous pareil */
   /* assets/sons/sons.json liste les fichiers présents : une seule requête, pas de 404 en série tant qu'ils ne sont pas là */
   let LIST = null;
   const listP = () => LIST || (LIST = fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).catch(() => []));

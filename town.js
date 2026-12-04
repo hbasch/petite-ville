@@ -1007,7 +1007,8 @@ if (NOEL) {
     const bim = new THREE.InstancedMesh(G_('bulb', () => sph(.06, 8)), bulbM, NB), bo2 = new THREE.Object3D(); bulbs.forEach(([bx, by, bz], k) => { bo2.position.set(bx, by, bz); bo2.updateMatrix(); bim.setMatrixAt(k, bo2.matrix); }); tr.add(bim);
     const st = new THREE.Shape(); for (let k = 0; k < 10; k++) { const r = k % 2 ? .12 : .28, a2 = k / 10 * TAU; k ? st.lineTo(Math.sin(a2) * r, Math.cos(a2) * r) : st.moveTo(Math.sin(a2) * r, Math.cos(a2) * r); }
     mk(new THREE.ExtrudeGeometry(st, { depth: .07, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 1 }), gold, 0, 3.95, -.035, tr);
-    colliders.push({ x, z, r: 1.3 }); sblob(x, z, 1.5);
+    /* (04/12) pas de collider : le sapin est en plein milieu de la place et bloquait le passage (Maya qui vient te chercher, marche normale) */
+    sblob(x, z, 1.5);
   }
   /* deux chalets en bois, toits enneigés, guirlandes, spécialités du pays */
   [G + 1.85, G - 1.85].forEach((a2, n) => {
@@ -2118,7 +2119,7 @@ function pick(e) {
   const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, cam);
   const hs = ray.intersectObjects(hits, true); if (!hs.length) return null;
   /* les objets ne se touchent plus (ça gênait la marche) : on passe à travers jusqu'au sol ou à un habitant */
-  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id === 'cat' || id.startsWith('npc:') || id.startsWith('gift:')) return { id, point: h.point, dist: h.distance, obj: o }; }
+  for (const h of hs) { let o = h.object; while (o && !o.userData.id) o = o.parent; if (!o || !o.visible) continue; const id = o.userData.id; if (id === 'square' || id === 'cat' || id.startsWith('npc:') || id.startsWith('gift:') || o.userData.collect) return { id, point: h.point, dist: h.distance, obj: o }; }
   /* (30/11) sauf les chats : on doit pouvoir les toucher pour les caresser, les nourrir, les adopter (sinon l'adoption était introuvable) */
   return null;
 }
@@ -2242,7 +2243,7 @@ const _np = new THREE.Vector3(), _nb = new THREE.Box3();
 function nearPick(e, radius) {
   const r = canvas.getBoundingClientRect(); let best = null, bd = radius;
   hits.forEach(o => {
-    const id = o.userData.id; if (!id || !id.startsWith('npc:') || !o.visible) return;
+    const id = o.userData.id; if (!id || !o.visible || !(id.startsWith('npc:') || o.userData.collect)) return;
     o.getWorldPosition(_np).add(new THREE.Vector3(0, .9, 0));
     _np.y -= bendDrop(_np.x, _np.z); _np.project(cam); if (_np.z > 1 || _np.z < -1) return;
     const sx = (_np.x + 1) / 2 * r.width + r.left, sy = (1 - _np.y) / 2 * r.height + r.top;
