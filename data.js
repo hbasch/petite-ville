@@ -36,10 +36,10 @@ PV.NOTES = {
   loaf:{fr:'Pluriel : two loaves.',pl:'Liczba mnoga: two loaves.'}
  },
  pl:{
-  door:{fr:'« Drzwi » est toujours au pluriel, même pour une seule porte.'},
-  cake:{fr:'« Tort » = gâteau de fête. Un gâteau simple se dit « ciasto ».'},
-  doughnut:{fr:'Le pączek est la star du « Tłusty Czwartek », le jeudi gras.'},
-  croissant:{fr:'On dit aussi « croissant » en Pologne, mais « rogalik » est plus courant.'}
+  door:{fr:'« Drzwi » est toujours au pluriel, même pour une seule porte.', en:'"Drzwi" (door) is always plural, even for a single door.'},
+  cake:{fr:'« Tort » = gâteau de fête. Un gâteau simple se dit « ciasto ».', en:'"Tort" = a party cake. A simple cake is "ciasto".'},
+  doughnut:{fr:'Le pączek est la star du « Tłusty Czwartek », le jeudi gras.', en:'The pączek is the star of "Tłusty Czwartek" (Fat Thursday).'},
+  croissant:{fr:'On dit aussi « croissant » en Pologne, mais « rogalik » est plus courant.', en:'Poles also say "croissant", but "rogalik" is more common.'}
  }
 };
 
@@ -88,35 +88,35 @@ PV.DLG = {
  },
  pl:{
   nodes:{
-   start:['Dzień dobry! Witam w mojej piekarni. Co podać?',{fr:"Bonjour ! Bienvenue dans ma boulangerie. Qu'est-ce que je vous sers ?"},'order'],
-   start2:['To co podać?',{fr:"Alors, qu'est-ce que je vous sers ?"},'order'],
-   more:['Oczywiście. Dwa rogaliki i bagietka. Coś jeszcze?',{fr:'Bien sûr. Deux croissants et une baguette. Autre chose ?'},'more'],
-   more2:['Coś jeszcze?',{fr:'Autre chose ?'},'more'],
-   price:['Razem dziesięć złotych.',{fr:'Ça fait dix złotys.'},'pay'],
-   price2:['Dziesięć złotych, proszę.',{fr:"Dix złotys, s'il vous plaît."},'pay'],
-   change:['Dziękuję! Dziesięć złotych reszty. Miłego dnia!',{fr:'Merci ! Dix złotys de monnaie. Bonne journée !'},'bye'],
-   end:['Do widzenia! Do jutra!',{fr:'Au revoir ! À demain !'}],
-   huh:['Przepraszam? Nie zrozumiałem.',{fr:"Pardon ? Je n'ai pas compris."}]
+   start:['Dzień dobry! Witam w mojej piekarni. Co podać?',{fr:"Bonjour ! Bienvenue dans ma boulangerie. Qu'est-ce que je vous sers ?", en:'Good morning! Welcome to my bakery. What can I get you?'},'order'],
+   start2:['To co podać?',{fr:"Alors, qu'est-ce que je vous sers ?", en:'So, what can I get you?'},'order'],
+   more:['Oczywiście. Dwa rogaliki i bagietka. Coś jeszcze?',{fr:'Bien sûr. Deux croissants et une baguette. Autre chose ?', en:'Of course. Two croissants and a baguette. Anything else?'},'more'],
+   more2:['Coś jeszcze?',{fr:'Autre chose ?', en:'Anything else?'},'more'],
+   price:['Razem dziesięć złotych.',{fr:'Ça fait dix złotys.', en:'That\'s ten złoty.'},'pay'],
+   price2:['Dziesięć złotych, proszę.',{fr:"Dix złotys, s'il vous plaît.", en:'Ten złoty, please.'},'pay'],
+   change:['Dziękuję! Dziesięć złotych reszty. Miłego dnia!',{fr:'Merci ! Dix złotys de monnaie. Bonne journée !', en:'Thank you! Here\'s ten złoty change. Have a nice day!'},'bye'],
+   end:['Do widzenia! Do jutra!',{fr:'Au revoir ! À demain !', en:'Goodbye! See you tomorrow!'}],
+   huh:['Przepraszam? Nie zrozumiałem.',{fr:"Pardon ? Je n'ai pas compris.", en:'Sorry? I didn\'t understand.'}]
   },
   opts:{
    order:[
-    {t:'Poproszę dwa rogaliki i bagietkę.',tr:{fr:"Deux croissants et une baguette, s'il vous plaît."},to:'more',task:'order'},
-    {t:'Chcę chleb. Daj.',tr:{fr:'Je veux pain. Donne.'},to:'start2',reply:['Przepraszam? Może pan powtórzyć?',{fr:'Pardon ? Vous pouvez répéter ?'}],tip:{fr:'Pour commander poliment : « Poproszę… » (je voudrais…).'}},
-    {t:'Dobranoc!',tr:{fr:'Bonne nuit !'},to:'start2',reply:['Ha ha! Dobranoc? Jest dziewiąta rano!',{fr:'Ha ha ! Bonne nuit ? Il est neuf heures du matin !'}],tip:{fr:'« Dobranoc » se dit le soir. Le matin : « Dzień dobry ».'}}
+    {t:'Poproszę dwa rogaliki i bagietkę.',tr:{fr:"Deux croissants et une baguette, s'il vous plaît.", en:'Two croissants and a baguette, please.'},to:'more',task:'order'},
+    {t:'Chcę chleb. Daj.',tr:{fr:'Je veux pain. Donne.', en:'I want bread. Give.'},to:'start2',reply:['Przepraszam? Może pan/pani powtórzyć?',{fr:'Pardon ? Vous pouvez répéter ?', en:'Sorry? Could you say that again?'}],tip:{fr:'Pour commander poliment : « Poproszę… » (je voudrais…).', en:'To order politely: "Poproszę…" (I would like…).'}},
+    {t:'Dobranoc!',tr:{fr:'Bonne nuit !', en:'Good night!'},to:'start2',reply:['Ha ha! Dobranoc? Jest dziewiąta rano!',{fr:'Ha ha ! Bonne nuit ? Il est neuf heures du matin !', en:'Ha ha! Good night? It\'s nine in the morning!'}],tip:{fr:'« Dobranoc » se dit le soir. Le matin : « Dzień dobry ».', en:'"Dobranoc" is said in the evening. In the morning: "Dzień dobry".'}}
    ],
    more:[
-    {t:'Nie, dziękuję. To wszystko.',tr:{fr:"Non merci, c'est tout."},to:'price'},
-    {t:'Ile kosztuje pączek?',tr:{fr:'Combien coûte un beignet ?'},to:'more2',reply:['Pączek kosztuje trzy złote.',{fr:'Un beignet coûte trois złotys.'}]},
-    {t:'Czy mogę prosić ten tort?',tr:{fr:'Je peux avoir ce gâteau ?'},to:'more2',reply:['Przykro mi, ten tort jest na zamówienie.',{fr:'Désolé, ce gâteau est une commande.'}]}
+    {t:'Nie, dziękuję. To wszystko.',tr:{fr:"Non merci, c'est tout.", en:'No, thank you. That\'s all.'},to:'price'},
+    {t:'Ile kosztuje pączek?',tr:{fr:'Combien coûte un beignet ?', en:'How much is a doughnut?'},to:'more2',reply:['Pączek kosztuje trzy złote.',{fr:'Un beignet coûte trois złotys.', en:'A doughnut is three złoty.'}]},
+    {t:'Czy mogę prosić ten tort?',tr:{fr:'Je peux avoir ce gâteau ?', en:'Can I have that cake?'},to:'more2',reply:['Przykro mi, ten tort jest na zamówienie.',{fr:'Désolé, ce gâteau est une commande.', en:'Sorry, that cake is a special order.'}]}
    ],
    pay:[
-    {t:'Proszę, pięć złotych.',tr:{fr:'Voici cinq złotys.'},to:'price2',reply:['Hmm, to tylko pięć złotych. Razem dziesięć złotych.',{fr:"Hmm, ça ne fait que cinq złotys. C'est dix złotys."}],tip:{fr:"Regarde l'ardoise : 2 × 3 zł + 4 zł = 10 zł."}},
-    {t:'Proszę, dwadzieścia złotych.',tr:{fr:'Voici vingt złotys.'},to:'change',task:'pay'},
-    {t:'Przepraszam, ile?',tr:{fr:'Pardon, combien ?'},to:'price2',reply:['Dziesięć złotych.',{fr:'Dix złotys.'}]}
+    {t:'Proszę, pięć złotych.',tr:{fr:'Voici cinq złotys.', en:'Here\'s five złoty.'},to:'price2',reply:['Hmm, to tylko pięć złotych. Razem dziesięć złotych.',{fr:"Hmm, ça ne fait que cinq złotys. C'est dix złotys.", en:'Hmm, that\'s only five złoty. It\'s ten złoty.'}],tip:{fr:"Regarde l'ardoise : 2 × 3 zł + 4 zł = 10 zł.", en:'Look at the board: 2 × 3 zł + 4 zł = 10 zł.'}},
+    {t:'Proszę, dwadzieścia złotych.',tr:{fr:'Voici vingt złotys.', en:'Here\'s twenty złoty.'},to:'change',task:'pay'},
+    {t:'Przepraszam, ile?',tr:{fr:'Pardon, combien ?', en:'Sorry, how much?'},to:'price2',reply:['Dziesięć złotych.',{fr:'Dix złotys.', en:'Ten złoty.'}]}
    ],
    bye:[
-    {t:'Dziękuję, nawzajem! Do widzenia!',tr:{fr:'Merci, vous aussi ! Au revoir !'},to:'END'},
-    {t:'Cześć!',tr:{fr:'Salut !'},to:'END',tip:{fr:'« Cześć » est familier. Avec un commerçant, dis plutôt « Do widzenia ».'}}
+    {t:'Dziękuję, nawzajem! Do widzenia!',tr:{fr:'Merci, vous aussi ! Au revoir !', en:'Thanks, you too! Goodbye!'},to:'END'},
+    {t:'Cześć!',tr:{fr:'Salut !', en:'Bye!'},to:'END',tip:{fr:'« Cześć » est familier. Avec un commerçant, dis plutôt « Do widzenia ».', en:'"Cześć" is informal. With a shopkeeper, say "Do widzenia" instead.'}}
    ]
   }
  }
@@ -135,10 +135,10 @@ PV.STORIES = {
    ['At seven o\'clock, the bread is ready.', { fr: 'À sept heures, le pain est prêt.', pl: 'O siódmej chleb jest gotowy.' }],
    ['The whole street smells of warm croissants.', { fr: 'Toute la rue sent les croissants chauds.', pl: 'Cała ulica pachnie ciepłymi rogalikami.' }],
    ['The first customer is a little girl.', { fr: 'La première cliente est une petite fille.', pl: 'Pierwszą klientką jest mała dziewczynka.' }],
-   ['"One croissant, please!" she says with a big smile.', { fr: '« Un croissant, s\'il vous plaît ! » dit-elle avec un grand sourire.', pl: '„Poproszę rogalika!” – mówi z szerokim uśmiechem.' }]
+   ['"One croissant, please!" she says with a big smile.', { fr: '« Un croissant, s\'il vous plaît ! » dit-elle avec un grand sourire.', pl: '„Poproszę rogalik!” – mówi z szerokim uśmiechem.' }]
   ] },
   { id: 'umbrella', icon: 'umbrella', bg: '#7fa7d9', title: 'The lost umbrella', tr: { fr: 'Le parapluie perdu', pl: 'Zgubiony parasol' }, min: 2, s: [
-   ['It is raining in Petite Ville.', { fr: 'Il pleut à Petite Ville.', pl: 'W Petite Ville pada deszcz.' }],
+   ['It is raining in Edinburgh.', { fr: 'Il pleut à Édimbourg.', pl: 'W Edynburgu pada deszcz.' }],
    ['Anna runs into the bakery.', { fr: 'Anna entre en courant dans la boulangerie.', pl: 'Anna wbiega do piekarni.' }],
    ['Her hair is wet, and she is cold.', { fr: 'Ses cheveux sont mouillés et elle a froid.', pl: 'Ma mokre włosy i jest jej zimno.' }],
    ['"Oh no! Where is my umbrella?" she asks.', { fr: '« Oh non ! Où est mon parapluie ? » demande-t-elle.', pl: '„O nie! Gdzie jest mój parasol?” – pyta.' }],
@@ -188,29 +188,29 @@ PV.STORIES = {
   ] }
  ],
  pl: [
-  { id: 'morning', icon: 'sun', bg: '#f3b45a', title: 'Poranek Toma', tr: { fr: 'Le petit matin de Tom' }, min: 2, s: [
-   ['Jest piąta rano.', { fr: 'Il est cinq heures du matin.' }],
-   ['Miasto jest ciche i ciemne.', { fr: 'La ville est calme et sombre.' }],
-   ['Tom otwiera drzwi piekarni.', { fr: 'Tom ouvre la porte de la boulangerie.' }],
-   ['Włącza lampy i duży piec.', { fr: 'Il allume les lampes et le grand four.' }],
-   ['Potem bierze mąkę, wodę i sól.', { fr: "Ensuite, il prend de la farine, de l'eau et du sel." }],
-   ['Robi ciasto rękami.', { fr: 'Il fait la pâte avec ses mains.' }],
-   ['O siódmej chleb jest gotowy.', { fr: 'À sept heures, le pain est prêt.' }],
-   ['Cała ulica pachnie ciepłymi pączkami.', { fr: 'Toute la rue sent les beignets chauds.' }],
-   ['Pierwszą klientką jest mała dziewczynka.', { fr: 'La première cliente est une petite fille.' }],
-   ['„Poproszę pączka!” – mówi z uśmiechem.', { fr: '« Un beignet, s\'il vous plaît ! » dit-elle en souriant.' }]
+  { id: 'morning', icon: 'sun', bg: '#f3b45a', title: 'Poranek Toma', tr: { fr: 'Le petit matin de Tom', en: 'Tom\'s early morning' }, min: 2, s: [
+   ['Jest piąta rano.', { fr: 'Il est cinq heures du matin.', en: 'It is five o\'clock in the morning.' }],
+   ['Miasto jest ciche i ciemne.', { fr: 'La ville est calme et sombre.', en: 'The town is quiet and dark.' }],
+   ['Tom otwiera drzwi piekarni.', { fr: 'Tom ouvre la porte de la boulangerie.', en: 'Tom opens the door of the bakery.' }],
+   ['Włącza lampy i duży piec.', { fr: 'Il allume les lampes et le grand four.', en: 'He turns on the lamps and the big oven.' }],
+   ['Potem bierze mąkę, wodę i sól.', { fr: "Ensuite, il prend de la farine, de l'eau et du sel.", en: 'Then he takes flour, water and salt.' }],
+   ['Robi ciasto rękami.', { fr: 'Il fait la pâte avec ses mains.', en: 'He makes the dough with his hands.' }],
+   ['O siódmej chleb jest gotowy.', { fr: 'À sept heures, le pain est prêt.', en: 'At seven o\'clock, the bread is ready.' }],
+   ['Cała ulica pachnie ciepłymi pączkami.', { fr: 'Toute la rue sent les beignets chauds.', en: 'The whole street smells of warm doughnuts.' }],
+   ['Pierwszą klientką jest mała dziewczynka.', { fr: 'La première cliente est une petite fille.', en: 'The first customer is a little girl.' }],
+   ['„Poproszę pączka!” – mówi z uśmiechem.', { fr: '« Un beignet, s\'il vous plaît ! » dit-elle en souriant.', en: '"A doughnut, please!" she says with a smile.' }]
   ] },
-  { id: 'umbrella', icon: 'umbrella', bg: '#7fa7d9', title: 'Zgubiony parasol', tr: { fr: 'Le parapluie perdu' }, min: 2, s: [
-   ['W miasteczku pada deszcz.', { fr: 'Il pleut dans la petite ville.' }],
-   ['Ania wbiega do piekarni.', { fr: 'Ania entre en courant dans la boulangerie.' }],
-   ['Ma mokre włosy i jest jej zimno.', { fr: 'Ses cheveux sont mouillés et elle a froid.' }],
-   ['„O nie! Gdzie jest mój parasol?” – pyta.', { fr: '« Oh non ! Où est mon parapluie ? » demande-t-elle.' }],
-   ['Tom zagląda pod stół.', { fr: 'Tom regarde sous la table.' }],
-   ['Pod stołem nie ma parasola.', { fr: "Il n'y a pas de parapluie sous la table." }],
-   ['Zagląda za drzwi. Nic.', { fr: 'Il regarde derrière la porte. Rien.' }],
-   ['Potem się śmieje i pokazuje koszyk.', { fr: 'Puis il rit et montre le panier.' }],
-   ['Czerwony parasol stoi obok bagietek!', { fr: 'Le parapluie rouge est à côté des baguettes !' }],
-   ['„Dziękuję! Czy mogę też prosić herbatę?”', { fr: '« Merci ! Je peux aussi avoir un thé ? »' }]
+  { id: 'umbrella', icon: 'umbrella', bg: '#7fa7d9', title: 'Zgubiony parasol', tr: { fr: 'Le parapluie perdu', en: 'The lost umbrella' }, min: 2, s: [
+   ['W miasteczku pada deszcz.', { fr: 'Il pleut dans la petite ville.', en: 'It is raining in the little town.' }],
+   ['Ania wbiega do piekarni.', { fr: 'Ania entre en courant dans la boulangerie.', en: 'Ania runs into the bakery.' }],
+   ['Ma mokre włosy i jest jej zimno.', { fr: 'Ses cheveux sont mouillés et elle a froid.', en: 'Her hair is wet, and she is cold.' }],
+   ['„O nie! Gdzie jest mój parasol?” – pyta.', { fr: '« Oh non ! Où est mon parapluie ? » demande-t-elle.', en: '"Oh no! Where is my umbrella?" she asks.' }],
+   ['Tom zagląda pod stół.', { fr: 'Tom regarde sous la table.', en: 'Tom looks under the table.' }],
+   ['Pod stołem nie ma parasola.', { fr: "Il n'y a pas de parapluie sous la table.", en: 'There is no umbrella under the table.' }],
+   ['Zagląda za drzwi. Nic.', { fr: 'Il regarde derrière la porte. Rien.', en: 'He looks behind the door. Nothing.' }],
+   ['Potem się śmieje i pokazuje koszyk.', { fr: 'Puis il rit et montre le panier.', en: 'Then he laughs and points at the basket.' }],
+   ['Czerwony parasol stoi obok bagietek!', { fr: 'Le parapluie rouge est à côté des baguettes !', en: 'The red umbrella is next to the baguettes!' }],
+   ['„Dziękuję! Czy mogę też prosić herbatę?”', { fr: '« Merci ! Je peux aussi avoir un thé ? »', en: '"Thank you! Can I have a tea, too?"' }]
   ] }
  ]
 };
@@ -373,8 +373,8 @@ Object.assign(PV.NOTES.en, {
  post:{fr:'En anglais américain : post office aussi, mais la boîte aux lettres se dit mailbox.',pl:'W USA skrzynka pocztowa to mailbox.'}
 });
 Object.assign(PV.NOTES.pl, {
- square:{fr:'Le « rynek » est la grande place au cœur des villes polonaises, comme à Cracovie.'},
- townhall:{fr:'Le ratusz se trouve souvent au milieu du rynek.'}
+ square:{fr:'Le « rynek » est la grande place au cœur des villes polonaises, comme à Cracovie.', en:'The "rynek" is the main square at the heart of Polish towns, like in Kraków.'},
+ townhall:{fr:'Le ratusz se trouve souvent au milieu du rynek.', en:'The ratusz (town hall) often stands in the middle of the rynek.'}
 });
 PV.SCENE.en.signs = { pub: 'THE THISTLE INN', bakeryShop: 'BAKERY', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACY', post: 'POST OFFICE', bookshop: 'GIFT SHOP', florist: 'FLOWERS', townhall: 'TOWN HALL' };
 PV.SCENE.pl.signs = { milkbar: 'BAR MLECZNY', bakeryShop: 'PIEKARNIA', cafe: 'KAWIARNIA ROSIE', pharmacy: 'APTEKA', post: 'POCZTA', bookshop: 'PAMIĄTKI', florist: 'KWIACIARNIA', townhall: 'RATUSZ' };
@@ -405,19 +405,19 @@ PV.PALS = {
 
 /* ---------- Les habitants : chacun a un dialogue court (salutations, prénom, météo, directions, nombres) ---------- */
 PV.NPCS = {
- tom: { name: 'Tom', role: { fr: 'le boulanger', pl: 'le boulanger' }, pitch: 0.9,
+ tom: { name: 'Tom', role: { fr: 'le boulanger', pl: 'piekarz', en: 'the baker' }, pitch: 0.9,
   dlg: { en: { nodes: { start: ['Hello! Fresh bread this morning!', { fr: 'Bonjour ! Du pain frais ce matin !' }, 'a'], end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
     opts: { a: [{ t: 'Great! See you later, Tom.', tr: { fr: 'Super ! À plus tard, Tom.' }, to: 'END', reply: ['See you!', { fr: 'À plus !' }] }] } } } },
- jones: { name: 'PC Jones', role: { fr: 'la police', pl: 'la police' }, pitch: 0.8,
+ jones: { name: 'PC Jones', role: { fr: 'la police', pl: 'policjant', en: 'the police officer' }, pitch: 0.8,
   dlg: { en: { nodes: { start: ['Good afternoon. All quiet today.', { fr: 'Bonjour. Tout est calme aujourd’hui.' }, 'a'], end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
     opts: { a: [{ t: 'Good. Thank you!', tr: { fr: 'Tant mieux. Merci !' }, to: 'END', reply: ['Take care!', { fr: 'Prenez soin de vous !' }] }] } } } },
- okafor: { name: 'Mr Okafor', role: { fr: 'le pharmacien', pl: 'le pharmacien' }, pitch: 0.85,
+ okafor: { name: 'Mr Okafor', role: { fr: 'le pharmacien', pl: 'farmaceuta', en: 'the pharmacist' }, pitch: 0.85,
   dlg: { en: { nodes: { start: ['Hello again! Are you feeling well?', { fr: 'Rebonjour ! Vous allez bien ?' }, 'a'], end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
     opts: { a: [{ t: 'Yes, I feel great, thanks!', tr: { fr: 'Oui, je vais très bien, merci !' }, to: 'END', reply: ['Wonderful!', { fr: 'Parfait !' }] }] } } } },
- pemberton: { name: 'Mr Pemberton', role: { fr: 'le notaire', pl: 'le notaire' }, pitch: 0.82,
+ pemberton: { name: 'Mr Pemberton', role: { fr: 'le notaire', pl: 'notariusz', en: 'the solicitor' }, pitch: 0.82,
   dlg: { en: { nodes: { start: ['Ah, good day to you!', { fr: 'Ah, bonne journée à vous !' }, 'a'], end: ['Bye!', { fr: 'Au revoir !' }], huh: ['Sorry?', { fr: 'Pardon ?' }] },
     opts: { a: [{ t: 'Good day, Mr Pemberton.', tr: { fr: 'Bonne journée, Mr Pemberton.' }, to: 'END', reply: ['Indeed, indeed!', { fr: 'Absolument !' }] }] } } } },
- rosa: { name: 'Rosa', role: { fr: 'la fleuriste au chignon roux', pl: 'kwiaciarka' }, pitch: 1.18,
+ rosa: { name: 'Rosa', role: { fr: 'la fleuriste au chignon roux', pl: 'kwiaciarka', en: 'the florist with the red bun' }, pitch: 1.18,
   dlg: {
    en: { nodes: {
      start: ["Hi! I'm Rosa. What's your name?", { fr: "Salut ! Je suis Rosa. Comment tu t'appelles ?", pl: 'Cześć! Jestem Rosa. Jak masz na imię?' }, 'a'],
@@ -432,18 +432,18 @@ PV.NPCS = {
           { t: 'Not really.', tr: { fr: 'Pas trop.', pl: 'Nie bardzo.' }, to: 'END', reply: ['Oh! Maybe a cake, then? The bakery is right there. Bye!', { fr: 'Oh ! Alors peut-être un gâteau ? La boulangerie est juste là. Salut !', pl: 'Och! To może ciasto? Piekarnia jest tuż obok. Pa!' }] },
           { t: 'Yes, I like.', tr: { fr: "Oui, j'aime.", pl: 'Tak, lubię.' }, to: 'q2', reply: ['Sorry? Do you like flowers?', { fr: 'Pardon ? Tu aimes les fleurs ?', pl: 'Słucham? Lubisz kwiaty?' }], tip: { fr: "Il manque un complément : « Yes, I do » ou « I like them ».", pl: 'Brakuje dopełnienia: „Yes, I do” albo „I like them”.' } } ] } },
    pl: { nodes: {
-     start: ['Cześć! Jestem Rosa. Jak masz na imię?', { fr: "Salut ! Je suis Rosa. Comment tu t'appelles ?" }, 'a'],
-     q2: ['Witaj {cl}! Lubisz kwiaty?', { fr: 'Bienvenue à {c} ! Tu aimes les fleurs ?' }, 'b'],
-     end: ['Do zobaczenia!', { fr: 'À bientôt !' }],
-     huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?' }] },
+     start: ['Cześć! Jestem Rosa. Jak masz na imię?', { fr: "Salut ! Je suis Rosa. Comment tu t'appelles ?", en: 'Hi! I\'m Rosa. What\'s your name?' }, 'a'],
+     q2: ['Witaj {cl}! Lubisz kwiaty?', { fr: 'Bienvenue à {c} ! Tu aimes les fleurs ?', en: 'Welcome to {c}! Do you like flowers?' }, 'b'],
+     end: ['Do zobaczenia!', { fr: 'À bientôt !', en: 'See you soon!' }],
+     huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?', en: 'Sorry, can you say that again?' }] },
     opts: {
-     a: [ { t: 'Miło mi, Rosa! Jestem tu nowy.', tr: { fr: 'Enchanté, Rosa ! Je suis nouveau ici.' }, to: 'q2' },
-          { t: 'Cześć! Jestem przyjacielem piekarza Toma.', tr: { fr: 'Salut ! Je suis un ami de Tom le boulanger.' }, to: 'q2', reply: ['O, Tom! Jego rogaliki są najlepsze! Lubisz kwiaty?', { fr: 'Oh, Tom ! Ses croissants sont les meilleurs ! Tu aimes les fleurs ?' }] },
-          { t: 'Dobrze, dziękuję.', tr: { fr: 'Bien, merci.' }, to: 'start', reply: ['Ha ha, to dobrze! Ale jak masz na imię?', { fr: "Ha ha, tant mieux ! Mais comment tu t'appelles ?" }], tip: { fr: "On te demande ton prénom : « Mam na imię… » ou « Jestem… »." } } ],
-     b: [ { t: 'Tak, uwielbiam kwiaty!', tr: { fr: "Oui, j'adore les fleurs !" }, to: 'END', give: 'rose', reply: ['Ja też! Weź tę różę, to prezent. Do zobaczenia!', { fr: "Moi aussi ! Prends cette rose, c'est un cadeau. À bientôt !" }] },
-          { t: 'Nie bardzo.', tr: { fr: 'Pas trop.' }, to: 'END', reply: ['Och! To może ciasto? Piekarnia jest tuż obok. Pa!', { fr: 'Oh ! Alors peut-être un gâteau ? La boulangerie est juste là. Salut !' }] },
-          { t: 'Ja lubić.', tr: { fr: 'Moi aimer.' }, to: 'q2', reply: ['Słucham? Lubisz kwiaty?', { fr: 'Pardon ? Tu aimes les fleurs ?' }], tip: { fr: "Conjugue le verbe : « Tak, lubię » (oui, j'aime)." } } ] } } } },
- leo: { name: 'Leo', role: { fr: 'le grand-père à la casquette, sur le banc', pl: 'dziadek z ławki' }, pitch: .78,
+     a: [ { t: 'Miło mi, Rosa! Jestem tu nowy.', tr: { fr: 'Enchanté, Rosa ! Je suis nouveau ici.', en: 'Nice to meet you, Rosa! I\'m new here.' }, to: 'q2' },
+          { t: 'Cześć! Jestem przyjacielem piekarza Toma.', tr: { fr: 'Salut ! Je suis un ami de Tom le boulanger.', en: 'Hi! I\'m a friend of Tom the baker.' }, to: 'q2', reply: ['O, Tom! Jego rogaliki są najlepsze! Lubisz kwiaty?', { fr: 'Oh, Tom ! Ses croissants sont les meilleurs ! Tu aimes les fleurs ?', en: 'Oh, Tom! His croissants are the best! Do you like flowers?' }] },
+          { t: 'Dobrze, dziękuję.', tr: { fr: 'Bien, merci.', en: 'Fine, thank you.' }, to: 'start', reply: ['Ha ha, to dobrze! Ale jak masz na imię?', { fr: "Ha ha, tant mieux ! Mais comment tu t'appelles ?", en: 'Ha ha, good! But what\'s your name?' }], tip: { fr: "On te demande ton prénom : « Mam na imię… » ou « Jestem… ».", en: 'She is asking your name: "Mam na imię…" (my name is…) or "Jestem…" (I am…).' } } ],
+     b: [ { t: 'Tak, uwielbiam kwiaty!', tr: { fr: "Oui, j'adore les fleurs !", en: 'Yes, I love flowers!' }, to: 'END', give: 'rose', reply: ['Ja też! Weź tę różę, to prezent. Do zobaczenia!', { fr: "Moi aussi ! Prends cette rose, c'est un cadeau. À bientôt !", en: 'Me too! Take this rose, it\'s a gift. See you soon!' }] },
+          { t: 'Nie bardzo.', tr: { fr: 'Pas trop.', en: 'Not really.' }, to: 'END', reply: ['Och! To może ciasto? Piekarnia jest tuż obok. Pa!', { fr: 'Oh ! Alors peut-être un gâteau ? La boulangerie est juste là. Salut !', en: 'Oh! Maybe a cake, then? The bakery is right there. Bye!' }] },
+          { t: 'Ja lubić.', tr: { fr: 'Moi aimer.', en: 'Me like.' }, to: 'q2', reply: ['Słucham? Lubisz kwiaty?', { fr: 'Pardon ? Tu aimes les fleurs ?', en: 'Sorry? Do you like flowers?' }], tip: { fr: "Conjugue le verbe : « Tak, lubię » (oui, j'aime).", en: 'Conjugate the verb: "Tak, lubię" (yes, I like them).' } } ] } } } },
+ leo: { name: 'Leo', role: { fr: 'le grand-père à la casquette, sur le banc', pl: 'dziadek z ławki', en: 'the grandpa in the cap, on the bench' }, pitch: .78,
   dlg: {
    en: { nodes: {
      start: ['Good afternoon! How are you today?', { fr: "Bonjour ! Comment allez-vous aujourd'hui ?", pl: 'Dzień dobry! Jak się dziś masz?' }, 'a'],
@@ -458,18 +458,18 @@ PV.NPCS = {
           { t: 'Yes, but a bit cold.', tr: { fr: 'Oui, mais un peu froid.', pl: 'Tak, ale trochę zimno.' }, to: 'END', reply: ['Ha ha, put on a scarf, like me! Have a nice walk!', { fr: 'Ha ha, mets une écharpe, comme moi ! Bonne promenade !', pl: 'Ha ha, załóż szalik, jak ja! Miłego spaceru!' }] },
           { t: 'Weather is yes.', tr: { fr: 'Le temps est oui.', pl: 'Pogoda jest tak.' }, to: 'q2', reply: ['Eh? Is the weather nice, or not?', { fr: "Hein ? Il fait beau, ou pas ?", pl: 'Co? Pogoda jest ładna czy nie?' }], tip: { fr: "Réponds avec un adjectif : « Yes, it's beautiful ».", pl: 'Odpowiedz przymiotnikiem: „Yes, it’s beautiful”.' } } ] } },
    pl: { nodes: {
-     start: ['Dzień dobry! Jak się dziś masz?', { fr: "Bonjour ! Comment ça va aujourd'hui ?" }, 'a'],
-     q2: ['Bardzo dobrze, dziękuję. Piękna pogoda, prawda?', { fr: "Très bien, merci. Il fait beau, n'est-ce pas ?" }, 'b'],
-     end: ['Miłego spaceru!', { fr: 'Bonne promenade !' }],
-     huh: ['Co? Mam stare uszy, powtórz!', { fr: 'Hein ? Mes oreilles sont vieilles, répète !' }] },
+     start: ['Dzień dobry! Jak się dziś masz?', { fr: "Bonjour ! Comment ça va aujourd'hui ?", en: 'Good afternoon! How are you today?' }, 'a'],
+     q2: ['Bardzo dobrze, dziękuję. Piękna pogoda, prawda?', { fr: "Très bien, merci. Il fait beau, n'est-ce pas ?", en: 'Very well, thank you. Lovely weather, isn\'t it?' }, 'b'],
+     end: ['Miłego spaceru!', { fr: 'Bonne promenade !', en: 'Have a nice walk!' }],
+     huh: ['Co? Mam stare uszy, powtórz!', { fr: 'Hein ? Mes oreilles sont vieilles, répète !', en: 'Eh? My ears are old, say it again!' }] },
     opts: {
-     a: [ { t: 'Dobrze, dziękuję. A pan?', tr: { fr: 'Bien, merci. Et vous ?' }, to: 'q2' },
-          { t: 'Nieźle, dziękuję!', tr: { fr: 'Pas mal, merci !' }, to: 'q2' },
-          { t: 'Jestem Leo.', tr: { fr: 'Je suis Leo.' }, to: 'start', reply: ['Ha ha! Nie, to ja jestem Leo! Jak się masz?', { fr: "Ha ha ! Non, c'est moi Leo ! Comment ça va ?" }], tip: { fr: "« Jak się masz? » = Comment ça va ? Réponds « Dobrze, dziękuję »." } } ],
-     b: [ { t: 'Tak, dzisiaj jest pięknie!', tr: { fr: "Oui, il fait très beau aujourd'hui !" }, to: 'END', reply: ['Prawda. Przychodzę tu codziennie karmić gołębie. Miłego spaceru!', { fr: 'Oui. Je viens ici tous les jours nourrir les pigeons. Bonne promenade !' }] },
-          { t: 'Tak, ale trochę zimno.', tr: { fr: 'Oui, mais un peu froid.' }, to: 'END', reply: ['Ha ha, załóż szalik, jak ja! Miłego spaceru!', { fr: 'Ha ha, mets une écharpe, comme moi ! Bonne promenade !' }] },
-          { t: 'Pogoda jest tak.', tr: { fr: 'Le temps est oui.' }, to: 'q2', reply: ['Co? Pogoda jest ładna czy nie?', { fr: 'Hein ? Il fait beau, ou pas ?' }], tip: { fr: "Réponds avec un adjectif : « Tak, jest pięknie »." } } ] } } } },
- maya: { name: 'Maya', role: { fr: "l'étudiante au sweat vert", pl: 'studentka' }, pitch: 1.3,
+     a: [ { t: 'Dobrze, dziękuję. A pan?', tr: { fr: 'Bien, merci. Et vous ?', en: 'Fine, thanks. And you?' }, to: 'q2' },
+          { t: 'Nieźle, dziękuję!', tr: { fr: 'Pas mal, merci !', en: 'Not bad, thank you!' }, to: 'q2' },
+          { t: 'Jestem Leo.', tr: { fr: 'Je suis Leo.', en: 'I\'m Leo.' }, to: 'start', reply: ['Ha ha! Nie, to ja jestem Leo! Jak się masz?', { fr: "Ha ha ! Non, c'est moi Leo ! Comment ça va ?", en: 'Ha ha! No, I\'m Leo! How are you?' }], tip: { fr: "« Jak się masz? » = Comment ça va ? Réponds « Dobrze, dziękuję ».", en: '"Jak się masz?" = How are you? Answer "Dobrze, dziękuję" (fine, thanks).' } } ],
+     b: [ { t: 'Tak, dzisiaj jest pięknie!', tr: { fr: "Oui, il fait très beau aujourd'hui !", en: 'Yes, it\'s beautiful today!' }, to: 'END', reply: ['Prawda. Przychodzę tu codziennie karmić gołębie. Miłego spaceru!', { fr: 'Oui. Je viens ici tous les jours nourrir les pigeons. Bonne promenade !', en: 'It is. I come here every day to feed the pigeons. Have a nice walk!' }] },
+          { t: 'Tak, ale trochę zimno.', tr: { fr: 'Oui, mais un peu froid.', en: 'Yes, but a bit cold.' }, to: 'END', reply: ['Ha ha, załóż szalik, jak ja! Miłego spaceru!', { fr: 'Ha ha, mets une écharpe, comme moi ! Bonne promenade !', en: 'Ha ha, put on a scarf, like me! Have a nice walk!' }] },
+          { t: 'Pogoda jest tak.', tr: { fr: 'Le temps est oui.', en: 'Weather is yes.' }, to: 'q2', reply: ['Co? Pogoda jest ładna czy nie?', { fr: 'Hein ? Il fait beau, ou pas ?', en: 'Eh? Is the weather nice, or not?' }], tip: { fr: "Réponds avec un adjectif : « Tak, jest pięknie ».", en: 'Answer with an adjective: "Tak, jest pięknie" (yes, it\'s beautiful).' } } ] } } } },
+ maya: { name: 'Maya', role: { fr: "l'étudiante au sweat vert", pl: 'studentka', en: 'the student in the green hoodie' }, pitch: 1.3,
   dlg: {
    en: { nodes: {
      start: ['Excuse me, where is the post office?', { fr: 'Excuse-moi, où est la poste ?', pl: 'Przepraszam, gdzie jest poczta?' }, 'a'],
@@ -483,17 +483,17 @@ PV.NPCS = {
      b: [ { t: 'Good luck!', tr: { fr: 'Bonne chance !', pl: 'Powodzenia!' }, to: 'END' },
           { t: "That's nice!", tr: { fr: "C'est gentil !", pl: 'To miłe!' }, to: 'END' } ] } },
    pl: { nodes: {
-     start: ['Przepraszam, gdzie jest poczta?', { fr: 'Excuse-moi, où est la poste ?' }, 'a'],
-     q2: ['Dziękuję bardzo! Muszę wysłać list do babci.', { fr: 'Merci beaucoup ! Je dois envoyer une lettre à ma grand-mère.' }, 'b'],
-     end: ['Pa! Miłego dnia!', { fr: 'Salut ! Bonne journée !' }],
-     huh: ['Przepraszam, nie zrozumiałam.', { fr: "Pardon, je n'ai pas compris." }] },
+     start: ['Przepraszam, gdzie jest poczta?', { fr: 'Excuse-moi, où est la poste ?', en: 'Excuse me, where is the post office?' }, 'a'],
+     q2: ['Dziękuję bardzo! Muszę wysłać list do babci.', { fr: 'Merci beaucoup ! Je dois envoyer une lettre à ma grand-mère.', en: 'Thank you so much! I need to send a letter to my grandma.' }, 'b'],
+     end: ['Pa! Miłego dnia!', { fr: 'Salut ! Bonne journée !', en: 'Bye! Have a good day!' }],
+     huh: ['Przepraszam, nie zrozumiałam.', { fr: "Pardon, je n'ai pas compris.", en: 'Sorry, I didn\'t understand.' }] },
     opts: {
-     a: [ { t: 'Tam, obok apteki.', tr: { fr: 'Là-bas, à côté de la pharmacie.' }, to: 'q2' },
-          { t: 'Przepraszam, nie wiem.', tr: { fr: 'Désolé, je ne sais pas.' }, to: 'END', reply: ['Nie szkodzi, zapytam kogoś innego! Pa!', { fr: 'Pas de souci, je vais demander à quelqu’un d’autre ! Salut !' }] },
-          { t: 'To jest piekarnia.', tr: { fr: "C'est une boulangerie." }, to: 'start', reply: ['Tak, ale gdzie jest poczta?', { fr: 'Oui, mais où est la poste ?' }], tip: { fr: "On te demande où est la poste : « Tam, obok… » (là-bas, à côté de…)." } } ],
-     b: [ { t: 'Powodzenia!', tr: { fr: 'Bonne chance !' }, to: 'END' },
-          { t: 'To miłe!', tr: { fr: "C'est gentil !" }, to: 'END' } ] } } } },
- sam: { name: 'Sam', role: { fr: 'le marchand de fruits à la casquette rouge', pl: 'sprzedawca owoców' }, pitch: .95,
+     a: [ { t: 'Tam, obok apteki.', tr: { fr: 'Là-bas, à côté de la pharmacie.', en: 'Over there, next to the pharmacy.' }, to: 'q2' },
+          { t: 'Przepraszam, nie wiem.', tr: { fr: 'Désolé, je ne sais pas.', en: 'Sorry, I don\'t know.' }, to: 'END', reply: ['Nie szkodzi, zapytam kogoś innego! Pa!', { fr: 'Pas de souci, je vais demander à quelqu’un d’autre ! Salut !', en: 'No problem, I\'ll ask someone else! Bye!' }] },
+          { t: 'To jest piekarnia.', tr: { fr: "C'est une boulangerie.", en: 'It\'s a bakery.' }, to: 'start', reply: ['Tak, ale gdzie jest poczta?', { fr: 'Oui, mais où est la poste ?', en: 'Yes, but where is the post office?' }], tip: { fr: "On te demande où est la poste : « Tam, obok… » (là-bas, à côté de…).", en: 'She is asking where the post office is: "Tam, obok…" (over there, next to…).' } } ],
+     b: [ { t: 'Powodzenia!', tr: { fr: 'Bonne chance !', en: 'Good luck!' }, to: 'END' },
+          { t: 'To miłe!', tr: { fr: "C'est gentil !", en: 'That\'s nice!' }, to: 'END' } ] } } } },
+ sam: { name: 'Sam', role: { fr: 'le marchand de fruits à la casquette rouge', pl: 'sprzedawca owoców', en: 'the fruit seller in the red cap' }, pitch: .95,
   dlg: {
    en: { nodes: {
      start: ['Hello! Fresh apples, two for a pound!', { fr: 'Bonjour ! Pommes fraîches, deux pour une livre !', pl: 'Dzień dobry! Świeże jabłka, dwa za funta!' }, 'a'],
@@ -508,21 +508,21 @@ PV.NPCS = {
      b: [ { t: 'Here you are. Thank you!', tr: { fr: 'Voilà. Merci !', pl: 'Proszę. Dziękuję!' }, to: 'END' },
           { t: 'Two pounds? OK, here.', tr: { fr: "Deux livres ? D'accord, voilà.", pl: 'Dwa funty? Dobrze, proszę.' }, to: 'END' } ] } },
    pl: { nodes: {
-     start: ['Dzień dobry! Świeże jabłka, dwa za trzy złote!', { fr: 'Bonjour ! Pommes fraîches, deux pour trois złotys !' }, 'a'],
-     q1b: ['Dwa za trzy złote! Ile chcesz?', { fr: 'Deux pour trois złotys ! Tu en veux combien ?' }, 'a'],
-     q2: ['Proszę bardzo. Razem sześć złotych.', { fr: 'Voilà. Ça fait six złotys.' }, 'b'],
-     end: ['Smacznego!', { fr: 'Bon appétit !' }],
-     huh: ['Słucham? Ile jabłek?', { fr: 'Pardon ? Combien de pommes ?' }] },
+     start: ['Dzień dobry! Świeże jabłka, dwa za trzy złote!', { fr: 'Bonjour ! Pommes fraîches, deux pour trois złotys !', en: 'Hello! Fresh apples, two for three złoty!' }, 'a'],
+     q1b: ['Dwa za trzy złote! Ile chcesz?', { fr: 'Deux pour trois złotys ! Tu en veux combien ?', en: 'Two for three złoty! How many would you like?' }, 'a'],
+     q2: ['Proszę bardzo. Razem sześć złotych.', { fr: 'Voilà. Ça fait six złotys.', en: 'Here you are. That\'s six złoty.' }, 'b'],
+     end: ['Smacznego!', { fr: 'Bon appétit !', en: 'Enjoy!' }],
+     huh: ['Słucham? Ile jabłek?', { fr: 'Pardon ? Combien de pommes ?', en: 'Sorry? How many apples?' }] },
     opts: {
-     a: [ { t: 'Poproszę cztery jabłka.', tr: { fr: "Quatre pommes, s'il vous plaît." }, to: 'q2' },
-          { t: 'Ile kosztują jabłka?', tr: { fr: 'Combien coûtent les pommes ?' }, to: 'q1b' },
-          { t: 'Chcę banan.', tr: { fr: 'Je veux banane.' }, to: 'start', reply: ['Przykro mi, dziś tylko jabłka! Dwa za trzy złote!', { fr: "Désolé, que des pommes aujourd'hui ! Deux pour trois złotys !" }], tip: { fr: "Sam vend des pommes (« jabłka »)." } } ],
-     b: [ { t: 'Proszę. Dziękuję!', tr: { fr: 'Voilà. Merci !' }, to: 'END' },
-          { t: 'Sześć złotych? Dobrze, proszę.', tr: { fr: "Six złotys ? D'accord, voilà." }, to: 'END' } ] } } } }
+     a: [ { t: 'Poproszę cztery jabłka.', tr: { fr: "Quatre pommes, s'il vous plaît.", en: 'Four apples, please.' }, to: 'q2' },
+          { t: 'Ile kosztują jabłka?', tr: { fr: 'Combien coûtent les pommes ?', en: 'How much are the apples?' }, to: 'q1b' },
+          { t: 'Chcę banan.', tr: { fr: 'Je veux banane.', en: 'I want banana.' }, to: 'start', reply: ['Przykro mi, dziś tylko jabłka! Dwa za trzy złote!', { fr: "Désolé, que des pommes aujourd'hui ! Deux pour trois złotys !", en: 'Sorry, only apples today! Two for three złoty!' }], tip: { fr: "Sam vend des pommes (« jabłka »).", en: 'Sam sells apples ("jabłka").' } } ],
+     b: [ { t: 'Proszę. Dziękuję!', tr: { fr: 'Voilà. Merci !', en: 'Here you are. Thank you!' }, to: 'END' },
+          { t: 'Sześć złotych? Dobrze, proszę.', tr: { fr: "Six złotys ? D'accord, voilà.", en: 'Six złoty? OK, here you are.' }, to: 'END' } ] } } } }
 };
 PV.GREET = {
  en: [['Hi!', { fr: 'Salut !', pl: 'Cześć!' }], ['Hello there!', { fr: 'Bonjour !', pl: 'Dzień dobry!' }], ['Lovely day, isn’t it?', { fr: 'Belle journée, non ?', pl: 'Piękny dzień, prawda?' }], ['Have a nice day!', { fr: 'Bonne journée !', pl: 'Miłego dnia!' }]],
- pl: [['Cześć!', { fr: 'Salut !' }], ['Dzień dobry!', { fr: 'Bonjour !' }], ['Piękny dzień, prawda?', { fr: 'Belle journée, non ?' }], ['Miłego dnia!', { fr: 'Bonne journée !' }]]
+ pl: [['Cześć!', { fr: 'Salut !', en: 'Hi!' }], ['Dzień dobry!', { fr: 'Bonjour !', en: 'Hello!' }], ['Piękny dzień, prawda?', { fr: 'Belle journée, non ?', en: 'Lovely day, isn\'t it?' }], ['Miłego dnia!', { fr: 'Bonne journée !', en: 'Have a nice day!' }]]
 };
 Object.assign(PV.UI.fr, { newFriend: 'Nouvel ami : {n} ! +15 XP', friends: 'amis rencontrés' });
 Object.assign(PV.UI.pl, { newFriend: 'Nowy przyjaciel: {n}! +15 XP', friends: 'poznani przyjaciele' });
@@ -539,10 +539,10 @@ PV.FIRST = {
    huh: ['Almost! Try again: "Hello!"', { fr: 'Presque ! Essaie encore : « Hello ! »', pl: 'Prawie! Spróbuj jeszcze raz: „Hello!”' }] },
   opts: { a: [ { t: 'Hello!', tr: { fr: 'Bonjour !', pl: 'Cześć!' }, to: 'END' } ] } },
  pl: { nodes: {
-   start: ['Cześć! Jestem Maya. Witaj! Powiesz „Dzień dobry”?', { fr: 'Salut ! Je suis Maya. Bienvenue ! Tu peux dire « Dzień dobry » ?' }, 'a'],
-   end: ['Wspaniale! Właśnie mówisz po polsku!', { fr: 'Génial ! Tu viens de parler polonais !' }],
-   huh: ['Prawie! Spróbuj jeszcze raz: „Dzień dobry!”', { fr: 'Presque ! Essaie encore : « Dzień dobry ! »' }] },
-  opts: { a: [ { t: 'Dzień dobry!', tr: { fr: 'Bonjour !' }, to: 'END' } ] } }
+   start: ['Cześć! Jestem Maya. Witaj! Powiesz „Dzień dobry”?', { fr: 'Salut ! Je suis Maya. Bienvenue ! Tu peux dire « Dzień dobry » ?', en: 'Hi! I\'m Maya. Welcome! Can you say "Dzień dobry"?' }, 'a'],
+   end: ['Wspaniale! Twoje pierwsze słowa po polsku!', { fr: 'Génial ! Tes premiers mots en polonais !', en: 'Wonderful! Your first words in Polish!' }],
+   huh: ['Prawie! Spróbuj jeszcze raz: „Dzień dobry!”', { fr: 'Presque ! Essaie encore : « Dzień dobry ! »', en: 'Almost! Try again: "Dzień dobry!"' }] },
+  opts: { a: [ { t: 'Dzień dobry!', tr: { fr: 'Bonjour !', en: 'Hello!' }, to: 'END' } ] } }
 };
 /* quand on connaît déjà un habitant : il prend de tes nouvelles */
 PV.FOLLOW = {
@@ -561,37 +561,37 @@ PV.FOLLOW = {
    c: [ { t: 'Yes, I love it here!', tr: { fr: "Oui, j'adore cet endroit !", pl: 'Tak, uwielbiam to miejsce!' }, to: 'END', reply: ["Me too! I'm so glad you're here. See you soon!", { fr: 'Moi aussi ! Ça me fait plaisir que tu sois là. À bientôt !', pl: 'Ja też! Cieszę się, że tu jesteś. Do zobaczenia!' }] },
         { t: 'It is beautiful!', tr: { fr: "C'est magnifique !", pl: 'Jest tu pięknie!' }, to: 'END', reply: ['Isn\'t it? See you soon!', { fr: "N'est-ce pas ? À bientôt !", pl: 'Prawda? Do zobaczenia!' }] } ] } },
  pl: { nodes: {
-   start: ['O, to znowu ty! Jak się dziś masz?', { fr: "Oh, c'est encore toi ! Comment ça va aujourd'hui ?" }, 'a'],
-   q2: ['Co dziś porabiasz?', { fr: "Qu'est-ce que tu fais de beau aujourd'hui ?" }, 'b'],
-   q3: ['Podoba ci się {c}?', { fr: 'Tu aimes {c} ?' }, 'c'],
-   end: ['Do zobaczenia!', { fr: 'À bientôt !' }],
-   huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?' }] },
+   start: ['O, to znowu ty! Jak się dziś masz?', { fr: "Oh, c'est encore toi ! Comment ça va aujourd'hui ?", en: 'Oh, it\'s you again! How are you today?' }, 'a'],
+   q2: ['Co dziś porabiasz?', { fr: "Qu'est-ce que tu fais de beau aujourd'hui ?", en: 'What are you up to today?' }, 'b'],
+   q3: ['Podoba ci się {c}?', { fr: 'Tu aimes {c} ?', en: 'Do you like {c}?' }, 'c'],
+   end: ['Do zobaczenia!', { fr: 'À bientôt !', en: 'See you soon!' }],
+   huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?', en: 'Sorry, can you say that again?' }] },
   opts: {
-   a: [ { t: 'Świetnie, dzięki!', tr: { fr: 'Super, merci !' }, to: 'q2', reply: ['Super! Co dziś porabiasz?', { fr: "Super ! Qu'est-ce que tu fais de beau aujourd'hui ?" }] },
-        { t: 'Nieźle, a ty?', tr: { fr: 'Pas mal, et toi ?' }, to: 'q2', reply: ['Bardzo dobrze, dzięki, że pytasz! Co dziś porabiasz?', { fr: "Très bien, merci de demander ! Qu'est-ce que tu fais de beau aujourd'hui ?" }] } ],
-   b: [ { t: 'Uczę się nowych słów.', tr: { fr: "J'apprends de nouveaux mots." }, to: 'q3', reply: ['Brawo! Mówisz coraz lepiej. Podoba ci się {c}?', { fr: 'Bravo ! Tu parles de mieux en mieux. Tu aimes {c} ?' }] },
-        { t: 'Idę do piekarni.', tr: { fr: 'Je vais à la boulangerie.' }, to: 'q3', reply: ['Mmm, pozdrów ode mnie Toma! Podoba ci się {c}?', { fr: 'Mmm, passe le bonjour à Tom ! Tu aimes {c} ?' }] },
-        { t: 'Spaceruję po rynku.', tr: { fr: 'Je me promène sur la place.' }, to: 'q3', reply: ['Piękny dzień na spacer! Podoba ci się {c}?', { fr: 'Belle journée pour se promener ! Tu aimes {c} ?' }] } ],
-   c: [ { t: 'Tak, bardzo mi się podoba!', tr: { fr: 'Oui, ça me plaît beaucoup !' }, to: 'END', reply: ['Cieszę się! Do zobaczenia!', { fr: 'Ça me fait plaisir ! À bientôt !' }] },
-        { t: 'Jest tu pięknie!', tr: { fr: "C'est magnifique ici !" }, to: 'END', reply: ['Prawda? Do zobaczenia!', { fr: "N'est-ce pas ? À bientôt !" }] } ] } }
+   a: [ { t: 'Świetnie, dzięki!', tr: { fr: 'Super, merci !', en: 'Great, thanks!' }, to: 'q2', reply: ['Super! Co dziś porabiasz?', { fr: "Super ! Qu'est-ce que tu fais de beau aujourd'hui ?", en: 'Great! What are you up to today?' }] },
+        { t: 'Nieźle, a ty?', tr: { fr: 'Pas mal, et toi ?', en: 'Not bad, and you?' }, to: 'q2', reply: ['Bardzo dobrze, dzięki, że pytasz! Co dziś porabiasz?', { fr: "Très bien, merci de demander ! Qu'est-ce que tu fais de beau aujourd'hui ?", en: 'Very well, thanks for asking! What are you up to today?' }] } ],
+   b: [ { t: 'Uczę się nowych słów.', tr: { fr: "J'apprends de nouveaux mots.", en: 'I\'m learning new words.' }, to: 'q3', reply: ['Brawo! Mówisz coraz lepiej. Podoba ci się {c}?', { fr: 'Bravo ! Tu parles de mieux en mieux. Tu aimes {c} ?', en: 'Brilliant! You speak better every day. Do you like {c}?' }] },
+        { t: 'Idę do piekarni.', tr: { fr: 'Je vais à la boulangerie.', en: 'I\'m going to the bakery.' }, to: 'q3', reply: ['Mmm, pozdrów ode mnie Toma! Podoba ci się {c}?', { fr: 'Mmm, passe le bonjour à Tom ! Tu aimes {c} ?', en: 'Mmm, say hello to Tom for me! Do you like {c}?' }] },
+        { t: 'Spaceruję po rynku.', tr: { fr: 'Je me promène sur la place.', en: 'I\'m walking around the square.' }, to: 'q3', reply: ['Piękny dzień na spacer! Podoba ci się {c}?', { fr: 'Belle journée pour se promener ! Tu aimes {c} ?', en: 'Lovely day for a walk! Do you like {c}?' }] } ],
+   c: [ { t: 'Tak, bardzo mi się podoba!', tr: { fr: 'Oui, ça me plaît beaucoup !', en: 'Yes, I like it a lot!' }, to: 'END', reply: ['Cieszę się! Do zobaczenia!', { fr: 'Ça me fait plaisir ! À bientôt !', en: 'I\'m glad! See you soon!' }] },
+        { t: 'Jest tu pięknie!', tr: { fr: "C'est magnifique ici !", en: 'It\'s beautiful here!' }, to: 'END', reply: ['Prawda? Do zobaczenia!', { fr: "N'est-ce pas ? À bientôt !", en: 'Isn\'t it? See you soon!' }] } ] } }
 };
 /* demande du jour : un habitant a besoin de toi (c : pays concernés, '*' = tous) */
 PV.QUESTS = [
- { id: 'cat', c: '*', giver: 'leo', type: 'find', target: 'cat', en: ["Have you seen my cat? I think he's sleeping on a bench.", { fr: "Tu as vu mon chat ? Je crois qu'il dort sur un banc.", pl: 'Widzisz gdzieś mojego kota? Chyba śpi na ławce.' }], pl: ['Widzisz gdzieś mojego kota? Chyba śpi na ławce.', { fr: "Tu vois mon chat quelque part ? Je crois qu'il dort sur un banc." }] },
- { id: 'dog', c: '*', giver: 'maya', type: 'find', target: 'dog', en: ['A little dog is walking around the square. Can you find him?', { fr: 'Un petit chien se promène sur la place. Tu peux le trouver ?', pl: 'Po placu spaceruje mały pies. Znajdziesz go?' }], pl: ['Po rynku spaceruje mały pies. Znajdziesz go?', { fr: 'Un petit chien se promène sur la place. Tu peux le trouver ?' }] },
- { id: 'talkRosa', c: '*', giver: 'sam', type: 'talk', target: 'rosa', en: ['Rosa the florist wants to meet you. Go and say hello!', { fr: 'Rosa la fleuriste veut te rencontrer. Va lui dire bonjour !', pl: 'Kwiaciarka Rosa chce cię poznać. Idź się przywitać!' }], pl: ['Kwiaciarka Rosa chce cię poznać. Idź się przywitać!', { fr: 'Rosa la fleuriste veut te rencontrer. Va lui dire bonjour !' }] },
- { id: 'speak5', c: '*', giver: 'rosa', type: 'say', n: 5, en: ["Let's practise! Say five sentences out loud today.", { fr: "On s'entraîne ! Dis cinq phrases à voix haute aujourd'hui.", pl: 'Poćwiczmy! Powiedz dziś na głos pięć zdań.' }], pl: ['Poćwiczmy! Powiedz dziś na głos pięć zdań.', { fr: "On s'entraîne ! Dis cinq phrases à voix haute aujourd'hui." }] },
- { id: 'bakery', c: '*', giver: 'maya', type: 'bakery', en: ["I'm hungry! Can you buy something at the bakery?", { fr: "J'ai faim ! Tu peux acheter quelque chose à la boulangerie ?", pl: 'Jestem głodna! Kupisz coś w piekarni?' }], pl: ['Jestem głodna! Kupisz coś w piekarni?', { fr: "J'ai faim ! Tu peux acheter quelque chose à la boulangerie ?" }] },
+ { id: 'cat', c: '*', giver: 'leo', type: 'find', target: 'cat', en: ["Have you seen my cat? I think he's sleeping on a bench.", { fr: "Tu as vu mon chat ? Je crois qu'il dort sur un banc.", pl: 'Widzisz gdzieś mojego kota? Chyba śpi na ławce.' }], pl: ['Widzisz gdzieś mojego kota? Chyba śpi na ławce.', { fr: "Tu vois mon chat quelque part ? Je crois qu'il dort sur un banc.", en: 'Can you see my cat anywhere? I think he\'s sleeping on a bench.' }] },
+ { id: 'dog', c: '*', giver: 'maya', type: 'find', target: 'dog', en: ['A little dog is walking around the square. Can you find him?', { fr: 'Un petit chien se promène sur la place. Tu peux le trouver ?', pl: 'Po placu spaceruje mały pies. Znajdziesz go?' }], pl: ['Po rynku spaceruje mały pies. Znajdziesz go?', { fr: 'Un petit chien se promène sur la place. Tu peux le trouver ?', en: 'A little dog is walking around the square. Can you find him?' }] },
+ { id: 'talkRosa', c: '*', giver: 'sam', type: 'talk', target: 'rosa', en: ['Rosa the florist wants to meet you. Go and say hello!', { fr: 'Rosa la fleuriste veut te rencontrer. Va lui dire bonjour !', pl: 'Kwiaciarka Rosa chce cię poznać. Idź się przywitać!' }], pl: ['Kwiaciarka Rosa chce cię poznać. Idź się przywitać!', { fr: 'Rosa la fleuriste veut te rencontrer. Va lui dire bonjour !', en: 'Rosa the florist wants to meet you. Go and say hello!' }] },
+ { id: 'speak5', c: '*', giver: 'rosa', type: 'say', n: 5, en: ["Let's practise! Say five sentences out loud today.", { fr: "On s'entraîne ! Dis cinq phrases à voix haute aujourd'hui.", pl: 'Poćwiczmy! Powiedz dziś na głos pięć zdań.' }], pl: ['Poćwiczmy! Powiedz dziś na głos pięć zdań.', { fr: "On s'entraîne ! Dis cinq phrases à voix haute aujourd'hui.", en: 'Let\'s practise! Say five sentences out loud today.' }] },
+ { id: 'bakery', c: '*', giver: 'maya', type: 'bakery', en: ["I'm hungry! Can you buy something at the bakery?", { fr: "J'ai faim ! Tu peux acheter quelque chose à la boulangerie ?", pl: 'Jestem głodna! Kupisz coś w piekarni?' }], pl: ['Jestem głodna! Kupisz coś w piekarni?', { fr: "J'ai faim ! Tu peux acheter quelque chose à la boulangerie ?", en: 'I\'m hungry! Can you buy something at the bakery?' }] },
  { id: 'phone', c: 'gb', giver: 'rosa', type: 'find', target: 'phonebox', en: ['I need to call my mum. Where is the red phone box?', { fr: 'Je dois appeler ma mère. Où est la cabine téléphonique rouge ?', pl: 'Muszę zadzwonić do mamy. Gdzie jest czerwona budka telefoniczna?' }] },
  { id: 'unicorn', c: 'gb', giver: 'maya', type: 'find', target: 'unicorn', en: ['Little unicorns are hiding in town. Can you find one?', { fr: 'De petites licornes se cachent en ville. Tu peux en trouver une ?', pl: 'W mieście ukrywają się małe jednorożce. Znajdziesz jednego?' }] },
  { id: 'castle', c: 'gb', giver: 'sam', type: 'find', target: 'castle', en: ['Look up! Can you see the castle on the rock?', { fr: 'Lève les yeux ! Tu vois le château sur le rocher ?', pl: 'Spójrz w górę! Widzisz zamek na skale?' }] },
  { id: 'statue', c: 'gb', giver: 'leo', type: 'find', target: 'statue', en: ['There is a statue of a loyal little dog near the fountain. Can you find it?', { fr: "Il y a la statue d'un petit chien fidèle près de la fontaine. Tu la trouves ?", pl: 'Przy fontannie stoi pomnik wiernego pieska. Znajdziesz go?' }] },
- { id: 'dwarf', c: 'pl', giver: 'maya', type: 'find', target: 'dwarf', pl: ['W mieście ukrywają się krasnale. Znajdziesz jednego?', { fr: 'Des krasnale se cachent en ville. Tu peux en trouver un ?' }] },
- { id: 'kiosk', c: 'pl', giver: 'leo', type: 'find', target: 'kiosk', pl: ['Chcę kupić gazetę. Gdzie jest kiosk?', { fr: 'Je veux acheter le journal. Où est le kiosque ?' }] },
- { id: 'car', c: 'pl', giver: 'sam', type: 'find', target: 'car', pl: ['Mój stary maluch stoi przy rynku. Znajdziesz go?', { fr: 'Ma vieille Maluch est garée au bord de la place. Tu la trouves ?' }] },
- { id: 'pillory', c: 'pl', giver: 'leo', type: 'find', target: 'pillory', pl: ['Na rynku stoi stary pręgierz. Wiesz, gdzie?', { fr: 'Sur la place, il y a un vieux pilori. Tu sais où ?' }] }
+ { id: 'dwarf', c: 'pl', giver: 'maya', type: 'find', target: 'dwarf', pl: ['W mieście ukrywają się krasnale. Znajdziesz jednego?', { fr: 'Des krasnale se cachent en ville. Tu peux en trouver un ?', en: 'Little dwarfs (krasnale) are hiding in town. Can you find one?' }] },
+ { id: 'kiosk', c: 'pl', giver: 'leo', type: 'find', target: 'kiosk', pl: ['Chcę kupić gazetę. Gdzie jest kiosk?', { fr: 'Je veux acheter le journal. Où est le kiosque ?', en: 'I want to buy a newspaper. Where is the kiosk?' }] },
+ { id: 'car', c: 'pl', giver: 'sam', type: 'find', target: 'car', pl: ['Mój stary maluch stoi przy rynku. Znajdziesz go?', { fr: 'Ma vieille Maluch est garée au bord de la place. Tu la trouves ?', en: 'My old Maluch is parked by the square. Can you find it?' }] },
+ { id: 'pillory', c: 'pl', giver: 'leo', type: 'find', target: 'pillory', pl: ['Na rynku stoi stary pręgierz. Wiesz, gdzie?', { fr: 'Sur la place, il y a un vieux pilori. Tu sais où ?', en: 'There is an old pillory on the square. Do you know where?' }] }
 ];
-PV.QUEST_OK = { en: { t: 'Of course!', tr: { fr: 'Bien sûr !', pl: 'Jasne!' }, reply: ['Thank you so much!', { fr: 'Merci beaucoup !', pl: 'Dziękuję bardzo!' }] }, pl: { t: 'Jasne!', tr: { fr: 'Bien sûr !' }, reply: ['Dziękuję bardzo!', { fr: 'Merci beaucoup !' }] } };
+PV.QUEST_OK = { en: { t: 'Of course!', tr: { fr: 'Bien sûr !', pl: 'Jasne!' }, reply: ['Thank you so much!', { fr: 'Merci beaucoup !', pl: 'Dziękuję bardzo!' }] }, pl: { t: 'Jasne!', tr: { fr: 'Bien sûr !', en: 'Of course!' }, reply: ['Dziękuję bardzo!', { fr: 'Merci beaucoup !', en: 'Thank you so much!' }] } };
 PV.COLLECT = { unicorn: 5, dwarf: 5 };
 Object.assign(PV.WORDS, { christmastree: { en: 'Christmas tree', pl: 'choinka', fr: 'sapin de Noël', ex: { en: 'The Christmas tree has lots of lights.', pl: 'Choinka ma dużo światełek.', fr: 'Le sapin de Noël a plein de lumières.' } } });
 PV.TOWN_IDS.push('christmastree');
@@ -644,27 +644,27 @@ PV.FOLLOW2 = {
          { t: 'When I have time.', tr: { fr: "Quand j'ai le temps.", pl: 'Kiedy mam czas.' }, to: 'END', reply: ["That's fine. It's always nice to see you!", { fr: 'Pas de souci. Ça me fait toujours plaisir de te voir !', pl: 'W porządku. Zawsze miło cię widzieć!' }] } ] } } ],
  pl: [
   { nodes: {
-    start: ['Znowu cześć! Powiedz, co lubisz jeść?', { fr: "Re-bonjour ! Dis-moi, qu'est-ce que tu aimes manger ?" }, 'a'],
-    q2: ['Gotujesz w domu?', { fr: 'Tu cuisines chez toi ?' }, 'b'],
-    end: ['Do zobaczenia!', { fr: 'À bientôt !' }],
-    huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?' }] },
+    start: ['Znowu cześć! Powiedz, co lubisz jeść?', { fr: "Re-bonjour ! Dis-moi, qu'est-ce que tu aimes manger ?", en: 'Hello again! Tell me, what do you like to eat?' }, 'a'],
+    q2: ['Gotujesz w domu?', { fr: 'Tu cuisines chez toi ?', en: 'Do you cook at home?' }, 'b'],
+    end: ['Do zobaczenia!', { fr: 'À bientôt !', en: 'See you soon!' }],
+    huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?', en: 'Sorry, can you say that again?' }] },
    opts: {
-    a: [ { t: 'Uwielbiam ciasta!', tr: { fr: "J'adore les gâteaux !" }, to: 'q2', reply: ['Ja też! W piekarni są świetne ciasta. Gotujesz w domu?', { fr: 'Moi aussi ! La boulangerie a des gâteaux incroyables. Tu cuisines chez toi ?' }] },
-         { t: 'Lubię pierogi.', tr: { fr: "J'aime les pierogi." }, to: 'q2', reply: ['Kto nie lubi pierogów? Najlepsze są w barze mlecznym. Gotujesz w domu?', { fr: "Qui n'aime pas les pierogi ? Les meilleurs sont au bar mleczny. Tu cuisines chez toi ?" }] },
-         { t: 'Lubię owoce i warzywa.', tr: { fr: "J'aime les fruits et les légumes." }, to: 'q2', reply: ['Bardzo zdrowo! Sam ma świeże jabłka. Gotujesz w domu?', { fr: 'Très sain ! Sam a des pommes fraîches. Tu cuisines chez toi ?' }], self: { sam: ['Bardzo zdrowo! Moje jabłka są najlepsze. Gotujesz w domu?', { fr: 'Très sain ! Mes pommes sont les meilleures. Tu cuisines chez toi ?' }] } } ],
-    b: [ { t: 'Tak, codziennie.', tr: { fr: 'Oui, tous les jours.' }, to: 'END', reply: ['Super! Przynieś mi kiedyś coś do spróbowania. Do zobaczenia!', { fr: 'Super ! Apporte-moi quelque chose à goûter un jour. À bientôt !' }] },
-         { t: 'Nie, raczej nie.', tr: { fr: 'Non, pas vraiment.' }, to: 'END', reply: ['Ja też nie! Dlatego uwielbiam piekarnię. Do zobaczenia!', { fr: "Moi non plus ! C'est pour ça que j'adore la boulangerie. À bientôt !" }] } ] } },
+    a: [ { t: 'Uwielbiam ciasta!', tr: { fr: "J'adore les gâteaux !", en: 'I love cakes!' }, to: 'q2', reply: ['Ja też! W piekarni są świetne ciasta. Gotujesz w domu?', { fr: 'Moi aussi ! La boulangerie a des gâteaux incroyables. Tu cuisines chez toi ?', en: 'Me too! The bakery has amazing cakes. Do you cook at home?' }] },
+         { t: 'Lubię pierogi.', tr: { fr: "J'aime les pierogi.", en: 'I like pierogi.' }, to: 'q2', reply: ['Kto nie lubi pierogów? Najlepsze są w barze mlecznym. Gotujesz w domu?', { fr: "Qui n'aime pas les pierogi ? Les meilleurs sont au bar mleczny. Tu cuisines chez toi ?", en: 'Who doesn\'t like pierogi? The best ones are at the milk bar. Do you cook at home?' }] },
+         { t: 'Lubię owoce i warzywa.', tr: { fr: "J'aime les fruits et les légumes.", en: 'I like fruit and vegetables.' }, to: 'q2', reply: ['Bardzo zdrowo! Sam ma świeże jabłka. Gotujesz w domu?', { fr: 'Très sain ! Sam a des pommes fraîches. Tu cuisines chez toi ?', en: 'Very healthy! Sam has fresh apples. Do you cook at home?' }], self: { sam: ['Bardzo zdrowo! Moje jabłka są najlepsze. Gotujesz w domu?', { fr: 'Très sain ! Mes pommes sont les meilleures. Tu cuisines chez toi ?', en: 'Very healthy! My apples are the best. Do you cook at home?' }] } } ],
+    b: [ { t: 'Tak, codziennie.', tr: { fr: 'Oui, tous les jours.', en: 'Yes, every day.' }, to: 'END', reply: ['Super! Przynieś mi kiedyś coś do spróbowania. Do zobaczenia!', { fr: 'Super ! Apporte-moi quelque chose à goûter un jour. À bientôt !', en: 'Lovely! Bring me something to try one day. See you soon!' }] },
+         { t: 'Nie, raczej nie.', tr: { fr: 'Non, pas vraiment.', en: 'No, not really.' }, to: 'END', reply: ['Ja też nie! Dlatego uwielbiam piekarnię. Do zobaczenia!', { fr: "Moi non plus ! C'est pour ça que j'adore la boulangerie. À bientôt !", en: 'Me neither! That\'s why I love the bakery. See you soon!' }] } ] } },
   { nodes: {
-    start: ['Cześć! Powiedz, jakie jest twoje ulubione miejsce tutaj?', { fr: 'Salut ! Dis-moi, quel est ton endroit préféré ici ?' }, 'a'],
-    q2: ['Przychodzisz tu codziennie?', { fr: 'Tu viens ici tous les jours ?' }, 'b'],
-    end: ['Do zobaczenia!', { fr: 'À bientôt !' }],
-    huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?' }] },
+    start: ['Cześć! Powiedz, jakie jest twoje ulubione miejsce tutaj?', { fr: 'Salut ! Dis-moi, quel est ton endroit préféré ici ?', en: 'Hi! Tell me, what\'s your favourite place here?' }, 'a'],
+    q2: ['Przychodzisz tu codziennie?', { fr: 'Tu viens ici tous les jours ?', en: 'Do you come here every day?' }, 'b'],
+    end: ['Do zobaczenia!', { fr: 'À bientôt !', en: 'See you soon!' }],
+    huh: ['Przepraszam, możesz powtórzyć?', { fr: 'Pardon, tu peux répéter ?', en: 'Sorry, can you say that again?' }] },
    opts: {
-    a: [ { t: 'Rynek.', tr: { fr: 'La place du marché.' }, to: 'q2', reply: ['Moje też! Uwielbiam tu patrzeć na ludzi. Przychodzisz tu codziennie?', { fr: "Le mien aussi ! J'adore regarder les gens ici. Tu viens tous les jours ?" }] },
-         { t: 'Piekarnia.', tr: { fr: 'La boulangerie.' }, to: 'q2', reply: ['Dobry wybór! Tak tam pięknie pachnie. Przychodzisz tu codziennie?', { fr: 'Bon choix ! Ça sent si bon. Tu viens tous les jours ?' }] },
-         { t: 'Fontanna.', tr: { fr: 'La fontaine.' }, to: 'q2', reply: ['Tam jest tak spokojnie. Przychodzisz tu codziennie?', { fr: "C'est si paisible là-bas. Tu viens tous les jours ?" }] } ],
-    b: [ { t: 'Tak, staram się!', tr: { fr: "Oui, j'essaie !" }, to: 'END', reply: ['Super! To do jutra!', { fr: 'Super ! Alors à demain !' }] },
-         { t: 'Kiedy mam czas.', tr: { fr: "Quand j'ai le temps." }, to: 'END', reply: ['W porządku. Zawsze miło cię widzieć!', { fr: 'Pas de souci. Ça me fait toujours plaisir de te voir !' }] } ] } } ]
+    a: [ { t: 'Rynek.', tr: { fr: 'La place du marché.', en: 'The market square.' }, to: 'q2', reply: ['Moje też! Uwielbiam tu patrzeć na ludzi. Przychodzisz tu codziennie?', { fr: "Le mien aussi ! J'adore regarder les gens ici. Tu viens tous les jours ?", en: 'Mine too! I love watching people here. Do you come here every day?' }] },
+         { t: 'Piekarnia.', tr: { fr: 'La boulangerie.', en: 'The bakery.' }, to: 'q2', reply: ['Dobry wybór! Tak tam pięknie pachnie. Przychodzisz tu codziennie?', { fr: 'Bon choix ! Ça sent si bon. Tu viens tous les jours ?', en: 'Good choice! It smells so good. Do you come here every day?' }] },
+         { t: 'Fontanna.', tr: { fr: 'La fontaine.', en: 'The fountain.' }, to: 'q2', reply: ['Tam jest tak spokojnie. Przychodzisz tu codziennie?', { fr: "C'est si paisible là-bas. Tu viens tous les jours ?", en: 'It\'s so peaceful there. Do you come here every day?' }] } ],
+    b: [ { t: 'Tak, staram się!', tr: { fr: "Oui, j'essaie !", en: 'Yes, I try!' }, to: 'END', reply: ['Super! To do jutra!', { fr: 'Super ! Alors à demain !', en: 'Great! Then see you tomorrow!' }] },
+         { t: 'Kiedy mam czas.', tr: { fr: "Quand j'ai le temps.", en: 'When I have time.' }, to: 'END', reply: ['W porządku. Zawsze miło cię widzieć!', { fr: 'Pas de souci. Ça me fait toujours plaisir de te voir !', en: 'That\'s fine. It\'s always nice to see you!' }] } ] } } ]
 };
 Object.assign(PV.UI.fr, { friendsTitle: 'Tes amis', collLeft: 'Encore à trouver dans la ville : {n}', collAll: 'Tout est trouvé, bravo !' });
 Object.assign(PV.UI.pl, { friendsTitle: 'Twoi przyjaciele', collLeft: 'Do znalezienia w mieście: {n}', collAll: 'Wszystko znalezione, brawo!' });

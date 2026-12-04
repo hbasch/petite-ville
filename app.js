@@ -46,7 +46,7 @@ function storyLang() {
   if (!PV.applyStoryLang) return;
   if (PV.hasStoryLang(ui)) { PV.applyStoryLang(ui); return; }
   if (ui === 'pl' && !storyLang.busy) {
-    storyLang.busy = true; const s = document.createElement('script'); s.src = 'i18n/story-pl.js?v=1';
+    storyLang.busy = true; const s = document.createElement('script'); s.src = 'i18n/story-pl.js?v=2';
     s.onload = () => { storyLang.busy = false; if (ui === 'pl') PV.applyStoryLang('pl'); }; s.onerror = () => { storyLang.busy = false; };
     document.head.appendChild(s);
   } else if (ui !== 'pl') PV.applyStoryLang('fr');
@@ -91,6 +91,7 @@ function say(t, o) {
   const it = { t, o };
   if (voxBusy) voxQ.push(it); else runVox(it);
 }
+window.PVSay = (t, who) => say(t, { who: who || 'maya' }); /* (04/12) « Tes premiers mots » */
 window.PVSpeaking = () => (!vox.paused && !vox.ended && vox.src.indexOf('data:') !== 0) || speechSynthesis.speaking;
 /* (01/12) attendre que les voix (en cours et en file) se taisent : au moins min ms, au plus max ms */
 function whenQuiet(fn, min, max) { const t0 = Date.now(), tick = () => { const e = Date.now() - t0; if (e >= max || (e >= min && !voxBusy && !voxQ.length && !window.PVSpeaking())) fn(); else setTimeout(tick, 150); }; setTimeout(tick, Math.min(min, 300)); }
@@ -729,7 +730,7 @@ function renderOnb() {
 }
 /* (29/11) six langues d'interface : une liste déroulante (les boutons ne tenaient plus) */
 if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); store.set('pv_ui_pick', '1'); renderOnb(); };
-document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; renderOnb(); });
+document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; if (!store.get('pv_ui_pick')) { ui = onbT === 'pl' ? 'en' : (UI_AUTO(NAV_UI) ? NAV_UI : 'fr'); if ($('uiSel')) $('uiSel').value = ui; } /* (04/12) apprendre le polonais : l'interface passe en anglais */ renderOnb(); });
 $('onbGo').onclick = () => { P = normalizeP({ ui, t: onbT }); save(true); start(); };
 $('onbLogin').onclick = () => openAuth('login');
 
@@ -799,7 +800,8 @@ async function boot() {
 
 /* ---------- démarrage ---------- */
 function start() {
-  if (P.ui === 'en' && !UI_PICKED) P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
+  if (P.ui === 'en' && !UI_PICKED && P.t !== 'pl') P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
+  if (P.t === 'pl' && !UI_PICKED && P.ui !== 'en') P.ui = 'en'; /* (04/12) ceux qui apprennent le polonais parlent anglais : interface en anglais, sauf choix explicite */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
   touchDay(); applyUI(); save();
@@ -838,7 +840,7 @@ function start() {
         }
         if (kind === 'feed') { L.cats[id] = today(); addXP(5); save(); PVSFX('ok'); }
         if (kind === 'pet') PVSFX('purr');
-        const l = mine && kind === 'pet' ? [CAT_TXT().petMine[0].replace('{n}', nm), CAT_TXT().petMine[1]] : lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
+        const l = mine && kind === 'pet' ? [CAT_TXT().petMine[0].replace('{n}', nm), CAT_TXT().petMine[1].replace('{n}', nm)] : lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
       } };
     if (P.items && P.items.rose) PVClay.playerLook.rose = true;
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); if (PVNet) setTimeout(() => PVNet.start(), 800); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
@@ -1294,18 +1296,18 @@ function render(line, tr, key) {
   line = fill(line, CV()); lastLine = line; lastLineTr = fill((tr || {})[ui] || '', CV()); $('dLine').textContent = line; $('dTrTxt').textContent = fill((tr || {})[ui] || '', CV());
   curOpts = key ? DD().opts[key].filter(o => !o.need || (window.PVStory && PVStory.has(o.need))) : [];
   const box = $('dOpts'); box.innerHTML = '';
-  const rc = (L && L.recall) || {}, recallAll = curOpts.some(o => !o.again && !o.dk && (rc[o.t] || 0) >= 3 && !!(o.tr[ui]));
+  const rc = (L && L.recall) || {}, recallAll = curOpts.some(o => !o.again && !o.dk && !o.g && (rc[o.t] || 0) >= 3 && !!(o.tr[ui]));
   curOpts.forEach(o => {
-    const b = el('button', 'opt'); b.type = 'button';
+    const b = el('button', 'opt' + (o.g ? ' gest' : '')); b.type = 'button';
     /* petite icône pour entendre comment se dit la réponse (rien ne se lit tout seul) */
     const sp = el('span', 'optSpk'); sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', U.listen); sp.appendChild(icon('spk'));
     sp.onclick = e => { e.stopPropagation(); say(o.t, { who: 'you', rate: 1 }); };
     /* une réponse fausse (celles qui ont une astuce) ne se fait pas prononcer : on n'entend que de l'anglais correct */
-    if (o.tip) sp.style.display = 'none';
+    if (o.tip || o.g) sp.style.display = 'none'; /* (04/12) o.g : un geste ou un objet (jour 1 polonais), rien à prononcer */
     /* retrouver de mémoire : une réplique déjà réussie 3 fois s'affiche d'abord en français ; il faut la dire en anglais,
        ou toucher une première fois pour voir l'anglais, puis une seconde pour la choisir (la recherche : le rappel apprend plus que la reconnaissance) */
     /* tout ou rien : si une réponse est à retrouver de mémoire, toutes passent en français (sinon la seule en français trahit la bonne) */
-    const hide = recallAll && !o.again && !o.dk && !!(o.tr[ui]);
+    const hide = recallAll && !o.again && !o.dk && !o.g && !!(o.tr[ui]);
     if (hide) {
       const en = el('span', null, o.tr[ui]), hint = el('div', 'fr', U.recallHint || 'Dis-le en anglais · touche pour voir');
       sp.style.visibility = 'hidden'; b.classList.add('recall'); b.append(en, hint, sp);

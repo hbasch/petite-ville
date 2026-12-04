@@ -31,7 +31,7 @@
   }
   let capCb = null;
   function caption(text, cb) {
-    ui(); $('stCapTxt').textContent = text; $('stCap').classList.remove('hidden'); capCb = cb || null;
+    ui(); $('stCapTxt').textContent = text; $('stCapGo').textContent = (A().ui && A().ui() === 'en') ? 'Continue ›' : tx('Continuer ›'); /* (04/12) bouton traduit */ $('stCap').classList.remove('hidden'); capCb = cb || null;
     $('stCap').onclick = () => { $('stCap').classList.add('hidden'); const f = capCb; capCb = null; if (f) f(); };
   }
   function carnet() {
@@ -94,7 +94,7 @@
     if (o.flag) flag(o.flag);
     if (!test || o.pl == null) return null;
     const lv = o.lv || 1; test.ans[lv] = (test.ans[lv] || 0) + 1; if (o.pl) test.ok[lv] = (test.ok[lv] || 0) + 1; else test.fail[lv] = 1;
-    if (test.fail[lv] && test.ans[lv] >= 2 && o.to !== 'END') return { to: 'END', reply: ["Don't worry. Let's talk later!", { fr: 'Pas de souci. On parlera plus tard !' }] };
+    if (test.fail[lv] && test.ans[lv] >= 2 && o.to !== 'END') return { to: 'END', reply: ["Don't worry. Let's talk later!", { fr: tx('Pas de souci. On parlera plus tard !') }] };
     return null;
   }
   /* niveau du cadre européen : le plus haut niveau dont tous les niveaux en dessous sont validés */
@@ -120,7 +120,7 @@
   const town = () => A().town();
   function startCard() {
     const t = S1().start;
-    card(t.title, t.text, [[t.deb, () => begin('deb', false)], [t.test, () => begin('deb', true)], [t.free, () => { A().L().story = { off: 1 }; A().save(); A().freeStart(); }, 'btn ghost']]);
+    card(t.title, t.text, [[t.deb, () => begin('deb', false)], [t.test, () => begin('deb', true)]]); /* (04/12) plus de mode libre : l'histoire est imposée */
   }
   function begin(reg, withTest) { A().L().story = { ch: 1, step: 'prologue', reg, coins: 0, has: {}, test: withTest ? 1 : 0 }; A().save(); prologue(); }
   let fIv = 0;
@@ -380,7 +380,7 @@
     boot() {
       ui(); const s = st();
       if (gated()) { carnet(); return false; }
-      if (s && s.off) return false;
+      if (s && s.off) { A().L().story = null; A().save(); startCard(); return true; } /* (04/12) ceux qui avaient choisi le mode libre : on leur propose l'histoire */
       if (!s) { startCard(); return true; }
       const T = town();
       if (s.step === 'prologue') { prologue(); return true; }
@@ -464,6 +464,8 @@
     },
     /* entrer dans un lieu */
     place(p) { const s = st(); if (!s || s.off) return false; if (p === 'bakery' && s.step === 'work') { setTimeout(work, 1200); return true; } if (p === 'bakery' && s.step === 'c2morning') { setTimeout(work2, 1200); return true; } return false; },
-    carnet
+    carnet,
+    /* (04/12) pour le jour 1 polonais (jour1-pl.js) : les mêmes légendes et cartes */
+    _k: { caption, card, ui, carnetOpen }
   };
 })();

@@ -1901,7 +1901,7 @@ if (RONDE) {
     const [sx, sz] = S2W(PU, -.2), sg = new THREE.Group(); scene.add(sg); sg.position.set(sx, 0, sz); sg.rotation.y = G;
     [-.75, .75].forEach(dx => mk(cyl(.045, .045, 2.0, 8), green, dx, 1.0, 0, sg));
     mk(rbox(1.75, .5, .08, .04, 2), green, 0, 2.05, 0, sg);
-    const lab = mk(new THREE.PlaneGeometry(1.55, .38), new THREE.MeshBasicMaterial({ map: labelTex('STATION', 512, 130, true), transparent: true }), 0, 2.05, .05, sg); lab.userData.keep = true;
+    const lab = mk(new THREE.PlaneGeometry(1.55, .38), new THREE.MeshBasicMaterial({ map: labelTex({ gb: 'STATION', pl: 'DWORZEC', fr: 'GARE' }[COUNTRY] || 'STATION', 512, 130, true), transparent: true }), 0, 2.05, .05, sg); lab.userData.keep = true;
     { const [cx, cz] = S2W(PU, 3.2); colliders.push({ x: cx, z: cz, r: 1.2 }); colliders.push({ x: sx, z: sz, r: .5 }); sblob(cx, cz, 1.3, 3.6, G); }
     /* le train : une locomotive verte et deux voitures crème, qui arrive, s'arrête à la halte, puis repart */
     trainG = new THREE.Group(); scene.add(trainG); trainG.rotation.y = G;
@@ -2344,8 +2344,8 @@ function snapshot() {
   g.restore();
   /* signature discrète du jeu */
   const s2 = Math.round(28 * u); g.font = '800 ' + s2 + 'px ' + disp; g.textAlign = 'right'; g.textBaseline = 'bottom';
-  g.fillStyle = 'rgba(29,33,66,.55)'; g.fillText('Petite Ville', out.width - m - 18 * u, out.height - m - 14 * u);
-  g.fillStyle = '#ffb547'; g.fillText('Petite Ville', out.width - m - 20 * u, out.height - m - 16 * u);
+  g.fillStyle = 'rgba(29,33,66,.55)'; g.fillText('Chatterville', out.width - m - 18 * u, out.height - m - 14 * u);
+  g.fillStyle = '#ffb547'; g.fillText('Chatterville', out.width - m - 20 * u, out.height - m - 16 * u);
   return out.toDataURL('image/jpeg', .92);
 }
 
@@ -2653,7 +2653,7 @@ qSign.addEventListener('click', e => {
 let signRetry = null;
 function setSign(id, text) {
   if (!id) { qSignFor = null; pendingSign = null; signRetry = null; qSign.classList.add('hidden'); return; }
-  const o = hits.find(h => h.userData.id === id && h.parent === scene);
+  const o = id.startsWith('c:') ? hits.find(h => h.userData.collect === id.slice(2)) /* (04/12) une figurine précise (les krasnale du jour 1 polonais) */ : hits.find(h => h.userData.id === id && h.parent === scene);
   if (!o) { qSignFor = null; qSign.classList.add('hidden'); signRetry = [id, text]; return; } /* pas encore construit (les affiches) : on réessaie */
   signRetry = null; updSign.w = 0; qSignFor = { id, obj: o }; qSign.querySelector('.qsT').textContent = text || ''; qSign.classList.remove('hidden');
 }
@@ -3004,11 +3004,11 @@ function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.po
 return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
-  actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
+  actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.free) { p.appr = null; p.go = null; } /* (04/12) libérer un habitant gardé près de toi (approche « stay ») */ if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
   suitcase: holdSuitcase, lock: on => { if (booth) return; locked = !!on; if (on) { target = null; joyEnd(); } },
   booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), posters: o => posters(o), /* (01/12) la cabine, l'affiche orange */
-  mePos: () => ({ x: pos.x, z: pos.z }), spot: (id, r) => spotAt(angOf(id), r || 8.6), exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
+  mePos: () => ({ x: pos.x, z: pos.z }), finds: id => hits.filter(h => h.userData.collect && h.userData.id === id).map(h => ({ cid: h.userData.collect, x: h.position.x, z: h.position.z })), /* (04/12) les figurines à trouver */ spot: (id, r) => spotAt(angOf(id), r || 8.6), exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),
   cheer: id => { const o = people.find(p => p.id === id); if (o) o.happy = 1.5; },
   /* devant la porte de la boulangerie (moins de 2,6 m) : l'interface montre un gros bouton « Entrer » */
   nearDoor: () => { if (!doorW) { const o = hits.find(h => h.userData && h.userData.id === 'bakeryShop' && h.userData.tagAt); if (!o) return false; o.updateMatrixWorld(); doorW = o.userData.tagAt.clone().applyMatrix4(o.matrixWorld); }
