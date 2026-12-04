@@ -6,6 +6,20 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 4/12, nuit : test complet des jours 1 et 2 (agent)
+
+- **Testé** (iPhone simulé, sans écran) : les deux jours de bout en bout, mauvais choix compris (pain, petite valise, étiquette 2·1·3) ; reprise après rechargement à **chaque** étape (`outils/tests/reprise_pl.py`, nouveau) ; les voix réellement jouées (relevé ajouté à `jour1_pl.py` et `jour2_pl.py`) ; positions (|u| ≤ 21) ; Édimbourg (`?pays=gb` et sans pays) démarre sans erreur. Aucune erreur console, aucune impasse après corrections.
+- **Corrigé** (commits `9299406`, `37436f4`, `deb4acd`) :
+  - **le bar mleczny n'existait pas** : B[8] (bout de la rue) n'est jamais construit dans la rue déroulée ; le soir du jour 2 menait à un point vide sans « ! ». Il prend **la place de la poste** à Wrocław (la boîte aux lettres et Brodie restent devant). **À valider par l'utilisateur.** Même cas pour le pub d'Édimbourg (jamais construit, non utilisé par l'histoire : pas touché) ;
+  - `spot()` donne le point devant la vraie façade (avant : sur le cercle d'origine, faux pour les boutiques du bout de la rue) ; Maya partait vers le ratusz au lieu de la boulangerie (id `bakery` inexistant) ;
+  - **Tom invisible** le matin du jour 2 (la caméra cadrait un pot de fleurs) et au bar mleczny : il est maintenant devant sa porte, puis devant le bar mleczny ;
+  - Okafor restait planté à la gare ; Rosa restait au guichet sous Maya : elle rentre à sa boutique ;
+  - une sauvegarde à `d2_card` **sautait la carte postale de Babcia** (le fil du jour 3) ;
+  - micro dans un dialogue polonais : un « pas compris » plantait (pas de nœud `huh`) ; le 2e « pas compris » s'affichait en français (clé `touchIt` ajoutée dans toutes les langues) ;
+  - le haut-parleur de « Dziękuję! », « Dobranoc! », « Smacznego! » était muet : il reprend le mot enregistré par Maya.
+- **Voix** : les 74 répliques polonaises des jours 1-2 ont leur entrée `qui|texte` et leur mp3, et le jeu les joue. Coupes à **écouter** (analyse d'énergie, pas d'écoute possible) : mots du jour 2 coupés trop court, surtout `maya2-15` « tam » (0,17 s, fin coupée), `maya2-19` « czerwona » (fin coupée), `maya2-12` « kawa » (0,28 s), `maya2-14` « nie ma » (0,32 s), `maya2-17` « duża » ; `tom2-03` « Szybko! » attaque brutale (début du « Sz » rogné ?) ; `tom2-02` fin un peu sèche ; `okafor-02` « Bilet? » commence par 0,7 s de souffle/bruit avant le mot. Rien de régénéré.
+- **Reste** : Okafor est contrôleur au jour 2 mais « farmaceuta » dans la promenade libre ; la valise en 3D est petite alors que l'histoire dit « duża » ; après un rechargement, la première réplique peut rester muette (voix pas encore chargées / pas de geste sur iPhone) ; reprendre à `d2_pierogi` refait le trajet jusqu'au bar mleczny.
+
 ## 4/12, 22 h → 23 h : jour 2 polonais codé et doublé
 
 - **Jour 2 « Czerwona walizka » dans le jeu** (`jour1-pl.js`, validé par l'utilisateur « yes go day 2 ») : après « Your first words », le jour 2 enchaîne au réveil ; une sauvegarde à « done » démarre aussi le jour 2. Étapes `d2_morning` (Tom, café ou croissant) → `d2_station` (Maya vient te chercher, gare, Okafor contrôleur) → `d2_town` (aller au ratusz) → `d2_counter` (Rosa au guichet **devant** le ratusz : grande/petite, rouge/bleue, numéros entendus « trzy, jeden, dwa », mauvais choix repris gentiment) → `d2_card` (carte postale de Babcia, ul. Kuźnicza 7, dessinée en HTML/CSS) → `d2_milk` / `d2_pierogi` (bar mleczny, « Smacznego! ») → nuit → « Your new words » (12 mots) → `done2` (promenade libre ; « le jour 3 arrive bientôt »). Les 4 valises ne sont qu'en émojis dans la légende (pas en 3D). Test sans écran `outils/tests/jour2_pl.py` : passe en entier, mauvais choix compris.
