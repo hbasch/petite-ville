@@ -1,7 +1,8 @@
 /* Chatterville · Wrocław (polonais) : le jour 1, « Zgubiona walizka » (la valise restée dans le train). (04/12)
    Le scénario est dans HISTOIRE-POLONAIS.md. On comprend et on agit avant de parler : les habitants parlent,
    le joueur répond en touchant un geste ou un objet (👋 👍 🥐 🍞), le texte polonais est caché (« Voir le texte »).
-   Scènes : 1. la gare, Maya ; 2. le Rynek, trouver 3 krasnale ; 3. chez Tom ; 4. un lit, la nuit, « Tes premiers mots ».
+   Scènes : 1. la gare, Maya ; 2. le Rynek, Maya propose de manger ; 3. chez Tom ; 4. un lit, la nuit, « Tes premiers mots ».
+   (04/12) les 3 krasnale ne sont plus un passage obligé (décision de l'utilisateur : ils ne racontaient rien) ; ils restent une collection libre dans Wrocław.
    L'état est dans la progression du joueur (L.dayPl). Ce fichier se branche sur les crochets de PVStory (story.js). */
 (function () {
   const S = window.PVStory; if (!S) return;
@@ -26,10 +27,6 @@
       n4: ['Chodź!', 'Come!', 'Viens !', 'd'],
       end: ['Chodź!', 'Come!', 'Viens !'] },
       o: { a: [G('👋', 'Wave', 'Coucou', 'n2'), AGAIN('start')], b: [G('👍', 'Yes, my suitcase', 'Oui, ma valise', 'n3'), AGAIN('n2')], c: [G('👍', 'OK', 'D’accord', 'n4'), AGAIN('n3')], d: [G('👣', 'Follow her', 'Je te suis', 'END')] } },
-    maya2: { n: {
-      start: ['To jest Rynek. Krasnal! Gdzie jest krasnal?', 'This is the Rynek. A dwarf! Where is the dwarf?', 'C’est le Rynek. Un nain ! Où est le nain ?', 'a'],
-      end: ['Gdzie jest krasnal?', 'Where is the dwarf?', 'Où est le nain ?'] },
-      o: { a: [G('🔍', 'Look for it', 'Je cherche', 'END'), AGAIN('start')] } },
     maya3: { n: {
       start: ['Chcesz jeść? Chodź!', 'Do you want to eat? Come!', 'Tu veux manger ? Viens !', 'a'],
       end: ['Chodź!', 'Come!', 'Viens !'] },
@@ -55,8 +52,8 @@
   };
   /* les mots de la journée, écrits pour la première fois à la fin : [polonais, image, anglais, français] */
   const WORDS = [['cześć', '👋', 'hi', 'salut'], ['dzień dobry', '☀️', 'good morning', 'bonjour'], ['tak', '👍', 'yes', 'oui'], ['nie', '👎', 'no', 'non'], ['chodź', '👣', 'come', 'viens'],
-    ['walizka', '🧳', 'suitcase', 'valise'], ['pociąg', '🚆', 'train', 'train'], ['krasnal', '🗿', 'dwarf (statue)', 'nain (statuette)'], ['rogalik', '🥐', 'croissant', 'croissant'], ['chleb', '🍞', 'bread', 'pain'],
-    ['proszę', '🤲', 'here you are / please', 'tiens / s’il te plaît'], ['dziękuję', '🙏', 'thank you', 'merci'], ['dobranoc', '🌙', 'good night', 'bonne nuit'], ['jeden, dwa, trzy', '1 2 3', 'one, two, three', 'un, deux, trois']];
+    ['walizka', '🧳', 'suitcase', 'valise'], ['pociąg', '🚆', 'train', 'train'], ['rogalik', '🥐', 'croissant', 'croissant'], ['chleb', '🍞', 'bread', 'pain'],
+    ['proszę', '🤲', 'here you are / please', 'tiens / s’il te plaît'], ['dziękuję', '🙏', 'thank you', 'merci'], ['dobranoc', '🌙', 'good night', 'bonne nuit']];
   const WHO = { maya: 'Maya', tom: 'Tom' };
 
   function talk(who, key, cb) {
@@ -79,7 +76,7 @@
   function objective(t) { const changed = (st() || {}).obj !== t; set('obj', t); carnet(); if (changed) { K.carnetOpen(true, 5500); if (window.PVSFX) PVSFX('step'); } refresh(); }
   function refresh() { try { A().refreshMarkers(); } catch (e) { /* */ } }
   function step(k) { set('step', k); refresh(); }
-  const OBJ = { follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), dwarfs: n => tx('🔍 Find the dwarfs', '🔍 Trouve les krasnale') + ' (' + n + '/3)', bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
+  const OBJ = { follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
 
   /* ---------- scène 1 : la gare ---------- */
   function station() {
@@ -103,29 +100,8 @@
       else if (Date.now() - (follow.nag || t0) > 14000) { follow.nag = Date.now(); line('maya', 'Chodź!', 'Come!', 'Viens !'); }
     }, 400);
   }
-  /* ---------- scène 2 : le Rynek, les krasnale ---------- */
-  function rynek() {
-    const T = town(); busy = true; T.lock(true); step('rynek');
-    T.actor('maya', { free: 1 });
-    const go = () => { if (!T.approach('maya', () => talk('maya', 'maya2', dwarfs), true)) setTimeout(go, 300); };
-    go();
-  }
-  function dwarfs() { const T = town(); busy = false; T.lock(false); const s = st(); if (!s.found) set('found', []); step('dwarfs'); objective(OBJ.dwarfs((st().found || []).length)); }
-  function nextDwarf() {
-    const T = town(), s = st() || {}, got = s.found || [];
-    if (!T || !T.finds) return null;
-    const p = T.mePos(), left = T.finds('dwarf').filter(f => !got.includes(f.cid));
-    left.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z));
-    return left[0] || null;
-  }
-  function foundDwarf(obj) {
-    const s = st(), cid = obj && obj.userData && obj.userData.collect; if (!cid || (s.found || []).includes(cid)) return;
-    const f = (s.found || []).concat(cid); set('found', f);
-    const n = f.length, NUM = ['', 'Jeden', 'Dwa', 'Trzy'];
-    if (window.PVSFX) PVSFX('ok');
-    setTimeout(() => line('maya', 'Brawo! ' + NUM[Math.min(n, 3)] + '!', 'Well done! ' + ['', 'One', 'Two', 'Three'][Math.min(n, 3)] + '!', 'Bravo ! ' + ['', 'Un', 'Deux', 'Trois'][Math.min(n, 3)] + ' !'), 900);
-    if (n >= 3) { busy = true; setTimeout(hungry, 3400); } else objective(OBJ.dwarfs(n));
-  }
+  /* ---------- scène 2 : le Rynek, Maya propose de manger ---------- */
+  function rynek() { hungry(); }
   function hungry() {
     const T = town(); busy = true; T.lock(true); step('hungry');
     T.actor('maya', { free: 1 });
@@ -175,9 +151,7 @@
     const s = st(), T = town(); if (!T || !T.actor) { setTimeout(resume, 400); return; }
     const k = s.step;
     if (k === 'follow') { T.actor('maya', { show: true }); follow(); return; }
-    if (k === 'rynek') { rynek(); return; }
-    if (k === 'dwarfs') { if ((s.found || []).length >= 3) hungry(); else dwarfs(); return; }
-    if (k === 'hungry') { hungry(); return; }
+    if (k === 'rynek' || k === 'dwarfs' || k === 'hungry') { hungry(); return; } /* 'dwarfs' : ancienne sauvegarde */
     if (k === 'bakery' || k === 'tom') { set('step', 'bakery'); objective(OBJ.bakery()); return; }
     station();
   }
@@ -200,24 +174,23 @@
   S.has = k => ON() ? false : base.has(k);
   S.marks = () => { if (!ON()) return base.marks(); const s = st() || {}; return ['follow', 'rynek', 'hungry'].includes(s.step) ? ['maya'] : []; };
   S.shopMarks = () => { if (!ON()) return base.shopMarks(); const s = st() || {}; return s.step === 'bakery' ? ['bakeryShop'] : []; };
-  S.sign = () => { if (!ON()) return base.sign(); const s = st() || {}; if (s.step === 'dwarfs') { const f = nextDwarf(); if (f) return ['c:' + f.cid, '🔍 Krasnal?']; } return null; };
+  S.sign = () => ON() ? null : base.sign();
   S.npc = id => {
     if (!ON()) return base.npc(id);
     const s = st(); if (!s || s.step === 'done') return false;
     if (busy) return true;
     if (id === 'baker' && (s.step === 'bakery' || s.step === 'tom')) { tom(); return true; }
-    if (id === 'maya') { if (s.step === 'dwarfs') line('maya', 'Gdzie jest krasnal?', 'Where is the dwarf?', 'Où est le nain ?'); else line('maya', 'Chodź!', 'Come!', 'Viens !'); return true; }
+    if (id === 'maya') { line('maya', 'Chodź!', 'Come!', 'Viens !'); return true; }
     return false;
   };
   S.bakerTalk = () => ON() ? (live() ? S.npc('baker') : false) : base.bakerTalk();
   S.obj = (id, obj) => {
     if (!ON()) return base.obj(id, obj);
-    const s = st(); if (s && s.step === 'dwarfs' && id === 'dwarf') { foundDwarf(obj); setTimeout(refresh, 1200); return false; /* le mot « krasnal » s'affiche comme d'habitude */ }
-    return false;
+    return false; /* krasnale : collection libre, comme hors histoire */
   };
   S.place = p => { if (!ON()) return base.place(p); const s = st(); if (p === 'bakery' && s && (s.step === 'bakery' || s.step === 'tom')) { tom(); return true; } return !!live(); };
   S.remind = () => ON() ? false : base.remind();
   S.restart = all => { if (ON() && !all) { A().L().dayPl = null; A().save(); location.reload(); return; } base.restart(all); };
-  /* (04/12) tests : PVDay.go('dwarfs') etc. */
+  /* (04/12) tests : PVDay.go('hungry') etc. */
   window.PVDay = { st, go: k => { set('step', k); resume(); }, D, WORDS, words };
 })();

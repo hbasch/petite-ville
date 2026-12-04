@@ -1,4 +1,4 @@
-# (04/12) le jour 1 polonais « Zgubiona walizka », sans écran : gare, Maya, krasnale, Tom, la nuit, « Tes premiers mots »
+# (04/12) le jour 1 polonais « Zgubiona walizka », sans écran : gare, Maya, Tom (krasnale retirés), la nuit, « Tes premiers mots »
 import os, time, mimetypes, sys, json
 from playwright.sync_api import sync_playwright
 exec(open('/tmp/t2/dlg.py').read().split('def run(')[0].split('from playwright.sync_api import sync_playwright')[1])
@@ -42,13 +42,10 @@ def run(b):
     logs.append('maya1: ' + dialog('2_maya'))
     time.sleep(1); logs.append('objectif: ' + pg.inner_text('#carnetTxt') + ' étape=' + pg.evaluate('PVDay.st().step'))
     pg.evaluate("PVDBG.go(0.6, 2.4, 0)"); time.sleep(4)
-    logs.append('maya2: ' + dialog('3_rynek'))
-    time.sleep(1); logs.append('objectif: ' + pg.inner_text('#carnetTxt') + f" panneau={pg.is_visible('#questSign')}"); shot('4_krasnal')
-    fs = pg.evaluate("PVA.town().finds('dwarf').map(f=>f.cid)"); logs.append(f'krasnale={fs}')
-    for c in fs[:3]:
-        pg.evaluate("c=>PVStory.obj('dwarf',{userData:{collect:c}})", c); time.sleep(1.6)
-        logs.append('  ' + pg.inner_text('#carnetTxt'))
-    logs.append('maya3: ' + dialog('5_glodny'))
+    for _ in range(40):
+        if pg.evaluate('PVT.dlgOpen()'): break
+        time.sleep(.5)
+    logs.append('maya3 (sans krasnale): ' + dialog('5_glodny'))
     time.sleep(1); logs.append('objectif: ' + pg.inner_text('#carnetTxt') + ' étape=' + pg.evaluate('PVDay.st().step'))
     pg.evaluate('PVT.enterBakery()'); time.sleep(2.5)
     # mauvais choix d'abord (le pain), puis le croissant…
