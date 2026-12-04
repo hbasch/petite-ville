@@ -19,7 +19,7 @@ PV.UI.it = {
   micSiri: "Su iPhone il riconoscimento vocale richiede la dettatura: Impostazioni › Generali › Tastiera › Abilita dettatura. Altrimenti scegli «Senza microfono».",
   micBusy: "Il microfono è usato da un'altra app. Chiudila e riprova.", micNet: 'Il riconoscimento vocale ha bisogno di internet: controlla la connessione.',
   speakNow: 'Tocca il microfono e rispondi ad alta voce', micQuota: 'Oggi hai parlato tanto: il microfono si riposa fino a domani. Tocca le risposte.',
-  orTap: 'Puoi anche toccare una risposta:', heard: 'Sentito', notUnderstood: 'Non ho capito bene. Riprova o tocca una risposta.',
+  orTap: 'Puoi anche toccare una risposta:', heard: 'Sentito', notUnderstood: 'Non ho capito bene. Riprova o tocca una risposta.', touchIt: 'Non importa: tocca la tua risposta o riprova.',
   noMic: 'Il microfono non funziona in questo browser (prova Chrome, Edge o Safari). Tocca una risposta.', micDenied: 'Consenti il microfono per parlare con {b}.',
   pronGood: 'Ottima pronuncia!', pronClose: 'Quasi. Abbiamo sentito: «{h}»', voiceNote: 'Voce generata dal tuo browser per questa prova.',
   wordsTitle: 'Le mie parole', wordsSub: 'Le parole che salvi tornano al momento giusto, così non le dimentichi.',

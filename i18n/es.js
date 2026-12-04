@@ -19,7 +19,7 @@ PV.UI.es = {
   micSiri: 'En iPhone, el reconocimiento de voz necesita el dictado: Ajustes › General › Teclado › Activar dictado. Si no, elige «Sin micro».',
   micBusy: 'Otra aplicación está usando el micrófono. Ciérrala y vuelve a intentarlo.', micNet: 'El reconocimiento de voz necesita internet: revisa tu conexión.',
   speakNow: 'Toca el micro y responde en voz alta', micQuota: 'Hoy has hablado mucho: el micro descansa hasta mañana. Toca tus respuestas.',
-  orTap: 'También puedes tocar una respuesta:', heard: 'Oído', notUnderstood: 'No te he entendido bien. Inténtalo de nuevo o toca una respuesta.',
+  orTap: 'También puedes tocar una respuesta:', heard: 'Oído', notUnderstood: 'No te he entendido bien. Inténtalo de nuevo o toca una respuesta.', touchIt: 'No pasa nada: toca tu respuesta o inténtalo de nuevo.',
   noMic: 'El micro no funciona en este navegador (prueba Chrome, Edge o Safari). Toca una respuesta.', micDenied: 'Permite el micrófono para hablar con {b}.',
   pronGood: '¡Bien pronunciado!', pronClose: 'Casi. Hemos oído: «{h}»', voiceNote: 'Voz generada por tu navegador para esta prueba.',
   wordsTitle: 'Mis palabras', wordsSub: 'Las palabras que guardas vuelven en el momento justo para que no las olvides.',

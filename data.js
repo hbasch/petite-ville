@@ -249,7 +249,7 @@ PV.UI = {
   maybe: "J'ai entendu « {h} ». Touche la bonne réponse, ou réessaie.",
   micSiri: 'Sur iPhone, la reconnaissance vocale a besoin de la dictée : Réglages › Général › Clavier › Activer la dictée. Sinon, choisis « Sans micro ».',
   micBusy: 'Le micro est pris par une autre appli. Ferme-la, puis réessaie.', micNet: "La reconnaissance vocale a besoin d'internet : vérifie ta connexion.", speakNow: 'Touche le micro et réponds à voix haute', micQuota: "Tu as beaucoup parlé aujourd'hui : le micro se repose jusqu'à demain. Touche tes réponses.", orTap: 'Tu peux aussi toucher une réponse :',
-  heard: 'Entendu', notUnderstood: "Je n'ai pas bien compris. Réessaie ou touche une réponse.",
+  heard: 'Entendu', notUnderstood: "Je n'ai pas bien compris. Réessaie ou touche une réponse.", touchIt: 'Pas grave : touche ta réponse, ou réessaie.', /* (04/12) manquait : le 2e « pas compris » s'affichait en français */
   noMic: 'Le micro ne marche pas dans ce navigateur (essaie Chrome, Edge ou Safari). Touche une réponse.',
   micDenied: 'Autorise le micro pour parler à {b}.',
   pronGood: 'Bien prononcé !', pronClose: 'Presque. On a entendu : « {h} »',
@@ -299,7 +299,7 @@ PV.UI = {
   maybe: 'Usłyszałem „{h}”. Wybierz właściwą odpowiedź albo spróbuj jeszcze raz.',
   micSiri: 'Na iPhonie rozpoznawanie mowy wymaga dyktowania: Ustawienia › Ogólne › Klawiatura › Włącz dyktowanie.',
   micBusy: 'Mikrofon jest zajęty przez inną aplikację.', micNet: 'Rozpoznawanie mowy wymaga internetu.', speakNow: 'Dotknij mikrofonu i odpowiedz na głos', micQuota: 'Dużo dziś mówiłeś: mikrofon odpoczywa do jutra. Wybieraj odpowiedzi dotykiem.', orTap: 'Możesz też wybrać odpowiedź:',
-  heard: 'Usłyszano', notUnderstood: 'Nie zrozumiałem. Spróbuj jeszcze raz albo wybierz odpowiedź.',
+  heard: 'Usłyszano', notUnderstood: 'Nie zrozumiałem. Spróbuj jeszcze raz albo wybierz odpowiedź.', touchIt: 'Nie szkodzi: dotknij odpowiedzi albo spróbuj jeszcze raz.',
   noMic: 'Mikrofon nie działa w tej przeglądarce (spróbuj Chrome, Edge albo Safari). Wybierz odpowiedź.',
   micDenied: 'Zezwól na mikrofon, żeby rozmawiać z {b}.',
   pronGood: 'Świetna wymowa!', pronClose: 'Prawie. Usłyszano: „{h}”',

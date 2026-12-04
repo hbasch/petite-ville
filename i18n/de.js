@@ -19,7 +19,7 @@ PV.UI.de = {
   micSiri: 'Auf dem iPhone braucht die Spracherkennung die Diktierfunktion: Einstellungen › Allgemein › Tastatur › Diktierfunktion aktivieren. Sonst wähle „Ohne Mikro“.',
   micBusy: 'Das Mikrofon wird von einer anderen App benutzt. Schließe sie und versuch es nochmal.', micNet: 'Die Spracherkennung braucht Internet: prüfe deine Verbindung.',
   speakNow: 'Tippe auf das Mikro und antworte laut', micQuota: 'Du hast heute viel gesprochen: Das Mikro ruht sich bis morgen aus. Tippe deine Antworten an.',
-  orTap: 'Du kannst auch eine Antwort antippen:', heard: 'Gehört', notUnderstood: 'Das habe ich nicht richtig verstanden. Versuch es nochmal oder tippe eine Antwort an.',
+  orTap: 'Du kannst auch eine Antwort antippen:', heard: 'Gehört', notUnderstood: 'Das habe ich nicht richtig verstanden. Versuch es nochmal oder tippe eine Antwort an.', touchIt: 'Kein Problem: Tippe deine Antwort an oder versuch es nochmal.',
   noMic: 'Das Mikro funktioniert in diesem Browser nicht (probiere Chrome, Edge oder Safari). Tippe eine Antwort an.', micDenied: 'Erlaube das Mikrofon, um mit {b} zu sprechen.',
   pronGood: 'Gut ausgesprochen!', pronClose: 'Fast. Wir haben gehört: „{h}“', voiceNote: 'Stimme für diesen Test von deinem Browser erzeugt.',
   wordsTitle: 'Meine Wörter', wordsSub: 'Die Wörter, die du dir merkst, kommen im richtigen Moment wieder, damit du sie nicht vergisst.',

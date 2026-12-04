@@ -19,7 +19,7 @@ PV.UI.pt = {
   micSiri: 'No iPhone, o reconhecimento de voz precisa do ditado: Ajustes › Geral › Teclado › Ativar Ditado. Se não, escolha «Sem microfone».',
   micBusy: 'Outro app está usando o microfone. Feche-o e tente de novo.', micNet: 'O reconhecimento de voz precisa de internet: verifique sua conexão.',
   speakNow: 'Toque no microfone e responda em voz alta', micQuota: 'Você falou muito hoje: o microfone descansa até amanhã. Toque nas respostas.',
-  orTap: 'Você também pode tocar numa resposta:', heard: 'Ouvido', notUnderstood: 'Não entendi bem. Tente de novo ou toque numa resposta.',
+  orTap: 'Você também pode tocar numa resposta:', heard: 'Ouvido', notUnderstood: 'Não entendi bem. Tente de novo ou toque numa resposta.', touchIt: 'Não faz mal: toque na sua resposta ou tente de novo.',
   noMic: 'O microfone não funciona neste navegador (tente Chrome, Edge ou Safari). Toque numa resposta.', micDenied: 'Permita o microfone para falar com {b}.',
   pronGood: 'Boa pronúncia!', pronClose: 'Quase. Ouvimos: «{h}»', voiceNote: 'Voz gerada pelo seu navegador para este teste.',
   wordsTitle: 'Minhas palavras', wordsSub: 'As palavras que você guarda voltam na hora certa para você não esquecer.',

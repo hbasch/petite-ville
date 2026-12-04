@@ -6,7 +6,7 @@ logs=[]
 def run(b):
     global logs
     ctx=b.new_context(locale='fr-FR', viewport={'width':390,'height':760}, device_scale_factor=1, user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', has_touch=True)
-    pg=ctx.new_page(); pg.add_init_script(FAKE); pg.add_init_script("if(!localStorage.getItem('pv_guest')) localStorage.setItem('pv_guest', JSON.stringify({ui:'fr', t:'pl', pseudo:'Alex'}))"); pg.route('**/*', route)
+    pg=ctx.new_page(); pg.add_init_script(FAKE); pg.add_init_script("window.__PLAYED=[];const _pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){try{if(this.src&&this.src.indexOf('data:')!==0)window.__PLAYED.push(decodeURIComponent(this.src.split('/').pop()))}catch(e){}return _pl.apply(this,arguments)}"); pg.add_init_script("if(!localStorage.getItem('pv_guest')) localStorage.setItem('pv_guest', JSON.stringify({ui:'fr', t:'pl', pseudo:'Alex'}))"); pg.route('**/*', route)
     pg.on('pageerror', lambda e: logs.append(f'PAGEERROR {e}'))
     pg.on('console', lambda m: logs.append(f'CONSOLE {m.text[:200]}') if m.type=='error' else None)
     pg.goto('http://pv.test/index.html?local&test&debug&pays=pl', wait_until='load'); time.sleep(1.5)
@@ -54,9 +54,10 @@ def run(b):
     logs.append(f"mots visibles={pg.is_visible('.plWords')} n={len(pg.query_selector_all('.plw'))}")
     if pg.is_visible('.plWords'): pg.click('.plw >> nth=0'); time.sleep(.5); pg.click('.plWords .btn')
     time.sleep(1); logs.append('fin: ' + cap('8_fin') + ' étape=' + pg.evaluate('PVDay.st().step'))
+    logs.append('voix jouées (04/12) : ' + ' '.join(x for x in pg.evaluate('window.__PLAYED') if not x.split('.')[0] in ('silence','village','dialogue')))
     ctx.close()
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'])
     try: run(b)
     except Exception as e: logs.append('ERREUR ' + str(e)[:300])
     b.close()
