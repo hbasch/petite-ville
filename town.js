@@ -2348,6 +2348,9 @@ function snapshot() {
 
 /* ---------- rendu à la première personne : anticrénelage, halo doux, étalonnage selon l'heure, vignette ---------- */
 let fp = null, fpFailed = false, fxaa = null, perfT = 0, perfN = 0, pr = R.getPixelRatio(), slowN = 0;
+/* (04/12) plafond d'images/s : sans lui la boucle tourne à la fréquence de l'écran (144 Hz, 240 Hz...) pour rien, ce qui fait chauffer et tourner au ralenti le GPU une fois qu'il throttle */
+const FRAME_MIN = 1000 / 60;
+let lastFrT = 0;
 /* (03/12) foule : niveau 0 = tous les passants, 1 = seulement le promeneur au chien, 2 = aucun (les passants sont décoratifs : ni histoire ni dialogue) */
 function setCrowd(l) { people.forEach(o => { if (o.id !== 'passerby') return; const off = l >= 2 || (l === 1 && !o.dog); o.crowdOff = off; o.grp.visible = !off; }); }
 function applyLag(l) {
@@ -2782,6 +2785,7 @@ function updateTPS(dt, t, spd) {
 }
 function loop() {
   requestAnimationFrame(loop);
+  { const n0 = performance.now(); if (n0 - lastFrT < FRAME_MIN - 1) return; lastFrT = n0; }
   const f0 = frameN < 5 ? performance.now() : 0;
   const dt = Math.min(clockT.getDelta(), .05), t = clockT.elapsedTime;
   if (!H.active()) { hideTag(); return; }
