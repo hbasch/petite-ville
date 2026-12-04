@@ -1,4 +1,4 @@
-# Chatterville : fiche de reprise (à jour au 3 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 4 décembre 2026, après-midi)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
@@ -347,3 +347,12 @@ Voir `CHANTIERS.md`. **Prochaine séance : le chantier 3 du brief (tous les pers
 - **Accueil** : les 2 cartes de langue (« j'apprends l'anglais/le polonais ») ne disaient pas où ça se passait. Ajouté le nom de la ville dans le sous-titre (Édimbourg/Wrocław) + un drapeau 🇬🇧/🇵🇱, dans les 7 langues d'interface. Commit `ba9dfdd`.
 - **Lumière de Wrocław** : première passe seulement, +18% de saturation par rapport à la palette (identique à Édimbourg jusque-là). Commit `c2a1a87`. L'utilisateur veut à terme « un monde vraiment différent » (architecture/rue, pas juste la lumière) : **pas chiffré, à valider avant de s'y mettre** — les bâtiments/commerces/mairie/décor/monnaie différent déjà par pays dans le code, seuls les personnages (Tom, Rosa, Leo...) sont volontairement partagés entre les deux villes.
 - **Fiche de transmission pour un autre outil IA (Antigravity)** écrite en plus de celle-ci : `TRANSMISSION-ANTIGRAVITY.md`, dans le dépôt.
+
+## 4/12 (suite 3) : script du jour 1 en polonais, saccades
+
+- **Histoire polonaise, épisode 1 « Zgubiona walizka »** : script complet proposé dans **`HISTOIRE-POLONAIS.md`** (23 répliques, 12 mots, valise restée dans le train, guide Maya, krasnale à compter, Tom et le croissant, un lit pour la nuit, écran « Tes premiers mots »). Rien à lire le premier jour : réponses par gestes et objets, sous-titres sur demande. **Mêmes personnages Meshy qu'à Édimbourg** (décidé par l'utilisateur). **À valider (et à faire relire par un Polonais) avant le code et les voix** ; la liste de ce qu'il faudra coder est en fin de fichier.
+- **Saccades** :
+  - **Cadence régulière** : le plafond à 60 im/s du matin sautait des images « au chronomètre », ce qui donne des écarts inégaux (14 ms, 21 ms…) sur un écran à 144 ou 165 Hz. On mesure maintenant la fréquence de l'écran et on dessine une image sur `vsK` (144 Hz → 72 im/s, 165 → 55, 240 → 60, 60 → 60) ; la mesure se refait toutes les 90 images (`vsK`, `vsGaps` dans `town.js`).
+  - **Journal des saccades** : chaque image de plus de 45 ms est notée avec le temps du script et ce qui venait d'arriver (nouveau shader, géométries, textures, onglet caché) dans `window.PVSPIKES`. Il est joint au **rapport de bug**, avec la fréquence de l'écran, et affiché avec `?debug`.
+  - **La carte graphique du rapport** est maintenant celle que le jeu utilise vraiment (avant, le rapport ouvrait un autre contexte WebGL, qui pouvait tomber sur une autre puce : d'où peut-être la « GTX 980 »).
+  - **À faire par l'utilisateur** : rejouer sur le PC, puis envoyer un rapport de bug (Réglages → signaler un bug) ; le journal dira si les à-coups viennent des chargements (shader, modèle) ou d'ailleurs.

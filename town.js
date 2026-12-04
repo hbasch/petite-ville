@@ -2353,6 +2353,24 @@ let fp = null, fpFailed = false, fxaa = null, perfT = 0, perfN = 0, pr = R.getPi
 /* (04/12) plafond d'images/s : sans lui la boucle tourne à la fréquence de l'écran (144 Hz, 240 Hz...) pour rien, ce qui fait chauffer et tourner au ralenti le GPU une fois qu'il throttle */
 const FRAME_MIN = 1000 / 60;
 let lastFrT = 0;
+/* (04/12) saccades : sur un écran à 144 ou 165 Hz, sauter des images « au chronomètre » donne des écarts inégaux (14 ms, 21 ms…) qui
+   se voient comme des à-coups. On mesure la fréquence de l'écran puis on dessine une image sur vsK, toujours la même cadence
+   (144 Hz → 72 im/s, 165 Hz → 55, 240 Hz → 60, 60 Hz → 60). */
+let vsK = 0, vsN = 0, vsT0 = 0; const vsGaps = [];
+/* journal des saccades (images à plus de 45 ms) : durée, travail du script, et ce qui venait d'arriver (shader, modèle, texture) ;
+   joint au rapport de bug (window.PVSPIKES) et affiché avec ?debug */
+const spikes = window.PVSPIKES = []; let spkPrev = 0, spkWork = 0, spkInfo = null;
+function spikeCheck(now) {
+  const gap = spkPrev ? now - spkPrev : 0; spkPrev = now;
+  const i = R.info, cur = { p: i.programs ? i.programs.length : 0, g: i.memory.geometries, x: i.memory.textures };
+  if (spkInfo && gap > 45 && frameN >= 5) {
+    const tags = []; if (cur.p > spkInfo.p) tags.push('+' + (cur.p - spkInfo.p) + ' shader'); if (cur.g > spkInfo.g + 2) tags.push('+' + (cur.g - spkInfo.g) + ' géom.'); if (cur.x > spkInfo.x) tags.push('+' + (cur.x - spkInfo.x) + ' tex.');
+    if (document.hidden) tags.push('onglet caché');
+    spikes.push(Math.round(clockT.elapsedTime) + ' s : ' + Math.round(gap) + ' ms (script ' + Math.round(spkWork) + ' ms' + (tags.length ? ', ' + tags.join(', ') : '') + ')');
+    if (spikes.length > 30) spikes.shift();
+  }
+  spkInfo = cur;
+}
 /* (03/12) foule : niveau 0 = tous les passants, 1 = seulement le promeneur au chien, 2 = aucun (les passants sont décoratifs : ni histoire ni dialogue) */
 function setCrowd(l) { people.forEach(o => { if (o.id !== 'passerby') return; const off = l >= 2 || (l === 1 && !o.dog); o.crowdOff = off; o.grp.visible = !off; }); }
 function applyLag(l) {
@@ -2365,6 +2383,7 @@ function autoPerf(avg) {
   if (avg > 1 / 28) { if (++lagSlow >= 2 && lagLvl < 3) { lagSlow = 0; applyLag(lagLvl + 1); try { window.dispatchEvent(new CustomEvent('pv:perf', { detail: { level: lagLvl } })); } catch (e) { /* */ } } } else lagSlow = 0;
 }
 function setPerf(m) { perfMode = m; if (m === 'low') applyLag(3); }
+try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); window.PVGPU = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) { /* */ }
 function perfInfo() { return { mode: perfMode, level: lagLvl, passers: people.filter(o => o.id === 'passerby' && o.grp.visible).length, fps: window.PVFPS || 0 }; }
 
 function makeFP() {
@@ -2557,7 +2576,8 @@ function dbgFrame() {
   const sz = R.getDrawingBufferSize(new THREE.Vector2()), fps = dbgS.n / dbgS.t;
   DBG.textContent = Math.round(fps) + ' img/s (' + (1000 / fps).toFixed(0) + ' ms)\n' + sz.x + '×' + sz.y + ' · ratio ' + R.getPixelRatio().toFixed(2) + '\n' +
     Math.round(R.info.render.calls / dbgS.n) + ' appels · ' + Math.round(R.info.render.triangles / dbgS.n / 1000) + 'k tri\n' +
-    'qualité ' + (fp ? 'complète' : 'allégée') + (mobile ? ' · mobile' : '') + ' · zoom ' + zoomV.toFixed(2);
+    'qualité ' + (fp ? 'complète' : 'allégée') + (mobile ? ' · mobile' : '') + ' · zoom ' + zoomV.toFixed(2) +
+    '\nécran ' + (window.PVHZ || '?') + ' Hz · 1 image sur ' + (vsK || '?') + ' · saccades ' + spikes.length + (spikes.length ? '\n' + spikes[spikes.length - 1] : '');
   dbgS.t = 0; dbgS.n = 0; R.info.reset();
 }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2787,7 +2807,15 @@ function updateTPS(dt, t, spd) {
 }
 function loop() {
   requestAnimationFrame(loop);
-  { const n0 = performance.now(); if (n0 - lastFrT < FRAME_MIN - 1) return; lastFrT = n0; }
+  { const n0 = performance.now();
+    /* chaque appel compte (même sauté) : l'écart entre deux appels = une image de l'écran ; on recalcule toutes les 90 mesures
+       (le chargement du début, plus lent, ne fausse pas la mesure longtemps) */
+    if (vsT0 && n0 - vsT0 < 250) vsGaps.push(n0 - vsT0); vsT0 = n0;
+    if (vsGaps.length >= 90) { const g = vsGaps.sort((a, b) => a - b)[18]; vsGaps.length = 0; vsK = Math.max(1, Math.round((1000 / g) / 62)); window.PVHZ = Math.round(1000 / g); }
+    if (!vsK) { if (n0 - lastFrT < FRAME_MIN - 1) return; }
+    else if (++vsN % vsK) return;
+    lastFrT = n0; spikeCheck(n0); }
+  const w0 = performance.now();
   const f0 = frameN < 5 ? performance.now() : 0;
   const dt = Math.min(clockT.getDelta(), .05), t = clockT.elapsedTime;
   if (!H.active()) { hideTag(); return; }
@@ -2861,6 +2889,7 @@ function loop() {
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
   if (DBG) dbgFrame();
   if (frameN < 5) { frameN++; tmark('image ' + frameN + ' : ' + Math.round(performance.now() - f0) + ' ms, ' + R.info.programs.length + ' shaders'); }
+  spkWork = performance.now() - w0;
 }
 /* (29/11) la carte de la ville : les bâtiments, les repères, le joueur, son chat et les pièces du jour, en coordonnées de rue
    (u le long des façades, v vers elles ; la courbure est retirée pour dessiner une rue droite) */

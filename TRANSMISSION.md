@@ -21,6 +21,7 @@ Ce fichier ne remplace pas la fiche : il dit **où est tout, ce qui ne suit pas 
 | **Brief de la suite** (3 chantiers) | `BRIEF-SUITE.md` | Oui |
 | **Règles de travail** | `CLAUDE.md` (lu tout seul par Claude Code) | Oui |
 | **L'histoire complète** (chapitres 1 à 7, missions, niveaux) | Doc claude.ai « Chatterville — les scènes des missions » → **copié dans `HISTOIRE-DOC.md`** du dépôt (export du 2/12) | Le Doc reste sur l'ancien compte ; **la copie dans le dépôt devient la référence** |
+| **Histoire polonaise (Wrocław), jour 1** | `HISTOIRE-POLONAIS.md` (proposition du 4/12, à valider) | Oui |
 | **Tableau blanc « Carte de Chatterville »** (vue d'ensemble) | https://claude.ai/artifact/9FS4Z8vL2jR8aTfANnF1iB | **Non** (reste sur l'ancien compte). Son contenu est résumé en section 6. Le nouveau compte peut en refaire un, ou s'en passer et tenir `CHANTIERS.md` à jour. |
 | **Projet claude.ai « chatterville »** (7 notes : brief-suite, missions, meshy-prompts, concept, instagram, reprise, réseaux sociaux) | ancien compte | **Non.** Le brief est dans le dépôt ; les prompts Meshy aussi (`outils/meshy/`). Pour Instagram et les réseaux sociaux, les recopier à la main si besoin. |
 | **Compétence « chatterville-reprise »** (la procédure de début de séance) | ancien compte | **Non** : la procédure est recopiée en section 4. |
