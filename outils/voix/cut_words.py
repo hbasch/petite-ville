@@ -21,7 +21,9 @@ def quiet(t, lo=0):
     a, b = max(0, int(lo * 100) + 8, int((t - .25) * 100)), min(len(e) - 1, int(t * 100))  # (04/12) jamais après le début du mot (sinon on coupe dans le mot suivant)
     return (a + int(np.argmin(e[a:b + 1]))) / 100 if b > a else t
 def gap(e0, s1):  # (04/12) [fin de la réplique précédente, début de la suivante] : le point le plus calme strictement entre les deux
-    a, b = int(e0 * 100), max(int(e0 * 100), min(len(e) - 1, int(s1 * 100)))
+    # (04/12, nuit) les heures des mots d'ElevenLabs peuvent être décalées de 0,15 s : on élargit la fenêtre des deux côtés,
+    # sans revenir avant la coupure précédente
+    a = max(int((e0 - .15) * 100), int(cuts[-1] * 100) + 12); b = max(a, min(len(e) - 1, int((s1 + .1) * 100)))
     return (a + int(np.argmin(e[a:b + 1]))) / 100
 cuts = [0.0]
 for k, t in enumerate(st[1:-1]): cuts.append(gap(*t) if isinstance(t, list) else quiet(t, st[k] if not isinstance(st[k], list) else st[k][1]))
