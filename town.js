@@ -85,7 +85,10 @@ const CITY_PALS = {
   gb: { walls: ['#cdbfa6', '#b3a99a', '#e9dfcc', '#c98a64', '#a9b6bc'], roofs: ['#4a505c', '#5e5550'], ground: '#9d978e', leaf: '#5f8a4a', accent: '#2f4f8a' },
   pl: { walls: ['#f0b8a8', '#a8d4b8', '#f2d27c', '#9cc4e0', '#e8a8c8'], roofs: ['#b5452f', '#8a3a2a'], ground: '#c2b29c', leaf: '#6a9a4a', accent: '#a8323c' }
 };
-const PAL = DA_AC ? { walls: ['#f7e7c4', '#f6cf6e', '#a9dcc2', '#f3ad8e', '#9fcbef'], roofs: ['#e2604e', '#4b8fd8'], ground: '#ecdcaa', leaf: '#62bf45', accent: '#22b2a0' } : CITY_PALS[COUNTRY] || ((window.PV && PV.PALS) || PALS)[H.palette] || PALS.a;
+/* (04/12) Wrocław a sa propre palette même en version village : kamienice du Rynek, plus saturées que les crèmes d'Édimbourg,
+   toits de tuiles rouges, sol de granit, accent rouge de la ville */
+const PL_AC = { walls: ['#f4a98f', '#93d1b2', '#f5cf5f', '#8fbfe6', '#eda0c2'], roofs: ['#c2462e', '#93392a'], ground: '#b4a58b', leaf: '#5aa640', accent: '#b8323c' };
+const PAL = DA_AC && COUNTRY === 'pl' ? PL_AC : DA_AC ? { walls: ['#f7e7c4', '#f6cf6e', '#a9dcc2', '#f3ad8e', '#9fcbef'], roofs: ['#e2604e', '#4b8fd8'], ground: '#ecdcaa', leaf: '#62bf45', accent: '#22b2a0' } : CITY_PALS[COUNTRY] || ((window.PV && PV.PALS) || PALS)[H.palette] || PALS.a;
 const SCN = (window.PV && PV.SCENE) || {};
 const CITY = {
   fr: { signs: { bakeryShop: 'BOULANGERIE', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACIE', post: 'POSTE', bookshop: 'SOUVENIRS', florist: 'FLEURISTE', townhall: 'MAIRIE' }, sign: { fg: '#fff8ee', font: '"Baloo 2",Nunito,sans-serif' }, bunting: null, postbox: '#f2c200', tower: null },
@@ -186,7 +189,17 @@ const G = 0.7; /* direction de l'entrée */
 /* herbe : marbrure fine, petites touffes « debout », fleurs clairsemées et bord sombre le long du chemin, tout dans le shader (clay.js, PVClay.grass) */
 /* l'utilisateur préfère l'herbe d'avant (28/11) : la version détaillée reste disponible avec ?herbe2 */
 const HERBE2 = /[?&]herbe2\b/.test(location.search);
-const grassTop = DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: '#45a028', roughness: 1, vertexColors: true })) : C('#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
+/* (04/12) Wrocław : pas de pelouse, le Rynek est pavé de granit d'un bout à l'autre (joints tracés par le shader de pierre) */
+const RYNEK = COUNTRY === 'pl';
+/* dalles de granit dessinées une fois (256 px = 2,4 m), répétées sur tout le sol ; teintes et joints un peu irréguliers */
+const slabT = RYNEK ? tex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8f8270'; g.fillRect(0, 0, w, h);
+  const rows = [[0, 70, [0, 96, 180]], [70, 140, [40, 150, 226]], [140, 196, [0, 70, 132, 200]], [196, 256, [24, 110, 190]]];
+  rows.forEach(([y0, y1, xs]) => xs.forEach((x0, i) => { const x1 = i + 1 < xs.length ? xs[i + 1] : xs[0] + w; const l = 66 + Math.random() * 10, c = 'hsl(' + (34 + Math.random() * 8) + ',' + (12 + Math.random() * 8) + '%,' + l + '%)';
+    [-w, 0, w].forEach(dx => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 6) : g.rect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6); g.fill(); }); }));
+  for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (Math.random() < .5 ? '255,250,240' : '60,50,40') + ',' + (.04 + Math.random() * .06) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+}, [36, 36]) : null;
+const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: '#45a028', roughness: 1, vertexColors: true })) : C('#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
 /* le dessus de l'herbe est maillé en anneaux serrés (et non un seul éventail centre-bord) : l'horizon arrondi plie les sommets,
    un grand triangle restait plat et passait sous les maisons (on voyait le ciel entre le sol et les boutiques) */
 mk(new THREE.CylinderGeometry(44, 44, .7, 96, 1, true), C(EARTH), 0, -.35, 0);
@@ -220,9 +233,9 @@ if (DA_AC) base.visible = false; /* place de village : l'herbe continue jusqu'au
   const cm = C('#ffffff', { roughness: .62 });
   const pts = [];
   for (let r = 2.12; r < 9.55; r += .29) { const n = Math.round(TAU * r / .33), off = rnd(0, TAU); for (let k = 0; k < n; k++) { const a = off + (k + rnd(-.08, .08)) / n * TAU, rr = r + rnd(-.02, .02); pts.push([Math.sin(a) * rr, Math.cos(a) * rr, a]); } }
-  if (DA_AC) { const keep = pts.filter(([x, z]) => { const r = Math.hypot(x, z), d = Math.atan2(x, z) - G; return r < 3.7 || (Math.cos(d) > 0 && Math.abs(Math.sin(d) * r) < 1.05); }); pts.length = 0; keep.forEach(p => pts.push(p)); }
+  if (DA_AC && !RYNEK) { const keep = pts.filter(([x, z]) => { const r = Math.hypot(x, z), d = Math.atan2(x, z) - G; return r < 3.7 || (Math.cos(d) > 0 && Math.abs(Math.sin(d) * r) < 1.05); }); pts.length = 0; keep.forEach(p => pts.push(p)); }
   const im = new THREE.InstancedMesh(cg, cm, pts.length), o = new THREE.Object3D(), col = new THREE.Color();
-  pts.forEach(([x, z, a], i) => { o.position.set(x, .012, z); o.rotation.set(rnd(-.04, .04), a + rnd(-.1, .1), rnd(-.04, .04)); o.scale.set(rnd(.145, .162), rnd(.034, .05), rnd(.118, .132)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); col.set(shade(PAL.ground, rnd(-.13, .05))); col.offsetHSL(rnd(-.02, .02), rnd(-.05, .05), 0); im.setColorAt(i, col); });
+  pts.forEach(([x, z, a], i) => { o.position.set(x, .012, z); o.rotation.set(rnd(-.04, .04), a + rnd(-.1, .1), rnd(-.04, .04)); o.scale.set(rnd(.145, .162), rnd(.034, .05), rnd(.118, .132)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); col.set(shade(PAL.ground, RYNEK ? rnd(-.2, -.04) : rnd(-.13, .05))); col.offsetHSL(rnd(-.02, .02), rnd(-.05, .05), 0); im.setColorAt(i, col); });
   im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.receiveShadow = true; im.userData.noCast = true; square.add(im);
   /* bordure arrondie entre la place et l'herbe, et margelle autour de la fontaine */
   const curb = mk(new THREE.TorusGeometry(9.86, .16, 6, mobile ? 90 : 140), C(shade(PAL.ground, -.06), { roughness: .55 }), 0, .02, 0, square); curb.rotation.x = Math.PI / 2; curb.scale.z = .55; if (DA_AC) curb.visible = false;
@@ -397,7 +410,17 @@ function building(sp, ang, rad) {
   if (sp.hall && COUNTRY === 'pl') {
     mk(new THREE.ExtrudeGeometry(gableShape('step', sp.w - .5, 2.2), { depth: .26, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 2 }), C(shade(sp.color, .03)), 0, sp.h + .72, d / 2 - .42, g);
     const hw2 = (sp.w - .5) / 2; [[-hw2, .55], [hw2, .55], [-hw2 * .62, 1.1], [hw2 * .62, 1.1], [-hw2 * .3, 1.65], [hw2 * .3, 1.65]].forEach(([px, py]) => { mk(G_('pinn', () => new THREE.ConeGeometry(.09, .55, 6)), C(TRIM), px, sp.h + .72 + py + .27, d / 2 - .29, g); });
-    for (let k = 0; k < 3; k++) mk(G_('hgw', () => rbox(.34, .7, .1, .15, 2)), darkGlass, (k - 1) * .75, sp.h + 1.35, d / 2 - .13, g);
+    /* (04/12) comme le vrai ratusz de Wrocław : deux baies en ogive de brique rouge et, au milieu du pignon, l'horloge astronomique
+       (cadran bleu nuit, couronne dorée, soleil et lune) */
+    const brick = C('#a8463a', { roughness: .7 }), gold2 = C('#e2b64a', { metalness: .5, roughness: .3 }), night = C('#24366e', { roughness: .45 });
+    [-1, 1].forEach(sg => { mk(G_('hgw2', () => rbox(.34, .62, .1, .15, 2)), darkGlass, sg * 1.0, sp.h + 1.2, d / 2 - .13, g); mk(G_('hgArc', () => new THREE.ConeGeometry(.26, .34, 4, 1).scale(1, 1, .25).rotateY(Math.PI / 4)), brick, sg * 1.0, sp.h + 1.66, d / 2 - .14, g); mk(G_('hgFr', () => rbox(.46, .74, .06, .1, 2)), brick, sg * 1.0, sp.h + 1.2, d / 2 - .17, g); });
+    const ac = new THREE.Group(); ac.position.set(0, sp.h + 1.5, d / 2 - .1); g.add(ac);
+    mk(cyl(.62, .62, .08, 32), night, 0, 0, 0, ac).rotation.x = Math.PI / 2;
+    mk(new THREE.TorusGeometry(.62, .05, 8, 40), gold2, 0, 0, .04, ac);
+    mk(new THREE.TorusGeometry(.4, .025, 6, 32), gold2, 0, 0, .05, ac);
+    for (let k = 0; k < 12; k++) { const a2 = k / 12 * TAU; mk(G_('acTick', () => sph(.035, 6)), gold2, Math.sin(a2) * .51, Math.cos(a2) * .51, .06, ac); }
+    mk(G_('acSun', () => sph(.09, 12)), gold2, .22, .16, .07, ac); mk(G_('acMoon', () => sph(.07, 10)), C('#e8e4d8'), -.2, -.18, .07, ac);
+    const hd = mk(rbox(.05, .5, .03, .02, 1), gold2, 0, .2, .08, ac); hd.rotation.z = -.7;
   }
   if (sp.flat) { mk(rbox(sp.w + .1, .6, .36, .15, 3), C(TRIM), 0, sp.h + .45, d / 2 - .18, g); const r = mk(lump(rbox(sp.w - .1, .3, d - .5, .14, 3), .02), roofM, 0, sp.h + .55, -.25, g); r.rotation.x = -.16; }
   else {
@@ -602,7 +625,7 @@ if (COUNTRY === 'gb') {
   const PF = ['#6a4a3e', '#3f5a4a', '#5a4a6a', '#8a6a3a', '#3a4a5a', '#6a4a3e', '#3f5a4a', '#5a4a6a', '#7a2a2e'];
   B.forEach((sp, i) => { sp.h += 1.0; if (!sp.hall) { sp.flat = false; sp.gable = i % 2 ? 'curve' : 'step'; } sp.shutters = null; sp.pedi = true; sp.front = PF[i]; });
   Object.assign(B[8], { id: 'milkbar', shop: 'pierogi', awning: '#f4e6c8', front: '#7a2a2e', flowers: false });
-  B[4].color = '#dccaa8';
+  B[4].color = '#e8d3a4';
 }
 /* bâtiments plus bas, comme dans un jeu de village : les deux du bout (côté caméra) n'ont qu'un étage, pour ne pas boucher la vue */
 B[0].h = Math.min(B[0].h, B[0].shop ? 5.0 : 4.6); B[B.length - 1].h = Math.min(B[B.length - 1].h, B[B.length - 1].shop ? 5.0 : 4.6);
@@ -697,7 +720,7 @@ const fountain = item('fountain');
 /* (30/11) une fontaine qu'on ne voit nulle part ailleurs : une théière géante qui verse de l'eau dans une tasse (le thé, très
    britannique), posée sur une soucoupe et des morceaux de sucre. Les gouttes éclaboussent là où le filet tombe. */
 const china = C('#f7f1e6', { roughness: .45 }), blueP = C('#5b86c4', { roughness: .5 }), goldR = C('#e2b64a', { roughness: .3, metalness: .35 });
-{ const sc = mk(cyl(2.4, 2.25, .16, 48), china, 0, .08, 0, fountain); sc.receiveShadow = true;
+if (!RYNEK) { const sc = mk(cyl(2.4, 2.25, .16, 48), china, 0, .08, 0, fountain); sc.receiveShadow = true;
   mk(new THREE.TorusGeometry(2.33, .05, 6, 64), blueP, 0, .16, 0, fountain).rotation.x = Math.PI / 2;
   /* la tasse : paroi évasée (profil tourné), bandeau bleu, liseré doré, anse */
   const prof = [[1.45, 0], [1.6, .05], [1.78, .3], [1.92, .62], [1.98, .74], [1.86, .74], [1.75, .5], [1.6, .2]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -713,13 +736,14 @@ const water = mk(cyl(1.74, 1.74, .06, 48), C('#5fb0cf', { unique: true, roughnes
 /* (30/11) la théière, version soignée : posée sur une colonne de porcelaine cannelée et sa petite soucoupe (les morceaux de sucre
    empilés de travers faisaient bancal), corps en poire tourné, ceinture dorée, couvercle bombé et bouton doré, bec qui s'affine,
    anse bien ronde, pois blancs et petites fleurs roses */
-{ const pil = [[.46, 0], [.4, .07], [.33, .25], [.3, .62], [.31, .9], [.37, 1.0], [.52, 1.08], [.52, 1.13], [0, 1.13]].map(([x, y]) => new THREE.Vector2(x, y));
+if (!RYNEK) { const pil = [[.46, 0], [.4, .07], [.33, .25], [.3, .62], [.31, .9], [.37, 1.0], [.52, 1.08], [.52, 1.13], [0, 1.13]].map(([x, y]) => new THREE.Vector2(x, y));
   mk(new THREE.LatheGeometry(pil, 32), china, 0, .83, 0, fountain);
   for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; mk(G_('flute', () => rbox(.05, .62, .05, .02, 1)), blueP, Math.sin(a) * .3, 1.46, Math.cos(a) * .3, fountain); }
   mk(cyl(.66, .52, .08, 32), china, 0, 2.0, 0, fountain); mk(new THREE.TorusGeometry(.64, .025, 6, 40), blueP, 0, 2.04, 0, fountain).rotation.x = Math.PI / 2; }
-const pot = new THREE.Group(); fountain.add(pot); pot.position.set(0, 2.52, 0); pot.rotation.set(0, G + Math.PI, 0); /* le bec de profil vu de la caméra */
-const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = -.36; /* penchée vers le bec */
-{ const potM = C('#a6d8c6', { roughness: .38 }), dotM = C('#fffaf1', { roughness: .45 }), pinkM = C('#f2a7b8', { roughness: .45 });
+const pot = new THREE.Group(); fountain.add(pot); pot.position.set(0, RYNEK ? 2.1 : 2.52, 0); pot.rotation.set(0, G + Math.PI, 0); /* le bec de profil vu de la caméra */
+const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = RYNEK ? 0 : -.36; /* penchée vers le bec */
+let spoutRef = [potT, [1.17, .46, 0]];
+if (!RYNEK) { const potM = C('#a6d8c6', { roughness: .38 }), dotM = C('#fffaf1', { roughness: .45 }), pinkM = C('#f2a7b8', { roughness: .45 });
   const PR = [[0, -.5], [.3, -.5], [.37, -.46], [.53, -.3], [.65, -.06], [.63, .14], [.53, .31], [.39, .42], [.35, .46], [0, .46]];
   mk(new THREE.LatheGeometry(PR.map(([x, y]) => new THREE.Vector2(x, y)), 36), potM, 0, 0, 0, potT);
   const rAt = y => { for (let k = 1; k < PR.length; k++) if (y <= PR[k][1]) { const [x0, y0] = PR[k - 1], [x1, y1] = PR[k]; return x0 + (x1 - x0) * (y - y0) / ((y1 - y0) || 1); } return .3; };
@@ -735,10 +759,44 @@ const potT = new THREE.Group(); pot.add(potT); potT.rotation.z = -.36; /* pench�
   mk(new THREE.TorusGeometry(.08, .022, 6, 14), goldR, 1.14, .44, 0, potT).rotation.y = Math.PI / 2;
   const hdl = mk(new THREE.TorusGeometry(.3, .065, 10, 24, Math.PI * 1.25), potM, -.66, .04, 0, potT); hdl.rotation.z = Math.PI * .6;
 }
+/* (04/12) Wrocław : bassin octogonal de grès (comme les puits gothiques du Rynek), colonne, et un grand krasnal de bronze
+   assis en haut, qui verse l'eau de sa cruche dans le bassin. Même eau, même filet et mêmes éclaboussures que la théière. */
+if (RYNEK) {
+  const sand = C('#d2c3a2', { roughness: .7 }), sandD = C('#b9a982', { roughness: .7 }), br = C('#8a6a3a', { metalness: .55, roughness: .38 }), brD = C('#6e5230', { metalness: .55, roughness: .42 });
+  const prof = [[2.4, 0], [2.4, .78], [2.5, .84], [2.5, .96], [2.3, 1.0], [1.86, 1.0], [1.8, .94], [1.8, .6]].map(([x, y]) => new THREE.Vector2(x, y));
+  const bs = mk(new THREE.LatheGeometry(prof, 8), sand, 0, 0, 0, fountain); bs.receiveShadow = true;
+  mk(cyl(1.9, 1.9, .1, 8), sandD, 0, .55, 0, fountain);
+  /* panneaux gothiques sur chaque face (arc brisé en relief), fusionnés en un seul objet */
+  { const L = []; for (let k = 0; k < 8; k++) { const a = (k + .5) / 8 * TAU, ap = 2.4 * Math.cos(Math.PI / 8) + .015;
+      L.push(rbox(1.1, .5, .06, .03, 1).rotateY(a).translate(Math.sin(a) * ap, .4, Math.cos(a) * ap));
+      L.push(new THREE.ConeGeometry(.55, .22, 4, 1).scale(1, 1, .12).rotateY(Math.PI / 4).rotateY(a).translate(Math.sin(a) * ap, .76, Math.cos(a) * ap)); }
+    const pm = mk(mergeGeos(L), sandD, 0, 0, 0, fountain); pm.castShadow = false; pm.userData.noCast = true; }
+  /* colonne octogonale, chapiteau, et quatre petits mascarons qui crachent aussi */
+  mk(cyl(.36, .42, 1.25, 8), sand, 0, 1.18, 0, fountain); mk(cyl(.6, .4, .22, 8), sandD, 0, 1.9, 0, fountain); mk(cyl(.62, .62, .1, 8), sand, 0, 2.05, 0, fountain);
+  for (let k = 0; k < 4; k++) { const a = G + k * Math.PI / 2 + Math.PI / 4; mk(G_('lionH', () => sph(.12, 10)), brD, Math.sin(a) * .42, 1.4, Math.cos(a) * .42, fountain).scale.set(1, 1, .7); }
+  /* le krasnal (de face vers la caméra : -z du repère de la théière) */
+  const k0 = new THREE.Group(); potT.add(k0); k0.position.y = .02;
+  [-1, 1].forEach(sg => mk(G_('kbBoot', () => sph(.14, 12)), br, sg * .15, .1, -.26, k0).scale.set(1, .7, 1.4));
+  [-1, 1].forEach(sg => { const lg = mk(G_('kbLeg', () => cyl(.1, .11, .34, 10)), br, sg * .15, .22, -.1, k0); lg.rotation.x = Math.PI / 2; });
+  mk(lump(cyl(.26, .33, .6, 14), .01), br, 0, .48, .06, k0); mk(G_('kbBelly', () => sph(.3, 14)), br, 0, .52, -.02, k0).scale.set(1, .95, .95);
+  mk(G_('kbHead', () => sph(.25, 16)), br, 0, 1.0, 0, k0); mk(G_('kbNose', () => sph(.075, 10)), brD, 0, .98, -.25, k0);
+  mk(G_('kbBeard', () => sph(.21, 14)), brD, 0, .84, -.14, k0).scale.set(1.05, 1.25, .7);
+  [-1, 1].forEach(sg => mk(G_('kbEye', () => sph(.03, 6)), C('#2a2233'), sg * .09, 1.06, -.225, k0));
+  const hat = mk(new THREE.ConeGeometry(.26, .62, 14), br, 0, 1.38, .05, k0); hat.rotation.x = .32;
+  mk(G_('kbPom', () => sph(.06, 8)), brD, 0, 1.66, .17, k0);
+  /* bras gauche sur le genou, bras droit qui tient la cruche penchée */
+  mk(G_('kbArmL', () => cyl(.07, .065, .38, 8)), br, -.3, .62, -.1, k0).rotation.set(.9, 0, .25);
+  const arm = mk(G_('kbArmR', () => cyl(.07, .065, .4, 8)), br, .36, .7, -.05, k0); arm.rotation.z = -.95;
+  const J = new THREE.Group(); J.position.set(.56, .82, -.05); J.rotation.z = -1.05; k0.add(J);
+  mk(new THREE.LatheGeometry([[0, -.16], [.13, -.15], [.16, -.02], [.12, .12], [.08, .16], [0, .16]].map(([x, y]) => new THREE.Vector2(x, y)), 14), brD, 0, 0, 0, J);
+  mk(new THREE.ConeGeometry(.05, .14, 8), brD, 0, .2, 0, J).rotation.x = Math.PI;
+  mk(new THREE.TorusGeometry(.07, .02, 6, 12, Math.PI), brD, -.15, .02, 0, J).rotation.z = Math.PI / 2;
+  spoutRef = [J, [0, .26, 0]];
+}
 const streams = [];
 /* le filet d'eau, du bec à la tasse (parabole calculée depuis le bout du bec, dans le repère de la place) */
 const spoutTip = new THREE.Vector3(), splashAt = new THREE.Vector3();
-{ fountain.updateMatrixWorld(true); potT.localToWorld(spoutTip.set(1.17, .46, 0)); fountain.worldToLocal(spoutTip);
+{ fountain.updateMatrixWorld(true); spoutRef[0].localToWorld(spoutTip.set(...spoutRef[1])); fountain.worldToLocal(spoutTip);
   const dir = new THREE.Vector3(spoutTip.x, 0, spoutTip.z).normalize(), y0 = spoutTip.y, yEnd = .82, T = 1;
   const cv = new THREE.Curve(); cv.getPoint = (t, o) => { const hx = .35 * t; return (o || new THREE.Vector3()).set(spoutTip.x + dir.x * hx, y0 + .12 * t - (y0 - yEnd + .12) * t * t, spoutTip.z + dir.z * hx); };
   splashAt.copy(cv.getPoint(1));
@@ -757,8 +815,15 @@ function lamp(x, z, light) {
   mk(cyl(.08, .11, 3.1, 10), iron, 0, 1.55, 0, l);
   mk(sph(.22, 12), iron, 0, .12, 0, l).scale.y = .6;
   const gm = C('#fff3d0', { unique: true, emissive: '#ffcf7a', emissiveIntensity: 0 }); lampMats.push(gm);
+  if (RYNEK) { /* (04/12) lanterne à gaz de Wrocław : cage vert sombre évasée, toit à six pans, petite couronne */
+    const vg = C('#2f4a3e', { metalness: .3, roughness: .45 });
+    mk(cyl(.26, .17, .55, 6), gm, 0, 3.3, 0, l); mk(cyl(.3, .3, .05, 6), vg, 0, 3.6, 0, l); mk(cyl(.19, .19, .05, 6), vg, 0, 3.02, 0, l);
+    mk(new THREE.ConeGeometry(.33, .3, 6), vg, 0, 3.77, 0, l); mk(sph(.06, 8), vg, 0, 3.95, 0, l);
+    for (let k = 0; k < 6; k++) { const a2 = k / 6 * TAU + Math.PI / 6; const r2 = mk(G_('lampRib', () => cyl(.012, .012, .58, 4)), vg, Math.sin(a2) * .22, 3.3, Math.cos(a2) * .22, l); r2.rotation.set(Math.cos(a2) * -.16, 0, Math.sin(a2) * .16); }
+    [-1, 1].forEach(sg => { const ar = mk(G_('lampArm', () => cyl(.02, .02, .4, 5)), vg, sg * .16, 2.95, 0, l); ar.rotation.z = sg * .9; });
+  } else {
   mk(rbox(.38, .48, .38, .12, 3), gm, 0, 3.32, 0, l);
-  mk(sph(.28, 12), iron, 0, 3.62, 0, l).scale.y = .5;
+  mk(sph(.28, 12), iron, 0, 3.62, 0, l).scale.y = .5; }
   const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); h.scale.set(1.9, 1.9, 1); h.position.set(0, 3.3, 0); l.add(h); halos.push(h);
   if (light && !mobile) { const p = new THREE.PointLight('#ffc77a', 0, 9, 2); p.position.set(x, 3.2, z); scene.add(p); lampLights.push(p); }
   if (mobile) { poolM.map = glowT; const pool = mk(G_('pool', () => new THREE.CircleGeometry(2.6, 24)), poolM, x, .06, z); pool.rotation.x = -Math.PI / 2; pool.renderOrder = 2; }
