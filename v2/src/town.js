@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=7';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=8';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=7';
+} from './shaders.js?v=8';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -136,31 +136,10 @@ export function buildTown(scene, city = 'en') {
   // Anneau central autour de la fontaine
   b.cyl(3.85, 4.05, 0.11, 20, { x: 0, y: 0.035, z: -1.2, color: isPL ? '#deb993' : '#d8c3a3', groundAo: false });
 
-  // Allée vers le sud
+  // Allée vers le sud (les pavés arrondis sont maintenant rendus finement par le shader !)
   const pathGeo = new THREE.BoxGeometry(4.4, 0.08, 14, 2, 1, 8);
   b.addGeo(pathGeo, { x: 0, y: 0.02, z: 14.5, color: isPL ? '#e8cfa9' : '#e4d3b6', groundAo: false, jitter: 0.01 });
   pathGeo.dispose();
-
-  // Pavés organiques chaleureux
-  const cobbleCols = isPL
-    ? ['#deb58a', '#cfa078', '#e8c49b', '#c79670']
-    : ['#d9c4a3', '#ceb694', '#e0ccb0', '#c7ae8b'];
-  for (let ring = 0; ring < 3; ring++) {
-    const rad = 5.4 + ring * 2.5;
-    const count = 14 + ring * 6;
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + ring * 0.35;
-      const cx = Math.cos(a) * rad + Math.sin(i * 3.1) * 0.25;
-      const cz = -1.5 + Math.sin(a) * rad + Math.cos(i * 2.7) * 0.25;
-      b.cyl(0.42, 0.46, 0.05, 8, {
-        x: cx, y: 0.055, z: cz,
-        ry: a,
-        color: cobbleCols[(i + ring) % cobbleCols.length],
-        groundAo: false,
-        jitter: 0.02,
-      });
-    }
-  }
 
   // ---------------------------------------------------------------------------
   // 2. FONTAINE CENTRALE
@@ -532,7 +511,7 @@ export function buildTown(scene, city = 'en') {
     glowPools.push({ x: lx, z: lz, s: 4.8 });
   }
 
-  // Guirlandes guinguette + fil sombre + fanions colorés (0 draw call en plus !)
+  // Guirlandes guinguette : vraie corde courbe (TubeGeometry) + ampoules + fanions (0 barre qui dépasse !)
   const stringPairs = [
     [lamps[0], lamps[2]],
     [lamps[1], lamps[3]],
@@ -541,33 +520,33 @@ export function buildTown(scene, city = 'en') {
   const flagCols = ['#e46b52', '#f4c553', '#56b39d', '#73a9e0', '#f08ea2'];
   let flagIdx = 0;
   for (const [a, c] of stringPairs) {
-    const segs = 7;
-    const ang = Math.atan2(c[0] - a[0], c[1] - a[1]);
-    let prevX = a[0], prevY = 3.12, prevZ = a[1];
-    for (let i = 1; i <= segs; i++) {
+    const pts = [];
+    const segs = 10;
+    for (let i = 0; i <= segs; i++) {
       const t = i / segs;
-      const gx = a[0] + (c[0] - a[0]) * t;
-      const gz = a[1] + (c[1] - a[1]) * t;
-      const gy = 3.12 - Math.sin(t * Math.PI) * 0.55;
-      // Fil sombre reliant les ampoules et fanions
-      const dx = gx - prevX, dy = gy - prevY, dz = gz - prevZ;
-      const segLen = Math.hypot(dx, dy, dz);
-      const pitch = Math.atan2(dy, Math.hypot(dx, dz));
-      b.box(0.032, 0.032, segLen, {
-        x: (prevX + gx) * 0.5, y: (prevY + gy) * 0.5, z: (prevZ + gz) * 0.5,
-        rx: -pitch, ry: ang,
-        color: '#3b424d', groundAo: false,
+      pts.push(new THREE.Vector3(
+        a[0] + (c[0] - a[0]) * t,
+        3.12 - Math.sin(t * Math.PI) * 0.55,
+        a[1] + (c[1] - a[1]) * t
+      ));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const ropeGeo = new THREE.TubeGeometry(curve, 14, 0.022, 5, false);
+    b.addGeo(ropeGeo, { color: '#3b424d', groundAo: false, jitter: 0 });
+    ropeGeo.dispose();
+
+    const bulbs = 7;
+    const ang = Math.atan2(c[0] - a[0], c[1] - a[1]);
+    for (let i = 1; i < bulbs; i++) {
+      const t = i / bulbs;
+      const p = curve.getPoint(t);
+      b.sphere(0.08, 1, { x: p.x, y: p.y - 0.05, z: p.z, color: '#ffe8a8', emissive: 1.0, groundAo: false });
+      b.cone(0.15, 0.26, 4, {
+        x: p.x, y: p.y - 0.22, z: p.z,
+        rx: Math.PI, ry: ang,
+        color: flagCols[flagIdx++ % flagCols.length],
+        groundAo: false,
       });
-      prevX = gx; prevY = gy; prevZ = gz;
-      if (i < segs) {
-        b.sphere(0.085, 1, { x: gx, y: gy - 0.05, z: gz, color: '#ffe8a8', emissive: 1.0, groundAo: false });
-        b.cone(0.16, 0.28, 4, {
-          x: gx, y: gy - 0.24, z: gz,
-          rx: Math.PI, ry: ang,
-          color: flagCols[flagIdx++ % flagCols.length],
-          groundAo: false,
-        });
-      }
     }
   }
 

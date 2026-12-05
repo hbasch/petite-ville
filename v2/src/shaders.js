@@ -269,13 +269,44 @@ export function createClayMaterial({
         albedo *= pow(texCol, vec3(2.1));
       #endif
 
-      // Micro-grain pâte à modeler ultra-léger + variation picturale douce sur l'herbe/sol
-      float grain = sin(vWorldPos.x * 13.0 + vWorldPos.y * 7.0) * sin(vWorldPos.z * 13.0 - vWorldPos.y * 5.0);
-      albedo *= 1.0 + grain * 0.016;
-      if (vWorldPos.y < 0.14 && N.y > 0.85) {
-        float dapple = sin(vWorldPos.x * 0.42 + 0.5) * cos(vWorldPos.z * 0.38 - 0.4);
-        albedo *= 1.0 + dapple * 0.045;
-      }
+      // Détails de surface procéduraux ultra-légers (0 texture VRAM, 0 draw call en plus !)
+      #ifndef CLAY_MAP
+        // 1. Pavés arrondis européens sur la place et l'allée (y ~ 0.05..0.11)
+        if (vWorldPos.y > 0.042 && vWorldPos.y < 0.12 && N.y > 0.85) {
+          vec2 puv = vWorldPos.xz * 2.15;
+          float row = floor(puv.y);
+          puv.x += mod(row, 2.0) * 0.5;
+          vec2 cell = fract(puv) - 0.5;
+          vec2 cid = vec2(floor(puv.x), row);
+          float stoneRand = fract(sin(dot(cid, vec2(127.1, 311.7))) * 43758.5453);
+          float edge = max(abs(cell.x), abs(cell.y));
+          float joint = smoothstep(0.42, 0.49, edge);
+          albedo *= mix(0.93 + stoneRand * 0.13, 0.80, joint);
+        }
+        // 2. Herbe picturale douce (y <= 0.042)
+        else if (vWorldPos.y <= 0.042 && N.y > 0.85) {
+          float patch1 = sin(vWorldPos.x * 0.35 + 0.5) * cos(vWorldPos.z * 0.32 - 0.4);
+          float tuft = sin(vWorldPos.x * 6.5) * cos(vWorldPos.z * 6.5);
+          albedo *= 1.0 + patch1 * 0.065 + tuft * 0.018;
+        }
+        // 3. Tuiles / ardoises imbriquées sur les toits en pente
+        else if (N.y > 0.32 && N.y < 0.88 && vWorldPos.y > 2.6) {
+          float course = fract(vWorldPos.y * 3.8);
+          float tileX = fract((vWorldPos.x + vWorldPos.z) * 2.4 + floor(vWorldPos.y * 3.8) * 0.5);
+          float shadowBand = smoothstep(0.0, 0.22, course);
+          float tileGap = smoothstep(0.45, 0.50, abs(tileX - 0.5));
+          albedo *= (0.86 + 0.16 * shadowBand) * (1.0 - tileGap * 0.09);
+        }
+        // 4. Crépi pâte à modeler doux sur les murs verticaux
+        else if (abs(N.y) < 0.35 && vWorldPos.y > 0.32) {
+          float plaster = sin(vWorldPos.x * 7.0 + vWorldPos.y * 5.0) * cos(vWorldPos.z * 7.0 - vWorldPos.y * 4.0);
+          float vertGrad = clamp((vWorldPos.y - 0.35) * 0.06, 0.0, 0.10);
+          albedo *= 0.94 + vertGrad + plaster * 0.028;
+        }
+      #else
+        float grain = sin(vWorldPos.x * 13.0 + vWorldPos.y * 7.0) * sin(vWorldPos.z * 13.0 - vWorldPos.y * 5.0);
+        albedo *= 1.0 + grain * 0.014;
+      #endif
 
       // Éclairage hémisphérique doux (ciel / rebond chaud du sol, reste lisible le soir)
       float hemi = N.y * 0.5 + 0.5;

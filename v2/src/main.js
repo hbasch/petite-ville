@@ -1,10 +1,10 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=7';
-import { buildTown } from './town.js?v=7';
-import { buildBakeryInterior } from './bakery.js?v=7';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=7';
-import { WORLDS } from './worlds.js?v=7';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=7';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=8';
+import { buildTown } from './town.js?v=8';
+import { buildBakeryInterior } from './bakery.js?v=8';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=8';
+import { WORLDS } from './worlds.js?v=8';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=8';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -1167,7 +1167,14 @@ function tick(now) {
     const dz = player.z - p.z;
     const dist = Math.hypot(dx, dz);
     const near = dist < 3.4;
-    const yaw = near ? Math.atan2(dx, dz) : n.baseYaw;
+    let yaw = n.baseYaw;
+    if (near) {
+      // L'habitant se tourne vers toi mais reste dans ±65° de sa façade (ne tourne jamais le dos à la caméra)
+      const toPlayer = Math.atan2(dx, dz);
+      let diff = Math.atan2(Math.sin(toPlayer - n.baseYaw), Math.cos(toPlayer - n.baseYaw));
+      diff = Math.max(-1.15, Math.min(1.15, diff));
+      yaw = n.baseYaw + diff;
+    }
     const isTalking = dlgOpen && activeDlg && activeDlg.id === n.id;
 
     if (near && !n.greeted && !dlgOpen) {
