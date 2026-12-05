@@ -1255,6 +1255,25 @@ function rigGlb(mesh, cfg) {
   if (chinY == null) { for (let y = noseY - .06 * H; y > noseY - .4 * H; y -= .004 * H) { const h = F.hit(cx, y); if (h && h.n.y < -.75) { chinY = y; break; } } if (chinY == null) chinY = noseY - .12 * H; }
   const neckY = chinY - .02 * H, mouthY = cfg.mouthY != null ? y0 + cfg.mouthY * H : noseY - (noseY - chinY) * (cfg.mouthK || .45);
   const p = g.attributes.position, n = p.count;
+  /* (05/12) mains en moufle : le modèle Meshy de Maya a les doigts écartés (pose en A) ; bras baissés, ils faisaient des griffes.
+     Les doigts (au-delà du poignet, |x| > cfg.mitt.x × hauteur) sont rentrés dans le poignet, et une main ronde en pâte,
+     de la couleur de la peau lue dans la texture, est accrochée au bras (plus bas, une fois les os créés) */
+  let mitt = null;
+  if (cfg.mitt) { const MX = cfg.mitt.x * H, MR = (cfg.mitt.r || .032) * H, palm = [new THREE.Vector3(), new THREE.Vector3()], cnt = [0, 0], uvA = g.attributes.uv, near = [-1, -1], nd = [1e9, 1e9];
+    for (let i = 0; i < n; i++) { const x = p.getX(i) - cx, ax = Math.abs(x); if (ax > MX && ax < MX + .035 * H && p.getY(i) < y0 + .5 * H) { const k = x > 0 ? 0 : 1; palm[k].x += p.getX(i); palm[k].y += p.getY(i); palm[k].z += p.getZ(i); cnt[k]++; } }
+    palm.forEach((c, k) => c.multiplyScalar(1 / Math.max(1, cnt[k])));
+    for (let i = 0; i < n; i++) { const x = p.getX(i) - cx, ax = Math.abs(x); if (ax < MX || p.getY(i) > y0 + .5 * H) continue;
+      const k = x > 0 ? 0 : 1, c = palm[k], dd = Math.hypot(p.getX(i) - c.x, p.getY(i) - c.y, p.getZ(i) - c.z); if (dd < nd[k]) { nd[k] = dd; near[k] = i; }
+      /* tout ce qui dépasse le poignet est rentré au centre de la main ronde (caché dedans) */
+      const t = Math.min(1, (ax - MX) / (.008 * H)), w = t * t * (3 - 2 * t), wx = cx + (x > 0 ? 1 : -1) * (MX + MR * .5);
+      p.setXYZ(i, p.getX(i) + (wx - p.getX(i)) * w, p.getY(i) + (c.y - p.getY(i)) * w, p.getZ(i) + (c.z - p.getZ(i)) * w); }
+    p.needsUpdate = true;
+    /* couleur de peau : le pixel de la texture sous le sommet le plus proche du centre de la paume */
+    let skin = '#8a5a3c'; try { const im = mesh.material.map && mesh.material.map.image, i = near[0] >= 0 ? near[0] : near[1];
+      if (im && uvA && i >= 0) { const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const gx = cv.getContext('2d'); gx.drawImage(im, 0, 0);
+        const u = uvA.getX(i), v = uvA.getY(i), d = gx.getImageData(Math.min(im.width - 1, Math.max(0, Math.round(u * im.width))), Math.min(im.height - 1, Math.max(0, Math.round((mesh.material.map.flipY ? 1 - v : v) * im.height))), 1, 1).data;
+        skin = '#' + new THREE.Color(d[0] / 255, d[1] / 255, d[2] / 255).convertSRGBToLinear().getHexString(); } } catch (e) { /* */ }
+    mitt = { palm, skin, r: (cfg.mitt.r || .032) * H, MX }; }
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   /* bras : au-delà de la largeur du buste ; « s » écarte la limite sous l'aisselle (bras en A qui s'éloignent du corps :
      le bas du tablier ne doit pas suivre la main) */
@@ -1315,6 +1334,10 @@ function rigGlb(mesh, cfg) {
   const sk = new THREE.SkinnedMesh(g, mesh.material); sk.position.copy(mesh.position); sk.quaternion.copy(mesh.quaternion); sk.scale.copy(mesh.scale);
   sk.castShadow = mesh.castShadow; sk.receiveShadow = mesh.receiveShadow; sk.add(root); mesh.parent.add(sk); mesh.parent.remove(mesh);
   sk.updateMatrixWorld(true); sk.bind(new THREE.Skeleton([root, chest, head, armL, armR, legL, legR]));
+  if (mitt) { const mm = C(mitt.skin, { sss: [.25, .12, .07] }); mm.userData.noCut = true;
+    [[armL, mitt.palm[0], 1], [armR, mitt.palm[1], -1]].forEach(([bn, pc, sg]) => { const h = new THREE.Mesh(G_('mittG', () => sph(1, 14)), mm);
+      h.scale.set(mitt.r * .85, mitt.r * 1.15, mitt.r * .8); h.position.set(cx + sg * (mitt.MX + mitt.r * .45), pc.y + mitt.r * .45, pc.z).sub(new THREE.Vector3(cx + sg * shX, shY, 0)); bn.add(h); });
+  }
   /* bouche : un boudin en sourire qui suit la courbe de la joue, et une bouche ouverte (avec la langue) pour parler */
   const mouth = new THREE.Group(); head.add(mouth); mouth.visible = cfg.mouth !== false; /* mouth: false = pas de bouche ajoutée (28/11 : retirée sur Rosa) */
   const hw = (cfg.mouthW || .034) * H, dep = (cfg.mouthD || .012) * H, lift = .004 * H, lr = (cfg.lipR || .008) * H, pts = [];
@@ -1350,7 +1373,7 @@ const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12,
   /* (30/11) Mr Okafor (« Smiling Clay Doctor », blouse blanche) et Leo (« Grandpa Claymore », casquette et moustache) */
   okafor: { url: 'assets/okafor.glb?v=1', h: 1.64, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .80, chinY: .70, mouthY: .745 },
   leo: { url: 'assets/leo.glb?v=1', h: 1.52, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .38, mouth: false, noseY: .77, chinY: .69, mouthY: .725 },
-  maya: { url: 'assets/maya.glb?v=1', h: 1.6, arms: { x: .145, y: .49, ay: .43, s: .6, f: .04 }, legs: true, waist: .34, mouth: false, noseY: .685, chinY: .62, mouthY: .648 } };
+  maya: { url: 'assets/maya.glb?v=1', h: 1.6, mitt: { x: .235, r: .03 }, arms: { x: .145, y: .49, ay: .43, s: .6, f: .04 }, legs: true, waist: .34, mouth: false, noseY: .685, chinY: .62, mouthY: .648 } };
 /* partagé avec la boulangerie (scene.js) : le même squelette automatique et la même matière */
 const glbMat = mt => { mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); };
 /* distance à la fontaine (centre de la place), pour le son de l'eau (app.js) */
