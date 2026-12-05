@@ -271,15 +271,31 @@ export function buildTown(scene) {
       }
     }
 
-    // Petites tables de bistrot devant le café
+    // Petites tables de bistrot devant le café + tasses de thé/café
     if (bistro) {
       for (const tx of [-1.25, 1.25]) {
         b.cyl(0.08, 0.12, 0.72, 8, { ...toW(tx, 0.36, fzLoc + 1.35), color: '#455166' });
         b.cyl(0.55, 0.55, 0.08, 12, { ...toW(tx, 0.74, fzLoc + 1.35), color: '#fff4e3' });
+        b.cyl(0.08, 0.06, 0.11, 8, { ...toW(tx + 0.16, 0.83, fzLoc + 1.30), color: '#e46b52', groundAo: false });
+        b.cyl(0.08, 0.06, 0.11, 8, { ...toW(tx - 0.18, 0.83, fzLoc + 1.42), color: '#2a9d8f', groundAo: false });
         b.cyl(0.22, 0.22, 0.44, 8, { ...toW(tx - 0.72, 0.22, fzLoc + 1.35), color: '#c48352' });
         b.cyl(0.22, 0.22, 0.44, 8, { ...toW(tx + 0.72, 0.22, fzLoc + 1.35), color: '#c48352' });
       }
     }
+
+    // Petit panier de pains & baguettes dorées devant la boulangerie
+    if (cfg.bakeryStand) {
+      b.box(1.15, 0.58, 0.54, { ...toW(-1.45, 0.32, fzLoc + 0.72), color: '#b57b4c' });
+      b.cyl(0.11, 0.11, 0.55, 8, { ...toW(-1.68, 0.72, fzLoc + 0.72), rx: 0.35, rz: 0.25, color: '#e3a64b', groundAo: false });
+      b.cyl(0.11, 0.11, 0.55, 8, { ...toW(-1.45, 0.74, fzLoc + 0.70), rx: 0.28, rz: -0.15, color: '#d9983d', groundAo: false });
+      b.sphere(0.18, 1, { ...toW(-1.14, 0.68, fzLoc + 0.72), sx: 1.2, sy: 0.75, sz: 1.0, color: '#e8ad52', groundAo: false });
+    }
+
+    // Petits pots de lavande / buis encadrant la porte
+    b.cyl(0.19, 0.14, 0.28, 8, { ...toW(-0.85, 0.16, fzLoc + 0.34), color: '#c86f4c' });
+    b.sphere(0.24, 1, { ...toW(-0.85, 0.44, fzLoc + 0.34), color: '#6ba85e', groundAo: false });
+    b.cyl(0.19, 0.14, 0.28, 8, { ...toW(0.85, 0.16, fzLoc + 0.34), color: '#c86f4c' });
+    b.sphere(0.24, 1, { ...toW(0.85, 0.44, fzLoc + 0.34), color: '#78b566', groundAo: false });
 
     // Boîte aux lettres rouge
     if (postbox) {
@@ -302,7 +318,7 @@ export function buildTown(scene) {
     w: 5.0, h: 3.4, d: 3.8,
     wall: '#fae6c3', roof: '#d4634b', door: '#8a5233',
     awning: ['#df5c48', '#fff5e6'], signColor: '#e8a84c',
-    chimney: true,
+    chimney: true, bakeryStand: true,
   }); // Boulangerie Chez Tom
 
   addHouse({
@@ -370,22 +386,37 @@ export function buildTown(scene) {
     glowPools.push({ x: lx, z: lz, s: 4.8 });
   }
 
-  // Guirlandes guinguette douces tendues entre les lampadaires (ampoules émissives)
+  // Guirlandes guinguette + fanions colorés (0 draw call en plus !)
   const stringPairs = [
     [lamps[0], lamps[2]],
     [lamps[1], lamps[3]],
     [lamps[0], lamps[1]],
   ];
+  const flagCols = ['#e46b52', '#f4c553', '#56b39d', '#73a9e0', '#f08ea2'];
+  let flagIdx = 0;
   for (const [a, c] of stringPairs) {
     const bulbs = 7;
+    const ang = Math.atan2(c[0] - a[0], c[1] - a[1]);
     for (let i = 1; i < bulbs; i++) {
       const t = i / bulbs;
       const gx = a[0] + (c[0] - a[0]) * t;
       const gz = a[1] + (c[1] - a[1]) * t;
       const sag = Math.sin(t * Math.PI) * 0.55;
       b.sphere(0.085, 1, { x: gx, y: 3.05 - sag, z: gz, color: '#ffe8a8', emissive: 1.0, groundAo: false });
+      b.cone(0.16, 0.28, 4, {
+        x: gx, y: 2.86 - sag, z: gz,
+        rx: Math.PI, ry: ang,
+        color: flagCols[flagIdx++ % flagCols.length],
+        groundAo: false,
+      });
     }
   }
+
+  // Panneau directionnel en bois à l'entrée sud de la place
+  b.cyl(0.07, 0.09, 2.05, 8, { x: -3.2, y: 1.02, z: 7.4, color: '#8f5d38' });
+  b.box(0.95, 0.24, 0.07, { x: -2.85, y: 1.82, z: 7.4, ry: 0.22, color: '#f2dfb8', groundAo: false });
+  b.box(0.88, 0.24, 0.07, { x: -3.48, y: 1.50, z: 7.4, ry: -0.30, color: '#e8d0a3', groundAo: false });
+  colliders.push({ x: -3.2, z: 7.4, r: 0.30 });
 
   // Compile TOUT le décor statique en 1 SEUL draw call !
   const staticGeo = b.build();
@@ -487,6 +518,14 @@ export function buildTown(scene) {
   const chimZ = -9.8 - 1.4 * Math.sin(0.24) - 0.57 * Math.cos(0.24);
   const chimY = 6.45;
 
+  // Lucioles / poussières dorées flottantes sur la place (1 draw call)
+  const moteCount = 16;
+  const moteGeo = ensureClayAttributes(new THREE.IcosahedronGeometry(0.065, 0), 1.0, 1.0);
+  const moteMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#fff1b5' });
+  const motes = new THREE.InstancedMesh(moteGeo, moteMat, moteCount);
+  motes.frustumCulled = false;
+  scene.add(motes);
+
   function updateAtmosphere(time) {
     // Fumée de cheminée
     for (let i = 0; i < puffCount; i++) {
@@ -503,6 +542,22 @@ export function buildTown(scene) {
       puffs.setMatrixAt(i, dummy.matrix);
     }
     puffs.instanceMatrix.needsUpdate = true;
+
+    // Lucioles / grains dorés
+    for (let i = 0; i < moteCount; i++) {
+      const a = i * 1.37 + time * (0.16 + (i % 4) * 0.04);
+      const rad = 2.8 + (i % 5) * 2.1;
+      dummy.position.set(
+        Math.cos(a) * rad,
+        0.95 + Math.sin(time * 1.3 + i * 2.1) * 0.55 + (i % 3) * 0.45,
+        -1.5 + Math.sin(a * 0.8) * rad
+      );
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(0.75 + Math.sin(time * 3.2 + i) * 0.35);
+      dummy.updateMatrix();
+      motes.setMatrixAt(i, dummy.matrix);
+    }
+    motes.instanceMatrix.needsUpdate = true;
 
     // Nuages lents
     for (let i = 0; i < cloudData.length; i++) {

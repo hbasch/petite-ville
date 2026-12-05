@@ -5,6 +5,7 @@
 let voiceIndex = null;
 let voiceIndexPromise = null;
 let currentVoice = null;
+let ambianceAudio = null;
 let muted = false;
 const sfxCache = new Map();
 
@@ -18,6 +19,24 @@ export function setMuted(val) {
     currentVoice.pause();
     currentVoice.currentTime = 0;
   }
+  if (ambianceAudio) {
+    if (muted) ambianceAudio.pause();
+    else ambianceAudio.play().catch(() => {});
+  }
+}
+
+export function startAmbiance() {
+  if (muted) return;
+  if (!ambianceAudio) {
+    ambianceAudio = new Audio('../assets/sons/ambiance.mp3');
+    ambianceAudio.loop = true;
+    ambianceAudio.volume = 0.18;
+  }
+  ambianceAudio.play().catch(() => {});
+}
+
+export function pauseAmbiance() {
+  if (ambianceAudio) ambianceAudio.pause();
 }
 
 async function getVoiceIndex() {

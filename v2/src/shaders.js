@@ -80,6 +80,7 @@ export function createClayMaterial({
   wind = false,
   useVertexColor = true,
   map = null,
+  animated = false,
   color = '#ffffff',
 } = {}) {
   const defs = [];
@@ -87,12 +88,18 @@ export function createClayMaterial({
   if (wind) defs.push('#define CLAY_WIND');
   if (useVertexColor) defs.push('#define CLAY_VCOLOR');
   if (map) defs.push('#define CLAY_MAP');
+  if (animated) defs.push('#define CLAY_ANIM');
 
   const prefix = defs.join('\n') + '\n';
 
   const vertexShader = prefix + /* glsl */ `
     attribute float aAo;
     attribute float aEmissive;
+    #ifdef CLAY_ANIM
+      attribute vec4 aLimb;
+      uniform vec4 uAnim;        // x: walkPhase, y: walkAmp, z: wave, w: talk
+      uniform vec3 uAnimPivots;  // x: shoulderX, y: shoulderY, z: hipY
+    #endif
 
     uniform float uTime;
     uniform vec2 uBendOrigin;
@@ -109,9 +116,64 @@ export function createClayMaterial({
       varying vec2 vUv;
     #endif
 
+    #ifdef CLAY_ANIM
+      vec3 rotX(vec3 p, float a) {
+        float c = cos(a), s = sin(a);
+        return vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c);
+      }
+      vec3 rotZ(vec3 p, float a) {
+        float c = cos(a), s = sin(a);
+        return vec3(p.x * c - p.y * s, p.x * s + p.y * c, p.z);
+      }
+    #endif
+
     void main() {
       vec3 pos = position;
       vec3 norm = normal;
+
+      #ifdef CLAY_ANIM
+        float wPhase = uAnim.x;
+        float wAmp   = uAnim.y;
+        float wave   = uAnim.z;
+        float talk   = uAnim.w;
+
+        // 1. Jambes : foulée naturelle autour de la hanche (uAnimPivots.z)
+        float legAbs = abs(aLimb.y);
+        if (legAbs > 0.01 && wAmp > 0.005) {
+          float legSign = sign(aLimb.y);
+          float legAng = sin(wPhase) * 0.58 * wAmp * legSign * legAbs;
+          vec3 p = pos - vec3(0.0, uAnimPivots.z, 0.0);
+          pos = rotX(p, legAng) + vec3(0.0, uAnimPivots.z, 0.0);
+          norm = rotX(norm, legAng);
+        }
+
+        // 2. Bras : baisse naturellement la A-pose Meshy, balance en marchant, coucou bras droit
+        float armAbs = abs(aLimb.x);
+        if (armAbs > 0.01) {
+          float armSign = sign(aLimb.x);
+          vec3 pivot = vec3(armSign * uAnimPivots.x, uAnimPivots.y, 0.0);
+          vec3 p = pos - pivot;
+
+          // Relâche la A-pose Meshy vers le bas au repos (~26°), et lève le bras droit pour coucou
+          float isRight = step(0.0, aLimb.x);
+          float waveLift = isRight * wave;
+          float dropZ = armSign * (-0.42 * (1.0 - waveLift) + (1.35 + sin(uTime * 10.5) * 0.28) * waveLift) * armAbs;
+          float swingX = (-sin(wPhase) * 0.52 * wAmp * armSign * (1.0 - waveLift) + sin(uTime * 5.2 + armSign) * 0.14 * talk) * armAbs;
+
+          p = rotZ(p, dropZ);
+          p = rotX(p, swingX);
+          pos = p + pivot;
+          norm = rotX(rotZ(norm, dropZ), swingX);
+        }
+
+        // 3. Tête / buste : petit hochement expressif pendant les dialogues
+        if (aLimb.w > 0.01 && talk > 0.01) {
+          float nod = sin(uTime * 6.8) * 0.09 * talk * aLimb.w;
+          vec3 hp = pos - vec3(0.0, uAnimPivots.y, 0.0);
+          pos = rotX(hp, nod) + vec3(0.0, uAnimPivots.y, 0.0);
+          norm = rotX(norm, nod);
+        }
+      #endif
 
       #ifdef CLAY_WIND
         float hMask = clamp(pos.y * 0.45, 0.0, 1.0);
@@ -206,9 +268,13 @@ export function createClayMaterial({
         albedo *= pow(texCol, vec3(2.1));
       #endif
 
-      // Micro-grain pâte à modeler ultra-léger (3 opérations ALU, 0 texture)
+      // Micro-grain pâte à modeler ultra-léger + variation picturale douce sur l'herbe/sol
       float grain = sin(vWorldPos.x * 13.0 + vWorldPos.y * 7.0) * sin(vWorldPos.z * 13.0 - vWorldPos.y * 5.0);
       albedo *= 1.0 + grain * 0.016;
+      if (vWorldPos.y < 0.14 && N.y > 0.85) {
+        float dapple = sin(vWorldPos.x * 0.42 + 0.5) * cos(vWorldPos.z * 0.38 - 0.4);
+        albedo *= 1.0 + dapple * 0.045;
+      }
 
       // Éclairage hémisphérique doux (ciel / rebond chaud du sol)
       float hemi = N.y * 0.5 + 0.5;
@@ -252,6 +318,10 @@ export function createClayMaterial({
   };
   if (map) {
     uniforms.uMap = { value: map };
+  }
+  if (animated) {
+    uniforms.uAnim = { value: new THREE.Vector4(0, 0, 0, 0) };
+    uniforms.uAnimPivots = { value: new THREE.Vector3(0.22, 0.55, 0.36) };
   }
 
   return new THREE.ShaderMaterial({

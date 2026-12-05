@@ -75,6 +75,7 @@
   <!-- Barre d'actions rapide en bas (pouce-friendly mobile) -->
   <nav id="dock" class="dock" aria-label="Actions rapides">
     <button id="mapBtn" class="dock-btn" type="button">🗺️ <span>Carte</span></button>
+    <button id="shopBtn" class="dock-btn" type="button">🛍️ <span>Boutique</span></button>
     <button id="wordsBtn" class="dock-btn" type="button">📖 <span>Mots</span></button>
     <button id="waveBtn" class="dock-btn" type="button">👋 <span>Coucou</span></button>
   </nav>
@@ -117,6 +118,18 @@
       </div>
       <p class="modal-tip">Les phrases entendues dans tes discussions s’ajoutent ici.</p>
       <div id="wordsList" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Modale Boutique d'accessoires 3D -->
+  <div id="shopModal" class="modal hidden" role="dialog" aria-label="Boutique d'accessoires">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>🛍️ Boutique de Chatterville</strong>
+        <button id="shopClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p id="shopTip" class="modal-tip">Dépense tes pièces £ pour habiller ton personnage en 3D.</p>
+      <div id="shopList" class="modal-list"></div>
     </div>
   </div>
 

@@ -1,9 +1,9 @@
 ﻿import * as THREE from 'three';
 import { SHARED_UNIFORMS, MOODS } from './shaders.js';
 import { buildTown } from './town.js';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp } from './characters.js';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js';
 import { DIALOGUES } from './dialogues.js';
-import { playVoice, stopVoice, playSfx, isMuted, setMuted } from './audio.js';
+import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -265,6 +265,7 @@ const splashEl = document.getElementById('splash');
 document.getElementById('playBtn').addEventListener('click', () => {
   splashEl.classList.add('hidden');
   playSfx('clochette', 0.45);
+  startAmbiance();
 });
 
 const toastEl = document.getElementById('toast');
@@ -300,14 +301,50 @@ let activeNode = null;
 let coins = 0;
 const metHumans = new Set();
 const heardPhrases = new Map(); // en -> { en, fr, voice }
+const ownedItems = new Set();
+const wornItems = { head: null, neck: null };
+
+// Sauvegarde légère dans localStorage
+const SAVE_KEY = 'chatterville_v2_save';
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      coins,
+      met: Array.from(metHumans),
+      phrases: Array.from(heardPhrases.values()),
+      owned: Array.from(ownedItems),
+      worn: wornItems,
+    }));
+  } catch (_) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (typeof s.coins === 'number') coins = s.coins;
+    if (Array.isArray(s.met)) s.met.forEach((id) => metHumans.add(id));
+    if (Array.isArray(s.phrases)) s.phrases.forEach((p) => { if (p && p.en) heardPhrases.set(p.en, p); });
+    if (Array.isArray(s.owned)) s.owned.forEach((id) => ownedItems.add(id));
+    if (s.worn) {
+      if (s.worn.head) { wornItems.head = s.worn.head; setPlayerAccessory(player, 'head', s.worn.head); }
+      if (s.worn.neck) { wornItems.neck = s.worn.neck; setPlayerAccessory(player, 'neck', s.worn.neck); }
+    }
+  } catch (_) {}
+}
+loadState();
 
 function updateProgress() {
   progPill.textContent = `✨ ${metHumans.size}/5`;
+  coinPill.textContent = `£${coins}`;
 }
+updateProgress();
 
 function recordPhrase(voice, en, fr) {
   if (!voice || !en || heardPhrases.has(en)) return;
   heardPhrases.set(en, { en, fr, voice });
+  saveState();
 }
 
 // Reconnaissance vocale native (iPhone Safari & Chrome), avec repli clic instantané
@@ -415,9 +452,11 @@ function showDialogNode(dlg, nodeId) {
 
   if (node.done && dlg.voice && !metHumans.has(dlg.id)) {
     metHumans.add(dlg.id);
+    coins += 2; // petite récompense de £2 par habitant rencontré !
     updateProgress();
+    saveState();
     playSfx('etape', 0.5);
-    showToast(`✨ ${dlg.name} rencontré ! (${metHumans.size}/5)`);
+    showToast(`✨ ${dlg.name} rencontré ! +£2 (${metHumans.size}/5)`);
   }
 
   dlgChoices.innerHTML = '';
@@ -537,6 +576,68 @@ document.getElementById('wordsBtn').addEventListener('click', openWords);
 document.getElementById('wordsClose').addEventListener('click', () => wordsModal.classList.add('hidden'));
 wordsModal.addEventListener('click', (e) => { if (e.target === wordsModal) wordsModal.classList.add('hidden'); });
 
+// Modale Boutique d'accessoires 3D
+const shopModal = document.getElementById('shopModal');
+const shopList = document.getElementById('shopList');
+const shopTip = document.getElementById('shopTip');
+const SHOP_ITEMS = [
+  { id: 'scarf',   icon: '🧣', name: 'Écharpe écossaise', en: 'a tartan scarf', price: 3, slot: 'neck' },
+  { id: 'beret',   icon: '🎨', name: 'Béret bleu nuit',   en: 'a beret',        price: 4, slot: 'head' },
+  { id: 'flatcap', icon: '🧢', name: 'Casquette plate',   en: 'a flat cap',     price: 4, slot: 'head' },
+];
+
+function renderShop() {
+  shopTip.textContent = `Tu as £${coins}. Ramasse des pièces ou discute avec les habitants (+£2) !`;
+  shopList.innerHTML = '';
+  for (const it of SHOP_ITEMS) {
+    const owned = ownedItems.has(it.id);
+    const worn = wornItems[it.slot] === it.id;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-item';
+    btn.innerHTML = `
+      <div>
+        <span class="map-title">${it.icon} ${it.name}</span>
+        <span class="map-sub">${it.en}</span>
+      </div>
+      <span class="map-tag ${worn ? 'done' : ''}">${worn ? '✓ Porté' : owned ? 'Porter' : `£${it.price}`}</span>
+    `;
+    btn.addEventListener('click', () => {
+      if (!owned) {
+        if (coins < it.price) {
+          showToast(`Il te faut £${it.price} (tu as £${coins})`);
+          return;
+        }
+        coins -= it.price;
+        ownedItems.add(it.id);
+        wornItems[it.slot] = it.id;
+        setPlayerAccessory(player, it.slot, it.id);
+        playSfx('cadeau', 0.55);
+        showToast(`${it.icon} ${it.name} équipé !`);
+      } else if (worn) {
+        wornItems[it.slot] = null;
+        setPlayerAccessory(player, it.slot, null);
+        playSfx('clic', 0.4);
+      } else {
+        wornItems[it.slot] = it.id;
+        setPlayerAccessory(player, it.slot, it.id);
+        playSfx('clic', 0.4);
+      }
+      updateProgress();
+      saveState();
+      renderShop();
+    });
+    shopList.appendChild(btn);
+  }
+}
+
+document.getElementById('shopBtn').addEventListener('click', () => {
+  renderShop();
+  shopModal.classList.remove('hidden');
+});
+document.getElementById('shopClose').addEventListener('click', () => shopModal.classList.add('hidden'));
+shopModal.addEventListener('click', (e) => { if (e.target === shopModal) shopModal.classList.add('hidden'); });
+
 // Bouton Coucou
 document.getElementById('waveBtn').addEventListener('click', () => {
   playerWaveTimer = 1.15;
@@ -612,7 +713,11 @@ let paused = false;
 
 document.addEventListener('visibilitychange', () => {
   paused = document.hidden;
-  if (!paused) lastTime = performance.now();
+  if (paused) pauseAmbiance();
+  else {
+    lastTime = performance.now();
+    if (splashEl.classList.contains('hidden')) startAmbiance();
+  }
 });
 
 function tick(now) {
@@ -697,8 +802,9 @@ function tick(now) {
     const dist = Math.hypot(dx, dz);
     const near = dist < 3.4;
     const yaw = near ? Math.atan2(dx, dz) : n.baseYaw;
+    const isTalking = dlgOpen && activeDlg && activeDlg.id === n.id;
 
-    animatePerson(p, dt, elapsed, 0, yaw, near && !dlgOpen);
+    animatePerson(p, dt, elapsed, 0, yaw, near && !dlgOpen, isTalking);
     town.setDynamicShadow(1 + i, p.x, p.z, 1.0);
 
     if (dist < bestDist) {
@@ -731,7 +837,8 @@ function tick(now) {
   // Pièces d'or & repères de quête
   town.updateCoins(elapsed, player.x, player.z, () => {
     coins++;
-    coinPill.textContent = `£${coins}`;
+    updateProgress();
+    saveState();
     playSfx('piece', 0.55);
     showToast(`£1 trouvé ! (Total : £${coins})`);
   });

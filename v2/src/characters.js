@@ -129,38 +129,39 @@ export function createPerson(cfg) {
 }
 
 /**
- * Met à jour l'animation d'un personnage (procédural OU modèle Meshy optimisé).
+ * Met à jour l'animation d'un personnage (procédural OU modèle Meshy avec animation GPU des bras/jambes).
  */
-export function animatePerson(p, dt, time, speed, targetYaw, waving = false) {
+export function animatePerson(p, dt, time, speed, targetYaw, waving = false, talking = false) {
   let dy = targetYaw - p.yaw;
   dy = Math.atan2(Math.sin(dy), Math.cos(dy));
   p.yaw += dy * (1 - Math.exp(-dt * 11));
   p.root.position.set(p.x, 0, p.z);
   p.root.rotation.y = p.yaw;
 
-  // Animation ultra-légère pour un modèle Meshy (marche bondissante + respiration + coucou, 0 skinning CPU)
+  // Animation GPU des bras/jambes + rebond léger pour les modèles Meshy (1 draw call, 0 CPU skinning)
   if (p.meshyRoot) {
     const w = Math.min(1, speed / 3.0);
-    p.phase += dt * (speed * 3.1 + 0.01);
+    p.phase += dt * (speed * 3.4 + 0.01);
     const targetWave = waving ? 1 : 0;
+    const targetTalk = talking ? 1 : 0;
     p.wave += (targetWave - p.wave) * Math.min(1, dt * 8);
+    p.talk = (p.talk || 0) + (targetTalk - (p.talk || 0)) * Math.min(1, dt * 8);
 
-    const walkHop = Math.abs(Math.sin(p.phase)) * 0.10 * w;
-    const walkSway = Math.sin(p.phase) * 0.095 * w;
-    const walkLean = 0.08 * w;
+    if (p.animMats) {
+      for (let i = 0; i < p.animMats.length; i++) {
+        p.animMats[i].uniforms.uAnim.value.set(p.phase, w, p.wave, p.talk);
+      }
+    }
 
-    const breath = Math.sin(time * 2.4 + p.x) * 0.016 * (1 - w);
-    const greetBounce = p.wave > 0.02 ? Math.abs(Math.sin(time * 6.5)) * 0.065 * p.wave : 0;
-    const greetTilt = p.wave > 0.02 ? Math.sin(time * 6.5) * 0.075 * p.wave : Math.sin(time * 1.4 + p.z) * 0.012 * (1 - w);
+    const walkHop = Math.abs(Math.sin(p.phase)) * 0.065 * w;
+    const walkSway = Math.sin(p.phase) * 0.045 * w;
+    const walkLean = 0.055 * w;
+    const breath = Math.sin(time * 2.4 + p.x) * 0.014 * (1 - w);
 
-    p.meshyRoot.position.y = walkHop + greetBounce;
-    p.meshyRoot.scale.set(
-      1 - (breath + walkHop * 0.35) * 0.5,
-      1 + breath + (walkHop + greetBounce) * 0.35,
-      1 - (breath + walkHop * 0.35) * 0.5
-    );
+    p.meshyRoot.position.y = walkHop;
+    p.meshyRoot.scale.set(1 - breath * 0.4, 1 + breath, 1 - breath * 0.4);
     p.meshyRoot.rotation.x = walkLean;
-    p.meshyRoot.rotation.z = walkSway + greetTilt;
+    p.meshyRoot.rotation.z = walkSway;
     return;
   }
 
@@ -220,7 +221,63 @@ function pumpMeshyQueue() {
   );
 }
 
-function convertMeshyToClay(model, targetHeight) {
+function computeLimbWeights(geo) {
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  const minY = bb.min.y, maxY = bb.max.y, h = Math.max(0.01, maxY - minY);
+  const cx = (bb.min.x + bb.max.x) * 0.5;
+  const halfW = Math.max(0.01, (bb.max.x - bb.min.x) * 0.5);
+
+  const pos = geo.attributes.position;
+  const count = pos.count;
+  const limb = new Float32Array(count * 4);
+
+  const smooth = (a, b, v) => {
+    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+
+  for (let i = 0; i < count; i++) {
+    const vx = pos.getX(i);
+    const vy = pos.getY(i);
+    const ny = (vy - minY) / h;           // 0 = pieds, 1 = sommet de la tête
+    const nx = (vx - cx) / halfW;         // -1 = bout bras gauche, +1 = bout bras droit
+    const ax = Math.abs(nx);
+
+    // Bras : hauteur [0.34..0.64] et décalage latéral > 0.34
+    let armW = 0;
+    if (ny > 0.32 && ny < 0.66 && ax > 0.32) {
+      const sideMask = smooth(0.32, 0.54, ax);
+      const vMask = smooth(0.32, 0.42, ny) * (1 - smooth(0.57, 0.66, ny));
+      armW = Math.sign(nx) * sideMask * vMask;
+    }
+
+    // Jambes : hauteur < 0.38
+    let legW = 0;
+    if (ny < 0.38 && ax > 0.03) {
+      const vMask = 1 - smooth(0.24, 0.38, ny);
+      const sepMask = smooth(0.03, 0.14, ax);
+      legW = Math.sign(nx) * vMask * sepMask;
+    }
+
+    // Tête / haut du buste (pour le hochement en parlant)
+    const headW = smooth(0.58, 0.72, ny);
+
+    limb[i * 4 + 0] = armW;
+    limb[i * 4 + 1] = legW;
+    limb[i * 4 + 2] = 0;
+    limb[i * 4 + 3] = headW;
+  }
+
+  geo.setAttribute('aLimb', new THREE.BufferAttribute(limb, 4));
+  return {
+    shoulderX: halfW * 0.40,
+    shoulderY: minY + h * 0.54,
+    hipY: minY + h * 0.34,
+  };
+}
+
+function convertMeshyToClay(model, targetHeight, animated = false) {
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model);
   const size = box.getSize(new THREE.Vector3());
@@ -232,20 +289,32 @@ function convertMeshyToClay(model, targetHeight) {
     -((box.min.z + box.max.z) * 0.5) * scale
   );
 
+  const animMats = [];
   model.traverse((node) => {
     if (!node.isMesh) return;
     node.frustumCulled = false;
     ensureClayAttributes(node.geometry, 1.0, 0.0, true);
 
+    let pivots = null;
+    if (animated) {
+      pivots = computeLimbWeights(node.geometry);
+    }
+
     const oldMat = node.material;
     const map = oldMat?.map || null;
     if (map) map.anisotropy = 2;
 
-    node.material = createClayMaterial({
+    const clayMat = createClayMaterial({
       useVertexColor: false,
       map,
+      animated,
       color: map ? '#ffffff' : (oldMat?.color ? `#${oldMat.color.getHexString()}` : '#ffffff'),
     });
+    if (animated && pivots) {
+      clayMat.uniforms.uAnimPivots.value.set(pivots.shoulderX, pivots.shoulderY, pivots.hipY);
+      animMats.push(clayMat);
+    }
+    node.material = clayMat;
 
     if (oldMat) {
       if (oldMat.normalMap) oldMat.normalMap.dispose();
@@ -255,6 +324,7 @@ function convertMeshyToClay(model, targetHeight) {
       oldMat.dispose();
     }
   });
+  return animMats;
 }
 
 /**
@@ -265,7 +335,8 @@ export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null
     url,
     onLoad: (gltf) => {
       const model = gltf.scene;
-      convertMeshyToClay(model, targetHeight);
+      const isHumanoid = !target.isCat;
+      const animMats = convertMeshyToClay(model, targetHeight, isHumanoid);
 
       if (target.isCat) {
         if (target.mesh) target.mesh.visible = false;
@@ -279,11 +350,55 @@ export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null
       wrap.add(model);
       target.root.add(wrap);
       target.meshyRoot = wrap;
+      if (isHumanoid) target.animMats = animMats;
+
+      // Réattache les accessoires 3D éventuels du joueur sur le nouveau Meshy
+      if (target.accGroup) wrap.add(target.accGroup);
 
       if (onLoaded) onLoaded(wrap);
     },
   });
   pumpMeshyQueue();
+}
+
+/**
+ * Équipe un accessoire 3D acheté à la boutique directement sur le joueur (écharpe / béret / casquette).
+ */
+export function setPlayerAccessory(player, slot, itemId) {
+  if (!player.accGroup) {
+    player.accGroup = new THREE.Group();
+    (player.meshyRoot || player.root).add(player.accGroup);
+    player.accMeshes = {};
+  }
+  if (player.accMeshes[slot]) {
+    player.accGroup.remove(player.accMeshes[slot]);
+    player.accMeshes[slot].geometry.dispose();
+    delete player.accMeshes[slot];
+  }
+  if (!itemId) return;
+
+  let mesh = null;
+  if (itemId === 'scarf') {
+    mesh = makePart((b) => {
+      b.cyl(0.21, 0.23, 0.12, 12, { y: 0.90, color: '#c43b35', groundAo: false });
+      b.box(0.11, 0.28, 0.08, { x: 0.13, y: 0.78, z: 0.17, rz: 0.12, color: '#a82c27', groundAo: false });
+      b.box(0.11, 0.05, 0.09, { x: 0.14, y: 0.72, z: 0.17, rz: 0.12, color: '#f2c15a', groundAo: false });
+    });
+  } else if (itemId === 'beret') {
+    mesh = makePart((b) => {
+      b.cyl(0.32, 0.22, 0.13, 12, { x: 0.04, y: 1.50, z: -0.02, rz: -0.18, color: '#2b3e5c', groundAo: false });
+      b.cyl(0.03, 0.03, 0.08, 6, { x: 0.06, y: 1.59, z: -0.02, color: '#2b3e5c', groundAo: false });
+    });
+  } else if (itemId === 'flatcap') {
+    mesh = makePart((b) => {
+      b.cyl(0.28, 0.25, 0.11, 12, { y: 1.49, z: 0.01, color: '#6b5642', groundAo: false });
+      b.box(0.34, 0.04, 0.22, { y: 1.44, z: 0.22, rx: 0.14, color: '#524030', groundAo: false });
+    });
+  }
+  if (mesh) {
+    player.accGroup.add(mesh);
+    player.accMeshes[slot] = mesh;
+  }
 }
 
 /**
