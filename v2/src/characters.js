@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=8';
-import { createClayMaterial } from './shaders.js?v=8';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=9';
+import { createClayMaterial } from './shaders.js?v=9';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
@@ -138,30 +138,30 @@ export function animatePerson(p, dt, time, speed, targetYaw, waving = false, tal
   p.root.position.set(p.x, groundY, p.z);
   p.root.rotation.y = p.yaw;
 
-  // Animation GPU des bras/jambes + rebond léger pour les modèles Meshy (1 draw call, 0 CPU skinning)
+  // Animation figurine pâte à modeler (corps entier : 0 déchirure de main ou manteau, 0 coût CPU)
   if (p.meshyRoot) {
     const w = Math.min(1, speed / 3.0);
-    p.phase += dt * (speed * 3.4 + 0.01);
+    p.phase += dt * (speed * 3.6 + 0.01);
     const targetWave = waving ? 1 : 0;
     const targetTalk = talking ? 1 : 0;
-    p.wave += (targetWave - p.wave) * Math.min(1, dt * 8);
+    p.wave += (targetWave - p.wave) * Math.min(1, dt * 10);
     p.talk = (p.talk || 0) + (targetTalk - (p.talk || 0)) * Math.min(1, dt * 8);
 
-    if (p.animMats) {
-      for (let i = 0; i < p.animMats.length; i++) {
-        p.animMats[i].uniforms.uAnim.value.set(p.phase, w, p.wave, p.talk);
-      }
-    }
+    const walkHop = Math.abs(Math.sin(p.phase)) * 0.11 * w;
+    const walkSway = Math.sin(p.phase) * 0.085 * w;
+    const walkLean = 0.075 * w;
 
-    const walkHop = (0.025 + Math.abs(Math.sin(p.phase)) * 0.06) * w;
-    const walkSway = Math.sin(p.phase) * 0.045 * w;
-    const walkLean = 0.045 * w;
-    const breath = Math.sin(time * 2.4 + p.x) * 0.014 * (1 - w);
+    // Salutation propre : petit saut joyeux + léger salut de la tête/buste (sans déformer les mains)
+    const greetHop = p.wave > 0.02 ? Math.abs(Math.sin(time * 7.5)) * 0.14 * p.wave : 0;
+    const greetBow = p.wave > 0.02 ? Math.sin(time * 7.5) * 0.12 * p.wave : 0;
+    const talkBob  = p.talk > 0.02 ? Math.abs(Math.sin(time * 6.0)) * 0.045 * p.talk : 0;
+    const breath   = Math.sin(time * 2.4 + p.x) * 0.016 * (1 - w);
 
-    p.meshyRoot.position.y = walkHop;
-    p.meshyRoot.scale.set(1 - breath * 0.4, 1 + breath, 1 - breath * 0.4);
-    p.meshyRoot.rotation.x = walkLean;
-    p.meshyRoot.rotation.z = walkSway;
+    const squash = (walkHop + greetHop) * 0.42;
+    p.meshyRoot.position.y = walkHop + greetHop + talkBob;
+    p.meshyRoot.scale.set(1 - (breath + squash) * 0.45, 1 + breath + squash, 1 - (breath + squash) * 0.45);
+    p.meshyRoot.rotation.x = walkLean + greetBow;
+    p.meshyRoot.rotation.z = walkSway + (p.talk > 0.02 ? Math.sin(time * 4.5) * 0.04 * p.talk : 0);
     return;
   }
 
@@ -343,13 +343,13 @@ function convertMeshyToClay(model, targetHeight, animated = false, armCfg = null
 /**
  * Remplace un personnage (ou le chat) par un modèle Meshy .glb converti sur notre shader clay.
  */
-export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null, armCfg = null) {
+export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null) {
   meshyQueue.push({
     url,
     onLoad: (gltf) => {
       const model = gltf.scene;
-      const isHumanoid = !target.isCat;
-      const animMats = convertMeshyToClay(model, targetHeight, isHumanoid, armCfg);
+      // Pas de déformation vertex sur les modèles mono-bloc (évite toute déchirure de mains/manteaux)
+      convertMeshyToClay(model, targetHeight, false, null);
 
       if (target.isCat) {
         if (target.mesh) target.mesh.visible = false;
@@ -363,7 +363,6 @@ export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null
       wrap.add(model);
       target.root.add(wrap);
       target.meshyRoot = wrap;
-      if (isHumanoid) target.animMats = animMats;
 
       // Réattache les accessoires 3D éventuels du joueur sur le nouveau Meshy
       if (target.accGroup) wrap.add(target.accGroup);

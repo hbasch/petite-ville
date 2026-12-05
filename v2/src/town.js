@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=8';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=9';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=8';
+} from './shaders.js?v=9';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
