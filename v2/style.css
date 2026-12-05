@@ -253,6 +253,9 @@ html, body {
   left: 50%;
   bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
   z-index: 20;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
@@ -267,18 +270,25 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 11px 18px;
   border-radius: 999px;
   border: 3px solid #fff8ec;
   background: var(--coral);
   color: #fff;
   font-family: var(--font);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 14px;
+  white-space: nowrap;
   box-shadow: 0 8px 22px rgba(228, 107, 82, 0.42);
   cursor: pointer;
 }
 
+.talk-btn.alt {
+  background: var(--teal);
+  box-shadow: 0 8px 22px rgba(42, 157, 143, 0.38);
+}
+
+.talk-btn.hidden { display: none; }
 .talk-btn:active { transform: scale(0.95); }
 
 /* Dock bas mobile */
@@ -323,6 +333,36 @@ html, body {
   background: var(--cream-2);
   transform: scale(0.95);
 }
+
+.dock-btn.accent {
+  background: var(--coral);
+  color: #fff;
+}
+
+.serve-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.serve-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 16px;
+  border: 2px solid #e7d4b8;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+.serve-item:active { transform: scale(0.95); border-color: var(--coral); }
+.serve-ico { font-size: 26px; line-height: 1.1; }
+.serve-en { font-size: 13px; font-weight: 800; }
+.serve-fr { font-size: 11px; color: var(--ink-soft); font-weight: 600; }
 
 /* Boîte de dialogue */
 .dlg {

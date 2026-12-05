@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=4';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=5';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=4';
+} from './shaders.js?v=5';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -38,6 +38,8 @@ export function getGroundY(x, z) {
 }
 
 export function buildTown(scene) {
+  const group = new THREE.Group();
+  scene.add(group);
   const b = createStaticBuilder();
   const colliders = [];
   const shadowSpots = [];
@@ -54,7 +56,7 @@ export function buildTown(scene) {
   const skyGeo = new THREE.IcosahedronGeometry(125, 2);
   const skyMesh = new THREE.Mesh(skyGeo, createSkyMaterial());
   skyMesh.frustumCulled = false;
-  scene.add(skyMesh);
+  group.add(skyMesh);
 
   // Nuage stylisé multi-boules fusionné en 1 géométrie pour l'InstancedMesh
   const cloudB = createStaticBuilder();
@@ -74,7 +76,7 @@ export function buildTown(scene) {
   ];
   const clouds = new THREE.InstancedMesh(cloudGeo, cloudMat, cloudData.length);
   clouds.frustumCulled = false;
-  scene.add(clouds);
+  group.add(clouds);
 
   // ---------------------------------------------------------------------------
   // 1. SOL SUBDIVISÉ & COLLINES
@@ -150,7 +152,7 @@ export function buildTown(scene) {
   waterGeo.rotateX(-Math.PI / 2);
   const waterMesh = new THREE.Mesh(waterGeo, createWaterMaterial());
   waterMesh.position.set(fx, 0.68, fz);
-  scene.add(waterMesh);
+  group.add(waterMesh);
 
   // ---------------------------------------------------------------------------
   // 3. BÂTIMENTS COZY ENRICHIS (volets, croisillons, jardinières, enseignes)
@@ -458,7 +460,7 @@ export function buildTown(scene) {
   const staticMat = createClayMaterial({ useVertexColor: true });
   const staticMesh = new THREE.Mesh(staticGeo, staticMat);
   staticMesh.frustumCulled = false;
-  scene.add(staticMesh);
+  group.add(staticMesh);
 
   // ---------------------------------------------------------------------------
   // 5. ARBRES MULTI-BOULES & FLEURS INSTANCIÉS
@@ -510,7 +512,7 @@ export function buildTown(scene) {
   trunks.instanceMatrix.needsUpdate = true;
   canopies.instanceMatrix.needsUpdate = true;
   if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
-  scene.add(trunks, canopies);
+  group.add(trunks, canopies);
 
   // Touffes de fleurs et buissons colorés
   const flowerCount = 46;
@@ -539,7 +541,7 @@ export function buildTown(scene) {
   }
   bushes.instanceMatrix.needsUpdate = true;
   if (bushes.instanceColor) bushes.instanceColor.needsUpdate = true;
-  scene.add(bushes);
+  group.add(bushes);
 
   // ---------------------------------------------------------------------------
   // 6. FUMÉE DOUCE DE LA BOULANGERIE + NUAGES
@@ -549,7 +551,7 @@ export function buildTown(scene) {
   const puffMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#fff8ef' });
   const puffs = new THREE.InstancedMesh(puffGeo, puffMat, puffCount);
   puffs.frustumCulled = false;
-  scene.add(puffs);
+  group.add(puffs);
 
   const chimX = -7.4 + 1.4 * Math.cos(0.24) - 0.57 * Math.sin(0.24);
   const chimZ = -9.8 - 1.4 * Math.sin(0.24) - 0.57 * Math.cos(0.24);
@@ -561,7 +563,7 @@ export function buildTown(scene) {
   const moteMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#fff1b5' });
   const motes = new THREE.InstancedMesh(moteGeo, moteMat, moteCount);
   motes.frustumCulled = false;
-  scene.add(motes);
+  group.add(motes);
 
   function updateAtmosphere(time) {
     // Fumée de cheminée
@@ -626,7 +628,7 @@ export function buildTown(scene) {
     shadows.setMatrixAt(i, dummy.matrix);
   });
   shadows.instanceMatrix.needsUpdate = true;
-  scene.add(shadows);
+  group.add(shadows);
 
   // Halos chauds au sol (actifs au doré/soir)
   const glowMat = createGlowPoolMaterial();
@@ -640,7 +642,7 @@ export function buildTown(scene) {
     glows.setMatrixAt(i, dummy.matrix);
   });
   glows.instanceMatrix.needsUpdate = true;
-  scene.add(glows);
+  group.add(glows);
 
   function setDynamicShadow(slot, x, z, scale = 1.0) {
     dummy.position.set(x, getGroundY(x, z) + 0.012, z);
@@ -672,7 +674,7 @@ export function buildTown(scene) {
   const coinMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#f7c548' });
   const coinMesh = new THREE.InstancedMesh(coinGeo, coinMat, coinSpots.length);
   coinMesh.frustumCulled = false;
-  scene.add(coinMesh);
+  group.add(coinMesh);
 
   let coinsDone = false;
   function setCollectedCoins(indices) {
@@ -716,7 +718,7 @@ export function buildTown(scene) {
   const markerMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#ff7a59' });
   const markerMesh = new THREE.InstancedMesh(markerGeo, markerMat, 5);
   markerMesh.frustumCulled = false;
-  scene.add(markerMesh);
+  group.add(markerMesh);
 
   let markersDone = false;
   function updateMarkers(time, npcs, metSet) {
@@ -742,6 +744,7 @@ export function buildTown(scene) {
   }
 
   return {
+    group,
     colliders,
     skyMesh,
     getGroundY,

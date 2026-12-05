@@ -1,9 +1,10 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=4';
-import { buildTown } from './town.js?v=4';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=4';
-import { DIALOGUES } from './dialogues.js?v=4';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=4';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=5';
+import { buildTown } from './town.js?v=5';
+import { buildBakeryInterior, BAKERY_ITEMS, BAKERY_ORDERS } from './bakery.js?v=5';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=5';
+import { DIALOGUES } from './dialogues.js?v=5';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=5';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -45,7 +46,10 @@ window.addEventListener('resize', () => applyResolution(currentDpr), { passive: 
 // 2. MONDE, PERSONNAGES & DÉCORS MESHY (file séquentielle optimisée)
 // -----------------------------------------------------------------------------
 const town = buildTown(scene);
+const bakery = buildBakeryInterior(scene);
 const { player, npcs, cat } = buildCast(scene);
+const tomNpc = npcs.find((n) => n.id === 'tom');
+const outdoorProps = [];
 
 // Précharge l'index des voix dès le démarrage (lecture synchrone OK sur iPhone Safari)
 preloadVoices();
@@ -77,15 +81,16 @@ for (const n of npcs) {
 upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
 
 // Cabine téléphonique rouge + vélo vintage + petit train au loin sur la colline
-addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, onMeshyReady);
+addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
 town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
 
-addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.2, y: town.getGroundY(10.2, 2.2), z: 2.2, ry: -0.95, h: 1.15 }, onMeshyReady);
+addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.2, y: town.getGroundY(10.2, 2.2), z: 2.2, ry: -0.95, h: 1.15 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
 town.colliders.push({ x: 10.2, z: 2.2, r: 0.65 });
 
 let trainObj = null;
 addMeshyProp(scene, '../assets/train.glb', { x: -40, y: 0.05, z: -24.5, ry: Math.PI * 0.5, h: 2.4 }, (wrap) => {
   trainObj = wrap;
+  outdoorProps.push(wrap);
   onMeshyReady();
 });
 
@@ -298,6 +303,13 @@ function showToast(msg) {
 }
 
 const dockEl = document.getElementById('dock');
+const bakeryDockEl = document.getElementById('bakeryDock');
+const enterBakeryBtn = document.getElementById('enterBakeryBtn');
+const serveBox = document.getElementById('serveBox');
+const serveCustomer = document.getElementById('serveCustomer');
+const serveText = document.getElementById('serveText');
+const serveHint = document.getElementById('serveHint');
+const serveGrid = document.getElementById('serveGrid');
 const promptWrap = document.getElementById('promptWrap');
 const talkBtn = document.getElementById('talkBtn');
 const talkLabel = document.getElementById('talkLabel');
@@ -316,6 +328,11 @@ const coinPill = document.getElementById('coinPill');
 let nearestNpc = null;
 let lastPromptId = null;
 let dlgOpen = false;
+let serveOpen = false;
+let inBakery = false;
+let savedOutdoorPos = null;
+let savedTomPos = null;
+let orderIdx = 0;
 let activeDlg = null;
 let activeNode = null;
 let coins = 0;
@@ -511,6 +528,7 @@ function openDialog(npc) {
   dlgBox.classList.remove('hidden');
   promptWrap.classList.add('hidden');
   dockEl.classList.add('hidden');
+  bakeryDockEl.classList.add('hidden');
   playSfx('clochette', 0.35);
   showDialogNode(dlg, dlg.start);
 }
@@ -522,9 +540,123 @@ function closeDialog() {
   stopMic();
   stopVoice();
   dlgBox.classList.add('hidden');
-  dockEl.classList.remove('hidden');
+  if (inBakery) bakeryDockEl.classList.remove('hidden');
+  else dockEl.classList.remove('hidden');
   lastPromptId = null;
 }
+
+// --- INTÉRIEUR BOULANGERIE CHEZ TOM + MINI-JEU DE SERVICE (+£2) ---
+function enterBakery() {
+  if (inBakery) return;
+  inBakery = true;
+  if (dlgOpen) closeDialog();
+  input.hasTarget = false;
+  tapRing.visible = false;
+  savedOutdoorPos = { x: player.x, z: player.z, yaw: player.yaw };
+  if (tomNpc) {
+    savedTomPos = { x: tomNpc.person.x, z: tomNpc.person.z, yaw: tomNpc.person.yaw };
+  }
+
+  // Bascule instantanée : 0 rechargement, 3 draw calls à l'intérieur !
+  town.group.visible = false;
+  for (const w of outdoorProps) w.visible = false;
+  for (const n of npcs) {
+    if (n.id !== 'tom') n.person.root.visible = false;
+  }
+  cat.root.visible = false;
+  bakery.group.visible = true;
+  SHARED_UNIFORMS.uBendK.value = 0.0;
+  bgColor.set('#3b2c23');
+
+  // Place Tom derrière le comptoir et le joueur devant
+  player.x = -0.35; player.z = 1.45; player.yaw = Math.PI;
+  if (tomNpc) {
+    tomNpc.person.x = 0.0; tomNpc.person.z = -1.55; tomNpc.person.yaw = 0;
+  }
+
+  promptWrap.classList.add('hidden');
+  dockEl.classList.add('hidden');
+  bakeryDockEl.classList.remove('hidden');
+  playSfx('clochette', 0.55);
+  showToast('🥐 Bienvenue dans la boulangerie de Tom !');
+}
+
+function exitBakery() {
+  if (!inBakery) return;
+  inBakery = false;
+  closeServe();
+  if (dlgOpen) closeDialog();
+
+  bakery.group.visible = false;
+  town.group.visible = true;
+  for (const w of outdoorProps) w.visible = true;
+  for (const n of npcs) n.person.root.visible = true;
+  cat.root.visible = true;
+  SHARED_UNIFORMS.uBendK.value = 0.011;
+  bgColor.set(MOODS[moodIdx].bg);
+
+  if (savedOutdoorPos) {
+    player.x = savedOutdoorPos.x;
+    player.z = savedOutdoorPos.z;
+    player.yaw = savedOutdoorPos.yaw;
+  }
+  if (tomNpc && savedTomPos) {
+    tomNpc.person.x = savedTomPos.x;
+    tomNpc.person.z = savedTomPos.z;
+    tomNpc.person.yaw = savedTomPos.yaw;
+  }
+
+  bakeryDockEl.classList.add('hidden');
+  dockEl.classList.remove('hidden');
+  lastPromptId = null;
+  playSfx('clochette', 0.4);
+}
+
+function openServeOrder() {
+  serveOpen = true;
+  bakeryDockEl.classList.add('hidden');
+  const ord = BAKERY_ORDERS[orderIdx % BAKERY_ORDERS.length];
+  serveCustomer.textContent = ord.customer;
+  serveText.textContent = ord.en;
+  serveHint.textContent = ord.fr;
+  serveGrid.innerHTML = '';
+  for (const item of BAKERY_ITEMS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'serve-item';
+    btn.innerHTML = `<span class="serve-ico">${item.icon}</span><span class="serve-en">${item.en}</span><span class="serve-fr">${item.fr}</span>`;
+    btn.addEventListener('click', () => {
+      if (item.id === ord.want) {
+        coins += 2;
+        orderIdx++;
+        updateProgress();
+        saveState();
+        playSfx('caisse', 0.55);
+        showToast(`✅ ${ord.thanks} (+£2)`);
+        closeServe();
+      } else {
+        playSfx('erreur', 0.45);
+        serveHint.textContent = `Oups ! Ce n'est pas « ${item.en} ». Relis bien la commande !`;
+      }
+    });
+    serveGrid.appendChild(btn);
+  }
+  serveBox.classList.remove('hidden');
+}
+
+function closeServe() {
+  serveOpen = false;
+  serveBox.classList.add('hidden');
+  if (inBakery && !dlgOpen) bakeryDockEl.classList.remove('hidden');
+}
+
+enterBakeryBtn.addEventListener('click', enterBakery);
+document.getElementById('exitBakeryBtn').addEventListener('click', exitBakery);
+document.getElementById('serveBtn').addEventListener('click', openServeOrder);
+document.getElementById('serveClose').addEventListener('click', closeServe);
+document.getElementById('talkTomInBtn').addEventListener('click', () => {
+  if (tomNpc) openDialog(tomNpc);
+});
 
 talkBtn.addEventListener('click', () => { if (nearestNpc) openDialog(nearestNpc); });
 dlgReplay.addEventListener('click', () => {
@@ -782,6 +914,22 @@ function tick(now) {
     SHARED_UNIFORMS.uNight.value += (targetMood.night - SHARED_UNIFORMS.uNight.value) * mLerp;
   }
 
+  // Mode INTÉRIEUR BOULANGERIE : caméra diorama fixe + Tom & joueur animés (3 draw calls !)
+  if (inBakery) {
+    if (playerWaveTimer > 0) playerWaveTimer = Math.max(0, playerWaveTimer - dt);
+    animatePerson(player, dt, elapsed, 0, Math.PI, playerWaveTimer > 0, false, 0);
+    if (tomNpc) {
+      const tomTalking = (dlgOpen && activeDlg && activeDlg.id === 'tom') || serveOpen;
+      animatePerson(tomNpc.person, dt, elapsed, 0, 0, false, tomTalking, 0);
+    }
+    _camGoal.set(0.25, 3.15, 5.15);
+    _lookGoal.set(0.0, 1.35, -0.85);
+    const camDamp = 1 - Math.exp(-dt * 7.0);
+    camera.position.lerp(_camGoal, camDamp);
+    _camCurrentLook.lerp(_lookGoal, camDamp);
+    camera.lookAt(_camCurrentLook);
+    renderer.render(scene, camera);
+  } else {
   // Déplacement du joueur (bloqué quand une modale ou l'accueil est ouvert)
   const uiBlocking = anyModalOpen();
   let vx = uiBlocking ? 0 : input.joyX;
@@ -925,6 +1073,7 @@ function tick(now) {
     lastPromptId = nextId;
     if (nextId) {
       talkLabel.textContent = nearestNpc.isCat ? `Caresser ${nearestNpc.name}` : `Parler à ${nearestNpc.name}`;
+      enterBakeryBtn.classList.toggle('hidden', nextId !== 'tom');
       promptWrap.classList.remove('hidden');
     } else {
       promptWrap.classList.add('hidden');
@@ -946,6 +1095,7 @@ function tick(now) {
   camera.lookAt(_camCurrentLook);
 
   renderer.render(scene, camera);
+  }
 
   // Télémétrie & DPR adaptatif (2x/s max)
   frames++;

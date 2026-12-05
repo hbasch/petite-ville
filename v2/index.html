@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <title>Chatterville</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script type="importmap">
     {
       "imports": {
@@ -70,15 +70,35 @@
       <span id="talkIcon" class="talk-ico">💬</span>
       <span id="talkLabel">Parler à Tom</span>
     </button>
+    <button id="enterBakeryBtn" class="talk-btn alt hidden" type="button">🥐 Entrer chez Tom</button>
   </div>
 
-  <!-- Barre d'actions rapide en bas (pouce-friendly mobile) -->
+  <!-- Barre d'actions rapide en bas (extérieur) -->
   <nav id="dock" class="dock" aria-label="Actions rapides">
     <button id="mapBtn" class="dock-btn" type="button">🗺️ <span>Carte</span></button>
     <button id="shopBtn" class="dock-btn" type="button">🛍️ <span>Boutique</span></button>
     <button id="wordsBtn" class="dock-btn" type="button">📖 <span>Mots</span></button>
     <button id="waveBtn" class="dock-btn" type="button">👋 <span>Coucou</span></button>
   </nav>
+
+  <!-- Barre d'actions rapide en bas (intérieur boulangerie) -->
+  <nav id="bakeryDock" class="dock hidden" aria-label="Actions boulangerie">
+    <button id="serveBtn" class="dock-btn accent" type="button">🥐 <span>Servir (+£2)</span></button>
+    <button id="talkTomInBtn" class="dock-btn" type="button">💬 <span>Tom</span></button>
+    <button id="exitBakeryBtn" class="dock-btn" type="button">🚪 <span>Sortir</span></button>
+  </nav>
+
+  <!-- Carte mini-jeu de service en anglais (boulangerie) -->
+  <section id="serveBox" class="dlg hidden" aria-live="polite">
+    <div class="dlg-head">
+      <strong id="serveCustomer">Mrs MacLeod</strong>
+      <span>Commande au comptoir (+£2)</span>
+      <button id="serveClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <p id="serveText" class="dlg-text"></p>
+    <p id="serveHint" class="dlg-sub"></p>
+    <div id="serveGrid" class="serve-grid"></div>
+  </section>
 
   <!-- Boîte de dialogue interactive + voix enregistrée + micro -->
   <section id="dlgBox" class="dlg hidden" aria-live="polite">
@@ -136,6 +156,6 @@
   <!-- Toast discret (pièce ramassée, rencontre validée) -->
   <div id="toast" class="toast hidden" aria-live="polite"></div>
 
-  <script type="module" src="src/main.js?v=4"></script>
+  <script type="module" src="src/main.js?v=5"></script>
 </body>
 </html>
