@@ -59,7 +59,8 @@
   const QS = location.search, NOCUT = /[?&]nocut\b/.test(QS), NOCLIP = /[?&]noclip\b/.test(QS), NOBEND = /[?&]nobend\b/.test(QS);
   /* (05/12) version légère (?lite, gardée en mémoire ; ?lite=0 pour revenir) : pas de grain ni de relief de pâte calculés à chaque pixel,
      pas de reflet du ciel ni de lumière diffusée dans la pâte. Restent : couleurs, lumière chaude, ombre au pied des murs, liseré, coupes. */
-  const LITE = (() => { try { const m = QS.match(/[?&]lite(=([01]))?\b/); if (m) { if (m[2] === '0') localStorage.removeItem('pv_gfx'); else localStorage.setItem('pv_gfx', 'lite'); } return localStorage.getItem('pv_gfx') === 'lite'; } catch (e) { return /[?&]lite\b/.test(QS); } })();
+  /* (05/12) version légère retirée le jour même : sur iPhone elle ramait davantage et cassait l'affichage. On efface le réglage gardé en mémoire. */
+  const LITE = false; try { localStorage.removeItem('pv_gfx'); } catch (e) { /* */ }
   const CLIP_CODE = NOCLIP ? '' : `
   if (clayClipOn > 0.5 && (dot(vClayW, clayClip.xyz) > clayClip.w || dot(vClayW, clayClip2.xyz) > clayClip2.w)) discard;
 `;
