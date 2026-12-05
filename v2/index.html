@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <title>Chatterville</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script type="importmap">
     {
       "imports": {
@@ -22,13 +22,28 @@
 <body>
   <canvas id="c" aria-label="Chatterville 3D"></canvas>
 
-  <!-- Écran d'accueil léger (débloque aussi l'audio sur iPhone Safari au premier clic) -->
+  <!-- Écran d'accueil : choix entre les 2 villes & 2 histoires (débloque aussi l'audio sur iPhone Safari) -->
   <div id="splash" class="splash">
     <div class="splash-card">
       <img class="splash-logo" src="../assets/logo.jpg" alt="Chatterville">
       <h1>Chatterville</h1>
-      <p class="splash-sub">Édimbourg 🇬🇧 · Apprends l’anglais en discutant sur la place du village.</p>
-      <button id="playBtn" class="play-btn" type="button">Entrer sur la place</button>
+      <p class="splash-sub">Choisis ta ville et ton histoire :</p>
+      <div class="world-cards">
+        <button id="pickEnBtn" class="world-card" type="button">
+          <span class="world-flag">🇬🇧</span>
+          <div>
+            <strong>Édimbourg · Anglais</strong>
+            <span>Chap. 1 · La valise d’Arthur (£)</span>
+          </div>
+        </button>
+        <button id="pickPlBtn" class="world-card" type="button">
+          <span class="world-flag">🇵🇱</span>
+          <div>
+            <strong>Wrocław · Polonais</strong>
+            <span>Jour 1 · Walizka na Rynku (zł)</span>
+          </div>
+        </button>
+      </div>
       <p class="splash-note">Moteur mobile 60 FPS · Touche le sol ou glisse pour marcher</p>
     </div>
   </div>
@@ -38,10 +53,13 @@
     <div class="brand-group">
       <div class="pill brand">
         <span class="dot"></span>
-        <span>Chatterville</span>
+        <span id="cityLabel">Édimbourg</span>
         <span id="progPill" class="prog-badge">✨ 0/5</span>
         <span id="coinPill" class="coin-badge">£0</span>
       </div>
+      <button id="missionPill" class="pill mission" type="button" title="Aller à l'objectif">
+        <span id="missionTxt">🎯 Parler à Tom</span>
+      </button>
       <button id="perfBtn" class="pill perf" type="button" title="Afficher/masquer les compteurs">
         <span id="perfFps">-- FPS</span>
         <span class="sep">·</span>
@@ -52,6 +70,7 @@
     </div>
 
     <div class="controls-top">
+      <button id="langSwitchBtn" class="icon-btn" type="button" aria-label="Changer de ville">🇬🇧</button>
       <button id="soundBtn" class="icon-btn" type="button" aria-label="Son">🔊</button>
       <button id="moodBtn" class="icon-btn" type="button" aria-label="Changer l'heure">☀️</button>
       <button id="qualBtn" class="icon-btn" type="button" aria-label="Qualité">AUTO</button>
@@ -92,7 +111,7 @@
   <section id="serveBox" class="dlg hidden" aria-live="polite">
     <div class="dlg-head">
       <strong id="serveCustomer">Mrs MacLeod</strong>
-      <span>Commande au comptoir (+£2)</span>
+      <span id="serveSubLabel">Commande au comptoir (+£2)</span>
       <button id="serveClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
     </div>
     <p id="serveText" class="dlg-text"></p>
@@ -121,7 +140,7 @@
   <div id="mapModal" class="modal hidden" role="dialog" aria-label="Carte de Chatterville">
     <div class="modal-card">
       <div class="modal-head">
-        <strong>🗺️ Place d’Édimbourg</strong>
+        <strong id="mapTitle">🗺️ Place d’Édimbourg</strong>
         <button id="mapClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
       </div>
       <p class="modal-tip">Touche un habitant ou un lieu pour y marcher automatiquement.</p>
@@ -133,7 +152,7 @@
   <div id="wordsModal" class="modal hidden" role="dialog" aria-label="Carnet de mots">
     <div class="modal-card">
       <div class="modal-head">
-        <strong>📖 Carnet d’anglais</strong>
+        <strong id="wordsTitle">📖 Carnet d’anglais</strong>
         <button id="wordsClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
       </div>
       <p class="modal-tip">Les phrases entendues dans tes discussions s’ajoutent ici.</p>
@@ -156,6 +175,6 @@
   <!-- Toast discret (pièce ramassée, rencontre validée) -->
   <div id="toast" class="toast hidden" aria-live="polite"></div>
 
-  <script type="module" src="src/main.js?v=5"></script>
+  <script type="module" src="src/main.js?v=6"></script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 ﻿/**
- * Moteur audio ultra-léger (précharge index.json au démarrage pour préserver
- * le geste utilisateur synchrone sur iPhone Safari).
+ * Moteur audio bilingue (EN + PL) :
+ * - Lit les vrais MP3 enregistrés dans audio/<lang>/ (index.json préchargé -> OK iOS Safari)
+ * - Repli propre sur speechSynthesis (<lang>) si une réplique n'a pas encore de MP3 (0 coût API)
  */
-let voiceIndex = null;
-let voiceIndexPromise = null;
+const voiceIndexes = { en: null, pl: null };
+const voicePromises = { en: null, pl: null };
 let currentVoice = null;
 let voiceToken = 0;
 let ambianceAudio = null;
@@ -23,18 +24,18 @@ export function setMuted(val) {
   }
 }
 
-export function preloadVoices() {
-  if (voiceIndex) return Promise.resolve(voiceIndex);
-  if (!voiceIndexPromise) {
-    voiceIndexPromise = fetch('../audio/en/index.json')
+export function preloadVoices(lang = 'en') {
+  if (voiceIndexes[lang]) return Promise.resolve(voiceIndexes[lang]);
+  if (!voicePromises[lang]) {
+    voicePromises[lang] = fetch(`../audio/${lang}/index.json`)
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}))
       .then((data) => {
-        voiceIndex = data;
+        voiceIndexes[lang] = data;
         return data;
       });
   }
-  return voiceIndexPromise;
+  return voicePromises[lang];
 }
 
 export function startAmbiance() {
@@ -51,32 +52,47 @@ export function pauseAmbiance() {
   if (ambianceAudio) ambianceAudio.pause();
 }
 
-function launchVoiceFile(file, token) {
+function speakFallback(text, lang) {
+  if (muted || !window.speechSynthesis) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'pl' ? 'pl-PL' : 'en-GB';
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
+function launchVoiceFile(lang, file, token) {
   if (muted || token !== voiceToken) return;
   if (currentVoice) {
     currentVoice.pause();
     currentVoice.currentTime = 0;
   }
-  const audio = new Audio(`../audio/en/${file}`);
+  if (window.speechSynthesis) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  const audio = new Audio(`../audio/${lang}/${file}`);
   audio.volume = 0.95;
   currentVoice = audio;
   audio.play().catch(() => {});
 }
 
-/**
- * Joue la réplique enregistrée d'un habitant (synchrone si index.json est préchargé -> OK iOS Safari).
- */
-export function playVoice(voiceKey, text) {
+export function playVoice(voiceKey, text, lang = 'en') {
   if (muted || !voiceKey || !text) return;
   const token = ++voiceToken;
-  if (voiceIndex) {
-    const file = voiceIndex[`${voiceKey}|${text}`];
-    if (file) launchVoiceFile(file, token);
+  const idx = voiceIndexes[lang];
+  if (idx) {
+    const file = idx[`${voiceKey}|${text}`];
+    if (file) launchVoiceFile(lang, file, token);
+    else speakFallback(text, lang);
     return;
   }
-  preloadVoices().then((idx) => {
-    const file = idx[`${voiceKey}|${text}`];
-    if (file) launchVoiceFile(file, token);
+  preloadVoices(lang).then((loaded) => {
+    if (muted || token !== voiceToken) return;
+    const file = loaded[`${voiceKey}|${text}`];
+    if (file) launchVoiceFile(lang, file, token);
+    else speakFallback(text, lang);
   });
 }
 
@@ -86,11 +102,11 @@ export function stopVoice() {
     currentVoice.pause();
     currentVoice.currentTime = 0;
   }
+  if (window.speechSynthesis) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
 }
 
-/**
- * Joue un petit bruitage court sans bloquer les sons qui se chevauchent (safe iOS Safari).
- */
 export function playSfx(name, volume = 0.55) {
   if (muted) return;
   let base = sfxCache.get(name);

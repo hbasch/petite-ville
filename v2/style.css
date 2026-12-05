@@ -107,6 +107,54 @@ html, body {
 
 .play-btn:active { transform: scale(0.96); }
 
+.world-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.world-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border: 2px solid #e7d4b8;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.world-card:hover { border-color: var(--coral); background: #fff5ec; }
+.world-card.selected { border-color: var(--coral); background: #fff2e6; }
+.world-card:active { transform: scale(0.97); }
+.world-flag { font-size: 28px; line-height: 1; }
+.world-card strong { display: block; font-size: 15px; font-weight: 900; color: var(--ink); }
+.world-card span { display: block; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+
+.mission {
+  font-size: 12px;
+  padding: 5px 11px;
+  background: rgba(255, 244, 224, 0.96);
+  border-color: #ebb983;
+  color: #7c421e;
+  cursor: pointer;
+  max-width: min(62vw, 310px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mission.done {
+  background: rgba(220, 242, 236, 0.96);
+  border-color: #93d0be;
+  color: #1f6f66;
+}
+
 .splash-note {
   margin: 12px 0 0;
   font-size: 11px;

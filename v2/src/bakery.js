@@ -1,6 +1,6 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder } from './geo.js?v=5';
-import { createClayMaterial } from './shaders.js?v=5';
+import { createStaticBuilder } from './geo.js?v=6';
+import { createClayMaterial } from './shaders.js?v=6';
 
 /**
  * Intérieur 3D de la boulangerie « Chez Tom » :

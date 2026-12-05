@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=5';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=6';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=5';
+} from './shaders.js?v=6';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -37,7 +37,8 @@ export function getGroundY(x, z) {
   return 0.0;
 }
 
-export function buildTown(scene) {
+export function buildTown(scene, city = 'en') {
+  const isPL = city === 'pl';
   const group = new THREE.Group();
   scene.add(group);
   const b = createStaticBuilder();
@@ -79,20 +80,20 @@ export function buildTown(scene) {
   group.add(clouds);
 
   // ---------------------------------------------------------------------------
-  // 1. SOL SUBDIVISÉ & COLLINES
+  // 1. SOL SUBDIVISÉ & COLLINES (palette légèrement plus chaude & saturée pour Wrocław)
   // ---------------------------------------------------------------------------
   const grassGeo = new THREE.PlaneGeometry(108, 108, 34, 34);
   grassGeo.rotateX(-Math.PI / 2);
-  b.addGeo(grassGeo, { y: 0, color: '#99c470', groundAo: false, jitter: 0.0 });
+  b.addGeo(grassGeo, { y: 0, color: isPL ? '#8cc264' : '#99c470', groundAo: false, jitter: 0.0 });
   grassGeo.dispose();
 
   const hills = [
-    [-26, -24, 15, 3.8, '#85b361'],
-    [-8, -28, 17, 4.6, '#8bb866'],
-    [12, -27, 16, 4.2, '#82af5f'],
-    [28, -22, 14, 3.4, '#8bb866'],
-    [-30, -4, 13, 2.9, '#85b361'],
-    [30, -2, 13, 3.0, '#82af5f'],
+    [-26, -24, 15, 3.8, isPL ? '#79b354' : '#85b361'],
+    [-8, -28, 17, 4.6, isPL ? '#80b85a' : '#8bb866'],
+    [12, -27, 16, 4.2, isPL ? '#75ad52' : '#82af5f'],
+    [28, -22, 14, 3.4, isPL ? '#80b85a' : '#8bb866'],
+    [-30, -4, 13, 2.9, isPL ? '#79b354' : '#85b361'],
+    [30, -2, 13, 3.0, isPL ? '#75ad52' : '#82af5f'],
   ];
   for (const [hx, hz, hr, hh, hc] of hills) {
     const hg = new THREE.IcosahedronGeometry(1, 2);
@@ -100,25 +101,27 @@ export function buildTown(scene) {
     hg.dispose();
   }
 
-  // Place pavée centrale + bordure en pierre claire
+  // Place pavée centrale + bordure en pierre
   const plazaRim = new THREE.CylinderGeometry(12.75, 13.0, 0.07, 36, 1);
-  b.addGeo(plazaRim, { x: 0, y: 0.015, z: -1.5, color: '#cbb99e', groundAo: false, jitter: 0.01 });
+  b.addGeo(plazaRim, { x: 0, y: 0.015, z: -1.5, color: isPL ? '#c9ad8e' : '#cbb99e', groundAo: false, jitter: 0.01 });
   plazaRim.dispose();
 
   const plazaGeo = new THREE.CylinderGeometry(12.2, 12.4, 0.09, 36, 1);
-  b.addGeo(plazaGeo, { x: 0, y: 0.025, z: -1.5, color: '#e8d9c0', groundAo: false, jitter: 0.01 });
+  b.addGeo(plazaGeo, { x: 0, y: 0.025, z: -1.5, color: isPL ? '#edd6b4' : '#e8d9c0', groundAo: false, jitter: 0.01 });
   plazaGeo.dispose();
 
   // Anneau central autour de la fontaine
-  b.cyl(3.85, 4.05, 0.11, 20, { x: 0, y: 0.035, z: -1.2, color: '#d8c3a3', groundAo: false });
+  b.cyl(3.85, 4.05, 0.11, 20, { x: 0, y: 0.035, z: -1.2, color: isPL ? '#deb993' : '#d8c3a3', groundAo: false });
 
   // Allée vers le sud
   const pathGeo = new THREE.BoxGeometry(4.4, 0.08, 14, 2, 1, 8);
-  b.addGeo(pathGeo, { x: 0, y: 0.02, z: 14.5, color: '#e4d3b6', groundAo: false, jitter: 0.01 });
+  b.addGeo(pathGeo, { x: 0, y: 0.02, z: 14.5, color: isPL ? '#e8cfa9' : '#e4d3b6', groundAo: false, jitter: 0.01 });
   pathGeo.dispose();
 
   // Pavés organiques chaleureux
-  const cobbleCols = ['#d9c4a3', '#ceb694', '#e0ccb0', '#c7ae8b'];
+  const cobbleCols = isPL
+    ? ['#deb58a', '#cfa078', '#e8c49b', '#c79670']
+    : ['#d9c4a3', '#ceb694', '#e0ccb0', '#c7ae8b'];
   for (let ring = 0; ring < 3; ring++) {
     const rad = 5.4 + ring * 2.5;
     const count = 14 + ring * 6;
@@ -185,11 +188,25 @@ export function buildTown(scene) {
       ry,
     });
 
-    // Socle pierre + corps principal + corniche + toit
+    // Socle pierre + corps principal + corniche + toit (ou pignon crénelé kamienica à Wrocław !)
     b.box(w + 0.24, 0.36, d + 0.24, { ...toW(0, 0.18, 0), color: '#c4b8a6' });
     b.box(w, h, d, { ...toW(0, 0.36 + h * 0.5, 0), color: wall });
     b.box(w + 0.26, 0.20, d + 0.26, { ...toW(0, 0.36 + h + 0.05, 0), color: trim, aoBase: 0.92 });
     b.gableRoof(w + 0.62, roofH, d + 0.54, { ...toW(0, 0.36 + h + 0.12, 0), color: roof, groundAo: false });
+
+    // Pignon crénelé baroque/gothique typique des kamienice du Rynek de Wrocław !
+    if (cfg.steppedGable) {
+      const baseGY = 0.36 + h + 0.14;
+      const gZ = d * 0.5 + 0.12;
+      b.box(w * 0.88, 0.55, 0.24, { ...toW(0, baseGY + 0.28, gZ), color: wall, groundAo: false });
+      b.box(w * 0.62, 0.55, 0.24, { ...toW(0, baseGY + 0.82, gZ), color: wall, groundAo: false });
+      b.box(w * 0.34, 0.55, 0.24, { ...toW(0, baseGY + 1.36, gZ), color: wall, groundAo: false });
+      b.box(w * 0.92, 0.09, 0.28, { ...toW(0, baseGY + 0.56, gZ), color: trim, groundAo: false });
+      b.box(w * 0.66, 0.09, 0.28, { ...toW(0, baseGY + 1.10, gZ), color: trim, groundAo: false });
+      b.box(w * 0.38, 0.09, 0.28, { ...toW(0, baseGY + 1.64, gZ), color: trim, groundAo: false });
+      // Petite lucarne ronde dans le pignon
+      b.cyl(0.24, 0.24, 0.14, 10, { ...toW(0, baseGY + 0.84, gZ + 0.10), rx: Math.PI / 2, color: '#fff3cf', emissive: 0.8, groundAo: false });
+    }
 
     // Cheminée + pot en terre cuite
     if (chimney) {
@@ -265,15 +282,16 @@ export function buildTown(scene) {
       }
     }
 
-    // Clocheton / horloge de la Mairie
+    // Clocheton / horloge de la Mairie (ou flèche cuivre vert du Ratusz gothique à Wrocław)
     if (clock) {
       const cy = 0.36 + h + roofH;
-      b.box(1.48, 1.48, 1.48, { ...toW(0, cy + 0.45, 0), color: wall, groundAo: false });
-      b.cone(1.18, 1.18, 4, { ...toW(0, cy + 1.65, 0), ry: ry + Math.PI / 4, color: roof, groundAo: false });
-      b.cyl(0.48, 0.48, 0.12, 14, { ...toW(0, cy + 0.55, 0.76), rx: Math.PI / 2, color: '#fff4d4', emissive: 0.9, groundAo: false });
+      const spireCol = cfg.gothicSpire ? '#4a967e' : roof;
+      b.box(1.48, cfg.gothicSpire ? 1.85 : 1.48, 1.48, { ...toW(0, cy + 0.52, 0), color: wall, groundAo: false });
+      b.cone(1.12, cfg.gothicSpire ? 2.15 : 1.18, 4, { ...toW(0, cy + (cfg.gothicSpire ? 2.35 : 1.65), 0), ry: ry + Math.PI / 4, color: spireCol, groundAo: false });
+      b.cyl(0.48, 0.48, 0.12, 14, { ...toW(0, cy + 0.62, 0.76), rx: Math.PI / 2, color: '#fff4d4', emissive: 0.9, groundAo: false });
       // Aiguilles d'horloge
-      b.box(0.06, 0.28, 0.06, { ...toW(0, cy + 0.66, 0.83), color: '#3a2d24', groundAo: false });
-      b.box(0.22, 0.05, 0.06, { ...toW(0.09, cy + 0.55, 0.83), color: '#3a2d24', groundAo: false });
+      b.box(0.06, 0.28, 0.06, { ...toW(0, cy + 0.73, 0.83), color: '#3a2d24', groundAo: false });
+      b.box(0.22, 0.05, 0.06, { ...toW(0.09, cy + 0.62, 0.83), color: '#3a2d24', groundAo: false });
     }
 
     // Étal de fleurs devant chez Rosa + collision
@@ -319,61 +337,123 @@ export function buildTown(scene) {
     b.cyl(0.19, 0.14, 0.28, 8, { ...toW(0.85, 0.16, fzLoc + 0.34), color: '#c86f4c' });
     b.sphere(0.24, 1, { ...toW(0.85, 0.44, fzLoc + 0.34), color: '#78b566', groundAo: false });
 
-    // Boîte aux lettres rouge + collision
+    // Boîte aux lettres (rouge britannique à Édimbourg, jaune Poczta Polska à Wrocław)
     if (postbox) {
+      const pbCol = isPL ? '#e8b938' : '#d9453a';
       const pbW = toW(-1.85, 0.59, fzLoc + 0.95);
-      b.cyl(0.28, 0.30, 1.18, 10, { ...pbW, color: '#d9453a' });
-      b.sphere(0.29, 1, { ...toW(-1.85, 1.18, fzLoc + 0.95), color: '#d9453a', groundAo: false });
+      b.cyl(0.28, 0.30, 1.18, 10, { ...pbW, color: pbCol });
+      b.sphere(0.29, 1, { ...toW(-1.85, 1.18, fzLoc + 0.95), color: pbCol, groundAo: false });
       colliders.push({ x: pbW.x, z: pbW.z, r: 0.42 });
     }
 
     colliders.push({ x, z, r: Math.max(w, d) * 0.56 });
   }
 
-  addHouse({
-    x: -12.4, z: -2.2, ry: 0.56,
-    w: 4.5, h: 3.1, d: 3.5,
-    wall: '#e8d7bc', roof: '#6b7e76', door: '#2e9e8f', shutter: '#5e8c7e',
-    chimney: true,
-  }); // Maison d'Arthur
+  if (isPL) {
+    // 🇵🇱 WROCŁAW — Le Rynek : kamienice colorées à pignons crénelés + Ratusz gothique en briques
+    addHouse({
+      x: -12.4, z: -2.2, ry: 0.56,
+      w: 4.4, h: 3.5, d: 3.5,
+      wall: '#f2b866', roof: '#b84f39', door: '#6b3e26', shutter: '#4d7a6e',
+      steppedGable: true, chimney: true,
+    }); // Kamienica ocre (Szymon)
 
-  addHouse({
-    x: -7.4, z: -9.8, ry: 0.24,
-    w: 5.0, h: 3.4, d: 3.8,
-    wall: '#fae6c3', roof: '#d4634b', door: '#8a5233',
-    awning: ['#df5c48', '#fff5e6'], signColor: '#e8a84c',
-    chimney: true, bakeryStand: true,
-  }); // Boulangerie Chez Tom
+    addHouse({
+      x: -7.4, z: -9.8, ry: 0.24,
+      w: 4.9, h: 3.7, d: 3.8,
+      wall: '#f28b79', roof: '#a84432', door: '#7c4428',
+      awning: ['#c94438', '#fff5e6'], signColor: '#f2be4b',
+      steppedGable: true, chimney: true, bakeryStand: true,
+    }); // Piekarnia Tomka (terracotta-corail)
 
-  addHouse({
-    x: 0.0, z: -12.4, ry: 0.0,
-    w: 6.0, h: 4.2, d: 4.2,
-    wall: '#f2e6d3', roof: '#5a6b7d', roofH: 2.4, door: '#7c4d35', shutter: '#6a7d91',
-    clock: true,
-  }); // Mairie / Horloge
+    addHouse({
+      x: 0.0, z: -12.4, ry: 0.0,
+      w: 6.2, h: 4.4, d: 4.2,
+      wall: '#b85a46', trim: '#f2dcc0', roof: '#467d69', roofH: 2.5, door: '#5c3624', shutter: '#3e6e5c',
+      steppedGable: true, gothicSpire: true, clock: true,
+    }); // Ratusz gothique en briques rouges + flèche cuivre vert !
 
-  addHouse({
-    x: 7.5, z: -9.6, ry: -0.24,
-    w: 4.8, h: 3.3, d: 3.7,
-    wall: '#d3ead9', roof: '#d97b68', door: '#d66d5e',
-    awning: ['#f08a80', '#fff7ee'], signColor: '#e67e80',
-    flowerStall: true,
-  }); // Fleuriste Rosa
+    addHouse({
+      x: 7.5, z: -9.6, ry: -0.24,
+      w: 4.7, h: 3.6, d: 3.7,
+      wall: '#a8dbb8', roof: '#c45842', door: '#c95a4e',
+      awning: ['#e87872', '#fff7ee'], signColor: '#e87872',
+      steppedGable: true, flowerStall: true,
+    }); // Kwiaciarnia Róży (menthe pistache)
 
-  addHouse({
-    x: 12.6, z: -2.2, ry: -0.56,
-    w: 4.9, h: 3.3, d: 3.7,
-    wall: '#f7de9c', roof: '#51637a', door: '#3c526e',
-    awning: ['#3e5675', '#fff6e8'], signColor: '#4a6485',
-    bistro: true,
-  }); // Café Le Petit Matin
+    addHouse({
+      x: 12.6, z: -2.2, ry: -0.56,
+      w: 4.8, h: 3.6, d: 3.7,
+      wall: '#f7d56e', roof: '#a84b38', door: '#365678',
+      awning: ['#2f5278', '#fff6e8'], signColor: '#2f5278',
+      steppedGable: true, bistro: true,
+    }); // Kawiarnia Mai (jaune soleil)
 
-  addHouse({
-    x: 12.2, z: 7.4, ry: -1.18,
-    w: 4.4, h: 3.1, d: 3.4,
-    wall: '#c7d9e8', roof: '#c9624c', door: '#c94a3f', shutter: '#587894',
-    postbox: true,
-  }); // Poste & Librairie (légèrement reculée pour dégager la vue sur Maya et le vélo)
+    addHouse({
+      x: 12.2, z: 7.4, ry: -1.18,
+      w: 4.4, h: 3.4, d: 3.4,
+      wall: '#8cb6de', roof: '#b84c39', door: '#c94a3f', shutter: '#3c628a',
+      steppedGable: true, postbox: true,
+    }); // Poczta Polska (bleu cobalt + boîte jaune)
+
+    // 3 petits krasnale (lutins en bronze emblématiques de Wrocław) posés sur le Rynek (0 draw call en plus !)
+    const krasnale = [[-2.3, -1.2], [2.3, -1.2], [0.0, 1.1]];
+    for (const [kx, kz] of krasnale) {
+      b.cyl(0.14, 0.16, 0.24, 8, { x: kx, y: 0.21, z: kz, color: '#8f6b47', groundAo: false });
+      b.sphere(0.13, 1, { x: kx, y: 0.40, z: kz, color: '#9e7850', groundAo: false });
+      b.cone(0.15, 0.28, 6, { x: kx, y: 0.62, z: kz, color: '#7a593a', groundAo: false });
+    }
+
+    // Valise rouge retrouvée posée près de Maja à la Kawiarnia !
+    b.box(0.56, 0.42, 0.24, { x: 8.65, y: 0.28, z: 0.55, ry: -0.4, color: '#d9453a', groundAo: false });
+    b.box(0.22, 0.08, 0.06, { x: 8.65, y: 0.52, z: 0.55, ry: -0.4, color: '#4a3525', groundAo: false });
+  } else {
+    // 🇬🇧 ÉDIMBOURG — Façades pierre/pastel écossaises + Mairie horloge + boîte rouge
+    addHouse({
+      x: -12.4, z: -2.2, ry: 0.56,
+      w: 4.5, h: 3.1, d: 3.5,
+      wall: '#e8d7bc', roof: '#6b7e76', door: '#2e9e8f', shutter: '#5e8c7e',
+      chimney: true,
+    }); // Maison d'Arthur
+
+    addHouse({
+      x: -7.4, z: -9.8, ry: 0.24,
+      w: 5.0, h: 3.4, d: 3.8,
+      wall: '#fae6c3', roof: '#d4634b', door: '#8a5233',
+      awning: ['#df5c48', '#fff5e6'], signColor: '#e8a84c',
+      chimney: true, bakeryStand: true,
+    }); // Boulangerie Chez Tom
+
+    addHouse({
+      x: 0.0, z: -12.4, ry: 0.0,
+      w: 6.0, h: 4.2, d: 4.2,
+      wall: '#f2e6d3', roof: '#5a6b7d', roofH: 2.4, door: '#7c4d35', shutter: '#6a7d91',
+      clock: true,
+    }); // Mairie / Horloge
+
+    addHouse({
+      x: 7.5, z: -9.6, ry: -0.24,
+      w: 4.8, h: 3.3, d: 3.7,
+      wall: '#d3ead9', roof: '#d97b68', door: '#d66d5e',
+      awning: ['#f08a80', '#fff7ee'], signColor: '#e67e80',
+      flowerStall: true,
+    }); // Fleuriste Rosa
+
+    addHouse({
+      x: 12.6, z: -2.2, ry: -0.56,
+      w: 4.9, h: 3.3, d: 3.7,
+      wall: '#f7de9c', roof: '#51637a', door: '#3c526e',
+      awning: ['#3e5675', '#fff6e8'], signColor: '#4a6485',
+      bistro: true,
+    }); // Café Le Petit Matin
+
+    addHouse({
+      x: 12.2, z: 7.4, ry: -1.18,
+      w: 4.4, h: 3.1, d: 3.4,
+      wall: '#c7d9e8', roof: '#c9624c', door: '#c94a3f', shutter: '#587894',
+      postbox: true,
+    }); // Poste & Librairie
+  }
 
   // ---------------------------------------------------------------------------
   // 4. MOBILIER URBAIN, LAMPADAIRES & GUIRLANDES LUMINEUSES (0 draw call en plus !)

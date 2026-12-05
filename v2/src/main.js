@@ -1,12 +1,20 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=5';
-import { buildTown } from './town.js?v=5';
-import { buildBakeryInterior, BAKERY_ITEMS, BAKERY_ORDERS } from './bakery.js?v=5';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=5';
-import { DIALOGUES } from './dialogues.js?v=5';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=5';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=6';
+import { buildTown } from './town.js?v=6';
+import { buildBakeryInterior } from './bakery.js?v=6';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=6';
+import { WORLDS } from './worlds.js?v=6';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=6';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
+
+// Sélection de la ville / langue (?lang=pl ou ?lang=en, sinon dernier choix mémorisé)
+const qsLang = new URLSearchParams(location.search).get('lang');
+const savedLang = (() => { try { return localStorage.getItem('chatterville_v2_lang'); } catch (_) { return null; } })();
+const activeLang = (qsLang === 'pl' || qsLang === 'en') ? qsLang : (savedLang === 'pl' ? 'pl' : 'en');
+const WORLD = WORLDS[activeLang];
+const DIALOGUES = WORLD.dialogues;
+try { localStorage.setItem('chatterville_v2_lang', activeLang); } catch (_) {}
 
 // -----------------------------------------------------------------------------
 // 1. RENDERER & SCÈNE (0 post-processing, 0 shadowMap, 0 allocation en boucle)
@@ -45,14 +53,26 @@ window.addEventListener('resize', () => applyResolution(currentDpr), { passive: 
 // -----------------------------------------------------------------------------
 // 2. MONDE, PERSONNAGES & DÉCORS MESHY (file séquentielle optimisée)
 // -----------------------------------------------------------------------------
-const town = buildTown(scene);
+const town = buildTown(scene, activeLang);
 const bakery = buildBakeryInterior(scene);
 const { player, npcs, cat } = buildCast(scene);
 const tomNpc = npcs.find((n) => n.id === 'tom');
 const outdoorProps = [];
 
+// Synchronise les noms/rôles des habitants selon la ville (Édimbourg vs Wrocław)
+for (const n of npcs) {
+  if (DIALOGUES[n.id]) {
+    n.name = DIALOGUES[n.id].name;
+    n.role = DIALOGUES[n.id].role;
+  }
+}
+if (DIALOGUES.marmalade) {
+  cat.name = DIALOGUES.marmalade.name;
+  cat.role = DIALOGUES.marmalade.role;
+}
+
 // Précharge l'index des voix dès le démarrage (lecture synchrone OK sur iPhone Safari)
-preloadVoices();
+preloadVoices(activeLang);
 
 // Positionne une seule fois les ombres statiques des 5 PNJ (seuls joueur et chat bougent)
 for (let i = 0; i < npcs.length; i++) {
@@ -80,9 +100,11 @@ for (const n of npcs) {
 }
 upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
 
-// Cabine téléphonique rouge + vélo vintage + petit train au loin sur la colline
-addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
-town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
+// Cabine téléphonique rouge (uniquement à Édimbourg !) + vélo vintage + petit train au loin
+if (activeLang === 'en') {
+  addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
+  town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
+}
 
 addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.2, y: town.getGroundY(10.2, 2.2), z: 2.2, ry: -0.95, h: 1.15 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
 town.colliders.push({ x: 10.2, z: 2.2, r: 0.65 });
@@ -287,11 +309,51 @@ canvas.addEventListener('wheel', (e) => {
 // 5. UI COMPLÈTE (Splash, Toast, Dialogues + Voix + Micro, Carte, Carnet de mots)
 // -----------------------------------------------------------------------------
 const splashEl = document.getElementById('splash');
-document.getElementById('playBtn').addEventListener('click', () => {
+const pickEnBtn = document.getElementById('pickEnBtn');
+const pickPlBtn = document.getElementById('pickPlBtn');
+const langSwitchBtn = document.getElementById('langSwitchBtn');
+const cityLabelEl = document.getElementById('cityLabel');
+const missionPill = document.getElementById('missionPill');
+const missionTxt = document.getElementById('missionTxt');
+
+cityLabelEl.textContent = WORLD.city;
+langSwitchBtn.textContent = WORLD.flag;
+document.getElementById('mapTitle').textContent = WORLD.mapTitle;
+document.getElementById('wordsTitle').textContent = WORLD.wordsTitle;
+document.getElementById('enterBakeryBtn').textContent = WORLD.enterBakeryLabel;
+document.getElementById('serveBtn').innerHTML = `🥐 <span>Servir (+${WORLD.formatMoney(2)})</span>`;
+document.getElementById('serveSubLabel').textContent = `Commande au comptoir (+${WORLD.formatMoney(2)})`;
+if (activeLang === 'pl') pickPlBtn.classList.add('selected');
+else pickEnBtn.classList.add('selected');
+
+function switchWorld(lang) {
+  try { localStorage.setItem('chatterville_v2_lang', lang); } catch (_) {}
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  url.searchParams.set('go', '1');
+  location.href = url.toString();
+}
+
+function enterCurrentWorld() {
   splashEl.classList.add('hidden');
   playSfx('clochette', 0.45);
   startAmbiance();
+}
+
+pickEnBtn.addEventListener('click', () => {
+  if (activeLang === 'en') enterCurrentWorld();
+  else switchWorld('en');
 });
+pickPlBtn.addEventListener('click', () => {
+  if (activeLang === 'pl') enterCurrentWorld();
+  else switchWorld('pl');
+});
+langSwitchBtn.addEventListener('click', () => switchWorld(activeLang === 'en' ? 'pl' : 'en'));
+
+// Si on vient de cliquer sur l'autre ville depuis l'écran d'accueil, on entre directement !
+if (new URLSearchParams(location.search).get('go') === '1') {
+  splashEl.classList.add('hidden');
+}
 
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
@@ -342,12 +404,17 @@ const heardPhrases = new Map(); // en -> { en, fr, voice }
 const ownedItems = new Set();
 const wornItems = { head: null, neck: null };
 
-// Sauvegarde légère dans localStorage
-const SAVE_KEY = 'chatterville_v2_save';
+let storyStep = 0;
+let storyRewarded = false;
+
+// Sauvegarde séparée par ville dans localStorage
+const SAVE_KEY = `chatterville_v2_save_${activeLang}`;
 function saveState() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       coins,
+      storyStep,
+      storyRewarded,
       collectedCoins: Array.from(collectedCoins),
       met: Array.from(metHumans),
       phrases: Array.from(heardPhrases.values()),
@@ -363,12 +430,14 @@ function loadState() {
     if (!raw) return;
     const s = JSON.parse(raw);
     if (typeof s.coins === 'number') coins = s.coins;
+    if (typeof s.storyStep === 'number') storyStep = s.storyStep;
+    if (typeof s.storyRewarded === 'boolean') storyRewarded = s.storyRewarded;
     if (Array.isArray(s.collectedCoins)) {
       s.collectedCoins.forEach((idx) => collectedCoins.add(idx));
       town.setCollectedCoins(s.collectedCoins);
     }
     if (Array.isArray(s.met)) s.met.forEach((id) => metHumans.add(id));
-    if (Array.isArray(s.phrases)) s.phrases.forEach((p) => { if (p && p.en) heardPhrases.set(p.en, p); });
+    if (Array.isArray(s.phrases)) s.phrases.forEach((p) => { if (p && p.target) heardPhrases.set(p.target, p); });
     if (Array.isArray(s.owned)) s.owned.forEach((id) => ownedItems.add(id));
     if (s.worn) {
       if (s.worn.head) { wornItems.head = s.worn.head; setPlayerAccessory(player, 'head', s.worn.head); }
@@ -380,13 +449,33 @@ loadState();
 
 function updateProgress() {
   progPill.textContent = `✨ ${metHumans.size}/5`;
-  coinPill.textContent = `£${coins}`;
+  coinPill.textContent = WORLD.formatMoney(coins);
+  const steps = WORLD.story.steps;
+  if (storyStep >= steps.length) {
+    missionTxt.textContent = `🏆 ${WORLD.story.title} · Terminé !`;
+    missionPill.classList.add('done');
+  } else {
+    missionTxt.textContent = `🎯 ${storyStep + 1}/${steps.length} · ${steps[storyStep].label}`;
+    missionPill.classList.remove('done');
+  }
 }
 updateProgress();
 
-function recordPhrase(voice, en, fr) {
-  if (!voice || !en || heardPhrases.has(en)) return;
-  heardPhrases.set(en, { en, fr, voice });
+missionPill.addEventListener('click', () => {
+  const steps = WORLD.story.steps;
+  if (storyStep >= steps.length) {
+    showToast(WORLD.story.completeToast);
+    return;
+  }
+  if (inBakery) exitBakery();
+  const st = steps[storyStep];
+  playSfx('clic', 0.4);
+  walkTo(st.x, st.z);
+});
+
+function recordPhrase(voice, target, fr) {
+  if (!voice || !target || heardPhrases.has(target)) return;
+  heardPhrases.set(target, { target, fr, voice });
   saveState();
 }
 
@@ -404,13 +493,13 @@ function stopMic() {
 }
 
 function matchChoiceBySpeech(transcript, choices) {
-  const clean = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+  const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
   const spoken = clean(transcript);
   if (!spoken.length) return null;
   let best = null;
   let bestScore = 0;
   for (const ch of choices) {
-    const words = clean(ch.en);
+    const words = clean(ch.target);
     let hits = 0;
     for (const w of spoken) {
       if (words.includes(w)) hits++;
@@ -436,13 +525,13 @@ if (!SpeechRec) {
     }
     stopVoice();
     const rec = new SpeechRec();
-    rec.lang = 'en-GB';
+    rec.lang = WORLD.speechLang;
     rec.interimResults = false;
     rec.maxAlternatives = 3;
     activeRec = rec;
     micBtn.classList.add('listening');
     micBtn.textContent = '🎙️ J’écoute…';
-    micStatus.textContent = 'Dis une des réponses en anglais';
+    micStatus.textContent = WORLD.micHint;
 
     rec.onresult = (ev) => {
       const heard = ev.results?.[0]?.[0]?.transcript || '';
@@ -482,25 +571,45 @@ function showDialogNode(dlg, nodeId) {
 
   dlgName.textContent = dlg.name;
   dlgRole.textContent = dlg.role;
-  dlgText.textContent = node.en;
+  dlgText.textContent = node.target;
   dlgSub.textContent = node.fr;
   dlgReplay.style.display = dlg.voice ? 'inline-flex' : 'none';
   micBtn.style.display = (SpeechRec && dlg.voice) ? 'inline-flex' : 'none';
 
   if (dlg.voice) {
-    recordPhrase(dlg.voice, node.en, node.fr);
-    playVoice(dlg.voice, node.en);
+    recordPhrase(dlg.voice, node.target, node.fr);
+    playVoice(dlg.voice, node.target, activeLang);
   } else if (dlg.sfx && nodeId === dlg.start) {
     playSfx(dlg.sfx, 0.55);
   }
 
-  if (node.done && dlg.voice && !metHumans.has(dlg.id)) {
-    metHumans.add(dlg.id);
-    coins += 2; // petite récompense de £2 par habitant rencontré !
-    updateProgress();
-    saveState();
-    playSfx('etape', 0.5);
-    showToast(`✨ ${dlg.name} rencontré ! +£2 (${metHumans.size}/5)`);
+  if (node.done && dlg.voice) {
+    let changed = false;
+    if (!metHumans.has(dlg.id)) {
+      metHumans.add(dlg.id);
+      coins += 2;
+      changed = true;
+      playSfx('etape', 0.5);
+      showToast(`✨ ${dlg.name} rencontré ! +${WORLD.formatMoney(2)} (${metHumans.size}/5)`);
+    }
+    // Avance le fil de l'histoire si c'est le personnage attendu !
+    const steps = WORLD.story.steps;
+    if (storyStep < steps.length && steps[storyStep].npc === dlg.id) {
+      storyStep++;
+      changed = true;
+      if (storyStep >= steps.length && !storyRewarded) {
+        storyRewarded = true;
+        coins += WORLD.story.reward;
+        playSfx('cadeau', 0.6);
+        showToast(WORLD.story.completeToast);
+      } else if (storyStep < steps.length) {
+        showToast(`🎯 Suite : ${steps[storyStep].label}`);
+      }
+    }
+    if (changed) {
+      updateProgress();
+      saveState();
+    }
   }
 
   dlgChoices.innerHTML = '';
@@ -508,7 +617,7 @@ function showDialogNode(dlg, nodeId) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn';
-    btn.innerHTML = `<span class="choice-en">${ch.en}</span><span class="choice-fr">${ch.fr}</span>`;
+    btn.innerHTML = `<span class="choice-en">${ch.target}</span><span class="choice-fr">${ch.fr}</span>`;
     btn.addEventListener('click', () => {
       playSfx(ch.sfx || 'clic', 0.45);
       if (ch.to) showDialogNode(dlg, ch.to);
@@ -578,7 +687,7 @@ function enterBakery() {
   dockEl.classList.add('hidden');
   bakeryDockEl.classList.remove('hidden');
   playSfx('clochette', 0.55);
-  showToast('🥐 Bienvenue dans la boulangerie de Tom !');
+  showToast(WORLD.bakeryWelcome);
 }
 
 function exitBakery() {
@@ -615,16 +724,16 @@ function exitBakery() {
 function openServeOrder() {
   serveOpen = true;
   bakeryDockEl.classList.add('hidden');
-  const ord = BAKERY_ORDERS[orderIdx % BAKERY_ORDERS.length];
+  const ord = WORLD.bakeryOrders[orderIdx % WORLD.bakeryOrders.length];
   serveCustomer.textContent = ord.customer;
-  serveText.textContent = ord.en;
-  serveHint.textContent = ord.fr;
+  serveText.textContent = ord.line;
+  serveHint.textContent = ord.hint;
   serveGrid.innerHTML = '';
-  for (const item of BAKERY_ITEMS) {
+  for (const item of WORLD.bakeryItems) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'serve-item';
-    btn.innerHTML = `<span class="serve-ico">${item.icon}</span><span class="serve-en">${item.en}</span><span class="serve-fr">${item.fr}</span>`;
+    btn.innerHTML = `<span class="serve-ico">${item.icon}</span><span class="serve-en">${item.target}</span><span class="serve-fr">${item.fr}</span>`;
     btn.addEventListener('click', () => {
       if (item.id === ord.want) {
         coins += 2;
@@ -632,11 +741,11 @@ function openServeOrder() {
         updateProgress();
         saveState();
         playSfx('caisse', 0.55);
-        showToast(`✅ ${ord.thanks} (+£2)`);
+        showToast(`✅ ${ord.thanks} (+${WORLD.formatMoney(2)})`);
         closeServe();
       } else {
         playSfx('erreur', 0.45);
-        serveHint.textContent = `Oups ! Ce n'est pas « ${item.en} ». Relis bien la commande !`;
+        serveHint.textContent = `Oups ! Ce n'est pas « ${item.target} ». Relis bien la commande !`;
       }
     });
     serveGrid.appendChild(btn);
@@ -660,7 +769,7 @@ document.getElementById('talkTomInBtn').addEventListener('click', () => {
 
 talkBtn.addEventListener('click', () => { if (nearestNpc) openDialog(nearestNpc); });
 dlgReplay.addEventListener('click', () => {
-  if (activeDlg && activeNode && activeDlg.voice) playVoice(activeDlg.voice, activeNode.en);
+  if (activeDlg && activeNode && activeDlg.voice) playVoice(activeDlg.voice, activeNode.target, activeLang);
 });
 document.getElementById('dlgClose').addEventListener('click', closeDialog);
 
@@ -670,16 +779,10 @@ const mapList = document.getElementById('mapList');
 
 function openMap() {
   mapList.innerHTML = '';
-  const spots = [
-    { icon: '🥐', title: 'Boulangerie · Tom', sub: 'Commander des croissants', x: -5.4, z: -5.2, id: 'tom' },
-    { icon: '🌷', title: 'Fleuriste · Rosa', sub: 'Faire connaissance', x: 5.4, z: -5.1, id: 'rosa' },
-    { icon: '⛲', title: 'Fontaine · Leo', sub: 'Discuter sur la place', x: -2.4, z: 2.3, id: 'leo' },
-    { icon: '☕', title: 'Café · Maya', sub: 'Indiquer la poste', x: 6.7, z: 0.9, id: 'maya' },
-    { icon: '🏠', title: 'Maison d’Arthur · Sam', sub: 'Pommes fraîches', x: -7.5, z: -0.3, id: 'sam' },
-    { icon: '🐱', title: 'Marmalade le chat', sub: 'Près de la fontaine', x: cat.x * 0.85, z: cat.z + 0.9, id: 'marmalade' },
-  ];
-  for (const s of spots) {
+  for (const s of WORLD.mapSpots) {
     const done = metHumans.has(s.id);
+    const tx = s.liveCat ? cat.x * 0.85 : s.x;
+    const tz = s.liveCat ? cat.z + 0.9 : s.z;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'map-item';
@@ -693,7 +796,7 @@ function openMap() {
     btn.addEventListener('click', () => {
       playSfx('clic', 0.4);
       mapModal.classList.add('hidden');
-      walkTo(s.x, s.z);
+      walkTo(tx, tz);
     });
     mapList.appendChild(btn);
   }
@@ -719,12 +822,12 @@ function openWords() {
       btn.className = 'word-item';
       btn.innerHTML = `
         <div>
-          <span class="map-title">${item.en}</span>
+          <span class="map-title">${item.target}</span>
           <span class="map-sub">${item.fr}</span>
         </div>
         <span class="map-tag">🔊</span>
       `;
-      btn.addEventListener('click', () => playVoice(item.voice, item.en));
+      btn.addEventListener('click', () => playVoice(item.voice, item.target, activeLang));
       wordsList.appendChild(btn);
     }
   }
@@ -739,16 +842,11 @@ wordsModal.addEventListener('click', (e) => { if (e.target === wordsModal) words
 const shopModal = document.getElementById('shopModal');
 const shopList = document.getElementById('shopList');
 const shopTip = document.getElementById('shopTip');
-const SHOP_ITEMS = [
-  { id: 'scarf',   icon: '🧣', name: 'Écharpe écossaise', en: 'a tartan scarf', price: 3, slot: 'neck', fem: true },
-  { id: 'beret',   icon: '🎨', name: 'Béret bleu nuit',   en: 'a beret',        price: 4, slot: 'head', fem: false },
-  { id: 'flatcap', icon: '🧢', name: 'Casquette plate',   en: 'a flat cap',     price: 4, slot: 'head', fem: true },
-];
 
 function renderShop() {
-  shopTip.textContent = `Tu as £${coins}. Ramasse des pièces ou parle aux habitants (+£2).`;
+  shopTip.textContent = `Tu as ${WORLD.formatMoney(coins)}. Ramasse des pièces ou parle aux habitants (+${WORLD.formatMoney(2)}).`;
   shopList.innerHTML = '';
-  for (const it of SHOP_ITEMS) {
+  for (const it of WORLD.shopItems) {
     const owned = ownedItems.has(it.id);
     const worn = wornItems[it.slot] === it.id;
     const btn = document.createElement('button');
@@ -757,14 +855,14 @@ function renderShop() {
     btn.innerHTML = `
       <div>
         <span class="map-title">${it.icon} ${it.name}</span>
-        <span class="map-sub">${it.en}</span>
+        <span class="map-sub">${it.target}</span>
       </div>
-      <span class="map-tag ${worn ? 'done' : ''}">${worn ? '✓ Porté' : owned ? 'Porter' : `£${it.price}`}</span>
+      <span class="map-tag ${worn ? 'done' : ''}">${worn ? '✓ Porté' : owned ? 'Porter' : WORLD.formatMoney(it.price)}</span>
     `;
     btn.addEventListener('click', () => {
       if (!owned) {
         if (coins < it.price) {
-          showToast(`Il te faut £${it.price} (tu as £${coins})`);
+          showToast(`Il te faut ${WORLD.formatMoney(it.price)} (tu as ${WORLD.formatMoney(coins)})`);
           return;
         }
         coins -= it.price;
@@ -1060,7 +1158,7 @@ function tick(now) {
     updateProgress();
     saveState();
     playSfx('piece', 0.55);
-    showToast(`£1 trouvé ! (Total : £${coins})`);
+    showToast(`${WORLD.formatMoney(1)} trouvé ! (Total : ${WORLD.formatMoney(coins)})`);
   });
   town.updateMarkers(elapsed, npcs, metHumans);
   town.flushShadows();

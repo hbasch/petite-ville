@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=5';
-import { createClayMaterial } from './shaders.js?v=5';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=6';
+import { createClayMaterial } from './shaders.js?v=6';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
