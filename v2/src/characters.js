@@ -1,7 +1,7 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createStaticBuilder, ensureClayAttributes } from './geo.js';
-import { createClayMaterial } from './shaders.js';
+import { createClayMaterial } from './shaders.js?v=2';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
@@ -244,19 +244,20 @@ function computeLimbWeights(geo) {
     const nx = (vx - cx) / halfW;         // -1 = bout bras gauche, +1 = bout bras droit
     const ax = Math.abs(nx);
 
-    // Bras : hauteur [0.34..0.64] et décalage latéral > 0.34
+    // Bras entiers (de l'épaule jusqu'au bout des mains) : hauteur [0.20..0.64], latéral > 0.28
     let armW = 0;
-    if (ny > 0.32 && ny < 0.66 && ax > 0.32) {
-      const sideMask = smooth(0.32, 0.54, ax);
-      const vMask = smooth(0.32, 0.42, ny) * (1 - smooth(0.57, 0.66, ny));
-      armW = Math.sign(nx) * sideMask * vMask;
+    if (ny > 0.18 && ny < 0.65 && ax > 0.28) {
+      const sideMask = smooth(0.28, 0.44, ax);
+      const topMask = 1 - smooth(0.56, 0.65, ny);
+      const botMask = smooth(0.18, 0.25, ny);
+      armW = Math.sign(nx) * sideMask * topMask * botMask;
     }
 
-    // Jambes : hauteur < 0.38
+    // Jambes : hauteur < 0.36 et pas trop écartées (pour ne pas toucher les mains)
     let legW = 0;
-    if (ny < 0.38 && ax > 0.03) {
-      const vMask = 1 - smooth(0.24, 0.38, ny);
-      const sepMask = smooth(0.03, 0.14, ax);
+    if (ny < 0.36 && ax > 0.03 && ax < 0.48) {
+      const vMask = 1 - smooth(0.22, 0.36, ny);
+      const sepMask = smooth(0.03, 0.12, ax);
       legW = Math.sign(nx) * vMask * sepMask;
     }
 
@@ -271,8 +272,8 @@ function computeLimbWeights(geo) {
 
   geo.setAttribute('aLimb', new THREE.BufferAttribute(limb, 4));
   return {
-    shoulderX: halfW * 0.40,
-    shoulderY: minY + h * 0.54,
+    shoulderX: halfW * 0.34,
+    shoulderY: minY + h * 0.52,
     hipY: minY + h * 0.34,
   };
 }

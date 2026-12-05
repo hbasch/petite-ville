@@ -1,9 +1,9 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS } from './shaders.js';
-import { buildTown } from './town.js';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js';
-import { DIALOGUES } from './dialogues.js';
-import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js';
+import { SHARED_UNIFORMS, MOODS } from './shaders.js?v=2';
+import { buildTown } from './town.js?v=2';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=2';
+import { DIALOGUES } from './dialogues.js?v=2';
+import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=2';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 

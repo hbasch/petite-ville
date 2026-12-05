@@ -137,28 +137,29 @@ export function createClayMaterial({
         float wave   = uAnim.z;
         float talk   = uAnim.w;
 
-        // 1. Jambes : foulée naturelle autour de la hanche (uAnimPivots.z)
+        // 1. Jambes : foulée bien lisible autour de la hanche (uAnimPivots.z)
         float legAbs = abs(aLimb.y);
         if (legAbs > 0.01 && wAmp > 0.005) {
           float legSign = sign(aLimb.y);
-          float legAng = sin(wPhase) * 0.58 * wAmp * legSign * legAbs;
+          float legAng = sin(wPhase) * 0.85 * wAmp * legSign * legAbs;
           vec3 p = pos - vec3(0.0, uAnimPivots.z, 0.0);
           pos = rotX(p, legAng) + vec3(0.0, uAnimPivots.z, 0.0);
           norm = rotX(norm, legAng);
         }
 
-        // 2. Bras : baisse naturellement la A-pose Meshy, balance en marchant, coucou bras droit
+        // 2. Bras : baisse nettement la A-pose au repos, balance franchement en marchant, coucou bras droit
         float armAbs = abs(aLimb.x);
         if (armAbs > 0.01) {
           float armSign = sign(aLimb.x);
           vec3 pivot = vec3(armSign * uAnimPivots.x, uAnimPivots.y, 0.0);
           vec3 p = pos - pivot;
 
-          // Relâche la A-pose Meshy vers le bas au repos (~26°), et lève le bras droit pour coucou
           float isRight = step(0.0, aLimb.x);
           float waveLift = isRight * wave;
-          float dropZ = armSign * (-0.42 * (1.0 - waveLift) + (1.35 + sin(uTime * 10.5) * 0.28) * waveLift) * armAbs;
-          float swingX = (-sin(wPhase) * 0.52 * wAmp * armSign * (1.0 - waveLift) + sin(uTime * 5.2 + armSign) * 0.14 * talk) * armAbs;
+          // Petit balancement vivant même à l'arrêt + baisse franche (~38°) de la A-pose
+          float idleSway = sin(uTime * 2.1 + armSign) * 0.06 * (1.0 - wAmp);
+          float dropZ = armSign * ((-0.65 + idleSway) * (1.0 - waveLift) + (1.55 + sin(uTime * 11.0) * 0.36) * waveLift) * armAbs;
+          float swingX = (-sin(wPhase) * 0.95 * wAmp * armSign * (1.0 - waveLift) + sin(uTime * 6.0 + armSign) * 0.28 * talk) * armAbs;
 
           p = rotZ(p, dropZ);
           p = rotX(p, swingX);
