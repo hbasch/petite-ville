@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=6';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=7';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=6';
+} from './shaders.js?v=7';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -80,25 +80,48 @@ export function buildTown(scene, city = 'en') {
   group.add(clouds);
 
   // ---------------------------------------------------------------------------
-  // 1. SOL SUBDIVISÉ & COLLINES (palette légèrement plus chaude & saturée pour Wrocław)
+  // 1. SOL SUBDIVISÉ & COLLINES + SILHOUETTES EMBLÉMATIQUES À L'HORIZON (0 draw call en plus !)
   // ---------------------------------------------------------------------------
   const grassGeo = new THREE.PlaneGeometry(108, 108, 34, 34);
   grassGeo.rotateX(-Math.PI / 2);
-  b.addGeo(grassGeo, { y: 0, color: isPL ? '#8cc264' : '#99c470', groundAo: false, jitter: 0.0 });
+  b.addGeo(grassGeo, { y: 0, color: isPL ? '#8cc264' : '#8cb86b', groundAo: false, jitter: 0.0 });
   grassGeo.dispose();
 
   const hills = [
-    [-26, -24, 15, 3.8, isPL ? '#79b354' : '#85b361'],
-    [-8, -28, 17, 4.6, isPL ? '#80b85a' : '#8bb866'],
-    [12, -27, 16, 4.2, isPL ? '#75ad52' : '#82af5f'],
-    [28, -22, 14, 3.4, isPL ? '#80b85a' : '#8bb866'],
-    [-30, -4, 13, 2.9, isPL ? '#79b354' : '#85b361'],
-    [30, -2, 13, 3.0, isPL ? '#75ad52' : '#82af5f'],
+    [-26, -24, 15, 3.8, isPL ? '#79b354' : '#7aa65d'],
+    [-8, -28, 17, 4.6, isPL ? '#80b85a' : '#82ad64'],
+    [12, -27, 16, 4.2, isPL ? '#75ad52' : '#76a15b'],
+    [28, -22, 14, 3.4, isPL ? '#80b85a' : '#82ad64'],
+    [-30, -4, 13, 2.9, isPL ? '#79b354' : '#7aa65d'],
+    [30, -2, 13, 3.0, isPL ? '#75ad52' : '#76a15b'],
   ];
   for (const [hx, hz, hr, hh, hc] of hills) {
     const hg = new THREE.IcosahedronGeometry(1, 2);
     b.addGeo(hg, { x: hx, y: -hh * 0.35, z: hz, sx: hr, sy: hh, sz: hr * 0.85, color: hc, groundAo: false, jitter: 0.015 });
     hg.dispose();
+  }
+
+  if (isPL) {
+    // 🇵🇱 Silhouette emblématique d'Ostrów Tumski (flèches jumelles de la cathédrale de Wrocław)
+    const cx = 14.5, cz = -28.0;
+    b.box(5.4, 4.4, 3.2, { x: cx, y: 4.8, z: cz, ry: -0.18, color: '#b05d49', groundAo: false });
+    for (const tx of [-1.85, 1.85]) {
+      b.box(1.55, 7.6, 1.55, { x: cx + tx, y: 6.4, z: cz + 0.4, ry: -0.18, color: '#b8624d', groundAo: false });
+      b.cone(1.12, 4.6, 4, { x: cx + tx, y: 12.4, z: cz + 0.4, ry: Math.PI / 4 - 0.18, color: '#458772', groundAo: false });
+    }
+    b.gableRoof(5.6, 2.6, 3.4, { x: cx, y: 7.0, z: cz, ry: -0.18, color: '#4a8c76', groundAo: false });
+  } else {
+    // 🇬🇧 Silhouette emblématique du Château d'Édimbourg sur Castle Rock (nord-ouest)
+    const cx = -15.5, cz = -27.5;
+    b.sphere(6.8, 1, { x: cx, y: 2.2, z: cz, sx: 1.35, sy: 0.72, sz: 0.9, color: '#787e85', groundAo: false });
+    b.box(6.6, 2.8, 3.4, { x: cx, y: 6.4, z: cz, ry: 0.16, color: '#9fa3a8', groundAo: false });
+    b.box(2.4, 4.4, 2.4, { x: cx - 1.8, y: 7.4, z: cz, ry: 0.16, color: '#a8acb0', groundAo: false });
+    b.box(2.0, 3.6, 2.0, { x: cx + 2.2, y: 7.0, z: cz + 0.3, ry: 0.16, color: '#969ba1', groundAo: false });
+    for (let i = -2; i <= 2; i++) {
+      b.box(0.55, 0.55, 0.55, { x: cx + i * 1.3, y: 8.05, z: cz + 1.5, color: '#b2b6ba', groundAo: false });
+    }
+    b.cyl(0.06, 0.06, 2.2, 6, { x: cx - 1.8, y: 10.6, z: cz, color: '#4a4e54', groundAo: false });
+    b.box(1.3, 0.78, 0.08, { x: cx - 1.15, y: 11.2, z: cz, color: '#2b6cb0', groundAo: false });
   }
 
   // Place pavée centrale + bordure en pierre
@@ -208,12 +231,31 @@ export function buildTown(scene, city = 'en') {
       b.cyl(0.24, 0.24, 0.14, 10, { ...toW(0, baseGY + 0.84, gZ + 0.10), rx: Math.PI / 2, color: '#fff3cf', emissive: 0.8, groundAo: false });
     }
 
-    // Cheminée + pot en terre cuite
+    // Cheminée + pots écossais groupés (3 pots à Édimbourg, 1 pot simple à Wrocław)
     if (chimney) {
       const chY = 0.36 + h + roofH * 0.55;
-      b.box(0.68, 1.45, 0.68, { ...toW(w * 0.28, chY, -d * 0.15), color: '#b56e57', groundAo: false });
-      b.box(0.84, 0.18, 0.84, { ...toW(w * 0.28, chY + 0.74, -d * 0.15), color: '#d8c9b8', groundAo: false });
-      b.cyl(0.16, 0.19, 0.32, 8, { ...toW(w * 0.28, chY + 0.98, -d * 0.15), color: '#c86a4a', groundAo: false });
+      b.box(isPL ? 0.68 : 0.96, 1.45, 0.68, { ...toW(w * 0.28, chY, -d * 0.15), color: isPL ? '#b56e57' : '#8c8a85', groundAo: false });
+      b.box(isPL ? 0.84 : 1.12, 0.18, 0.84, { ...toW(w * 0.28, chY + 0.74, -d * 0.15), color: '#d8c9b8', groundAo: false });
+      if (isPL) {
+        b.cyl(0.16, 0.19, 0.32, 8, { ...toW(w * 0.28, chY + 0.98, -d * 0.15), color: '#c86a4a', groundAo: false });
+      } else {
+        for (const ox of [-0.28, 0.0, 0.28]) {
+          b.cyl(0.10, 0.13, 0.42, 8, { ...toW(w * 0.28 + ox, chY + 1.02, -d * 0.15), color: '#c46a49', groundAo: false });
+        }
+      }
+    }
+
+    // Lucarne écossaise sur le toit (Édimbourg uniquement)
+    if (!isPL && cfg.dormer) {
+      const dy = 0.36 + h + roofH * 0.38;
+      b.box(1.15, 0.95, 0.95, { ...toW(0, dy, d * 0.34), color: wall, groundAo: false });
+      b.gableRoof(1.36, 0.68, 1.12, { ...toW(0, dy + 0.48, d * 0.34), color: roof, groundAo: false });
+      b.box(0.68, 0.62, 0.14, { ...toW(0, dy + 0.04, d * 0.34 + 0.46), color: '#89b7c9', emissive: 0.9, groundAo: false });
+    }
+
+    // Bandeau de devanture colorée façon Victoria Street (Édimbourg)
+    if (!isPL && cfg.shopFront) {
+      b.box(w + 0.08, 1.85, 0.12, { ...toW(0, 1.28, d * 0.5 + 0.02), color: cfg.shopFront });
     }
 
     // Porte avant + petit auvent/linteau + marche
@@ -396,8 +438,8 @@ export function buildTown(scene, city = 'en') {
       steppedGable: true, postbox: true,
     }); // Poczta Polska (bleu cobalt + boîte jaune)
 
-    // 3 petits krasnale (lutins en bronze emblématiques de Wrocław) posés sur le Rynek (0 draw call en plus !)
-    const krasnale = [[-2.3, -1.2], [2.3, -1.2], [0.0, 1.1]];
+    // 5 petits krasnale (lutins en bronze emblématiques de Wrocław) posés sur le Rynek (0 draw call en plus !)
+    const krasnale = [[-2.3, -1.2], [2.3, -1.2], [0.0, 1.1], [-6.1, -4.3], [6.1, -4.3]];
     for (const [kx, kz] of krasnale) {
       b.cyl(0.14, 0.16, 0.24, 8, { x: kx, y: 0.21, z: kz, color: '#8f6b47', groundAo: false });
       b.sphere(0.13, 1, { x: kx, y: 0.40, z: kz, color: '#9e7850', groundAo: false });
@@ -408,51 +450,51 @@ export function buildTown(scene, city = 'en') {
     b.box(0.56, 0.42, 0.24, { x: 8.65, y: 0.28, z: 0.55, ry: -0.4, color: '#d9453a', groundAo: false });
     b.box(0.22, 0.08, 0.06, { x: 8.65, y: 0.52, z: 0.55, ry: -0.4, color: '#4a3525', groundAo: false });
   } else {
-    // 🇬🇧 ÉDIMBOURG — Façades pierre/pastel écossaises + Mairie horloge + boîte rouge
+    // 🇬🇧 ÉDIMBOURG — Grès écossais, devantures Victoria Street, toits d'ardoise à lucarnes & pots de cheminée
     addHouse({
       x: -12.4, z: -2.2, ry: 0.56,
       w: 4.5, h: 3.1, d: 3.5,
-      wall: '#e8d7bc', roof: '#6b7e76', door: '#2e9e8f', shutter: '#5e8c7e',
-      chimney: true,
+      wall: '#dfd3be', roof: '#4e5b66', door: '#2b7a78', shutter: '#3d6361',
+      chimney: true, dormer: true,
     }); // Maison d'Arthur
 
     addHouse({
       x: -7.4, z: -9.8, ry: 0.24,
-      w: 5.0, h: 3.4, d: 3.8,
-      wall: '#fae6c3', roof: '#d4634b', door: '#8a5233',
-      awning: ['#df5c48', '#fff5e6'], signColor: '#e8a84c',
-      chimney: true, bakeryStand: true,
-    }); // Boulangerie Chez Tom
+      w: 5.0, h: 3.5, d: 3.8,
+      wall: '#ebe0cc', shopFront: '#b84237', roof: '#4a5661', door: '#6e3429',
+      awning: ['#c44536', '#fff5e6'], signColor: '#e8a84c',
+      chimney: true, dormer: true, bakeryStand: true,
+    }); // Boulangerie Chez Tom (devanture bordeaux Victoria Street)
 
     addHouse({
       x: 0.0, z: -12.4, ry: 0.0,
       w: 6.0, h: 4.2, d: 4.2,
-      wall: '#f2e6d3', roof: '#5a6b7d', roofH: 2.4, door: '#7c4d35', shutter: '#6a7d91',
+      wall: '#e6dcc8', roof: '#485461', roofH: 2.4, door: '#6b422d', shutter: '#556575',
       clock: true,
-    }); // Mairie / Horloge
+    }); // Mairie / Horloge d'Édimbourg
 
     addHouse({
       x: 7.5, z: -9.6, ry: -0.24,
-      w: 4.8, h: 3.3, d: 3.7,
-      wall: '#d3ead9', roof: '#d97b68', door: '#d66d5e',
-      awning: ['#f08a80', '#fff7ee'], signColor: '#e67e80',
-      flowerStall: true,
-    }); // Fleuriste Rosa
+      w: 4.8, h: 3.4, d: 3.7,
+      wall: '#e8decb', shopFront: '#3e735c', roof: '#4f5d69', door: '#2e5745',
+      awning: ['#4b856b', '#fff7ee'], signColor: '#e67e80',
+      dormer: true, flowerStall: true,
+    }); // Fleuriste Rosa (devanture vert sapin écossais)
 
     addHouse({
       x: 12.6, z: -2.2, ry: -0.56,
-      w: 4.9, h: 3.3, d: 3.7,
-      wall: '#f7de9c', roof: '#51637a', door: '#3c526e',
-      awning: ['#3e5675', '#fff6e8'], signColor: '#4a6485',
-      bistro: true,
-    }); // Café Le Petit Matin
+      w: 4.9, h: 3.4, d: 3.7,
+      wall: '#ebe1cf', shopFront: '#345270', roof: '#485663', door: '#263e57',
+      awning: ['#345270', '#fff6e8'], signColor: '#e3b24c',
+      dormer: true, bistro: true,
+    }); // Café Le Petit Matin (devanture bleu pétrole)
 
     addHouse({
       x: 12.2, z: 7.4, ry: -1.18,
       w: 4.4, h: 3.1, d: 3.4,
-      wall: '#c7d9e8', roof: '#c9624c', door: '#c94a3f', shutter: '#587894',
+      wall: '#e2d7c3', shopFront: '#c98e38', roof: '#4d5b66', door: '#8a352c', shutter: '#4f6478',
       postbox: true,
-    }); // Poste & Librairie
+    }); // Poste & Librairie (devanture moutarde)
   }
 
   // ---------------------------------------------------------------------------
@@ -601,7 +643,9 @@ export function buildTown(scene, city = 'en') {
   const bushMat = createClayMaterial({ instanced: true, wind: true, useVertexColor: false, color: '#ffffff' });
   const bushes = new THREE.InstancedMesh(bushGeo, bushMat, flowerCount);
   bushes.frustumCulled = false;
-  const flowerCols = ['#f28482', '#f6bd60', '#84a59d', '#f5cac3', '#90be6d', '#e9c46a', '#c996e3'];
+  const flowerCols = isPL
+    ? ['#f28482', '#f6bd60', '#84a59d', '#f5cac3', '#90be6d', '#e9c46a', '#c996e3']
+    : ['#9b72aa', '#845ec2', '#b388eb', '#7ca982', '#d9a7c7', '#89a878', '#a06cd5']; // Bruyère écossaise violette à Édimbourg !
 
   for (let i = 0; i < flowerCount; i++) {
     const a = (i / flowerCount) * Math.PI * 2 + 0.17;

@@ -1,10 +1,10 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=6';
-import { buildTown } from './town.js?v=6';
-import { buildBakeryInterior } from './bakery.js?v=6';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=6';
-import { WORLDS } from './worlds.js?v=6';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=6';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=7';
+import { buildTown } from './town.js?v=7';
+import { buildBakeryInterior } from './bakery.js?v=7';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=7';
+import { WORLDS } from './worlds.js?v=7';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=7';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -158,7 +158,6 @@ function selectMood(idx) {
   targetMood.fogColor.set(m.fogColor);
   targetMood.rimColor.set(m.rimColor);
   targetMood.night = m.night;
-  document.getElementById('moodBtn').textContent = m.icon;
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) themeMeta.setAttribute('content', m.bg);
 }
@@ -309,22 +308,56 @@ canvas.addEventListener('wheel', (e) => {
 // 5. UI COMPLÈTE (Splash, Toast, Dialogues + Voix + Micro, Carte, Carnet de mots)
 // -----------------------------------------------------------------------------
 const splashEl = document.getElementById('splash');
+const hudTopEl = document.getElementById('hudTop');
+const dockEl = document.getElementById('dock');
+const bakeryDockEl = document.getElementById('bakeryDock');
+const enterBakeryBtn = document.getElementById('enterBakeryBtn');
+const serveBox = document.getElementById('serveBox');
+const serveCustomer = document.getElementById('serveCustomer');
+const serveText = document.getElementById('serveText');
+const serveHint = document.getElementById('serveHint');
+const serveGrid = document.getElementById('serveGrid');
+const promptWrap = document.getElementById('promptWrap');
 const pickEnBtn = document.getElementById('pickEnBtn');
 const pickPlBtn = document.getElementById('pickPlBtn');
-const langSwitchBtn = document.getElementById('langSwitchBtn');
 const cityLabelEl = document.getElementById('cityLabel');
 const missionPill = document.getElementById('missionPill');
 const missionTxt = document.getElementById('missionTxt');
+const settingsModal = document.getElementById('settingsModal');
+const soundToggle = document.getElementById('soundToggle');
+const fpsToggle = document.getElementById('fpsToggle');
+
+let inMenu = true;
+let dlgOpen = false;
+let serveOpen = false;
+let inBakery = false;
 
 cityLabelEl.textContent = WORLD.city;
-langSwitchBtn.textContent = WORLD.flag;
-document.getElementById('mapTitle').textContent = WORLD.mapTitle;
-document.getElementById('wordsTitle').textContent = WORLD.wordsTitle;
-document.getElementById('enterBakeryBtn').textContent = WORLD.enterBakeryLabel;
-document.getElementById('serveBtn').innerHTML = `🥐 <span>Servir (+${WORLD.formatMoney(2)})</span>`;
+document.getElementById('mapTitle').textContent = WORLD.mapTitle.replace(/^🗺️\s*/, '');
+document.getElementById('wordsTitle').textContent = WORLD.wordsTitle.replace(/^📖\s*/, '');
+document.getElementById('enterBakeryBtn').textContent = WORLD.enterBakeryLabel.replace(/^🥐\s*/, '');
+document.getElementById('serveBtn').textContent = `Servir (+${WORLD.formatMoney(2)})`;
 document.getElementById('serveSubLabel').textContent = `Commande au comptoir (+${WORLD.formatMoney(2)})`;
 if (activeLang === 'pl') pickPlBtn.classList.add('selected');
 else pickEnBtn.classList.add('selected');
+
+function refreshMenuMeta() {
+  for (const [lid, elId] of [['en', 'metaEn'], ['pl', 'metaPl']]) {
+    const el = document.getElementById(elId);
+    if (!el) continue;
+    const w = WORLDS[lid];
+    try {
+      const raw = localStorage.getItem(`chatterville_v2_save_${lid}`);
+      const s = raw ? JSON.parse(raw) : null;
+      const st = s && typeof s.storyStep === 'number' ? Math.min(s.storyStep, w.story.steps.length) : 0;
+      const c = s && typeof s.coins === 'number' ? s.coins : 0;
+      el.textContent = `${st}/${w.story.steps.length} · ${w.formatMoney(c)}`;
+    } catch (_) {
+      el.textContent = `0/${w.story.steps.length} · ${w.formatMoney(0)}`;
+    }
+  }
+}
+refreshMenuMeta();
 
 function switchWorld(lang) {
   try { localStorage.setItem('chatterville_v2_lang', lang); } catch (_) {}
@@ -335,9 +368,29 @@ function switchWorld(lang) {
 }
 
 function enterCurrentWorld() {
+  inMenu = false;
   splashEl.classList.add('hidden');
+  hudTopEl.classList.remove('hidden');
+  if (inBakery) bakeryDockEl.classList.remove('hidden');
+  else dockEl.classList.remove('hidden');
   playSfx('clochette', 0.45);
   startAmbiance();
+}
+
+function openMainMenu() {
+  inMenu = true;
+  if (dlgOpen) closeDialog();
+  if (serveOpen) closeServe();
+  settingsModal.classList.add('hidden');
+  mapModal.classList.add('hidden');
+  wordsModal.classList.add('hidden');
+  shopModal.classList.add('hidden');
+  refreshMenuMeta();
+  hudTopEl.classList.add('hidden');
+  dockEl.classList.add('hidden');
+  bakeryDockEl.classList.add('hidden');
+  promptWrap.classList.add('hidden');
+  splashEl.classList.remove('hidden');
 }
 
 pickEnBtn.addEventListener('click', () => {
@@ -348,11 +401,15 @@ pickPlBtn.addEventListener('click', () => {
   if (activeLang === 'pl') enterCurrentWorld();
   else switchWorld('pl');
 });
-langSwitchBtn.addEventListener('click', () => switchWorld(activeLang === 'en' ? 'pl' : 'en'));
+document.getElementById('openMenuBtn').addEventListener('click', openMainMenu);
+document.getElementById('goMenuBtn').addEventListener('click', openMainMenu);
 
-// Si on vient de cliquer sur l'autre ville depuis l'écran d'accueil, on entre directement !
+// Si on vient de choisir l'autre ville depuis le menu principal, on entre directement en jeu
 if (new URLSearchParams(location.search).get('go') === '1') {
+  inMenu = false;
   splashEl.classList.add('hidden');
+  hudTopEl.classList.remove('hidden');
+  dockEl.classList.remove('hidden');
 }
 
 const toastEl = document.getElementById('toast');
@@ -364,15 +421,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
 }
 
-const dockEl = document.getElementById('dock');
-const bakeryDockEl = document.getElementById('bakeryDock');
-const enterBakeryBtn = document.getElementById('enterBakeryBtn');
-const serveBox = document.getElementById('serveBox');
-const serveCustomer = document.getElementById('serveCustomer');
-const serveText = document.getElementById('serveText');
-const serveHint = document.getElementById('serveHint');
-const serveGrid = document.getElementById('serveGrid');
-const promptWrap = document.getElementById('promptWrap');
 const talkBtn = document.getElementById('talkBtn');
 const talkLabel = document.getElementById('talkLabel');
 const dlgBox = document.getElementById('dlgBox');
@@ -389,9 +437,6 @@ const coinPill = document.getElementById('coinPill');
 
 let nearestNpc = null;
 let lastPromptId = null;
-let dlgOpen = false;
-let serveOpen = false;
-let inBakery = false;
 let savedOutdoorPos = null;
 let savedTomPos = null;
 let orderIdx = 0;
@@ -448,14 +493,14 @@ function loadState() {
 loadState();
 
 function updateProgress() {
-  progPill.textContent = `✨ ${metHumans.size}/5`;
+  progPill.textContent = `${metHumans.size}/5`;
   coinPill.textContent = WORLD.formatMoney(coins);
   const steps = WORLD.story.steps;
   if (storyStep >= steps.length) {
-    missionTxt.textContent = `🏆 ${WORLD.story.title} · Terminé !`;
+    missionTxt.textContent = `${WORLD.story.title} · Terminé`;
     missionPill.classList.add('done');
   } else {
-    missionTxt.textContent = `🎯 ${storyStep + 1}/${steps.length} · ${steps[storyStep].label}`;
+    missionTxt.textContent = `${storyStep + 1}/${steps.length} · ${steps[storyStep].label}`;
     missionPill.classList.remove('done');
   }
 }
@@ -901,12 +946,34 @@ document.getElementById('waveBtn').addEventListener('click', () => {
   playSfx('clochette', 0.4);
 });
 
-// Contrôles supérieurs
-const soundBtn = document.getElementById('soundBtn');
-soundBtn.addEventListener('click', () => {
+// Réglages (son, qualité, compteur FPS masqué par défaut sauf ?debug)
+let showPerf = /[?&]debug\b/.test(location.search);
+const perfBtn = document.getElementById('perfBtn');
+const perfFps = document.getElementById('perfFps');
+const perfCalls = document.getElementById('perfCalls');
+const perfTris = document.getElementById('perfTris');
+
+function syncPerfVisibility() {
+  perfBtn.classList.toggle('hidden', !showPerf);
+  fpsToggle.textContent = showPerf ? 'Affiché' : 'Masqué';
+}
+syncPerfVisibility();
+
+document.getElementById('settingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+document.getElementById('menuSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('hidden'));
+document.getElementById('settingsClose').addEventListener('click', () => settingsModal.classList.add('hidden'));
+settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
+
+soundToggle.addEventListener('click', () => {
   setMuted(!isMuted());
-  soundBtn.textContent = isMuted() ? '🔇' : '🔊';
+  soundToggle.textContent = isMuted() ? 'Coupé' : 'Activé';
 });
+
+fpsToggle.addEventListener('click', () => {
+  showPerf = !showPerf;
+  syncPerfVisibility();
+});
+
 document.getElementById('moodBtn').addEventListener('click', () => selectMood(moodIdx + 1));
 
 const qualBtn = document.getElementById('qualBtn');
@@ -919,12 +986,6 @@ qualBtn.addEventListener('click', () => {
   else applyResolution(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75));
 });
 document.getElementById('camBtn').addEventListener('click', () => { camWide = !camWide; });
-
-const perfBtn = document.getElementById('perfBtn');
-const perfFps = document.getElementById('perfFps');
-const perfCalls = document.getElementById('perfCalls');
-const perfTris = document.getElementById('perfTris');
-perfBtn.addEventListener('click', () => perfBtn.classList.toggle('compact'));
 
 // -----------------------------------------------------------------------------
 // 6. COLLISIONS RAPIDES
@@ -957,7 +1018,8 @@ function resolveCollisions(ent, radius) {
 }
 
 function anyModalOpen() {
-  return !splashEl.classList.contains('hidden')
+  return inMenu
+    || !settingsModal.classList.contains('hidden')
     || !mapModal.classList.contains('hidden')
     || !wordsModal.classList.contains('hidden')
     || !shopModal.classList.contains('hidden');
@@ -1178,16 +1240,21 @@ function tick(now) {
     }
   }
 
-  // Caméra Animal Crossing + dôme de ciel centré sur le joueur
+  // Caméra panoramique vivante dans le Menu Principal, ou caméra Animal Crossing en jeu
   town.skyMesh.position.set(player.x, 0, player.z);
-  SHARED_UNIFORMS.uBendOrigin.value.set(player.x, player.z);
-  const zOff = (camWide ? 15.5 : 10.6) * camZoom;
-  const yOff = (camWide ? 10.2 : 6.6) * camZoom;
+  SHARED_UNIFORMS.uBendOrigin.value.set(inMenu ? 0 : player.x, inMenu ? -1.5 : player.z);
+  if (inMenu) {
+    const orbit = Math.sin(elapsed * 0.14) * 5.5;
+    _camGoal.set(orbit, 9.2, 16.5);
+    _lookGoal.set(0, 2.2, -5.5);
+  } else {
+    const zOff = (camWide ? 15.5 : 10.6) * camZoom;
+    const yOff = (camWide ? 10.2 : 6.6) * camZoom;
+    _camGoal.set(player.x * 0.88, yOff, player.z + zOff);
+    _lookGoal.set(player.x, 1.05, player.z - 2.2);
+  }
 
-  _camGoal.set(player.x * 0.88, yOff, player.z + zOff);
-  _lookGoal.set(player.x, 1.05, player.z - 2.2);
-
-  const camDamp = 1 - Math.exp(-dt * 6.5);
+  const camDamp = 1 - Math.exp(-dt * (inMenu ? 2.8 : 6.5));
   camera.position.lerp(_camGoal, camDamp);
   _camCurrentLook.lerp(_lookGoal, camDamp);
   camera.lookAt(_camCurrentLook);
