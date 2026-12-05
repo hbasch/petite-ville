@@ -57,6 +57,9 @@
     if (P.lids) P.lids.forEach(l => { l.rotation.x += ((closed ? 1.45 : -1.25) - l.rotation.x) * .6; });
   }
   const QS = location.search, NOCUT = /[?&]nocut\b/.test(QS), NOCLIP = /[?&]noclip\b/.test(QS), NOBEND = /[?&]nobend\b/.test(QS);
+  /* (05/12) version légère (?lite, gardée en mémoire ; ?lite=0 pour revenir) : pas de grain ni de relief de pâte calculés à chaque pixel,
+     pas de reflet du ciel ni de lumière diffusée dans la pâte. Restent : couleurs, lumière chaude, ombre au pied des murs, liseré, coupes. */
+  const LITE = (() => { try { const m = QS.match(/[?&]lite(=([01]))?\b/); if (m) { if (m[2] === '0') localStorage.removeItem('pv_gfx'); else localStorage.setItem('pv_gfx', 'lite'); } return localStorage.getItem('pv_gfx') === 'lite'; } catch (e) { return /[?&]lite\b/.test(QS); } })();
   const CLIP_CODE = NOCLIP ? '' : `
   if (clayClipOn > 0.5 && (dot(vClayW, clayClip.xyz) > clayClip.w || dot(vClayW, clayClip2.xyz) > clayClip2.w)) discard;
 `;
@@ -132,6 +135,7 @@ float clayHeight(vec3 p, float fine) {
     sh.uniforms.clayEnvK = { value: this.envMapIntensity };
     sh.uniforms.clayStone = { value: this.userData.clayStone || 0 };
     sh.uniforms.clayEnvT = U.envT; sh.uniforms.clayEnvH = U.envH; sh.uniforms.clayEnvG = U.envG;
+    if (LITE) sh.fragmentShader = '#define CLAY_LITE\n' + sh.fragmentShader;
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vClayP;\nvarying float vClayY;\nvarying vec3 vClayW;\n' + BEND_DECL)
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -150,9 +154,7 @@ float clayHeight(vec3 p, float fine) {
   #endif
   vClayW = (modelMatrix * clayWp).xyz;
 ` + (SAFE || NOBEND ? '' : BEND_CODE));
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\n' + NOISE)
-
+    if (!LITE) sh.fragmentShader = sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
   float clayN = cNoise(vClayP * 1.7 + 7.0);
   diffuseColor.rgb *= 0.95 + 0.1 * clayN;
@@ -171,7 +173,10 @@ float clayHeight(vec3 p, float fine) {
     float det = dot(sx, r1);
     vec3 grad = sign(det) * (dFdx(hh) * r1 + dFdy(hh) * r2) * clayAmt * (1.0 - smoothstep(25.0, 60.0, length(vViewPosition)));
     normal = normalize(abs(det) * normal - grad);
-  }`)
+  }`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\n' + NOISE)
+
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   vec3 clayWN = inverseTransformDirection(normal, viewMatrix);
   {
@@ -183,6 +188,7 @@ float clayHeight(vec3 p, float fine) {
     reflectedLight.directDiffuse *= mix(1.0, gao, 0.4);
     reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * 0.12 * clayDay * gao;
     reflectedLight.indirectDiffuse += diffuseColor.rgb * clayFill;
+    #ifndef CLAY_LITE
     #if NUM_DIR_LIGHTS > 0
       /* la lumière traverse un peu la pâte au bord de l'ombre : liseré chaud et saturé */
       float nl = dot(normal, directionalLights[0].direction);
@@ -195,6 +201,7 @@ float clayHeight(vec3 p, float fine) {
     float ry = mix(rv.y, clayWN.y, material.specularRoughness * material.specularRoughness);
     vec3 envC = ry > 0.0 ? mix(clayEnvH, clayEnvT, sqrt(ry)) : mix(clayEnvH, clayEnvG, smoothstep(0.0, 0.2, -ry));
     reflectedLight.indirectSpecular += envC * BRDF_Specular_GGX_Environment(geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness) * clayEnvK * gao;
+    #endif
   }`)
       .replace('#include <tonemapping_fragment>', `{
     /* arêtes qui accrochent la lumière du ciel */
@@ -215,7 +222,7 @@ float clayHeight(vec3 p, float fine) {
     if (sss) m.userData.claySSS = new THREE.Vector3().fromArray(sss);
     m.extensions = Object.assign(m.extensions || {}, { derivatives: true });
     m.onBeforeCompile = patch;
-    m.customProgramCacheKey = () => 'clay7' + (SAFE ? 's' : '') + (NOCUT ? 'c' : '') + (NOCLIP ? 'l' : '') + (NOBEND ? 'b' : '');
+    m.customProgramCacheKey = () => 'clay7' + (LITE ? 'L' : '') + (SAFE ? 's' : '') + (NOCUT ? 'c' : '') + (NOCLIP ? 'l' : '') + (NOBEND ? 'b' : '');
     return m;
   }
 
@@ -411,7 +418,7 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
   /* (30/11) curseur : une flèche ronde et douce (la main jaune avait un index « en pipe ») */
   const handSvg = fill => "<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><path d='M7 4.5c0-1.1 1.2-1.7 2.1-1.1l18.4 12.6c1 .7.6 2.2-.6 2.4l-7.2 1 4.1 8.3c.4.8.1 1.7-.7 2.1l-2.6 1.3c-.8.4-1.7.1-2.1-.7l-4.1-8.4-5 5.2c-.9.9-2.3.3-2.3-.9z' fill='" + fill + "' stroke='%234a3a2a' stroke-width='2.4' stroke-linejoin='round'/></svg>";
   const cursor = { hand: 'url("data:image/svg+xml;utf8,' + handSvg('%23fff8e6') + '") 7 3, pointer', hover: 'url("data:image/svg+xml;utf8,' + handSvg('%23f6cf6e') + '") 7 3, pointer' };
-  window.PVClay = { U, SAFE, cursor, apply, bake, bendify, grass, walk, playerLook: { skin: '#eec2a2', hair: '#5a3a2a', style: 'short', fringe: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#ffb547', pants: '#3f5f9a', shoes: '#f4efe6' } };
+  window.PVClay = { U, SAFE, LITE, cursor, apply, bake, bendify, grass, walk, playerLook: { skin: '#eec2a2', hair: '#5a3a2a', style: 'short', fringe: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#ffb547', pants: '#3f5f9a', shoes: '#f4efe6' } };
 })();
 
 /* ---------- habitants en pâte : partagés par la place (town.js) et la boulangerie (scene.js) ----------

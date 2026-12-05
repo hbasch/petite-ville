@@ -51,9 +51,11 @@ function glbDoor(g, dg, o) {
 }
  /* qualité réduite activée par la boucle si le téléphone rame */
 const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5)); R.setSize(innerWidth, innerHeight);
+/* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
+const LITE = !!(window.PVClay && PVClay.LITE);
+R.setPixelRatio(Math.min(devicePixelRatio, LITE ? (mobile ? 1 : 1.25) : mobile ? 1.25 : 1.5)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = true; R.shadowMap.type = LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 /* (03/12) rectangle du canevas gardé en mémoire : le relire à chaque image forçait le navigateur à recalculer la mise en page (lag sur iPhone) */
 let _cvR = null; const cvRect = () => _cvR || (_cvR = canvas.getBoundingClientRect());
 ['resize', 'orientationchange'].forEach(ev => addEventListener(ev, () => { _cvR = null; }));
@@ -2423,7 +2425,7 @@ function snapshot() {
 }
 
 /* ---------- rendu à la première personne : anticrénelage, halo doux, étalonnage selon l'heure, vignette ---------- */
-let fp = null, fpFailed = false, fxaa = null, perfT = 0, perfN = 0, pr = R.getPixelRatio(), slowN = 0;
+let fp = null, fpFailed = LITE, /* version légère : pas de filtres finaux (étalonnage, anti-crénelage) */ fxaa = null, perfT = 0, perfN = 0, pr = R.getPixelRatio(), slowN = 0;
 /* (04/12) plafond d'images/s : sans lui la boucle tourne à la fréquence de l'écran (144 Hz, 240 Hz...) pour rien, ce qui fait chauffer et tourner au ralenti le GPU une fois qu'il throttle */
 const FRAME_MIN = 1000 / 60;
 let lastFrT = 0;
