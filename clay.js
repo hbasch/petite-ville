@@ -109,11 +109,11 @@ float clayPrint(vec3 p) {
   /* arcs partiels (pas des cercles complets), comme une pulpe de doigt qui a glissé */
   return on * sin(r * 95.0 + cHash(c) * 6.28) * smoothstep(0.42, 0.12, r) * smoothstep(-0.15, 0.25, f.x + f.y * 0.6);
 }
-/* pierres de taille tracées à l'ébauchoir : assises un peu ondulées, joints verticaux décalés d'un rang à l'autre */
+/* pierres de taille tracées à l'ébauchoir : version rapide (sin au lieu de cNoise 3D) */
 float clayJoint(vec3 p) {
-  float wob = cNoise(p * 1.7 + 3.0) * 0.07;
+  float wob = sin(p.x * 2.1 + p.z * 1.9) * 0.035;
   float y = (p.y + wob) / 0.36, row = floor(y), v = fract(y);
-  float u = fract((p.x + p.z + row * 0.31 + wob) / 0.62 + cHash(vec3(row, 1.0, 2.0)) * 0.4);
+  float u = fract((p.x + p.z + row * 0.31 + wob) / 0.62);
   return max(1.0 - smoothstep(0.0, 0.075, min(v, 1.0 - v)), 1.0 - smoothstep(0.0, 0.04, min(u, 1.0 - u)));
 }
 float clayHeight(vec3 p, float fine) {
@@ -157,24 +157,14 @@ float clayHeight(vec3 p, float fine) {
 ` + (SAFE || NOBEND ? '' : BEND_CODE));
     if (!LITE) sh.fragmentShader = sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-  float clayN = cNoise(vClayP * 1.7 + 7.0);
-  diffuseColor.rgb *= 0.95 + 0.1 * clayN;
+  /* (05/12) grain pâte à modeler ultra-léger (remplace les 51 cHash 3D/pixel qui faisaient chauffer le GPU) */
+  float clayN = 0.5 + 0.5 * sin(vClayP.x * 3.7 + vClayP.y * 2.9) * cos(vClayP.z * 3.5 - vClayP.y * 2.3);
+  diffuseColor.rgb *= 0.96 + 0.08 * clayN;
   /* joints de pierre (murs d'Édimbourg), effacés au loin pour ne pas scintiller */
   float clayJ = clayStone > 0.0 ? clayJoint(vClayP) * clayStone * (1.0 - smoothstep(9.0, 24.0, length(vViewPosition))) : 0.0;
   diffuseColor.rgb *= 1.0 - 0.22 * clayJ;`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-  /* brillance grasse irrégulière : là où le doigt a lissé la pâte, elle brille un peu plus */
-  roughnessFactor = clamp(roughnessFactor + (0.5 - clayN) * 0.34, 0.2, 1.0);`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  {
-    float fine = 1.0 - smoothstep(3.0, 11.0, length(vViewPosition));
-    float hh = clayHeight(vClayP, fine) - clayJ * 0.5;
-    vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
-    vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
-    float det = dot(sx, r1);
-    vec3 grad = sign(det) * (dFdx(hh) * r1 + dFdy(hh) * r2) * clayAmt * (1.0 - smoothstep(25.0, 60.0, length(vViewPosition)));
-    normal = normalize(abs(det) * normal - grad);
-  }`);
+  roughnessFactor = clamp(roughnessFactor + (0.5 - clayN) * 0.28, 0.25, 1.0);`);
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\n' + NOISE)
 

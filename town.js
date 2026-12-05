@@ -53,7 +53,7 @@ function glbDoor(g, dg, o) {
 const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance', stencil: false });
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
-R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.5)); R.setSize(innerWidth, innerHeight);
+R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
 R.shadowMap.enabled = true; R.shadowMap.type = (LITE || mobile) ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 /* (03/12) rectangle du canevas gardé en mémoire : le relire à chaque image forçait le navigateur à recalculer la mise en page (lag sur iPhone) */
@@ -2929,8 +2929,8 @@ function loop() {
     streams.forEach((s, i) => { const k = 1 + Math.sin(t * 8 + i) * .02; s.scale.set(k, 1, k); });
     water.material.emissiveIntensity = .22 + Math.sin(t * 2) * .05;
   }
-  /* ombres mises à jour seulement toutes les 6 images (au lieu de 30x/s) : -80 % de charge GPU sur les ombres */
-  if (!mobile && !lowShadow && (++shF % 6 === 0)) R.shadowMap.needsUpdate = true;
+  /* ombres mises à jour seulement si le joueur bouge (ou toutes les 15 images) : évite la chauffe GPU à l'arrêt */
+  if (!mobile && !lowShadow && (++shF % 15 === 0)) R.shadowMap.needsUpdate = true;
   updateFx(dt, t);
   badges.forEach((b, i) => { b.spr.position.y = b.y + (b.quest ? Math.abs(Math.sin(t * 3.2)) * .16 : Math.sin(t * 1.8 + i * 1.3) * .06); const k = b.quest ? 1.15 : 1; b.spr.scale.set(.95 * k, 1.19 * k, 1); });
   if (t - lastBadgeCheck > .7) { lastBadgeCheck = t; badges.forEach(b => { if (H.label(b.id) !== b.lab || b.quest !== b.qd) drawBadge(b); }); }
