@@ -156,10 +156,10 @@ export function createClayMaterial({
 
           float isRight = step(0.0, aLimb.x);
           float waveLift = isRight * wave;
-          // Petit balancement vivant même à l'arrêt + baisse franche (~38°) de la A-pose
-          float idleSway = sin(uTime * 2.1 + armSign) * 0.06 * (1.0 - wAmp);
-          float dropZ = armSign * ((-0.65 + idleSway) * (1.0 - waveLift) + (1.55 + sin(uTime * 11.0) * 0.36) * waveLift) * armAbs;
-          float swingX = (-sin(wPhase) * 0.95 * wAmp * armSign * (1.0 - waveLift) + sin(uTime * 6.0 + armSign) * 0.28 * talk) * armAbs;
+          // Petit balancement vivant à l'arrêt + baisse naturelle de la A-pose + coucou propre sans déformation
+          float idleSway = sin(uTime * 2.1 + armSign) * 0.05 * (1.0 - wAmp);
+          float dropZ = armSign * ((-0.52 + idleSway) * (1.0 - waveLift) + (1.05 + sin(uTime * 9.5) * 0.24) * waveLift) * armAbs;
+          float swingX = (-sin(wPhase) * 0.82 * wAmp * armSign * (1.0 - waveLift) + sin(uTime * 5.8 + armSign) * 0.20 * talk) * armAbs;
 
           p = rotZ(p, dropZ);
           p = rotX(p, swingX);

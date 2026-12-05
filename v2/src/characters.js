@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createStaticBuilder, ensureClayAttributes } from './geo.js';
-import { createClayMaterial } from './shaders.js?v=2';
+import { createClayMaterial } from './shaders.js?v=3';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
@@ -221,12 +221,21 @@ function pumpMeshyQueue() {
   );
 }
 
-function computeLimbWeights(geo) {
+function computeLimbWeights(geo, armCfg = null) {
   geo.computeBoundingBox();
   const bb = geo.boundingBox;
   const minY = bb.min.y, maxY = bb.max.y, h = Math.max(0.01, maxY - minY);
   const cx = (bb.min.x + bb.max.x) * 0.5;
-  const halfW = Math.max(0.01, (bb.max.x - bb.min.x) * 0.5);
+
+  // Mesures exactes de la v1 (en fraction de la hauteur H) : coupe diagonale sous l'aisselle
+  // pour que les manteaux, jupes et tabliers ne soient JAMAIS étirés par les bras !
+  const A = armCfg || { x: 0.15, y: 0.55, ay: 0.47, s: 0.65, f: 0.04 };
+  const shX = A.x * h;
+  const shY = minY + A.y * h;
+  const axY = minY + A.ay * h;
+  const axS = A.s;
+  const axF = A.f * h;
+  const topY = minY + (A.y + 0.08) * h;
 
   const pos = geo.attributes.position;
   const count = pos.count;
@@ -240,29 +249,32 @@ function computeLimbWeights(geo) {
   for (let i = 0; i < count; i++) {
     const vx = pos.getX(i);
     const vy = pos.getY(i);
-    const ny = (vy - minY) / h;           // 0 = pieds, 1 = sommet de la tête
-    const nx = (vx - cx) / halfW;         // -1 = bout bras gauche, +1 = bout bras droit
-    const ax = Math.abs(nx);
+    const dx = vx - cx;
+    const adx = Math.abs(dx);
+    const ny = (vy - minY) / h;
 
-    // Bras entiers (de l'épaule jusqu'au bout des mains) : hauteur [0.20..0.64], latéral > 0.28
+    // Coupe diagonale : sous l'aisselle (vy < axY), la limite s'écarte du buste
+    // selon la pente axS -> le bas du manteau/tablier reste strictement à 0 !
     let armW = 0;
-    if (ny > 0.18 && ny < 0.65 && ax > 0.28) {
-      const sideMask = smooth(0.28, 0.44, ax);
-      const topMask = 1 - smooth(0.56, 0.65, ny);
-      const botMask = smooth(0.18, 0.25, ny);
-      armW = Math.sign(nx) * sideMask * topMask * botMask;
+    if (vy < topY && vy > minY + 0.16 * h) {
+      const xCut = shX + axS * Math.max(0, axY - vy);
+      if (adx > xCut) {
+        const sideMask = smooth(xCut, xCut + axF, adx);
+        const topMask = 1 - smooth(shY + 0.03 * h, topY, vy);
+        armW = Math.sign(dx) * sideMask * topMask;
+      }
     }
 
-    // Jambes : hauteur < 0.36 et pas trop écartées (pour ne pas toucher les mains)
+    // Jambes : uniquement sous la taille (ny < 0.34) et hors zone bras
     let legW = 0;
-    if (ny < 0.36 && ax > 0.03 && ax < 0.48) {
-      const vMask = 1 - smooth(0.22, 0.36, ny);
-      const sepMask = smooth(0.03, 0.12, ax);
-      legW = Math.sign(nx) * vMask * sepMask;
+    if (ny < 0.34 && adx > 0.015 * h && armW === 0) {
+      const vMask = 1 - smooth(0.20, 0.34, ny);
+      const sepMask = smooth(0.015 * h, 0.05 * h, adx);
+      legW = Math.sign(dx) * vMask * sepMask;
     }
 
     // Tête / haut du buste (pour le hochement en parlant)
-    const headW = smooth(0.58, 0.72, ny);
+    const headW = smooth(0.60, 0.74, ny);
 
     limb[i * 4 + 0] = armW;
     limb[i * 4 + 1] = legW;
@@ -272,13 +284,13 @@ function computeLimbWeights(geo) {
 
   geo.setAttribute('aLimb', new THREE.BufferAttribute(limb, 4));
   return {
-    shoulderX: halfW * 0.34,
-    shoulderY: minY + h * 0.52,
-    hipY: minY + h * 0.34,
+    shoulderX: shX,
+    shoulderY: shY,
+    hipY: minY + h * 0.32,
   };
 }
 
-function convertMeshyToClay(model, targetHeight, animated = false) {
+function convertMeshyToClay(model, targetHeight, animated = false, armCfg = null) {
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model);
   const size = box.getSize(new THREE.Vector3());
@@ -298,7 +310,7 @@ function convertMeshyToClay(model, targetHeight, animated = false) {
 
     let pivots = null;
     if (animated) {
-      pivots = computeLimbWeights(node.geometry);
+      pivots = computeLimbWeights(node.geometry, armCfg);
     }
 
     const oldMat = node.material;
@@ -331,13 +343,13 @@ function convertMeshyToClay(model, targetHeight, animated = false) {
 /**
  * Remplace un personnage (ou le chat) par un modèle Meshy .glb converti sur notre shader clay.
  */
-export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null) {
+export function upgradeToMeshy(target, url, targetHeight = 1.62, onLoaded = null, armCfg = null) {
   meshyQueue.push({
     url,
     onLoad: (gltf) => {
       const model = gltf.scene;
       const isHumanoid = !target.isCat;
-      const animMats = convertMeshyToClay(model, targetHeight, isHumanoid);
+      const animMats = convertMeshyToClay(model, targetHeight, isHumanoid, armCfg);
 
       if (target.isCat) {
         if (target.mesh) target.mesh.visible = false;

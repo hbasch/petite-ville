@@ -1,9 +1,9 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS } from './shaders.js?v=2';
-import { buildTown } from './town.js?v=2';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=2';
-import { DIALOGUES } from './dialogues.js?v=2';
-import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=2';
+import { SHARED_UNIFORMS, MOODS } from './shaders.js?v=3';
+import { buildTown } from './town.js?v=3';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=3';
+import { DIALOGUES } from './dialogues.js?v=3';
+import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=3';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -48,18 +48,18 @@ const town = buildTown(scene);
 const { player, npcs, cat } = buildCast(scene);
 
 const onMeshyReady = () => renderer.compile(scene, camera);
-upgradeToMeshy(player, '../assets/player.glb', 1.56, onMeshyReady);
+upgradeToMeshy(player, '../assets/player.glb', 1.56, onMeshyReady, { x: 0.15, y: 0.56, ay: 0.46, s: 0.65, f: 0.04 });
 
 const npcMeshyMap = {
-  tom:  ['../assets/tom.glb',    1.65],
-  rosa: ['../assets/rosa.glb',   1.58],
-  leo:  ['../assets/leo.glb',    1.62],
-  maya: ['../assets/maya.glb',   1.56],
-  sam:  ['../assets/okafor.glb', 1.62],
+  tom:  ['../assets/tom.glb',    1.65, { x: 0.16,  y: 0.53,  ay: 0.47, s: 0.65, f: 0.04 }],
+  rosa: ['../assets/rosa.glb',   1.58, { x: 0.12,  y: 0.555, ay: 0.47, s: 0.65, f: 0.04 }],
+  leo:  ['../assets/leo.glb',    1.62, { x: 0.15,  y: 0.56,  ay: 0.47, s: 0.72, f: 0.04 }],
+  maya: ['../assets/maya.glb',   1.56, { x: 0.145, y: 0.49,  ay: 0.43, s: 0.65, f: 0.04 }],
+  sam:  ['../assets/okafor.glb', 1.62, { x: 0.15,  y: 0.56,  ay: 0.47, s: 0.65, f: 0.04 }],
 };
 for (const n of npcs) {
   const m = npcMeshyMap[n.id];
-  if (m) upgradeToMeshy(n.person, m[0], m[1], onMeshyReady);
+  if (m) upgradeToMeshy(n.person, m[0], m[1], onMeshyReady, m[2]);
 }
 upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
 
@@ -804,7 +804,16 @@ function tick(now) {
     const yaw = near ? Math.atan2(dx, dz) : n.baseYaw;
     const isTalking = dlgOpen && activeDlg && activeDlg.id === n.id;
 
-    animatePerson(p, dt, elapsed, 0, yaw, near && !dlgOpen, isTalking);
+    // Chaque habitant fait coucou UNE SEULE fois (~1,5 s) à ton arrivée (se réarme si tu t'éloignes)
+    if (near && !n.greeted && !dlgOpen) {
+      n.greeted = true;
+      n.waveTimer = 1.5;
+    } else if (dist > 5.5) {
+      n.greeted = false;
+    }
+    if (n.waveTimer > 0) n.waveTimer = Math.max(0, n.waveTimer - dt);
+
+    animatePerson(p, dt, elapsed, 0, yaw, n.waveTimer > 0 && !dlgOpen, isTalking);
     town.setDynamicShadow(1 + i, p.x, p.z, 1.0);
 
     if (dist < bestDist) {
