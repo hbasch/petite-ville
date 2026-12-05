@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Définition complète des 2 mondes de Chatterville :
  * - 'en' : Édimbourg (Royaume-Uni) — Anglais, £, Chapitre 1 « La valise d'Arthur »
  * - 'pl' : Wrocław (Pologne) — Polonais, zł, Jour 1 « Walizka na Rynku » (simple, esprit TPR/ALG)
@@ -199,7 +199,8 @@ export const WORLDS = {
           },
           s2: {
             target: "Hi! Tell me, what's your favourite place here?",
-            fr: 'Merci ! J’ai une photo de l’homme en ciré jaune devant la maison d’Arthur — va voir Sam ! Et quel est ton endroit préféré ?',
+            fr: 'Merci ! Regarde la photo que j’ai prise au café : Mr Pemberton parlait à l’homme en ciré jaune ! Va vite voir Sam devant la maison d’Arthur.',
+            photo: '../assets/photo-maya.jpg',
             choices: [
               { target: 'The bakery — it smells amazing!', fr: 'La boulangerie — ça sent trop bon !', to: 's3' },
               { target: 'The square by the fountain.', fr: 'La place près de la fontaine.', to: 's3b' },

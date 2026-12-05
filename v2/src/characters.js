@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=10';
-import { createClayMaterial } from './shaders.js?v=10';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=11';
+import { createClayMaterial } from './shaders.js?v=11';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
@@ -428,6 +428,64 @@ export function addMeshyProp(scene, url, { x = 0, y = 0, z = 0, ry = 0, h = 2.0 
       wrap.add(model);
       scene.add(wrap);
       if (onLoaded) onLoaded(wrap);
+    },
+  });
+  pumpMeshyQueue();
+}
+
+/**
+ * Place un modèle Meshy (ex: door.glb) en N exemplaires dans UN SEUL InstancedMesh (= 1 seul draw call !).
+ */
+export function addInstancedMeshyProp(parent, url, spots, onLoaded = null) {
+  if (!spots || !spots.length) return;
+  meshyQueue.push({
+    url,
+    onLoad: (gltf) => {
+      const root = gltf.scene;
+      root.updateMatrixWorld(true);
+      let meshNode = null;
+      root.traverse((n) => { if (!meshNode && n.isMesh) meshNode = n; });
+      if (!meshNode) return;
+
+      const geo = meshNode.geometry.clone();
+      geo.computeBoundingBox();
+      const bb = geo.boundingBox;
+      const h0 = Math.max(0.01, bb.max.y - bb.min.y);
+      const cx = (bb.min.x + bb.max.x) * 0.5;
+      const cz = (bb.min.z + bb.max.z) * 0.5;
+      geo.translate(-cx, -bb.min.y, -cz);
+      ensureClayAttributes(geo, 1.0, 0.0, true);
+
+      const oldMat = meshNode.material;
+      const map = oldMat?.map || null;
+      if (map) map.anisotropy = 2;
+      const clayMat = createClayMaterial({
+        instanced: true,
+        useVertexColor: false,
+        map,
+        color: map ? '#ffffff' : '#c89b6e',
+      });
+      if (oldMat) {
+        if (oldMat.normalMap) oldMat.normalMap.dispose();
+        if (oldMat.roughnessMap) oldMat.roughnessMap.dispose();
+        if (oldMat.metalnessMap) oldMat.metalnessMap.dispose();
+        oldMat.dispose();
+      }
+
+      const inst = new THREE.InstancedMesh(geo, clayMat, spots.length);
+      inst.frustumCulled = false;
+      const dummy = new THREE.Object3D();
+      spots.forEach((sp, i) => {
+        const s = (sp.h || 1.95) / h0;
+        dummy.position.set(sp.x, sp.y || 0, sp.z);
+        dummy.rotation.set(0, sp.ry || 0, 0);
+        dummy.scale.set(s, s, s * 0.55);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      parent.add(inst);
+      if (onLoaded) onLoaded(inst);
     },
   });
   pumpMeshyQueue();

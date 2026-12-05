@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <title>Chatterville</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script type="importmap">
     {
       "imports": {
@@ -99,6 +99,9 @@
     </div>
 
     <div class="controls-top">
+      <button id="photoBtn" class="icon-btn" type="button" aria-label="Carte postale" title="Prendre une photo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
       <button id="moodBtn" class="icon-btn" type="button" aria-label="Heure du jour" title="Heure du jour">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
@@ -116,13 +119,20 @@
     <div id="joyKnob" class="joy-knob"></div>
   </div>
 
-  <!-- Action contextuelle proche d'un habitant -->
+  <!-- Étiquette de vocabulaire passif en passant près d'un lieu/objet (comme la V1) -->
+  <div id="wordTag" class="word-tag hidden" aria-live="polite">
+    <strong id="wordTagTarget">a fountain</strong>
+    <span id="wordTagFr">une fontaine</span>
+  </div>
+
+  <!-- Action contextuelle proche d'un habitant ou d'un banc -->
   <div id="promptWrap" class="prompt-wrap hidden">
     <button id="talkBtn" class="talk-btn" type="button">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span id="talkLabel">Parler à Tom</span>
     </button>
     <button id="enterBakeryBtn" class="talk-btn alt hidden" type="button">Entrer chez Tom</button>
+    <button id="sitBtn" class="talk-btn alt hidden" type="button">S’asseoir</button>
   </div>
 
   <!-- Barre d'actions rapide en bas (extérieur) -->
@@ -174,6 +184,7 @@
       </button>
       <button id="dlgClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
     </div>
+    <img id="dlgPhoto" class="dlg-photo hidden" alt="Indice photo">
     <p id="dlgText" class="dlg-text"></p>
     <p id="dlgSub" class="dlg-sub"></p>
     <div id="dlgChoices" class="dlg-choices"></div>
@@ -262,8 +273,22 @@
     </div>
   </div>
 
+  <!-- Modale Carte Postale Photo -->
+  <div id="photoModal" class="modal hidden" role="dialog" aria-label="Carte postale">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Carte postale</strong>
+        <button id="photoClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <img id="photoPreview" class="postcard-img" alt="Carte postale Chatterville">
+      <div class="postcard-actions">
+        <a id="photoDownload" class="talk-btn" download="chatterville-postcard.jpg" href="#">Télécharger</a>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden" aria-live="polite"></div>
 
-  <script type="module" src="src/main.js?v=10"></script></script>
+  <script type="module" src="src/main.js?v=11"></script></script>
 </body>
 </html>

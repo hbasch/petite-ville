@@ -1,10 +1,10 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=10';
-import { buildTown } from './town.js?v=10';
-import { buildBakeryInterior } from './bakery.js?v=10';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=10';
-import { WORLDS } from './worlds.js?v=10';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=10';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=11';
+import { buildTown } from './town.js?v=11';
+import { buildBakeryInterior } from './bakery.js?v=11';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, addInstancedMeshyProp, setPlayerAccessory } from './characters.js?v=11';
+import { WORLDS } from './worlds.js?v=11';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=11';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -100,14 +100,19 @@ for (const n of npcs) {
 }
 upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
 
+// Portes sculptées Meshy instanciées sur les 6 façades (1 seul draw call pour les 6 portes !)
+addInstancedMeshyProp(town.group, '../assets/door.glb', town.doorSpots, onMeshyReady);
+
 // Cabine téléphonique rouge (uniquement à Édimbourg !) + vélo vintage + petit train au loin
 if (activeLang === 'en') {
   addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
   town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
+  town.wordSpots.push({ x: -9.8, z: 3.6, en: 'a phone box', pl: 'budka telefoniczna', fr: 'une cabine téléphonique', r: 2.4 });
 }
 
 addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.2, y: town.getGroundY(10.2, 2.2), z: 2.2, ry: -0.95, h: 1.15 }, (w) => { outdoorProps.push(w); onMeshyReady(); });
 town.colliders.push({ x: 10.2, z: 2.2, r: 0.65 });
+town.wordSpots.push({ x: 10.2, z: 2.2, en: 'a bicycle', pl: 'rower', fr: 'un vélo', r: 2.4 });
 
 let trainObj = null;
 addMeshyProp(scene, '../assets/train.glb', { x: -40, y: 0.05, z: -24.5, ry: Math.PI * 0.5, h: 2.4 }, (wrap) => {
@@ -312,6 +317,14 @@ const hudTopEl = document.getElementById('hudTop');
 const dockEl = document.getElementById('dock');
 const bakeryDockEl = document.getElementById('bakeryDock');
 const enterBakeryBtn = document.getElementById('enterBakeryBtn');
+const sitBtn = document.getElementById('sitBtn');
+const wordTagEl = document.getElementById('wordTag');
+const wordTagTarget = document.getElementById('wordTagTarget');
+const wordTagFr = document.getElementById('wordTagFr');
+const dlgPhotoEl = document.getElementById('dlgPhoto');
+const photoModal = document.getElementById('photoModal');
+const photoPreview = document.getElementById('photoPreview');
+const photoDownload = document.getElementById('photoDownload');
 const serveBox = document.getElementById('serveBox');
 const serveCustomer = document.getElementById('serveCustomer');
 const serveText = document.getElementById('serveText');
@@ -331,6 +344,9 @@ let inMenu = true;
 let dlgOpen = false;
 let serveOpen = false;
 let inBakery = false;
+let sittingBench = null;
+let nearBench = null;
+let lastWordKey = null;
 
 cityLabelEl.textContent = WORLD.city;
 document.getElementById('mapTitle').textContent = WORLD.mapTitle.replace(/^🗺️\s*/, '');
@@ -618,6 +634,12 @@ function showDialogNode(dlg, nodeId) {
   dlgRole.textContent = dlg.role;
   dlgText.textContent = node.target;
   dlgSub.textContent = node.fr;
+  if (node.photo) {
+    dlgPhotoEl.src = node.photo;
+    dlgPhotoEl.classList.remove('hidden');
+  } else {
+    dlgPhotoEl.classList.add('hidden');
+  }
   dlgReplay.style.display = dlg.voice ? 'inline-flex' : 'none';
   micBtn.style.display = (SpeechRec && dlg.voice) ? 'inline-flex' : 'none';
 
@@ -946,6 +968,52 @@ document.getElementById('waveBtn').addEventListener('click', () => {
   playSfx('clochette', 0.4);
 });
 
+// S'asseoir / se lever d'un banc (comme la V1)
+sitBtn.addEventListener('click', () => {
+  if (sittingBench) {
+    player.x = sittingBench.x + Math.sin(sittingBench.ry) * 1.15;
+    player.z = sittingBench.z + Math.cos(sittingBench.ry) * 1.15;
+    sittingBench = null;
+    playSfx('clic', 0.4);
+  } else if (nearBench) {
+    sittingBench = nearBench;
+    input.hasTarget = false;
+    tapRing.visible = false;
+    playSfx('clic', 0.4);
+    showToast('Tu t’assieds sur le banc pour admirer la place.');
+  }
+  lastPromptId = null;
+});
+
+// Carte postale photo (rend 1 image propre et l'encadre avec le tampon Chatterville)
+document.getElementById('photoBtn').addEventListener('click', () => {
+  renderer.render(scene, camera);
+  const src = renderer.domElement;
+  const out = document.createElement('canvas');
+  const w = Math.min(1200, src.width);
+  const h = Math.round(w * (src.height / Math.max(1, src.width)));
+  out.width = w;
+  out.height = h + 68;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#fbf5ea';
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(src, 14, 14, w - 28, h - 14);
+  ctx.fillStyle = '#2c221c';
+  ctx.font = '700 24px Georgia, serif';
+  ctx.fillText(`Chatterville · ${WORLD.city}`, 22, h + 44);
+  ctx.fillStyle = '#c8563c';
+  ctx.font = '700 15px sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText(`${WORLD.flag} ${WORLD.langName}`, w - 22, h + 43);
+  const dataUrl = out.toDataURL('image/jpeg', 0.92);
+  photoPreview.src = dataUrl;
+  photoDownload.href = dataUrl;
+  photoModal.classList.remove('hidden');
+  playSfx('clic', 0.45);
+});
+document.getElementById('photoClose').addEventListener('click', () => photoModal.classList.add('hidden'));
+photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.add('hidden'); });
+
 // Réglages (son, qualité, compteur FPS masqué par défaut sauf ?debug)
 let showPerf = /[?&]debug\b/.test(location.search);
 const perfBtn = document.getElementById('perfBtn');
@@ -1020,6 +1088,7 @@ function resolveCollisions(ent, radius) {
 function anyModalOpen() {
   return inMenu
     || !settingsModal.classList.contains('hidden')
+    || !photoModal.classList.contains('hidden')
     || !mapModal.classList.contains('hidden')
     || !wordsModal.classList.contains('hidden')
     || !shopModal.classList.contains('hidden');
@@ -1102,12 +1171,24 @@ function tick(now) {
   }
 
   if (Math.hypot(vx, vz) > 0.05) {
+    if (sittingBench) {
+      player.x = sittingBench.x + Math.sin(sittingBench.ry) * 1.15;
+      player.z = sittingBench.z + Math.cos(sittingBench.ry) * 1.15;
+      sittingBench = null;
+      lastPromptId = null;
+    }
     input.hasTarget = false;
     tapRing.visible = false;
     if (dlgOpen) closeDialog();
     const len = Math.hypot(vx, vz);
     if (len > 1) { vx /= len; vz /= len; }
   } else if (input.hasTarget && !dlgOpen && !uiBlocking) {
+    if (sittingBench) {
+      player.x = sittingBench.x + Math.sin(sittingBench.ry) * 1.15;
+      player.z = sittingBench.z + Math.cos(sittingBench.ry) * 1.15;
+      sittingBench = null;
+      lastPromptId = null;
+    }
     const dx = input.targetX - player.x;
     const dz = input.targetZ - player.z;
     const d = Math.hypot(dx, dz);
@@ -1148,8 +1229,14 @@ function tick(now) {
   }
 
   if (playerWaveTimer > 0) playerWaveTimer = Math.max(0, playerWaveTimer - dt);
-  const playerY = town.getGroundY(player.x, player.z);
-  animatePerson(player, dt, elapsed, (dlgOpen || uiBlocking) ? 0 : speed, wantYaw, playerWaveTimer > 0, false, playerY);
+  if (sittingBench) {
+    player.x = sittingBench.x;
+    player.z = sittingBench.z;
+    animatePerson(player, dt, elapsed, 0, sittingBench.ry, playerWaveTimer > 0, false, town.getGroundY(player.x, player.z) + 0.34);
+  } else {
+    const playerY = town.getGroundY(player.x, player.z);
+    animatePerson(player, dt, elapsed, (dlgOpen || uiBlocking) ? 0 : speed, wantYaw, playerWaveTimer > 0, false, playerY);
+  }
   town.setDynamicShadow(0, player.x, player.z, 1.05);
 
   if (tapRing.visible) {
@@ -1233,14 +1320,54 @@ function tick(now) {
   town.flushShadows();
   town.updateAtmosphere(elapsed);
 
-  // Bouton contextuel (masqué quand une modale ou un dialogue est ouvert)
+  // Détection d'un banc proche + étiquette de mot passif (comme la V1)
+  nearBench = null;
+  if (!sittingBench) {
+    for (let i = 0; i < town.benchSpots.length; i++) {
+      const bSpot = town.benchSpots[i];
+      if (Math.hypot(player.x - bSpot.x, player.z - bSpot.z) < 2.1) { nearBench = bSpot; break; }
+    }
+  }
+
+  let bestWord = null;
+  if (!dlgOpen && !uiBlocking) {
+    let bestWD = 99;
+    for (let i = 0; i < town.wordSpots.length; i++) {
+      const ws = town.wordSpots[i];
+      const d = Math.hypot(player.x - ws.x, player.z - ws.z);
+      if (d < ws.r && d < bestWD) { bestWD = d; bestWord = ws; }
+    }
+  }
+  const wKey = bestWord ? bestWord.en : null;
+  if (wKey !== lastWordKey) {
+    lastWordKey = wKey;
+    if (bestWord) {
+      wordTagTarget.textContent = activeLang === 'pl' ? bestWord.pl : bestWord.en;
+      wordTagFr.textContent = bestWord.fr;
+      wordTagEl.classList.remove('hidden');
+    } else {
+      wordTagEl.classList.add('hidden');
+    }
+  }
+
+  // Bouton contextuel (habitant OU banc, masqué si modale/dialogue ouvert)
   nearestNpc = bestNpc;
-  const nextId = (!dlgOpen && !uiBlocking && nearestNpc) ? nearestNpc.id : null;
+  const nextId = (!dlgOpen && !uiBlocking)
+    ? (sittingBench ? 'stand' : nearestNpc ? nearestNpc.id : nearBench ? 'sit' : null)
+    : null;
   if (nextId !== lastPromptId) {
     lastPromptId = nextId;
-    if (nextId) {
+    if (nextId === 'stand' || nextId === 'sit') {
+      talkBtn.classList.add('hidden');
+      enterBakeryBtn.classList.add('hidden');
+      sitBtn.textContent = nextId === 'stand' ? 'Se lever' : 'S’asseoir';
+      sitBtn.classList.remove('hidden');
+      promptWrap.classList.remove('hidden');
+    } else if (nextId) {
+      talkBtn.classList.remove('hidden');
       talkLabel.textContent = nearestNpc.isCat ? `Caresser ${nearestNpc.name}` : `Parler à ${nearestNpc.name}`;
       enterBakeryBtn.classList.toggle('hidden', nextId !== 'tom');
+      sitBtn.classList.add('hidden');
       promptWrap.classList.remove('hidden');
     } else {
       promptWrap.classList.add('hidden');

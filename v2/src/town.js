@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=10';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=11';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=10';
+} from './shaders.js?v=11';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -45,6 +45,9 @@ export function buildTown(scene, city = 'en') {
   const colliders = [];
   const shadowSpots = [];
   const glowPools = []; // { x, z, s } — halos dorés au sol la nuit
+  const doorSpots = []; // { x, y, z, ry, h } — portes Meshy instanciées (1 draw call)
+  const benchSpots = []; // { x, z, ry } — bancs où s'asseoir
+  const wordSpots = []; // { x, z, en, pl, fr } — étiquettes bilingues en passant
 
   // 7 slots dynamiques d'ombres de contact (joueur + 5 PNJ + 1 chat)
   for (let i = 0; i < 7; i++) {
@@ -152,6 +155,7 @@ export function buildTown(scene, city = 'en') {
   b.cyl(0.24, 0.32, 0.62, 8, { x: fx, y: 1.92, z: fz, color: '#d5cab9' });
   b.sphere(0.24, 1, { x: fx, y: 2.30, z: fz, color: '#ebe3d6' });
   colliders.push({ x: fx, z: fz, r: 2.45 });
+  wordSpots.push({ x: fx, z: fz, en: 'a fountain', pl: 'fontanna', fr: 'une fontaine', r: 3.9 });
 
   const waterGeo = new THREE.CircleGeometry(1.94, 24);
   waterGeo.rotateX(-Math.PI / 2);
@@ -249,13 +253,11 @@ export function buildTown(scene, city = 'en') {
       b.box(w + 0.08, 1.85, 0.12, { ...toW(0, 1.28, d * 0.5 + 0.02), color: cfg.shopFront });
     }
 
-    // Porte avant + clé de voûte + petite lanterne murale lumineuse + marche
+    // Porte avant + clé de voûte + petite lanterne murale lumineuse + marche + repère porte Meshy
     const fzLoc = d * 0.5 + 0.04;
-    b.box(1.22, 1.98, 0.18, { ...toW(0, 1.15, fzLoc), color: trim });
+    const doorW = toW(0, 0.20, d * 0.5 + 0.08);
+    doorSpots.push({ x: doorW.x, y: 0.20, z: doorW.z, ry, h: 1.96 });
     b.box(1.36, 0.18, 0.24, { ...toW(0, 2.18, fzLoc + 0.04), color: trim, groundAo: false });
-    b.box(0.94, 1.76, 0.18, { ...toW(0, 1.10, fzLoc + 0.03), color: door });
-    b.box(0.46, 0.46, 0.20, { ...toW(0, 1.56, fzLoc + 0.04), color: '#99c4d6', emissive: 0.78, groundAo: false });
-    b.sphere(0.07, 1, { ...toW(0.30, 1.04, fzLoc + 0.15), color: '#f2c15a', groundAo: false });
     b.box(1.48, 0.18, 0.56, { ...toW(0, 0.09, fzLoc + 0.24), color: '#cfc3b0' });
     // Petite applique lanterne dorée à droite de la porte
     b.box(0.10, 0.10, 0.22, { ...toW(0.76, 1.88, fzLoc + 0.10), color: '#3b424d', groundAo: false });
@@ -381,6 +383,7 @@ export function buildTown(scene, city = 'en') {
       b.cyl(0.28, 0.30, 1.18, 10, { ...pbW, color: pbCol });
       b.sphere(0.29, 1, { ...toW(-1.85, 1.18, fzLoc + 0.95), color: pbCol, groundAo: false });
       colliders.push({ x: pbW.x, z: pbW.z, r: 0.42 });
+      wordSpots.push({ x: pbW.x, z: pbW.z, en: 'a postbox', pl: 'skrzynka pocztowa', fr: 'une boîte aux lettres', r: 2.3 });
     }
 
     colliders.push({ x, z, r: Math.max(w, d) * 0.56 });
@@ -440,6 +443,7 @@ export function buildTown(scene, city = 'en') {
       b.sphere(0.13, 1, { x: kx, y: 0.40, z: kz, color: '#9e7850', groundAo: false });
       b.cone(0.15, 0.28, 6, { x: kx, y: 0.62, z: kz, color: '#7a593a', groundAo: false });
     }
+    wordSpots.push({ x: 0.0, z: 1.1, en: 'a gnome', pl: 'krasnal', fr: 'un lutin de Wrocław', r: 2.1 });
 
     // Valise rouge retrouvée posée près de Maja à la Kawiarnia !
     b.box(0.56, 0.42, 0.24, { x: 8.65, y: 0.28, z: 0.55, ry: -0.4, color: '#d9453a', groundAo: false });
@@ -509,7 +513,14 @@ export function buildTown(scene, city = 'en') {
     b.box(0.12, 0.46, 0.48, { ...toW(0.72, 0.23, 0), color: '#474f59' });
     colliders.push({ x: bx, z: bz, r: 0.95 });
     shadowSpots.push({ x: bx, z: bz, sx: 2.1, sz: 1.0 });
+    benchSpots.push({ x: bx, z: bz, ry: bry });
+    wordSpots.push({ x: bx, z: bz, en: 'a bench', pl: 'ławka', fr: 'un banc', r: 2.2 });
   }
+  // Étiquettes de lieux devant les boutiques
+  wordSpots.push({ x: -7.0, z: -7.5, en: 'the bakery', pl: 'piekarnia', fr: 'la boulangerie', r: 3.1 });
+  wordSpots.push({ x:  7.0, z: -7.4, en: 'the florist', pl: 'kwiaciarnia', fr: 'la fleuriste', r: 3.1 });
+  wordSpots.push({ x: 10.2, z: -1.4, en: 'the café', pl: 'kawiarnia', fr: 'le café', r: 3.0 });
+  wordSpots.push({ x:  0.0, z: -9.5, en: 'the town hall', pl: 'ratusz', fr: 'la mairie', r: 3.4 });
 
   const lamps = [
     [-6.6, -4.6], [6.6, -4.6],
@@ -703,7 +714,36 @@ export function buildTown(scene, city = 'en') {
   drops.frustumCulled = false;
   group.add(drops);
 
+  // 6 petits pigeons pâte à modeler qui picorent sur la place (1 draw call !)
+  const pigB = createStaticBuilder();
+  pigB.sphere(0.12, 1, { y: 0.14, sx: 0.85, sy: 0.85, sz: 1.25, color: '#8f9aa6', groundAo: false });
+  pigB.sphere(0.075, 1, { y: 0.24, z: 0.11, color: '#7a8796', groundAo: false });
+  pigB.cone(0.03, 0.08, 4, { y: 0.23, z: 0.19, rx: Math.PI / 2, color: '#e8a848', groundAo: false });
+  const pigGeo = pigB.build();
+  const pigMat = createClayMaterial({ instanced: true, useVertexColor: true, color: '#ffffff' });
+  const pigeonData = [
+    { x: -1.8, z: 3.1, a: 0.4 }, { x: -1.2, z: 3.5, a: 2.2 },
+    { x:  2.2, z: 2.6, a: 1.1 }, { x:  2.7, z: 2.1, a: 4.1 },
+    { x: -3.6, z: -4.2, a: 0.8 }, { x: 3.4, z: -4.4, a: 3.5 },
+  ];
+  const pigeons = new THREE.InstancedMesh(pigGeo, pigMat, pigeonData.length);
+  pigeons.frustumCulled = false;
+  group.add(pigeons);
+
   function updateAtmosphere(time) {
+    // Pigeons qui picorent doucement sur les pavés
+    for (let i = 0; i < pigeonData.length; i++) {
+      const pg = pigeonData[i];
+      const peck = Math.max(0, Math.sin(time * 3.8 + i * 2.1) - 0.55) * 1.4;
+      const hop = Math.max(0, Math.sin(time * 1.3 + i * 3.0) - 0.88) * 0.6;
+      const gy = getGroundY(pg.x, pg.z);
+      dummy.position.set(pg.x + Math.sin(time * 0.35 + i) * 0.22, gy + hop, pg.z + Math.cos(time * 0.3 + i) * 0.22);
+      dummy.rotation.set(peck * 0.55, pg.a + Math.sin(time * 0.4 + i) * 0.8, 0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      pigeons.setMatrixAt(i, dummy.matrix);
+    }
+    pigeons.instanceMatrix.needsUpdate = true;
     // Oiseaux qui planent lentement au-dessus du village
     for (let i = 0; i < birdCount; i++) {
       const a = time * (0.22 + i * 0.025) + i * 1.25;
@@ -912,6 +952,9 @@ export function buildTown(scene, city = 'en') {
   return {
     group,
     colliders,
+    doorSpots,
+    benchSpots,
+    wordSpots,
     skyMesh,
     getGroundY,
     setCollectedCoins,
