@@ -1,7 +1,7 @@
 ﻿import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js';
-import { createClayMaterial } from './shaders.js?v=3';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=4';
+import { createClayMaterial } from './shaders.js?v=4';
 
 /**
  * Personnages stylisés façon pâte à modeler (Animal Crossing / miniature) :
@@ -131,11 +131,11 @@ export function createPerson(cfg) {
 /**
  * Met à jour l'animation d'un personnage (procédural OU modèle Meshy avec animation GPU des bras/jambes).
  */
-export function animatePerson(p, dt, time, speed, targetYaw, waving = false, talking = false) {
+export function animatePerson(p, dt, time, speed, targetYaw, waving = false, talking = false, groundY = 0) {
   let dy = targetYaw - p.yaw;
   dy = Math.atan2(Math.sin(dy), Math.cos(dy));
   p.yaw += dy * (1 - Math.exp(-dt * 11));
-  p.root.position.set(p.x, 0, p.z);
+  p.root.position.set(p.x, groundY, p.z);
   p.root.rotation.y = p.yaw;
 
   // Animation GPU des bras/jambes + rebond léger pour les modèles Meshy (1 draw call, 0 CPU skinning)
@@ -153,9 +153,9 @@ export function animatePerson(p, dt, time, speed, targetYaw, waving = false, tal
       }
     }
 
-    const walkHop = Math.abs(Math.sin(p.phase)) * 0.065 * w;
+    const walkHop = (0.025 + Math.abs(Math.sin(p.phase)) * 0.06) * w;
     const walkSway = Math.sin(p.phase) * 0.045 * w;
-    const walkLean = 0.055 * w;
+    const walkLean = 0.045 * w;
     const breath = Math.sin(time * 2.4 + p.x) * 0.014 * (1 - w);
 
     p.meshyRoot.position.y = walkHop;
@@ -415,16 +415,16 @@ export function setPlayerAccessory(player, slot, itemId) {
 }
 
 /**
- * Ajoute un décor Meshy optimisé (cabine téléphonique, vélo) sur la place (1 draw call chacun).
+ * Ajoute un décor Meshy optimisé (cabine téléphonique, vélo, train) sur la place (1 draw call chacun).
  */
-export function addMeshyProp(scene, url, { x = 0, z = 0, ry = 0, h = 2.0 }, onLoaded = null) {
+export function addMeshyProp(scene, url, { x = 0, y = 0, z = 0, ry = 0, h = 2.0 }, onLoaded = null) {
   meshyQueue.push({
     url,
     onLoad: (gltf) => {
       const model = gltf.scene;
       convertMeshyToClay(model, h);
       const wrap = new THREE.Group();
-      wrap.position.set(x, 0.05, z);
+      wrap.position.set(x, y, z);
       wrap.rotation.y = ry;
       wrap.add(model);
       scene.add(wrap);
@@ -459,7 +459,7 @@ export function createCat(x, z) {
   return {
     id: 'marmalade',
     name: 'Marmalade',
-    role: 'Le chat du quartier',
+    role: 'Le chat tigré d’Arthur',
     line: 'Mrrrrow… ♪',
     sub: '(Il ronronne doucement au soleil sur les pavés.)',
     root,
@@ -469,7 +469,7 @@ export function createCat(x, z) {
     yaw: 0,
     homeX: x,
     homeZ: z,
-    angle: 0,
+    angle: 0.65,
     isCat: true,
   };
 }
@@ -532,7 +532,7 @@ export function buildCast(scene) {
       line: 'I’m practising a few new words over a warm tea.',
       sub: '« Je révise quelques mots nouveaux autour d’un thé chaud. »',
       person: createPerson({
-        x: 9.2, z: -0.4, yaw: -1.1,
+        x: 7.8, z: 0.2, yaw: -1.15,
         skin: '#c48d68', shirt: '#8f659c', pants: '#3e4756', hair: '#241c1a',
         scarf: '#f2c572',
       }),
@@ -544,7 +544,7 @@ export function buildCast(scene) {
       line: 'Hello! Fresh apples, two for a pound!',
       sub: '« Bonjour ! Pommes fraîches, deux pour une livre ! »',
       person: createPerson({
-        x: -9.0, z: -0.4, yaw: 1.15,
+        x: -8.6, z: -1.1, yaw: 1.15,
         skin: '#8d5b3c', shirt: '#4d7c8a', pants: '#3c4654', hair: '#231c18',
       }),
     },
@@ -555,7 +555,7 @@ export function buildCast(scene) {
     scene.add(n.person.root);
   }
 
-  const cat = createCat(2.8, 0.8);
+  const cat = createCat(3.1 * Math.cos(0.65), -1.2 + 3.1 * Math.sin(0.65));
   scene.add(cat.root);
 
   return { player, npcs, cat };

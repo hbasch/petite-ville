@@ -277,28 +277,28 @@ export function createClayMaterial({
         albedo *= 1.0 + dapple * 0.045;
       }
 
-      // Éclairage hémisphérique doux (ciel / rebond chaud du sol)
+      // Éclairage hémisphérique doux (ciel / rebond chaud du sol, reste lisible le soir)
       float hemi = N.y * 0.5 + 0.5;
-      vec3 ambient = mix(uGroundColor, uSkyColor, hemi) * mix(0.64, 0.72, uNight);
+      vec3 ambient = mix(uGroundColor, uSkyColor, hemi) * mix(0.64, 0.86, uNight);
 
       // Soleil enveloppant (half-Lambert adouci : effet argile chaude)
       float ndl = dot(N, uSunDir);
       float wrap = clamp((ndl + 0.48) / 1.48, 0.0, 1.0);
       float sunSoft = wrap * wrap * (3.0 - 2.0 * wrap);
-      vec3 direct = uSunColor * sunSoft * mix(0.74, 0.34, uNight);
+      vec3 direct = uSunColor * sunSoft * mix(0.74, 0.42, uNight);
 
       // Reflet satiné très doux façon pâte polymère / miniature
       vec3 H = normalize(uSunDir + V);
-      float spec = pow(max(dot(N, H), 0.0), 18.0) * mix(0.11, 0.05, uNight);
+      float spec = pow(max(dot(N, H), 0.0), 18.0) * mix(0.11, 0.06, uNight);
 
       // Lueur de contour (silhouette miniature tactile)
       float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.8);
-      vec3 rimLight = uRimColor * rim * mix(0.22, 0.18, uNight);
+      vec3 rimLight = uRimColor * rim * mix(0.22, 0.22, uNight);
 
       vec3 lit = albedo * (ambient + direct) * vAo + (uSunColor * spec + rimLight) * vAo;
 
-      // Fenêtres, guirlandes et lanternes qui s'allument doucement au crépuscule / soir
-      float glow = vEmissive * mix(0.16, 1.32, uNight);
+      // Fenêtres, guirlandes et lanternes : s'allument déjà chaleureusement dès l'heure dorée
+      float glow = vEmissive * mix(0.18, 1.36, smoothstep(0.05, 0.82, uNight));
       lit = mix(lit, uEmissiveCol * 1.18, clamp(glow, 0.0, 0.94));
 
       // Brouillard atmosphérique pastel (0 passe de post-traitement)
@@ -490,6 +490,36 @@ export function createBlobShadowMaterial() {
         vec4 s = texture2D(uMap, vUv);
         s.a *= mix(1.0, 0.55, uNight);
         gl_FragColor = s;
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+  });
+}
+
+/**
+ * Anneau au sol pour le tap-to-walk, courbé comme le monde (ne flotte jamais au loin).
+ */
+export function createTapRingMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uBendOrigin: SHARED_UNIFORMS.uBendOrigin,
+      uBendK: SHARED_UNIFORMS.uBendK,
+    },
+    vertexShader: /* glsl */ `
+      uniform vec2 uBendOrigin;
+      uniform float uBendK;
+      void main() {
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        float dz = worldPos.z - uBendOrigin.y;
+        float dx = (worldPos.x - uBendOrigin.x) * 0.25;
+        worldPos.y -= uBendK * (dz * dz + dx * dx);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      void main() {
+        gl_FragColor = vec4(1.0, 0.97, 0.92, 0.88);
       }
     `,
     transparent: true,

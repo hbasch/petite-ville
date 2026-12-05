@@ -1,12 +1,12 @@
-import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js';
+﻿import * as THREE from 'three';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=4';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js';
+} from './shaders.js?v=4';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -23,6 +23,20 @@ import {
  *
  * Total décor complet : ~10 draw calls !
  */
+/**
+ * Hauteur exacte du sol en (x, z) pour que pieds, chat, ombres, halos et décors
+ * soient toujours parfaitement posés (ni enfoncés dans la place, ni flottants sur l'herbe).
+ */
+export function getGroundY(x, z) {
+  const df = Math.hypot(x, z + 1.2);
+  if (df < 4.05) return 0.09;
+  const dp = Math.hypot(x, z + 1.5);
+  if (dp < 12.35) return 0.072;
+  if (dp < 12.95) return 0.05;
+  if (Math.abs(x) < 2.25 && z > 7.4 && z < 21.6) return 0.06;
+  return 0.0;
+}
+
 export function buildTown(scene) {
   const b = createStaticBuilder();
   const colliders = [];
@@ -37,7 +51,7 @@ export function buildTown(scene) {
   // ---------------------------------------------------------------------------
   // 0. CIEL DÉGRADÉ + NUAGES DOUX (2 draw calls)
   // ---------------------------------------------------------------------------
-  const skyGeo = new THREE.IcosahedronGeometry(76, 2);
+  const skyGeo = new THREE.IcosahedronGeometry(125, 2);
   const skyMesh = new THREE.Mesh(skyGeo, createSkyMaterial());
   skyMesh.frustumCulled = false;
   scene.add(skyMesh);
@@ -132,10 +146,10 @@ export function buildTown(scene) {
   b.sphere(0.24, 1, { x: fx, y: 2.30, z: fz, color: '#ebe3d6' });
   colliders.push({ x: fx, z: fz, r: 2.45 });
 
-  const waterGeo = new THREE.CircleGeometry(1.96, 24);
+  const waterGeo = new THREE.CircleGeometry(1.94, 24);
   waterGeo.rotateX(-Math.PI / 2);
   const waterMesh = new THREE.Mesh(waterGeo, createWaterMaterial());
-  waterMesh.position.set(fx, 0.57, fz);
+  waterMesh.position.set(fx, 0.68, fz);
   scene.add(waterMesh);
 
   // ---------------------------------------------------------------------------
@@ -260,35 +274,41 @@ export function buildTown(scene) {
       b.box(0.22, 0.05, 0.06, { ...toW(0.09, cy + 0.55, 0.83), color: '#3a2d24', groundAo: false });
     }
 
-    // Étal de fleurs devant chez Rosa
+    // Étal de fleurs devant chez Rosa + collision
     if (flowerStall) {
-      b.box(2.0, 0.62, 0.65, { ...toW(1.2, 0.34, fzLoc + 0.85), color: '#b88256' });
+      const fsW = toW(1.2, 0.34, fzLoc + 0.85);
+      b.box(2.0, 0.62, 0.65, { ...fsW, color: '#b88256' });
       const flCols = ['#f07178', '#f7c552', '#c88ce6', '#ff9466'];
       for (let i = 0; i < 4; i++) {
         const lx = 0.45 + i * 0.48;
         b.cyl(0.18, 0.14, 0.24, 8, { ...toW(lx, 0.74, fzLoc + 0.85), color: '#c96f4d' });
         b.sphere(0.22, 1, { ...toW(lx, 0.96, fzLoc + 0.85), color: flCols[i], groundAo: false });
       }
+      colliders.push({ x: fsW.x, z: fsW.z, r: 0.95 });
     }
 
-    // Petites tables de bistrot devant le café + tasses de thé/café
+    // Petites tables de bistrot devant le café + tasses + collisions
     if (bistro) {
       for (const tx of [-1.25, 1.25]) {
-        b.cyl(0.08, 0.12, 0.72, 8, { ...toW(tx, 0.36, fzLoc + 1.35), color: '#455166' });
+        const tbW = toW(tx, 0.36, fzLoc + 1.35);
+        b.cyl(0.08, 0.12, 0.72, 8, { ...tbW, color: '#455166' });
         b.cyl(0.55, 0.55, 0.08, 12, { ...toW(tx, 0.74, fzLoc + 1.35), color: '#fff4e3' });
         b.cyl(0.08, 0.06, 0.11, 8, { ...toW(tx + 0.16, 0.83, fzLoc + 1.30), color: '#e46b52', groundAo: false });
         b.cyl(0.08, 0.06, 0.11, 8, { ...toW(tx - 0.18, 0.83, fzLoc + 1.42), color: '#2a9d8f', groundAo: false });
         b.cyl(0.22, 0.22, 0.44, 8, { ...toW(tx - 0.72, 0.22, fzLoc + 1.35), color: '#c48352' });
         b.cyl(0.22, 0.22, 0.44, 8, { ...toW(tx + 0.72, 0.22, fzLoc + 1.35), color: '#c48352' });
+        colliders.push({ x: tbW.x, z: tbW.z, r: 0.92 });
       }
     }
 
-    // Petit panier de pains & baguettes dorées devant la boulangerie
+    // Petit panier de pains & baguettes dorées devant la boulangerie + collision
     if (cfg.bakeryStand) {
-      b.box(1.15, 0.58, 0.54, { ...toW(-1.45, 0.32, fzLoc + 0.72), color: '#b57b4c' });
+      const bsW = toW(-1.45, 0.32, fzLoc + 0.72);
+      b.box(1.15, 0.58, 0.54, { ...bsW, color: '#b57b4c' });
       b.cyl(0.11, 0.11, 0.55, 8, { ...toW(-1.68, 0.72, fzLoc + 0.72), rx: 0.35, rz: 0.25, color: '#e3a64b', groundAo: false });
       b.cyl(0.11, 0.11, 0.55, 8, { ...toW(-1.45, 0.74, fzLoc + 0.70), rx: 0.28, rz: -0.15, color: '#d9983d', groundAo: false });
       b.sphere(0.18, 1, { ...toW(-1.14, 0.68, fzLoc + 0.72), sx: 1.2, sy: 0.75, sz: 1.0, color: '#e8ad52', groundAo: false });
+      colliders.push({ x: bsW.x, z: bsW.z, r: 0.72 });
     }
 
     // Petits pots de lavande / buis encadrant la porte
@@ -297,10 +317,12 @@ export function buildTown(scene) {
     b.cyl(0.19, 0.14, 0.28, 8, { ...toW(0.85, 0.16, fzLoc + 0.34), color: '#c86f4c' });
     b.sphere(0.24, 1, { ...toW(0.85, 0.44, fzLoc + 0.34), color: '#78b566', groundAo: false });
 
-    // Boîte aux lettres rouge
+    // Boîte aux lettres rouge + collision
     if (postbox) {
-      b.cyl(0.28, 0.30, 1.18, 10, { ...toW(-1.85, 0.59, fzLoc + 0.95), color: '#d9453a' });
+      const pbW = toW(-1.85, 0.59, fzLoc + 0.95);
+      b.cyl(0.28, 0.30, 1.18, 10, { ...pbW, color: '#d9453a' });
       b.sphere(0.29, 1, { ...toW(-1.85, 1.18, fzLoc + 0.95), color: '#d9453a', groundAo: false });
+      colliders.push({ x: pbW.x, z: pbW.z, r: 0.42 });
     }
 
     colliders.push({ x, z, r: Math.max(w, d) * 0.56 });
@@ -345,11 +367,11 @@ export function buildTown(scene) {
   }); // Café Le Petit Matin
 
   addHouse({
-    x: 10.6, z: 5.8, ry: -1.18,
+    x: 12.2, z: 7.4, ry: -1.18,
     w: 4.4, h: 3.1, d: 3.4,
     wall: '#c7d9e8', roof: '#c9624c', door: '#c94a3f', shutter: '#587894',
     postbox: true,
-  }); // Poste & Librairie
+  }); // Poste & Librairie (légèrement reculée pour dégager la vue sur Maya et le vélo)
 
   // ---------------------------------------------------------------------------
   // 4. MOBILIER URBAIN, LAMPADAIRES & GUIRLANDES LUMINEUSES (0 draw call en plus !)
@@ -386,7 +408,7 @@ export function buildTown(scene) {
     glowPools.push({ x: lx, z: lz, s: 4.8 });
   }
 
-  // Guirlandes guinguette + fanions colorés (0 draw call en plus !)
+  // Guirlandes guinguette + fil sombre + fanions colorés (0 draw call en plus !)
   const stringPairs = [
     [lamps[0], lamps[2]],
     [lamps[1], lamps[3]],
@@ -395,20 +417,33 @@ export function buildTown(scene) {
   const flagCols = ['#e46b52', '#f4c553', '#56b39d', '#73a9e0', '#f08ea2'];
   let flagIdx = 0;
   for (const [a, c] of stringPairs) {
-    const bulbs = 7;
+    const segs = 7;
     const ang = Math.atan2(c[0] - a[0], c[1] - a[1]);
-    for (let i = 1; i < bulbs; i++) {
-      const t = i / bulbs;
+    let prevX = a[0], prevY = 3.12, prevZ = a[1];
+    for (let i = 1; i <= segs; i++) {
+      const t = i / segs;
       const gx = a[0] + (c[0] - a[0]) * t;
       const gz = a[1] + (c[1] - a[1]) * t;
-      const sag = Math.sin(t * Math.PI) * 0.55;
-      b.sphere(0.085, 1, { x: gx, y: 3.05 - sag, z: gz, color: '#ffe8a8', emissive: 1.0, groundAo: false });
-      b.cone(0.16, 0.28, 4, {
-        x: gx, y: 2.86 - sag, z: gz,
-        rx: Math.PI, ry: ang,
-        color: flagCols[flagIdx++ % flagCols.length],
-        groundAo: false,
+      const gy = 3.12 - Math.sin(t * Math.PI) * 0.55;
+      // Fil sombre reliant les ampoules et fanions
+      const dx = gx - prevX, dy = gy - prevY, dz = gz - prevZ;
+      const segLen = Math.hypot(dx, dy, dz);
+      const pitch = Math.atan2(dy, Math.hypot(dx, dz));
+      b.box(0.032, 0.032, segLen, {
+        x: (prevX + gx) * 0.5, y: (prevY + gy) * 0.5, z: (prevZ + gz) * 0.5,
+        rx: -pitch, ry: ang,
+        color: '#3b424d', groundAo: false,
       });
+      prevX = gx; prevY = gy; prevZ = gz;
+      if (i < segs) {
+        b.sphere(0.085, 1, { x: gx, y: gy - 0.05, z: gz, color: '#ffe8a8', emissive: 1.0, groundAo: false });
+        b.cone(0.16, 0.28, 4, {
+          x: gx, y: gy - 0.24, z: gz,
+          rx: Math.PI, ry: ang,
+          color: flagCols[flagIdx++ % flagCols.length],
+          groundAo: false,
+        });
+      }
     }
   }
 
@@ -489,8 +524,10 @@ export function buildTown(scene) {
   for (let i = 0; i < flowerCount; i++) {
     const a = (i / flowerCount) * Math.PI * 2 + 0.17;
     const rad = 13.4 + ((i * 37) % 10) * 0.7;
-    const fx2 = Math.cos(a) * rad;
+    let fx2 = Math.cos(a) * rad;
     const fz2 = -1.5 + Math.sin(a) * rad;
+    // Écarte les buissons de l'allée sud
+    if (Math.abs(fx2) < 3.0 && fz2 > 7.2) fx2 = fx2 >= 0 ? 3.4 : -3.4;
     const s = 0.72 + ((i * 13) % 7) * 0.12;
     dummy.position.set(fx2, 0, fz2);
     dummy.rotation.set(0, a, 0);
@@ -582,7 +619,7 @@ export function buildTown(scene) {
   shadows.frustumCulled = false;
 
   shadowSpots.forEach((s, i) => {
-    dummy.position.set(s.x, 0.075, s.z);
+    dummy.position.set(s.x, getGroundY(s.x, s.z) + 0.012, s.z);
     dummy.rotation.set(0, 0, 0);
     dummy.scale.set(s.sx, 1, s.sz);
     dummy.updateMatrix();
@@ -596,7 +633,7 @@ export function buildTown(scene) {
   const glows = new THREE.InstancedMesh(blobGeo, glowMat, glowPools.length);
   glows.frustumCulled = false;
   glowPools.forEach((g, i) => {
-    dummy.position.set(g.x, 0.085, g.z);
+    dummy.position.set(g.x, getGroundY(g.x, g.z) + 0.018, g.z);
     dummy.rotation.set(0, 0, 0);
     dummy.scale.set(g.s, 1, g.s);
     dummy.updateMatrix();
@@ -606,7 +643,7 @@ export function buildTown(scene) {
   scene.add(glows);
 
   function setDynamicShadow(slot, x, z, scale = 1.0) {
-    dummy.position.set(x, 0.08, z);
+    dummy.position.set(x, getGroundY(x, z) + 0.012, z);
     dummy.rotation.set(0, 0, 0);
     dummy.scale.set(scale, 1, scale);
     dummy.updateMatrix();
@@ -637,7 +674,16 @@ export function buildTown(scene) {
   coinMesh.frustumCulled = false;
   scene.add(coinMesh);
 
+  let coinsDone = false;
+  function setCollectedCoins(indices) {
+    for (const idx of indices) {
+      if (coinSpots[idx]) coinSpots[idx].got = true;
+    }
+  }
+
   function updateCoins(time, px, pz, onCollect) {
+    if (coinsDone) return;
+    let remaining = 0;
     for (let i = 0; i < coinSpots.length; i++) {
       const c = coinSpots[i];
       if (!c.got) {
@@ -645,14 +691,16 @@ export function buildTown(scene) {
         const dz = pz - c.z;
         if (dx * dx + dz * dz < 0.85 * 0.85) {
           c.got = true;
-          if (onCollect) onCollect();
+          if (onCollect) onCollect(i);
         }
       }
       if (c.got) {
         dummy.position.set(0, -10, 0);
         dummy.scale.setScalar(0.001);
       } else {
-        dummy.position.set(c.x, 0.45 + Math.sin(time * 3.4 + i) * 0.10, c.z);
+        remaining++;
+        const gy = getGroundY(c.x, c.z);
+        dummy.position.set(c.x, gy + 0.42 + Math.sin(time * 3.4 + i) * 0.10, c.z);
         dummy.rotation.set(0, time * 2.2 + i, 0);
         dummy.scale.setScalar(1);
       }
@@ -660,6 +708,7 @@ export function buildTown(scene) {
       coinMesh.setMatrixAt(i, dummy.matrix);
     }
     coinMesh.instanceMatrix.needsUpdate = true;
+    if (remaining === 0) coinsDone = true;
   }
 
   // Petits repères flottants au-dessus des habitants pas encore rencontrés (1 draw call)
@@ -669,14 +718,19 @@ export function buildTown(scene) {
   markerMesh.frustumCulled = false;
   scene.add(markerMesh);
 
+  let markersDone = false;
   function updateMarkers(time, npcs, metSet) {
+    if (markersDone) return;
+    let active = 0;
     for (let i = 0; i < Math.min(npcs.length, 5); i++) {
       const n = npcs[i];
       if (metSet.has(n.id)) {
         dummy.position.set(0, -10, 0);
         dummy.scale.setScalar(0.001);
       } else {
-        dummy.position.set(n.person.x, 2.05 + Math.sin(time * 3.8 + i) * 0.12, n.person.z);
+        active++;
+        const gy = getGroundY(n.person.x, n.person.z);
+        dummy.position.set(n.person.x, gy + 2.05 + Math.sin(time * 3.8 + i) * 0.12, n.person.z);
         dummy.rotation.set(0, time * 1.8 + i, 0);
         dummy.scale.setScalar(1);
       }
@@ -684,10 +738,14 @@ export function buildTown(scene) {
       markerMesh.setMatrixAt(i, dummy.matrix);
     }
     markerMesh.instanceMatrix.needsUpdate = true;
+    if (active === 0) markersDone = true;
   }
 
   return {
     colliders,
+    skyMesh,
+    getGroundY,
+    setCollectedCoins,
     updateAtmosphere,
     updateCoins,
     updateMarkers,

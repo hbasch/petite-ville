@@ -1,9 +1,9 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS } from './shaders.js?v=3';
-import { buildTown } from './town.js?v=3';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=3';
-import { DIALOGUES } from './dialogues.js?v=3';
-import { playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=3';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=4';
+import { buildTown } from './town.js?v=4';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=4';
+import { DIALOGUES } from './dialogues.js?v=4';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=4';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -24,7 +24,7 @@ const scene = new THREE.Scene();
 const bgColor = new THREE.Color(MOODS[0].bg);
 scene.background = bgColor;
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 95);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 165);
 camera.position.set(0, 10.5, 19.5);
 
 const QUAL_MODES = ['AUTO', 'ECO', 'MAX'];
@@ -47,7 +47,20 @@ window.addEventListener('resize', () => applyResolution(currentDpr), { passive: 
 const town = buildTown(scene);
 const { player, npcs, cat } = buildCast(scene);
 
-const onMeshyReady = () => renderer.compile(scene, camera);
+// Précharge l'index des voix dès le démarrage (lecture synchrone OK sur iPhone Safari)
+preloadVoices();
+
+// Positionne une seule fois les ombres statiques des 5 PNJ (seuls joueur et chat bougent)
+for (let i = 0; i < npcs.length; i++) {
+  town.setDynamicShadow(1 + i, npcs[i].person.x, npcs[i].person.z, 1.0);
+}
+
+// Compile une seule fois après le chargement des modèles Meshy (évite 10 micro-saccades au démarrage)
+let compileTimer = null;
+const onMeshyReady = () => {
+  clearTimeout(compileTimer);
+  compileTimer = setTimeout(() => renderer.compile(scene, camera), 180);
+};
 upgradeToMeshy(player, '../assets/player.glb', 1.56, onMeshyReady, { x: 0.15, y: 0.56, ay: 0.46, s: 0.65, f: 0.04 });
 
 const npcMeshyMap = {
@@ -64,23 +77,22 @@ for (const n of npcs) {
 upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
 
 // Cabine téléphonique rouge + vélo vintage + petit train au loin sur la colline
-addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, z: 3.6, ry: 0.55, h: 2.35 }, onMeshyReady);
+addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, y: town.getGroundY(-9.8, 3.6), z: 3.6, ry: 0.55, h: 2.35 }, onMeshyReady);
 town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
 
-addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.6, z: 1.5, ry: -0.95, h: 1.15 }, onMeshyReady);
-town.colliders.push({ x: 10.6, z: 1.5, r: 0.65 });
+addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.2, y: town.getGroundY(10.2, 2.2), z: 2.2, ry: -0.95, h: 1.15 }, onMeshyReady);
+town.colliders.push({ x: 10.2, z: 2.2, r: 0.65 });
 
 let trainObj = null;
-addMeshyProp(scene, '../assets/train.glb', { x: -40, z: -20.5, ry: Math.PI * 0.5, h: 2.4 }, (wrap) => {
+addMeshyProp(scene, '../assets/train.glb', { x: -40, y: 0.05, z: -24.5, ry: Math.PI * 0.5, h: 2.4 }, (wrap) => {
   trainObj = wrap;
   onMeshyReady();
 });
 
-// Anneau animé au sol pour le tap-to-walk
+// Anneau animé au sol pour le tap-to-walk (suit la courbure Animal Crossing)
 const ringGeo = new THREE.RingGeometry(0.28, 0.42, 24);
 ringGeo.rotateX(-Math.PI / 2);
-const ringMat = new THREE.MeshBasicMaterial({ color: '#fff8ec', transparent: true, opacity: 0.85, depthWrite: false });
-const tapRing = new THREE.Mesh(ringGeo, ringMat);
+const tapRing = new THREE.Mesh(ringGeo, createTapRingMaterial());
 tapRing.position.y = 0.09;
 tapRing.visible = false;
 scene.add(tapRing);
@@ -91,6 +103,7 @@ renderer.compile(scene, camera);
 // 3. AMBIANCES (Matin / Doré / Soir)
 // -----------------------------------------------------------------------------
 let moodIdx = 0;
+let moodTransition = 0;
 const targetMood = {
   bg: new THREE.Color(MOODS[0].bg),
   sunDir: new THREE.Vector3(...MOODS[0].sunDir).normalize(),
@@ -106,6 +119,7 @@ const targetMood = {
 
 function selectMood(idx) {
   moodIdx = idx % MOODS.length;
+  moodTransition = 1.4;
   const m = MOODS[moodIdx];
   targetMood.bg.set(m.bg);
   targetMood.sunDir.set(...m.sunDir).normalize();
@@ -150,7 +164,8 @@ function walkTo(tx, tz) {
   input.hasTarget = true;
   input.targetX = tx;
   input.targetZ = tz;
-  tapRing.position.set(tx, 0.09, tz);
+  stuckTimer = 0;
+  tapRing.position.set(tx, town.getGroundY(tx, tz) + 0.02, tz);
   tapRing.visible = true;
 }
 
@@ -158,11 +173,13 @@ const activePointers = new Map();
 let primaryId = null;
 let downX = 0, downY = 0;
 let isDragging = false;
+let wasPinching = false;
 let pinchStartDist = 0;
 let pinchStartZoom = 1;
 let camZoom = 1.0;
 let camWide = false;
 let playerWaveTimer = 0;
+let stuckTimer = 0;
 
 const _ray = new THREE.Raycaster();
 const _ndc = new THREE.Vector2();
@@ -187,11 +204,13 @@ canvas.addEventListener('pointerdown', (e) => {
     downX = e.clientX;
     downY = e.clientY;
     isDragging = false;
+    wasPinching = false;
   } else if (activePointers.size === 2) {
     const pts = Array.from(activePointers.values());
     pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
     pinchStartZoom = camZoom;
     isDragging = false;
+    wasPinching = true;
     input.joyX = 0;
     input.joyZ = 0;
     joyEl.classList.remove('active');
@@ -240,11 +259,12 @@ function endPointer(e) {
   activePointers.delete(e.pointerId);
 
   if (wasPrimary) {
-    if (!isDragging && activePointers.size === 0) {
+    if (!isDragging && !wasPinching && activePointers.size === 0) {
       tapToWalk(e.clientX, e.clientY);
     }
     primaryId = null;
     isDragging = false;
+    if (activePointers.size === 0) wasPinching = false;
     input.joyX = 0;
     input.joyZ = 0;
     joyEl.classList.remove('active');
@@ -299,6 +319,7 @@ let dlgOpen = false;
 let activeDlg = null;
 let activeNode = null;
 let coins = 0;
+const collectedCoins = new Set();
 const metHumans = new Set();
 const heardPhrases = new Map(); // en -> { en, fr, voice }
 const ownedItems = new Set();
@@ -310,6 +331,7 @@ function saveState() {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       coins,
+      collectedCoins: Array.from(collectedCoins),
       met: Array.from(metHumans),
       phrases: Array.from(heardPhrases.values()),
       owned: Array.from(ownedItems),
@@ -324,6 +346,10 @@ function loadState() {
     if (!raw) return;
     const s = JSON.parse(raw);
     if (typeof s.coins === 'number') coins = s.coins;
+    if (Array.isArray(s.collectedCoins)) {
+      s.collectedCoins.forEach((idx) => collectedCoins.add(idx));
+      town.setCollectedCoins(s.collectedCoins);
+    }
     if (Array.isArray(s.met)) s.met.forEach((id) => metHumans.add(id));
     if (Array.isArray(s.phrases)) s.phrases.forEach((p) => { if (p && p.en) heardPhrases.set(p.en, p); });
     if (Array.isArray(s.owned)) s.owned.forEach((id) => ownedItems.add(id));
@@ -409,6 +435,7 @@ if (!SpeechRec) {
         micStatus.textContent = `✓ « ${heard} »`;
         playSfx(matched.sfx || 'clic', 0.45);
         setTimeout(() => {
+          if (!dlgOpen || !activeDlg) return;
           if (matched.to) showDialogNode(activeDlg, matched.to);
           else closeDialog();
         }, 380);
@@ -515,9 +542,9 @@ function openMap() {
     { icon: '🥐', title: 'Boulangerie · Tom', sub: 'Commander des croissants', x: -5.4, z: -5.2, id: 'tom' },
     { icon: '🌷', title: 'Fleuriste · Rosa', sub: 'Faire connaissance', x: 5.4, z: -5.1, id: 'rosa' },
     { icon: '⛲', title: 'Fontaine · Leo', sub: 'Discuter sur la place', x: -2.4, z: 2.3, id: 'leo' },
-    { icon: '☕', title: 'Café · Maya', sub: 'Indiquer la poste', x: 8.1, z: 0.4, id: 'maya' },
-    { icon: '🏠', title: 'Maison d’Arthur · Sam', sub: 'Pommes fraîches', x: -7.9, z: 0.4, id: 'sam' },
-    { icon: '🐱', title: 'Marmalade le chat', sub: 'Près de la fontaine', x: 2.6, z: 1.6, id: 'cat' },
+    { icon: '☕', title: 'Café · Maya', sub: 'Indiquer la poste', x: 6.7, z: 0.9, id: 'maya' },
+    { icon: '🏠', title: 'Maison d’Arthur · Sam', sub: 'Pommes fraîches', x: -7.5, z: -0.3, id: 'sam' },
+    { icon: '🐱', title: 'Marmalade le chat', sub: 'Près de la fontaine', x: cat.x * 0.85, z: cat.z + 0.9, id: 'marmalade' },
   ];
   for (const s of spots) {
     const done = metHumans.has(s.id);
@@ -581,13 +608,13 @@ const shopModal = document.getElementById('shopModal');
 const shopList = document.getElementById('shopList');
 const shopTip = document.getElementById('shopTip');
 const SHOP_ITEMS = [
-  { id: 'scarf',   icon: '🧣', name: 'Écharpe écossaise', en: 'a tartan scarf', price: 3, slot: 'neck' },
-  { id: 'beret',   icon: '🎨', name: 'Béret bleu nuit',   en: 'a beret',        price: 4, slot: 'head' },
-  { id: 'flatcap', icon: '🧢', name: 'Casquette plate',   en: 'a flat cap',     price: 4, slot: 'head' },
+  { id: 'scarf',   icon: '🧣', name: 'Écharpe écossaise', en: 'a tartan scarf', price: 3, slot: 'neck', fem: true },
+  { id: 'beret',   icon: '🎨', name: 'Béret bleu nuit',   en: 'a beret',        price: 4, slot: 'head', fem: false },
+  { id: 'flatcap', icon: '🧢', name: 'Casquette plate',   en: 'a flat cap',     price: 4, slot: 'head', fem: true },
 ];
 
 function renderShop() {
-  shopTip.textContent = `Tu as £${coins}. Ramasse des pièces ou discute avec les habitants (+£2) !`;
+  shopTip.textContent = `Tu as £${coins}. Ramasse des pièces ou parle aux habitants (+£2).`;
   shopList.innerHTML = '';
   for (const it of SHOP_ITEMS) {
     const owned = ownedItems.has(it.id);
@@ -613,7 +640,7 @@ function renderShop() {
         wornItems[it.slot] = it.id;
         setPlayerAccessory(player, it.slot, it.id);
         playSfx('cadeau', 0.55);
-        showToast(`${it.icon} ${it.name} équipé !`);
+        showToast(`${it.icon} ${it.name} ${it.fem ? 'équipée' : 'équipé'} !`);
       } else if (worn) {
         wornItems[it.slot] = null;
         setPlayerAccessory(player, it.slot, null);
@@ -682,19 +709,28 @@ function resolveCollisions(ent, radius) {
     ent.z = -1.5 + dzC * s;
   }
 
-  for (let i = 0; i < town.colliders.length; i++) {
-    const c = town.colliders[i];
-    const dx = ent.x - c.x;
-    const dz = ent.z - c.z;
-    const minD = c.r + radius;
-    const d2 = dx * dx + dz * dz;
-    if (d2 < minD * minD && d2 > 0.0001) {
-      const d = Math.sqrt(d2);
-      const push = (minD - d) / d;
-      ent.x += dx * push;
-      ent.z += dz * push;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < town.colliders.length; i++) {
+      const c = town.colliders[i];
+      const dx = ent.x - c.x;
+      const dz = ent.z - c.z;
+      const minD = c.r + radius;
+      const d2 = dx * dx + dz * dz;
+      if (d2 < minD * minD && d2 > 0.0001) {
+        const d = Math.sqrt(d2);
+        const push = (minD - d) / d;
+        ent.x += dx * push;
+        ent.z += dz * push;
+      }
     }
   }
+}
+
+function anyModalOpen() {
+  return !splashEl.classList.contains('hidden')
+    || !mapModal.classList.contains('hidden')
+    || !wordsModal.classList.contains('hidden')
+    || !shopModal.classList.contains('hidden');
 }
 
 // -----------------------------------------------------------------------------
@@ -729,27 +765,33 @@ function tick(now) {
   const dt = Math.min(rawDt, 0.05);
   elapsed += dt;
 
-  // Transition douce d'ambiance
-  const mLerp = 1 - Math.exp(-dt * 4.5);
-  bgColor.lerp(targetMood.bg, mLerp);
+  // Transition douce d'ambiance (uniquement pendant le fondu pour 0 coût inutile)
   SHARED_UNIFORMS.uTime.value = elapsed;
-  SHARED_UNIFORMS.uSunDir.value.lerp(targetMood.sunDir, mLerp).normalize();
-  SHARED_UNIFORMS.uSunColor.value.lerp(targetMood.sunColor, mLerp);
-  SHARED_UNIFORMS.uSkyColor.value.lerp(targetMood.skyColor, mLerp);
-  SHARED_UNIFORMS.uSkyZenith.value.lerp(targetMood.skyZenith, mLerp);
-  SHARED_UNIFORMS.uSkyHorizon.value.lerp(targetMood.skyHorizon, mLerp);
-  SHARED_UNIFORMS.uGroundColor.value.lerp(targetMood.groundColor, mLerp);
-  SHARED_UNIFORMS.uFogColor.value.lerp(targetMood.fogColor, mLerp);
-  SHARED_UNIFORMS.uRimColor.value.lerp(targetMood.rimColor, mLerp);
-  SHARED_UNIFORMS.uNight.value += (targetMood.night - SHARED_UNIFORMS.uNight.value) * mLerp;
+  if (moodTransition > 0) {
+    moodTransition = Math.max(0, moodTransition - dt);
+    const mLerp = 1 - Math.exp(-dt * 4.8);
+    bgColor.lerp(targetMood.bg, mLerp);
+    SHARED_UNIFORMS.uSunDir.value.lerp(targetMood.sunDir, mLerp).normalize();
+    SHARED_UNIFORMS.uSunColor.value.lerp(targetMood.sunColor, mLerp);
+    SHARED_UNIFORMS.uSkyColor.value.lerp(targetMood.skyColor, mLerp);
+    SHARED_UNIFORMS.uSkyZenith.value.lerp(targetMood.skyZenith, mLerp);
+    SHARED_UNIFORMS.uSkyHorizon.value.lerp(targetMood.skyHorizon, mLerp);
+    SHARED_UNIFORMS.uGroundColor.value.lerp(targetMood.groundColor, mLerp);
+    SHARED_UNIFORMS.uFogColor.value.lerp(targetMood.fogColor, mLerp);
+    SHARED_UNIFORMS.uRimColor.value.lerp(targetMood.rimColor, mLerp);
+    SHARED_UNIFORMS.uNight.value += (targetMood.night - SHARED_UNIFORMS.uNight.value) * mLerp;
+  }
 
-  // Déplacement du joueur
-  let vx = input.joyX;
-  let vz = input.joyZ;
-  if (keys.KeyW || keys.ArrowUp) vz -= 1;
-  if (keys.KeyS || keys.ArrowDown) vz += 1;
-  if (keys.KeyA || keys.ArrowLeft) vx -= 1;
-  if (keys.KeyD || keys.ArrowRight) vx += 1;
+  // Déplacement du joueur (bloqué quand une modale ou l'accueil est ouvert)
+  const uiBlocking = anyModalOpen();
+  let vx = uiBlocking ? 0 : input.joyX;
+  let vz = uiBlocking ? 0 : input.joyZ;
+  if (!uiBlocking) {
+    if (keys.KeyW || keys.ArrowUp) vz -= 1;
+    if (keys.KeyS || keys.ArrowDown) vz += 1;
+    if (keys.KeyA || keys.ArrowLeft) vx -= 1;
+    if (keys.KeyD || keys.ArrowRight) vx += 1;
+  }
 
   if (Math.hypot(vx, vz) > 0.05) {
     input.hasTarget = false;
@@ -757,7 +799,7 @@ function tick(now) {
     if (dlgOpen) closeDialog();
     const len = Math.hypot(vx, vz);
     if (len > 1) { vx /= len; vz /= len; }
-  } else if (input.hasTarget && !dlgOpen) {
+  } else if (input.hasTarget && !dlgOpen && !uiBlocking) {
     const dx = input.targetX - player.x;
     const dz = input.targetZ - player.z;
     const d = Math.hypot(dx, dz);
@@ -775,15 +817,31 @@ function tick(now) {
   const speed = Math.hypot(vx, vz) * maxSpeed;
   let wantYaw = player.yaw;
 
-  if (speed > 0.08 && !dlgOpen) {
+  if (speed > 0.08 && !dlgOpen && !uiBlocking) {
+    const prevX = player.x, prevZ = player.z;
     player.x += vx * maxSpeed * dt;
     player.z += vz * maxSpeed * dt;
     resolveCollisions(player, 0.42);
     wantYaw = Math.atan2(vx, vz);
+    // Stoppe la marche auto si bloqué contre un obstacle (ex: fontaine)
+    if (input.hasTarget) {
+      const moved = Math.hypot(player.x - prevX, player.z - prevZ);
+      if (moved < 0.015) {
+        stuckTimer += dt;
+        if (stuckTimer > 0.45) {
+          input.hasTarget = false;
+          tapRing.visible = false;
+          stuckTimer = 0;
+        }
+      } else {
+        stuckTimer = 0;
+      }
+    }
   }
 
   if (playerWaveTimer > 0) playerWaveTimer = Math.max(0, playerWaveTimer - dt);
-  animatePerson(player, dt, elapsed, dlgOpen ? 0 : speed, wantYaw, playerWaveTimer > 0);
+  const playerY = town.getGroundY(player.x, player.z);
+  animatePerson(player, dt, elapsed, (dlgOpen || uiBlocking) ? 0 : speed, wantYaw, playerWaveTimer > 0, false, playerY);
   town.setDynamicShadow(0, player.x, player.z, 1.05);
 
   if (tapRing.visible) {
@@ -804,7 +862,6 @@ function tick(now) {
     const yaw = near ? Math.atan2(dx, dz) : n.baseYaw;
     const isTalking = dlgOpen && activeDlg && activeDlg.id === n.id;
 
-    // Chaque habitant fait coucou UNE SEULE fois (~1,5 s) à ton arrivée (se réarme si tu t'éloignes)
     if (near && !n.greeted && !dlgOpen) {
       n.greeted = true;
       n.waveTimer = 1.5;
@@ -813,8 +870,7 @@ function tick(now) {
     }
     if (n.waveTimer > 0) n.waveTimer = Math.max(0, n.waveTimer - dt);
 
-    animatePerson(p, dt, elapsed, 0, yaw, n.waveTimer > 0 && !dlgOpen, isTalking);
-    town.setDynamicShadow(1 + i, p.x, p.z, 1.0);
+    animatePerson(p, dt, elapsed, 0, yaw, n.waveTimer > 0 && !dlgOpen, isTalking, town.getGroundY(p.x, p.z));
 
     if (dist < bestDist) {
       bestDist = dist;
@@ -822,14 +878,20 @@ function tick(now) {
     }
   }
 
-  // Balade douce du chat Marmalade
-  cat.angle += dt * 0.42;
-  const nextCx = 3.1 * Math.cos(cat.angle);
-  const nextCz = -1.2 + 3.1 * Math.sin(cat.angle);
-  cat.yaw = Math.atan2(nextCx - cat.x, nextCz - cat.z);
-  cat.x = nextCx;
-  cat.z = nextCz;
-  cat.root.position.set(cat.x, Math.abs(Math.sin(elapsed * 6.5)) * 0.04, cat.z);
+  // Balade douce du chat Marmalade (s'arrête quand tu le caresses !)
+  const pettingCat = dlgOpen && activeDlg && activeDlg.id === 'marmalade';
+  if (!pettingCat) {
+    cat.angle += dt * 0.42;
+    const nextCx = 3.1 * Math.cos(cat.angle);
+    const nextCz = -1.2 + 3.1 * Math.sin(cat.angle);
+    const cdx = nextCx - cat.x;
+    const cdz = nextCz - cat.z;
+    if (Math.hypot(cdx, cdz) > 0.0001) cat.yaw = Math.atan2(cdx, cdz);
+    cat.x = nextCx;
+    cat.z = nextCz;
+  }
+  const catY = town.getGroundY(cat.x, cat.z) + (pettingCat ? 0 : Math.abs(Math.sin(elapsed * 6.5)) * 0.035);
+  cat.root.position.set(cat.x, catY, cat.z);
   cat.root.rotation.y = cat.yaw;
   town.setDynamicShadow(6, cat.x, cat.z, 0.72);
 
@@ -837,15 +899,16 @@ function tick(now) {
     bestNpc = cat;
   }
 
-  // Petit train au loin sur la colline (passe doucement toutes les ~24 s)
+  // Petit train au loin sur la colline (derrière les arbres)
   if (trainObj) {
-    const tx = ((elapsed * 3.8) % 92) - 46;
-    trainObj.position.set(tx, 0.15, -20.5);
+    const tx = ((elapsed * 3.8) % 96) - 48;
+    trainObj.position.set(tx, 0.05, -24.5);
   }
 
   // Pièces d'or & repères de quête
-  town.updateCoins(elapsed, player.x, player.z, () => {
+  town.updateCoins(elapsed, player.x, player.z, (coinIdx) => {
     coins++;
+    collectedCoins.add(coinIdx);
     updateProgress();
     saveState();
     playSfx('piece', 0.55);
@@ -855,9 +918,9 @@ function tick(now) {
   town.flushShadows();
   town.updateAtmosphere(elapsed);
 
-  // Bouton contextuel
+  // Bouton contextuel (masqué quand une modale ou un dialogue est ouvert)
   nearestNpc = bestNpc;
-  const nextId = (!dlgOpen && nearestNpc) ? nearestNpc.id : null;
+  const nextId = (!dlgOpen && !uiBlocking && nearestNpc) ? nearestNpc.id : null;
   if (nextId !== lastPromptId) {
     lastPromptId = nextId;
     if (nextId) {
@@ -868,7 +931,8 @@ function tick(now) {
     }
   }
 
-  // Caméra Animal Crossing
+  // Caméra Animal Crossing + dôme de ciel centré sur le joueur
+  town.skyMesh.position.set(player.x, 0, player.z);
   SHARED_UNIFORMS.uBendOrigin.value.set(player.x, player.z);
   const zOff = (camWide ? 15.5 : 10.6) * camZoom;
   const yOff = (camWide ? 10.2 : 6.6) * camZoom;

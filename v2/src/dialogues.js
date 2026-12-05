@@ -233,7 +233,7 @@ export const DIALOGUES = {
 
   marmalade: {
     name: 'Marmalade',
-    role: 'Le chat roux d’Arthur',
+    role: 'Le chat tigré d’Arthur',
     voice: null,
     sfx: 'miaou',
     start: 's1',

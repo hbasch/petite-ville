@@ -19,17 +19,18 @@ const _v = new THREE.Vector3();
 const _n = new THREE.Vector3();
 const _nMat = new THREE.Matrix3();
 
-// Cache de primitives de base pour éviter de réallouer lors de la construction
+// Cache de primitives déjà non-indexées (évite des centaines d'allocations au démarrage)
+const toNI = (g) => { const n = g.index ? g.toNonIndexed() : g; if (g.index) g.dispose(); return n; };
 const PRIMS = {
-  box: new THREE.BoxGeometry(1, 1, 1),
-  cyl8: new THREE.CylinderGeometry(1, 1, 1, 8, 1),
-  cyl12: new THREE.CylinderGeometry(1, 1, 1, 12, 1),
-  cyl16: new THREE.CylinderGeometry(1, 1, 1, 16, 1),
-  cone4: new THREE.ConeGeometry(1, 1, 4, 1),
-  cone8: new THREE.ConeGeometry(1, 1, 8, 1),
-  sphereLow: new THREE.IcosahedronGeometry(1, 1),
-  sphereMed: new THREE.IcosahedronGeometry(1, 2),
-  plane: new THREE.PlaneGeometry(1, 1),
+  box: toNI(new THREE.BoxGeometry(1, 1, 1)),
+  cyl8: toNI(new THREE.CylinderGeometry(1, 1, 1, 8, 1)),
+  cyl12: toNI(new THREE.CylinderGeometry(1, 1, 1, 12, 1)),
+  cyl16: toNI(new THREE.CylinderGeometry(1, 1, 1, 16, 1)),
+  cone4: toNI(new THREE.ConeGeometry(1, 1, 4, 1)),
+  cone8: toNI(new THREE.ConeGeometry(1, 1, 8, 1)),
+  sphereLow: toNI(new THREE.IcosahedronGeometry(1, 1)),
+  sphereMed: toNI(new THREE.IcosahedronGeometry(1, 2)),
+  plane: toNI(new THREE.PlaneGeometry(1, 1)),
 };
 
 export function createStaticBuilder() {
