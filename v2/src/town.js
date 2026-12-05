@@ -1,12 +1,12 @@
 ﻿import * as THREE from 'three';
-import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=9';
+import { createStaticBuilder, ensureClayAttributes } from './geo.js?v=10';
 import {
   createClayMaterial,
   createSkyMaterial,
   createWaterMaterial,
   createBlobShadowMaterial,
   createGlowPoolMaterial,
-} from './shaders.js?v=9';
+} from './shaders.js?v=10';
 
 /**
  * Construit toute la petite ville de Chatterville (version enrichie, toujours ultra-rapide) :
@@ -190,11 +190,23 @@ export function buildTown(scene, city = 'en') {
       ry,
     });
 
-    // Socle pierre + corps principal + corniche + toit (ou pignon crénelé kamienica à Wrocław !)
-    b.box(w + 0.24, 0.36, d + 0.24, { ...toW(0, 0.18, 0), color: '#c4b8a6' });
-    b.box(w, h, d, { ...toW(0, 0.36 + h * 0.5, 0), color: wall });
-    b.box(w + 0.26, 0.20, d + 0.26, { ...toW(0, 0.36 + h + 0.05, 0), color: trim, aoBase: 0.92 });
-    b.gableRoof(w + 0.62, roofH, d + 0.54, { ...toW(0, 0.36 + h + 0.12, 0), color: roof, groundAo: false });
+    // Socle pierre + corps principal + pierres d'angle en relief + corniche + toit à faîtage
+    b.box(w + 0.30, 0.40, d + 0.30, { ...toW(0, 0.20, 0), color: '#b8ac99' });
+    b.box(w, h, d, { ...toW(0, 0.40 + h * 0.5, 0), color: wall });
+    // Pierres d'angle sculptées aux coins avant (casse l'effet boîte plate !)
+    const quoinCol = isPL ? trim : '#d4c6ae';
+    for (let qy = 0.72; qy < h + 0.15; qy += 0.62) {
+      for (const sx of [-1, 1]) {
+        b.box(0.26, 0.28, 0.26, { ...toW(sx * (w * 0.5 + 0.02), qy, d * 0.5 + 0.02), color: quoinCol, groundAo: false });
+      }
+    }
+    // Corniche sous toit + ombre portée douce sous l'avant-toit
+    b.box(w + 0.34, 0.22, d + 0.34, { ...toW(0, 0.40 + h + 0.06, 0), color: trim, aoBase: 0.86 });
+    b.gableRoof(w + 0.68, roofH, d + 0.60, { ...toW(0, 0.40 + h + 0.14, 0), color: roof, groundAo: false });
+    // Faîtage propre aligné au sommet du toit (aucune rotation Euler mixte)
+    b.box(0.18, 0.16, d + 0.54, { ...toW(0, 0.40 + h + 0.14 + roofH, 0), color: trim, groundAo: false });
+    // Ombre douce au sol sous le bâtiment (ancre visuellement la maison sur les pavés)
+    shadowSpots.push({ x, z, sx: w * 1.45, sz: d * 1.45 });
 
     // Pignon crénelé baroque/gothique typique des kamienice du Rynek de Wrocław !
     if (cfg.steppedGable) {
@@ -237,13 +249,17 @@ export function buildTown(scene, city = 'en') {
       b.box(w + 0.08, 1.85, 0.12, { ...toW(0, 1.28, d * 0.5 + 0.02), color: cfg.shopFront });
     }
 
-    // Porte avant + petit auvent/linteau + marche
+    // Porte avant + clé de voûte + petite lanterne murale lumineuse + marche
     const fzLoc = d * 0.5 + 0.04;
-    b.box(1.16, 1.92, 0.14, { ...toW(0, 1.12, fzLoc), color: trim });
-    b.box(0.94, 1.74, 0.18, { ...toW(0, 1.08, fzLoc + 0.03), color: door });
-    b.box(0.46, 0.46, 0.20, { ...toW(0, 1.54, fzLoc + 0.04), color: '#99c4d6', emissive: 0.75, groundAo: false });
-    b.sphere(0.07, 1, { ...toW(0.30, 1.02, fzLoc + 0.15), color: '#f2c15a', groundAo: false });
-    b.box(1.42, 0.16, 0.52, { ...toW(0, 0.08, fzLoc + 0.22), color: '#cfc3b0' });
+    b.box(1.22, 1.98, 0.18, { ...toW(0, 1.15, fzLoc), color: trim });
+    b.box(1.36, 0.18, 0.24, { ...toW(0, 2.18, fzLoc + 0.04), color: trim, groundAo: false });
+    b.box(0.94, 1.76, 0.18, { ...toW(0, 1.10, fzLoc + 0.03), color: door });
+    b.box(0.46, 0.46, 0.20, { ...toW(0, 1.56, fzLoc + 0.04), color: '#99c4d6', emissive: 0.78, groundAo: false });
+    b.sphere(0.07, 1, { ...toW(0.30, 1.04, fzLoc + 0.15), color: '#f2c15a', groundAo: false });
+    b.box(1.48, 0.18, 0.56, { ...toW(0, 0.09, fzLoc + 0.24), color: '#cfc3b0' });
+    // Petite applique lanterne dorée à droite de la porte
+    b.box(0.10, 0.10, 0.22, { ...toW(0.76, 1.88, fzLoc + 0.10), color: '#3b424d', groundAo: false });
+    b.sphere(0.11, 1, { ...toW(0.76, 1.78, fzLoc + 0.18), color: '#fff0c2', emissive: 1.0, groundAo: false });
 
     // Halo doré devant la porte/vitrine la nuit
     const frontW = toW(0, 0, fzLoc + 1.3);
@@ -668,7 +684,54 @@ export function buildTown(scene, city = 'en') {
   motes.frustumCulled = false;
   group.add(motes);
 
+  // 5 petits oiseaux stylisés qui planent doucement dans le ciel + gouttelettes de fontaine (1 draw call !)
+  const birdB = createStaticBuilder();
+  birdB.box(0.32, 0.04, 0.12, { x: -0.14, y: 0.02, z: 0, rz: 0.28, color: '#fff8ec', groundAo: false });
+  birdB.box(0.32, 0.04, 0.12, { x:  0.14, y: 0.02, z: 0, rz: -0.28, color: '#fff8ec', groundAo: false });
+  const birdGeo = birdB.build();
+  const birdMat = createClayMaterial({ instanced: true, useVertexColor: true, color: '#ffffff' });
+  const birdCount = 5;
+  const birds = new THREE.InstancedMesh(birdGeo, birdMat, birdCount);
+  birds.frustumCulled = false;
+  group.add(birds);
+
+  // Jet d'eau doux au sommet de la fontaine (6 gouttes en arc, 1 draw call)
+  const dropCount = 8;
+  const dropGeo = ensureClayAttributes(new THREE.IcosahedronGeometry(0.075, 0), 1.0, 0.35);
+  const dropMat = createClayMaterial({ instanced: true, useVertexColor: false, color: '#c4f1fc' });
+  const drops = new THREE.InstancedMesh(dropGeo, dropMat, dropCount);
+  drops.frustumCulled = false;
+  group.add(drops);
+
   function updateAtmosphere(time) {
+    // Oiseaux qui planent lentement au-dessus du village
+    for (let i = 0; i < birdCount; i++) {
+      const a = time * (0.22 + i * 0.025) + i * 1.25;
+      const rad = 8.5 + (i % 3) * 2.8;
+      const bx = Math.cos(a) * rad;
+      const bz = -7.5 + Math.sin(a) * rad * 0.55;
+      const by = 7.4 + Math.sin(time * 1.4 + i * 2.0) * 0.65 + (i % 2) * 1.1;
+      dummy.position.set(bx, by, bz);
+      dummy.rotation.set(0, -a, Math.sin(time * 6.5 + i * 1.7) * 0.18);
+      dummy.scale.setScalar(0.9 + (i % 2) * 0.25);
+      dummy.updateMatrix();
+      birds.setMatrixAt(i, dummy.matrix);
+    }
+    birds.instanceMatrix.needsUpdate = true;
+
+    // Gouttelettes du jet de la fontaine
+    for (let i = 0; i < dropCount; i++) {
+      const p = (time * 1.15 + i / dropCount) % 1;
+      const a = i * (Math.PI * 2 / dropCount) + time * 0.3;
+      const r = p * 1.15;
+      const y = 2.38 + p * 0.95 - p * p * 2.65;
+      dummy.position.set(Math.cos(a) * r, Math.max(0.66, y), -1.2 + Math.sin(a) * r);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(Math.sin(p * Math.PI) * 0.95 + 0.15);
+      dummy.updateMatrix();
+      drops.setMatrixAt(i, dummy.matrix);
+    }
+    drops.instanceMatrix.needsUpdate = true;
     // Fumée de cheminée
     for (let i = 0; i < puffCount; i++) {
       const p = (time * 0.22 + i / puffCount) % 1;

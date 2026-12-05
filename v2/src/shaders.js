@@ -28,14 +28,14 @@ export const MOODS = [
     name: 'Matin',
     icon: '☀️',
     bg: '#cde6f7',
-    sunDir: [0.55, 0.80, 0.36],
-    sunColor: '#fff6e2',
-    skyColor: '#b7def6',
-    skyZenith: '#6ab1e6',
-    skyHorizon: '#f8ead4',
-    groundColor: '#d9bc9b',
-    fogColor: '#f5e7d2',
-    rimColor: '#fff1d4',
+    sunDir: [0.55, 0.78, 0.38],
+    sunColor: '#fff2d2',
+    skyColor: '#98ccf0',
+    skyZenith: '#5ea4de',
+    skyHorizon: '#f8e6c8',
+    groundColor: '#c49f82',
+    fogColor: '#f4e3c8',
+    rimColor: '#ffeed0',
     night: 0.0,
   },
   {
@@ -308,23 +308,24 @@ export function createClayMaterial({
         albedo *= 1.0 + grain * 0.014;
       #endif
 
-      // Éclairage hémisphérique doux (ciel / rebond chaud du sol, reste lisible le soir)
+      // Éclairage hémisphérique contrasté (ombres douces légèrement bleutées / rebond chaud du sol)
       float hemi = N.y * 0.5 + 0.5;
-      vec3 ambient = mix(uGroundColor, uSkyColor, hemi) * mix(0.64, 0.86, uNight);
+      vec3 shadowTint = mix(uGroundColor, uSkyColor * vec3(0.86, 0.92, 1.06), hemi);
+      vec3 ambient = shadowTint * mix(0.56, 0.84, uNight);
 
-      // Soleil enveloppant (half-Lambert adouci : effet argile chaude)
+      // Soleil chaud enveloppant (contraste chaud/froid façon film d'animation)
       float ndl = dot(N, uSunDir);
-      float wrap = clamp((ndl + 0.48) / 1.48, 0.0, 1.0);
+      float wrap = clamp((ndl + 0.36) / 1.36, 0.0, 1.0);
       float sunSoft = wrap * wrap * (3.0 - 2.0 * wrap);
-      vec3 direct = uSunColor * sunSoft * mix(0.74, 0.42, uNight);
+      vec3 direct = uSunColor * sunSoft * mix(0.88, 0.44, uNight);
 
       // Reflet satiné très doux façon pâte polymère / miniature
       vec3 H = normalize(uSunDir + V);
-      float spec = pow(max(dot(N, H), 0.0), 18.0) * mix(0.11, 0.06, uNight);
+      float spec = pow(max(dot(N, H), 0.0), 22.0) * mix(0.14, 0.06, uNight);
 
       // Lueur de contour (silhouette miniature tactile)
-      float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.8);
-      vec3 rimLight = uRimColor * rim * mix(0.22, 0.22, uNight);
+      float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.6);
+      vec3 rimLight = uRimColor * rim * mix(0.26, 0.22, uNight);
 
       vec3 lit = albedo * (ambient + direct) * vAo + (uSunColor * spec + rimLight) * vAo;
 

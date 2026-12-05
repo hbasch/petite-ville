@@ -1,10 +1,10 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=9';
-import { buildTown } from './town.js?v=9';
-import { buildBakeryInterior } from './bakery.js?v=9';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=9';
-import { WORLDS } from './worlds.js?v=9';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=9';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=10';
+import { buildTown } from './town.js?v=10';
+import { buildBakeryInterior } from './bakery.js?v=10';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, setPlayerAccessory } from './characters.js?v=10';
+import { WORLDS } from './worlds.js?v=10';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=10';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
