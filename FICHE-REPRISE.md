@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 5/12, 13 h → 15 h : lenteur sur iPhone 13 mini, mains de Maya, « version légère » essayée puis retirée
+
+- Retour de l'utilisateur : le jeu rame et saccade sur iPhone 13 mini ; mains de Maya tordues ; « deux personnages l'un au-dessus de l'autre quand ça charge ».
+- **Mesure** (profil JavaScript, iPhone simulé) : le script du jeu pèse moins de 5 % du temps d'une image ; le reste est le dessin. L'émulateur ne reproduit pas le processeur graphique d'un iPhone : les vrais chiffres viendront du panneau `?debug` sur l'iPhone (images/s, saccades).
+- **Version légère** (`?lite` : sans grain ni relief de pâte par pixel, ombres simples, résolution 1, sans filtres) : essayée le 5/12 midi, **plus lente et cassée** selon l'utilisateur (« ça rame 10 fois plus, tout bug »). **Retirée** (commit `dfc69a2`), le réglage gardé en mémoire est effacé. Cause non trouvée (piste : un shader qui ne compile pas sur iPhone).
+- Capture `?debug` envoyée par l'utilisateur (écran large, sans doute le PC) : 53 img/s, 156 appels, 453 000 triangles, « qualité allégée » (la boucle allège seule), écran 111 Hz une image sur deux, 9 saccades en 19 s (301 ms), script 5 ms. Les saccades viennent probablement du chargement des modèles Meshy (décodage et « squelette » automatique en JavaScript, 0,1 à 0,3 s chacun sur PC, davantage sur iPhone) et de la compilation des shaders au premier affichage.
+- **Mains de Maya** (et des passants faits sur son modèle) : le modèle Meshy a les doigts écartés en pose A ; bras baissés, ils faisaient des griffes. Les doigts sont rentrés dans le poignet au chargement et une main ronde en pâte, couleur de peau lue dans la texture, est accrochée à l'os du bras (`cfg.mitt` dans `GLB_CHARS.maya`, `rigGlb`). Commit `f85bce1`. Les autres modèles (Rosa, Leo, joueur) ont déjà des mains rondes.
+- **Deux personnages superposés au chargement** : pas reproduit (téléchargements des modèles ralentis exprès : la version en code s'affiche puis est remplacée, jamais les deux). Demander une capture au moment où ça arrive.
+- Pistes suivantes si l'iPhone rame encore : préparer les shaders avant le premier affichage (`R.compile`), étaler le chargement des modèles Meshy, puis seulement après mesure sur iPhone : place plus petite ou rue droite.
+
 ## 4/12, nuit : test complet des jours 1 et 2 (agent)
 
 - **Testé** (iPhone simulé, sans écran) : les deux jours de bout en bout, mauvais choix compris (pain, petite valise, étiquette 2·1·3) ; reprise après rechargement à **chaque** étape (`outils/tests/reprise_pl.py`, nouveau) ; les voix réellement jouées (relevé ajouté à `jour1_pl.py` et `jour2_pl.py`) ; positions (|u| ≤ 21) ; Édimbourg (`?pays=gb` et sans pays) démarre sans erreur. Aucune erreur console, aucune impasse après corrections.
