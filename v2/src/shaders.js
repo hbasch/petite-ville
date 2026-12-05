@@ -1,0 +1,484 @@
+import * as THREE from 'three';
+
+/**
+ * Uniformes partagés par TOUS les shaders de la scène.
+ * Changer l'ambiance (matin / doré / soir) met simplement à jour ces objets
+ * en place : 0 allocation, 0 recompilation de shader.
+ */
+export const SHARED_UNIFORMS = {
+  uTime:       { value: 0 },
+  uSunDir:     { value: new THREE.Vector3(0.55, 0.78, 0.35).normalize() },
+  uSunColor:   { value: new THREE.Color('#fff3da') },
+  uSkyColor:   { value: new THREE.Color('#b6dff7') },
+  uSkyZenith:  { value: new THREE.Color('#6fb4e8') },
+  uSkyHorizon: { value: new THREE.Color('#f7e8d0') },
+  uGroundColor:{ value: new THREE.Color('#d8b896') },
+  uFogColor:   { value: new THREE.Color('#f5e5cd') },
+  uRimColor:   { value: new THREE.Color('#ffe9c6') },
+  uEmissiveCol:{ value: new THREE.Color('#ffc46b') },
+  uFogNear:    { value: 28.0 },
+  uFogFar:     { value: 68.0 },
+  uNight:      { value: 0.0 },
+  uBendOrigin: { value: new THREE.Vector2(0, 0) },
+  uBendK:      { value: 0.011 },
+};
+
+export const MOODS = [
+  {
+    name: 'Matin',
+    icon: '☀️',
+    bg: '#cde6f7',
+    sunDir: [0.55, 0.80, 0.36],
+    sunColor: '#fff6e2',
+    skyColor: '#b7def6',
+    skyZenith: '#6ab1e6',
+    skyHorizon: '#f8ead4',
+    groundColor: '#d9bc9b',
+    fogColor: '#f5e7d2',
+    rimColor: '#fff1d4',
+    night: 0.0,
+  },
+  {
+    name: 'Doré',
+    icon: '🌇',
+    bg: '#f2c19b',
+    sunDir: [-0.72, 0.40, 0.45],
+    sunColor: '#ffba73',
+    skyColor: '#f4b58f',
+    skyZenith: '#7d6fa8',
+    skyHorizon: '#f8b98a',
+    groundColor: '#9e7463',
+    fogColor: '#f3c39b',
+    rimColor: '#ffd494',
+    night: 0.48,
+  },
+  {
+    name: 'Soir',
+    icon: '🌙',
+    bg: '#232e54',
+    sunDir: [-0.35, 0.72, -0.45],
+    sunColor: '#9eb8f0',
+    skyColor: '#485d94',
+    skyZenith: '#161e3d',
+    skyHorizon: '#374878',
+    groundColor: '#2d304c',
+    fogColor: '#2b3861',
+    rimColor: '#a8c2fa',
+    night: 1.0,
+  },
+];
+
+/**
+ * Shader unifié "Pâte à modeler cozy" :
+ * - 1 seule passe opaque, AUCUN discard (Early-Z 100% préservé sur iPhone)
+ * - Compatible géométries fusionnées (vertex colors), instancing, ET modèles Meshy texturés (map)
+ * - Courbure Animal Crossing + éclairage enveloppant + reflet satiné pâte à modeler + micro-grain ultra léger
+ * - Fenêtres et lampadaires lumineux via attribut aEmissive (0 lumière dynamique)
+ */
+export function createClayMaterial({
+  instanced = false,
+  wind = false,
+  useVertexColor = true,
+  map = null,
+  color = '#ffffff',
+} = {}) {
+  const defs = [];
+  if (instanced) defs.push('#define CLAY_INSTANCED');
+  if (wind) defs.push('#define CLAY_WIND');
+  if (useVertexColor) defs.push('#define CLAY_VCOLOR');
+  if (map) defs.push('#define CLAY_MAP');
+
+  const prefix = defs.join('\n') + '\n';
+
+  const vertexShader = prefix + /* glsl */ `
+    attribute float aAo;
+    attribute float aEmissive;
+
+    uniform float uTime;
+    uniform vec2 uBendOrigin;
+    uniform float uBendK;
+
+    varying vec3 vNormalW;
+    varying vec3 vWorldPos;
+    varying vec3 vColor;
+    varying vec3 vViewDir;
+    varying float vAo;
+    varying float vEmissive;
+    varying float vFogDist;
+    #ifdef CLAY_MAP
+      varying vec2 vUv;
+    #endif
+
+    void main() {
+      vec3 pos = position;
+      vec3 norm = normal;
+
+      #ifdef CLAY_WIND
+        float hMask = clamp(pos.y * 0.45, 0.0, 1.0);
+        #ifdef CLAY_INSTANCED
+          vec3 instPos = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+          float phase = instPos.x * 0.6 + instPos.z * 0.5;
+        #else
+          float phase = pos.x * 0.6 + pos.z * 0.5;
+        #endif
+        pos.x += sin(uTime * 1.9 + phase) * 0.07 * hMask;
+        pos.z += cos(uTime * 1.5 + phase * 1.3) * 0.05 * hMask;
+      #endif
+
+      vec4 worldPos = vec4(pos, 1.0);
+      #ifdef CLAY_INSTANCED
+        worldPos = instanceMatrix * worldPos;
+        norm = mat3(instanceMatrix) * norm;
+      #endif
+      worldPos = modelMatrix * worldPos;
+      vWorldPos = worldPos.xyz;
+      vNormalW = normalize(mat3(modelMatrix) * norm);
+
+      // Courbure douce façon Animal Crossing
+      float dz = worldPos.z - uBendOrigin.y;
+      float dx = (worldPos.x - uBendOrigin.x) * 0.25;
+      worldPos.y -= uBendK * (dz * dz + dx * dx);
+
+      vec4 mvPosition = viewMatrix * worldPos;
+      gl_Position = projectionMatrix * mvPosition;
+
+      vViewDir = normalize(cameraPosition - worldPos.xyz);
+      vFogDist = -mvPosition.z;
+
+      #ifdef CLAY_MAP
+        vUv = uv;
+      #endif
+
+      #ifdef CLAY_VCOLOR
+        #ifdef USE_INSTANCING_COLOR
+          vColor = color * instanceColor;
+        #else
+          vColor = color;
+        #endif
+      #else
+        #ifdef USE_INSTANCING_COLOR
+          vColor = instanceColor;
+        #else
+          vColor = vec3(1.0);
+        #endif
+      #endif
+
+      vAo = aAo > 0.001 ? aAo : 1.0;
+      vEmissive = aEmissive;
+    }
+  `;
+
+  const fragmentShader = prefix + /* glsl */ `
+    uniform vec3 uBaseColor;
+    uniform vec3 uSunDir;
+    uniform vec3 uSunColor;
+    uniform vec3 uSkyColor;
+    uniform vec3 uGroundColor;
+    uniform vec3 uFogColor;
+    uniform vec3 uRimColor;
+    uniform vec3 uEmissiveCol;
+    uniform float uFogNear;
+    uniform float uFogFar;
+    uniform float uNight;
+    #ifdef CLAY_MAP
+      uniform sampler2D uMap;
+    #endif
+
+    varying vec3 vNormalW;
+    varying vec3 vWorldPos;
+    varying vec3 vColor;
+    varying vec3 vViewDir;
+    varying float vAo;
+    varying float vEmissive;
+    varying float vFogDist;
+    #ifdef CLAY_MAP
+      varying vec2 vUv;
+    #endif
+
+    void main() {
+      vec3 N = normalize(vNormalW);
+      vec3 V = normalize(vViewDir);
+      vec3 albedo = vColor * uBaseColor;
+
+      #ifdef CLAY_MAP
+        vec3 texCol = texture2D(uMap, vUv).rgb;
+        // Convertit rapidement sRGB -> linéaire pour harmoniser avec le reste de la scène
+        albedo *= pow(texCol, vec3(2.1));
+      #endif
+
+      // Micro-grain pâte à modeler ultra-léger (3 opérations ALU, 0 texture)
+      float grain = sin(vWorldPos.x * 13.0 + vWorldPos.y * 7.0) * sin(vWorldPos.z * 13.0 - vWorldPos.y * 5.0);
+      albedo *= 1.0 + grain * 0.016;
+
+      // Éclairage hémisphérique doux (ciel / rebond chaud du sol)
+      float hemi = N.y * 0.5 + 0.5;
+      vec3 ambient = mix(uGroundColor, uSkyColor, hemi) * mix(0.64, 0.72, uNight);
+
+      // Soleil enveloppant (half-Lambert adouci : effet argile chaude)
+      float ndl = dot(N, uSunDir);
+      float wrap = clamp((ndl + 0.48) / 1.48, 0.0, 1.0);
+      float sunSoft = wrap * wrap * (3.0 - 2.0 * wrap);
+      vec3 direct = uSunColor * sunSoft * mix(0.74, 0.34, uNight);
+
+      // Reflet satiné très doux façon pâte polymère / miniature
+      vec3 H = normalize(uSunDir + V);
+      float spec = pow(max(dot(N, H), 0.0), 18.0) * mix(0.11, 0.05, uNight);
+
+      // Lueur de contour (silhouette miniature tactile)
+      float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.8);
+      vec3 rimLight = uRimColor * rim * mix(0.22, 0.18, uNight);
+
+      vec3 lit = albedo * (ambient + direct) * vAo + (uSunColor * spec + rimLight) * vAo;
+
+      // Fenêtres, guirlandes et lanternes qui s'allument doucement au crépuscule / soir
+      float glow = vEmissive * mix(0.16, 1.32, uNight);
+      lit = mix(lit, uEmissiveCol * 1.18, clamp(glow, 0.0, 0.94));
+
+      // Brouillard atmosphérique pastel (0 passe de post-traitement)
+      float fogF = smoothstep(uFogNear, uFogFar, vFogDist);
+      vec3 col = mix(lit, uFogColor, fogF);
+
+      // Tone mapping léger + gamma sRGB rapide
+      col = col / (col + vec3(0.76)) * 1.38;
+      col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.15));
+
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+
+  const uniforms = {
+    ...SHARED_UNIFORMS,
+    uBaseColor: { value: new THREE.Color(color) },
+  };
+  if (map) {
+    uniforms.uMap = { value: map };
+  }
+
+  return new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader,
+    fragmentShader,
+    vertexColors: useVertexColor,
+  });
+}
+
+/**
+ * Dôme de ciel dégradé (1 draw call) avec halo solaire/lunaire et étoiles douces la nuit.
+ */
+export function createSkyMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uSkyZenith: SHARED_UNIFORMS.uSkyZenith,
+      uSkyHorizon: SHARED_UNIFORMS.uSkyHorizon,
+      uSunDir: SHARED_UNIFORMS.uSunDir,
+      uSunColor: SHARED_UNIFORMS.uSunColor,
+      uNight: SHARED_UNIFORMS.uNight,
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uSkyZenith;
+      uniform vec3 uSkyHorizon;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform float uNight;
+      varying vec3 vDir;
+
+      void main() {
+        vec3 d = normalize(vDir);
+        float h = clamp(d.y * 1.6 + 0.08, 0.0, 1.0);
+        vec3 col = mix(uSkyHorizon, uSkyZenith, pow(h, 0.72));
+
+        // Halo solaire / lunaire doux
+        float sunAmt = max(dot(d, normalize(uSunDir)), 0.0);
+        col += uSunColor * pow(sunAmt, 14.0) * mix(0.32, 0.16, uNight);
+        col += uSunColor * smoothstep(0.994, 0.998, sunAmt) * 0.55;
+
+        // Petites étoiles discrètes le soir
+        if (uNight > 0.25 && d.y > 0.12) {
+          vec2 sg = floor(d.xz / (d.y + 0.2) * 28.0);
+          float star = fract(sin(dot(sg, vec2(127.1, 311.7))) * 43758.5453);
+          float spark = smoothstep(0.985, 0.998, star) * smoothstep(0.12, 0.38, d.y);
+          col += vec3(0.95, 0.96, 1.0) * spark * (uNight - 0.25) * 0.95;
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+    side: THREE.BackSide,
+    depthWrite: false,
+  });
+}
+
+/**
+ * Shader d'eau ultra-léger pour la fontaine (ondes concentriques douces).
+ */
+export function createWaterMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: SHARED_UNIFORMS.uTime,
+      uNight: SHARED_UNIFORMS.uNight,
+      uBendOrigin: SHARED_UNIFORMS.uBendOrigin,
+      uBendK: SHARED_UNIFORMS.uBendK,
+      uFogColor: SHARED_UNIFORMS.uFogColor,
+      uFogNear: SHARED_UNIFORMS.uFogNear,
+      uFogFar: SHARED_UNIFORMS.uFogFar,
+    },
+    vertexShader: /* glsl */ `
+      uniform vec2 uBendOrigin;
+      uniform float uBendK;
+      varying vec2 vUv;
+      varying float vFogDist;
+      void main() {
+        vUv = uv;
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        float dz = worldPos.z - uBendOrigin.y;
+        float dx = (worldPos.x - uBendOrigin.x) * 0.25;
+        worldPos.y -= uBendK * (dz * dz + dx * dx);
+        vec4 mvPos = viewMatrix * worldPos;
+        vFogDist = -mvPos.z;
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform float uNight;
+      uniform vec3 uFogColor;
+      uniform float uFogNear;
+      uniform float uFogFar;
+      varying vec2 vUv;
+      varying float vFogDist;
+      void main() {
+        vec2 p = vUv * 2.0 - 1.0;
+        float r = length(p);
+        float ring = sin(r * 16.0 - uTime * 3.4) * 0.5 + 0.5;
+        float foam = smoothstep(0.72, 0.96, ring) * (1.0 - smoothstep(0.65, 1.0, r));
+        vec3 base = mix(vec3(0.35, 0.78, 0.88), vec3(0.18, 0.36, 0.56), uNight);
+        vec3 col = mix(base, vec3(0.94, 0.99, 1.0), foam * 0.48);
+        float fogF = smoothstep(uFogNear, uFogFar, vFogDist);
+        col = mix(col, uFogColor, fogF);
+        gl_FragColor = vec4(col, 0.92);
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+  });
+}
+
+/**
+ * Texture radiale d'ombre de contact (64x64) pour les personnages, arbres et bancs.
+ */
+export function createBlobShadowMaterial() {
+  const size = 64;
+  const cvs = document.createElement('canvas');
+  cvs.width = size;
+  cvs.height = size;
+  const ctx = cvs.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, size / 2);
+  g.addColorStop(0.0, 'rgba(42, 30, 24, 0.34)');
+  g.addColorStop(0.55, 'rgba(42, 30, 24, 0.16)');
+  g.addColorStop(1.0, 'rgba(42, 30, 24, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: tex },
+      uBendOrigin: SHARED_UNIFORMS.uBendOrigin,
+      uBendK: SHARED_UNIFORMS.uBendK,
+      uNight: SHARED_UNIFORMS.uNight,
+    },
+    vertexShader: /* glsl */ `
+      uniform vec2 uBendOrigin;
+      uniform float uBendK;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec4 worldPos = modelMatrix * instanceMatrix * vec4(position, 1.0);
+        float dz = worldPos.z - uBendOrigin.y;
+        float dx = (worldPos.x - uBendOrigin.x) * 0.25;
+        worldPos.y -= uBendK * (dz * dz + dx * dx);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap;
+      uniform float uNight;
+      varying vec2 vUv;
+      void main() {
+        vec4 s = texture2D(uMap, vUv);
+        s.a *= mix(1.0, 0.55, uNight);
+        gl_FragColor = s;
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+  });
+}
+
+/**
+ * Halos dorés au sol sous les lampadaires et devant les vitrines au crépuscule/soir.
+ * Remplace 10 PointLights coûteux par 1 SEUL draw call additif !
+ */
+export function createGlowPoolMaterial() {
+  const size = 64;
+  const cvs = document.createElement('canvas');
+  cvs.width = size;
+  cvs.height = size;
+  const ctx = cvs.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, size / 2);
+  g.addColorStop(0.0, 'rgba(255, 206, 120, 0.55)');
+  g.addColorStop(0.48, 'rgba(255, 182, 92, 0.22)');
+  g.addColorStop(1.0, 'rgba(255, 170, 80, 0.0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: tex },
+      uBendOrigin: SHARED_UNIFORMS.uBendOrigin,
+      uBendK: SHARED_UNIFORMS.uBendK,
+      uNight: SHARED_UNIFORMS.uNight,
+    },
+    vertexShader: /* glsl */ `
+      uniform vec2 uBendOrigin;
+      uniform float uBendK;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec4 worldPos = modelMatrix * instanceMatrix * vec4(position, 1.0);
+        float dz = worldPos.z - uBendOrigin.y;
+        float dx = (worldPos.x - uBendOrigin.x) * 0.25;
+        worldPos.y -= uBendK * (dz * dz + dx * dx);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform sampler2D uMap;
+      uniform float uNight;
+      varying vec2 vUv;
+      void main() {
+        vec4 s = texture2D(uMap, vUv);
+        s.a *= smoothstep(0.15, 0.95, uNight);
+        gl_FragColor = s;
+      }
+    `,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+}

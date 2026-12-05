@@ -1,0 +1,795 @@
+﻿import * as THREE from 'three';
+import { SHARED_UNIFORMS, MOODS } from './shaders.js';
+import { buildTown } from './town.js';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp } from './characters.js';
+import { DIALOGUES } from './dialogues.js';
+import { playVoice, stopVoice, playSfx, isMuted, setMuted } from './audio.js';
+
+const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
+
+// -----------------------------------------------------------------------------
+// 1. RENDERER & SCÈNE (0 post-processing, 0 shadowMap, 0 allocation en boucle)
+// -----------------------------------------------------------------------------
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: false,
+  stencil: false,
+  powerPreference: 'high-performance',
+});
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+
+const scene = new THREE.Scene();
+const bgColor = new THREE.Color(MOODS[0].bg);
+scene.background = bgColor;
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 95);
+camera.position.set(0, 10.5, 19.5);
+
+const QUAL_MODES = ['AUTO', 'ECO', 'MAX'];
+let qualIdx = 0;
+let currentDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+
+function applyResolution(dpr) {
+  currentDpr = dpr;
+  renderer.setPixelRatio(currentDpr);
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+applyResolution(currentDpr);
+window.addEventListener('resize', () => applyResolution(currentDpr), { passive: true });
+
+// -----------------------------------------------------------------------------
+// 2. MONDE, PERSONNAGES & DÉCORS MESHY (file séquentielle optimisée)
+// -----------------------------------------------------------------------------
+const town = buildTown(scene);
+const { player, npcs, cat } = buildCast(scene);
+
+const onMeshyReady = () => renderer.compile(scene, camera);
+upgradeToMeshy(player, '../assets/player.glb', 1.56, onMeshyReady);
+
+const npcMeshyMap = {
+  tom:  ['../assets/tom.glb',    1.65],
+  rosa: ['../assets/rosa.glb',   1.58],
+  leo:  ['../assets/leo.glb',    1.62],
+  maya: ['../assets/maya.glb',   1.56],
+  sam:  ['../assets/okafor.glb', 1.62],
+};
+for (const n of npcs) {
+  const m = npcMeshyMap[n.id];
+  if (m) upgradeToMeshy(n.person, m[0], m[1], onMeshyReady);
+}
+upgradeToMeshy(cat, '../assets/cat.glb', 0.56, onMeshyReady);
+
+// Cabine téléphonique rouge + vélo vintage + petit train au loin sur la colline
+addMeshyProp(scene, '../assets/phonebox.glb', { x: -9.8, z: 3.6, ry: 0.55, h: 2.35 }, onMeshyReady);
+town.colliders.push({ x: -9.8, z: 3.6, r: 0.72 });
+
+addMeshyProp(scene, '../assets/bicycle.glb', { x: 10.6, z: 1.5, ry: -0.95, h: 1.15 }, onMeshyReady);
+town.colliders.push({ x: 10.6, z: 1.5, r: 0.65 });
+
+let trainObj = null;
+addMeshyProp(scene, '../assets/train.glb', { x: -40, z: -20.5, ry: Math.PI * 0.5, h: 2.4 }, (wrap) => {
+  trainObj = wrap;
+  onMeshyReady();
+});
+
+// Anneau animé au sol pour le tap-to-walk
+const ringGeo = new THREE.RingGeometry(0.28, 0.42, 24);
+ringGeo.rotateX(-Math.PI / 2);
+const ringMat = new THREE.MeshBasicMaterial({ color: '#fff8ec', transparent: true, opacity: 0.85, depthWrite: false });
+const tapRing = new THREE.Mesh(ringGeo, ringMat);
+tapRing.position.y = 0.09;
+tapRing.visible = false;
+scene.add(tapRing);
+
+renderer.compile(scene, camera);
+
+// -----------------------------------------------------------------------------
+// 3. AMBIANCES (Matin / Doré / Soir)
+// -----------------------------------------------------------------------------
+let moodIdx = 0;
+const targetMood = {
+  bg: new THREE.Color(MOODS[0].bg),
+  sunDir: new THREE.Vector3(...MOODS[0].sunDir).normalize(),
+  sunColor: new THREE.Color(MOODS[0].sunColor),
+  skyColor: new THREE.Color(MOODS[0].skyColor),
+  skyZenith: new THREE.Color(MOODS[0].skyZenith),
+  skyHorizon: new THREE.Color(MOODS[0].skyHorizon),
+  groundColor: new THREE.Color(MOODS[0].groundColor),
+  fogColor: new THREE.Color(MOODS[0].fogColor),
+  rimColor: new THREE.Color(MOODS[0].rimColor),
+  night: MOODS[0].night,
+};
+
+function selectMood(idx) {
+  moodIdx = idx % MOODS.length;
+  const m = MOODS[moodIdx];
+  targetMood.bg.set(m.bg);
+  targetMood.sunDir.set(...m.sunDir).normalize();
+  targetMood.sunColor.set(m.sunColor);
+  targetMood.skyColor.set(m.skyColor);
+  targetMood.skyZenith.set(m.skyZenith);
+  targetMood.skyHorizon.set(m.skyHorizon);
+  targetMood.groundColor.set(m.groundColor);
+  targetMood.fogColor.set(m.fogColor);
+  targetMood.rimColor.set(m.rimColor);
+  targetMood.night = m.night;
+  document.getElementById('moodBtn').textContent = m.icon;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute('content', m.bg);
+}
+
+// -----------------------------------------------------------------------------
+// 4. CONTRÔLES MOBILE-FIRST (Tap-to-walk + Joystick tactile + Clavier + Zoom)
+// -----------------------------------------------------------------------------
+const keys = Object.create(null);
+window.addEventListener('keydown', (e) => { keys[e.code] = true; });
+window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+const joyEl = document.getElementById('joy');
+const joyKnob = document.getElementById('joyKnob');
+
+const input = {
+  joyX: 0,
+  joyZ: 0,
+  hasTarget: false,
+  targetX: 0,
+  targetZ: 0,
+};
+
+function walkTo(tx, tz) {
+  const r = Math.hypot(tx, tz + 1.5);
+  if (r > 18.2) {
+    const s = 18.2 / r;
+    tx *= s;
+    tz = -1.5 + (tz + 1.5) * s;
+  }
+  input.hasTarget = true;
+  input.targetX = tx;
+  input.targetZ = tz;
+  tapRing.position.set(tx, 0.09, tz);
+  tapRing.visible = true;
+}
+
+const activePointers = new Map();
+let primaryId = null;
+let downX = 0, downY = 0;
+let isDragging = false;
+let pinchStartDist = 0;
+let pinchStartZoom = 1;
+let camZoom = 1.0;
+let camWide = false;
+let playerWaveTimer = 0;
+
+const _ray = new THREE.Raycaster();
+const _ndc = new THREE.Vector2();
+const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const _hit = new THREE.Vector3();
+
+function tapToWalk(clientX, clientY) {
+  _ndc.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
+  _ray.setFromCamera(_ndc, camera);
+  if (_ray.ray.intersectPlane(_groundPlane, _hit)) {
+    walkTo(_hit.x, _hit.z);
+  }
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (dlgOpen) closeDialog();
+  canvas.setPointerCapture(e.pointerId);
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (activePointers.size === 1) {
+    primaryId = e.pointerId;
+    downX = e.clientX;
+    downY = e.clientY;
+    isDragging = false;
+  } else if (activePointers.size === 2) {
+    const pts = Array.from(activePointers.values());
+    pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+    pinchStartZoom = camZoom;
+    isDragging = false;
+    input.joyX = 0;
+    input.joyZ = 0;
+    joyEl.classList.remove('active');
+  }
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!activePointers.has(e.pointerId)) return;
+  activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (activePointers.size === 2) {
+    const pts = Array.from(activePointers.values());
+    const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    camZoom = Math.min(1.45, Math.max(0.70, pinchStartZoom * (pinchStartDist / Math.max(20, d))));
+    return;
+  }
+
+  if (e.pointerId !== primaryId) return;
+  const dx = e.clientX - downX;
+  const dy = e.clientY - downY;
+  const dist = Math.hypot(dx, dy);
+
+  if (!isDragging && dist > 12) {
+    isDragging = true;
+    input.hasTarget = false;
+    tapRing.visible = false;
+    joyEl.style.left = `${downX}px`;
+    joyEl.style.top = `${downY}px`;
+    joyEl.classList.add('active');
+  }
+
+  if (isDragging) {
+    const maxR = 42;
+    const clamped = Math.min(dist, maxR);
+    const nx = dx / (dist || 1);
+    const nz = dy / (dist || 1);
+    joyKnob.style.transform = `translate3d(${nx * clamped}px, ${nz * clamped}px, 0)`;
+    input.joyX = nx * (clamped / maxR);
+    input.joyZ = nz * (clamped / maxR);
+  }
+});
+
+function endPointer(e) {
+  if (!activePointers.has(e.pointerId)) return;
+  const wasPrimary = e.pointerId === primaryId;
+  activePointers.delete(e.pointerId);
+
+  if (wasPrimary) {
+    if (!isDragging && activePointers.size === 0) {
+      tapToWalk(e.clientX, e.clientY);
+    }
+    primaryId = null;
+    isDragging = false;
+    input.joyX = 0;
+    input.joyZ = 0;
+    joyEl.classList.remove('active');
+    joyKnob.style.transform = 'translate3d(0,0,0)';
+  }
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+
+canvas.addEventListener('wheel', (e) => {
+  camZoom = Math.min(1.45, Math.max(0.70, camZoom + e.deltaY * 0.0008));
+}, { passive: true });
+
+// -----------------------------------------------------------------------------
+// 5. UI COMPLÈTE (Splash, Toast, Dialogues + Voix + Micro, Carte, Carnet de mots)
+// -----------------------------------------------------------------------------
+const splashEl = document.getElementById('splash');
+document.getElementById('playBtn').addEventListener('click', () => {
+  splashEl.classList.add('hidden');
+  playSfx('clochette', 0.45);
+});
+
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2200);
+}
+
+const dockEl = document.getElementById('dock');
+const promptWrap = document.getElementById('promptWrap');
+const talkBtn = document.getElementById('talkBtn');
+const talkLabel = document.getElementById('talkLabel');
+const dlgBox = document.getElementById('dlgBox');
+const dlgName = document.getElementById('dlgName');
+const dlgRole = document.getElementById('dlgRole');
+const dlgText = document.getElementById('dlgText');
+const dlgSub = document.getElementById('dlgSub');
+const dlgChoices = document.getElementById('dlgChoices');
+const dlgReplay = document.getElementById('dlgReplay');
+const micBtn = document.getElementById('micBtn');
+const micStatus = document.getElementById('micStatus');
+const progPill = document.getElementById('progPill');
+const coinPill = document.getElementById('coinPill');
+
+let nearestNpc = null;
+let lastPromptId = null;
+let dlgOpen = false;
+let activeDlg = null;
+let activeNode = null;
+let coins = 0;
+const metHumans = new Set();
+const heardPhrases = new Map(); // en -> { en, fr, voice }
+
+function updateProgress() {
+  progPill.textContent = `✨ ${metHumans.size}/5`;
+}
+
+function recordPhrase(voice, en, fr) {
+  if (!voice || !en || heardPhrases.has(en)) return;
+  heardPhrases.set(en, { en, fr, voice });
+}
+
+// Reconnaissance vocale native (iPhone Safari & Chrome), avec repli clic instantané
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let activeRec = null;
+
+function stopMic() {
+  if (activeRec) {
+    try { activeRec.stop(); } catch (_) {}
+    activeRec = null;
+  }
+  micBtn.classList.remove('listening');
+  micBtn.textContent = '🎙️ Répondre à voix haute';
+}
+
+function matchChoiceBySpeech(transcript, choices) {
+  const clean = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+  const spoken = clean(transcript);
+  if (!spoken.length) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const ch of choices) {
+    const words = clean(ch.en);
+    let hits = 0;
+    for (const w of spoken) {
+      if (words.includes(w)) hits++;
+    }
+    const score = hits / Math.max(1, Math.min(words.length, spoken.length));
+    if (score > bestScore) {
+      bestScore = score;
+      best = ch;
+    }
+  }
+  return bestScore >= 0.34 ? best : null;
+}
+
+if (!SpeechRec) {
+  micBtn.style.display = 'none';
+} else {
+  micBtn.addEventListener('click', () => {
+    if (!activeDlg || !activeNode) return;
+    if (activeRec) {
+      stopMic();
+      micStatus.textContent = '';
+      return;
+    }
+    stopVoice();
+    const rec = new SpeechRec();
+    rec.lang = 'en-GB';
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    activeRec = rec;
+    micBtn.classList.add('listening');
+    micBtn.textContent = '🎙️ J’écoute…';
+    micStatus.textContent = 'Dis une des réponses en anglais';
+
+    rec.onresult = (ev) => {
+      const heard = ev.results?.[0]?.[0]?.transcript || '';
+      stopMic();
+      const matched = matchChoiceBySpeech(heard, activeNode.choices || []);
+      if (matched) {
+        micStatus.textContent = `✓ « ${heard} »`;
+        playSfx(matched.sfx || 'clic', 0.45);
+        setTimeout(() => {
+          if (matched.to) showDialogNode(activeDlg, matched.to);
+          else closeDialog();
+        }, 380);
+      } else {
+        micStatus.textContent = `Entendu « ${heard} » — réessaie ou touche une réponse`;
+      }
+    };
+    rec.onerror = () => {
+      stopMic();
+      micStatus.textContent = 'Micro indisponible — touche une réponse';
+    };
+    rec.onend = () => stopMic();
+    try { rec.start(); } catch (_) { stopMic(); }
+  });
+}
+
+function showDialogNode(dlg, nodeId) {
+  const node = dlg.nodes[nodeId];
+  if (!node) {
+    closeDialog();
+    return;
+  }
+  stopMic();
+  micStatus.textContent = '';
+  activeDlg = dlg;
+  activeNode = node;
+
+  dlgName.textContent = dlg.name;
+  dlgRole.textContent = dlg.role;
+  dlgText.textContent = node.en;
+  dlgSub.textContent = node.fr;
+  dlgReplay.style.display = dlg.voice ? 'inline-flex' : 'none';
+  micBtn.style.display = (SpeechRec && dlg.voice) ? 'inline-flex' : 'none';
+
+  if (dlg.voice) {
+    recordPhrase(dlg.voice, node.en, node.fr);
+    playVoice(dlg.voice, node.en);
+  } else if (dlg.sfx && nodeId === dlg.start) {
+    playSfx(dlg.sfx, 0.55);
+  }
+
+  if (node.done && dlg.voice && !metHumans.has(dlg.id)) {
+    metHumans.add(dlg.id);
+    updateProgress();
+    playSfx('etape', 0.5);
+    showToast(`✨ ${dlg.name} rencontré ! (${metHumans.size}/5)`);
+  }
+
+  dlgChoices.innerHTML = '';
+  for (const ch of node.choices || []) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-en">${ch.en}</span><span class="choice-fr">${ch.fr}</span>`;
+    btn.addEventListener('click', () => {
+      playSfx(ch.sfx || 'clic', 0.45);
+      if (ch.to) showDialogNode(dlg, ch.to);
+      else closeDialog();
+    });
+    dlgChoices.appendChild(btn);
+  }
+}
+
+function openDialog(npc) {
+  const dlg = DIALOGUES[npc.id];
+  if (!dlg) return;
+  dlg.id = npc.id;
+  dlgOpen = true;
+  input.hasTarget = false;
+  tapRing.visible = false;
+  dlgBox.classList.remove('hidden');
+  promptWrap.classList.add('hidden');
+  dockEl.classList.add('hidden');
+  playSfx('clochette', 0.35);
+  showDialogNode(dlg, dlg.start);
+}
+
+function closeDialog() {
+  dlgOpen = false;
+  activeDlg = null;
+  activeNode = null;
+  stopMic();
+  stopVoice();
+  dlgBox.classList.add('hidden');
+  dockEl.classList.remove('hidden');
+  lastPromptId = null;
+}
+
+talkBtn.addEventListener('click', () => { if (nearestNpc) openDialog(nearestNpc); });
+dlgReplay.addEventListener('click', () => {
+  if (activeDlg && activeNode && activeDlg.voice) playVoice(activeDlg.voice, activeNode.en);
+});
+document.getElementById('dlgClose').addEventListener('click', closeDialog);
+
+// Modale Carte
+const mapModal = document.getElementById('mapModal');
+const mapList = document.getElementById('mapList');
+
+function openMap() {
+  mapList.innerHTML = '';
+  const spots = [
+    { icon: '🥐', title: 'Boulangerie · Tom', sub: 'Commander des croissants', x: -5.4, z: -5.2, id: 'tom' },
+    { icon: '🌷', title: 'Fleuriste · Rosa', sub: 'Faire connaissance', x: 5.4, z: -5.1, id: 'rosa' },
+    { icon: '⛲', title: 'Fontaine · Leo', sub: 'Discuter sur la place', x: -2.4, z: 2.3, id: 'leo' },
+    { icon: '☕', title: 'Café · Maya', sub: 'Indiquer la poste', x: 8.1, z: 0.4, id: 'maya' },
+    { icon: '🏠', title: 'Maison d’Arthur · Sam', sub: 'Pommes fraîches', x: -7.9, z: 0.4, id: 'sam' },
+    { icon: '🐱', title: 'Marmalade le chat', sub: 'Près de la fontaine', x: 2.6, z: 1.6, id: 'cat' },
+  ];
+  for (const s of spots) {
+    const done = metHumans.has(s.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-item';
+    btn.innerHTML = `
+      <div>
+        <span class="map-title">${s.icon} ${s.title}</span>
+        <span class="map-sub">${s.sub}</span>
+      </div>
+      <span class="map-tag ${done ? 'done' : ''}">${done ? '✓ Vu' : 'Y aller'}</span>
+    `;
+    btn.addEventListener('click', () => {
+      playSfx('clic', 0.4);
+      mapModal.classList.add('hidden');
+      walkTo(s.x, s.z);
+    });
+    mapList.appendChild(btn);
+  }
+  mapModal.classList.remove('hidden');
+}
+
+document.getElementById('mapBtn').addEventListener('click', openMap);
+document.getElementById('mapClose').addEventListener('click', () => mapModal.classList.add('hidden'));
+mapModal.addEventListener('click', (e) => { if (e.target === mapModal) mapModal.classList.add('hidden'); });
+
+// Modale Carnet de mots
+const wordsModal = document.getElementById('wordsModal');
+const wordsList = document.getElementById('wordsList');
+
+function openWords() {
+  wordsList.innerHTML = '';
+  if (heardPhrases.size === 0) {
+    wordsList.innerHTML = '<div class="word-item"><span class="map-sub">Parle à un habitant sur la place pour débloquer tes premières phrases !</span></div>';
+  } else {
+    for (const item of heardPhrases.values()) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'word-item';
+      btn.innerHTML = `
+        <div>
+          <span class="map-title">${item.en}</span>
+          <span class="map-sub">${item.fr}</span>
+        </div>
+        <span class="map-tag">🔊</span>
+      `;
+      btn.addEventListener('click', () => playVoice(item.voice, item.en));
+      wordsList.appendChild(btn);
+    }
+  }
+  wordsModal.classList.remove('hidden');
+}
+
+document.getElementById('wordsBtn').addEventListener('click', openWords);
+document.getElementById('wordsClose').addEventListener('click', () => wordsModal.classList.add('hidden'));
+wordsModal.addEventListener('click', (e) => { if (e.target === wordsModal) wordsModal.classList.add('hidden'); });
+
+// Bouton Coucou
+document.getElementById('waveBtn').addEventListener('click', () => {
+  playerWaveTimer = 1.15;
+  playSfx('clochette', 0.4);
+});
+
+// Contrôles supérieurs
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', () => {
+  setMuted(!isMuted());
+  soundBtn.textContent = isMuted() ? '🔇' : '🔊';
+});
+document.getElementById('moodBtn').addEventListener('click', () => selectMood(moodIdx + 1));
+
+const qualBtn = document.getElementById('qualBtn');
+qualBtn.addEventListener('click', () => {
+  qualIdx = (qualIdx + 1) % QUAL_MODES.length;
+  const mode = QUAL_MODES[qualIdx];
+  qualBtn.textContent = mode;
+  if (mode === 'ECO') applyResolution(1.0);
+  else if (mode === 'MAX') applyResolution(Math.min(window.devicePixelRatio || 1, 2.0));
+  else applyResolution(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75));
+});
+document.getElementById('camBtn').addEventListener('click', () => { camWide = !camWide; });
+
+const perfBtn = document.getElementById('perfBtn');
+const perfFps = document.getElementById('perfFps');
+const perfCalls = document.getElementById('perfCalls');
+const perfTris = document.getElementById('perfTris');
+perfBtn.addEventListener('click', () => perfBtn.classList.toggle('compact'));
+
+// -----------------------------------------------------------------------------
+// 6. COLLISIONS RAPIDES
+// -----------------------------------------------------------------------------
+function resolveCollisions(ent, radius) {
+  const dxC = ent.x;
+  const dzC = ent.z + 1.5;
+  const distC = Math.hypot(dxC, dzC);
+  if (distC > 18.8) {
+    const s = 18.8 / distC;
+    ent.x = dxC * s;
+    ent.z = -1.5 + dzC * s;
+  }
+
+  for (let i = 0; i < town.colliders.length; i++) {
+    const c = town.colliders[i];
+    const dx = ent.x - c.x;
+    const dz = ent.z - c.z;
+    const minD = c.r + radius;
+    const d2 = dx * dx + dz * dz;
+    if (d2 < minD * minD && d2 > 0.0001) {
+      const d = Math.sqrt(d2);
+      const push = (minD - d) / d;
+      ent.x += dx * push;
+      ent.z += dz * push;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 7. BOUCLE PRINCIPALE 60+ FPS (pause auto si onglet caché + DPR adaptatif)
+// -----------------------------------------------------------------------------
+const _camGoal = new THREE.Vector3();
+const _lookGoal = new THREE.Vector3();
+const _camCurrentLook = new THREE.Vector3(0, 1.0, 2.0);
+
+let lastTime = performance.now();
+let elapsed = 0;
+let frames = 0;
+let fpsAcc = 0;
+let hudTimer = 0;
+let paused = false;
+
+document.addEventListener('visibilitychange', () => {
+  paused = document.hidden;
+  if (!paused) lastTime = performance.now();
+});
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (paused) return;
+
+  const rawDt = (now - lastTime) * 0.001;
+  lastTime = now;
+  const dt = Math.min(rawDt, 0.05);
+  elapsed += dt;
+
+  // Transition douce d'ambiance
+  const mLerp = 1 - Math.exp(-dt * 4.5);
+  bgColor.lerp(targetMood.bg, mLerp);
+  SHARED_UNIFORMS.uTime.value = elapsed;
+  SHARED_UNIFORMS.uSunDir.value.lerp(targetMood.sunDir, mLerp).normalize();
+  SHARED_UNIFORMS.uSunColor.value.lerp(targetMood.sunColor, mLerp);
+  SHARED_UNIFORMS.uSkyColor.value.lerp(targetMood.skyColor, mLerp);
+  SHARED_UNIFORMS.uSkyZenith.value.lerp(targetMood.skyZenith, mLerp);
+  SHARED_UNIFORMS.uSkyHorizon.value.lerp(targetMood.skyHorizon, mLerp);
+  SHARED_UNIFORMS.uGroundColor.value.lerp(targetMood.groundColor, mLerp);
+  SHARED_UNIFORMS.uFogColor.value.lerp(targetMood.fogColor, mLerp);
+  SHARED_UNIFORMS.uRimColor.value.lerp(targetMood.rimColor, mLerp);
+  SHARED_UNIFORMS.uNight.value += (targetMood.night - SHARED_UNIFORMS.uNight.value) * mLerp;
+
+  // Déplacement du joueur
+  let vx = input.joyX;
+  let vz = input.joyZ;
+  if (keys.KeyW || keys.ArrowUp) vz -= 1;
+  if (keys.KeyS || keys.ArrowDown) vz += 1;
+  if (keys.KeyA || keys.ArrowLeft) vx -= 1;
+  if (keys.KeyD || keys.ArrowRight) vx += 1;
+
+  if (Math.hypot(vx, vz) > 0.05) {
+    input.hasTarget = false;
+    tapRing.visible = false;
+    if (dlgOpen) closeDialog();
+    const len = Math.hypot(vx, vz);
+    if (len > 1) { vx /= len; vz /= len; }
+  } else if (input.hasTarget && !dlgOpen) {
+    const dx = input.targetX - player.x;
+    const dz = input.targetZ - player.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.28) {
+      input.hasTarget = false;
+      tapRing.visible = false;
+    } else {
+      const f = Math.min(1, d * 1.4);
+      vx = (dx / d) * f;
+      vz = (dz / d) * f;
+    }
+  }
+
+  const maxSpeed = 4.6;
+  const speed = Math.hypot(vx, vz) * maxSpeed;
+  let wantYaw = player.yaw;
+
+  if (speed > 0.08 && !dlgOpen) {
+    player.x += vx * maxSpeed * dt;
+    player.z += vz * maxSpeed * dt;
+    resolveCollisions(player, 0.42);
+    wantYaw = Math.atan2(vx, vz);
+  }
+
+  if (playerWaveTimer > 0) playerWaveTimer = Math.max(0, playerWaveTimer - dt);
+  animatePerson(player, dt, elapsed, dlgOpen ? 0 : speed, wantYaw, playerWaveTimer > 0);
+  town.setDynamicShadow(0, player.x, player.z, 1.05);
+
+  if (tapRing.visible) {
+    tapRing.scale.setScalar(0.85 + Math.sin(elapsed * 7.5) * 0.16);
+  }
+
+  // PNJ & détection de proximité
+  let bestNpc = null;
+  let bestDist = 3.0;
+
+  for (let i = 0; i < npcs.length; i++) {
+    const n = npcs[i];
+    const p = n.person;
+    const dx = player.x - p.x;
+    const dz = player.z - p.z;
+    const dist = Math.hypot(dx, dz);
+    const near = dist < 3.4;
+    const yaw = near ? Math.atan2(dx, dz) : n.baseYaw;
+
+    animatePerson(p, dt, elapsed, 0, yaw, near && !dlgOpen);
+    town.setDynamicShadow(1 + i, p.x, p.z, 1.0);
+
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestNpc = n;
+    }
+  }
+
+  // Balade douce du chat Marmalade
+  cat.angle += dt * 0.42;
+  const nextCx = 3.1 * Math.cos(cat.angle);
+  const nextCz = -1.2 + 3.1 * Math.sin(cat.angle);
+  cat.yaw = Math.atan2(nextCx - cat.x, nextCz - cat.z);
+  cat.x = nextCx;
+  cat.z = nextCz;
+  cat.root.position.set(cat.x, Math.abs(Math.sin(elapsed * 6.5)) * 0.04, cat.z);
+  cat.root.rotation.y = cat.yaw;
+  town.setDynamicShadow(6, cat.x, cat.z, 0.72);
+
+  if (Math.hypot(player.x - cat.x, player.z - cat.z) < bestDist) {
+    bestNpc = cat;
+  }
+
+  // Petit train au loin sur la colline (passe doucement toutes les ~24 s)
+  if (trainObj) {
+    const tx = ((elapsed * 3.8) % 92) - 46;
+    trainObj.position.set(tx, 0.15, -20.5);
+  }
+
+  // Pièces d'or & repères de quête
+  town.updateCoins(elapsed, player.x, player.z, () => {
+    coins++;
+    coinPill.textContent = `£${coins}`;
+    playSfx('piece', 0.55);
+    showToast(`£1 trouvé ! (Total : £${coins})`);
+  });
+  town.updateMarkers(elapsed, npcs, metHumans);
+  town.flushShadows();
+  town.updateAtmosphere(elapsed);
+
+  // Bouton contextuel
+  nearestNpc = bestNpc;
+  const nextId = (!dlgOpen && nearestNpc) ? nearestNpc.id : null;
+  if (nextId !== lastPromptId) {
+    lastPromptId = nextId;
+    if (nextId) {
+      talkLabel.textContent = nearestNpc.isCat ? `Caresser ${nearestNpc.name}` : `Parler à ${nearestNpc.name}`;
+      promptWrap.classList.remove('hidden');
+    } else {
+      promptWrap.classList.add('hidden');
+    }
+  }
+
+  // Caméra Animal Crossing
+  SHARED_UNIFORMS.uBendOrigin.value.set(player.x, player.z);
+  const zOff = (camWide ? 15.5 : 10.6) * camZoom;
+  const yOff = (camWide ? 10.2 : 6.6) * camZoom;
+
+  _camGoal.set(player.x * 0.88, yOff, player.z + zOff);
+  _lookGoal.set(player.x, 1.05, player.z - 2.2);
+
+  const camDamp = 1 - Math.exp(-dt * 6.5);
+  camera.position.lerp(_camGoal, camDamp);
+  _camCurrentLook.lerp(_lookGoal, camDamp);
+  camera.lookAt(_camCurrentLook);
+
+  renderer.render(scene, camera);
+
+  // Télémétrie & DPR adaptatif (2x/s max)
+  frames++;
+  fpsAcc += rawDt;
+  hudTimer += rawDt;
+  if (hudTimer >= 0.5) {
+    const fps = Math.round(frames / fpsAcc);
+    const avgMs = (fpsAcc / frames) * 1000;
+    perfFps.textContent = `${fps} FPS`;
+    perfCalls.textContent = `${renderer.info.render.calls} draws`;
+    perfTris.textContent = `${(renderer.info.render.triangles / 1000).toFixed(1)}k tris`;
+
+    if (QUAL_MODES[qualIdx] === 'AUTO') {
+      const maxDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75);
+      if (avgMs > 22 && currentDpr > 0.85) {
+        applyResolution(Math.max(0.85, +(currentDpr - 0.15).toFixed(2)));
+      } else if (avgMs < 14 && currentDpr < maxDpr) {
+        applyResolution(Math.min(maxDpr, +(currentDpr + 0.1).toFixed(2)));
+      }
+    }
+    frames = 0;
+    fpsAcc = 0;
+    hudTimer = 0;
+  }
+}
+
+requestAnimationFrame(tick);
