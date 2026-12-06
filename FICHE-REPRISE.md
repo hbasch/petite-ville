@@ -1,10 +1,19 @@
-# Chatterville : fiche de reprise (à jour au 4 décembre 2026, 16 h)
+# Chatterville : fiche de reprise (à jour au 6 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 6/12, suite : la v2 de Gemini reprise, vérifiée et poussée (commit `6685d11`)
+
+- **Repris** le travail de Gemini (jamais poussé, dossier `C:\Users\hadri\.gemini\antigravity\scratch\chatterville-v2`) dans `v2/` : histoires dans `v2/src/story-en.js` et `v2/src/story-pl.js`, boulangerie de Tom avec ardoise des prix, étal de Fiona (Kasia à Wrocław), carte postale de maman (Mrs Brodie), 4 valises devant le Ratusz, carte de Babcia. Chemins remis en `../assets` et `../audio`. En ligne : hbasch.github.io/petite-ville/v2/ (`?lang=en` ou `?lang=pl`).
+- **Vérifié sans écran** (`outils/tests/v2/v2play.py LANG [itérations] [-1 = recharger à chaque étape]`, outil `?debug` → `window.V2DBG`) : Édimbourg ch. 1 et 2 de bout en bout avec la carte postale et le courrier de maman ; Wrocław jours 1 et 2 de bout en bout ; rechargement de la page à chaque étape des deux histoires ; achat chez Fiona et Kasia (`v2shop.py`). Aucune erreur JavaScript.
+- **Corrigé** : voix robot remise par Gemini → silence (décision du 4/12) ; répliques de fin et « Pardon ? » du jeu principal remises (Gemini les avait enlevées) ; sortir de la boulangerie pendant le service bloquait la partie ; fin du ch. 1 : « Explorer d'abord » ou un rechargement bloquaient avant le ch. 2 (carte reproposée au chargement et en entrant chez Tom) ; Wrocław : objectif manquant au guichet, repère sur Rosa (au repère fixe on ne pouvait parler qu'à Maya).
+- **Voix** : Wrocław 38/38 répliques d'histoire voisées. Édimbourg : aucune réplique de l'histoire d'Arthur n'a de voix (pareil dans le jeu principal : les 333 voix anglaises viennent de l'ancienne pratique libre, compte gratuit). Silence donc, en attendant une décision.
+- **Écarts voulus de Gemini, gardés** : Tom fait travailler dans sa boutique (« Come inside the bakery », service avec l'ardoise), le courrier de maman arrive dès la fin du ch. 1.
+- **Pas testé** : sur un vrai iPhone (à faire par l'utilisateur), personnages Meshy (le test sans écran garde les personnages en code).
 
 ## 6/12 : décision sur la base du projet
 
