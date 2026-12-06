@@ -813,3 +813,340 @@ html, body {
   justify-content: center;
 }
 .postcard-actions a { text-decoration: none; }
+
+
+/* ---------------- BANDEAU NARRATIF, NUIT, TPR, CARTES POSTALES & HISTOIRE ---------------- */
+.side-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 11px;
+  background: #fff8ea;
+  border-color: #e6c68a;
+  color: #8a5614;
+  cursor: pointer;
+}
+.side-pill.hidden { display: none; }
+
+.icon-btn.needed {
+  border-color: var(--accent);
+  border-bottom-color: var(--accent-lip);
+  background: #ffe9dd;
+  color: var(--accent);
+  animation: pulseNeed 1.6s ease-in-out infinite;
+}
+@keyframes pulseNeed {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+
+.talk-btn.orange {
+  background: #dd6b20;
+  border-color: #ad4d11;
+  border-bottom-color: #ad4d11;
+  box-shadow: 0 10px 24px rgba(221, 107, 32, 0.36);
+}
+
+.caption-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(94vw, 470px);
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-bottom: 4px solid var(--border-lip);
+  border-radius: 22px;
+  padding: 16px 18px 15px;
+  box-shadow: 0 18px 44px rgba(32, 23, 18, 0.30);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.caption-bar.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px);
+}
+.caption-bar p {
+  margin: 0;
+  font-family: var(--font-disp);
+  font-size: 16.5px;
+  line-height: 1.42;
+  color: var(--ink);
+}
+.caption-bar .talk-btn {
+  align-self: flex-end;
+}
+
+.night-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: radial-gradient(circle at 50% 38%, #222e56 0%, #10162c 100%);
+  color: #fbf5ea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  text-align: center;
+  transition: opacity 0.55s ease;
+}
+.night-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.night-moon {
+  font-size: 52px;
+  color: #ffe396;
+  line-height: 1;
+}
+.night-overlay p {
+  margin: 0;
+  max-width: 420px;
+  font-family: var(--font-disp);
+  font-size: 19px;
+  line-height: 1.45;
+}
+.night-zzz {
+  font-size: 14px;
+  letter-spacing: 0.35em;
+  opacity: 0.72;
+  font-weight: 700;
+}
+
+.reveal-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--border-lip);
+  background: var(--paper-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reveal-btn.hidden, .seg-btn.hidden, .dlg-text.hidden { display: none; }
+
+.dlg-tip {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  background: #fff3d6;
+  border: 1.5px solid #e6c680;
+  color: #784c0c;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.dlg-tip.hidden { display: none; }
+
+.choice-btn.gesture {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.choice-btn.gesture .choice-en {
+  font-size: 21px;
+  line-height: 1;
+}
+.choice-btn.gesture .choice-fr {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.story-card {
+  width: min(94vw, 450px);
+  max-height: 84vh;
+  overflow-y: auto;
+}
+.story-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-disp);
+  font-size: 22px;
+  color: var(--ink);
+}
+.story-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.story-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.story-actions .talk-btn, .story-actions .seg-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 16px;
+  font-size: 14px;
+}
+
+/* Grille de mots polonais (« Tes premiers mots / Tes nouveaux mots ») */
+.plw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.plw-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  border-bottom: 3px solid var(--border-lip);
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+.plw-btn:active { transform: translateY(1px); border-color: var(--accent); }
+.plw-btn i { font-style: normal; font-size: 21px; line-height: 1.1; }
+.plw-btn b { font-size: 12.5px; font-weight: 800; color: var(--accent); text-align: center; }
+.plw-btn small { font-size: 10.5px; color: var(--ink-soft); font-weight: 600; text-align: center; }
+
+/* Carte postale ancienne de Babcia (Wrocław Jour 2) */
+.babcia-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fffaf0;
+  border: 2px solid #d9c39e;
+  margin-bottom: 12px;
+}
+.babcia-pic {
+  border-radius: 11px;
+  background: linear-gradient(150deg, #e8c396 0%, #c98a63 100%);
+  color: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  text-align: center;
+  gap: 4px;
+}
+.babcia-pic i { font-style: normal; font-size: 32px; }
+.babcia-pic span { font-family: var(--font-disp); font-size: 12px; font-weight: 700; }
+.babcia-txt {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-disp);
+  font-size: 14px;
+  color: var(--ink);
+}
+.babcia-txt b {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #f5e2bd;
+  color: #824b12;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+}
+
+/* Compositeur de Carte Postale pour Maman (Édimbourg) */
+.postcard-composer {
+  width: min(95vw, 460px);
+  max-height: 86vh;
+}
+.pc-preview-card {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fffdf8;
+  border: 1.5px solid var(--border);
+  margin-bottom: 10px;
+}
+.pc-thumb {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.pc-preview-back {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.pc-live-msg {
+  font-family: var(--font-disp);
+  color: var(--ink);
+  flex: 1;
+}
+.pc-live-addr {
+  border-left: 1px solid var(--border);
+  padding-left: 7px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+.pc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 30vh;
+}
+.pc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pc-opt {
+  flex: 1 1 30%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fffdf8;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.pc-opt.on {
+  border-color: var(--accent);
+  background: #fff0e8;
+}
+.pc-opt b { display: block; font-size: 11.5px; color: var(--ink); }
+.pc-opt small { display: block; font-size: 10px; color: var(--ink-soft); }
+
+.name-input {
+  width: 118px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  user-select: text;
+  -webkit-user-select: text;
+}

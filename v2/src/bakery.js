@@ -1,15 +1,69 @@
-﻿import * as THREE from 'three';
-import { createStaticBuilder } from './geo.js?v=12';
-import { createClayMaterial } from './shaders.js?v=12';
+import * as THREE from 'three';
+import { createStaticBuilder } from './geo.js';
+import { createClayMaterial } from './shaders.js';
 
 /**
- * Intérieur 3D de la boulangerie « Chez Tom » :
+ * Intérieur 3D de la boulangerie « Chez Tom » / « Piekarnia Tomka » :
  * - TOUT le décor (carrelage damier, murs boisés, four à pain rougeoyant, comptoir,
- *   étagères, baguettes, croissants, beignets, gâteau, lampes suspendues) est fusionné
- *   en UN SEUL mesh = 1 draw call GPU !
- * - 0 shadowMap, 0 lumière dynamique, courbure désactivée à l'intérieur.
+ *   étagères, pains aux graines & blancs, baguettes, croissants, beignets, cupcakes, gâteau)
+ *   est fusionné en UN SEUL mesh = 1 draw call GPU !
+ * - + 1 ardoise lisible des prix (CanvasTexture 512x256) au mur derrière Tom pour calculer
+ *   l'addition des clients comme dans la V1 (« The prices are on the board! »).
  */
-export function buildBakeryInterior(scene) {
+function makeChalkboardMesh(city = 'en') {
+  const cvs = document.createElement('canvas');
+  cvs.width = 512;
+  cvs.height = 256;
+  const ctx = cvs.getContext('2d');
+
+  ctx.fillStyle = '#25312e';
+  ctx.fillRect(0, 0, 512, 256);
+  ctx.strokeStyle = 'rgba(255, 246, 224, 0.35)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(12, 12, 488, 232);
+
+  ctx.fillStyle = '#ffe59e';
+  ctx.font = '800 25px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(city === 'pl' ? 'PIEKARNIA TOMKA' : 'TOM’S BAKERY · PRICES', 256, 44);
+
+  ctx.fillStyle = '#fff9ee';
+  ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+  const rows = city === 'pl'
+    ? [
+        ['Rogalik', '4 zł', 'Bagietka', '5 zł'],
+        ['Chleb',   '6 zł', 'Pączek',   '3 zł'],
+        ['Kawa',    '5 zł', 'Tort',    '18 zł'],
+      ]
+    : [
+        ['Croissant', '£1.20', 'Doughnut', '£1.50'],
+        ['Baguette',  '£2.10', 'Cupcake',  '£1.80'],
+        ['Loaf',      '£2.80', 'Tea',      '£1.50'],
+      ];
+
+  rows.forEach((r, idx) => {
+    const y = 96 + idx * 52;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fff9ee';
+    ctx.fillText(r[0], 34, y);
+    ctx.fillText(r[2], 276, y);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#ffd97d';
+    ctx.fillText(r[1], 236, y);
+    ctx.fillText(r[3], 478, y);
+  });
+
+  const tex = new THREE.CanvasTexture(cvs);
+  tex.minFilter = THREE.LinearFilter;
+  const geo = new THREE.PlaneGeometry(2.45, 1.18);
+  const mat = new THREE.MeshBasicMaterial({ map: tex });
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(0.35, 3.05, -3.14);
+  m.frustumCulled = false;
+  return m;
+}
+
+export function buildBakeryInterior(scene, city = 'en') {
   const group = new THREE.Group();
   group.visible = false;
   scene.add(group);
@@ -25,147 +79,119 @@ export function buildBakeryInterior(scene) {
         x: (ix + 0.5) * tileW,
         y: -0.04,
         z: (iz + 0.5) * tileW,
-        color: alt ? '#f5e6cc' : '#e6caa3',
+        color: alt ? '#f5e6cc' : '#e4c59c',
         groundAo: false,
-        jitter: 0.01,
+        jitter: 0.008,
       });
     }
   }
 
+  // Tapis d'accueil devant l'entrée
+  b.box(1.9, 0.03, 0.95, { x: -0.2, y: 0.015, z: 2.35, color: '#b54c3b', groundAo: false });
+
   // 2. Murs + boiseries basses + poutres
-  // Mur du fond (z = -3.4)
   b.box(8.8, 4.4, 0.28, { x: 0, y: 2.2, z: -3.4, color: '#fae9cd' });
-  b.box(8.8, 1.15, 0.34, { x: 0, y: 0.58, z: -3.36, color: '#b57c4e' });
+  b.box(8.8, 1.15, 0.34, { x: 0, y: 0.58, z: -3.36, color: '#b07648' });
   b.box(8.8, 0.14, 0.38, { x: 0, y: 1.18, z: -3.34, color: '#cfa06e', groundAo: false });
 
-  // Mur gauche (x = -4.2) + grande fenêtre ensoleillée
+  // Mur gauche + grande fenêtre ensoleillée
   b.box(0.28, 4.4, 7.2, { x: -4.2, y: 2.2, z: 0, color: '#f7e3c2' });
-  b.box(0.34, 1.15, 7.2, { x: -4.16, y: 0.58, z: 0, color: '#b57c4e' });
-  // Fenêtre lumineuse sur le mur gauche
+  b.box(0.34, 1.15, 7.2, { x: -4.16, y: 0.58, z: 0, color: '#b07648' });
   b.box(0.16, 1.65, 2.2, { x: -4.04, y: 2.35, z: 0.4, color: '#fff8ec', groundAo: false });
-  b.box(0.18, 1.42, 1.96, { x: -4.02, y: 2.35, z: 0.4, color: '#ffe5a8', emissive: 0.82, groundAo: false });
+  b.box(0.18, 1.42, 1.96, { x: -4.02, y: 2.35, z: 0.4, color: '#ffe5a8', emissive: 0.85, groundAo: false });
   b.box(0.22, 0.07, 1.96, { x: -4.00, y: 2.35, z: 0.4, color: '#fff8ec', groundAo: false });
   b.box(0.22, 1.42, 0.07, { x: -4.00, y: 2.35, z: 0.4, color: '#fff8ec', groundAo: false });
 
-  // Mur droit (x = +4.2)
+  // Mur droit + escalier du fond montant vers ta chambre sous les toits !
   b.box(0.28, 4.4, 7.2, { x: 4.2, y: 2.2, z: 0, color: '#f7e3c2' });
-  b.box(0.34, 1.15, 7.2, { x: 4.16, y: 0.58, z: 0, color: '#b57c4e' });
+  b.box(0.34, 1.15, 7.2, { x: 4.16, y: 0.58, z: 0, color: '#b07648' });
+  for (let st = 0; st < 5; st++) {
+    b.box(0.95, 0.24 * (st + 1), 0.44, { x: 3.55, y: 0.12 * (st + 1), z: -1.1 - st * 0.42, color: '#9c663c' });
+  }
+  // Porte de l'escalier menant à la chambre (« room above the bakery » / « Tu jest łóżko »)
+  b.box(0.14, 1.95, 0.96, { x: 4.02, y: 2.15, z: -2.65, color: '#7d4e2d', groundAo: false });
 
   // Poutres bois au plafond
   for (const bz of [-2.2, 0.0, 2.2]) {
     b.box(8.6, 0.24, 0.26, { x: 0, y: 4.15, z: bz, color: '#8f5d38', groundAo: false });
   }
 
-  // 3. Four à pain traditionnel en briques (fond gauche)
-  b.box(2.1, 1.15, 1.35, { x: -2.6, y: 0.58, z: -2.55, color: '#c47455' });
-  b.cyl(0.95, 1.02, 1.25, 12, { x: -2.6, y: 1.72, z: -2.55, color: '#cc7b5b', groundAo: false });
-  b.cyl(0.26, 0.30, 1.9, 8, { x: -2.6, y: 3.1, z: -2.65, color: '#b56a4e', groundAo: false });
-  // Bouche du four rougeoyante (braises chaudes bien visibles devant le dôme de briques)
-  b.box(0.88, 0.64, 0.16, { x: -2.6, y: 1.50, z: -1.56, color: '#5c3c2e', groundAo: false });
-  b.box(0.68, 0.46, 0.18, { x: -2.6, y: 1.48, z: -1.53, color: '#ff8a3d', emissive: 1.0, groundAo: false });
+  // 3. Four à pain traditionnel en briques + sac de farine & rouleau (fond gauche)
+  b.box(2.1, 1.15, 1.35, { x: -2.75, y: 0.58, z: -2.55, color: '#c47455' });
+  b.cyl(0.95, 1.02, 1.25, 12, { x: -2.75, y: 1.72, z: -2.55, color: '#cc7b5b', groundAo: false });
+  b.cyl(0.26, 0.30, 1.9, 8, { x: -2.75, y: 3.1, z: -2.65, color: '#b56a4e', groundAo: false });
+  b.box(0.88, 0.64, 0.16, { x: -2.75, y: 1.50, z: -1.56, color: '#5c3c2e', groundAo: false });
+  b.box(0.68, 0.46, 0.18, { x: -2.75, y: 1.48, z: -1.53, color: '#ff8a3d', emissive: 1.0, groundAo: false });
+  // Gros sac de farine posé près du four
+  b.cyl(0.30, 0.34, 0.68, 10, { x: -3.55, y: 0.34, z: -1.45, color: '#f5ecda' });
 
-  // 4. Étagères murales remplies de pains et gâteaux (fond centre & droite)
-  for (const sy of [1.85, 2.65]) {
-    b.box(4.2, 0.12, 0.55, { x: 1.35, y: sy, z: -3.02, color: '#a86e40', groundAo: false });
-    // Miches rondes dorées
-    for (let i = 0; i < 4; i++) {
-      b.sphere(0.24, 1, {
-        x: -0.25 + i * 1.05, y: sy + 0.20, z: -3.0,
-        sx: 1.25, sy: 0.72, sz: 0.95,
-        color: i % 2 === 0 ? '#e3a148' : '#d68c3a',
-        groundAo: false,
-      });
-    }
+  // 4. Étagères murales de pains (pains blancs ET pains aux graines dorés) + cadre de l'ardoise
+  b.box(2.65, 1.36, 0.10, { x: 0.35, y: 3.05, z: -3.22, color: '#8a5834', groundAo: false });
+  b.box(3.8, 0.12, 0.55, { x: 0.55, y: 1.88, z: -3.02, color: '#a86e40', groundAo: false });
+  for (let i = 0; i < 4; i++) {
+    const lx = -0.85 + i * 0.95;
+    const seeded = i % 2 === 1;
+    b.sphere(0.24, 1, {
+      x: lx, y: 2.08, z: -3.0,
+      sx: 1.28, sy: 0.72, sz: 0.95,
+      color: seeded ? '#b87635' : '#eab057',
+      groundAo: false,
+    });
   }
 
-  // Tableau noir "FRESH BREAD" au mur du fond
-  b.box(1.75, 0.95, 0.08, { x: 0.0, y: 3.35, z: -3.22, color: '#8f5d38', groundAo: false });
-  b.box(1.55, 0.76, 0.10, { x: 0.0, y: 3.35, z: -3.20, color: '#2e3836', groundAo: false });
+  // 5. Grand comptoir en bois + vitrine à pâtisseries (z = -0.55, laisse de la place aux clients devant !)
+  const cz = -0.55;
+  b.box(5.8, 0.96, 1.05, { x: 0.1, y: 0.48, z: cz, color: '#b87f50' });
+  b.box(6.05, 0.12, 1.22, { x: 0.1, y: 1.00, z: cz, color: '#fff4e3', groundAo: false });
 
-  // 5. Grand comptoir en bois + vitrine à pâtisseries (z = -0.35)
-  b.box(5.6, 0.96, 1.05, { x: 0.2, y: 0.48, z: -0.35, color: '#b87f50' });
-  b.box(5.85, 0.12, 1.22, { x: 0.2, y: 1.00, z: -0.35, color: '#fff4e3', groundAo: false });
-
-  // Plateaux sur le comptoir :
-  // a) Croissants dorés (gauche)
-  b.box(1.05, 0.06, 0.72, { x: -1.65, y: 1.09, z: -0.32, color: '#d9c4a3', groundAo: false });
-  for (const [cx, cz] of [[-1.9, -0.45], [-1.45, -0.45], [-1.68, -0.18]]) {
-    b.sphere(0.16, 1, { x: cx, y: 1.19, z: cz, sx: 1.45, sy: 0.65, sz: 0.85, ry: 0.3, color: '#eab04d', groundAo: false });
+  // a) Plateau de croissants dorés (extrême gauche)
+  b.box(0.95, 0.06, 0.68, { x: -2.15, y: 1.09, z: cz + 0.04, color: '#d9c4a3', groundAo: false });
+  for (const [cx, oz] of [[-2.35, -0.12], [-1.95, -0.12], [-2.15, 0.16]]) {
+    b.sphere(0.15, 1, { x: cx, y: 1.19, z: cz + oz, sx: 1.45, sy: 0.65, sz: 0.85, ry: 0.3, color: '#eab04d', groundAo: false });
   }
 
-  // b) Panier de baguettes (centre-gauche)
-  b.cyl(0.28, 0.24, 0.52, 10, { x: -0.55, y: 1.32, z: -0.38, color: '#a86e40', groundAo: false });
-  for (const [bx, bz, rx] of [[-0.62, -0.35, 0.18], [-0.52, -0.42, -0.15], [-0.46, -0.32, 0.12]]) {
-    b.cyl(0.065, 0.065, 0.68, 8, { x: bx, y: 1.62, z: bz, rx, rz: 0.14, color: '#e3a246', groundAo: false });
+  // b) Panier de baguettes + miches de pain (centre-gauche)
+  b.cyl(0.26, 0.22, 0.48, 10, { x: -1.12, y: 1.30, z: cz - 0.05, color: '#a86e40', groundAo: false });
+  for (const [bx, rx] of [[-1.18, 0.18], [-1.08, -0.15], [-1.02, 0.12]]) {
+    b.cyl(0.06, 0.06, 0.66, 8, { x: bx, y: 1.60, z: cz - 0.05, rx, rz: 0.14, color: '#e3a246', groundAo: false });
   }
+  // Miche aux graines & miche blanche sur planche
+  b.box(0.86, 0.05, 0.62, { x: -0.25, y: 1.09, z: cz + 0.05, color: '#c9935b', groundAo: false });
+  b.sphere(0.19, 1, { x: -0.44, y: 1.21, z: cz + 0.05, sx: 1.25, sy: 0.75, sz: 0.95, color: '#b57132', groundAo: false });
+  b.sphere(0.19, 1, { x: -0.04, y: 1.21, z: cz + 0.05, sx: 1.25, sy: 0.75, sz: 0.95, color: '#f0bc68', groundAo: false });
 
-  // c) Beignets colorés / Doughnuts (centre-droite)
-  b.box(1.05, 0.06, 0.72, { x: 0.65, y: 1.09, z: -0.32, color: '#d9c4a3', groundAo: false });
+  // c) Beignets glacés / Doughnuts / Pączki (centre-droite)
+  b.box(0.92, 0.06, 0.68, { x: 0.75, y: 1.09, z: cz + 0.04, color: '#d9c4a3', groundAo: false });
   const donutCols = ['#f28aa0', '#7a4830', '#f7cf68', '#f28aa0'];
-  const donutPos = [[0.42, -0.46], [0.88, -0.46], [0.42, -0.18], [0.88, -0.18]];
-  donutPos.forEach(([dx, dz], i) => {
-    b.cyl(0.16, 0.16, 0.10, 10, { x: dx, y: 1.17, z: dz, color: '#e8b366', groundAo: false });
-    b.cyl(0.15, 0.15, 0.05, 10, { x: dx, y: 1.23, z: dz, color: donutCols[i], groundAo: false });
+  const donutPos = [[0.55, -0.12], [0.95, -0.12], [0.55, 0.16], [0.95, 0.16]];
+  donutPos.forEach(([dx, oz], i) => {
+    b.cyl(0.14, 0.14, 0.09, 10, { x: dx, y: 1.17, z: cz + oz, color: '#e8b366', groundAo: false });
+    b.cyl(0.13, 0.13, 0.05, 10, { x: dx, y: 1.22, z: cz + oz, color: donutCols[i], groundAo: false });
   });
 
-  // d) Gâteau d'anniversaire + caisse enregistreuse (droite)
-  b.cyl(0.32, 0.34, 0.24, 12, { x: 1.85, y: 1.20, z: -0.35, color: '#fff5e6', groundAo: false });
-  b.cyl(0.24, 0.25, 0.18, 12, { x: 1.85, y: 1.40, z: -0.35, color: '#f28aa0', groundAo: false });
-  b.sphere(0.06, 1, { x: 1.85, y: 1.54, z: -0.35, color: '#d9453a', groundAo: false });
-  // Caisse rétro dorée
-  b.box(0.56, 0.42, 0.44, { x: 2.65, y: 1.27, z: -0.35, color: '#d9a441', groundAo: false });
+  // d) Cupcakes à la cerise + gâteau d'anniversaire + caisse rétro dorée (droite)
+  for (const [ux, uz] of [[1.52, -0.10], [1.82, 0.12]]) {
+    b.cyl(0.10, 0.08, 0.14, 8, { x: ux, y: 1.14, z: cz + uz, color: '#e08b6b', groundAo: false });
+    b.sphere(0.12, 1, { x: ux, y: 1.25, z: cz + uz, color: '#fff3e6', groundAo: false });
+    b.sphere(0.045, 1, { x: ux, y: 1.36, z: cz + uz, color: '#d93b34', groundAo: false });
+  }
+  b.cyl(0.28, 0.30, 0.22, 12, { x: 2.28, y: 1.19, z: cz - 0.06, color: '#fff5e6', groundAo: false });
+  b.cyl(0.21, 0.22, 0.16, 12, { x: 2.28, y: 1.37, z: cz - 0.06, color: '#f28aa0', groundAo: false });
+  b.box(0.52, 0.40, 0.42, { x: 2.75, y: 1.26, z: cz + 0.08, color: '#d9a441', groundAo: false });
 
   // 6. Lampes suspendues chaleureuses
-  for (const lx of [-1.5, 1.5]) {
-    b.cyl(0.025, 0.025, 1.15, 6, { x: lx, y: 3.55, z: -0.35, color: '#3b424d', groundAo: false });
-    b.cone(0.36, 0.26, 10, { x: lx, y: 2.95, z: -0.35, color: '#df5c48', groundAo: false });
-    b.sphere(0.16, 1, { x: lx, y: 2.82, z: -0.35, color: '#fff0c2', emissive: 1.0, groundAo: false });
+  for (const lx of [-1.6, 1.6]) {
+    b.cyl(0.025, 0.025, 1.15, 6, { x: lx, y: 3.55, z: cz, color: '#3b424d', groundAo: false });
+    b.cone(0.36, 0.26, 10, { x: lx, y: 2.95, z: cz, color: '#df5c48', groundAo: false });
+    b.sphere(0.16, 1, { x: lx, y: 2.82, z: cz, color: '#fff0c2', emissive: 1.0, groundAo: false });
   }
 
   const mesh = new THREE.Mesh(b.build(), createClayMaterial({ useVertexColor: true }));
   mesh.frustumCulled = false;
   group.add(mesh);
 
+  const boardMesh = makeChalkboardMesh(city);
+  group.add(boardMesh);
+
   return { group };
 }
-
-/**
- * Mini-jeu de service au comptoir (compréhension anglaise -> +£2 par commande réussie !).
- */
-export const BAKERY_ITEMS = [
-  { id: 'croissant', icon: '🥐', en: 'Croissant', fr: 'Croissant' },
-  { id: 'baguette',  icon: '🥖', en: 'Baguette',  fr: 'Baguette' },
-  { id: 'doughnut',  icon: '🍩', en: 'Doughnut',  fr: 'Beignet' },
-  { id: 'cake',      icon: '🍰', en: 'Cake',      fr: 'Gâteau' },
-];
-
-export const BAKERY_ORDERS = [
-  {
-    customer: 'Mrs MacLeod',
-    en: 'Good morning! Two warm croissants, please.',
-    fr: 'Indice : écoute ou repère la viennoiserie demandée.',
-    want: 'croissant',
-    thanks: 'Lovely! Thank you so much!',
-  },
-  {
-    customer: 'Mr Fraser',
-    en: 'Hello! Can I have a fresh baguette, please?',
-    fr: 'Indice : un grand pain croustillant.',
-    want: 'baguette',
-    thanks: 'Brilliant, it smells amazing!',
-  },
-  {
-    customer: 'Ewan',
-    en: 'Hi! One pink doughnut, please!',
-    fr: 'Indice : une gourmandise sucrée glacée.',
-    want: 'doughnut',
-    thanks: 'Yum! Thanks a lot!',
-  },
-  {
-    customer: 'Fiona',
-    en: 'Hello! I’m here to pick up the birthday cake.',
-    fr: 'Indice : c’est pour un anniversaire !',
-    want: 'cake',
-    thanks: 'Oh, it looks wonderful! Thank you!',
-  },
-];

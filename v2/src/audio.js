@@ -1,7 +1,7 @@
-﻿/**
+/**
  * Moteur audio bilingue (EN + PL) :
  * - Lit les vrais MP3 enregistrés dans audio/<lang>/ (index.json préchargé -> OK iOS Safari)
- * - Repli propre sur speechSynthesis (<lang>) si une réplique n'a pas encore de MP3 (0 coût API)
+ * - (06/12) Pas de voix robot : silence si une réplique n'a pas de MP3 (décision du 4/12)
  */
 const voiceIndexes = { en: null, pl: null };
 const voicePromises = { en: null, pl: null };
@@ -52,16 +52,8 @@ export function pauseAmbiance() {
   if (ambianceAudio) ambianceAudio.pause();
 }
 
-function speakFallback(text, lang) {
-  if (muted || !window.speechSynthesis) return;
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === 'pl' ? 'pl-PL' : 'en-GB';
-    u.rate = 0.94;
-    window.speechSynthesis.speak(u);
-  } catch (_) {}
-}
+// (06/12) pas de voix robot : silence si pas d'enregistrement (décision du 4/12)
+function speakFallback() {}
 
 function launchVoiceFile(lang, file, token) {
   if (muted || token !== voiceToken) return;
@@ -78,21 +70,21 @@ function launchVoiceFile(lang, file, token) {
   audio.play().catch(() => {});
 }
 
-export function playVoice(voiceKey, text, lang = 'en') {
+export function playVoice(voiceKey, text, lang = 'en', pitch = 1.0) {
   if (muted || !voiceKey || !text) return;
   const token = ++voiceToken;
   const idx = voiceIndexes[lang];
   if (idx) {
     const file = idx[`${voiceKey}|${text}`];
     if (file) launchVoiceFile(lang, file, token);
-    else speakFallback(text, lang);
+    else speakFallback(text, lang, pitch);
     return;
   }
   preloadVoices(lang).then((loaded) => {
     if (muted || token !== voiceToken) return;
     const file = loaded[`${voiceKey}|${text}`];
     if (file) launchVoiceFile(lang, file, token);
-    else speakFallback(text, lang);
+    else speakFallback(text, lang, pitch);
   });
 }
 

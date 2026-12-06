@@ -1,6 +1,6 @@
-﻿import * as THREE from 'three';
-import { createStaticBuilder } from './geo.js?v=12';
-import { createClayMaterial } from './shaders.js?v=12';
+import * as THREE from 'three';
+import { createStaticBuilder } from './geo.js';
+import { createClayMaterial } from './shaders.js';
 
 /**
  * Intérieur 3D du Café (« Le Petit Matin » / « Kawiarnia ») :

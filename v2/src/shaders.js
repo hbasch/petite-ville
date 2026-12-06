@@ -16,11 +16,12 @@ export const SHARED_UNIFORMS = {
   uFogColor:   { value: new THREE.Color('#f5e5cd') },
   uRimColor:   { value: new THREE.Color('#ffe9c6') },
   uEmissiveCol:{ value: new THREE.Color('#ffc46b') },
-  uFogNear:    { value: 28.0 },
-  uFogFar:     { value: 68.0 },
+  uFogNear:    { value: 34.0 },
+  uFogFar:     { value: 82.0 },
   uNight:      { value: 0.0 },
+  uCityStyle:  { value: 0.0 },
   uBendOrigin: { value: new THREE.Vector2(0, 0) },
-  uBendK:      { value: 0.011 },
+  uBendK:      { value: 0.010 },
 };
 
 export const MOODS = [
@@ -243,6 +244,7 @@ export function createClayMaterial({
     uniform float uFogNear;
     uniform float uFogFar;
     uniform float uNight;
+    uniform float uCityStyle;
     #ifdef CLAY_MAP
       uniform sampler2D uMap;
     #endif
@@ -271,37 +273,46 @@ export function createClayMaterial({
 
       // Détails de surface procéduraux ultra-légers (0 texture VRAM, 0 draw call en plus !)
       #ifndef CLAY_MAP
-        // 1. Pavés arrondis européens sur la place et l'allée (y ~ 0.05..0.11)
-        if (vWorldPos.y > 0.042 && vWorldPos.y < 0.12 && N.y > 0.85) {
-          vec2 puv = vWorldPos.xz * 2.15;
+        // 1. Pavés distinctifs : granit écossais oblong à Édimbourg vs dallage carré du Rynek à Wrocław
+        if (vWorldPos.y > 0.042 && vWorldPos.y < 0.14 && N.y > 0.85) {
+          vec2 scaleXZ = uCityStyle > 0.5 ? vec2(2.45, 2.45) : vec2(1.85, 2.75);
+          vec2 puv = vWorldPos.xz * scaleXZ;
           float row = floor(puv.y);
-          puv.x += mod(row, 2.0) * 0.5;
+          puv.x += mod(row, 2.0) * (uCityStyle > 0.5 ? 0.25 : 0.5);
           vec2 cell = fract(puv) - 0.5;
           vec2 cid = vec2(floor(puv.x), row);
           float stoneRand = fract(sin(dot(cid, vec2(127.1, 311.7))) * 43758.5453);
           float edge = max(abs(cell.x), abs(cell.y));
-          float joint = smoothstep(0.42, 0.49, edge);
-          albedo *= mix(0.93 + stoneRand * 0.13, 0.80, joint);
+          float joint = smoothstep(0.41, 0.49, edge);
+          albedo *= mix(0.92 + stoneRand * 0.15, uCityStyle > 0.5 ? 0.78 : 0.74, joint);
         }
         // 2. Herbe picturale douce (y <= 0.042)
         else if (vWorldPos.y <= 0.042 && N.y > 0.85) {
           float patch1 = sin(vWorldPos.x * 0.35 + 0.5) * cos(vWorldPos.z * 0.32 - 0.4);
           float tuft = sin(vWorldPos.x * 6.5) * cos(vWorldPos.z * 6.5);
-          albedo *= 1.0 + patch1 * 0.065 + tuft * 0.018;
+          albedo *= 1.0 + patch1 * 0.075 + tuft * 0.022;
         }
         // 3. Tuiles / ardoises imbriquées sur les toits en pente
         else if (N.y > 0.32 && N.y < 0.88 && vWorldPos.y > 2.6) {
-          float course = fract(vWorldPos.y * 3.8);
+          float course = fract(vWorldPos.y * (uCityStyle > 0.5 ? 4.4 : 3.4));
           float tileX = fract((vWorldPos.x + vWorldPos.z) * 2.4 + floor(vWorldPos.y * 3.8) * 0.5);
           float shadowBand = smoothstep(0.0, 0.22, course);
-          float tileGap = smoothstep(0.45, 0.50, abs(tileX - 0.5));
-          albedo *= (0.86 + 0.16 * shadowBand) * (1.0 - tileGap * 0.09);
+          float tileGap = smoothstep(0.44, 0.50, abs(tileX - 0.5));
+          albedo *= (0.85 + 0.17 * shadowBand) * (1.0 - tileGap * 0.11);
         }
-        // 4. Crépi pâte à modeler doux sur les murs verticaux
+        // 4. Pierre de taille écossaise (Édimbourg) vs enduit lisse / brique gothique (Wrocław)
         else if (abs(N.y) < 0.35 && vWorldPos.y > 0.32) {
-          float plaster = sin(vWorldPos.x * 7.0 + vWorldPos.y * 5.0) * cos(vWorldPos.z * 7.0 - vWorldPos.y * 4.0);
-          float vertGrad = clamp((vWorldPos.y - 0.35) * 0.06, 0.0, 0.10);
-          albedo *= 0.94 + vertGrad + plaster * 0.028;
+          if (uCityStyle < 0.5) {
+            float cy = floor(vWorldPos.y * 2.6);
+            float bx = fract((vWorldPos.x + vWorldPos.z) * 1.15 + mod(cy, 2.0) * 0.5);
+            float mortar = max(smoothstep(0.46, 0.50, abs(fract(vWorldPos.y * 2.6) - 0.5)), smoothstep(0.46, 0.50, abs(bx - 0.5)));
+            float blockVar = fract(sin(cy * 43.1 + floor((vWorldPos.x + vWorldPos.z) * 1.15) * 91.7) * 43758.5);
+            albedo *= (0.94 + blockVar * 0.08) * (1.0 - mortar * 0.085);
+          } else {
+            float plaster = sin(vWorldPos.x * 7.0 + vWorldPos.y * 5.0) * cos(vWorldPos.z * 7.0 - vWorldPos.y * 4.0);
+            float vertGrad = clamp((vWorldPos.y - 0.35) * 0.06, 0.0, 0.11);
+            albedo *= 0.94 + vertGrad + plaster * 0.026;
+          }
         }
       #else
         float grain = sin(vWorldPos.x * 13.0 + vWorldPos.y * 7.0) * sin(vWorldPos.z * 13.0 - vWorldPos.y * 5.0);

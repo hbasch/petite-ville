@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <title>Chatterville</title>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
   <script type="importmap">
     {
       "imports": {
@@ -32,7 +32,7 @@
         <img class="menu-logo" src="../assets/logo.jpg" alt="Chatterville">
         <div class="menu-brand">
           <h1>Chatterville</h1>
-          <p>Apprends une langue en flânant sur la place.</p>
+          <p>Apprends une langue en vivant ton histoire dans la ville.</p>
         </div>
       </div>
 
@@ -42,20 +42,20 @@
         <button id="pickEnBtn" class="dest-card dest-en" type="button">
           <div class="dest-top">
             <span class="dest-tag">Anglais · Écosse</span>
-            <span id="metaEn" class="dest-meta">0/4 · £0</span>
+            <span id="metaEn" class="dest-meta">Chap. 1 · £0</span>
           </div>
           <strong class="dest-city">Édimbourg</strong>
-          <span class="dest-story">Chapitre 1 · La valise d’Arthur</span>
+          <span class="dest-story">La maison d’Arthur · Chap. 1 &amp; 2</span>
           <span class="dest-cta">Jouer →</span>
         </button>
 
         <button id="pickPlBtn" class="dest-card dest-pl" type="button">
           <div class="dest-top">
             <span class="dest-tag">Polonais · Pologne</span>
-            <span id="metaPl" class="dest-meta">0/4 · 0 zł</span>
+            <span id="metaPl" class="dest-meta">Jour 1 · 0 zł</span>
           </div>
           <strong class="dest-city">Wrocław</strong>
-          <span class="dest-story">Jour 1 · Walizka na Rynku</span>
+          <span class="dest-story">La valise perdue · Jours 1 &amp; 2</span>
           <span class="dest-cta">Jouer →</span>
         </button>
       </div>
@@ -70,7 +70,7 @@
     </div>
   </main>
 
-  <!-- HUD EN JEU (masqué pendant le menu principal) -->
+  <!-- HUD EN JEU -->
   <header id="hudTop" class="hud-top hidden">
     <div class="brand-group">
       <div class="top-row">
@@ -79,14 +79,18 @@
         </button>
         <div class="pill brand">
           <span id="cityLabel" class="city-title">Édimbourg</span>
-          <span id="progPill" class="prog-badge">0/5</span>
+          <span id="progPill" class="prog-badge">Chap. 1</span>
           <span id="coinPill" class="coin-badge">£0</span>
         </div>
       </div>
 
       <button id="missionPill" class="pill mission" type="button" title="Aller à l'objectif">
         <span class="mission-dot"></span>
-        <span id="missionTxt">Parler à Tom</span>
+        <span id="missionTxt">Avance jusqu’à la fontaine</span>
+      </button>
+
+      <button id="sideQuestPill" class="pill side-pill hidden" type="button" title="Quête annexe">
+        <span id="sideQuestTxt">✉️ Carte pour maman</span>
       </button>
 
       <button id="perfBtn" class="pill perf hidden" type="button" title="Compteurs de performance">
@@ -99,7 +103,7 @@
     </div>
 
     <div class="controls-top">
-      <button id="photoBtn" class="icon-btn" type="button" aria-label="Carte postale" title="Prendre une photo">
+      <button id="photoBtn" class="icon-btn" type="button" aria-label="Appareil photo" title="Prendre une photo">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </button>
       <button id="moodBtn" class="icon-btn" type="button" aria-label="Heure du jour" title="Heure du jour">
@@ -119,31 +123,32 @@
     <div id="joyKnob" class="joy-knob"></div>
   </div>
 
-  <!-- Étiquette de vocabulaire passif en passant près d'un lieu/objet (comme la V1) -->
+  <!-- Étiquette de vocabulaire passif -->
   <div id="wordTag" class="word-tag hidden" aria-live="polite">
     <strong id="wordTagTarget">a fountain</strong>
     <span id="wordTagFr">une fontaine</span>
   </div>
 
-  <!-- Action contextuelle proche d'un habitant ou d'un banc -->
+  <!-- Action contextuelle proche d'un habitant, d'une porte, d'une cabine, d'une affiche ou d'un banc -->
   <div id="promptWrap" class="prompt-wrap hidden">
     <button id="talkBtn" class="talk-btn" type="button">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span id="talkLabel">Parler à Tom</span>
+      <span id="talkLabel">Parler</span>
     </button>
-    <button id="enterBakeryBtn" class="talk-btn alt hidden" type="button">Entrer chez Tom</button>
+    <button id="enterDoorBtn" class="talk-btn alt hidden" type="button">Entrer dans la boulangerie</button>
+    <button id="worldActionBtn" class="talk-btn orange hidden" type="button">📞 Téléphone ici</button>
     <button id="sitBtn" class="talk-btn alt hidden" type="button">S’asseoir</button>
   </div>
 
-  <!-- Barre d'actions rapide en bas (extérieur) -->
+  <!-- Barre d'actions rapide en bas (extérieur — SANS bouton Boutique générique, Fiona EST la boutique !) -->
   <nav id="dock" class="dock hidden" aria-label="Navigation">
     <button id="mapBtn" class="dock-btn" type="button">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
       <span>Carte</span>
     </button>
-    <button id="shopBtn" class="dock-btn" type="button">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <span>Boutique</span>
+    <button id="bagBtn" class="dock-btn" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+      <span>Affaires</span>
     </button>
     <button id="wordsBtn" class="dock-btn" type="button">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -155,17 +160,30 @@
     </button>
   </nav>
 
-  <!-- Barre d'actions rapide en bas (intérieur boulangerie) -->
-  <nav id="bakeryDock" class="dock hidden" aria-label="Actions boulangerie">
-    <button id="serveBtn" class="dock-btn accent" type="button">Servir (+£2)</button>
-    <button id="talkTomInBtn" class="dock-btn" type="button">Parler</button>
-    <button id="exitBakeryBtn" class="dock-btn" type="button">Sortir</button>
+  <!-- Barre d'actions rapide en bas (intérieur boulangerie / café) -->
+  <nav id="bakeryDock" class="dock hidden" aria-label="Actions intérieur">
+    <button id="talkHostInBtn" class="dock-btn accent" type="button">Parler à Tom</button>
+    <button id="serveBtn" class="dock-btn" type="button">Servir (+£2)</button>
+    <button id="exitIndoorBtn" class="dock-btn" type="button">Sortir</button>
   </nav>
 
-  <!-- Carte mini-jeu de service au comptoir -->
+  <!-- Bandeau narratif (pensées du héros / légendes d'histoire) -->
+  <section id="captionBar" class="caption-bar hidden" aria-live="polite">
+    <p id="captionTxt"></p>
+    <button id="captionNextBtn" class="talk-btn" type="button">Continuer ›</button>
+  </section>
+
+  <!-- Transition de nuit étoilée (entre les chapitres / journées) -->
+  <div id="nightOverlay" class="night-overlay hidden" aria-hidden="true">
+    <div class="night-moon">☾</div>
+    <p id="nightTxt">Dobranoc…</p>
+    <span class="night-zzz">z z z</span>
+  </div>
+
+  <!-- Carte mini-jeu de service libre au café -->
   <section id="serveBox" class="dlg hidden" aria-live="polite">
     <div class="dlg-head">
-      <strong id="serveCustomer">Mrs MacLeod</strong>
+      <strong id="serveCustomer">Mr Pemberton</strong>
       <span id="serveSubLabel">Commande au comptoir (+£2)</span>
       <button id="serveClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
     </div>
@@ -174,19 +192,22 @@
     <div id="serveGrid" class="serve-grid"></div>
   </section>
 
-  <!-- Boîte de dialogue interactive -->
+  <!-- Boîte de dialogue interactive (avec mode écoute TPR « Voir le texte », indices & micro) -->
   <section id="dlgBox" class="dlg hidden" aria-live="polite">
     <div class="dlg-head">
       <strong id="dlgName">Tom</strong>
       <span id="dlgRole">Le boulanger</span>
+      <button id="dlgSkipTest" class="seg-btn hidden" type="button">Passer le test</button>
       <button id="dlgReplay" class="dlg-replay" type="button" aria-label="Réécouter">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
       </button>
       <button id="dlgClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
     </div>
     <img id="dlgPhoto" class="dlg-photo hidden" alt="Indice photo">
+    <button id="revealTextBtn" class="reveal-btn hidden" type="button">👂 Écoute bien · Voir le texte</button>
     <p id="dlgText" class="dlg-text"></p>
     <p id="dlgSub" class="dlg-sub"></p>
+    <div id="dlgTip" class="dlg-tip hidden"></div>
     <div id="dlgChoices" class="dlg-choices"></div>
     <div class="dlg-foot">
       <button id="micBtn" class="mic-btn" type="button">
@@ -197,39 +218,76 @@
     </div>
   </section>
 
+  <!-- Modale Histoire (Cartes de chapitre, Carte postale de Babcia, Grilles « Tes premiers mots ») -->
+  <div id="storyModal" class="modal hidden" role="dialog" aria-label="Histoire">
+    <div id="storyCardInner" class="modal-card story-card"></div>
+  </div>
+
+  <!-- Modale Étal de Fiona / Kasia (ouverte uniquement en parlant à la vendeuse !) -->
+  <div id="fionaModal" class="modal hidden" role="dialog" aria-label="Étal de souvenirs">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="fionaTitle">Étal de Fiona · Souvenirs</strong>
+        <button id="fionaClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p id="fionaTip" class="modal-tip">Touche un article pour en demander le prix et l’acheter en parlant avec Fiona !</p>
+      <div id="fionaList" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Modale Sac « Mes affaires » (Vêtements achetés + Indices de l'enquête) -->
+  <div id="bagModal" class="modal hidden" role="dialog" aria-label="Mes affaires">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Mes affaires &amp; indices</strong>
+        <button id="bagClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p id="bagTip" class="modal-tip">Tes souvenirs, tes indices et tes vêtements achetés chez la vendeuse.</p>
+      <div id="bagList" class="modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Modale Écriture de la Carte Postale pour Maman (Mrs Brodie · Édimbourg) -->
+  <div id="postcardModal" class="modal hidden" role="dialog" aria-label="Écrire la carte postale">
+    <div class="modal-card postcard-composer">
+      <div class="modal-head">
+        <strong id="pcWriteTitle">Écris ta carte (en anglais !)</strong>
+        <button id="pcWriteClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p id="pcWriteSub" class="modal-tip">Choisis une phrase par ligne. Touche une phrase pour l’entendre.</p>
+      <div class="pc-preview-card">
+        <img id="pcThumb" class="pc-thumb" alt="Ta photo">
+        <div class="pc-preview-back">
+          <div id="pcLiveMsg" class="pc-live-msg"></div>
+          <div id="pcLiveAddr" class="pc-live-addr"></div>
+        </div>
+      </div>
+      <div id="pcRows" class="pc-rows"></div>
+      <button id="pcConfirmBtn" class="talk-btn" type="button" style="width:100%;justify-content:center;margin-top:10px;">C’est écrit ! Aller la poster →</button>
+    </div>
+  </div>
+
   <!-- Modale Carte -->
   <div id="mapModal" class="modal hidden" role="dialog" aria-label="Carte">
     <div class="modal-card">
       <div class="modal-head">
-        <strong id="mapTitle">Place d’Édimbourg</strong>
+        <strong id="mapTitle">Plan d’Édimbourg</strong>
         <button id="mapClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="modal-tip">Touche un habitant ou un lieu pour t’y rendre.</p>
+      <p class="modal-tip">Touche un lieu ou un habitant pour t’y rendre.</p>
       <div id="mapList" class="modal-list"></div>
     </div>
   </div>
 
-  <!-- Modale Carnet de phrases -->
+  <!-- Modale Carnet de phrases & mots -->
   <div id="wordsModal" class="modal hidden" role="dialog" aria-label="Carnet">
     <div class="modal-card">
       <div class="modal-head">
         <strong id="wordsTitle">Carnet d’anglais</strong>
         <button id="wordsClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <p class="modal-tip">Retrouve et réécoute les phrases de tes rencontres.</p>
+      <p class="modal-tip">Touche un mot ou une phrase entendue pour la réécouter.</p>
       <div id="wordsList" class="modal-list"></div>
-    </div>
-  </div>
-
-  <!-- Modale Boutique 3D -->
-  <div id="shopModal" class="modal hidden" role="dialog" aria-label="Boutique">
-    <div class="modal-card">
-      <div class="modal-head">
-        <strong>Boutique de Chatterville</strong>
-        <button id="shopClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
-      </div>
-      <p id="shopTip" class="modal-tip">Habille ton personnage en 3D avec tes pièces.</p>
-      <div id="shopList" class="modal-list"></div>
     </div>
   </div>
 
@@ -243,7 +301,21 @@
       <div class="settings-list">
         <div class="setting-row">
           <div>
-            <strong>Son & voix</strong>
+            <strong>Ton prénom</strong>
+            <span>Utilisé pour te présenter et épeler ton nom</span>
+          </div>
+          <input id="playerNameInput" class="name-input" type="text" maxlength="16" value="Alex" aria-label="Ton prénom">
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong id="langSettingTitle">Niveau d’anglais</strong>
+            <span id="langSettingSub">Débutant ou Confirmé (phrases plus riches)</span>
+          </div>
+          <button id="langModeBtn" class="seg-btn" type="button">Débutant</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Son &amp; voix</strong>
             <span>Voix des habitants et ambiance</span>
           </div>
           <button id="soundToggle" class="seg-btn" type="button">Activé</button>
@@ -272,7 +344,7 @@
         <div class="setting-row">
           <div>
             <strong>Réinitialiser</strong>
-            <span>Recommencer cette ville à zéro</span>
+            <span>Recommencer l’histoire de cette ville à zéro</span>
           </div>
           <button id="resetBtn" class="seg-btn" type="button">Effacer</button>
         </div>
@@ -280,37 +352,23 @@
     </div>
   </div>
 
-  <!-- Modale Fin de Chapitre / Cassette d'Arthur -->
-  <div id="chapterModal" class="modal hidden" role="dialog" aria-label="Chapitre terminé">
-    <div class="modal-card">
-      <div class="modal-head">
-        <strong id="chapterTitle">Chapitre 1 terminé !</strong>
-        <button id="chapterClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
-      </div>
-      <p id="chapterText" class="modal-tip" style="font-size:14px;line-height:1.45;color:var(--ink);"></p>
-      <div class="postcard-actions" style="gap:8px;margin-top:8px;">
-        <button id="chapterStayBtn" class="seg-btn" type="button">Continuer ici</button>
-        <button id="chapterOtherBtn" class="talk-btn alt" type="button">Découvrir l’autre ville</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modale Carte Postale Photo -->
+  <!-- Modale Photo prise -->
   <div id="photoModal" class="modal hidden" role="dialog" aria-label="Carte postale">
     <div class="modal-card">
       <div class="modal-head">
-        <strong>Carte postale</strong>
+        <strong>Photo souvenir</strong>
         <button id="photoClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <img id="photoPreview" class="postcard-img" alt="Carte postale Chatterville">
+      <p id="photoSavedHint" class="modal-tip">Photo gardée dans tes affaires ! Va voir Mrs Brodie à la poste pour l’envoyer en carte postale.</p>
+      <img id="photoPreview" class="postcard-img" alt="Photo Chatterville">
       <div class="postcard-actions">
-        <a id="photoDownload" class="talk-btn" download="chatterville-postcard.jpg" href="#">Télécharger</a>
+        <a id="photoDownload" class="talk-btn" download="chatterville-photo.jpg" href="#">Télécharger</a>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast hidden" aria-live="polite"></div>
 
-  <script type="module" src="src/main.js?v=12"></script></script>
+  <script type="module" src="src/main.js?v=14"></script>
 </body>
 </html>
