@@ -12,6 +12,7 @@
 - **Deux versions du code coexistent** :
   - le **jeu principal** (racine du dépôt : `town.js`, `story.js`, `jour1-pl.js`…) : c'est lui qui contient les histoires décrites ici ;
   - un **prototype « v2 »** (dossier `v2/`), commencé le 5/12 par une autre session pour la fluidité sur mobile : il n'a qu'une version raccourcie de chaque début d'histoire (voir la fin de ce fichier).
+- **Décision de l'utilisateur (6/12) : on continue sur le code v2, mais avec les histoires du jeu principal décrites ici.** Les versions raccourcies de v2 sont à remplacer par ces histoires (Édimbourg chapitres 1 et 2, puis la suite ; Wrocław jours 1 et 2, puis la suite). Les voix polonaises déjà enregistrées (`audio/pl/`, index `audio/pl/index.json`, clés `qui|texte`) sont à réutiliser telles quelles.
 
 ---
 
@@ -157,4 +158,4 @@ Le prototype v2, fait le 5/12 pour un jeu plus fluide sur mobile, n'a **pas** le
 - **Wrocław, « Jour 1 · Walizka na Rynku »** : quatre étapes (Tomek à la piekarnia, Róża à la kwiaciarnia, Leon à la fontaine, Maja au café, où l'on retrouve sa valise rouge) ;
 - des mini-jeux de service en boulangerie et au café, dans les deux langues.
 
-Ces versions v2 **contredisent** les histoires principales : à Wrocław, la valise y est retrouvée chez Maya dès le jour 1. **Il faut choisir** quelle base garder avant d'écrire la suite.
+Ces versions v2 **contredisent** les histoires principales : à Wrocław, la valise y est retrouvée chez Maya dès le jour 1. **Décision du 6/12 : on garde le code v2 et on y porte les histoires du jeu principal** (sections 1 et 2 de ce fichier) à la place de ces versions raccourcies. Les mini-jeux de service de v2 peuvent rester, en lien avec l'histoire (par exemple le travail chez Tom au chapitre 1 d'Édimbourg).

@@ -6,6 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 6/12 : décision sur la base du projet
+
+- **On continue sur le code v2 (`v2/`), avec les histoires du jeu principal** (Édimbourg « La maison d'Arthur », Wrocław jours 1 et 2 « Zgubiona walizka » et « Czerwona walizka »). Les versions raccourcies de v2 (chapitre 1 en 4 étapes, jour 1 où la valise est retrouvée chez Maya) sont à remplacer. Résumé complet des deux histoires pour reprise par une autre IA : `HISTOIRES-RESUME.md`.
+
 ## 5/12, 13 h → 15 h : lenteur sur iPhone 13 mini, mains de Maya, « version légère » essayée puis retirée
 
 - Retour de l'utilisateur : le jeu rame et saccade sur iPhone 13 mini ; mains de Maya tordues ; « deux personnages l'un au-dessus de l'autre quand ça charge ».
