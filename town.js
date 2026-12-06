@@ -2105,6 +2105,7 @@ PVClay.bake(scene);
 /* mode léger : les décors fixes (façades, étals, lampadaires, cabine, château) de toutes les maisons sont fusionnés
    en quelques grands objets, une fois par matière : beaucoup moins d'appels de dessin, surtout sur téléphone.
    Les objets ne se touchent plus : on garde seulement leur boîte, pour l'étiquette du mot. ?nobigbake pour comparer. */
+let bakeRoot = null;
 (function bigBake() {
   if (/[?&]nobigbake\b/.test(location.search)) return;
   const ids = new Set(B.filter((b, i) => !OPEN(i)).map(b => b.id).concat(['stall', 'streetlamp', 'phonebox', 'castle', 'bench', 'pillory']) /* (04/12) bancs et pilori : immobiles, ~8 appels de dessin de moins */);
@@ -2116,7 +2117,7 @@ PVClay.bake(scene);
     o.traverse(c => { if (c.isMesh && !c.isInstancedMesh && !c.isSkinnedMesh && c.visible && !c.children.length && c.material && !Array.isArray(c.material) && !c.material.transparent && !c.material.map && (c.userData.baked || !Object.keys(c.userData).length)) list.push(c); });
     list.forEach(c => { const m = c.matrixWorld.clone(); c.parent.remove(c); m.decompose(c.position, c.quaternion, c.scale); delete c.userData.baked; root.add(c); });
   });
-  PVClay.bake(root);
+  PVClay.bake(root); bakeRoot = root;
 })();
 
 tmark('regroupement');
@@ -2905,6 +2906,42 @@ function updateTPS(dt, t, spd) {
   PVClay.walk(me, dt, t, spd, want);
   if (meGlb && meGlb.rg && meGlb.w.parent === me.g) meGlb.anim(me, dt, t, spd);
 }
+/* (06/12) ?bench : mesure sur le vrai téléphone. On coupe un élément à la fois (ombres, personnages, décor fixe, résolution),
+   5 s chacun en tournant la caméra sur la place, et on affiche les images/s et le temps du script. Sert à savoir CE QUI coûte
+   sur l'iPhone avant d'alléger quoi que ce soit (la « version légère » du 5/12 coupait à l'aveugle). */
+let bench = null;
+function benchStart() {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:rgba(20,20,20,.88);color:#fff;font:14px/1.45 system-ui;padding:10px 12px;border-radius:10px;white-space:pre-wrap;pointer-events:auto';
+  document.body.appendChild(box);
+  const lit = []; scene.traverse(o => { if (o.isLight && o.castShadow) lit.push(o); });
+  const chars = () => { const a = people.map(o => o.grp); if (me) a.push(me.g); cats.forEach(c => a.push(c.g)); return a.filter(Boolean); };
+  const pr0 = Math.min(devicePixelRatio, mobile ? 1.15 : 1.25); /* la résolution prévue, pas celle déjà baissée par la qualité adaptative */
+  const setPR = v => { R.setPixelRatio(v); R.setSize(innerWidth, innerHeight); };
+  const reset = () => { lit.forEach(l => { l.castShadow = true; }); chars().forEach(g => { g.visible = true; }); if (bakeRoot) bakeRoot.visible = true; setPR(pr0); R.shadowMap.needsUpdate = true; };
+  const steps = [
+    ['Normal', () => {}],
+    ['Sans ombres', () => { lit.forEach(l => { l.castShadow = false; }); }],
+    ['Sans personnages', () => { chars().forEach(g => { g.visible = false; }); }],
+    ['Sans décor fixe', () => { if (bakeRoot) bakeRoot.visible = false; }],
+    ['Résolution 0,75', () => setPR(.75)],
+    ['Résolution 0,5', () => setPR(.5)],
+    ['Tout coupé', () => { lit.forEach(l => { l.castShadow = false; }); chars().forEach(g => { g.visible = false; }); if (bakeRoot) bakeRoot.visible = false; setPR(.5); }],
+    ['Normal (2e fois)', () => {}],
+  ];
+  bench = { i: -1, t0: 0, n: 0, js: 0, slow: 0, res: [], yaw0: yaw, box, steps, reset, next() {
+    this.i++; reset(); if (this.i >= steps.length) return this.done(); steps[this.i][1](); this.t0 = performance.now(); this.n = 0; this.js = 0; this.slow = 0; this.prev = 0; this.show(); },
+    show() { const l = this.res.map(r => r[0].padEnd(18) + ' ' + String(r[1]).padStart(3) + ' im/s · script ' + r[2] + ' ms · saccades ' + r[3]); this.box.textContent = 'Test de fluidité (ne touche à rien, 45 s)\n' + 'écran ' + innerWidth + '×' + innerHeight + ' @' + devicePixelRatio + ' · rendu ' + pr0 + ' · ' + (window.PVHZ || '?') + ' Hz\n\n' + l.join('\n') + (this.i < steps.length ? '\n… ' + steps[this.i][0] : ''); },
+    frame(now, jsMs) {
+      const e = now - this.t0; if (e < 1500) { this.prev = now; return; } /* le temps de compiler et de se poser */
+      if (this.prev && now - this.prev > 45) this.slow++; this.prev = now; this.n++; this.js += jsMs;
+      if (e > 5500) { this.res.push([steps[this.i][0], Math.round(this.n / ((e - 1500) / 1000)), (this.js / Math.max(1, this.n)).toFixed(1), this.slow]); this.next(); } },
+    done() { this.show(); this.box.textContent += '\n\nFini. Fais une capture d\'écran de ce cadre et envoie-la.'; window.PVBENCH = this.res; bench = null; },
+  };
+  bench.next();
+}
+if (/[?&]bench\b/.test(location.search)) { perfMode = 'off'; const w = setInterval(() => { if (window.PVTownReady) { clearInterval(w); setTimeout(benchStart, 9000); } }, 500); }
+
 function loop() {
   requestAnimationFrame(loop);
   if (document.hidden) return;
@@ -2968,12 +3005,13 @@ function loop() {
   cam.rotation.set(pitch, yaw, 0, 'YXZ');
   zoomV += (zoomT - zoomV) * (1 - Math.exp(-dt * 12)); { const f = (mobile ? 70 : 62) * zoomV; if (Math.abs(cam.fov - f) > .01) { cam.fov = f; cam.updateProjectionMatrix(); } }
   }
+  if (bench && bench.i >= 0) { const e = (performance.now() - bench.t0) / 5500; yaw = tYaw = bench.yaw0 + e * Math.PI * 2; if (ACCAM) camYaw = yaw; }
   if (ACCAM) { if (booth) hideTag(); else updWordTag(t, spd, dt); updSign(); }
   if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; spreadCats(); setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
   if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
-  perfT += dt; perfN++;
+  if (!bench) { perfT += dt; perfN++; }
   /* qualité adaptative : on baisse la résolution si l'image rame ; en dernier recours (téléphone faible),
      on rend directement, sans étalonnage ni anticrénelage */
   if (perfT > 2 && fp && pr <= 1) { if (perfT / perfN > 1 / 34) { if (++slowN > 1 && !/[?&]debug\b/.test(location.search)) { fp = null; fpFailed = true; } } else slowN = 0; }
@@ -2992,6 +3030,7 @@ function loop() {
   if (DBG) dbgFrame();
   if (frameN < 5) { frameN++; tmark('image ' + frameN + ' : ' + Math.round(performance.now() - f0) + ' ms, ' + R.info.programs.length + ' shaders'); }
   spkWork = performance.now() - w0;
+  if (bench && bench.i >= 0) bench.frame(performance.now(), spkWork);
 }
 /* (29/11) la carte de la ville : les bâtiments, les repères, le joueur, son chat et les pièces du jour, en coordonnées de rue
    (u le long des façades, v vers elles ; la courbure est retirée pour dessiner une rue droite) */

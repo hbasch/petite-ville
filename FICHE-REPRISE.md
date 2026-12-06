@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 6/12, 14 h : retour à la v1, chantier fluidité
+
+- **Décision de l'utilisateur** : la v2 est « beaucoup moins bien » ; la **v1 (jeu principal, racine du dépôt) reste la base**, tout y est prêt (missions, histoires). La v2 reste en ligne sur `/v2/` mais on n'y travaille plus. Ça annule la décision du matin.
+- **Problème à régler** : la v1 rame sur iPhone 13 mini. On ne coupe plus à l'aveugle (la version légère du 5/12 avait échoué) : on mesure d'abord sur le vrai téléphone.
+- **Outil ajouté** : `?bench` (`town.js`, `benchStart`) : 9 s après l'arrivée dans la ville, il coupe un élément à la fois (ombres, personnages, décor fixe, résolution 0,75 et 0,5, tout), 5 s chacun en faisant tourner la caméra, et affiche images/s, temps du script et saccades. Lien à ouvrir sur l'iPhone : hbasch.github.io/petite-ville/?bench (lancer une partie, ne plus toucher, capture du cadre).
+- **Lecture** : si « script » est haut (plus de ~8 ms), c'est le processeur (code) ; sinon c'est le dessin. Le gain le plus fort entre les lignes dit quoi alléger.
+
 ## 6/12, suite : la v2 de Gemini reprise, vérifiée et poussée (commit `6685d11`)
 
 - **Repris** le travail de Gemini (jamais poussé, dossier `C:\Users\hadri\.gemini\antigravity\scratch\chatterville-v2`) dans `v2/` : histoires dans `v2/src/story-en.js` et `v2/src/story-pl.js`, boulangerie de Tom avec ardoise des prix, étal de Fiona (Kasia à Wrocław), carte postale de maman (Mrs Brodie), 4 valises devant le Ratusz, carte de Babcia. Chemins remis en `../assets` et `../audio`. En ligne : hbasch.github.io/petite-ville/v2/ (`?lang=en` ou `?lang=pl`).
