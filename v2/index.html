@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600..800,100&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <title>Chatterville</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script type="importmap">
     {
       "imports": {
@@ -269,6 +269,28 @@
           </div>
           <button id="goMenuBtn" class="seg-btn" type="button">Menu</button>
         </div>
+        <div class="setting-row">
+          <div>
+            <strong>Réinitialiser</strong>
+            <span>Recommencer cette ville à zéro</span>
+          </div>
+          <button id="resetBtn" class="seg-btn" type="button">Effacer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Fin de Chapitre / Cassette d'Arthur -->
+  <div id="chapterModal" class="modal hidden" role="dialog" aria-label="Chapitre terminé">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="chapterTitle">Chapitre 1 terminé !</strong>
+        <button id="chapterClose" class="dlg-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <p id="chapterText" class="modal-tip" style="font-size:14px;line-height:1.45;color:var(--ink);"></p>
+      <div class="postcard-actions" style="gap:8px;margin-top:8px;">
+        <button id="chapterStayBtn" class="seg-btn" type="button">Continuer ici</button>
+        <button id="chapterOtherBtn" class="talk-btn alt" type="button">Découvrir l’autre ville</button>
       </div>
     </div>
   </div>
@@ -289,6 +311,6 @@
 
   <div id="toast" class="toast hidden" aria-live="polite"></div>
 
-  <script type="module" src="src/main.js?v=11"></script></script>
+  <script type="module" src="src/main.js?v=12"></script></script>
 </body>
 </html>

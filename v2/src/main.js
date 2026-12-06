@@ -1,10 +1,11 @@
 ﻿import * as THREE from 'three';
-import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=11';
-import { buildTown } from './town.js?v=11';
-import { buildBakeryInterior } from './bakery.js?v=11';
-import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, addInstancedMeshyProp, setPlayerAccessory } from './characters.js?v=11';
-import { WORLDS } from './worlds.js?v=11';
-import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=11';
+import { SHARED_UNIFORMS, MOODS, createTapRingMaterial } from './shaders.js?v=12';
+import { buildTown } from './town.js?v=12';
+import { buildBakeryInterior } from './bakery.js?v=12';
+import { buildCafeInterior } from './cafe.js?v=12';
+import { buildCast, animatePerson, upgradeToMeshy, addMeshyProp, addInstancedMeshyProp, setPlayerAccessory } from './characters.js?v=12';
+import { WORLDS } from './worlds.js?v=12';
+import { preloadVoices, playVoice, stopVoice, playSfx, isMuted, setMuted, startAmbiance, pauseAmbiance } from './audio.js?v=12';
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1024);
 
@@ -55,8 +56,10 @@ window.addEventListener('resize', () => applyResolution(currentDpr), { passive: 
 // -----------------------------------------------------------------------------
 const town = buildTown(scene, activeLang);
 const bakery = buildBakeryInterior(scene);
+const cafe = buildCafeInterior(scene);
 const { player, npcs, cat } = buildCast(scene);
 const tomNpc = npcs.find((n) => n.id === 'tom');
+const mayaNpc = npcs.find((n) => n.id === 'maya');
 const outdoorProps = [];
 
 // Synchronise les noms/rôles des habitants selon la ville (Édimbourg vs Wrocław)
@@ -343,10 +346,12 @@ const fpsToggle = document.getElementById('fpsToggle');
 let inMenu = true;
 let dlgOpen = false;
 let serveOpen = false;
-let inBakery = false;
+let indoorPlace = null; // null | 'bakery' | 'cafe'
 let sittingBench = null;
 let nearBench = null;
 let lastWordKey = null;
+let catFood = 0;
+let catAdopted = false;
 
 cityLabelEl.textContent = WORLD.city;
 document.getElementById('mapTitle').textContent = WORLD.mapTitle.replace(/^🗺️\s*/, '');
@@ -387,7 +392,7 @@ function enterCurrentWorld() {
   inMenu = false;
   splashEl.classList.add('hidden');
   hudTopEl.classList.remove('hidden');
-  if (inBakery) bakeryDockEl.classList.remove('hidden');
+  if (indoorPlace) bakeryDockEl.classList.remove('hidden');
   else dockEl.classList.remove('hidden');
   playSfx('clochette', 0.45);
   startAmbiance();
@@ -454,7 +459,7 @@ const coinPill = document.getElementById('coinPill');
 let nearestNpc = null;
 let lastPromptId = null;
 let savedOutdoorPos = null;
-let savedTomPos = null;
+let savedHostPos = null;
 let orderIdx = 0;
 let activeDlg = null;
 let activeNode = null;
@@ -476,6 +481,8 @@ function saveState() {
       coins,
       storyStep,
       storyRewarded,
+      catFood,
+      catAdopted,
       collectedCoins: Array.from(collectedCoins),
       met: Array.from(metHumans),
       phrases: Array.from(heardPhrases.values()),
@@ -493,6 +500,8 @@ function loadState() {
     if (typeof s.coins === 'number') coins = s.coins;
     if (typeof s.storyStep === 'number') storyStep = s.storyStep;
     if (typeof s.storyRewarded === 'boolean') storyRewarded = s.storyRewarded;
+    if (typeof s.catFood === 'number') catFood = s.catFood;
+    if (typeof s.catAdopted === 'boolean') catAdopted = s.catAdopted;
     if (Array.isArray(s.collectedCoins)) {
       s.collectedCoins.forEach((idx) => collectedCoins.add(idx));
       town.setCollectedCoins(s.collectedCoins);
@@ -525,10 +534,10 @@ updateProgress();
 missionPill.addEventListener('click', () => {
   const steps = WORLD.story.steps;
   if (storyStep >= steps.length) {
-    showToast(WORLD.story.completeToast);
+    openChapterModal();
     return;
   }
-  if (inBakery) exitBakery();
+  if (indoorPlace) exitIndoor();
   const st = steps[storyStep];
   playSfx('clic', 0.4);
   walkTo(st.x, st.z);
@@ -669,8 +678,9 @@ function showDialogNode(dlg, nodeId) {
         coins += WORLD.story.reward;
         playSfx('cadeau', 0.6);
         showToast(WORLD.story.completeToast);
+        setTimeout(openChapterModal, 900);
       } else if (storyStep < steps.length) {
-        showToast(`🎯 Suite : ${steps[storyStep].label}`);
+        showToast(`Suite : ${steps[storyStep].label}`);
       }
     }
     if (changed) {
@@ -680,12 +690,31 @@ function showDialogNode(dlg, nodeId) {
   }
 
   dlgChoices.innerHTML = '';
-  for (const ch of node.choices || []) {
+  const choices = [...(node.choices || [])];
+  // Si tu as des croquettes et que tu parles au chat, propose de le nourrir pour qu'il te suive !
+  if (dlg.id === 'marmalade' && nodeId === dlg.start && catFood > 0 && !catAdopted) {
+    choices.unshift({
+      target: `Donner des croquettes (${catFood})`,
+      fr: 'Il va ronronner et te suivre partout sur la place !',
+      feedCat: true,
+    });
+  }
+  for (const ch of choices) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'choice-btn';
     btn.innerHTML = `<span class="choice-en">${ch.target}</span><span class="choice-fr">${ch.fr}</span>`;
     btn.addEventListener('click', () => {
+      if (ch.feedCat) {
+        catFood = Math.max(0, catFood - 1);
+        catAdopted = true;
+        saveState();
+        playSfx('cadeau', 0.55);
+        playSfx('ronron', 0.6);
+        showToast(`${cat.name} t’a adopté et te suit sur la place !`);
+        closeDialog();
+        return;
+      }
       playSfx(ch.sfx || 'clic', 0.45);
       if (ch.to) showDialogNode(dlg, ch.to);
       else closeDialog();
@@ -716,54 +745,64 @@ function closeDialog() {
   stopMic();
   stopVoice();
   dlgBox.classList.add('hidden');
-  if (inBakery) bakeryDockEl.classList.remove('hidden');
+  if (indoorPlace) bakeryDockEl.classList.remove('hidden');
   else dockEl.classList.remove('hidden');
   lastPromptId = null;
 }
 
-// --- INTÉRIEUR BOULANGERIE CHEZ TOM + MINI-JEU DE SERVICE (+£2) ---
-function enterBakery() {
-  if (inBakery) return;
-  inBakery = true;
+// --- INTÉRIEURS 3D UNIFIÉS (Boulangerie Chez Tom + Café Le Petit Matin : 3-4 draw calls !) ---
+function getIndoorHost() {
+  return indoorPlace === 'cafe' ? mayaNpc : tomNpc;
+}
+
+function enterIndoor(place) {
+  if (indoorPlace) return;
+  indoorPlace = place;
   if (dlgOpen) closeDialog();
   input.hasTarget = false;
   tapRing.visible = false;
+  sittingBench = null;
   savedOutdoorPos = { x: player.x, z: player.z, yaw: player.yaw };
-  if (tomNpc) {
-    savedTomPos = { x: tomNpc.person.x, z: tomNpc.person.z, yaw: tomNpc.person.yaw };
+  const host = getIndoorHost();
+  if (host) {
+    savedHostPos = { x: host.person.x, z: host.person.z, yaw: host.person.yaw };
   }
 
-  // Bascule instantanée : 0 rechargement, 3 draw calls à l'intérieur !
   town.group.visible = false;
   for (const w of outdoorProps) w.visible = false;
   for (const n of npcs) {
-    if (n.id !== 'tom') n.person.root.visible = false;
+    n.person.root.visible = (n === host);
   }
   cat.root.visible = false;
-  bakery.group.visible = true;
+  bakery.group.visible = (place === 'bakery');
+  cafe.group.visible = (place === 'cafe');
   SHARED_UNIFORMS.uBendK.value = 0.0;
-  bgColor.set('#3b2c23');
+  bgColor.set(place === 'cafe' ? '#24323f' : '#3b2c23');
 
-  // Place Tom derrière le comptoir et le joueur devant
   player.x = -0.35; player.z = 1.45; player.yaw = Math.PI;
-  if (tomNpc) {
-    tomNpc.person.x = 0.0; tomNpc.person.z = -1.55; tomNpc.person.yaw = 0;
+  if (host) {
+    host.person.x = 0.0; host.person.z = -1.55; host.person.yaw = 0;
   }
 
+  document.getElementById('talkTomInBtn').textContent = host ? host.name : 'Parler';
+  wordTagEl.classList.add('hidden');
+  lastWordKey = null;
   promptWrap.classList.add('hidden');
   dockEl.classList.add('hidden');
   bakeryDockEl.classList.remove('hidden');
   playSfx('clochette', 0.55);
-  showToast(WORLD.bakeryWelcome);
+  showToast(place === 'cafe' ? WORLD.cafeWelcome : WORLD.bakeryWelcome);
 }
 
-function exitBakery() {
-  if (!inBakery) return;
-  inBakery = false;
+function exitIndoor() {
+  if (!indoorPlace) return;
+  const host = getIndoorHost();
+  indoorPlace = null;
   closeServe();
   if (dlgOpen) closeDialog();
 
   bakery.group.visible = false;
+  cafe.group.visible = false;
   town.group.visible = true;
   for (const w of outdoorProps) w.visible = true;
   for (const n of npcs) n.person.root.visible = true;
@@ -776,10 +815,10 @@ function exitBakery() {
     player.z = savedOutdoorPos.z;
     player.yaw = savedOutdoorPos.yaw;
   }
-  if (tomNpc && savedTomPos) {
-    tomNpc.person.x = savedTomPos.x;
-    tomNpc.person.z = savedTomPos.z;
-    tomNpc.person.yaw = savedTomPos.yaw;
+  if (host && savedHostPos) {
+    host.person.x = savedHostPos.x;
+    host.person.z = savedHostPos.z;
+    host.person.yaw = savedHostPos.yaw;
   }
 
   bakeryDockEl.classList.add('hidden');
@@ -791,12 +830,15 @@ function exitBakery() {
 function openServeOrder() {
   serveOpen = true;
   bakeryDockEl.classList.add('hidden');
-  const ord = WORLD.bakeryOrders[orderIdx % WORLD.bakeryOrders.length];
+  const isCafe = indoorPlace === 'cafe';
+  const orders = isCafe ? WORLD.cafeOrders : WORLD.bakeryOrders;
+  const items = isCafe ? WORLD.cafeItems : WORLD.bakeryItems;
+  const ord = orders[orderIdx % orders.length];
   serveCustomer.textContent = ord.customer;
   serveText.textContent = ord.line;
   serveHint.textContent = ord.hint;
   serveGrid.innerHTML = '';
-  for (const item of WORLD.bakeryItems) {
+  for (const item of items) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'serve-item';
@@ -808,7 +850,7 @@ function openServeOrder() {
         updateProgress();
         saveState();
         playSfx('caisse', 0.55);
-        showToast(`✅ ${ord.thanks} (+${WORLD.formatMoney(2)})`);
+        showToast(`${ord.thanks} (+${WORLD.formatMoney(2)})`);
         closeServe();
       } else {
         playSfx('erreur', 0.45);
@@ -823,16 +865,34 @@ function openServeOrder() {
 function closeServe() {
   serveOpen = false;
   serveBox.classList.add('hidden');
-  if (inBakery && !dlgOpen) bakeryDockEl.classList.remove('hidden');
+  if (indoorPlace && !dlgOpen) bakeryDockEl.classList.remove('hidden');
 }
 
-enterBakeryBtn.addEventListener('click', enterBakery);
-document.getElementById('exitBakeryBtn').addEventListener('click', exitBakery);
+enterBakeryBtn.addEventListener('click', () => {
+  if (nearestNpc && nearestNpc.id === 'maya') enterIndoor('cafe');
+  else enterIndoor('bakery');
+});
+document.getElementById('exitBakeryBtn').addEventListener('click', exitIndoor);
 document.getElementById('serveBtn').addEventListener('click', openServeOrder);
 document.getElementById('serveClose').addEventListener('click', closeServe);
 document.getElementById('talkTomInBtn').addEventListener('click', () => {
-  if (tomNpc) openDialog(tomNpc);
+  const host = getIndoorHost();
+  if (host) openDialog(host);
 });
+
+// Modale Fin de Chapitre / Cassette d'Arthur
+const chapterModal = document.getElementById('chapterModal');
+function openChapterModal() {
+  document.getElementById('chapterTitle').textContent = WORLD.story.cassetteTitle;
+  document.getElementById('chapterText').textContent = WORLD.story.cassetteText;
+  const other = activeLang === 'en' ? 'Wrocław (Polonais)' : 'Édimbourg (Anglais)';
+  document.getElementById('chapterOtherBtn').textContent = `Découvrir ${other}`;
+  chapterModal.classList.remove('hidden');
+}
+document.getElementById('chapterClose').addEventListener('click', () => chapterModal.classList.add('hidden'));
+document.getElementById('chapterStayBtn').addEventListener('click', () => chapterModal.classList.add('hidden'));
+document.getElementById('chapterOtherBtn').addEventListener('click', () => switchWorld(activeLang === 'en' ? 'pl' : 'en'));
+chapterModal.addEventListener('click', (e) => { if (e.target === chapterModal) chapterModal.classList.add('hidden'); });
 
 talkBtn.addEventListener('click', () => { if (nearestNpc) openDialog(nearestNpc); });
 dlgReplay.addEventListener('click', () => {
@@ -914,20 +974,33 @@ function renderShop() {
   shopTip.textContent = `Tu as ${WORLD.formatMoney(coins)}. Ramasse des pièces ou parle aux habitants (+${WORLD.formatMoney(2)}).`;
   shopList.innerHTML = '';
   for (const it of WORLD.shopItems) {
-    const owned = ownedItems.has(it.id);
-    const worn = wornItems[it.slot] === it.id;
+    const isTreat = it.slot === 'treat';
+    const owned = !isTreat && ownedItems.has(it.id);
+    const worn = !isTreat && wornItems[it.slot] === it.id;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'map-item';
+    const tagTxt = isTreat
+      ? (catFood > 0 ? `${WORLD.formatMoney(it.price)} (×${catFood})` : WORLD.formatMoney(it.price))
+      : (worn ? '✓ Porté' : owned ? 'Porter' : WORLD.formatMoney(it.price));
     btn.innerHTML = `
       <div>
         <span class="map-title">${it.icon} ${it.name}</span>
         <span class="map-sub">${it.target}</span>
       </div>
-      <span class="map-tag ${worn ? 'done' : ''}">${worn ? '✓ Porté' : owned ? 'Porter' : WORLD.formatMoney(it.price)}</span>
+      <span class="map-tag ${worn ? 'done' : ''}">${tagTxt}</span>
     `;
     btn.addEventListener('click', () => {
-      if (!owned) {
+      if (isTreat) {
+        if (coins < it.price) {
+          showToast(`Il te faut ${WORLD.formatMoney(it.price)} (tu as ${WORLD.formatMoney(coins)})`);
+          return;
+        }
+        coins -= it.price;
+        catFood++;
+        playSfx('cadeau', 0.5);
+        showToast(`Croquettes achetées ! Va voir ${cat.name} pour le nourrir.`);
+      } else if (!owned) {
         if (coins < it.price) {
           showToast(`Il te faut ${WORLD.formatMoney(it.price)} (tu as ${WORLD.formatMoney(coins)})`);
           return;
@@ -1054,6 +1127,10 @@ qualBtn.addEventListener('click', () => {
   else applyResolution(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75));
 });
 document.getElementById('camBtn').addEventListener('click', () => { camWide = !camWide; });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
+  location.reload();
+});
 
 // -----------------------------------------------------------------------------
 // 6. COLLISIONS RAPIDES
@@ -1088,6 +1165,7 @@ function resolveCollisions(ent, radius) {
 function anyModalOpen() {
   return inMenu
     || !settingsModal.classList.contains('hidden')
+    || !chapterModal.classList.contains('hidden')
     || !photoModal.classList.contains('hidden')
     || !mapModal.classList.contains('hidden')
     || !wordsModal.classList.contains('hidden')
@@ -1143,13 +1221,14 @@ function tick(now) {
     SHARED_UNIFORMS.uNight.value += (targetMood.night - SHARED_UNIFORMS.uNight.value) * mLerp;
   }
 
-  // Mode INTÉRIEUR BOULANGERIE : caméra diorama fixe + Tom & joueur animés (3 draw calls !)
-  if (inBakery) {
+  // Mode INTÉRIEUR (Boulangerie ou Café) : caméra diorama fixe + hôte & joueur animés (3-4 draw calls !)
+  if (indoorPlace) {
+    const host = getIndoorHost();
     if (playerWaveTimer > 0) playerWaveTimer = Math.max(0, playerWaveTimer - dt);
     animatePerson(player, dt, elapsed, 0, Math.PI, playerWaveTimer > 0, false, 0);
-    if (tomNpc) {
-      const tomTalking = (dlgOpen && activeDlg && activeDlg.id === 'tom') || serveOpen;
-      animatePerson(tomNpc.person, dt, elapsed, 0, 0, false, tomTalking, 0);
+    if (host) {
+      const hostTalking = (dlgOpen && activeDlg && activeDlg.id === host.id) || serveOpen;
+      animatePerson(host.person, dt, elapsed, 0, 0, false, hostTalking, 0);
     }
     _camGoal.set(0.25, 3.15, 5.15);
     _lookGoal.set(0.0, 1.35, -0.85);
@@ -1280,19 +1359,36 @@ function tick(now) {
     }
   }
 
-  // Balade douce du chat Marmalade (s'arrête quand tu le caresses !)
+  // Balade douce du chat Marmalade/Kotek (te suit partout s'il est adopté !)
   const pettingCat = dlgOpen && activeDlg && activeDlg.id === 'marmalade';
+  let catMoving = false;
   if (!pettingCat) {
-    cat.angle += dt * 0.42;
-    const nextCx = 3.1 * Math.cos(cat.angle);
-    const nextCz = -1.2 + 3.1 * Math.sin(cat.angle);
-    const cdx = nextCx - cat.x;
-    const cdz = nextCz - cat.z;
-    if (Math.hypot(cdx, cdz) > 0.0001) cat.yaw = Math.atan2(cdx, cdz);
-    cat.x = nextCx;
-    cat.z = nextCz;
+    if (catAdopted) {
+      const goalX = player.x - Math.sin(player.yaw) * 1.35;
+      const goalZ = player.z - Math.cos(player.yaw) * 1.35;
+      const cdx = goalX - cat.x;
+      const cdz = goalZ - cat.z;
+      const cd = Math.hypot(cdx, cdz);
+      if (cd > 0.35) {
+        catMoving = true;
+        const step = Math.min(cd, 3.8 * dt);
+        cat.x += (cdx / cd) * step;
+        cat.z += (cdz / cd) * step;
+        cat.yaw = Math.atan2(cdx, cdz);
+      }
+    } else {
+      catMoving = true;
+      cat.angle += dt * 0.42;
+      const nextCx = 3.1 * Math.cos(cat.angle);
+      const nextCz = -1.2 + 3.1 * Math.sin(cat.angle);
+      const cdx = nextCx - cat.x;
+      const cdz = nextCz - cat.z;
+      if (Math.hypot(cdx, cdz) > 0.0001) cat.yaw = Math.atan2(cdx, cdz);
+      cat.x = nextCx;
+      cat.z = nextCz;
+    }
   }
-  const catY = town.getGroundY(cat.x, cat.z) + (pettingCat ? 0 : Math.abs(Math.sin(elapsed * 6.5)) * 0.035);
+  const catY = town.getGroundY(cat.x, cat.z) + (catMoving ? Math.abs(Math.sin(elapsed * 6.5)) * 0.035 : 0);
   cat.root.position.set(cat.x, catY, cat.z);
   cat.root.rotation.y = cat.yaw;
   town.setDynamicShadow(6, cat.x, cat.z, 0.72);
@@ -1366,7 +1462,9 @@ function tick(now) {
     } else if (nextId) {
       talkBtn.classList.remove('hidden');
       talkLabel.textContent = nearestNpc.isCat ? `Caresser ${nearestNpc.name}` : `Parler à ${nearestNpc.name}`;
-      enterBakeryBtn.classList.toggle('hidden', nextId !== 'tom');
+      const canEnter = nextId === 'tom' || nextId === 'maya';
+      if (canEnter) enterBakeryBtn.textContent = nextId === 'maya' ? WORLD.enterCafeLabel : WORLD.enterBakeryLabel;
+      enterBakeryBtn.classList.toggle('hidden', !canEnter);
       sitBtn.classList.add('hidden');
       promptWrap.classList.remove('hidden');
     } else {
