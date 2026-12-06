@@ -6,6 +6,15 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 6/12, 17 h : ombres, gels, écarts avec le PRD
+
+- **Ombres** (« les ombres buggent ») : au palier « allégé », le téléphone passait la carte d'ombres de 1024 à 512 (ombres floues et baveuses, à-coup au changement) et la refaisait une image sur trois pour rien (les personnages n'en projettent pas sur téléphone). Corrigé : carte toujours à 1024, refaite seulement quand le soleil bouge d'au moins 0,5° ou qu'un objet apparaît. Sur PC, une image sur deux (une sur quinze faisait sauter l'ombre des personnages).
+- **Gels** :
+  1. Un dialogue fini restait jusqu'à 12 s à l'écran : les répliques muettes (sans voix enregistrée) gardaient un « temps de lecture » de 1,5 s + 0,12 s par lettre, qui s'additionnait dans la file. Raccourci : la bulle de fin se ferme en environ 3,5 s. C'est sans doute une bonne partie des « moments de freeze ».
+  2. Chaque baisse de qualité en cours de partie (résolution, ombres, passants) donnait un à-coup : le palier est maintenant retenu pour la partie suivante (`pv_q_m`).
+  3. Le journal des saccades note la cause probable (`PVEV`) : en cas de gel, faire « Signaler un bug », le rapport le contiendra.
+- Tests : `chapitre1.py` et `chapitre2.py` passent. `interface.py` : l'achat de pâtée n'était vu qu'au bout de 12 s, c'était le même gel ; il passe maintenant en 3,5 s.
+
 ## 6/12, 14 h : retour à la v1, chantier fluidité
 
 - **Décision de l'utilisateur** : la v2 est « beaucoup moins bien » ; la **v1 (jeu principal, racine du dépôt) reste la base**, tout y est prêt (missions, histoires). La v2 reste en ligne sur `/v2/` mais on n'y travaille plus. Ça annule la décision du matin.

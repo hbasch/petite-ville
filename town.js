@@ -5,6 +5,8 @@ window.buildTown = function (H) {
 const $ = id => document.getElementById(id);
 /* chronométrage du chargement, par étape (lu avec ?debug : PVDBG.times()) */
 const T0 = performance.now(), TIMES = [], tmark = n => TIMES.push([n, Math.round(performance.now() - T0)]);
+/* (06/12) journal d'événements lourds (chargement de modèle, ombres refaites, résolution…) pour relier une saccade à sa cause */
+const PVEV = window.PVEV = [], evt = l => { PVEV.push([Math.round(performance.now()), l]); if (PVEV.length > 80) PVEV.shift(); };
 const canvas = $('ct');
 const mobile = Math.min(innerWidth, innerHeight) < 700;
 let lowShadow = false, doorW = null;
@@ -19,7 +21,7 @@ function qLoad(url, onLoad, onProg, onErr) {
 function glbPump() {
   const job = glbQ.shift(); if (!job) { glbBusy = false; return; } glbBusy = true;
   const next = () => setTimeout(glbPump, 120);
-  new THREE.GLTFLoader().load(job[0], gl => { try { job[1](gl); } catch (e) { console.warn('modèle', job[0], e); } next(); }, undefined, e => { try { if (job[2]) job[2](e); } catch (x) { /* */ } next(); });
+  new THREE.GLTFLoader().load(job[0], gl => { evt('modèle ' + job[0].split('/').pop()); try { job[1](gl); } catch (e) { console.warn('modèle', job[0], e); } next(); }, undefined, e => { try { if (job[2]) job[2](e); } catch (x) { /* */ } next(); });
 }
 window.PVGlbQ = qLoad;
 /* (30/11) la porte Meshy commune (door.glb, « Clay Doorway ») : chargée une fois, copiée sur chaque maison et sur la mairie.
@@ -2132,7 +2134,7 @@ grass.receiveShadow = true;
 if (mobile) { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
 /* (03/12) ordinateur : la carte d'ombres n'est refaite qu'une image sur deux (les ombres suivent les personnages sans qu'on voie la différence, gain GPU) */
 else { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
-let shF = 0;
+let shF = 0, shSunDir = null;
 
 tmark('ombres');
 /* ---------- lumière qui suit l'heure ---------- */
@@ -2157,6 +2159,7 @@ let lightsOn = 0, hourNow = 12;
 const envT = new THREE.Color(), envH = new THREE.Color(), envG = new THREE.Color();
 function clayEnv() { const E = PVClay.U; E.envT.value.copy(envT); E.envH.value.copy(envH); E.envG.value.copy(envG); }
 function applyHour(h) {
+  evt('heure');
   hourNow = h; let i = 0; while (i < KF.length - 2 && KF[i + 1][0] <= h) i++;
   const a = KF[i], b = KF[i + 1], t = Math.min(1, Math.max(0, (h - a[0]) / (b[0] - a[0])));
   lerpC(skyU.top.value, a[1], b[1], t).convertSRGBToLinear(); lerpC(skyU.hor.value, a[2], b[2], t).convertSRGBToLinear(); lerpC(skyU.bot.value, a[3], b[3], t).convertSRGBToLinear();
@@ -2179,7 +2182,7 @@ function applyHour(h) {
   halos.forEach(s => { s.material.opacity = lightsOn * .85; });
   lampLights.forEach(p => { p.intensity = lightsOn * 1.4; });
   PVClay.U.fill.value.set('#ffe4c8').convertSRGBToLinear().multiplyScalar(.05 + lightsOn * .32); poolM.opacity = lightsOn * .5; if (signMat) signMat.emissiveIntensity = .05 + lightsOn * .3; if (bakerySign) bakerySign.material.emissiveIntensity = .05 + lightsOn * .3;
-  R.shadowMap.needsUpdate = true;
+  if (!shSunDir || shSunDir.angleTo(dir) > .009) { R.shadowMap.needsUpdate = true; evt('ombres (soleil)'); shSunDir = (shSunDir || new THREE.Vector3()).copy(dir); } /* (06/12) avant : toutes les 5 s */
   R.toneMappingExposure = .86 + lightsOn * .14;
   /* reflets de la pâte : ciel, horizon et sol chaud du moment */
   { const k = 1 - lightsOn * .6; envT.copy(skyU.top.value).multiplyScalar(k); envH.copy(skyU.hor.value).multiplyScalar(k); envG.set(shade(PAL.ground, -.15)).convertSRGBToLinear().multiplyScalar(k * .8); }
@@ -2467,6 +2470,7 @@ function spikeCheck(now) {
   if (spkInfo && gap > 45 && frameN >= 5) {
     const tags = []; if (cur.p > spkInfo.p) tags.push('+' + (cur.p - spkInfo.p) + ' shader'); if (cur.g > spkInfo.g + 2) tags.push('+' + (cur.g - spkInfo.g) + ' géom.'); if (cur.x > spkInfo.x) tags.push('+' + (cur.x - spkInfo.x) + ' tex.');
     if (document.hidden) tags.push('onglet caché');
+    PVEV.forEach(e => { if (e[0] >= now - gap - 20) tags.push(e[1]); }); /* (06/12) ce qui s'est passé pendant l'image lente */
     spikes.push(Math.round(clockT.elapsedTime) + ' s : ' + Math.round(gap) + ' ms (script ' + Math.round(spkWork) + ' ms' + (tags.length ? ', ' + tags.join(', ') : '') + ')');
     if (spikes.length > 30) spikes.shift();
   }
@@ -2476,13 +2480,22 @@ function spikeCheck(now) {
 function setCrowd(l) { people.forEach(o => { if (o.id !== 'passerby') return; const off = l >= 2 || (l === 1 && !o.dog); o.crowdOff = off; o.grp.visible = !off; }); }
 function applyLag(l) {
   lagLvl = l; setCrowd(l >= 2 ? 2 : l >= 1 ? 1 : 0);
-  if (l >= 3 && !lowShadow) { lowShadow = true; sun.shadow.mapSize.set(512, 512); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } R.shadowMap.autoUpdate = false; }
+  /* (06/12) on ne passe plus la carte d'ombres à 512 : ombres floues et baveuses (« les ombres buggent »), et la refaire en route faisait une saccade ; on la recalcule seulement moins souvent */
+  if (l >= 3) lowShadow = true;
+  qSave();
 }
 /* appelée toutes les 2 s avec le temps moyen d'une image : sous 28 images/s deux fois de suite, on passe au palier suivant (on ne revient pas en arrière : pas d'allers-retours) */
 function autoPerf(avg) {
   if (perfMode !== 'auto' || document.hidden || ++lagWin < 3) return; /* on ignore les 6 premières secondes (chargement) */
   if (avg > 1 / 28) { if (++lagSlow >= 2 && lagLvl < 3) { lagSlow = 0; applyLag(lagLvl + 1); try { window.dispatchEvent(new CustomEvent('pv:perf', { detail: { level: lagLvl } })); } catch (e) { /* */ } } } else lagSlow = 0;
 }
+/* (06/12) qualité retenue d'une partie à l'autre : chaque baisse en cours de partie (résolution, passants, ombres) donne un à-coup ;
+   on repart directement au bon palier la fois suivante. Si la partie tourne ensuite très bien (55 im/s pendant 30 s), on oublie. */
+const QKEY = 'pv_q_' + (mobile ? 'm' : 'd');
+function qSave() { try { localStorage.setItem(QKEY, JSON.stringify({ pr, lag: lagLvl, low: lowShadow ? 1 : 0 })); } catch (e) { /* */ } }
+let qFast = 0;
+function qCheck(avg) { if (avg < 1 / 55) { if (++qFast >= 15) { try { localStorage.removeItem(QKEY); } catch (e) { /* */ } qFast = -1e9; } } else qFast = 0; }
+if (perfMode === 'auto' && !/[?&]bench\b/.test(location.search)) { try { const q = JSON.parse(localStorage.getItem(QKEY) || 'null'); if (q) { if (q.pr && q.pr < pr) { pr = q.pr; R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); } if (q.low) lowShadow = true; if (q.lag) applyLag(q.lag); evt('qualité retenue ' + JSON.stringify(q)); } } catch (e) { /* */ } }
 function setPerf(m) { perfMode = m; if (m === 'low') applyLag(3); }
 try { const gl = R.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); window.PVGPU = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) { /* */ }
 function perfInfo() { return { mode: perfMode, level: lagLvl, passers: people.filter(o => o.id === 'passerby' && o.grp.visible).length, fps: window.PVFPS || 0 }; }
@@ -2967,7 +2980,10 @@ function loop() {
     water.material.emissiveIntensity = .22 + Math.sin(t * 2) * .05;
   }
   /* ombres mises à jour seulement si le joueur bouge (ou toutes les 15 images) : évite la chauffe GPU à l'arrêt */
-  if (!mobile && !lowShadow && (++shF % 15 === 0)) R.shadowMap.needsUpdate = true;
+  /* (06/12) ombres : sur téléphone, personnages et objets mobiles n'en projettent pas, la carte n'est refaite que quand le soleil bouge
+     (applyHour) ; avant, au palier « allégé », elle était refaite une image sur trois pour rien. Sur ordinateur, une image sur deux
+     (une sur quinze faisait sauter l'ombre des personnages qui marchent), une sur six au palier allégé. */
+  if (!mobile && (++shF % (lowShadow ? 6 : 2) === 0)) R.shadowMap.needsUpdate = true;
   updateFx(dt, t);
   badges.forEach((b, i) => { b.spr.position.y = b.y + (b.quest ? Math.abs(Math.sin(t * 3.2)) * .16 : Math.sin(t * 1.8 + i * 1.3) * .06); const k = b.quest ? 1.15 : 1; b.spr.scale.set(.95 * k, 1.19 * k, 1); });
   if (t - lastBadgeCheck > .7) { lastBadgeCheck = t; badges.forEach(b => { if (H.label(b.id) !== b.lab || b.quest !== b.qd) drawBadge(b); }); }
@@ -3019,11 +3035,12 @@ function loop() {
   if (perfT > 2) autoPerf(perfT / perfN);
   /* téléphone qui rame encore sans effets : ombres plus petites et recalculées une image sur trois, puis résolution sous 1 */
   if (perfT > 2 && !fp && perfT / perfN > 1 / 34 && mobile) {
-    if (!lowShadow) { lowShadow = true; sun.shadow.mapSize.set(512, 512); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } R.shadowMap.autoUpdate = false; }
-    else if (pr > .75) { pr = Math.max(.75, pr - .125); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); }
+    if (!lowShadow) lowShadow = true; /* (06/12) plus de carte 512, voir applyLag */
+    else if (pr > .75) { pr = Math.max(.75, pr - .125); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); evt('résolution ' + pr); }
+    qSave();
   }
-  if (lowShadow && (perfN % 3 === 0)) R.shadowMap.needsUpdate = true;
-  if (perfT > 2) { if (perfT / perfN > 1 / 40 && pr > 1) { pr = Math.max(1, pr - .25); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); if (fp) { fp.setPixelRatio(pr); if (fxaa) { const s = R.getDrawingBufferSize(new THREE.Vector2()); fxaa.uniforms.resolution.value.set(1 / s.x, 1 / s.y); } } } perfT = 0; perfN = 0; }
+  if (perfT > 2) qCheck(perfT / perfN);
+  if (perfT > 2) { if (perfT / perfN > 1 / 40 && pr > 1) { pr = Math.max(1, pr - .25); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); evt('résolution ' + pr); qSave(); if (fp) { fp.setPixelRatio(pr); if (fxaa) { const s = R.getDrawingBufferSize(new THREE.Vector2()); fxaa.uniforms.resolution.value.set(1 / s.x, 1 / s.y); } } } perfT = 0; perfN = 0; }
   clayEnv();
   if (fp) fp.render(); else R.render(scene, cam);
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
@@ -3142,7 +3159,7 @@ function placeAtStation() {
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 return {
-  setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
+  setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.free) { p.appr = null; p.go = null; } /* (04/12) libérer un habitant gardé près de toi (approche « stay ») */ if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },

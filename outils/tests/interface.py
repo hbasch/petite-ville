@@ -80,7 +80,7 @@ def run(b):
             if opts: break
             time.sleep(.3)
         txts = [o.inner_text().split('\n')[0] for o in opts]; i = next((j for j, t in enumerate(txts) if want in t), 0); said.append(txts[i] if txts else '?'); opts[i].click(); time.sleep(.9)
-    time.sleep(3); logs.append('achat pâtée : ' + json.dumps(said) + ' · pâtée ' + str(pg.evaluate('PVA.catFood()')) + ' · argent £' + str(pg.evaluate('PVA.L().story.coins')))
+    time.sleep(8); logs.append('achat pâtée : ' + json.dumps(said) + ' · pâtée ' + str(pg.evaluate('PVA.catFood()')) + ' · argent £' + str(pg.evaluate('PVA.L().story.coins')))
     pg.evaluate('PVDBG.catMenu(0)'); time.sleep(.4)
     pg.evaluate("[...document.querySelectorAll('#catMenu button')].find(b=>b.textContent.includes('Nourrir'))?.click()"); time.sleep(.6)
     logs.append('nourri : ' + pg.inner_text('#toast')[:80] + ' · pâtée ' + str(pg.evaluate('PVA.catFood()')))

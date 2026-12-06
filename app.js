@@ -61,6 +61,11 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = pickVoice;
    Une réplique sans fichier passe par la voix du navigateur, comme avant. File d'attente commune aux deux. */
 let VOX = {}, voxLang = null, voxQ = [], voxBusy = false, voxGen = 0;
 const vox = new Audio(); vox.preload = 'auto';
+/* (06/12) « la voix joue-t-elle ? » d'après les événements du lecteur : l'état paused/ended pouvait rester « en cours » sur un fichier
+   qui ne démarrait pas (ou le son muet de déblocage), et la bulle de fin de dialogue restait alors 12 s à l'écran */
+let voxOn = false;
+vox.addEventListener('playing', () => { voxOn = !String(vox.src).startsWith('data:'); });
+['pause', 'ended', 'error', 'emptied', 'abort'].forEach(e => vox.addEventListener(e, () => { voxOn = false; }));
 const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAlgAenp6enp6enp6enp6enp6enp6enp6enp6pqampqampqampqampqampqampqampqamptPT09PT09PT09PT09PT09PT09PT09PT09P/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCcQAAAAAAAAJY+/rsqgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
 function loadVox() { if (voxLang === T) return; const l = voxLang = T; VOX = {}; fetch('audio/' + l + '/index.json?v=6').then(r => r.ok ? r.json() : {}).then(j => { if (voxLang === l) VOX = j || {}; }).catch(() => { /* pas de voix enregistrées */ }); }
 /* iPhone : un lecteur audio « débloqué » par un premier toucher peut ensuite parler tout seul (habitants qui viennent te voir) */
@@ -79,7 +84,9 @@ function runVox(it) {
   const next = () => { if (done || g !== voxGen) return; done = true; clearTimeout(h); voxBusy = false; const n = voxQ.shift(); if (n) runVox(n); };
   /* (04/12) demandé par l'utilisateur : la voix du navigateur sonnait faux ; sans enregistrement ElevenLabs, on reste muet
      (le texte/la bulle restent affichés) plutôt que de parler avec une voix robotique */
-  const viaTts = () => { h = setTimeout(() => { if (it.o.onend) it.o.onend(); next(); }, 1500 + it.t.length * 110 / (it.o.rate || .9)); };
+  /* (06/12) réplique muette : temps de lecture raccourci (avant 1,5 s + 0,12 s par lettre, et ces temps s'additionnaient dans la file :
+     la bulle de fin d'un dialogue restait jusqu'à 12 s, le jeu semblait figé). La bulle reste au moins 3,2 s (whenQuiet). */
+  const viaTts = () => { h = setTimeout(() => { if (it.o.onend) it.o.onend(); next(); }, 700 + it.t.length * 40 / (it.o.rate || .9)); };
   let f = VOX[(it.o.who || '') + '|' + String(it.t).trim()];
   /* (04/12) polonais : le haut-parleur d'une réponse à dire (« Dziękuję! », « Dobranoc! », « Smacznego! ») reprend le mot enregistré par Maya */
   if (!f && it.o.who === 'you' && T === 'pl') f = VOX['maya|' + String(it.t).trim().replace(/[!?.…]+$/, '').toLowerCase()];
@@ -96,7 +103,7 @@ function say(t, o) {
   if (voxBusy) voxQ.push(it); else runVox(it);
 }
 window.PVSay = (t, who) => say(t, { who: who || 'maya' }); /* (04/12) « Tes premiers mots » */
-window.PVSpeaking = () => (!vox.paused && !vox.ended && vox.src.indexOf('data:') !== 0) || speechSynthesis.speaking;
+window.PVSpeaking = () => (voxOn && !vox.paused && !vox.ended) || speechSynthesis.speaking;
 /* (01/12) attendre que les voix (en cours et en file) se taisent : au moins min ms, au plus max ms */
 function whenQuiet(fn, min, max) { const t0 = Date.now(), tick = () => { const e = Date.now() - t0; if (e >= max || (e >= min && !voxBusy && !voxQ.length && !window.PVSpeaking())) fn(); else setTimeout(tick, 150); }; setTimeout(tick, Math.min(min, 300)); }
 function shush() { voxGen++; voxQ = []; voxBusy = false; try { vox.pause(); } catch (e) { /* none */ } try { speechSynthesis.cancel(); } catch (e) { /* none */ } }

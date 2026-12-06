@@ -111,10 +111,10 @@
 - **Mode photo** : cadrer, régler l'heure, prendre la photo, la garder pour la carte postale.
 
 ### 5.7 Apprendre et progresser
-- **Mots** : 60 mots avec une phrase d'exemple, découverts en jouant (onglet Mots) ; écouter, répéter au micro, garder en carte.
+- **Mots** : 60 mots avec une phrase d'exemple, découverts en jouant (onglet Mots) ; écouter (voix en anglais ; pas encore en polonais), répéter au micro, garder en carte.
 - **Cartes à répétition espacée** : on révise les cartes du jour (« Je savais » ou « À revoir »), avec un badge du nombre de cartes à revoir.
 - **Révision du jour** (« Hier à Chatterville… ») à l'ouverture.
-- **Histoires à lire** (5 par langue) dans l'onglet Histoires, lues à voix haute avec la phrase en cours surlignée.
+- **Histoires à lire** dans l'onglet Histoires (5 en anglais, 2 en polonais), avec la phrase en cours surlignée. Elles n'ont pas encore de voix enregistrée, donc la lecture à voix haute est muette.
 - **Progression** : XP, niveaux (paliers 0, 50, 150, 300, 500, 800, 1200, 1800), série de jours, objectif du jour (anneau), ligue de la semaine (classement du lundi au dimanche).
 - **Le sac** 🎒 : ce qu'on porte et ce qu'on a gagné.
 - **Plan de la ville** et menu des lieux (fermés, ouverts, « bientôt »).
@@ -176,7 +176,9 @@
   - qualité adaptative (résolution, ombres plus petites et moins souvent recalculées, passants retirés) ;
   - décor fixe regroupé (`bigBake`) ;
   - cadence calée sur l'écran ;
-  - journal des saccades.
+  - journal des saccades, qui note aussi ce qui s'est passé pendant l'image lente (modèle chargé, ombres refaites, résolution) : `window.PVEV`, joint au rapport de bug ;
+  - **ombres (6/12)** : la carte reste à 1024 sur téléphone (le passage à 512 rendait les ombres floues et faisait un à-coup). Sur téléphone, elle n'est refaite que quand le soleil bouge d'au moins 0,5° ou qu'un objet apparaît, car les personnages y ont une ombre peinte. Sur ordinateur, elle est refaite une image sur deux (une sur six en qualité allégée) ;
+  - **qualité retenue (6/12)** : le palier atteint (résolution, passants, ombres) est gardé pour la partie suivante (`pv_q_m` ou `pv_q_d` dans le stockage local), ce qui évite les à-coups de baisse en cours de jeu ; il est oublié après 30 s à plus de 55 images par seconde.
 - **Essai raté, à ne pas refaire** : la « version légère » du 5/12 coupait l'aspect à l'aveugle ; elle était plus moche et pas plus rapide.
 - **Méthode** :
   1. on mesure sur l'iPhone avec `?bench` (il coupe un élément à la fois et affiche les images par seconde et le temps du script) ;
