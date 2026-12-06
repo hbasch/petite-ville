@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 6/12, 18 h : « ça lague quand on passe d'une zone à l'autre », essai de place ronde
+
+- **Cause 1, premiers affichages** : three.js ne prépare un shader et n'envoie une texture qu'au premier affichage d'un objet ; en marchant, chaque nouvel objet à l'écran coûtait (sur iPhone, des dizaines à des centaines de ms). Corrigé : `prewarm()` dans `town.js`, rendu « à blanc » de toute la ville au départ, puis quand les modèles Meshy sont arrivés. Mesuré sans écran : plus aucun shader compilé pendant une marche dans toute la ville.
+- **Cause 2, boulangerie** : son rendu (`scene.js`) était en 1,5 avec anticrénelage sur téléphone, soit environ 3 fois plus de pixels que la place. Mesuré : 4 im/s dedans contre 21 sur la place. Aligné sur la place (1,15 sans anticrénelage, résolution retenue). Entrer et sortir ne fait plus de gel, sauf la toute première entrée (construction de l'intérieur, sous le voile « La boulangerie ouvre ses portes… »).
+- **Place ronde façon v2** : la variante existe déjà (`?place=ronde` : fontaine au centre, boutiques en cercle). Mesure sans écran à vue égale : environ 40 % d'images en moins que la rue (9 contre 16 im/s), car on voit plus de choses à la fois (environ 130 appels de dessin contre 75). Le chapitre 1 marche jusqu'à Maya ; le test bloque à Pemberton (à vérifier en ronde).
+- **Gros poste de dessin trouvé** : les personnages faits en code (Sam, Jones, Pemberton, Brodie, Fiona) font chacun 16 à 20 morceaux, soit environ 90 appels de dessin pour 5 personnages. Les regrouper profiterait à la rue comme à la ronde.
+
 ## 6/12, 17 h : ombres, gels, écarts avec le PRD
 
 - **Ombres** (« les ombres buggent ») : au palier « allégé », le téléphone passait la carte d'ombres de 1024 à 512 (ombres floues et baveuses, à-coup au changement) et la refaisait une image sur trois pour rien (les personnages n'en projettent pas sur téléphone). Corrigé : carte toujours à 1024, refaite seulement quand le soleil bouge d'au moins 0,5° ou qu'un objet apparaît. Sur PC, une image sur deux (une sur quinze faisait sauter l'ombre des personnages).

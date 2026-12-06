@@ -40,6 +40,7 @@
 - **État** :
   - Édimbourg : chapitres 1 et 2 jouables ; le 3 est écrit, les 4 à 7 sont en brouillon.
   - Wrocław : jours 1 et 2 jouables et voisés ; le jour 3 (l'adresse de Babcia, ul. Kuźnicza 7) est à écrire.
+- **Place** : la rue courbe est la place par défaut ; une place ronde façon v2 existe à l'essai (`?place=ronde`), plus lourde à dessiner (voir `FICHE-REPRISE.md`, 6/12).
 - Le choix de la ville se fait avec `?pays=gb|pl` ou selon la langue choisie au départ. Une ville « Petite Ville » neutre existe encore (`fr`).
 
 ## 4. La boucle de jeu
@@ -178,6 +179,7 @@
   - cadence calée sur l'écran ;
   - journal des saccades, qui note aussi ce qui s'est passé pendant l'image lente (modèle chargé, ombres refaites, résolution) : `window.PVEV`, joint au rapport de bug ;
   - **ombres (6/12)** : la carte reste à 1024 sur téléphone (le passage à 512 rendait les ombres floues et faisait un à-coup). Sur téléphone, elle n'est refaite que quand le soleil bouge d'au moins 0,5° ou qu'un objet apparaît, car les personnages y ont une ombre peinte. Sur ordinateur, elle est refaite une image sur deux (une sur six en qualité allégée) ;
+  - **préchauffage (6/12)** : shaders et textures de toute la ville préparés au départ et après l'arrivée des modèles (`prewarm()`), pour qu'arriver dans une nouvelle zone ne fasse pas d'à-coup ; la boulangerie se dessine à la même résolution que la place ;
   - **qualité retenue (6/12)** : le palier atteint (résolution, passants, ombres) est gardé pour la partie suivante (`pv_q_m` ou `pv_q_d` dans le stockage local), ce qui évite les à-coups de baisse en cours de jeu ; il est oublié après 30 s à plus de 55 images par seconde.
 - **Essai raté, à ne pas refaire** : la « version légère » du 5/12 coupait l'aspect à l'aveugle ; elle était plus moche et pas plus rapide.
 - **Méthode** :
