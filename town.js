@@ -18,8 +18,26 @@ const glbQ = []; let glbBusy = false;
 function qLoad(url, onLoad, onProg, onErr) {
   glbQ.push([url, onLoad, onErr]); if (!glbBusy) glbPump();
 }
+/* (06/12) « ça lague quand on passe d'une zone à l'autre » : three.js ne prépare un matériau (shader) et n'envoie une texture à la
+   carte graphique qu'au premier affichage de l'objet ; sur iPhone, chaque premier affichage coûte des dizaines à des centaines de ms.
+   On fait donc un rendu « à blanc » de TOUTE la ville (sans le tri par champ de vision) dans une petite image hors écran :
+   au départ, puis quand les modèles Meshy ont fini d'arriver. */
+let warmed = 0;
+function prewarm(why) {
+  if (typeof cam === 'undefined' || !R) return; if (why === 'ville' && warmed) return;
+  const t0 = performance.now(), off = [];
+  try {
+    scene.traverse(o => { if ((o.isMesh || o.isPoints || o.isSprite || o.isLine) && o.frustumCulled) { o.frustumCulled = false; off.push(o); } });
+    R.compile(scene, cam);
+    const rt = new THREE.WebGLRenderTarget(8, 8); rt.texture.encoding = R.outputEncoding;
+    const prevRT = R.getRenderTarget(), prevSh = R.shadowMap.needsUpdate; R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(prevRT); R.shadowMap.needsUpdate = prevSh;
+    rt.dispose();
+  } catch (e) { console.warn('prewarm', e); }
+  off.forEach(o => { o.frustumCulled = true; }); warmed++;
+  evt('préchauffage ' + why + ' ' + Math.round(performance.now() - t0) + ' ms');
+}
 function glbPump() {
-  const job = glbQ.shift(); if (!job) { glbBusy = false; return; } glbBusy = true;
+  const job = glbQ.shift(); if (!job) { if (glbBusy) setTimeout(() => prewarm('modèles'), 400); glbBusy = false; return; } glbBusy = true;
   const next = () => setTimeout(glbPump, 120);
   new THREE.GLTFLoader().load(job[0], gl => { evt('modèle ' + job[0].split('/').pop()); try { job[1](gl); } catch (e) { console.warn('modèle', job[0], e); } next(); }, undefined, e => { try { if (job[2]) job[2](e); } catch (x) { /* */ } next(); });
 }
@@ -3023,7 +3041,7 @@ function loop() {
   }
   if (bench && bench.i >= 0) { const e = (performance.now() - bench.t0) / 5500; yaw = tYaw = bench.yaw0 + e * Math.PI * 2; if (ACCAM) camYaw = yaw; }
   if (ACCAM) { if (booth) hideTag(); else updWordTag(t, spd, dt); updSign(); }
-  if (!window.PVTownReady) requestAnimationFrame(() => { window.PVTownReady = true; spreadCats(); setTimeout(loadGlbChars, 30); });
+  if (!window.PVTownReady) requestAnimationFrame(() => { prewarm('ville'); window.PVTownReady = true; spreadCats(); setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
   if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }

@@ -2,9 +2,12 @@ window.buildScene=function(H){
 const PAL=H.pal||{walls:['#d9774b','#e3a84a','#9db58a','#efe3cf','#d99b8c'],roofs:['#a8492f','#5b6577'],ground:'#e6cfa8',leaf:'#7a9a4a',accent:'#2f6f6b'};
 const $=id=>document.getElementById(id);
 const canvas=$('c');
-const R=new THREE.WebGLRenderer({canvas,antialias:true});
 const mobile=Math.min(innerWidth,innerHeight)<700;
-R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.setSize(innerWidth,innerHeight);
+/* (06/12) sur téléphone, la boulangerie se dessinait en 1,5 avec anticrénelage, soit environ 3 fois plus de pixels que la place (1,15 sans) :
+   l'intérieur ramait et le passage place → boulangerie aussi. Même réglage que la place, y compris la résolution retenue par la qualité adaptative. */
+const R=new THREE.WebGLRenderer({canvas,antialias:!mobile});
+let prQ=mobile?1.15:2;try{const q=JSON.parse(localStorage.getItem('pv_q_'+(mobile?'m':'d'))||'null');if(q&&q.pr)prQ=Math.min(prQ,q.pr);}catch(e){}
+R.setPixelRatio(Math.min(devicePixelRatio,prQ));R.setSize(innerWidth,innerHeight);
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#1d2142');scene.fog=new THREE.Fog('#1d2142',14,34);
