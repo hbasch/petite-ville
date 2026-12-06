@@ -1,5 +1,7 @@
 # Petite Ville (prototype)
 
+> **Avant de toucher au code : lire [`PRD.md`](PRD.md)**, le document maître du jeu (obligatoire pour tout le monde, humains et IA).
+
 Apprendre l'anglais en explorant une petite ville en 3D.
 
 - `index.html` + `app.js` : l'app (compte Supabase, interface FR/PL, anglais ou polonais, on parle au boulanger au micro, XP, série, cartes à répétition espacée)

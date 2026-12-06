@@ -1,5 +1,7 @@
 # Règles de travail (Chatterville / Petite Ville)
 
+**À lire en premier, obligatoirement : `PRD.md` (document maître : le jeu tel qu'il est, ses mécaniques et les règles qui ne se discutent pas). Le mettre à jour dans la même séance dès qu'une mécanique ou une décision change.**
+
 ## Principe de base : valider l'angle avant de dépenser
 
 Avant toute action qui coûte (crédits ElevenLabs, Meshy ou autre service payant, longues générations, gros chantiers difficiles à défaire) :
@@ -16,7 +18,7 @@ Trois repères, toujours les mêmes, que Claude met à jour **à la fin de chaqu
 2. **Le tableau des chantiers** `CHANTIERS.md` dans le dépôt.
 3. **Le tableau blanc « Carte de Chatterville »** (vue d'ensemble) : https://claude.ai/artifact/9FS4Z8vL2jR8aTfANnF1iB — déplacer les étiquettes des chantiers, mettre à jour le tableau de bord et les personnages.
 
-Au début de chaque conversation : lire la fiche, `CHANTIERS.md` et le tableau blanc avant de commencer. Un chantier par conversation.
+Au début de chaque conversation : lire `PRD.md`, la fiche, `CHANTIERS.md` et le tableau blanc avant de commencer. Un chantier par conversation.
 Rien d'important ne reste seulement dans l'espace de travail d'une session.
 
 ## Façon de travailler
