@@ -234,7 +234,7 @@ const slabT = RYNEK ? tex(256, 256, (g, w, h) => {
     [-w, 0, w].forEach(dx => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 6) : g.rect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6); g.fill(); }); }));
   for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (Math.random() < .5 ? '255,250,240' : '60,50,40') + ',' + (.04 + Math.random() * .06) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
 }, [36, 36]) : null;
-const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: COUNTRY === 'mx' ? '#dbb878' : '#45a028', roughness: 1, vertexColors: true })) : C(COUNTRY === 'mx' ? '#dbb878' : '#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
+const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: COUNTRY === 'mx' ? '#e3a04e' : '#45a028', roughness: 1, vertexColors: true })) : C(COUNTRY === 'mx' ? '#e3a04e' : '#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
 /* le dessus de l'herbe est maillé en anneaux serrés (et non un seul éventail centre-bord) : l'horizon arrondi plie les sommets,
    un grand triangle restait plat et passait sous les maisons (on voyait le ciel entre le sol et les boutiques) */
 mk(new THREE.CylinderGeometry(44, 44, .7, 96, 1, true), C(EARTH), 0, -.35, 0);
@@ -844,6 +844,18 @@ const spoutTip = new THREE.Vector3(), splashAt = new THREE.Vector3();
   const cv = new THREE.Curve(); cv.getPoint = (t, o) => { const hx = .35 * t; return (o || new THREE.Vector3()).set(spoutTip.x + dir.x * hx, y0 + .12 * t - (y0 - yEnd + .12) * t * t, spoutTip.z + dir.z * hx); };
   splashAt.copy(cv.getPoint(1));
   const st = mk(new THREE.TubeGeometry(cv, 16, .06, 8, false), C('#bfe8f7', { transparent: true, opacity: .6, roughness: .08, emissive: '#bfe8f7', emissiveIntensity: .18, bumpScale: .01 }), 0, 0, 0, fountain); st.userData.keep = true; st.userData.noCast = true; streams.push(st); }
+if (COUNTRY === 'mx') { /* (07/12) Coyoacán : la fontaine aux coyotes (comme au Jardín Centenario) remplace la théière ; plus de filet d'eau */
+  fountain.remove(pot); fountain.children.forEach(c => { if (c.geometry && c.geometry.type === 'TubeGeometry') c.visible = false; });
+  const bz = C('#7a5a34', { metalness: .55, roughness: .38 });
+  [[-.62, .5], [.62, -2.3]].forEach(([dx, ry], k) => { const cg = new THREE.Group(); fountain.add(cg); cg.position.set(dx, 1.78, k ? .12 : -.12); cg.rotation.y = G + ry; cg.scale.setScalar(1.25);
+    mk(sph(.3, 12).scale(1.5, .8, .75), bz, 0, .42, 0, cg); /* corps */
+    [[-.3, .12], [-.3, -.12], [.3, .12], [.3, -.12]].forEach(([lx, lz]) => mk(cyl(.055, .05, .42, 8), bz, lx, .2, lz, cg));
+    const nk = mk(cyl(.13, .16, .36, 8), bz, .42, .66, 0, cg); nk.rotation.z = -.5;
+    const hd = new THREE.Group(); cg.add(hd); hd.position.set(.55, .9, 0); hd.rotation.z = k ? .25 : .95; /* l'un regarde, l'autre hurle */
+    mk(sph(.17, 10), bz, 0, 0, 0, hd); const sn = mk(new THREE.ConeGeometry(.09, .3, 8), bz, .2, -.02, 0, hd); sn.rotation.z = -Math.PI / 2;
+    [-.09, .09].forEach(ez => mk(new THREE.ConeGeometry(.06, .17, 6), bz, -.04, .19, ez, hd));
+    const tl = mk(new THREE.ConeGeometry(.08, .5, 8), bz, -.58, .34, 0, cg); tl.rotation.z = 2.2; });
+}
 const colliders = [{ x: 0, z: 0, r: 2.4 }]; sblob(0, 0, 2.75);
 const woodM = C('#b5794a'), iron = C('#3a3a48', { metalness: .25 });
 [0, 1, 2, 3].forEach(i => {
@@ -2121,6 +2133,10 @@ if (RONDE) {
         [[-1, .95, .55], [1, 1.25, .45]].forEach(([sd, y, h]) => { mk(cyl(.1, .1, .3, 8), cg2, sd * .28, y, 0, g).rotation.z = Math.PI / 2; mk(cyl(.1, .11, h, 8), cg2, sd * .42, y + h / 2, 0, g); mk(sph(.1, 8), cg2, sd * .42, y + h, 0, g); });
       }
       colliders.push({ x: p.x, z: p.z, r: .45 }); sblob(p.x, p.z, .6); });
+    /* le volcan au loin (le Popocatépetl), sommet enneigé, noyé dans la brume */
+    { const [vx, vz] = S2W(9, 118), vm = C('#7f78a6', { roughness: 1, bumpScale: 0 }), v1 = mk(new THREE.ConeGeometry(52, 36, 28, 1, true), vm, vx, 16, vz), v2 = mk(new THREE.ConeGeometry(13.2, 9.2, 28), C('#f4f2fa', { roughness: 1, bumpScale: 0 }), vx, 29.6, vz);
+      v1.userData.noCast = v2.userData.noCast = true; v1.castShadow = v2.castShadow = false;
+      const [wx, wz] = S2W(-34, 112), v3 = mk(new THREE.ConeGeometry(40, 20, 24, 1, true), C('#8d86b0', { roughness: 1, bumpScale: 0 }), wx, 8, wz); v3.userData.noCast = true; v3.castShadow = false; }
   }
   const FL = ['#ff6f91', '#ffd35a', '#fff4e2', PAL.walls[4], PAL.accent];
   const BEDS = [[-14, -4.6], [-9, -5.6], [9, -5.6], [14, -4.6], [-20.5, 7.5], [20.5, 7.5], [-19.5, -2.5], [19.5, -2.8], [24, 9.5], [-24, 9]];

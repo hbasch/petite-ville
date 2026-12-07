@@ -9,6 +9,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 7/12, 23 h 30 : Mexique, ambiance refaite (demande : « complètement différente ») et vérification
 
 - Dans `town.js`, pays `mx` : sol de terre claire (plus de pelouse), soubassements peints sur les façades, corniches de couleur, jacarandas violets et pétales violets, papel picado (fanions rectangulaires dentelés), lumière très saturée, cactus et agaves en pot entre les maisons, ni neige ni chalet de Noël.
+- (7/12, minuit) Ajouts : fontaine aux coyotes à la place de la théière (bronze, sans filet d'eau), volcan enneigé au loin, sol plus chaud (`#e3a04e`).
 - Reste pour une vraie ambiance : musique et sons mexicains (à générer, donc dépense à valider), kiosque à la place de la fontaine, étals de marché, un bus à la place du train, personnages propres.
 - Tests repassés après tous les changements du jour : chapitres 1 et 2, interface, jours 1, 2, 3 polonais, reprise polonaise, jour 1 espagnol. Aucun échec.
 - À corriger en codant le ch. 3 : la légende de fin du ch. 2 parle encore de « promesse de vente ».
