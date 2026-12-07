@@ -470,6 +470,7 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
   const xf = (g, x, y, z, rx, ry, rz, sx, sy, sz) => { const o = new THREE.Object3D(); o.position.set(x || 0, y || 0, z || 0); o.rotation.set(rx || 0, ry || 0, rz || 0); o.scale.set(sx || 1, sy || sx || 1, sz || sx || 1); o.updateMatrix(); g.applyMatrix4(o.matrix); return g; };
   /* forme tournée au tour de potier : profil lissé (spline), puis fn(angle, y, rayon) peut creuser des plis */
   function turn(pts, n, rows, fn) {
+    n = Math.max(12, Math.round(n * .7)); rows = Math.max(8, Math.round(rows * .6)); /* (07/12) corps tournés : 3 000 triangles chacun, invisible à cette taille d'écran */
     const pp = new THREE.SplineCurve(pts.map(q => new THREE.Vector2(q[0], q[1]))).getPoints(rows), g = new THREE.LatheGeometry(pp, n);
     if (fn) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z); if (r < 1e-4) continue; const d = fn(Math.atan2(x, z), y, r); p.setXYZ(i, x * (r + d) / r, y, z * (r + d) / r); } }
     return smoothN(g);
@@ -491,7 +492,7 @@ vec3 grassColor(vec3 col, vec2 gp, vec3 camP) {
   const HR = .28, HS = [1, .98, .95];
   const headPt = (u, t) => { const R = HR + t, k = u.y < 0 ? 1 - (-u.y) * .14 : 1; return [u.x * R * k * HS[0], u.y * R * HS[1], u.z * R * k * HS[2]]; };
   const headGeo = () => G_('head4', () => {
-    const w = DET < 1 ? 34 : 44, g = new THREE.SphereGeometry(1, w, Math.round(w * .72)), p = g.attributes.position, u = new THREE.Vector3();
+    const w = DET < 1 ? 26 : 32, /* (07/12) 34/44 : 2 700 triangles par tête, pour 14 personnages */ g = new THREE.SphereGeometry(1, w, Math.round(w * .72)), p = g.attributes.position, u = new THREE.Vector3();
     const cheek = (x, y, z, s) => { const dx = x - s * .155, dy = y + .075, dz = z - .2; return Math.exp(-(dx * dx + dy * dy + dz * dz) / (.075 * .075)); };
     for (let i = 0; i < p.count; i++) { u.fromBufferAttribute(p, i).normalize(); const q = headPt(u, 0), b = Math.max(cheek(q[0], q[1], q[2], 1), cheek(q[0], q[1], q[2], -1)); const h = headPt(u, .011 * b); p.setXYZ(i, h[0], h[1], h[2]); }
     smoothN(g);

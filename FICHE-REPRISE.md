@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 10 h 30 : fluidité, ce que la mesure dit (`town.js?v=118`, `clay.js?v=28`)
+
+- **Mesure (sans écran)** : image = 80 appels et 236 000 triangles sur PC, 81 appels et 191 000 sur téléphone. Le décor fusionné pèse 140 000 à 170 000 triangles, mais c'est une **longue traîne** de petites formes (aucune ne domine) : pas de gain facile là. Les modèles Meshy sont légers (3 000 à 6 000 triangles) ; les personnages **en code** (Sam, Fiona, Brodie) pesaient 20 000 à 23 000 chacun.
+- **Fait** : personnages en code allégés (tête 44 → 32 segments, corps tournés), environ 5 000 triangles de moins chacun ; boîtes arrondies sans segments demandés : 3 segments posés au début de l'arrondi au lieu de 6 réguliers (gain réel faible, presque toutes avaient déjà leurs segments) ; **PC au palier « allégé » : ombres fixes comme sur téléphone** (personnages avec ombre peinte, carte refaite seulement quand le soleil bouge), ce qui supprime la passe d'ombres, plus lourde que l'image.
+- **Conclusion** : la géométrie n'est pas le gros levier. Restent deux inconnues à lever **sur les vrais appareils** : (1) le PC portable tombe au palier « allégé » avec une RTX 5080, ce qui fait penser que le navigateur utilise la puce graphique intégrée : lire la ligne GPU de « Signaler un bug » ou `?debug` ; (2) iPhone : la capture `?bench` n'a jamais été envoyée, elle dira si c'est le dessin (pixels, shader de pâte) ou le script.
+- Pistes suivantes, par ordre : shader de pâte moins cher par pixel sur téléphone (grain et relief), ombres des arbres (56 000 triangles) en ombre peinte, découpage du décor fusionné par bâtiment pour que le hors-champ ne soit plus dessiné.
+
 ## 7/12, 10 h : krasnale, carte postale, table des pierogi, mains rondes, bras (`town.js?v=117`, `jour1-pl.js?v=4`, `app.js?v=86`, `style.css?v=61`)
 
 - **Krasnale et licornes** : toucher une figurine ne faisait rien (les objets n'étaient plus touchables depuis le 28/11, et les figurines n'étaient pas dans la liste des exceptions). Corrigé : mot affiché + ajout à la collection.

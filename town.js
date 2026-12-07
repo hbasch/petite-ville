@@ -136,9 +136,14 @@ function C(color, o) {
   if (uniq) m.userData.unique = true; else matCache[key] = m; return m;
 }
 function rbox(w, h, d, r, seg) {
-  seg = seg || SEG; r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001);
-  const sg3 = Array.isArray(seg) ? seg : [seg, seg, seg], g = new THREE.BoxGeometry(w, h, d, sg3[0], sg3[1], sg3[2]); if (r <= 0) return g;
+  /* (07/12) sans nombre de segments demandé : 3 segments par axe, les lignes posées juste au début de l'arrondi (là où elles servent),
+     au lieu de 6 lignes régulières dont la plupart tombaient sur le plat : 4 fois moins de triangles, même arrondi.
+     Un axe très arrondi (rayon > 35 % de la demi-largeur) garde ses segments réguliers. */
+  const auto = !seg; seg = seg || SEG; r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001);
+  const H3 = [w / 2, h / 2, d / 2], tight = H3.map(H => auto && r > 0 && r < H * .35);
+  const sg3 = Array.isArray(seg) ? seg : [seg, seg, seg].map((n, i) => tight[i] ? 3 : n), g = new THREE.BoxGeometry(w, h, d, sg3[0], sg3[1], sg3[2]); if (r <= 0) return g;
   const p = g.attributes.position, v = new THREE.Vector3(), inn = new THREE.Vector3();
+  if (tight.some(Boolean)) for (let i = 0; i < p.count; i++) { const c = [p.getX(i), p.getY(i), p.getZ(i)]; tight.forEach((t, k) => { if (t && Math.abs(c[k]) < H3[k] * .9) c[k] = Math.sign(c[k]) * (H3[k] - r); }); p.setXYZ(i, c[0], c[1], c[2]); }
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); inn.set(Math.max(-w / 2 + r, Math.min(w / 2 - r, v.x)), Math.max(-h / 2 + r, Math.min(h / 2 - r, v.y)), Math.max(-d / 2 + r, Math.min(d / 2 - r, v.z))); const dir = v.clone().sub(inn); if (dir.lengthSq() > 0) { dir.normalize().multiplyScalar(r); v.copy(inn).add(dir); } p.setXYZ(i, v.x, v.y, v.z); }
   g.computeVertexNormals(); return g;
 }
@@ -705,7 +710,7 @@ function buildSigns(only, local) {
 
 /* beffroi avec horloge qui donne l'heure */
 const hall = bld.hall.g, hs = bld.hall.sp, tw = 2.6, th = 4.6, ty = hs.h + .2;
-mk(lump(rbox(tw, th, tw, .3), .02), C(CITY.tower || hs.color, { stone: STONE }), 0, ty + th / 2, -.4, hall);
+mk(lump(rbox(tw, th, tw, .3, SEG), .02), C(CITY.tower || hs.color, { stone: STONE }), 0, ty + th / 2, -.4, hall);
 mk(rbox(tw + .35, .3, tw + .35, .14, 3), C(TRIM), 0, ty + th, -.4, hall);
 [[0, tw / 2 + .02], [Math.PI / 2, tw / 2 + .02], [-Math.PI / 2, tw / 2 + .02]].forEach(([ry]) => { const f = new THREE.Group(); f.rotation.y = ry; f.position.set(0, ty + th * .22, -.4); hall.add(f); mk(rbox(.8, 1.1, .16, .3, 3), darkGlass, 0, 0, tw / 2, f); });
 const gold = C('#e8c35a', { metalness: .6, roughness: .3 }), corners = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
@@ -1667,7 +1672,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
     qLoad(cfg.url, gl => {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
-      m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile && o.id !== 'passerby'; c.receiveShadow = true;
+      m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile && !dynOff && o.id !== 'passerby'; c.receiveShadow = true;
         const mt = c.material;
         /* la texture Meshy est déjà sculptée : peu de relief en plus (sinon des taches sombres de près), liseré moins rouge,
            et la lumière d'appoint des personnages (visible le soir, dos aux vitrines) */
@@ -2169,7 +2174,7 @@ grass.receiveShadow = true;
 if (mobile) { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
 /* (03/12) ordinateur : la carte d'ombres n'est refaite qu'une image sur deux (les ombres suivent les personnages sans qu'on voie la différence, gain GPU) */
 else { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
-let shF = 0, shSunDir = null, shMoveF = 0, shSig = 0, shWhy = '', shParts = {};
+let dynOff = false, shF = 0, shSunDir = null, shMoveF = 0, shSig = 0, shWhy = '', shParts = {};
 /* (07/12) signature de position de ce qui projette une ombre ; elle change dès que le joueur, un habitant (hors passants), un chat ou le train bouge */
 function dynShadowMoved(t) {
   let sg = 0, busy = '', parts = {};
@@ -3030,7 +3035,10 @@ function loop() {
   /* (06/12) ombres : sur téléphone, personnages et objets mobiles n'en projettent pas, la carte n'est refaite que quand le soleil bouge
      (applyHour) ; avant, au palier « allégé », elle était refaite une image sur trois pour rien. Sur ordinateur, une image sur deux
      (une sur quinze faisait sauter l'ombre des personnages qui marchent), une sur six au palier allégé. */
-  if (!mobile) { /* (07/12) avant : toujours 1 image sur 2, même immobile. Maintenant : vite seulement si un objet qui projette bouge (joueur, habitants, chats, train, gestes), sinon environ 5 fois par seconde */
+  /* (07/12) PC au palier « allégé » : comme sur téléphone, les personnages gardent leur ombre peinte et ne projettent plus dans la carte,
+     qui n'est alors refaite que quand le soleil bouge : la passe d'ombres (plus lourde que l'image) disparaît presque entièrement */
+  if (!mobile && lowShadow && !dynOff) { dynOff = true; people.forEach(o => o.grp.traverse(c => { if (c.isMesh) c.castShadow = false; })); if (me) me.g.traverse(c => { if (c.isMesh) c.castShadow = false; }); cats.forEach(c => c.g.traverse(m => { if (m.isMesh) m.castShadow = false; })); R.shadowMap.needsUpdate = true; evt('ombres fixes'); }
+  if (!mobile && !dynOff) { /* (07/12) avant : toujours 1 image sur 2, même immobile. Maintenant : vite seulement si un objet qui projette bouge (joueur, habitants, chats, train, gestes), sinon environ 5 fois par seconde */
     ++shF; const mv = dynShadowMoved(t); if (mv) shMoveF = shF;
     const every = (shF - shMoveF < 30) ? (lowShadow ? 6 : 2) : 12;
     if (shF % every === 0) R.shadowMap.needsUpdate = true; }
