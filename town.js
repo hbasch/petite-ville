@@ -1404,6 +1404,9 @@ const GLB_CHARS = { rosa: { mitt: { auto: 1, r: .028 }, url: 'assets/rosa.glb?v=
   /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
      mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
   brodie: { mitt: { auto: 1, r: .028 }, url: 'assets/brodie.glb?v=1', h: 1.55, arms: { x: .14, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .26, mouth: false, noseY: .75, chinY: .64, mouthY: .70 }, /* (07/12) Meshy */
+  pemberton: { mitt: { auto: 1, r: .03 }, url: 'assets/pemberton.glb?v=1', h: 1.6, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
+  jones: { mitt: { auto: 1, r: .03 }, url: 'assets/jones.glb?v=1', h: 1.68, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
+  thief: { mitt: { auto: 1, r: .03 }, url: 'assets/thief.glb?v=1', h: 1.5, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
   sam: { mitt: { auto: 1, r: .03 }, url: 'assets/sam.glb?v=1', h: 1.6, arms: { x: .16, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .32, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy, image Gemini dans outils/meshy/images */
   tom: { mitt: { auto: 1, r: .03 }, url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */

@@ -6,6 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 13 h 45 : Pemberton, PC Jones, le voleur en Meshy (`town.js?v=124`)
+
+- Même chaîne. Test `chapitre1.py` passé, PC Jones vérifié en capture. Restent : Mrs MacLeod et la vraie Fiona (quota d'images Gemini atteint sur le compte lekajjohn9 ; l'utilisateur indique le compte hadrienbasch@gmail.com).
+
 ## 7/12, 13 h 30 : Mrs Brodie et la Maluch en Meshy (`town.js?v=123`)
 
 - Même chaîne que Sam (images dans `outils/meshy/images`). Brodie : `GLB_CHARS.brodie` ; voiture : `glbProp(car, 'assets/maluch.glb')` (remplace la voiture en code, rotation auto). 105 crédits dépensés au total pour Sam, Brodie, voiture. Restent en code : Pemberton, PC Jones, le voleur, les clients du chapitre 2 ; Fiona est un clone de Maya.
