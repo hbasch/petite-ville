@@ -732,3 +732,6 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 .pcPic i{font-style:normal;font-size:44px}.pcPic span{font-size:12px;letter-spacing:.06em;margin-top:4px}
 .pcTxt{flex:1;display:flex;flex-direction:column;gap:6px;border-left:1px dashed #b9a27a;padding-left:10px;color:#3d4a7a;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive}
 .pcTxt em{font-style:normal;font-size:15px;line-height:1.35}.pcTxt b{font-size:14px;margin-top:auto}.pcTxt small{font-size:28px;text-align:right}
+
+/* (07/12) traduction sous la carte postale de Babcia */
+.plCard .pcTr{margin:10px 4px 0;font-weight:700;font-size:15px;color:#5a4632;text-align:center;line-height:1.35}

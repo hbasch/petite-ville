@@ -6,6 +6,15 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 10 h : krasnale, carte postale, table des pierogi, mains rondes, bras (`town.js?v=117`, `jour1-pl.js?v=4`, `app.js?v=86`, `style.css?v=61`)
+
+- **Krasnale et licornes** : toucher une figurine ne faisait rien (les objets n'étaient plus touchables depuis le 28/11, et les figurines n'étaient pas dans la liste des exceptions). Corrigé : mot affiché + ajout à la collection.
+- **Carte postale de Babcia** : traduction sous la carte (« Chéri, je t'attends. Mamie » · rue Kuźnicza, numéro 7).
+- **Bar mleczny** : table ronde avec pierogi et trois tabourets ; au jour 2, le joueur, Tom et Maya s'y assoient (`T.milkSit` / `T.milkStand`), les passants sont cachés pendant le repas (`T.crowd`).
+- **Mains rondes** pour tous les personnages Meshy (Tom, joueur, Rosa, Okafor, Leo) : poignet trouvé tout seul (bout des doigts moins 0,081 × hauteur, réglé sur Maya). `window.PVMRAW` / `PVMITT` pour les valeurs. **À regarder en vrai.**
+- **Bras moins mécaniques** : animation des modèles mise à jour 30 fois/s au lieu de 12, bras amortis et légèrement désynchronisés.
+- « Trop de choses dehors » : à préciser par l'utilisateur (seuls les passants sont cachés pendant le repas).
+
 ## 7/12, 9 h 40 : retours de l'utilisateur sur la v1 (`town.js?v=115`, `scene.js?v=38`, `app.js?v=85`, `jour1-pl.js?v=3`)
 
 - **Fait** : arrivée de Maya au début du jour 1 PL plus rapide (légende 1,5 s, pas de loin 4,2 m/s) ; clochette de porte baissée (.4 → .15) ; « No bed » devient « Nie mam łóżka. » (+ geste) ; légende qui explique pourquoi on dort chez Tom (boulanger, lit libre au-dessus) avant la nuit ; **Leo (et tout habitant assis) en modèle 3D s'assoit vraiment** (figurine descendue, jambes en avant) ; **boulangerie** : plafonnée à ~60 im/s et rendue en 1,25 au lieu de 2 sur PC ; **Wrocław** : un seul passant au lieu de deux, peau claire et cheveux châtains pour les variantes.

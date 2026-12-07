@@ -908,6 +908,7 @@ function parasol(t, col) {
   mk(G_('fin', () => sph(.07, 8)), C('#e8c35a', { metalness: .5, roughness: .35 }), 0, top + .24, 0, t);
 }
 /* boîte aux lettres, tables du café, seaux du fleuriste */
+let milkTbl = null;
 B.forEach((sp, i) => {
   const ang = a0 + span * i / (B.length - 1);
   if (sp.id === 'post' || sp.id === 'milkbar') { /* (04/12) Wrocław : la boîte aux lettres reste devant l'ancienne poste */
@@ -917,6 +918,12 @@ B.forEach((sp, i) => {
     colliders.push({ x: pb.position.x, z: pb.position.z, r: .5 }); sblob(pb.position.x, pb.position.z, .5);
   }
   if (sp.id === 'cafe') [-.18, .18].forEach(o => { const a = ang + o, x = Math.sin(a) * 8.7, z = Math.cos(a) * 8.7, t = new THREE.Group(); t.position.set(x, 0, z); scene.add(t); mk(cyl(.42, .42, .08, 22), C(TRIM), 0, .76, 0, t); mk(cyl(.05, .05, .75, 8), iron, 0, .37, 0, t); mk(cyl(.07, .05, .1, 10), C('#fffaf0'), .1, .85, .05, t); [-.62, .62].forEach(cx => { mk(cyl(.22, .22, .08, 14), C(PAL.accent), cx, .46, 0, t); mk(cyl(.04, .04, .45, 6), iron, cx, .22, 0, t); }); parasol(t, o < 0 ? PAL.accent : PAL.walls[1]); colliders.push({ x, z, r: 1.05 }); sblob(x, z, 1.1); });
+  if (sp.id === 'milkbar') { /* (07/12) Wrocław : une table ronde avec trois tabourets devant le bar mleczny, pour manger les pierogi assis */
+    const a = ang + .05, tg = new THREE.Group(); tg.position.set(Math.sin(a) * 8.3, 0, Math.cos(a) * 8.3); tg.rotation.y = a + Math.PI; scene.add(tg); milkTbl = tg; tg.userData.seats = [];
+    mk(cyl(.62, .62, .07, 26), C('#f4e6c8'), 0, .76, 0, tg); mk(cyl(.07, .1, .74, 10), iron, 0, .37, 0, tg); mk(cyl(.3, .3, .04, 16), iron, 0, .02, 0, tg);
+    [[.28, .1], [-.28, -.12], [.05, -.32]].forEach(([px, pz]) => { mk(cyl(.13, .12, .02, 16), C('#fffaf0'), px, .81, pz, tg); for (let k = 0; k < 3; k++) mk(G_('pgi', () => sph(.04, 8)), C('#f0d9a8'), px - .05 + k * .05, .85, pz, tg).scale.set(1.2, .8, 1); });
+    for (let k = 0; k < 3; k++) { const q = k * 2.094 + .6, sx = Math.sin(q) * 1.0, sz = Math.cos(q) * 1.0; mk(cyl(.24, .22, .07, 16), C('#a8323c'), sx, .47, sz, tg); mk(cyl(.04, .05, .44, 8), iron, sx, .22, sz, tg); const m = new THREE.Object3D(); m.position.set(sx, 0, sz); tg.add(m); tg.userData.seats.push(m); }
+  }
   if (sp.id === 'florist') for (let j = 0; j < 4; j++) { const a = ang - .12 + j * .08, x = Math.sin(a) * 9.4, z = Math.cos(a) * 9.4; sblob(x, z, .32); mk(cyl(.22, .17, .38, 14), C('#7a8fa8', { metalness: .3 }), x, .19, z); for (let f = 0; f < 6; f++) mk(G_('fl', () => sph(.07, 8)), C(['#ff6f91', '#ffd35a', PAL.walls[4], '#fff4e2'][j]), x + rnd(-.13, .13), .45 + rnd(0, .15), z + rnd(-.13, .13)); }
 });
 
@@ -1281,6 +1288,8 @@ function rigGlb(mesh, cfg) {
      Les doigts (au-delà du poignet, |x| > cfg.mitt.x × hauteur) sont rentrés dans le poignet, et une main ronde en pâte,
      de la couleur de la peau lue dans la texture, est accrochée au bras (plus bas, une fois les os créés) */
   let mitt = null;
+  if (cfg.mitt) { let m = 0; for (let i = 0; i < n; i++) if (p.getY(i) < y0 + .5 * H) m = Math.max(m, Math.abs(p.getX(i) - cx)); (window.PVMRAW = window.PVMRAW || {})[cfg.url] = +(m / H).toFixed(3); }
+  if (cfg.mitt && cfg.mitt.auto) { let m = 0; for (let i = 0; i < n; i++) if (p.getY(i) < y0 + .5 * H) m = Math.max(m, Math.abs(p.getX(i) - cx)); cfg.mitt.x = m / H - (cfg.mitt.len || .081) /* Maya : bout des doigts .316, poignet réglé à la main .235 */; cfg.mitt.auto = 0; window.PVMITT = window.PVMITT || {}; window.PVMITT[cfg.url] = +cfg.mitt.x.toFixed(3); } /* (07/12) poignet trouvé tout seul : bout des doigts (le plus loin en x sous la mi-hauteur) moins une longueur de main */
   if (cfg.mitt) { const MX = cfg.mitt.x * H, MR = (cfg.mitt.r || .032) * H, palm = [new THREE.Vector3(), new THREE.Vector3()], cnt = [0, 0], uvA = g.attributes.uv, near = [-1, -1], nd = [1e9, 1e9];
     for (let i = 0; i < n; i++) { const x = p.getX(i) - cx, ax = Math.abs(x); if (ax > MX && ax < MX + .035 * H && p.getY(i) < y0 + .5 * H) { const k = x > 0 ? 0 : 1; palm[k].x += p.getX(i); palm[k].y += p.getY(i); palm[k].z += p.getZ(i); cnt[k]++; } }
     palm.forEach((c, k) => c.multiplyScalar(1 / Math.max(1, cnt[k])));
@@ -1384,17 +1393,17 @@ function rigGlb(mesh, cfg) {
    legs : true (entrejambe trouvé tout seul) ou { y: entrejambe, x: écart des hanches, hip: hanche par rapport à l'entrejambe,
    fade: hauteur du fondu de la cuisse, w: largeur max d'une jambe } ; à omettre pour un personnage en robe longue.
    waist : hauteur de la taille (bas du buste qui respire). (l'ancienne Rosa v1 a été supprimée le 30/11) */
-const GLB_CHARS = { rosa: { url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12, y: .555, ay: .47, s: .6, f: .04 }, legs: true, waist: .43, mouth: false,
+const GLB_CHARS = { rosa: { mitt: { auto: 1, r: .028 }, url: 'assets/rosa.glb?v=2', h: 1.42, arms: { x: .12, y: .555, ay: .47, s: .6, f: .04 }, legs: true, waist: .43, mouth: false,
   mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' },
   /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
      mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
-  tom: { url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
+  tom: { mitt: { auto: 1, r: .03 }, url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */
-  player: { url: 'assets/player.glb?v=1', h: 1.55, arms: { x: .15, y: .56, ay: .46, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .785, chinY: .66, mouthY: .733 },
+  player: { mitt: { auto: 1, r: .03 }, url: 'assets/player.glb?v=1', h: 1.55, arms: { x: .15, y: .56, ay: .46, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .785, chinY: .66, mouthY: .733 },
   /* (30/11) Maya (Meshy, « Mint Hoodie Friend ») : sweat menthe, chignon de boucles (d'où un visage plus bas) ; mesures relevées sur le profil du modèle */
   /* (30/11) Mr Okafor (« Smiling Clay Doctor », blouse blanche) et Leo (« Grandpa Claymore », casquette et moustache) */
-  okafor: { url: 'assets/okafor.glb?v=1', h: 1.64, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .80, chinY: .70, mouthY: .745 },
-  leo: { url: 'assets/leo.glb?v=1', h: 1.52, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .38, mouth: false, noseY: .77, chinY: .69, mouthY: .725 },
+  okafor: { mitt: { auto: 1, r: .03 }, url: 'assets/okafor.glb?v=1', h: 1.64, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .80, chinY: .70, mouthY: .745 },
+  leo: { mitt: { auto: 1, r: .03 }, url: 'assets/leo.glb?v=1', h: 1.52, arms: { x: .15, y: .56, ay: .47, s: .6, f: .04 }, legs: true, waist: .38, mouth: false, noseY: .77, chinY: .69, mouthY: .725 },
   maya: { url: 'assets/maya.glb?v=1', h: 1.6, mitt: { x: .235, r: .03 }, arms: { x: .145, y: .49, ay: .43, s: .6, f: .04 }, legs: true, waist: .34, mouth: false, noseY: .685, chinY: .62, mouthY: .648 } };
 /* partagé avec la boulangerie (scene.js) : le même squelette automatique et la même matière */
 const glbMat = mt => { mt.metalness = 0; mt.roughness = .58; mt.envMapIntensity = .6; if (mt.map) mt.map.anisotropy = 4; mt.userData.noCut = true; mt.userData.charFill = true; PVClay.apply(mt, .012, [.2, .1, .05]); };
@@ -1445,6 +1454,7 @@ function makeGlbPlayer(onReady, onFail) {
     const G = inst.gest; if (G && G.t > 0) {
       G.t -= dt; const e = Math.min(1, G.t / .35, (G.d - G.t) / .35);
       if (G.k === 'wave' && rg.arms) { rg.armR.rotation.x += (-.35 - rg.armR.rotation.x) * e; rg.armR.rotation.z += (-2.35 + Math.sin(t * 13) * .28 - rg.armR.rotation.z) * e; rg.head.rotation.z += .08 * e; }
+      if (G.k === 'sit') { inst.w.position.y = -.22 * e; if (rg.legs) { rg.legL.rotation.x = rg.legR.rotation.x = -1.45 * e; } if (rg.arms) { rg.armR.rotation.x += -.5 * e; rg.armL.rotation.x += -.5 * e; } }
       if (G.k === 'pet') {
         inst.w.position.y = -.42 * e; inst.w.rotation.x = .12 * e; rg.chest.rotation.x += .45 * e; rg.head.rotation.x += .25 * e;
         if (rg.legs) { rg.legL.rotation.x = -1.2 * e; rg.legR.rotation.x = -.35 * e; }
@@ -1680,7 +1690,7 @@ function animGlb(o, dt, talk) {
   const G = o.glb, gp = o.grp.position;
   const sp = Math.hypot(gp.x - G.px, gp.z - G.pz) / Math.max(dt, 1e-3); G.px = gp.x; G.pz = gp.z;
   G.walk += ((sp > .15 ? 1 : 0) - G.walk) * Math.min(1, dt * 6); G.ph += dt * (4 + sp * 5);
-  G.acc += dt; if (G.acc < 1 / 12) return; G.acc = 0;
+  G.acc += dt; if (G.acc < 1 / 30) return; const sk = Math.min(1, G.acc * 9); G.acc = 0; /* (07/12) 30 fois/s au lieu de 12 (bras saccadés, « mécaniques ») */
   const t = o.t, w = G.walk, hap = Math.max(0, o.happy || 0), p = G.pivot, rg = G.rig, legs = rg && rg.legs;
   const breath = Math.sin(t * 2.1) * .014, talkB = talk ? Math.abs(Math.sin(t * 8.5)) * .03 : 0, sw = Math.sin(G.ph);
   /* avec de vraies jambes, la figurine ne se dandine presque plus : ce sont les jambes qui marchent */
@@ -1710,8 +1720,12 @@ function animGlb(o, dt, talk) {
     const aw = legs ? w * sw * .32 : 0;
     /* (30/11) bras baissés le long du corps (les modèles Meshy sont livrés en A, bras écartés) ; ils s'écartent un peu pour un geste */
     const dn = (G.cfg && G.cfg.down != null ? G.cfg.down : .42) + Math.sin(t * 1.3) * .015;
-    rg.armL.rotation.set(cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw - gL * .75, 0, cl((P.arms[1].rotation.z - .12) * .25, .28) - dn + gL * .22);
-    rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75, 0, cl((P.arms[0].rotation.z + .12) * .25, .28) + dn - gR * .22);
+    /* (07/12) bras amortis (ils rejoignent leur pose en douceur) et légèrement décalés l'un de l'autre, avec un petit balancement propre à chacun */
+    const sL = Math.sin(t * .83 + 1.7) * .035, sR = Math.sin(t * .71) * .035;
+    const lx = cl(P.arms[1].rotation.x * .4 * (1 - w), .25) - aw - gL * .75 + sL, lz = cl((P.arms[1].rotation.z - .12) * .25, .28) - dn + gL * .22 - sR * .5;
+    const rx = cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75 + sR, rz = cl((P.arms[0].rotation.z + .12) * .25, .28) + dn - gR * .22 + sL * .5;
+    rg.armL.rotation.set(rg.armL.rotation.x + (lx - rg.armL.rotation.x) * sk, rg.armL.rotation.y * (1 - sk), rg.armL.rotation.z + (lz - rg.armL.rotation.z) * sk);
+    rg.armR.rotation.set(rg.armR.rotation.x + (rx - rg.armR.rotation.x) * sk, rg.armR.rotation.y * (1 - sk), rg.armR.rotation.z + (rz - rg.armR.rotation.z) * sk);
   }
   /* jambes : balancement en marchant, immobiles à l'arrêt (w retombe à 0) */
   if (legs) { if (sitting) { rg.legL.rotation.x = rg.legR.rotation.x = -1.45; } else { const lw = w * sw * .42; rg.legL.rotation.x = lw; rg.legR.rotation.x = -lw; } }
@@ -3202,6 +3216,15 @@ return {
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.free) { p.appr = null; p.go = null; } /* (04/12) libérer un habitant gardé près de toi (approche « stay ») */ if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
   goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
+  /* (07/12) table du bar mleczny : s'asseoir (ids : 'me' ou un habitant, dans l'ordre des tabourets) puis se relever */
+  crowd: off => { setCrowd(off ? 2 : Math.min(lagLvl, 2)); },
+  milkSit: ids => { if (!milkTbl) return false; milkTbl.updateMatrixWorld(true); const c = milkTbl.getWorldPosition(new THREE.Vector3());
+    ids.forEach((id, k) => { const s = milkTbl.userData.seats[k]; if (!s) return; const w = s.getWorldPosition(new THREE.Vector3()), yw = Math.atan2(c.x - w.x, c.z - w.z);
+      if (id === 'me') { pos.set(w.x, 1.45, w.z); vel.set(0, 0, 0); target = null; if (me) { me.yaw = yw; me.g.rotation.y = yw; if (meGlb && meGlb.rg) meGlb.gesture('sit', 9999); else me.P.legs.forEach(l => { l.rotation.x = -1.45; }); } yaw = tYaw = yw + Math.PI; return; }
+      const o = people.find(q => q.id === id); if (!o) return; o.go = null; o.appr = null; o.mode0 = o.mode0 || o.mode; o.mode = 'sit'; o.grp.visible = true; o.grp.position.set(w.x, 0, w.z); o.grp.rotation.y = o.base = yw; o.pause = 999;
+      o.c.P.legs.forEach(l => { l.rotation.x = -1.45; }); o.c.g.position.y = .12; o.c.P.shadow.visible = false; }); return true; },
+  milkStand: ids => { ids.forEach(id => { if (id === 'me') { if (meGlb) meGlb.gest = null; if (meGlb && meGlb.w) meGlb.w.position.y = 0; if (me) me.P.legs.forEach(l => { l.rotation.x = 0; }); return; }
+      const o = people.find(q => q.id === id); if (!o || o.mode !== 'sit') return; o.mode = o.mode0 || 'idle'; o.mode0 = null; o.pause = 0; o.c.P.legs.forEach(l => { l.rotation.x = 0; }); o.c.g.position.y = .03; o.c.P.shadow.visible = true; }); },
   suitcase: holdSuitcase, lock: on => { if (booth) return; locked = !!on; if (on) { target = null; joyEnd(); } },
   booth: onIn => boothGo(onIn), boothOut: cb => boothOut(cb), inBooth: () => !!booth, sign: (id, text) => setSign(id, text), posters: o => posters(o), /* (01/12) la cabine, l'affiche orange */
   mePos: () => ({ x: pos.x, z: pos.z }), finds: id => hits.filter(h => h.userData.collect && h.userData.id === id).map(h => ({ cid: h.userData.collect, x: h.position.x, z: h.position.z })), /* (04/12) les figurines à trouver */ spot: (id, r) => { const p = spotAt(angOf(id), r || 8.6); if (RONDE) return p; const t = toStreet(p[0], p[1]); return [t.x, t.z]; }, /* (04/12) rue déroulée : le point devant la vraie façade (avant : sur le cercle d'origine, loin des boutiques du bout de la rue) */ exitPt: r => S2W(-UMAX - 2 - Math.max(0, (r || 13.5) - 13.5), 0),

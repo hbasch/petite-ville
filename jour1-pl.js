@@ -255,7 +255,8 @@
     try { const fl = T.spot('florist', 8.4); T.goTo('rosa', [fl], 1.2, null); } catch (e) { /* */ } /* (04/12) Rosa rentre à sa boutique : Maya se superposait à elle */
     K.ui(); const c = $('stCard'); c.innerHTML = '';
     const box = document.createElement('div'); box.className = 'stBox plCard';
-    box.innerHTML = '<p class="pcIntro"></p><div class="pc"><div class="pcPic"><i>🏛️</i><span>Wrocław · Rynek</span></div><div class="pcTxt"><em>Kochanie,<br>czekam na ciebie.<br>Babcia</em><b>ul. Kuźnicza 7</b><small>👵</small></div></div>';
+    box.innerHTML = '<p class="pcIntro"></p><div class="pc"><div class="pcPic"><i>🏛️</i><span>Wrocław · Rynek</span></div><div class="pcTxt"><em>Kochanie,<br>czekam na ciebie.<br>Babcia</em><b>ul. Kuźnicza 7</b><small>👵</small></div></div><p class="pcTr"></p>';
+    box.querySelector('.pcTr').textContent = tx('“Darling, I’m waiting for you. Grandma” · Kuźnicza Street, number 7', '« Chéri, je t’attends. Mamie » · rue Kuźnicza, numéro 7');
     box.querySelector('.pcIntro').textContent = tx('🧳 In your suitcase, an old postcard, and a photo of an old lady…', '🧳 Dans ta valise, une vieille carte postale, et la photo d’une vieille dame…');
     const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn'; ok.textContent = '👀';
     ok.onclick = () => { c.classList.add('hidden'); maya6(); };
@@ -272,13 +273,13 @@
     if (T.setHour) T.setHour(18.6); objective(OBJ.milk());
     try { T.actor('tom', { show: true, at: T.spot('milkbar', 9.1) }); } catch (e) { /* */ } /* (04/12) Tom t'attend devant le bar mleczny (il était invisible) */
     try { const sp = T.spot('milkbar', 7.4); T.goTo('maya', [sp], 1.5, null); } catch (e) { /* */ }
-    reach('milkbar', 3.2, () => { busy = true; T.lock(true); step('d2_pierogi'); setTimeout(() => talk('tom', 'tom3', () => {
+    reach('milkbar', 3.2, () => { busy = true; T.lock(true); step('d2_pierogi'); try { T.crowd(true); T.milkSit(['me', 'tom', 'maya']); } catch (e) { /* */ } setTimeout(() => talk('tom', 'tom3', () => {
       line('maya', 'Smacznego!', 'Enjoy your meal!', 'Bon appétit !'); nightPl.next = () => words(WORDS2, tx('Your new words', 'Tes nouveaux mots'), finish2); setTimeout(nightPl, 1800); }), 600); },
       () => line('maya', 'Pierogi! Chodź!', 'Pierogi! Come!', 'Des pierogi ! Viens !'));
   }
   function finish2() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); }
-    if (T && T.actor) T.actor('tom', { show: false }); set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
+    try { T.milkStand(['me', 'tom', 'maya']); T.crowd(false); } catch (e) { /* */ } if (T && T.actor) T.actor('tom', { show: false }); set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
     K.caption(tx('👵 Tomorrow, your grandmother’s address… (day 3 is coming soon). Meanwhile, walk around Wrocław and talk to people!', '👵 Demain, l’adresse de ta grand-mère… (le jour 3 arrive bientôt). En attendant, promène-toi dans Wrocław et parle aux habitants !'));
   }
 
