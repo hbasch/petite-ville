@@ -9,6 +9,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 7/12, 17 h 30 : vérification complète (`town.js?v=126`, `jour1-pl.js?v=6`)
 
 - Tests passés avec les nouveaux modèles : `chapitre1`, `jour1_pl`, `jour2_pl`, `interface`.
+- Chargement des personnages Meshy : d'abord les visibles et proches du joueur, ensuite ceux de l'histoire pas encore en scène (`town.js?v=127`).
 - Wrocław : Mr Okafor s'appelle **Pan Nowak** et Mrs Brodie **Pani Brodzka** (noms d'affichage seulement, voix inchangées).
 
 ## 7/12, 14 h : Fiona en Meshy ; Mrs MacLeod générée mais pas téléchargée (`town.js?v=125`)

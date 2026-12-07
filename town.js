@@ -1685,6 +1685,9 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
   const jobs = Object.entries(GLB_CHARS).map(([id, cfg]) => [people.find(p => p.id === id), cfg, PL_LIGHT[id] || null]).filter(j => j[0]);
   Object.entries(GLB_CLONES).forEach(([id, c]) => { const o = people.find(p => p.id === id); if (o && !GLB_CHARS[id] && GLB_CHARS[c.base]) jobs.push([o, GLB_CHARS[c.base], c.v]); });
   people.filter(p => p.id === 'passerby').forEach((o, i) => { const v = GLB_VARS[i % GLB_VARS.length]; if (v && GLB_CHARS[v.base]) jobs.push([o, GLB_CHARS[v.base], v]); });
+  /* (07/12) les modèles arrivent un par un : d'abord les habitants visibles et proches du joueur, ensuite les autres (personnages de l'histoire pas encore en scène) */
+  const jd = j => (j[0].grp.visible ? 0 : 1000) + Math.hypot(j[0].grp.position.x - pos.x, j[0].grp.position.z - pos.z) + (j[0].id === 'passerby' ? 60 : 0);
+  jobs.sort((a, b) => jd(a) - jd(b));
   jobs.forEach(([o, cfg, vari]) => {
     qLoad(cfg.url, gl => {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
