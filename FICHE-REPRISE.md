@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 23 h 30 : Mexique, ambiance refaite (demande : « complètement différente ») et vérification
+
+- Dans `town.js`, pays `mx` : sol de terre claire (plus de pelouse), soubassements peints sur les façades, corniches de couleur, jacarandas violets et pétales violets, papel picado (fanions rectangulaires dentelés), lumière très saturée, cactus et agaves en pot entre les maisons, ni neige ni chalet de Noël.
+- Reste pour une vraie ambiance : musique et sons mexicains (à générer, donc dépense à valider), kiosque à la place de la fontaine, étals de marché, un bus à la place du train, personnages propres.
+- Tests repassés après tous les changements du jour : chapitres 1 et 2, interface, jours 1, 2, 3 polonais, reprise polonaise, jour 1 espagnol. Aucun échec.
+- À corriger en codant le ch. 3 : la légende de fin du ch. 2 parle encore de « promesse de vente ».
+
 ## 7/12, 23 h : Wrocław jour 3 et essai Mexique, **codés en texte, sans voix**
 
 - **Wrocław jour 3 « Babcia »** : dans `jour1-pl.js` (étapes `d3_*`, fin `done3`), enchaîne après le jour 2. Babcia est un personnage en code (`babcia` dans `STORY_ACTORS`, Wrocław seulement) en attendant le modèle Meshy de la grand-mère au manteau vert (27/12). Sa maison est la dernière de la rue (`house`), juste après la limite de marche : la scène se déclenche en arrivant au bout. Test : `outils/tests/jour3_pl.py`. **Voix à enregistrer** (Babcia et Pani Brodzka sont deux voix nouvelles) : la synthèse du navigateur parle en attendant. Polonais non relu par un natif.

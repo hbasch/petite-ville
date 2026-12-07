@@ -234,7 +234,7 @@ const slabT = RYNEK ? tex(256, 256, (g, w, h) => {
     [-w, 0, w].forEach(dx => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 6) : g.rect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6); g.fill(); }); }));
   for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (Math.random() < .5 ? '255,250,240' : '60,50,40') + ',' + (.04 + Math.random() * .06) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
 }, [36, 36]) : null;
-const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: '#45a028', roughness: 1, vertexColors: true })) : C('#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
+const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: COUNTRY === 'mx' ? '#dbb878' : '#45a028', roughness: 1, vertexColors: true })) : C(COUNTRY === 'mx' ? '#dbb878' : '#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
 /* le dessus de l'herbe est maillé en anneaux serrés (et non un seul éventail centre-bord) : l'horizon arrondi plie les sommets,
    un grand triangle restait plat et passait sous les maisons (on voyait le ciel entre le sol et les boutiques) */
 mk(new THREE.CylinderGeometry(44, 44, .7, 96, 1, true), C(EARTH), 0, -.35, 0);
@@ -441,7 +441,8 @@ function building(sp, ang, rad) {
   const g = item(sp.id); const d = 3.4, wall = C(sp.color, { bumpScale: .026, stone: STONE });
   g.position.set(Math.sin(ang) * rad, 0, Math.cos(ang) * rad); g.rotation.y = ang + Math.PI;
   mk(lump(rbox(sp.w, sp.h, d, .38, mobile ? 5 : 7), .04, .75), wall, 0, sp.h / 2, 0, g);
-  mk(rbox(sp.w + .25, .26, d + .25, .12, 3), C(TRIM), 0, sp.h + .05, 0, g);
+  if (COUNTRY === 'mx') { const band = /^#(e0|ee|b8)/.test(sp.color) ? '#2f4fa8' : sp.color === '#fbf3e4' ? '#e0218a' : '#a8402e'; mk(rbox(sp.w + .08, 1.05, d + .08, .2, 2), C(band, { roughness: .8 }), 0, .52, 0, g); } /* (07/12) Coyoacán : soubassement peint */
+  mk(rbox(sp.w + .25, .26, d + .25, .12, 3), C(COUNTRY === 'mx' ? shade(sp.color, -.18) : TRIM), 0, sp.h + .05, 0, g);
   const rh = sp.flat ? 1.1 : 1.7, roofM = C(sp.roof), hw = sp.w / 2 + .25, a = Math.atan2(rh, hw), L = Math.hypot(hw, rh) + .1;
   if (sp.hall) signBoards.push({ id: sp.id, g, x: 0, y: sp.h + .45, z: d / 2 + .015, w: 3.2, h: .4, bg: CITY.sign.bg || '#5f9483' });
   if (sp.hall && COUNTRY === 'pl') {
@@ -893,7 +894,7 @@ strands.forEach(([a, b]) => {
 const bulbIM = new THREE.InstancedMesh(G_('bulb', () => sph(.06, 8)), bulbM, bulbPts.length), bo = new THREE.Object3D();
 bulbPts.forEach(([p], i) => { bo.position.copy(p); bo.position.y -= .07; bo.updateMatrix(); bulbIM.setMatrixAt(i, bo.matrix); }); scene.add(bulbIM);
 /* fanions en feutre épais, pointe arrondie (et non plus en papier) */
-const flagS = new THREE.Shape(); flagS.moveTo(-.115, 0); flagS.lineTo(.115, 0); flagS.lineTo(.018, -.215); flagS.quadraticCurveTo(0, -.245, -.018, -.215); flagS.lineTo(-.115, 0);
+const flagS = new THREE.Shape(); if (COUNTRY === 'mx') { /* (07/12) papel picado : rectangles de papier au bord dentelé */ [[-.15, 0], [.15, 0], [.15, -.24], [.1, -.19], [.05, -.24], [0, -.19], [-.05, -.24], [-.1, -.19], [-.15, -.24]].forEach(([x, y], i) => i ? flagS.lineTo(x, y) : flagS.moveTo(x, y)); flagS.lineTo(-.15, 0); } else { flagS.moveTo(-.115, 0); flagS.lineTo(.115, 0); flagS.lineTo(.018, -.215); flagS.quadraticCurveTo(0, -.245, -.018, -.215); flagS.lineTo(-.115, 0); }
 const flagIM = new THREE.InstancedMesh(new THREE.ExtrudeGeometry(flagS, { depth: .02, bevelEnabled: true, bevelSize: .014, bevelThickness: .012, bevelSegments: 2, curveSegments: 3 }).translate(0, 0, -.01), C('#ffffff', { roughness: .8 }), flagPts.length), fc2 = new THREE.Color();
 flagPts.forEach(([p, tg], i) => { bo.position.copy(p); bo.rotation.set(0, Math.atan2(tg.x, tg.z) + Math.PI / 2, 0); bo.updateMatrix(); flagIM.setMatrixAt(i, bo.matrix); const BU = CITY.bunting || [PAL.accent, PAL.walls[0], PAL.walls[1], TRIM, PAL.roofs[0]]; fc2.set(BU[i % BU.length]); flagIM.setColorAt(i, fc2); });
 if (flagIM.instanceColor) flagIM.instanceColor.needsUpdate = true; flagIM.castShadow = true; scene.add(flagIM);
@@ -988,7 +989,7 @@ stall(G + .66, 6.0, R_[0], COUNTRY === 'pl' ? [['tomato', 'pomidory'], ['carrot'
 function tree(x, z, s) {
   const t = item('tree'); t.position.set(x, 0, z); t.scale.setScalar(s);
   mk(lump(cyl(.14, .22, 1.7, 10), .03), C('#8a5a3a'), 0, .85, 0, t);
-  const c = shade(PAL.leaf, rnd(-.05, .08));
+  const c = shade(COUNTRY === 'mx' ? '#a074e0' /* (07/12) jacarandas en fleur */ : PAL.leaf, rnd(-.05, .08));
   [[0, 2.15, 0, .95], [.48, 1.75, .2, .66], [-.42, 1.82, -.2, .7], [.08, 2.7, -.08, .58]].forEach(([a, b, cc, r]) => {
     mk(lump(sph(r, 20), .05, 2), C(shade(c, rnd(-.04, .04))), a, b, cc, t);
     /* petites boules de feuillage pressées sur la masse, un peu plus claires ou plus sombres */
@@ -1974,7 +1975,7 @@ const leafIM = new THREE.InstancedMesh(leafG, leafM, LEAVES); leafIM.userData.dy
 /* les arbres sont plantés plus bas (aux deux bouts de la rue) : la liste est relue à chaque fois, et les feuilles sont replacées après la rue */
 const treesNow = () => hits.filter(h => h.userData.id === 'tree'), leaves = [], lo = new THREE.Object3D(), lc = new THREE.Color();
 function respawnLeaf(L) { const trees = treesNow(); if (!trees.length) { L.x = 0; L.z = 0; L.y = -9; L.vy = 0; L.ph = 0; L.ground = 0; return; } const t = trees[(Math.random() * trees.length) | 0]; L.x = t.position.x + rnd(-.7, .7); L.z = t.position.z + rnd(-.7, .7); L.y = rnd(2, 3) * t.scale.x; L.vy = rnd(.25, .45); L.ph = rnd(0, TAU); L.ground = 0; }
-for (let i = 0; i < LEAVES; i++) { const L = {}; respawnLeaf(L); L.y = rnd(0, 3); leaves.push(L); lc.set([shade(PAL.leaf, .05), '#e8893a', '#f2b33a', '#c9562e'][i % 4]); leafIM.setColorAt(i, lc); }
+for (let i = 0; i < LEAVES; i++) { const L = {}; respawnLeaf(L); L.y = rnd(0, 3); leaves.push(L); lc.set((COUNTRY === 'mx' ? ['#a074e0', '#b88cf0', '#8a5ad0', '#c8a4f4'] : [shade(PAL.leaf, .05), '#e8893a', '#f2b33a', '#c9562e'])[i % 4]); leafIM.setColorAt(i, lc); }
 if (leafIM.instanceColor) leafIM.instanceColor.needsUpdate = true;
 /* cheminée de la boulangerie et sa fumée */
 const chimney = new THREE.Group(); bld.bakery.g.add(chimney); chimney.position.set(1.4, B.find(b => b.id === 'bakeryShop').h - .1, -.6);
@@ -2109,6 +2110,18 @@ if (RONDE) {
   const ENDS_T = [[-23.2, 9.6, 1.1], /* (30/11) déplacé : il bouchait le passage avec l'étal de la boutique de souvenirs */ [-17, -5.6, .95], [-23.5, -5, 1.0], [-30, 7, 1.2], [-30.5, -2, 1.05], [-27, 12, 1.0],
     [24.2, 10.6, 1.05], [17.5, -5.4, .95], /* (29/11) l'arbre de 18.5 / 8.6 cachait Rosa et sa boutique */ [25.5, 4.8, 1.15], [27.5, -1.5, 1.05], [25, -6, 1.0], [30, 7.5, 1.2], [29.5, 1.5, .95]];
   ENDS_T.forEach(([u, v, sc]) => { const [x, z] = S2W(u, v); tree(x, z, sc); });
+  if (COUNTRY === 'mx') { /* (07/12) Coyoacán : cactus cierges et agaves dans de gros pots de terre cuite, entre les maisons */
+    const cg = C('#3f8a4a', { roughness: .7 }), cg2 = C('#57a85a', { roughness: .7 }), terra = C('#c9683f', { roughness: .85 }), fl = C('#ff5fa2');
+    B.forEach((sp, i) => { if (i >= B.length - 2) return; const a = a0 + span * (i + .5) / (B.length - 1), p = toStreet(...spotAt(a, 9.9)), g = at('cactus', p.x, p.z, a);
+      mk(cyl(.34, .26, .5, 14), terra, 0, .25, 0, g); mk(new THREE.TorusGeometry(.34, .05, 8, 18), terra, 0, .5, 0, g).rotation.x = Math.PI / 2;
+      if (i % 2) { /* agave : une rosette de feuilles pointues */
+        for (let k = 0; k < 9; k++) { const th = k / 9 * TAU, l = mk(G_('agave', () => new THREE.ConeGeometry(.09, .75, 6).translate(0, .37, 0)), k % 2 ? cg : cg2, 0, .5, 0, g); l.rotation.set(0, th, 0); l.rotateZ(.75 + (k % 3) * .12); }
+      } else { /* cierge à deux bras, une fleur rose au sommet */
+        mk(lump(cyl(.17, .19, 1.5, 10), .02), cg, 0, 1.25, 0, g); mk(sph(.17, 10), cg, 0, 2.0, 0, g); mk(sph(.07, 8), fl, 0, 2.2, 0, g);
+        [[-1, .95, .55], [1, 1.25, .45]].forEach(([sd, y, h]) => { mk(cyl(.1, .1, .3, 8), cg2, sd * .28, y, 0, g).rotation.z = Math.PI / 2; mk(cyl(.1, .11, h, 8), cg2, sd * .42, y + h / 2, 0, g); mk(sph(.1, 8), cg2, sd * .42, y + h, 0, g); });
+      }
+      colliders.push({ x: p.x, z: p.z, r: .45 }); sblob(p.x, p.z, .6); });
+  }
   const FL = ['#ff6f91', '#ffd35a', '#fff4e2', PAL.walls[4], PAL.accent];
   const BEDS = [[-14, -4.6], [-9, -5.6], [9, -5.6], [14, -4.6], [-20.5, 7.5], [20.5, 7.5], [-19.5, -2.5], [19.5, -2.8], [24, 9.5], [-24, 9]];
   /* (30/11) buissons fleuris plus jolis (en attendant un modèle Meshy) : trois boules de feuillage de verts différents, plus hautes et rondes,
@@ -2232,6 +2245,8 @@ const KF = [
 ];
 /* (04/12) lumière différente pour la Pologne : plus saturée/contrastée (lumière d'Europe centrale) que la douceur écossaise par défaut */
 if (COUNTRY === 'pl') KF.forEach(row => row.forEach((v, i) => { if (typeof v !== 'string') return; const c = new THREE.Color(v), h = {}; c.getHSL(h); c.setHSL(h.h, Math.min(1, h.s * 1.18), h.l); row[i] = '#' + c.getHexString(); }));
+/* (07/12) Mexico : lumière d'altitude, ciel bleu dur, couleurs très saturées, soleil plus chaud */
+if (COUNTRY === 'mx') KF.forEach(row => row.forEach((v, i) => { if (typeof v !== 'string') return; const c = new THREE.Color(v), h = {}; c.getHSL(h); c.setHSL(i === 4 ? h.h * .92 : h.h, Math.min(1, h.s * 1.45), i === 2 || i === 9 ? h.l * .96 : h.l); row[i] = '#' + c.getHexString(); }));
 const cA = new THREE.Color(), cB = new THREE.Color();
 const lerpC = (target, a, b, t) => { cA.set(a); cB.set(b); target.copy(cA.lerp(cB, t)); return target; };
 let lightsOn = 0, hourNow = 12;
