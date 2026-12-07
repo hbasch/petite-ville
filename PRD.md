@@ -215,3 +215,7 @@
   - Okafor contrôleur ou pharmacien ;
   - la valise « grande » est petite en 3D.
 - Le nom du dépôt (`chatterville`) et le domaine chatterville.com : c'est à l'utilisateur de s'en occuper.
+
+## (7/12) Jour 1 polonais : gestes + polonais à dire
+- Chaque réponse-geste (👍, 👋, 🧳…) affiche aussi une phrase polonaise très courte (« Okej! », « Tak, moja walizka. », « Jeszcze raz. »), avec son haut-parleur ; elle se dit au micro (`o.say`, reconnue par `bestOpt`). Toucher le geste sans parler reste possible.
+- Wrocław : Maya, Rosa et Mr Okafor ont la peau éclaircie dans le jeu (`PL_LIGHT`, `skinTo`), sans nouveau modèle.

@@ -735,3 +735,6 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 
 /* (07/12) traduction sous la carte postale de Babcia */
 .plCard .pcTr{margin:10px 4px 0;font-weight:700;font-size:15px;color:#5a4632;text-align:center;line-height:1.35}
+
+/* (07/12) geste + sa version polonaise à dire */
+.opt.gest b.say{font-size:19px;margin-left:6px;vertical-align:middle;font-weight:800}

@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, midi : pratiquer le polonais au jour 1, micro, peau claire à Wrocław (`app.js?v=87`, `jour1-pl.js?v=5`, `town.js?v=120`)
+
+- Micro : « Okej » entendu mais refusé, car les réponses du jour 1 n'étaient que des emojis (rien à reconnaître). Chaque geste porte maintenant sa phrase polonaise (`SAY` dans jour1-pl.js), affichée, écoutable, et reconnue au micro.
+- Peau claire à Wrocław pour Maya, Rosa, Okafor (texture éclaircie au chargement). Vérifié en capture pour Maya et Rosa.
+- Voiture reculée dans la ruelle ; liste Meshy à refaire : `outils/meshy/A-FAIRE.md`.
+
 ## 7/12, 10 h 30 : fluidité, ce que la mesure dit (`town.js?v=118`, `clay.js?v=28`)
 
 - **Mesure (sans écran)** : image = 80 appels et 236 000 triangles sur PC, 81 appels et 191 000 sur téléphone. Le décor fusionné pèse 140 000 à 170 000 triangles, mais c'est une **longue traîne** de petites formes (aucune ne domine) : pas de gain facile là. Les modèles Meshy sont légers (3 000 à 6 000 triangles) ; les personnages **en code** (Sam, Fiona, Brodie) pesaient 20 000 à 23 000 chacun.

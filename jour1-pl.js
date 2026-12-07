@@ -18,8 +18,15 @@
   /* (04/12) ceux qui apprennent le polonais parlent surtout anglais : chaque texte a sa version anglaise (et française) */
   const U_ = () => (A().ui && A().ui()) || 'en';
   const tx = (en, fr) => U_() === 'fr' ? fr : en;
-  const G = (t, en, fr, to, x) => Object.assign({ t, tr: { en, fr }, to, g: 1, pl: 0 }, x || {});
-  const AGAIN = to => ({ t: '🔁', tr: { en: 'Once more', fr: 'Encore une fois' }, to, again: 1, g: 1, pl: 0 });
+  /* (07/12) chaque geste a aussi sa version polonaise, très courte : affichée sous l'emoji, à écouter (haut-parleur) et à dire au micro.
+     Le geste seul reste possible : on peut toujours toucher sans parler. */
+  const SAY = { 'Wave': 'Cześć!', 'Yes, my suitcase': 'Tak, moja walizka.', 'OK': 'Okej.', 'OK!': 'Okej!', 'OK, tomorrow': 'Dobrze, jutro.', 'Follow her': 'Dobrze, idę.',
+    'The big one': 'Duża.', 'The small one': 'Mała.', 'Red': 'Czerwona.', 'Blue': 'Niebieska.', 'Two?!': 'Dwie?!', 'Oh no…': 'O nie…', 'I don’t know': 'Nie wiem.',
+    'The croissant': 'Rogalik.', 'A croissant': 'Rogalik, proszę.', 'The cake': 'Ciasto.', 'The bread': 'Chleb.', 'Coffee': 'Kawa, proszę.', 'Thank you (gesture)': 'Dziękuję.',
+    'My grandmother': 'Moja babcia.', 'Yes, I’m hungry': 'Tak, chętnie!', 'Show your ticket': 'Proszę, bilet.', 'Give your ticket': 'Proszę, bilet.',
+    'Enjoy (gesture)': 'Smacznego!', 'Good night (gesture)': 'Dobranoc!' };
+  const G = (t, en, fr, to, x) => Object.assign({ t, tr: { en, fr }, to, g: 1, pl: 0 }, SAY[en] ? { say: SAY[en] } : {}, (fr === 'Bonjour' ? { say: 'Dzień dobry!' } : {}), x || {});
+  const AGAIN = to => ({ t: '🔁', tr: { en: 'Once more', fr: 'Encore une fois' }, to, again: 1, g: 1, pl: 0, say: 'Jeszcze raz.' });
   const D = {
     maya1: { n: {
       start: ['Cześć!', 'Hi!', 'Salut !', 'a'],

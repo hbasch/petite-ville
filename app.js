@@ -599,16 +599,17 @@ function score(said, opt, loose, det) {
    Les mots propres à chaque réponse (« five » contre « four », « yes » contre « not ») comptent presque autant que la phrase entière :
    un débutant qui avale la moitié de la phrase mais dit le bon mot est compris. */
 function bestOpt(alts, opts) {
-  const content = o => [...new Set(norm(o.t).filter(w => !(LIGHT[T] && LIGHT[T].has(w))))];
+  const ST = o => o.say || o.t; /* (07/12) un geste peut se dire en polonais (o.say) */
+  const content = o => [...new Set(norm(ST(o)).filter(w => !(LIGHT[T] && LIGHT[T].has(w))))];
   const W = opts.map(content);
   const uniq = W.map((ws, i) => ws.filter(w => !W.some((o, j) => j !== i && o.some(x => same(x, w)))));
   const R = opts.map(o => ({ o, s: 0, base: 0, d: 0, heard: '' }));
   /* mots collés par la reconnaissance (« goodnight » pour « good night ») : on les recoupe */
-  const pairs = {}; opts.forEach(o => { const b = norm(o.t); for (let k = 0; k + 1 < b.length; k++) pairs[b[k] + b[k + 1]] = [b[k], b[k + 1]]; });
+  const pairs = {}; opts.forEach(o => { const b = norm(ST(o)); for (let k = 0; k + 1 < b.length; k++) pairs[b[k] + b[k + 1]] = [b[k], b[k + 1]]; });
   alts.forEach(t => {
     const a = norm(t).flatMap(w => pairs[w] || [w]); if (!a.length) return;
     opts.forEach((o, i) => {
-      const det = {}, base = score(a, o.t, true, det), u = uniq[i];
+      const det = {}, base = score(a, ST(o), true, det), u = uniq[i];
       const d = u.length ? u.filter(w => findW(a, w, new Set(), true)).length / u.length : base;
       const s = base * .55 + d * .45;
       if (s > R[i].s) Object.assign(R[i], { s, base, d, heard: t, mc: det.mc, ex: det.ex, nc: det.nc });
@@ -1312,9 +1313,9 @@ function render(line, tr, key) {
     const b = el('button', 'opt' + (o.g ? ' gest' : '')); b.type = 'button';
     /* petite icône pour entendre comment se dit la réponse (rien ne se lit tout seul) */
     const sp = el('span', 'optSpk'); sp.setAttribute('role', 'button'); sp.setAttribute('aria-label', U.listen); sp.appendChild(icon('spk'));
-    sp.onclick = e => { e.stopPropagation(); say(o.t, { who: 'you', rate: 1 }); };
+    sp.onclick = e => { e.stopPropagation(); say(o.say || o.t, { who: 'you', rate: 1 }); };
     /* une réponse fausse (celles qui ont une astuce) ne se fait pas prononcer : on n'entend que de l'anglais correct */
-    if (o.tip || o.g) sp.style.display = 'none'; /* (04/12) o.g : un geste ou un objet (jour 1 polonais), rien à prononcer */
+    if (o.tip || (o.g && !o.say)) sp.style.display = 'none'; /* (04/12) o.g : un geste ou un objet (jour 1 polonais), rien à prononcer */
     /* retrouver de mémoire : une réplique déjà réussie 3 fois s'affiche d'abord en français ; il faut la dire en anglais,
        ou toucher une première fois pour voir l'anglais, puis une seconde pour la choisir (la recherche : le rappel apprend plus que la reconnaissance) */
     /* tout ou rien : si une réponse est à retrouver de mémoire, toutes passent en français (sinon la seule en français trahit la bonne) */
@@ -1324,6 +1325,7 @@ function render(line, tr, key) {
       sp.style.visibility = 'hidden'; b.classList.add('recall'); b.append(en, hint, sp);
       b.onclick = () => { if (!b.classList.contains('shown')) { b.classList.add('shown'); en.textContent = o.t; hint.textContent = o.tr[ui]; sp.style.visibility = ''; return; } choose(o, maybe.has(o)); };
     } else {
+      if (o.say) { const h = el('span', null, o.t + ' '); h.appendChild(el('b', 'say', o.say)); b.append(h, el('div', 'fr', o.tr[ui] || ''), sp); } else
       b.append(el('span', null, o.t), el('div', 'fr', o.tr[ui] || ''), sp);
       b.onclick = () => choose(o, maybe.has(o));
     }
@@ -1390,7 +1392,7 @@ function dMicGo() {
     if (cand.length) { markMaybe(cand.map(x => x.o)); $('dTip').textContent = fill(U.maybe, { h: r.heard }); $('dTip').classList.remove('hidden'); }
     else { micFails++; $('dTip').textContent = micFails >= 2 ? (U.touchIt || 'Pas grave : touche ta réponse, ou réessaie.') : U.notUnderstood; $('dTip').classList.remove('hidden'); const hu = DD().nodes.huh; if (hu) say(fill(hu[0], CV()), { pitch: voiceP(), who: whoNow() }); } /* (04/12) les dialogues du jour 1 polonais n'ont pas de « huh » : un micro qui ne comprenait pas plantait */
   }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, curOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
-  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: curOpts.map(o => o.t), good: alts => bestOpt(alts, curOpts).sure });
+  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: curOpts.map(o => o.say || o.t), good: alts => bestOpt(alts, curOpts).sure });
 }
 
 function openNpc(id) {
