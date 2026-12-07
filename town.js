@@ -1407,6 +1407,7 @@ const GLB_CHARS = { rosa: { mitt: { auto: 1, r: .028 }, url: 'assets/rosa.glb?v=
   pemberton: { mitt: { auto: 1, r: .03 }, url: 'assets/pemberton.glb?v=1', h: 1.6, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
   jones: { mitt: { auto: 1, r: .03 }, url: 'assets/jones.glb?v=1', h: 1.68, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
   thief: { mitt: { auto: 1, r: .03 }, url: 'assets/thief.glb?v=1', h: 1.5, arms: { x: .15, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .28, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
+  fiona: { mitt: { auto: 1, r: .028 }, url: 'assets/fiona.glb?v=1', h: 1.52, arms: { x: .14, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .26, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy */
   sam: { mitt: { auto: 1, r: .03 }, url: 'assets/sam.glb?v=1', h: 1.6, arms: { x: .16, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .32, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy, image Gemini dans outils/meshy/images */
   tom: { mitt: { auto: 1, r: .03 }, url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */
@@ -1671,7 +1672,7 @@ function recolorMap(mt, v) {
 }
 let glbAsked = false;
 /* (07/12) en attendant son modèle Meshy, Fiona reprend celui de Maya : sweat rouge, cheveux blonds, peau claire (même style que les autres, sans crédit) */
-const GLB_CLONES = { fiona: { base: 'maya', v: { from: [120, 190], hue: 356, clothS: .6, skinTo: .87, hairC: [38, .62, .56, 1.2] } } };
+const GLB_CLONES = {}; /* (07/12) Fiona a maintenant son modèle Meshy */
 if (GLB_ON) people.filter(o => GLB_CHARS[o.id] || GLB_CLONES[o.id] || o.id === 'passerby').forEach(o => { hideCode(o.c); setTimeout(() => { if (!o.glb) showCode(o.c); }, 8000); });
 function loadGlbChars() {
 if (glbAsked) return; glbAsked = true;

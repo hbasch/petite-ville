@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 14 h : Fiona en Meshy ; Mrs MacLeod générée mais pas téléchargée (`town.js?v=125`)
+
+- Fiona : `assets/fiona.glb` (plus de clone de Maya, `GLB_CLONES` vide).
+- **Mrs MacLeod** est générée et texturée dans la bibliothèque Meshy (compte lekajjohn9, « Grandma » au manteau vert), mais le compte gratuit a atteint **20 téléchargements par mois** (remise à zéro le 27/12). À télécharger à ce moment-là (ou depuis un compte payant), puis `reduce-perso.mjs` et une entrée `macleod` dans `GLB_CHARS`.
+- Images Gemini : compte hadrienbasch@gmail.com (Pro) quand le compte gratuit est à court.
+
 ## 7/12, 13 h 45 : Pemberton, PC Jones, le voleur en Meshy (`town.js?v=124`)
 
 - Même chaîne. Test `chapitre1.py` passé, PC Jones vérifié en capture. Restent : Mrs MacLeod et la vraie Fiona (quota d'images Gemini atteint sur le compte lekajjohn9 ; l'utilisateur indique le compte hadrienbasch@gmail.com).
