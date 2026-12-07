@@ -1651,7 +1651,8 @@ function recolorMap(mt, v) {
       let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360;
       let s = mx > 0 ? d / mx : 0, val = mx; const cloth = h >= v.from[0] && h <= v.from[1] && s > .18 && val > .25;
       if (v.red) { if (!((h < 18 || h > 340) && s > .35 && val > .3)) continue; h = v.hue; s = Math.min(1, v.sat * 1.1); val = Math.min(1, v.light * 1.08 + .04); }
-      else if (cloth) h = v.hue; else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); }
+      else if (cloth) { h = v.hue; if (v.clothS) s = Math.max(s, v.clothS); } else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); }
+      else if (v.hairC && val < .2) { h = v.hairC[0]; s = v.hairC[1]; val = v.hairC[2] + val * v.hairC[3]; }
       else if (v.hair && val < .2) { h = 22; s = .62; val = .2 + val * .6; } else continue;
       const c = val * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = val - c, k = Math.floor(h / 60) % 6;
       const rgb = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
@@ -1663,7 +1664,9 @@ function recolorMap(mt, v) {
   } catch (e) { console.warn('variante', e); }
 }
 let glbAsked = false;
-if (GLB_ON) people.filter(o => GLB_CHARS[o.id] || o.id === 'passerby').forEach(o => { hideCode(o.c); setTimeout(() => { if (!o.glb) showCode(o.c); }, 8000); });
+/* (07/12) en attendant son modèle Meshy, Fiona reprend celui de Maya : sweat rouge, cheveux blonds, peau claire (même style que les autres, sans crédit) */
+const GLB_CLONES = { fiona: { base: 'maya', v: { from: [120, 190], hue: 356, clothS: .6, skinTo: .87, hairC: [38, .62, .56, 1.2] } } };
+if (GLB_ON) people.filter(o => GLB_CHARS[o.id] || GLB_CLONES[o.id] || o.id === 'passerby').forEach(o => { hideCode(o.c); setTimeout(() => { if (!o.glb) showCode(o.c); }, 8000); });
 function loadGlbChars() {
 if (glbAsked) return; glbAsked = true;
 if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
@@ -1671,6 +1674,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
   /* (07/12) Wrocław : Maya, Rosa et Mr Okafor ont la peau claire (texture éclaircie jusqu'à une valeur cible, cheveux noirs passés en châtain) */
   const PL_LIGHT = COUNTRY === 'pl' ? { maya: { from: [-1, -1], hue: 0, skinTo: .86, hair: true }, rosa: { from: [-1, -1], hue: 0, skinTo: .88 }, okafor: { from: [-1, -1], hue: 0, skinTo: .84, hair: true } } : {};
   const jobs = Object.entries(GLB_CHARS).map(([id, cfg]) => [people.find(p => p.id === id), cfg, PL_LIGHT[id] || null]).filter(j => j[0]);
+  Object.entries(GLB_CLONES).forEach(([id, c]) => { const o = people.find(p => p.id === id); if (o && !GLB_CHARS[id] && GLB_CHARS[c.base]) jobs.push([o, GLB_CHARS[c.base], c.v]); });
   people.filter(p => p.id === 'passerby').forEach((o, i) => { const v = GLB_VARS[i % GLB_VARS.length]; if (v && GLB_CHARS[v.base]) jobs.push([o, GLB_CHARS[v.base], v]); });
   jobs.forEach(([o, cfg, vari]) => {
     qLoad(cfg.url, gl => {

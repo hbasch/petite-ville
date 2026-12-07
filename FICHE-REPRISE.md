@@ -6,6 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 13 h : cohérence (`town.js?v=121`)
+
+- Fiona reprend le modèle Meshy de Maya (sweat rouge, cheveux blonds, peau claire) en attendant `fiona.glb` : `GLB_CLONES` dans town.js. Sam et Mrs Brodie restent en code : aucun modèle existant ne leur va sans faire un sosie (Tom, Rosa, Leo). Retirer l'entrée de `GLB_CLONES` quand le vrai modèle arrive.
+
 ## 7/12, midi : pratiquer le polonais au jour 1, micro, peau claire à Wrocław (`app.js?v=87`, `jour1-pl.js?v=5`, `town.js?v=120`)
 
 - Micro : « Okej » entendu mais refusé, car les réponses du jour 1 n'étaient que des emojis (rien à reconnaître). Chaque geste porte maintenant sa phrase polonaise (`SAY` dans jour1-pl.js), affichée, écoutable, et reconnue au micro.
