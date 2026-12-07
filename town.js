@@ -1172,7 +1172,7 @@ const glasses = new THREE.Group();
 const MAYA_A = G - 1.8; /* (30/11) Maya attend près de la fontaine, entre deux bancs (à G + .62 elle bouchait l'étal des légumes) */
 person('maya', { skin: SK[3], hair: '#1a1a22', style: 'curly', lashes: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#9fd8bf', /* (29/11) vert menthe : en jaune on la confondait avec le voleur */ backpack: PAL.accent, pants: '#2f3a5a', shoes: '#f4efe6' }, 'idle', Math.sin(MAYA_A) * 4.7, Math.cos(MAYA_A) * 4.7, MAYA_A + Math.PI); /* (30/11) Maya ne marche plus : elle suivait le promeneur au chien sur le même cercle (« trop creepy ») ; elle attend au bord de la place */
 { const a = G - .55, r = 5.6 - .95; person('sam', { skin: SK[2], hair: '#3a2418', style: 'cap', hat: PAL.roofs[0], mustache: true, eyes: '#3a2418', shirt: '#f3efe6', stripes: PAL.roofs[0], rolled: true, apron: '#c99a62' }, 'idle', Math.sin(a) * r, Math.cos(a) * r, a); }
-[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) || i === 2 ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
+[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) || i === 2 || (COUNTRY === 'pl' && i !== 1) ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
 /* ---------- personnages de l'histoire (chapitre 1) : cachés tant que l'histoire n'en a pas besoin ---------- */
 const angOf = id => { const i = B.findIndex(b => b.id === id); return i < 0 ? G + Math.PI : a0 + span * i / (B.length - 1); };
 const spotAt = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];
@@ -1623,7 +1623,7 @@ if (meGlb && GLB_ON) { hideCode(me); setTimeout(() => { if (!meGlb.rg) showCode(
    automatique (~0,1 à 0,3 s) ne retardent plus l'apparition de la ville */
 /* (30/11) variations sans nouveau modèle Meshy : les passants reprennent le modèle de Maya, avec une autre couleur de sweat
    (les pixels verts menthe changent de teinte) et une autre couleur de peau (les pixels de peau s'éclaircissent) */
-const GLB_VARS = [{ base: 'maya', from: [120, 190], hue: 205, skin: 1.45 }, { base: 'maya', from: [120, 190], hue: 330, skin: 1.9, hair: true /* (30/11) cheveux châtain foncé : en noir, c'était trop dur avec la peau claire */ }, { base: 'maya', from: [120, 190], hue: 265, skin: 1 }];
+const GLB_VARS = COUNTRY === 'pl' /* (07/12) Wrocław : passants à la peau claire et aux cheveux châtains */ ? [{ base: 'maya', from: [120, 190], hue: 205, skin: 3, hair: true }, { base: 'maya', from: [120, 190], hue: 330, skin: 3.4, hair: true }, { base: 'maya', from: [120, 190], hue: 265, skin: 2.7, hair: true }] : [{ base: 'maya', from: [120, 190], hue: 205, skin: 1.45 }, { base: 'maya', from: [120, 190], hue: 330, skin: 1.9, hair: true /* (30/11) cheveux châtain foncé : en noir, c'était trop dur avec la peau claire */ }, { base: 'maya', from: [120, 190], hue: 265, skin: 1 }];
 function recolorMap(mt, v) {
   const img = mt.map && mt.map.image; if (!img || !img.width) return;
   try {
@@ -1684,7 +1684,8 @@ function animGlb(o, dt, talk) {
   const t = o.t, w = G.walk, hap = Math.max(0, o.happy || 0), p = G.pivot, rg = G.rig, legs = rg && rg.legs;
   const breath = Math.sin(t * 2.1) * .014, talkB = talk ? Math.abs(Math.sin(t * 8.5)) * .03 : 0, sw = Math.sin(G.ph);
   /* avec de vraies jambes, la figurine ne se dandine presque plus : ce sont les jambes qui marchent */
-  p.position.y = w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
+  const sitting = o.mode === 'sit'; /* (07/12) assis : la figurine descend sur le banc et les jambes partent en avant */
+  p.position.y = sitting ? -.2 : w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
   p.rotation.z = Math.sin(t * 1.1) * .02 + w * sw * (legs ? .035 : .09);
   p.rotation.x = (talk ? Math.sin(t * 6.3) * .035 : 0) + w * .05;
   p.rotation.y = talk ? Math.sin(t * 2.3) * .06 : 0;
@@ -1713,7 +1714,7 @@ function animGlb(o, dt, talk) {
     rg.armR.rotation.set(cl(P.arms[0].rotation.x * .4 * (1 - w), .25) + aw - gR * .75, 0, cl((P.arms[0].rotation.z + .12) * .25, .28) + dn - gR * .22);
   }
   /* jambes : balancement en marchant, immobiles à l'arrêt (w retombe à 0) */
-  if (legs) { const lw = w * sw * .42; rg.legL.rotation.x = lw; rg.legR.rotation.x = -lw; }
+  if (legs) { if (sitting) { rg.legL.rotation.x = rg.legR.rotation.x = -1.45; } else { const lw = w * sw * .42; rg.legL.rotation.x = lw; rg.legR.rotation.x = -lw; } }
   const op = P.open.scale.y; rg.open.scale.y = Math.max(.01, op); rg.open.visible = op > .08; rg.smile.visible = op < .3;
   rg.smile.parent.children.forEach(c => { if (c !== rg.open && c !== rg.smile) c.visible = rg.smile.visible; });
 }
@@ -2577,7 +2578,7 @@ function approachStep(o, P, dt) {
   };
   if (A.state === 'go') {
     const dx = g.x - pos.x, dz = g.z - pos.z, d = Math.hypot(dx, dz) || 1;
-    if (o.mode === 'sit' || walkTo(pos.x + dx / d * 1.8, pos.z + dz / d * 1.8, d > 10 ? 2.8 : 1.5) || A.t > 12) /* (04/12) de loin (Maya qui vient à la gare), elle presse le pas */ { A.state = 'wait'; A.t = 0; o.wave = 1.6; }
+    if (o.mode === 'sit' || walkTo(pos.x + dx / d * 1.8, pos.z + dz / d * 1.8, d > 10 ? 4.2 : 1.5) || A.t > 10) /* (04/12) de loin (Maya qui vient à la gare), elle presse le pas */ { A.state = 'wait'; A.t = 0; o.wave = 1.6; }
   } else if (A.state === 'wait') {
     if (o.mode !== 'sit') { faceTo(o, pos.x, pos.z, .15); P.legs.forEach(l => { l.rotation.x *= .8; }); P.body.position.y = .42; }
     if (A.t > .8 && A.cb) { const cb = A.cb; A.cb = null; cb(); }

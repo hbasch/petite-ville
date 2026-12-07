@@ -6,7 +6,7 @@ const mobile=Math.min(innerWidth,innerHeight)<700;
 /* (06/12) sur téléphone, la boulangerie se dessinait en 1,5 avec anticrénelage, soit environ 3 fois plus de pixels que la place (1,15 sans) :
    l'intérieur ramait et le passage place → boulangerie aussi. Même réglage que la place, y compris la résolution retenue par la qualité adaptative. */
 const R=new THREE.WebGLRenderer({canvas,antialias:!mobile});
-let prQ=mobile?1.15:2;try{const q=JSON.parse(localStorage.getItem('pv_q_'+(mobile?'m':'d'))||'null');if(q&&q.pr)prQ=Math.min(prQ,q.pr);}catch(e){}
+let prQ=mobile?1.15:1.25; /* (07/12) PC : 2 → 1,25 comme la place (4 fois les pixels pour rien) */try{const q=JSON.parse(localStorage.getItem('pv_q_'+(mobile?'m':'d'))||'null');if(q&&q.pr)prQ=Math.min(prQ,q.pr);}catch(e){}
 R.setPixelRatio(Math.min(devicePixelRatio,prQ));R.setSize(innerWidth,innerHeight);
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.92;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -519,7 +519,8 @@ function placeAC(dt){if(job){placeFP(dt);return}ceil.material.colorWrite=ceil.ma
 /* reflets de la pâte : intérieur chaud (crème au plafond, bois au sol) au lieu du ciel de la place */
 const envT=new THREE.Color('#f6ead4').convertSRGBToLinear().multiplyScalar(.8),envH=new THREE.Color('#efe0c8').convertSRGBToLinear().multiplyScalar(.75),envG=new THREE.Color('#8a5a3a').convertSRGBToLinear().multiplyScalar(.6);
 function clayEnv(){const E=PVClay.U;E.envT.value.copy(envT);E.envH.value.copy(envH);E.envG.value.copy(envG)}
-function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+let _lf=0;
+function loop(){requestAnimationFrame(loop);const _n=performance.now();if(_n-_lf<13.7)return;_lf=_n; /* (07/12) plafond ~60 im/s : la boulangerie tournait à la fréquence de l'écran */const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(H.active&&!H.active()){off=true;return}
  /* revenu après être sorti par la porte : on repart du seuil */
  if(off){off=false;if(gone)reset()}

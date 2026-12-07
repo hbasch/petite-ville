@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 9 h 40 : retours de l'utilisateur sur la v1 (`town.js?v=115`, `scene.js?v=38`, `app.js?v=85`, `jour1-pl.js?v=3`)
+
+- **Fait** : arrivée de Maya au début du jour 1 PL plus rapide (légende 1,5 s, pas de loin 4,2 m/s) ; clochette de porte baissée (.4 → .15) ; « No bed » devient « Nie mam łóżka. » (+ geste) ; légende qui explique pourquoi on dort chez Tom (boulanger, lit libre au-dessus) avant la nuit ; **Leo (et tout habitant assis) en modèle 3D s'assoit vraiment** (figurine descendue, jambes en avant) ; **boulangerie** : plafonnée à ~60 im/s et rendue en 1,25 au lieu de 2 sur PC ; **Wrocław** : un seul passant au lieu de deux, peau claire et cheveux châtains pour les variantes.
+- **Prompt Meshy de la voiture** : `outils/meshy/PROMPTS-OBJETS.md` (à générer par l'utilisateur, puis Claude la place).
+- **À valider avec l'utilisateur** : la réplique de Tom en polonais (« Tu n'as pas de lit ? Chodź, nad piekarnią jest łóżko ») est inchangée car la changer oblige à refaire sa voix ; Maya, Rosa, Okafor et les autres personnages partagés entre villes gardent leur peau actuelle ; le polonais « szybko, pociąg jest tu » coupé en fin d'audio vient du fichier mp3 (`audio/pl/tom2-02.mp3` ou voisin), à refaire en coupant moins ; mains toujours étranges (modèles Meshy) ; « problèmes d'animation » à préciser.
+- Triangle jaune sous la bulle de dialogue : indique de choisir une réponse dans le cadre en dessous.
+
 ## 7/12, matin : « mon PC chauffe dès que je lance la v1 » (RTX 5080 portable) — `town.js?v=114`, **à valider sur le PC**
 
 - **Diagnostic (sans écran, donc en travail demandé, pas en degrés)** : la carte d'ombres était refaite 1 image sur 2 en permanence sur PC, même immobile ; cette passe coûte plus que l'image elle-même (+121 appels et +284 000 triangles, contre 78 appels et 241 000 triangles). S'y ajoutaient le canvas avec son propre anticrénelage alors que la chaîne d'effets rend déjà en multi-échantillons, et 60 im/s constantes sans repos. Faux soupçon écarté : les nuages ne coûtaient rien (hors du cadre de la carte d'ombres).

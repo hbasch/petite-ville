@@ -137,3 +137,11 @@ Stylised claymation red British pillar post box, rounded cylinder with a domed c
 ```
 Stylised claymation cosy bakery bread oven, rounded brick dome in warm terracotta and cream bricks, an arched opening with a warm orange glow and a few loaves inside, a short chimney, a wooden peel leaning on the side. Hand-sculpted plasticine look, matte clay. Single object, no text.
 ```
+
+## La voiture de Sam (Maluch) → `maluch.glb` (7/12, à générer par l'utilisateur)
+
+Prompt Meshy (texte vers 3D, ou image Gemini d'abord avec le même texte) :
+
+> Stylised claymation tiny vintage hatchback car (Fiat 126p "Maluch" inspired, but simplified and original), for a cozy village life-sim game. Hand-sculpted plasticine look, chunky rounded body, soft bubbly shapes, matte clay, slightly wobbly edges. Pastel sky-blue body, cream white roof, round cream headlights, small chrome-free bumpers in cream, chunky dark grey wheels with cream hubcaps, simple rounded windows with soft light-blue glass, small brown license plate without text. Car parked, seen as a full 3D object, 3/4 front view, neutral pose, no driver, no people, no text, no logos, plain background. Low-poly friendly proportions: short, tall-ish and round like a toy. Closed doors, no interior details.
+
+Réglages : pas de pose A (objet), licence privée, export GLB, texture 1 024 px. Cible : 8 000 à 10 000 triangles après réduction. Roues posées sur le sol, avant de la voiture vers +Z. Claude le place ensuite (aujourd'hui elle est en travers du trottoir devant le café).

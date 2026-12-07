@@ -274,7 +274,7 @@ const PVSFX = window.PVSFX = (() => {
     post: (c, t) => { tone(c, 900, t, .35, 'sine', .05, 160); tone(c, 1568, t + .3, .2, 'sine', .04); }
   };
   /* (29/11) de vrais bruitages (générés avec ElevenLabs) s'ils sont dans assets/sons/ ; sinon, le son synthétisé ci-dessus */
-  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { coin: .35, no: .5, step: 1, door: .4, meow: 1, gift: 1.6, buy: 1.3, tap: 1.2, purr: 2, post: 4 }; /* (04/12) clochette des portes trop forte, baissée (.9 → .4) */ /* (30/11) niveaux mesurés (volumedetect) pour qu'ils sonnent tous pareil */
+  const FILES = { coin: 'piece', buy: 'caisse', step: 'etape', gift: 'cadeau', purr: 'ronron', meow: 'miaou', post: 'poste', door: 'clochette', tap: 'clic', no: 'erreur' }, BUF = {}, VOL = { coin: .35, no: .5, step: 1, door: .15, meow: 1, gift: 1.6, buy: 1.3, tap: 1.2, purr: 2, post: 4 }; /* (04/12) clochette des portes trop forte, baissée (.9 → .4) */ /* (30/11) niveaux mesurés (volumedetect) pour qu'ils sonnent tous pareil */
   /* assets/sons/sons.json liste les fichiers présents : une seule requête, pas de 404 en série tant qu'ils ne sont pas là */
   let LIST = null;
   const listP = () => LIST || (LIST = fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).catch(() => []));

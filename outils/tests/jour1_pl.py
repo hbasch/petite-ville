@@ -50,7 +50,9 @@ def run(b):
     pg.evaluate('PVT.enterBakery()'); time.sleep(2.5)
     # mauvais choix d'abord (le pain), puis le croissant…
     logs.append('tom: ' + dialog('6_tom', [0, 1, 0, 0, 0, 0, 0, 0, 0]))
-    time.sleep(6); shot('7_mots')
+    time.sleep(2)
+    if pg.is_visible('#stCap'): logs.append('légende lit: ' + pg.inner_text('#stCapTxt')[:60]); pg.click('#stCap') # (07/12) explication du lit avant la nuit
+    time.sleep(5); shot('7_mots')
     logs.append(f"mots visibles={pg.is_visible('.plWords')} n={len(pg.query_selector_all('.plw'))}")
     if pg.is_visible('.plWords'): pg.click('.plw >> nth=0'); time.sleep(.5); pg.click('.plWords .btn')
     time.sleep(1); logs.append('fin: ' + cap('8_fin') + ' étape=' + pg.evaluate('PVDay.st().step'))

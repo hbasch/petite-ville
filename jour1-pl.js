@@ -48,7 +48,7 @@
         /* le premier mot à dire : « Dziękuję » (au micro, ou en touchant) ; le geste 🙏 suffit aussi */
         c: [{ t: 'Dziękuję!', tr: { en: '🙏 Thank you', fr: '🙏 Merci' }, to: 'n4', pl: 0 }, G('🙏', 'Thank you (gesture)', 'Merci (geste)', 'n4')],
         d: [G('🍞', 'The bread', 'Le pain', 'n5'), G('🥐', 'The croissant', 'Le croissant', 'no2'), G('🍰', 'The cake', 'Le gâteau', 'no2'), AGAIN('n4')],
-        e: [G('👎', 'No bed', 'Non, pas de lit', 'n6'), AGAIN('n5')],
+        e: [{ t: 'Nie mam łóżka.', tr: { en: '👎 No bed', fr: '👎 Pas de lit' }, to: 'n6', pl: 0 }, G('👎', 'No bed (gesture)', 'Pas de lit (geste)', 'n6'), AGAIN('n5')],
         f: [{ t: 'Dobranoc!', tr: { en: '🌙 Good night', fr: '🌙 Bonne nuit' }, to: 'END', pl: 0 }, G('🌙', 'Good night (gesture)', 'Bonne nuit (geste)', 'END')] } }
   };
   /* ---------- (04/12) jour 2 « Czerwona walizka » : HISTOIRE-POLONAIS-JOUR2.md (validé par l'utilisateur, guichet devant le ratusz) ---------- */
@@ -140,8 +140,8 @@
     setTimeout(() => K.caption(tx('🚆 … 🧳 ❓  Your suitcase! It’s still on the train.', '🚆 … 🧳 ❓  Ta valise ! Elle est restée dans le train.'), () => {
       T.actor('maya', { show: true });
       const go = () => { if (!T.approach('maya', () => talk('maya', 'maya1', follow), true)) setTimeout(go, 300); };
-      setTimeout(go, 600);
-    }), 2600);
+      setTimeout(go, 250);
+    }), 1500);
   }
   function follow() {
     const T = town(); busy = false; T.lock(false); step('follow'); objective(OBJ.follow());
@@ -169,7 +169,7 @@
   /* ---------- scènes 3 et 4 : chez Tom, puis un lit ---------- */
   function tom() {
     if (busy) return; busy = true; step('tom');
-    setTimeout(() => talk('tom', 'tom1', nightPl), 900);
+    setTimeout(() => talk('tom', 'tom1', () => K.caption(tx('🛏️ Tom is a baker. He has a spare bed in the room above the bakery: you can sleep there tonight.', '🛏️ Tom est boulanger. Il a un lit libre dans la chambre au-dessus de la boulangerie : tu peux y dormir cette nuit.'), nightPl)), 900);
   }
   function nightPl() {
     const T = town(); busy = true; if (T) T.lock(true);
