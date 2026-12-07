@@ -24,7 +24,9 @@
     'The big one': 'Duża.', 'The small one': 'Mała.', 'Red': 'Czerwona.', 'Blue': 'Niebieska.', 'Two?!': 'Dwie?!', 'Oh no…': 'O nie…', 'I don’t know': 'Nie wiem.',
     'The croissant': 'Rogalik.', 'A croissant': 'Rogalik, proszę.', 'The cake': 'Ciasto.', 'The bread': 'Chleb.', 'Coffee': 'Kawa, proszę.', 'Thank you (gesture)': 'Dziękuję.',
     'My grandmother': 'Moja babcia.', 'Yes, I’m hungry': 'Tak, chętnie!', 'Show your ticket': 'Proszę, bilet.', 'Give your ticket': 'Proszę, bilet.',
-    'Enjoy (gesture)': 'Smacznego!', 'Good night (gesture)': 'Dobranoc!' };
+    'Enjoy (gesture)': 'Smacznego!', 'Good night (gesture)': 'Dobranoc!',
+    /* (07/12) jour 3 */ 'Straight on': 'Prosto.', 'Left': 'W lewo.', 'Right': 'W prawo.', 'Stop': 'Stop.', 'Flowers for Grandma': 'Kwiaty dla babci.', 'Red flowers': 'Czerwone, proszę.', 'Yellow flowers': 'Żółte, proszę.',
+    /* les portes 5, 6, 7 n'ont pas de version polonaise écrite : on reconnaît « siedem » à l'oreille */ 'Knock': 'Puk, puk!', 'Look': 'Tam!', 'Hug': 'Babcia!', 'Give the flowers': 'Proszę, kwiaty.', 'Yes, tea': 'Tak, herbata!', 'Mum!': 'Mama!', 'Grandma today': 'Tak, babcia!' };
   const G = (t, en, fr, to, x) => Object.assign({ t, tr: { en, fr }, to, g: 1, pl: 0 }, SAY[en] ? { say: SAY[en] } : {}, (fr === 'Bonjour' ? { say: 'Dzień dobry!' } : {}), x || {});
   const AGAIN = to => ({ t: '🔁', tr: { en: 'Once more', fr: 'Encore une fois' }, to, again: 1, g: 1, pl: 0, say: 'Jeszcze raz.' });
   const D = {
@@ -108,6 +110,68 @@
       end: ['Smacznego!', 'Enjoy!', 'Bon appétit !'] },
       o: { a: [{ t: 'Smacznego!', tr: { en: '🍽️ Enjoy your meal', fr: '🍽️ Bon appétit' }, to: 'END', pl: 0 }, G('🍽️', 'Enjoy (gesture)', 'Bon appétit (geste)', 'END')] } }
   });
+
+  /* ---------- (07/12) jour 3 « Babcia » : SCRIPTS-A-VALIDER.md (validé par l'utilisateur le 7/12). Voix pas encore enregistrées : synthèse du navigateur en attendant. ---------- */
+  const DIR = (ok, no) => [G('⬆️', 'Straight on', 'Tout droit', ok === 'p' ? 'OK' : no), G('⬅️', 'Left', 'À gauche', ok === 'l' ? 'OK' : no), G('➡️', 'Right', 'À droite', ok === 'r' ? 'OK' : no), G('✋', 'Stop', 'Stop', ok === 's' ? 'OK' : no)];
+  const dir = (ok, no, next, again) => DIR(ok, no).map(o => Object.assign(o, { to: o.to === 'OK' ? next : no })).concat([AGAIN(again)]);
+  Object.assign(D, {
+    tom4: { n: {
+      start: ['Dzień dobry! Dziś babcia!', 'Good morning! Today: Grandma!', 'Bonjour ! Aujourd’hui : Mamie !', 'a'],
+      end: ['Do widzenia!', 'Goodbye!', 'Au revoir !'] },
+      o: { a: [G('👵', 'Grandma today', 'Oui, Mamie !', 'END'), AGAIN('start')] } },
+    maya7: { n: {
+      start: ['Dzień dobry! Chodź! Ulica Kuźnicza.', 'Good morning! Come! Kuźnicza Street.', 'Bonjour ! Viens ! Rue Kuźnicza.', 'a'],
+      n2: ['Prosto!', 'Straight on!', 'Tout droit !', 'b'],
+      no2: ['Nie, nie. Prosto!', 'No, no. Straight on!', 'Non, non. Tout droit !', 'b'],
+      n3: ['W lewo!', 'Left!', 'À gauche !', 'c'],
+      no3: ['Nie, nie. W lewo!', 'No, no. Left!', 'Non, non. À gauche !', 'c'],
+      n4: ['W prawo!', 'Right!', 'À droite !', 'd'],
+      no4: ['Nie, nie. W prawo!', 'No, no. Right!', 'Non, non. À droite !', 'd'],
+      n5: ['Stop! Kwiaty? Kwiaty dla babci!', 'Stop! Flowers? Flowers for Grandma!', 'Stop ! Des fleurs ? Des fleurs pour Mamie !', 'e'],
+      end: ['Chodź!', 'Come!', 'Viens !'] },
+      o: { a: [G('👣', 'Follow her', 'Je te suis', 'n2'), AGAIN('start')], b: dir('p', 'no2', 'n3', 'n2'), c: dir('l', 'no3', 'n4', 'n3'), d: dir('r', 'no4', 'n5', 'n4'),
+        e: [G('💐', 'Flowers for Grandma', 'Des fleurs pour Mamie', 'END'), AGAIN('n5')] } },
+    rosa2: { n: {
+      start: ['Dzień dobry! Kwiaty?', 'Good morning! Flowers?', 'Bonjour ! Des fleurs ?', 'a'],
+      n2: ['Kwiaty dla babci! Czerwone? Żółte?', 'Flowers for Grandma! Red? Yellow?', 'Des fleurs pour Mamie ! Rouges ? Jaunes ?', 'b'],
+      n3: ['Proszę. Kwiaty dla babci.', 'Here you are. Flowers for Grandma.', 'Tiens. Des fleurs pour Mamie.', 'c'],
+      end: ['Do widzenia!', 'Goodbye!', 'Au revoir !'] },
+      o: { a: [G('💐', 'Flowers for Grandma', 'Des fleurs pour Mamie', 'n2'), AGAIN('start')],
+        b: [G('🌹', 'Red flowers', 'Les rouges', 'n3'), G('🌼', 'Yellow flowers', 'Les jaunes', 'n3'), AGAIN('n2')],
+        c: [{ t: 'Dziękuję!', tr: { en: '🙏 Thank you', fr: '🙏 Merci' }, to: 'END', pl: 0 }, G('🙏', 'Thank you (gesture)', 'Merci (geste)', 'END')] } },
+    maya8: { n: {
+      start: ['Ulica Kuźnicza! Numer cztery… pięć… sześć… siedem! Babcia: numer siedem.', 'Kuźnicza Street! Number four… five… six… seven! Grandma: number seven.', 'Rue Kuźnicza ! Numéro quatre… cinq… six… sept ! Mamie : numéro sept.', 'a'],
+      no1: ['Nie, nie. Siedem!', 'No, no. Seven!', 'Non, non. Sept !', 'a'],
+      n2: ['Tak! Numer siedem. Puk, puk!', 'Yes! Number seven. Knock, knock!', 'Oui ! Numéro sept. Toc, toc !', 'b'],
+      end: ['Puk, puk!', 'Knock, knock!', 'Toc, toc !'] },
+      /* on écoute le chiffre : les portes sont écrites en chiffres */
+      o: { a: [G('🚪 5', 'Number 5', 'Le 5', 'no1'), G('🚪 7', 'Number 7', 'Le 7', 'n2'), G('🚪 6', 'Number 6', 'Le 6', 'no1'), AGAIN('start')],
+        b: [G('✊', 'Knock', 'Frapper', 'END')] } },
+    brodie1: { n: {
+      start: ['Dzień dobry! Babcia?', 'Good morning! Your grandmother?', 'Bonjour ! Ta grand-mère ?', 'a'],
+      n2: ['Babci nie ma.', 'Grandma isn’t here.', 'Mamie n’est pas là.', 'b'],
+      n3: ['O! Babcia jest tam! Tam!', 'Oh! Grandma is over there! There!', 'Oh ! Mamie est là-bas ! Là-bas !', 'c'],
+      end: ['Tam!', 'Over there!', 'Là-bas !'] },
+      o: { a: [G('👵', 'My grandmother', 'Ma grand-mère', 'n2'), AGAIN('start')], b: [G('😟', 'Oh no…', 'Oh non…', 'n3'), AGAIN('n2')], c: [G('👀', 'Look', 'Regarder', 'END'), AGAIN('n3')] } },
+    babcia1: { n: {
+      start: ['Kochanie!', 'Darling!', 'Mon chéri !', 'a'],
+      n2: ['Kwiaty? Dla mnie?', 'Flowers? For me?', 'Des fleurs ? Pour moi ?', 'b'],
+      n3: ['Dziękuję, kochanie! Chodź, chodź! Herbata!', 'Thank you, darling! Come, come! Tea!', 'Merci, mon chéri ! Viens, viens ! Du thé !', 'c'],
+      end: ['Chodź, chodź!', 'Come, come!', 'Viens, viens !'] },
+      o: { a: [{ t: 'Babcia!', tr: { en: '👵 Grandma!', fr: '👵 Mamie !' }, to: 'n2', pl: 0 }, G('🤗', 'Hug', 'Un câlin', 'n2')],
+        b: [G('💐', 'Give the flowers', 'Donner les fleurs', 'n3'), AGAIN('n2')], c: [G('👍', 'Yes, tea', 'Oui, du thé', 'END'), AGAIN('n3')] } },
+    babcia2: { n: {
+      start: ['Herbata. Proszę.', 'Tea. Here you are.', 'Du thé. Tiens.', 'a'],
+      n2: ['To ja. To twoja mama.', 'This is me. This is your mum.', 'Ça, c’est moi. Ça, c’est ta maman.', 'b'],
+      n3: ['Tu jest twój dom. Dobranoc, kochanie.', 'Your home is here. Good night, darling.', 'Ici, c’est ta maison. Bonne nuit, mon chéri.', 'c'],
+      end: ['Dobranoc, kochanie.', 'Good night, darling.', 'Bonne nuit, mon chéri.'] },
+      o: { a: [{ t: 'Dziękuję!', tr: { en: '🙏 Thank you', fr: '🙏 Merci' }, to: 'n2', pl: 0 }, G('🙏', 'Thank you (gesture)', 'Merci (geste)', 'n2')],
+        b: [G('🖼️', 'Mum!', 'Maman !', 'n3'), AGAIN('n2')],
+        c: [{ t: 'Dobranoc!', tr: { en: '🌙 Good night', fr: '🌙 Bonne nuit' }, to: 'END', pl: 0 }, G('🌙', 'Good night (gesture)', 'Bonne nuit (geste)', 'END')] } }
+  });
+  const WORDS3 = [['prosto', '⬆️', 'straight on', 'tout droit'], ['w lewo', '⬅️', 'left', 'à gauche'], ['w prawo', '➡️', 'right', 'à droite'], ['stop', '✋', 'stop', 'stop'],
+    ['kwiaty', '💐', 'flowers', 'fleurs'], ['żółte', '🌼', 'yellow', 'jaunes'], ['numer', '🚪', 'number', 'numéro'], ['cztery, pięć, sześć, siedem', '7️⃣', 'four, five, six, seven', 'quatre, cinq, six, sept'],
+    ['babcia', '👵', 'grandma', 'mamie'], ['herbata', '🍵', 'tea', 'thé'], ['mama', '🖼️', 'mum', 'maman'], ['dom', '🏠', 'home', 'maison']];
   const WORDS2 = [['kawa', '☕', 'coffee', 'café'], ['szybko', '💨', 'quick', 'vite'], ['nie ma', '🚫', 'there isn’t', 'il n’y a pas'], ['tam', '👉', 'over there', 'là-bas'], ['gdzie', '❓', 'where', 'où'],
     ['duża', '🧳', 'big', 'grande'], ['mała', '💼', 'small', 'petite'], ['czerwona', '🟥', 'red', 'rouge'], ['niebieska', '🟦', 'blue', 'bleue'], ['bilet', '🎫', 'ticket', 'billet'],
     ['jeden, dwa, trzy', '1️⃣', 'one, two, three', 'un, deux, trois'], ['smacznego', '🍽️', 'enjoy your meal', 'bon appétit']];
@@ -115,7 +179,7 @@
   const WORDS = [['cześć', '👋', 'hi', 'salut'], ['dzień dobry', '☀️', 'good morning', 'bonjour'], ['tak', '👍', 'yes', 'oui'], ['nie', '👎', 'no', 'non'], ['chodź', '👣', 'come', 'viens'],
     ['walizka', '🧳', 'suitcase', 'valise'], ['pociąg', '🚆', 'train', 'train'], ['rogalik', '🥐', 'croissant', 'croissant'], ['chleb', '🍞', 'bread', 'pain'],
     ['proszę', '🤲', 'here you are / please', 'tiens / s’il te plaît'], ['dziękuję', '🙏', 'thank you', 'merci'], ['dobranoc', '🌙', 'good night', 'bonne nuit']];
-  const WHO = { maya: 'Maya', tom: 'Tom', okafor: 'Pan Nowak', rosa: 'Rosa' };
+  const WHO = { maya: 'Maya', tom: 'Tom', okafor: 'Pan Nowak', rosa: 'Rosa', brodie: 'Pani Brodzka', babcia: 'Babcia' };
 
   function talk(who, key, cb) {
     const d = D[key], nodes = {}, opts = {};
@@ -128,7 +192,7 @@
   /* ---------- le carnet : une seule ligne, l'objectif en pictogramme et en français ---------- */
   function carnet() {
     K.ui(); const s = st(), nb = $('carnet'); if (!nb) return;
-    const on = !!(s && s.step && s.step !== 'done' && s.step !== 'done2' && s.obj);
+    const on = !!(s && s.step && s.step !== 'done' && s.step !== 'done2' && s.step !== 'done3' && s.obj);
     document.body.classList.toggle('story-on', on);
     if (!on) { nb.classList.add('hidden'); return; }
     $('carnetTxt').textContent = s.obj; $('carnetCoins').innerHTML = ''; $('carnetSide').classList.add('hidden'); $('carnetMail').classList.add('hidden');
@@ -137,7 +201,7 @@
   function objective(t) { const changed = (st() || {}).obj !== t; set('obj', t); carnet(); if (changed) { K.carnetOpen(true, 5500); if (window.PVSFX) PVSFX('step'); } refresh(); }
   function refresh() { try { A().refreshMarkers(); } catch (e) { /* */ } }
   function step(k) { set('step', k); refresh(); }
-  const OBJ = { town: () => tx('🏛️ Go to the ratusz (the big clock)', '🏛️ Va au ratusz (la grande horloge)'), milk: () => tx('🥟 Evening: join Maya and Tom at the bar mleczny', '🥟 Le soir : rejoins Maya et Tom au bar mleczny'), follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
+  const OBJ = { town: () => tx('🏛️ Go to the ratusz (the big clock)', '🏛️ Va au ratusz (la grande horloge)'), flowers: () => tx('💐 Go to the florist with Maya', '💐 Va chez la fleuriste avec Maya'), street: () => tx('🏠 Kuźnicza Street: follow Maya to the last house', '🏠 Rue Kuźnicza : suis Maya jusqu’à la dernière maison'), milk: () => tx('🥟 Evening: join Maya and Tom at the bar mleczny', '🥟 Le soir : rejoins Maya et Tom au bar mleczny'), follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
 
   /* ---------- scène 1 : la gare ---------- */
   function station() {
@@ -287,7 +351,55 @@
   function finish2() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); }
     try { T.milkStand(['me', 'tom', 'maya']); T.crowd(false); } catch (e) { /* */ } if (T && T.actor) T.actor('tom', { show: false }); set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
-    K.caption(tx('👵 Tomorrow, your grandmother’s address… (day 3 is coming soon). Meanwhile, walk around Wrocław and talk to people!', '👵 Demain, l’adresse de ta grand-mère… (le jour 3 arrive bientôt). En attendant, promène-toi dans Wrocław et parle aux habitants !'));
+    K.caption(tx('👵 Tomorrow: your grandmother. Kuźnicza Street, number 7.', '👵 Demain : ta grand-mère. Rue Kuźnicza, numéro 7.'), () => setTimeout(day3, 400));
+  }
+
+  /* ================= (07/12) jour 3 « Babcia » ================= */
+  const near = (id, k) => { const T = town(), p = T.mePos(); T.actor(id, { show: true }); T.actor(id, { at: [p.x * k, p.z * k] }); };
+  const come = (id, key, cb) => { const T = town(); const go = () => { if (!T.approach(id, () => talk(id, key, cb), true)) setTimeout(go, 300); }; setTimeout(go, 400); };
+  /* scène 1 : le matin chez Tom, puis Maya te guide (on écoute, on montre la direction) */
+  function day3() {
+    const T = town(); if (!T || !T.actor) { setTimeout(day3, 400); return; }
+    busy = true; T.lock(true); step('d3_morning'); if (T.suitcase) T.suitcase(null); if (T.placeAtBakery) T.placeAtBakery(); if (T.setHour) T.setHour(8.4);
+    T.actor('tom', { show: true, home: 1 }); T.actor('babcia', { show: false }); T.actor('brodie', { show: true, home: 1 });
+    K.caption(tx('☀️ Day 3. Today you go to your grandmother’s: Kuźnicza Street, number 7.', '☀️ Jour 3. Aujourd’hui, tu vas chez ta grand-mère : rue Kuźnicza, numéro 7.'), () => talk('tom', 'tom4', () => { near('maya', .82); come('maya', 'maya7', toFlorist); }));
+  }
+  /* scène 2 : les fleurs */
+  function toFlorist() {
+    const T = town(); busy = false; T.lock(false); T.actor('maya', { free: 1 }); T.actor('tom', { show: false }); step('d3_flowers'); objective(OBJ.flowers()); if (T.setHour) T.setHour(10);
+    T.actor('rosa', { show: true });
+    try { T.goTo('maya', [T.spot('florist', 7.4)], 1.5, null); } catch (e) { /* */ }
+    reach('florist', 3.4, () => { busy = true; T.lock(true); come('rosa', 'rosa2', toStreet); }, () => line('maya', 'Kwiaty! Chodź!', 'Flowers! Come!', 'Des fleurs ! Viens !'));
+  }
+  /* scène 3 : la rue Kuźnicza, la porte numéro 7 (à l'oreille) */
+  function toStreet() {
+    const T = town(); busy = false; T.lock(false); T.actor('rosa', { free: 1 }); step('d3_street'); objective(OBJ.street());
+    line('maya', 'Ulica Kuźnicza! Chodź!', 'Kuźnicza Street! Come!', 'Rue Kuźnicza ! Viens !');
+    try { T.goTo('maya', [T.spot('house', 7.4)], 1.5, null); } catch (e) { /* */ }
+    reach('house', 6.2, doors, /* la maison est juste après la limite où l'on peut marcher : on déclenche en arrivant au bout de la rue */ () => line('maya', 'Tam! Chodź!', 'Over there! Come!', 'Là-bas ! Viens !'));
+  }
+  function doors() {
+    const T = town(); busy = true; T.lock(true); step('d3_door');
+    K.caption(tx('🚪 Kuźnicza Street. Three doors: 5 · 6 · 7. Listen to Maya.', '🚪 Rue Kuźnicza. Trois portes : 5 · 6 · 7. Écoute Maya.'), () => come('maya', 'maya8', neighbour));
+  }
+  /* scène 4 : personne ; la voisine ; Babcia arrive au bout de la rue */
+  function neighbour() {
+    const T = town(); T.actor('maya', { free: 1 }); step('d3_door');
+    K.caption(tx('✊ Knock, knock… Nobody. The neighbour comes out.', '✊ Toc, toc… Personne. La voisine sort.'), () => { near('brodie', .86); come('brodie', 'brodie1', reunion); });
+  }
+  function reunion() {
+    const T = town(); T.actor('brodie', { free: 1 }); step('d3_babcia'); near('babcia', 1.22); come('babcia', 'babcia1', atHome);
+  }
+  /* scène 5 : chez Babcia, le thé, la photo, la chambre */
+  function atHome() {
+    const T = town(); step('d3_home'); if (T.setHour) T.setHour(18.4); T.actor('brodie', { home: 1 }); T.actor('maya', { show: false });
+    K.caption(tx('🍵 At Babcia’s. She pours the tea, then takes an old photo from the shelf.', '🍵 Chez Babcia. Elle sert le thé, puis prend une vieille photo sur l’étagère.'), () => talk('babcia', 'babcia2', () => {
+      nightPl.next = () => words(WORDS3, tx('Your new words', 'Tes nouveaux mots'), finish3); setTimeout(nightPl, 900); }));
+  }
+  function finish3() {
+    const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); T.actor('maya', { show: true, home: 1 }); }
+    set('step', 'done3'); set('obj', ''); L.met = L.met || {}; L.met.brodie = 1; A().save(); carnet(); refresh();
+    K.caption(tx('🥟 Tomorrow, Babcia teaches you to make pierogi (day 4 is coming soon). Meanwhile, walk around Wrocław!', '🥟 Demain, Babcia t’apprend les pierogi (le jour 4 arrive bientôt). En attendant, promène-toi dans Wrocław !'));
   }
 
   /* ---------- reprise : où en était-on ? ---------- */
@@ -302,17 +414,21 @@
     if (k === 'd2_town' || k === 'd2_counter') { T.actor('maya', { show: true }); toTownhall(); return; }
     if (k === 'd2_card') { T.actor('maya', { show: true }); postcard(); return; } /* (04/12) avant : on sautait la carte postale de Babcia */
     if (k === 'd2_milk' || k === 'd2_pierogi') { T.actor('maya', { show: true }); evening(); return; }
+    if (k === 'done2' || k === 'd3_morning') { day3(); return; }
+    if (k === 'd3_flowers') { T.actor('maya', { show: true }); toFlorist(); return; }
+    if (k === 'd3_street') { T.actor('maya', { show: true }); toStreet(); return; }
+    if (k === 'd3_door' || k === 'd3_babcia' || k === 'd3_home') { T.actor('maya', { show: true }); toStreet(); return; }
     station();
   }
 
   /* ---------- branchements sur PVStory ---------- */
   const base = Object.assign({}, S);
-  const live = () => ON() && st() && st().step !== 'done2'; /* (04/12) « done » = fin du jour 1, le jour 2 enchaîne */
+  const live = () => ON() && st() && st().step !== 'done3'; /* (07/12) le jour 3 enchaîne après « done2 » ; (04/12) « done » = fin du jour 1, le jour 2 enchaîne */
   S.boot = function () {
     if (!ON()) return base.boot();
     K.ui(); const s = st();
     if (!s) { A().L().dayPl = { step: 'station' }; A().save(); station(); return true; }
-    if (s.step === 'done2') { carnet(); return false; }
+    if (s.step === 'done3') { carnet(); return false; }
     resume(); carnet(); return true;
   };
   S.active = () => ON() ? !!live() : base.active();
@@ -321,15 +437,15 @@
   S.dlgEnd = id => { if (ON() && after) { const f = after; after = null; setTimeout(f, 250); return; } base.dlgEnd(id); };
   S.choose = o => ON() ? null : base.choose(o);
   S.has = k => ON() ? false : base.has(k);
-  S.marks = () => { if (!ON()) return base.marks(); const s = st() || {}; return ['follow', 'rynek', 'hungry', 'd2_town', 'd2_milk'].includes(s.step) ? ['maya'] : []; };
-  S.shopMarks = () => { if (!ON()) return base.shopMarks(); const s = st() || {}; return s.step === 'bakery' ? ['bakeryShop'] : s.step === 'd2_town' ? ['townhall'] : s.step === 'd2_milk' ? ['milkbar'] : []; };
+  S.marks = () => { if (!ON()) return base.marks(); const s = st() || {}; return ['follow', 'rynek', 'hungry', 'd2_town', 'd2_milk', 'd3_flowers', 'd3_street'].includes(s.step) ? ['maya'] : []; };
+  S.shopMarks = () => { if (!ON()) return base.shopMarks(); const s = st() || {}; return s.step === 'bakery' ? ['bakeryShop'] : s.step === 'd2_town' ? ['townhall'] : s.step === 'd2_milk' ? ['milkbar'] : s.step === 'd3_flowers' ? ['florist'] : []; };
   S.sign = () => ON() ? null : base.sign();
   S.npc = id => {
     if (!ON()) return base.npc(id);
-    const s = st(); if (!s || s.step === 'done2') return false;
+    const s = st(); if (!s || s.step === 'done3') return false;
     if (busy) return true;
     if (id === 'baker' && (s.step === 'bakery' || s.step === 'tom')) { tom(); return true; }
-    if (id === 'maya') { if (/^d2_/.test(s.step)) line('maya', 'Szybko!', 'Quick!', 'Vite !'); else line('maya', 'Chodź!', 'Come!', 'Viens !'); return true; }
+    if (id === 'maya') { if (/^d3_/.test(s.step)) line('maya', 'Chodź!', 'Come!', 'Viens !'); else if (/^d2_/.test(s.step)) line('maya', 'Szybko!', 'Quick!', 'Vite !'); else line('maya', 'Chodź!', 'Come!', 'Viens !'); return true; }
     return false;
   };
   S.bakerTalk = () => ON() ? (live() ? S.npc('baker') : false) : base.bakerTalk();
@@ -341,5 +457,5 @@
   S.remind = () => ON() ? false : base.remind();
   S.restart = all => { if (ON() && !all) { A().L().dayPl = null; A().save(); location.reload(); return; } base.restart(all); };
   /* (04/12) tests : PVDay.go('hungry') etc. */
-  window.PVDay = { st, go: k => { set('step', k); resume(); }, D, WORDS, WORDS2, words };
+  window.PVDay = { st, go: k => { set('step', k); resume(); }, D, WORDS, WORDS2, WORDS3, words };
 })();
