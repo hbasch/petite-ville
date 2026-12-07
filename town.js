@@ -1402,6 +1402,7 @@ const GLB_CHARS = { rosa: { mitt: { auto: 1, r: .028 }, url: 'assets/rosa.glb?v=
   mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' },
   /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
      mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
+  sam: { mitt: { auto: 1, r: .03 }, url: 'assets/sam.glb?v=1', h: 1.6, arms: { x: .16, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .32, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy, image Gemini dans outils/meshy/images */
   tom: { mitt: { auto: 1, r: .03 }, url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */
   player: { mitt: { auto: 1, r: .03 }, url: 'assets/player.glb?v=1', h: 1.55, arms: { x: .15, y: .56, ay: .46, s: .6, f: .04 }, legs: true, waist: .40, mouth: false, noseY: .785, chinY: .66, mouthY: .733 },

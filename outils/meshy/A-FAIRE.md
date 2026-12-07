@@ -5,7 +5,7 @@ Constat (tour des deux villes en captures) : les personnages **faits en code** (
 Règles qui évitent les mains bizarres et les bras raides (voir REGLES.md) : pose A, **mains en moufle (doigts collés, pas de doigts séparés)**, rien qui pend entre le bras et le corps, jambes séparées, vêtements au-dessus du genou. Réglages : basse définition (3 000 à 5 000 faces), texture 1 024 px, licence privée, GLB, pas de rig. Déposer dans `Documents\Chatterville - reprise\modeles`.
 
 1. **Voiture (Maluch)** : prompt dans PROMPTS-OBJETS.md (fin du fichier). Elle est maintenant garée dans la ruelle, hors du chemin.
-2. **Sam** (on le voit tout de suite, il donne les missions) : prompt « Meshy direct » de PROMPTS-PERSONNAGES.md, inchangé.
+2. ~~Sam~~ **fait le 7/12** : image Gemini (`images/sam-gemini.jpg`, référence de style : `insta/05_rosa.jpg`), Meshy 7.5 image vers 3D, texture, pose A, privé, sans découpe (35 crédits), réduit à 4 000 triangles avec `outils/reduce-perso.mjs` (gratuit).
 3. **Mrs Brodie** (prompt corrigé : plus de sacoche qui pend) :
 ```
 Stylised claymation friendly elderly postwoman, light skin, grey hair in a neat bun, small round glasses, red cardigan over a white blouse, navy skirt above the knees, dark shoes. Big round head (40% of height), small rounded body, short stubby legs with a clear gap between them, small mitten hands with fingers fused together. A-pose, arms 35 degrees away from the body, feet slightly apart. Simple dot eyes, rosy cheeks, closed gentle smile. Hand-sculpted plasticine look, matte clay, muted warm colours. No bag, no props, nothing in hands, nothing hanging. Full body, plain background, no text.

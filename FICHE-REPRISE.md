@@ -6,6 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 13 h 15 : Sam en modèle Meshy (`assets/sam.glb`, `town.js?v=122`)
+
+- Chaîne faite par Claude dans Chrome : Gemini (une image de face, référence Rosa) → Meshy 7.5 image vers 3D (texture, pose A, privé, **sans découpe** : le jeu fait son propre squelette sur un seul maillage, comme Tom et Rosa) → téléchargement → `node outils/meshy/outils/reduce-perso.mjs entrée.glb assets/x.glb 4000 1024` (791 000 → 4 000 triangles, gratuit, pas de low-poly Meshy payant). Réglages dans `GLB_CHARS.sam`.
+
 ## 7/12, 13 h : cohérence (`town.js?v=121`)
 
 - Fiona reprend le modèle Meshy de Maya (sweat rouge, cheveux blonds, peau claire) en attendant `fiona.glb` : `GLB_CLONES` dans town.js. Sam et Mrs Brodie restent en code : aucun modèle existant ne leur va sans faire un sosie (Tom, Rosa, Leo). Retirer l'entrée de `GLB_CLONES` quand le vrai modèle arrive.
