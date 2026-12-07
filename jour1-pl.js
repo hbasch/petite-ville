@@ -115,7 +115,7 @@
   const WORDS = [['cześć', '👋', 'hi', 'salut'], ['dzień dobry', '☀️', 'good morning', 'bonjour'], ['tak', '👍', 'yes', 'oui'], ['nie', '👎', 'no', 'non'], ['chodź', '👣', 'come', 'viens'],
     ['walizka', '🧳', 'suitcase', 'valise'], ['pociąg', '🚆', 'train', 'train'], ['rogalik', '🥐', 'croissant', 'croissant'], ['chleb', '🍞', 'bread', 'pain'],
     ['proszę', '🤲', 'here you are / please', 'tiens / s’il te plaît'], ['dziękuję', '🙏', 'thank you', 'merci'], ['dobranoc', '🌙', 'good night', 'bonne nuit']];
-  const WHO = { maya: 'Maya', tom: 'Tom', okafor: 'Pan Okafor', rosa: 'Rosa' };
+  const WHO = { maya: 'Maya', tom: 'Tom', okafor: 'Pan Nowak', rosa: 'Rosa' };
 
   function talk(who, key, cb) {
     const d = D[key], nodes = {}, opts = {};

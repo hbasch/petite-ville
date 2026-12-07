@@ -6,6 +6,11 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 17 h 30 : vérification complète (`town.js?v=126`, `jour1-pl.js?v=6`)
+
+- Tests passés avec les nouveaux modèles : `chapitre1`, `jour1_pl`, `jour2_pl`, `interface`.
+- Wrocław : Mr Okafor s'appelle **Pan Nowak** et Mrs Brodie **Pani Brodzka** (noms d'affichage seulement, voix inchangées).
+
 ## 7/12, 14 h : Fiona en Meshy ; Mrs MacLeod générée mais pas téléchargée (`town.js?v=125`)
 
 - Fiona : `assets/fiona.glb` (plus de clone de Maya, `GLB_CLONES` vide).

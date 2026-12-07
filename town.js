@@ -97,6 +97,8 @@ const PALS = {
 };
 /* ---------- pays : la ville dépend de la langue apprise (anglais → Édimbourg, polonais → Wrocław) ---------- */
 const COUNTRY = ['fr', 'gb', 'pl'].includes(H.country) ? H.country : 'fr';
+/* (07/12) Wrocław : noms polonais pour les habitants dont le nom ne colle pas à la ville */
+if (COUNTRY === 'pl' && typeof PV !== 'undefined' && PV.NPCS) { const PLN = { okafor: 'Pan Nowak', brodie: 'Pani Brodzka' }; for (const k in PLN) if (PV.NPCS[k]) PV.NPCS[k].name = PLN[k]; }
 /* essai de direction artistique « village douillet » (?da=ac) : herbe vive, couleurs crème et pastel, lumière claire et douce */
 const DA_AC = !/[?&]da=old\b/.test(location.search);
 /* caméra à la troisième personne, vue de trois quarts au-dessus de ton personnage (?cam=fp : ancienne vue à la première personne) */
