@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 23 h : Wrocław jour 3 et essai Mexique, **codés en texte, sans voix**
+
+- **Wrocław jour 3 « Babcia »** : dans `jour1-pl.js` (étapes `d3_*`, fin `done3`), enchaîne après le jour 2. Babcia est un personnage en code (`babcia` dans `STORY_ACTORS`, Wrocław seulement) en attendant le modèle Meshy de la grand-mère au manteau vert (27/12). Sa maison est la dernière de la rue (`house`), juste après la limite de marche : la scène se déclenche en arrivant au bout. Test : `outils/tests/jour3_pl.py`. **Voix à enregistrer** (Babcia et Pani Brodzka sont deux voix nouvelles) : la synthèse du navigateur parle en attendant. Polonais non relu par un natif.
+- **Essai Coyoacán (espagnol)** : adresse `?mexico` seulement, rien dans le choix de langue. `mx-data.js` (la langue « es » reprend les tables anglaises pour que rien ne casse), `jour-es.js` (jour 1 « La fonda »), pays `mx` dans `town.js` (palette, enseignes, toits plats, pas de neige). Tía Lupita = modèle de Mrs Brodie. Test : `outils/tests/jour1_es.py`. Reste : jour 2, vrai décor (marché, kiosque), contenu libre en espagnol, voix.
+- Édimbourg ch. 3 : la « promesse de vente » est simplifiée (Crane dit « Arthur sold me his house », le papier ne montre qu'une date). Pas encore codé : c'est le prochain chantier.
+
 ## 7/12, 22 h : suite des histoires, scripts écrits, **à valider** (`SCRIPTS-A-VALIDER.md`)
 
 - Édimbourg ch. 3 : l'utilisateur a choisi la version A, « La fête d'Arthur » (trouver un soir où tout le monde est libre sur un calendrier, inviter, la fête où les souvenirs démontent le faux de Crane). Remplace le brouillon « Le faux de Crane » du 29/11.

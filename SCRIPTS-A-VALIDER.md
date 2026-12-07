@@ -1,5 +1,7 @@
 # Scripts à valider (7 décembre 2026)
 
+**État au 7/12 au soir** : Wrocław jour 3 est codé en texte (`jour1-pl.js`, test `jour3_pl.py`), voix à enregistrer. Coyoacán jour 1 est codé en essai (`jour-es.js`, adresse `?mexico`, test `jour1_es.py`, « mi cielo » remplace « mijo » pour convenir à un joueur comme à une joueuse). Édimbourg ch. 3 : pas encore codé.
+
 Trois textes. Rien n'est codé ni enregistré : on valide les répliques d'abord, les voix viennent après, en une prise.
 
 1. Édimbourg, chapitre 3 : « La fête d'Arthur » (version A, choisie le 7/12)
@@ -20,8 +22,10 @@ Remplace le brouillon du 29/11 (« Le faux de Crane », une chaîne Pemberton �
 
 Carte d'ouverture : « Un matin, un monsieur très chic t'attend sur la place, avec un petit chien en manteau. »
 
-- Crane : « Good morning! I'm Mr Crane. Arthur promised me his house. Look: he signed this paper. »
-- La feuille (image à toucher) : « Promise of sale · Signed: Arthur Mackenzie · Friday 14th March, 3 pm ».
+- (Simplifié le 7/12 : plus de « promesse de vente », jugée trop compliquée. Crane dit une chose simple, et le papier ne montre qu'une date et une signature.)
+- Crane : « Good morning! I'm Mr Crane. Arthur sold me his house. Look! »
+- La feuille (image à toucher) : une signature, « Arthur Mackenzie », et une date, « Friday 14th March, 3 pm ».
+- Crane : « He signed it here, in this house. I was there. »
 - Question : « When did he sign it? » → « On Friday the fourteenth of March, at three o'clock. » (Le piège « On Sunday » renvoie à la feuille.)
 - Tu reconnais le ciré jaune de Finn. Choix : « That's the thief! » ou « Nice to meet you. » Si tu accuses : Crane, « Nonsense! Finn was with me all day. » Finn baisse les yeux. Rien n'est raté.
 - Crane : « See you at the town hall. The house is mine! » Duke aboie.
@@ -127,12 +131,12 @@ Dans la maison d'Arthur. Chacun apporte un souvenir.
 **Mots (12)** : hola, sí, no, ven (viens), tía, taco, tamal, agua, pica (ça pique), gracias, por favor, buenas noches.
 
 - **La place.** Maya : « ¡Hola! Soy Maya. ¿Tú eres Alex? ¡Ven! Tu tía está en la fonda. » On la suit.
-- **La fonda.** Tía Lupita : « ¡Mijo! ¡Bienvenido! ¿Tienes hambre? »
+- **La fonda.** Tía Lupita : « ¡Mi cielo! ¡Qué gusto! ¿Tienes hambre? »
 - « ¿Taco… o tamal? » Elle montre les deux. Si tu te trompes : « No, no. ¡El tamal! »
 - Elle ajoute de la salsa : « ¿Pica? » Tu goûtes. Ça pique : « ¡Agua, agua! » Il faut toucher le verre d'eau, vite. Tout le monde rit.
 - Premier mot à dire : « ¡Gracias! »
 - Lupita glisse sur une feuille de maïs : « ¡Ay! Mi pie… » Maya : « ¡Doctor! »
-- Le soir, Lupita, le pied bandé, te tend son tablier : « Mañana… tú. » « Buenas noches, mijo. »
+- Le soir, Lupita, le pied bandé, te tend son tablier : « Mañana… tú. » « Buenas noches, mi cielo. »
 
 ### Día 2 · « Dos tacos, una agua »
 
@@ -142,7 +146,7 @@ Dans la maison d'Arthur. Chacun apporte un souvenir.
 - **Le marché avec Maya.** « Tomates. Tres. ¡Rojos! » Tu choisis à l'oreille entre rouges et verts, entre deux et trois.
 - **Le service.** Lupita : « Dos tacos. Para el señor. » Puis « Una agua grande. Para la señora. » Puis la salsa : « ¿Roja o verde? » Les erreurs sont reprises gentiment : « No, no. ¡Dos! »
 - Tu dis « ¡Provecho! » à chaque client.
-- **Le soir.** Lupita compte les pièces : « Uno, dos, tres… ¡Muy bien, mijo! »
+- **Le soir.** Lupita compte les pièces : « Uno, dos, tres… ¡Muy bien, mi cielo! »
 - Au mur, une vieille photo : une jeune femme devant la fonda. Lupita : « Tu abuela. » Elle n'en dit pas plus.
 
 **Fil rouge (ouvert)** : faire tourner la fonda jusqu'à ce que Lupita remarche, et découvrir l'histoire de ta grand-mère, avec en final l'autel du Día de Muertos (piste B du 29/11).

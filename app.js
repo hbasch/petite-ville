@@ -660,7 +660,7 @@ const blankLang = () => ({ found: [], cards: {}, pron: {}, missions: 0, stories:
 function normalizeP(d) {
   d = d || {};
   const p = Object.assign({ pseudo: '', ui, t: 'en', xp: 0, streak: 0, lastDay: '', dailyXp: 0, dailyDay: '', spoken: 0, goal: 15, secToday: 0, secDay: '', month: '', monthXp: 0, quizDay: '', quizRes: '', quizPick: '' }, d);
-  p.L = { en: Object.assign(blankLang(), (d.L || {}).en), pl: Object.assign(blankLang(), (d.L || {}).pl) };
+  p.L = { en: Object.assign(blankLang(), (d.L || {}).en), pl: Object.assign(blankLang(), (d.L || {}).pl), es: Object.assign(blankLang(), (d.L || {}).es) /* (07/12) essai Mexique */ };
   return p;
 }
 const levelOf = xp => { let i = 0; PV.LEVELS.forEach((t, k) => { if (xp >= t) i = k; }); return i; };
@@ -812,6 +812,8 @@ async function boot() {
 
 /* ---------- démarrage ---------- */
 function start() {
+  /* (07/12) essai « espagnol à Coyoacán » : seulement avec ?mexico dans l'adresse ; sans lui on revient à l'anglais */
+  if (/[?&]mexico\b/.test(location.search)) { if (P.t !== 'es') P._t0 = P.t; P.t = 'es'; } else if (P.t === 'es') { P.t = P._t0 || 'en'; }
   if (P.ui === 'en' && !UI_PICKED && P.t !== 'pl') P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
   if (P.t === 'pl' && !UI_PICKED && P.ui !== 'en') P.ui = 'en'; /* (04/12) ceux qui apprennent le polonais parlent anglais : interface en anglais, sauf choix explicite */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
@@ -1000,7 +1002,7 @@ const PVNet = (() => {
 })();
 /* ---------- mode photo ---------- */
 /* pays de la ville : celui de la langue apprise (anglais → Édimbourg, polonais → Wrocław) ; ?pays=fr|gb|pl pour tester */
-function country() { const q = (location.search.match(/[?&]pays=(fr|gb|pl)\b/) || [])[1]; return q || ({ en: 'gb', pl: 'pl' })[T] || 'fr'; }
+function country() { const q = (location.search.match(/[?&]pays=(fr|gb|pl|mx)\b/) || [])[1]; return q || ({ en: 'gb', pl: 'pl', es: 'mx' })[T] || 'fr'; }
 function palette() { const q = (location.search.match(/palette=([abcd])/) || [])[1]; if (q) store.set('pv_pal', q); return q || store.get('pv_pal') || 'a'; }
 document.querySelectorAll('[data-pal]').forEach(b => { b.classList.toggle('on', b.dataset.pal === palette()); b.onclick = () => { store.set('pv_pal', b.dataset.pal); location.href = location.pathname + '?palette=' + b.dataset.pal; }; });
 const fmtH = h => { const hh = Math.floor(h) % 24, mm = Math.round((h - Math.floor(h)) * 60); return String(hh).padStart(2, '0') + ':' + String(mm === 60 ? 0 : mm).padStart(2, '0'); };

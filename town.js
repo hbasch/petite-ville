@@ -96,7 +96,7 @@ const PALS = {
   d: { walls: ['#f0a77a', '#b8cf8f', '#b7a3d6', '#f2d68a', '#eaa3a8'], roofs: ['#7a4a3a', '#6a4a6a'], ground: '#efe0c8', leaf: '#86b86a', accent: '#4a2f2a' }
 };
 /* ---------- pays : la ville dépend de la langue apprise (anglais → Édimbourg, polonais → Wrocław) ---------- */
-const COUNTRY = ['fr', 'gb', 'pl'].includes(H.country) ? H.country : 'fr';
+const COUNTRY = ['fr', 'gb', 'pl', 'mx'].includes(H.country) ? H.country : 'fr';
 /* (07/12) Wrocław : noms polonais pour les habitants dont le nom ne colle pas à la ville */
 if (COUNTRY === 'pl' && typeof PV !== 'undefined' && PV.NPCS) { const PLN = { okafor: 'Pan Nowak', brodie: 'Pani Brodzka' }; for (const k in PLN) if (PV.NPCS[k]) PV.NPCS[k].name = PLN[k]; }
 /* essai de direction artistique « village douillet » (?da=ac) : herbe vive, couleurs crème et pastel, lumière claire et douce */
@@ -107,6 +107,9 @@ const ACCAM = true; /* (03/12) la vue à la première personne est retirée */
 /* (29/11) essai « petite place ronde » (?place=ronde) : les maisons restent sur leur cercle d'origine, fermé presque tout autour,
    au lieu d'être déroulées en rue ; seulement pour regarder l'ambiance (l'histoire, la carte et les pièces ne sont pas adaptées) */
 const RONDE = /[?&]place=ronde\b/.test(location.search);
+/* (07/12) essai Coyoacán (Mexico, espagnol) : façades bleu cobalt, ocre, rose mexicain, terre cuite ; atteint seulement par ?mexico */
+if (COUNTRY === 'mx' && typeof PV !== 'undefined' && PV.NPCS && PV.NPCS.brodie) PV.NPCS.brodie.name = 'Tía Lupita';
+const MX_AC = { walls: ['#2f6fd0', '#f2b233', '#ee6fa0', '#e07a4a', '#fbf3e4'], roofs: ['#b8502e', '#8a3a2a'], ground: '#dcc59a', leaf: '#4f9e3f', accent: '#e0218a' };
 const CITY_PALS = {
   gb: { walls: ['#cdbfa6', '#b3a99a', '#e9dfcc', '#c98a64', '#a9b6bc'], roofs: ['#4a505c', '#5e5550'], ground: '#9d978e', leaf: '#5f8a4a', accent: '#2f4f8a' },
   pl: { walls: ['#f0b8a8', '#a8d4b8', '#f2d27c', '#9cc4e0', '#e8a8c8'], roofs: ['#b5452f', '#8a3a2a'], ground: '#c2b29c', leaf: '#6a9a4a', accent: '#a8323c' }
@@ -114,11 +117,12 @@ const CITY_PALS = {
 /* (04/12) Wrocław a sa propre palette même en version village : kamienice du Rynek, plus saturées que les crèmes d'Édimbourg,
    toits de tuiles rouges, sol de granit, accent rouge de la ville */
 const PL_AC = { walls: ['#f4a98f', '#93d1b2', '#f5cf5f', '#8fbfe6', '#eda0c2'], roofs: ['#c2462e', '#93392a'], ground: '#b4a58b', leaf: '#5aa640', accent: '#b8323c' };
-const PAL = DA_AC && COUNTRY === 'pl' ? PL_AC : DA_AC ? { walls: ['#f7e7c4', '#f6cf6e', '#a9dcc2', '#f3ad8e', '#9fcbef'], roofs: ['#e2604e', '#4b8fd8'], ground: '#ecdcaa', leaf: '#62bf45', accent: '#22b2a0' } : CITY_PALS[COUNTRY] || ((window.PV && PV.PALS) || PALS)[H.palette] || PALS.a;
+const PAL = DA_AC && COUNTRY === 'pl' ? PL_AC : DA_AC && COUNTRY === 'mx' ? MX_AC : DA_AC ? { walls: ['#f7e7c4', '#f6cf6e', '#a9dcc2', '#f3ad8e', '#9fcbef'], roofs: ['#e2604e', '#4b8fd8'], ground: '#ecdcaa', leaf: '#62bf45', accent: '#22b2a0' } : CITY_PALS[COUNTRY] || ((window.PV && PV.PALS) || PALS)[H.palette] || PALS.a;
 const SCN = (window.PV && PV.SCENE) || {};
 const CITY = {
   fr: { signs: { bakeryShop: 'BOULANGERIE', cafe: 'CAFÉ ROSIE', pharmacy: 'PHARMACIE', post: 'POSTE', bookshop: 'SOUVENIRS', florist: 'FLEURISTE', townhall: 'MAIRIE' }, sign: { fg: '#fff8ee', font: '"Baloo 2",Nunito,sans-serif' }, bunting: null, postbox: '#f2c200', tower: null },
   gb: { signs: (SCN.en || {}).signs, sign: { fg: '#f2d27a', font: 'Georgia,"Times New Roman",serif', border: '#e8c35a' }, bunting: ['#2f5fa8', '#fff8ee', '#2f5fa8', '#e8c35a'], postbox: '#c8202a', tower: '#bfae90' },
+  mx: { signs: { bakeryShop: 'PANADERÍA', cafe: 'FONDA LUPITA', pharmacy: 'FARMACIA', post: 'CORREOS', bookshop: 'ARTESANÍAS', florist: 'FLORES', townhall: 'MERCADO' }, sign: { fg: '#fff8ee', font: '"Baloo 2",Nunito,sans-serif' }, bunting: ['#e0218a', '#f2b233', '#2f6fd0', '#3fae6a', '#f26b3a'], postbox: '#c8202a', tower: null },
   pl: { signs: (SCN.pl || {}).signs, sign: { bg: '#f6ecd8', fg: '#5a1e22', font: 'Georgia,"Times New Roman",serif', border: '#8a3a2a' }, bunting: ['#fff8ee', '#d8323c'], postbox: '#d8323c', tower: '#a8553f' }
 }[COUNTRY];
 const TRIM = '#fff4e2', GLASS = '#2f3550', EARTH = '#9a6a46';
@@ -661,6 +665,9 @@ if (COUNTRY === 'gb') {
      et le soir du jour 2 y donne rendez-vous ; la boîte aux lettres reste dans la rue */
   Object.assign(B[6], { id: 'milkbar', shop: 'pierogi', awning: '#f4e6c8', front: '#7a2a2e', flowers: false });
   B[4].color = '#e8d3a4';
+} else if (COUNTRY === 'mx') {
+  /* Coyoacán : maisons basses à toit plat, auvents rose mexicain */
+  B.forEach(sp => { sp.h -= .7; sp.flat = true; sp.shutters = null; if (sp.awning) sp.awning = '#e0218a'; });
 }
 /* bâtiments plus bas, comme dans un jeu de village : les deux du bout (côté caméra) n'ont qu'un étage, pour ne pas boucher la vue */
 B[0].h = Math.min(B[0].h, B[0].shop ? 5.0 : 4.6); B[B.length - 1].h = Math.min(B[B.length - 1].h, B[B.length - 1].shop ? 5.0 : 4.6);
@@ -1103,7 +1110,7 @@ collectibles.forEach(([id, x, z, y, ry], n) => {
 });
 
 /* ---------- marché de Noël : du 1er décembre au 6 janvier (ou ?noel dans l'adresse) ---------- */
-const NOEL = /[?&]noel\b/.test(location.search) || (() => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); })();
+const NOEL = /[?&]noel\b/.test(location.search) || COUNTRY !== 'mx' /* (07/12) pas de neige ni de chalet à Mexico */ && (() => { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); })();
 let snow = null;
 if (NOEL) {
   const gold = C('#e8c35a', { emissive: '#e8a83a', emissiveIntensity: .35, roughness: .35 });
@@ -1198,7 +1205,7 @@ const STORY_ACTORS = {
   okafor: [{ skin: SK[3], hair: '#1a1a22', style: 'short', shirt: '#ffffff', apron: '#e8f2ee', pants: '#3a4a5a', shoes: '#2a2a30' }, angOf('pharmacy') - .05, 8.4],
   pemberton: [{ skin: SK[0], hair: '#9a9a9a', style: 'flatcap', hat: '#3a3a44', mustache: true, shirt: '#5a5a6a', outfit: 'cardigan', pants: '#3a3a44', shoes: '#1a1a20' }, angOf('cafe') + .1, 8.4],
   /* (29/11) les commerçants devant leur porte, en attendant les intérieurs : Mrs Brodie (la poste) et Fiona (les souvenirs) */
-  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf(COUNTRY === 'pl' ? 'milkbar' : 'post') + .06, 8.5] /* (04/12) à Wrocław, la poste est devenue le bar mleczny */,
+  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf(COUNTRY === 'pl' ? 'milkbar' : COUNTRY === 'mx' ? 'cafe' : 'post') + .06, 8.5] /* (04/12) à Wrocław, la poste est devenue le bar mleczny */,
   fiona: [{ skin: SK[0], hair: '#e0b25a', style: 'short', lashes: true, shirt: '#b8322f', outfit: 'dress', pants: '#2a3a2a', shoes: '#3a2a22' }, angOf('bookshop') + .06, 8.5],
   /* (07/12) Wrocław, jour 3 : Babcia, devant sa maison au bout de la rue (en code en attendant le modèle Meshy de la grand-mère au manteau vert) */
   ...(COUNTRY === 'pl' ? { babcia: [{ skin: SK[0], hair: '#e8e4dc', style: 'bun', lashes: true, eyes: '#4a6a8a', shirt: '#3f7a5a', outfit: 'cardigan', scarf: '#c8322f', pants: '#5a4a3a', shoes: '#3a2a22' }, angOf('house') + .05, 8.4] } : {})

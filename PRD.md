@@ -219,3 +219,9 @@
 ## (7/12) Jour 1 polonais : gestes + polonais à dire
 - Chaque réponse-geste (👍, 👋, 🧳…) affiche aussi une phrase polonaise très courte (« Okej! », « Tak, moja walizka. », « Jeszcze raz. »), avec son haut-parleur ; elle se dit au micro (`o.say`, reconnue par `bestOpt`). Toucher le geste sans parler reste possible.
 - Wrocław : Maya, Rosa et Mr Okafor ont la peau éclaircie dans le jeu (`PL_LIGHT`, `skinTo`), sans nouveau modèle.
+
+## Ajouts du 7/12 au soir
+
+- **Wrocław, jour 3 « Babcia »** : en jeu, en texte (voix à enregistrer). On écoute les directions (prosto, w lewo, w prawo, stop), on achète des fleurs, on reconnaît la porte n° 7 à l'oreille, la voisine, les retrouvailles, le thé. Babcia devient la source du polonais des jours suivants (jour 4 : les pierogi).
+- **Essai « espagnol à Coyoacán »** : caché derrière `?mexico`. Jour 1 « La fonda » seulement. Ce n'est pas encore une langue proposée aux joueurs.
+- **Édimbourg, chapitre 3** : la preuve de Crane est simplifiée (une date et une signature, pas de vocabulaire juridique).
