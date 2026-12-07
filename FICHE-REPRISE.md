@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 0 h 15 : Mexique, jour 2 « Dos tacos, una agua » codé en texte
+
+- `jour-es.js` : étapes `d2_*`, fin `done2`, enchaîne après le jour 1. Lupita (chaise, pied bandé) dirige : marché avec Maya (trois tomates rouges, au MERCADO = l'ancienne mairie), service à la fonda (deux tacos, une grande eau, salsa verte), le soir la photo de la grand-mère (fil rouge ouvert). Test : `outils/tests/jour2_es.py`.
+- Fil rouge prévu : tenir la fonda jusqu'à ce que Lupita remarche, découvrir l'histoire de la grand-mère, final à l'autel du Día de Muertos. Jour 3 à écrire.
+- Le connecteur ElevenLabs de la session ne fait pas de musique (voix et bruitages seulement).
+
 ## 7/12, 23 h 30 : Mexique, ambiance refaite (demande : « complètement différente ») et vérification
 
 - Dans `town.js`, pays `mx` : sol de terre claire (plus de pelouse), soubassements peints sur les façades, corniches de couleur, jacarandas violets et pétales violets, papel picado (fanions rectangulaires dentelés), lumière très saturée, cactus et agaves en pot entre les maisons, ni neige ni chalet de Noël.
