@@ -208,7 +208,7 @@
 ## 11. Questions ouvertes
 
 - Wrocław, jour 3 : qui est Babcia, et que trouve-t-on à ul. Kuźnicza 7 ? À écrire, puis à faire valider avant les voix.
-- Édimbourg, chapitre 3 « Le faux de Crane » : à fabriquer.
+- Édimbourg, chapitre 3 « La fête d'Arthur » (version choisie le 7/12, script dans `SCRIPTS-A-VALIDER.md`) : répliques à valider, puis à fabriquer.
 - Les voix de l'histoire d'Arthur, et la régénération de toutes les voix en offre payante avant la vente.
 - Le polonais n'a pas été relu par un natif.
 - Incohérences connues :

@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 22 h : suite des histoires, scripts écrits, **à valider** (`SCRIPTS-A-VALIDER.md`)
+
+- Édimbourg ch. 3 : l'utilisateur a choisi la version A, « La fête d'Arthur » (trouver un soir où tout le monde est libre sur un calendrier, inviter, la fête où les souvenirs démontent le faux de Crane). Remplace le brouillon « Le faux de Crane » du 29/11.
+- Wrocław jour 3 « Babcia » : proposition (chemin en TPR, fleurs, porte n° 7, retrouvailles ; Babcia devient la source du polonais des jours suivants). Le modèle Meshy de Mrs MacLeod servirait pour Babcia.
+- Nouvelle langue : espagnol à Coyoacán (jours 1 et 2 en brouillon), recommandé plutôt que le suédois.
+- **Rien n'est codé ni enregistré.** Prochaine étape après validation des répliques : coder le chapitre 3 d'Édimbourg (Crane et Duke en code), test `chapitre3.py`, puis les voix en une prise.
+
 ## 7/12, 17 h 30 : vérification complète (`town.js?v=126`, `jour1-pl.js?v=6`)
 
 - Tests passés avec les nouveaux modèles : `chapitre1`, `jour1_pl`, `jour2_pl`, `interface`.
