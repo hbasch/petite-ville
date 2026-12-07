@@ -164,6 +164,7 @@
   - `?debug` : compteurs, erreurs à l'écran, `window.PVDBG` ;
   - `?test` : `window.PVT` pour les tests ;
   - `?bench` : test de fluidité ;
+  - `?fps60` : pas de repos à 30 im/s ; `?nobloom` : sans bloom (PC) ;
   - `?pays=gb|pl|fr` ; `?noel` ; `?enligne` ; `?cam=fp` ; `?palette=a|b|c|d` ; `?glb=0` (sans modèles Meshy).
 - **Tests sans écran** (Playwright et Chrome swiftshader), à faire passer avant de pousser :
   - `outils/tests/chapitre1.py`, `chapitre2.py`, `interface.py`, `a_cote.py`, `jour1_pl.py`, `jour2_pl.py`, `reprise_pl.py` ;
@@ -180,6 +181,7 @@
   - journal des saccades, qui note aussi ce qui s'est passé pendant l'image lente (modèle chargé, ombres refaites, résolution) : `window.PVEV`, joint au rapport de bug ;
   - **ombres (6/12)** : la carte reste à 1024 sur téléphone (le passage à 512 rendait les ombres floues et faisait un à-coup). Sur téléphone, elle n'est refaite que quand le soleil bouge d'au moins 0,5° ou qu'un objet apparaît, car les personnages y ont une ombre peinte. Sur ordinateur, elle est refaite une image sur deux (une sur six en qualité allégée) ;
   - **préchauffage (6/12)** : shaders et textures de toute la ville préparés au départ et après l'arrivée des modèles (`prewarm()`), pour qu'arriver dans une nouvelle zone ne fasse pas d'à-coup ; la boulangerie se dessine à la même résolution que la place ;
+  - **chauffe sur PC (7/12)** : mesuré sans écran, la passe d'ombres coûte plus que l'image (environ +120 appels de dessin et +284 000 triangles, contre 78 appels et 241 000 triangles pour l'image). Elle n'est plus refaite 1 image sur 2 en permanence : vite (1 sur 2) seulement quand le joueur, un habitant (hors passants), un chat, le train ou un geste bouge, sinon environ 5 fois par seconde. Passants, pigeons et nuages ne projettent plus d'ombre dans la carte (ils gardent leur ombre peinte). Le canvas n'a plus son propre anticrénelage quand la chaîne d'effets (multi-échantillons) est active. **Repos** : immobile depuis 1,2 s (ni touche, ni joystick, ni trajet, ni scène), le jeu rend une image sur deux en plus (30 im/s sur écran 60 Hz) ; ces images lentes ne comptent pas dans la qualité adaptative. `?fps60` coupe ce repos, `?nobloom` coupe le bloom (pour comparer la chauffe).
   - **qualité retenue (6/12)** : le palier atteint (résolution, passants, ombres) est gardé pour la partie suivante (`pv_q_m` ou `pv_q_d` dans le stockage local), ce qui évite les à-coups de baisse en cours de jeu ; il est oublié après 30 s à plus de 55 images par seconde.
 - **Essai raté, à ne pas refaire** : la « version légère » du 5/12 coupait l'aspect à l'aveugle ; elle était plus moche et pas plus rapide.
 - **Méthode** :

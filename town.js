@@ -70,7 +70,9 @@ function glbDoor(g, dg, o) {
   }, undefined, () => { scene.traverse(n => { if (n.userData && n.userData.doorSpot) n.traverse(m => { m.visible = true; }); }); /* modèle absent : on remet la porte en code */ });
 }
  /* qualité réduite activée par la boucle si le téléphone rame */
-const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: 'high-performance', stencil: false });
+/* (07/12) sur PC, la chaîne d'effets rend déjà en multi-échantillons : le canvas n'a pas besoin du sien (mémoire et résolution en moins à chaque image) */
+const MS_FX = !mobile && !!window.WebGL2RenderingContext && !!THREE.EffectComposer && !!THREE.WebGLMultisampleRenderTarget;
+const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: false });
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
@@ -1137,7 +1139,7 @@ for (let i = 0; i < (COUNTRY === 'pl' ? 11 : 6); i++) {
   const head = new THREE.Group(); head.position.set(0, .25, .13); p.add(head);
   mk(sph(.075, 12), C('#6f7890'), 0, 0, 0, head); mk(new THREE.ConeGeometry(.025, .07, 6), C('#e8a03a'), 0, -.01, .08, head).rotation.x = Math.PI / 2;
   [-1, 1].forEach(sg => mk(sph(.015, 6), C('#1a1a22'), sg * .04, .02, .055, head));
-  p.userData.dyn = true; pigeons.push({ p, head, ph: rnd(0, 10) });
+  p.userData.dyn = true; p.userData.noCastTree = true; pigeons.push({ p, head, ph: rnd(0, 10) });
 }
 
 tmark('décor de la place');
@@ -1148,7 +1150,7 @@ const questT = tex(128, 128, (g) => { g.fillStyle = '#ffb547'; g.beginPath(); g.
 const heartT = tex(128, 128, (g) => { g.fillStyle = '#ff6f91'; g.strokeStyle = '#fff8ee'; g.lineWidth = 7; g.beginPath(); g.moveTo(64, 108); g.bezierCurveTo(10, 70, 18, 18, 64, 40); g.bezierCurveTo(110, 18, 118, 70, 64, 108); g.closePath(); g.fill(); g.stroke(); });
 const people = [];
 function person(id, lk, mode, x, z, rot, extra) {
-  const c = makeChar(lk), grp = item(id === 'passerby' ? 'npc:passerby' : 'npc:' + id);
+  const c = makeChar(lk), grp = item(id === 'passerby' ? 'npc:passerby' : 'npc:' + id); if (id === 'passerby') grp.userData.noCastTree = true;
   grp.add(c.g); grp.position.set(x, 0, z); grp.rotation.y = rot;
   let bub = null;
   /* (29/11) la bulle se pose au-dessus du chapeau ou du chignon (à 1,78 m fixe, elle rentrait dans la casquette de Leo) et passe devant la tête */
@@ -1655,7 +1657,7 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
     qLoad(cfg.url, gl => {
       const m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
-      m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile; c.receiveShadow = true;
+      m.traverse(c => { if (!c.isMesh) return; c.castShadow = !mobile && o.id !== 'passerby'; c.receiveShadow = true;
         const mt = c.material;
         /* la texture Meshy est déjà sculptée : peu de relief en plus (sinon des taches sombres de près), liseré moins rouge,
            et la lumière d'appoint des personnages (visible le soir, dos aux vitrines) */
@@ -1901,7 +1903,7 @@ for (let i = 0; i < 6; i++) {
   const c = item('cloud'); const r = rnd(52, 72), a = rnd(0, TAU), y = rnd(8, 22); c.position.set(Math.sin(a) * r, y, Math.cos(a) * r); c.scale.setScalar(rnd(1.3, 1.9));
   const cm = C('#ffffff', { roughness: 1 });
   for (let j = 0; j < 5; j++) mk(lump(sph(rnd(1.2, 2.2), 16), .08, 1), cm, rnd(-2.5, 2.5), rnd(-.4, .6), rnd(-1, 1), c);
-  c.userData.dyn = true; clouds.push({ c, r, a, y, sp: rnd(.004, .009) });
+  c.userData.dyn = true; c.userData.noCastTree = true; clouds.push({ c, r, a, y, sp: rnd(.004, .009) });
 }
 (DA_AC ? [] : [[38, 2, -20], [-34, -3, -26], [-30, 5, 24]]).forEach(([x, y, z], i) => { /* version village : le sol va jusqu'au bord, elles flottaient juste au-dessus de l'herbe */
   const isl = new THREE.Group(); isl.position.set(x, y, z); scene.add(isl);
@@ -2143,7 +2145,7 @@ let bakeRoot = null;
 tmark('regroupement');
 /* ombres : sur téléphone, la carte d'ombre n'est recalculée que quand le soleil bouge (toutes les 5 s),
    et les personnages, oiseaux et feuilles n'en projettent pas (ils ont une ombre douce peinte au sol) */
-const castOK = o => { if (o.userData.noCast) return false; if (mobile) for (let q = o; q; q = q.parent) if (q.userData.dyn) return false; return true; };
+const castOK = o => { if (o.userData.noCast) return false; for (let q = o; q; q = q.parent) { if (q.userData.noCastTree) return false; if (mobile && q.userData.dyn) return false; } return true; }; /* (07/12) noCastTree : passants, pigeons, nuages ne projettent plus d'ombre dans la carte (ils gardent leur ombre peinte) */
 scene.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && o !== sky && o.material && !Array.isArray(o.material) && !o.material.transparent) { o.castShadow = castOK(o); o.receiveShadow = true; } });
 /* les tout petits détails (yeux, boutons, dents…) ne projettent pas d'ombre */
 scene.updateMatrixWorld(true);
@@ -2152,7 +2154,18 @@ grass.receiveShadow = true;
 if (mobile) { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
 /* (03/12) ordinateur : la carte d'ombres n'est refaite qu'une image sur deux (les ombres suivent les personnages sans qu'on voie la différence, gain GPU) */
 else { R.shadowMap.autoUpdate = false; R.shadowMap.needsUpdate = true; }
-let shF = 0, shSunDir = null;
+let shF = 0, shSunDir = null, shMoveF = 0, shSig = 0, shWhy = '', shParts = {};
+/* (07/12) signature de position de ce qui projette une ombre ; elle change dès que le joueur, un habitant (hors passants), un chat ou le train bouge */
+function dynShadowMoved(t) {
+  let sg = 0, busy = '', parts = {};
+  if (talking) busy = 'dialogue'; else if (locked) busy = 'scène';
+  if (me) { const q = me.g.position; parts.me = q.x * 1.3 + q.z * 1.7 + me.g.rotation.y; }
+  for (let i = 0; i < people.length; i++) { const o = people[i]; if (o.id === 'passerby' || !o.grp.visible) continue; const q = o.grp.position; parts['p:' + o.id] = q.x * 1.1 + q.z * 1.9 + o.grp.rotation.y; if (!busy && (o.go || o.appr || o.wave > 0 || o.happy > 0)) busy = 'geste:' + o.id; }
+  for (let i = 0; i < cats.length; i++) { const q = cats[i].g.position; parts['c' + i] = q.x * 1.2 + q.z * 1.6 + cats[i].g.rotation.y; }
+  if (typeof trainG !== 'undefined' && trainG && trainG.visible) { const q = trainG.position; parts.train = q.x * 1.4 + q.z * 1.5; }
+  let why = busy; for (const k in parts) { sg += parts[k]; const d = Math.abs(parts[k] - (shParts[k] || 0)); if (d > .002 && !why) why = k; shParts[k] = parts[k]; }
+  shWhy = why; shSig = sg; return !!why;
+}
 
 tmark('ombres');
 /* ---------- lumière qui suit l'heure ---------- */
@@ -2474,7 +2487,7 @@ function snapshot() {
 let fp = null, fpFailed = LITE || !/[?&]fx\b/.test(location.search), fxaa = null, perfT = 0, perfN = 0, pr = R.getPixelRatio(), slowN = 0;
 /* (04/12) plafond d'images/s : sans lui la boucle tourne à la fréquence de l'écran (144 Hz, 240 Hz...) pour rien, ce qui fait chauffer et tourner au ralenti le GPU une fois qu'il throttle */
 const FRAME_MIN = 1000 / 60;
-let lastFrT = 0;
+let lastFrT = 0, idleSlow = false, idleT = 0; const NOIDLE = /[?&]fps60\b/.test(location.search);
 /* (04/12) saccades : sur un écran à 144 ou 165 Hz, sauter des images « au chronomètre » donne des écarts inégaux (14 ms, 21 ms…) qui
    se voient comme des à-coups. On mesure la fréquence de l'écran puis on dessine une image sur vsK, toujours la même cadence
    (144 Hz → 72 im/s, 165 Hz → 55, 240 Hz → 60, 60 Hz → 60). */
@@ -2525,7 +2538,7 @@ function makeFP() {
   const rt = ms ? new THREE.WebGLMultisampleRenderTarget(size.x, size.y, { format: THREE.RGBAFormat }) : undefined;
   const c = new THREE.EffectComposer(R, rt);
   c.addPass(new THREE.RenderPass(scene, cam));
-  if (!mobile && THREE.UnrealBloomPass) c.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .3, .55, .84));
+  if (!mobile && THREE.UnrealBloomPass && !/[?&]nobloom\b/.test(location.search)) c.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .3, .55, .84)); /* (07/12) ?nobloom pour comparer la chauffe */
   /* étalonnage et conversion sRGB dans une seule passe plein écran */
   const gp = new THREE.ShaderPass(GRADE); GRADE.uniforms = gp.uniforms; c.addPass(gp);
   if (!ms && THREE.FXAAShader) { fxaa = new THREE.ShaderPass(THREE.FXAAShader); fxaa.uniforms.resolution.value.set(1 / size.x, 1 / size.y); c.addPass(fxaa); }
@@ -2981,8 +2994,9 @@ function loop() {
        (le chargement du début, plus lent, ne fausse pas la mesure longtemps) */
     if (vsT0 && n0 - vsT0 < 250) vsGaps.push(n0 - vsT0); vsT0 = n0;
     if (vsGaps.length >= 90) { const g = vsGaps.sort((a, b) => a - b)[18]; vsGaps.length = 0; vsK = Math.max(1, Math.round((1000 / g) / 62)); window.PVHZ = Math.round(1000 / g); }
-    if (!vsK) { if (n0 - lastFrT < FRAME_MIN - 1) return; }
-    else if (++vsN % vsK) return;
+    const ik = idleSlow ? 2 : 1; /* (07/12) immobile depuis 1,2 s : une image sur deux en plus (30 im/s sur un écran 60 Hz) */
+    if (!vsK) { if (n0 - lastFrT < FRAME_MIN * ik - 1) return; }
+    else if (++vsN % (vsK * ik)) return;
     lastFrT = n0; spikeCheck(n0); }
   const w0 = performance.now();
   const f0 = frameN < 5 ? performance.now() : 0;
@@ -3001,7 +3015,10 @@ function loop() {
   /* (06/12) ombres : sur téléphone, personnages et objets mobiles n'en projettent pas, la carte n'est refaite que quand le soleil bouge
      (applyHour) ; avant, au palier « allégé », elle était refaite une image sur trois pour rien. Sur ordinateur, une image sur deux
      (une sur quinze faisait sauter l'ombre des personnages qui marchent), une sur six au palier allégé. */
-  if (!mobile && (++shF % (lowShadow ? 6 : 2) === 0)) R.shadowMap.needsUpdate = true;
+  if (!mobile) { /* (07/12) avant : toujours 1 image sur 2, même immobile. Maintenant : vite seulement si un objet qui projette bouge (joueur, habitants, chats, train, gestes), sinon environ 5 fois par seconde */
+    ++shF; const mv = dynShadowMoved(t); if (mv) shMoveF = shF;
+    const every = (shF - shMoveF < 30) ? (lowShadow ? 6 : 2) : 12;
+    if (shF % every === 0) R.shadowMap.needsUpdate = true; }
   updateFx(dt, t);
   badges.forEach((b, i) => { b.spr.position.y = b.y + (b.quest ? Math.abs(Math.sin(t * 3.2)) * .16 : Math.sin(t * 1.8 + i * 1.3) * .06); const k = b.quest ? 1.15 : 1; b.spr.scale.set(.95 * k, 1.19 * k, 1); });
   if (t - lastBadgeCheck > .7) { lastBadgeCheck = t; badges.forEach(b => { if (H.label(b.id) !== b.lab || b.quest !== b.qd) drawBadge(b); }); }
@@ -3045,7 +3062,10 @@ function loop() {
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
   if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
-  if (!bench) { perfT += dt; perfN++; }
+  /* (07/12) repos : rien ne bouge (ni touche, ni joystick, ni trajet, ni scène) depuis 1,2 s, sur PC seulement ; les mesures de fluidité ignorent ces images lentes */
+  { const still = !mobile && !NOIDLE && !bench && !photo && !locked && !target && !pendingTalk && !joy && wish.lengthSq() === 0 && Math.hypot(vel.x, vel.z) < .05 && !people.some(o => o.go || o.appr) && !(typeof booth !== 'undefined' && booth) && !(typeof trainG !== 'undefined' && trainG && trainG.visible);
+    idleT = still ? idleT + dt : 0; idleSlow = idleT > 1.2; }
+  if (!bench && !idleSlow) { perfT += dt; perfN++; }
   /* qualité adaptative : on baisse la résolution si l'image rame ; en dernier recours (téléphone faible),
      on rend directement, sans étalonnage ni anticrénelage */
   if (perfT > 2 && fp && pr <= 1) { if (perfT / perfN > 1 / 34) { if (++slowN > 1 && !/[?&]debug\b/.test(location.search)) { fp = null; fpFailed = true; } } else slowN = 0; }
@@ -3166,7 +3186,7 @@ loop();
 
 /* sortir de la boulangerie : devant sa porte, face à la place */
 /* outil de test : ?debug dans l'adresse donne window.PVDBG pour placer la caméra (captures de vérification) */
-if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], cols: () => colliders.filter(c => !(c.o && !c.o.grp.visible)).map(c => [+c.x.toFixed(2), +c.z.toFixed(2), +c.r.toFixed(2), c.npc ? 1 : 0]), net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
+if (/[?&]debug\b/.test(location.search)) window.PVDBG = { R, scene, cam, snapshot, shadowWhy: () => shWhy, idle: () => ({ idleSlow, idleT }), train: v => { trainForce = v; }, s2w: (u, v) => S2W(u, v), UMAX, rewear: () => rewear(), me: () => me, meGlb: () => !!(meGlb && meGlb.rg), meInst: () => meGlb, trainG: () => trainG, cat: i => cats[i], cols: () => colliders.filter(c => !(c.o && !c.o.grp.visible)).map(c => [+c.x.toFixed(2), +c.z.toFixed(2), +c.r.toFixed(2), c.npc ? 1 : 0]), net: () => netApi, doorGlb: () => { const a = []; scene.traverse(n => { if (n.userData && n.userData.isDoor) { const b = new THREE.Box3().setFromObject(n); a.push([b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), n.visible, n.scale.toArray()]); } }); return [!!doorTpl, a]; }, gest: (k, d) => meGlb && meGlb.gesture(k, d), G, coins: () => coins.map(c => [c.i, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), ppl: () => people.map(p => [p.id, p.home && p.home.map(v => +v.toFixed(2)), p.grp.position.toArray().map(v => +v.toFixed(2)), +p.grp.rotation.y.toFixed(2), p.grp.visible]), bpos: id => bld[id] && bld[id].g.position.toArray().map(v => +v.toFixed(2)), grabCoin: k => { const c = coins[k]; if (c) { pos.x = c.g.position.x; pos.z = c.g.position.z; } }, cats: () => cats.map(c => [c.id, +c.g.position.x.toFixed(2), +c.g.position.z.toFixed(2)]), catAct: (i, k) => catAct(cats[i], k), catMenu: i => catMenuOpen(cats[i]), times: () => TIMES, photo: on => setPhoto(on), setHour: h => { hourOverride = h; applyHour(h); }, camYaw: a => { camYaw = a; }, colliders, W2S, door: () => doorW, go(x, z, yw, pt, y) { pos.set(x, y || 1.45, z); yaw = tYaw = yw; pitch = tPitch = pt || 0; target = null; vel.set(0, 0, 0); }, people, bld, badges, tag: () => ({ on: tagFor && tagFor.userData.id, x: +pos.x.toFixed(2), z: +pos.z.toFixed(2), n: hits.length, t: tagT, near: hits.filter(o => o.userData.box).map(o => [o.userData.id, +o.userData.box.distanceToPoint(new THREE.Vector3(pos.x, (o.userData.box.min.y + o.userData.box.max.y) / 2, pos.z)).toFixed(2)]).sort((a, b) => a[1] - b[1]).slice(0, 4), talking: !!talking }) };
 /* (04/12) le début de l'histoire : on descend du train à la halte (le train est à quai, il repart 5 s plus tard), tourné vers la place,
    au lieu d'apparaître au bout de la rue devant une boutique */
 function placeAtStation() {

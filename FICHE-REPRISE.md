@@ -1,10 +1,18 @@
-# Chatterville : fiche de reprise (à jour au 6 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 7 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 7/12, matin : « mon PC chauffe dès que je lance la v1 » (RTX 5080 portable) — `town.js?v=114`, **à valider sur le PC**
+
+- **Diagnostic (sans écran, donc en travail demandé, pas en degrés)** : la carte d'ombres était refaite 1 image sur 2 en permanence sur PC, même immobile ; cette passe coûte plus que l'image elle-même (+121 appels et +284 000 triangles, contre 78 appels et 241 000 triangles). S'y ajoutaient le canvas avec son propre anticrénelage alors que la chaîne d'effets rend déjà en multi-échantillons, et 60 im/s constantes sans repos. Faux soupçon écarté : les nuages ne coûtaient rien (hors du cadre de la carte d'ombres).
+- **Fait** : ombres refaites vite seulement si quelque chose qui projette bouge, sinon environ 5 fois par seconde (mesuré : 0,17 refonte par image à l'arrêt contre 0,5 avant, en test sans écran lent) ; passants, pigeons et nuages hors de la carte d'ombres (ombre peinte conservée) ; canvas sans anticrénelage propre sur PC ; **repos à 30 im/s** après 1,2 s d'immobilité (PC seulement ; ignoré par la qualité adaptative, le journal des saccades et `?bench`).
+- **Pour comparer la chauffe** : `?fps60` (sans repos), `?nobloom` (sans bloom). Le bloom n'a pas été touché : le réduire élargit le halo, donc ça change l'aspect.
+- **Non fait, pistes** : en marche, la passe d'ombres reste à 30 fois par seconde (décor 169 000 triangles, arbres 56 000 à ~4 300 chacun, personnages 113 000) ; alléger les arbres (moins de segments) ou le décor dans la carte d'ombres ; mesurer le vrai temps GPU avec une requête de minuterie (`EXT_disjoint_timer_query_webgl2`) sur le PC de l'utilisateur ; résolution 1,25 sur PC (1,0 ferait ~35 % de pixels en moins mais plus doux sur écran très net).
+- Tests passés : `chapitre1.py`, `interface.py`, `jour1_pl.py`. Outil ajouté : `window.PVDBG.shadowWhy()` (ce qui déclenche la refonte rapide) et `PVDBG.idle()`.
 
 ## 6/12, 18 h : « ça lague quand on passe d'une zone à l'autre », essai de place ronde
 
