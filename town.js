@@ -1070,6 +1070,7 @@ if (COUNTRY === 'gb') {
     [[-1, .7], [1, .7], [-1, -.7], [1, -.7]].forEach(([sx, sz]) => { const w = mk(G_('wheel', () => cyl(.2, .2, .14, 14)), C('#1a1a22'), sx * .58, .2, sz, car); w.rotation.z = Math.PI / 2; mk(G_('hub', () => cyl(.08, .08, .16, 10)), chrome, sx * .6, .2, sz, car).rotation.z = Math.PI / 2; });
     [-1, 1].forEach(sz => mk(G_('bump', () => rbox(1.2, .07, .06, .03, 1)), chrome, 0, .32, sz * 1.08, car)); [-1, 1].forEach(sx => mk(G_('head', () => sph(.07, 8)), C('#fff8e0', { emissive: '#fff4c8', emissiveIntensity: .2 }), sx * .4, .58, 1.08, car));
     colliders.push({ x, z, r: 1.0 }); sblob(x, z, 1.3, .8, ca + Math.PI / 2);
+    glbProp(car, 'assets/maluch.glb?v=1'); /* (07/12) modèle Meshy (image Gemini dans outils/meshy/images) */
   }
   /* (04/12) le krasnal du bord de fontaine monte sur la margelle du bassin octogonal (plus haute que la théière) ; celui du bout de la rue (a0 + span + .09) partait à 26 m, hors de la zone de jeu : ramené à u ≈ 18,5 m */
   collectibles.push(['dwarf', ...polar(G + .3, RYNEK ? 2.05 : 1.86), RYNEK ? 1.0 : .72, G + .3], ['dwarf', ...polar(3.31 + .04, 9.1), 0, 3.31 + Math.PI], ['dwarf', ...polar(G + Math.PI + .2, 9.2), 0, G], ['dwarf', ...polar(a0 + span - .58, 8.8), 0, a0 + span - .67 + Math.PI]);
@@ -1402,6 +1403,7 @@ const GLB_CHARS = { rosa: { mitt: { auto: 1, r: .028 }, url: 'assets/rosa.glb?v=
   mouthY: .7115, mouthW: .031, mouthD: .009, lipR: .0055, lip: '#8a4040' },
   /* (29/11) Tom, le boulanger (Meshy, « Clay Chef Mascot ») : toque haute, moustache, bouche peinte sous la moustache ;
      mesures relevées sur un rendu de face et de profil (outils : /tmp/glbv) */
+  brodie: { mitt: { auto: 1, r: .028 }, url: 'assets/brodie.glb?v=1', h: 1.55, arms: { x: .14, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .26, mouth: false, noseY: .75, chinY: .64, mouthY: .70 }, /* (07/12) Meshy */
   sam: { mitt: { auto: 1, r: .03 }, url: 'assets/sam.glb?v=1', h: 1.6, arms: { x: .16, y: .54, ay: .47, s: .6, f: .04 }, legs: true, waist: .32, mouth: false, noseY: .76, chinY: .65, mouthY: .715 }, /* (07/12) Meshy, image Gemini dans outils/meshy/images */
   tom: { mitt: { auto: 1, r: .03 }, url: 'assets/tom.glb?v=1', h: 1.62, arms: { x: .16, y: .53, ay: .47, s: .6, f: .04 }, legs: true, waist: .41, mouth: false, noseY: .755, chinY: .645, mouthY: .705 },
   /* (30/11) le joueur (Meshy, « Clay Hoodie Boy ») : sweat moutarde, jean, baskets blanches ; bouche peinte */

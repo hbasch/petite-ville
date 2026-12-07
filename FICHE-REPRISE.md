@@ -6,6 +6,11 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 7/12, 13 h 30 : Mrs Brodie et la Maluch en Meshy (`town.js?v=123`)
+
+- Même chaîne que Sam (images dans `outils/meshy/images`). Brodie : `GLB_CHARS.brodie` ; voiture : `glbProp(car, 'assets/maluch.glb')` (remplace la voiture en code, rotation auto). 105 crédits dépensés au total pour Sam, Brodie, voiture. Restent en code : Pemberton, PC Jones, le voleur, les clients du chapitre 2 ; Fiona est un clone de Maya.
+- Astuce Gemini : rester dans la même conversation que l'image précédente (le style suit) ; une nouvelle conversation a planté une fois.
+
 ## 7/12, 13 h 15 : Sam en modèle Meshy (`assets/sam.glb`, `town.js?v=122`)
 
 - Chaîne faite par Claude dans Chrome : Gemini (une image de face, référence Rosa) → Meshy 7.5 image vers 3D (texture, pose A, privé, **sans découpe** : le jeu fait son propre squelette sur un seul maillage, comme Tom et Rosa) → téléchargement → `node outils/meshy/outils/reduce-perso.mjs entrée.glb assets/x.glb 4000 1024` (791 000 → 4 000 triangles, gratuit, pas de low-poly Meshy payant). Réglages dans `GLB_CHARS.sam`.
