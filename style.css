@@ -781,3 +781,4 @@ body.carnet-it #dlg .bub,body.carnet-it #carnet{font-family:Georgia,"Times New R
 .itCh{display:flex;flex-direction:column;gap:6px}
 .itCh .opt{text-align:left;padding:10px 14px;border-radius:12px;border:2px solid #d8c4a0;background:#fffaf0;color:#3a2a1e;font:600 15px var(--body);cursor:pointer}
 .itCh .opt.ok{background:#cfe8c4;border-color:#5a9a4a}.itCh .opt.ko{background:#f4cfc4;border-color:#c8604a;opacity:.7}
+body.carnet-it.aqua #ct{filter:none}body.carnet-it.aqua::after{opacity:.3}

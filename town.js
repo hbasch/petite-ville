@@ -240,7 +240,7 @@ const slabT = RYNEK ? tex(256, 256, (g, w, h) => {
     [-w, 0, w].forEach(dx => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6, 6) : g.rect(x0 + dx + 3, y0 + 3, x1 - x0 - 6, y1 - y0 - 6); g.fill(); }); }));
   for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(' + (Math.random() < .5 ? '255,250,240' : '60,50,40') + ',' + (.04 + Math.random() * .06) + ')'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
 }, [36, 36]) : null;
-const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: COUNTRY === 'mx' ? '#e3a04e' : '#45a028', roughness: 1, vertexColors: true })) : C(COUNTRY === 'mx' ? '#e3a04e' : '#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
+const grassTop = RYNEK ? (() => { const m = C('#ffffff', { unique: true, roughness: .88, bumpScale: .006, vertexColors: true }); m.map = slabT; return m; })() : DA_AC ? (HERBE2 ? PVClay.grass(new THREE.MeshStandardMaterial({ color: COUNTRY === 'mx' ? '#e3a04e' : COUNTRY === 'it' ? '#a3a35e' : '#45a028', roughness: 1, vertexColors: true })) : C(COUNTRY === 'mx' ? '#e3a04e' : COUNTRY === 'it' ? '#a3a35e' : '#45a028', { roughness: 1, bumpScale: 0, vertexColors: true })) : C(shade(PAL.leaf, .12)); grassTop.metalness = 0; grassTop.envMapIntensity = .25;
 /* le dessus de l'herbe est maillé en anneaux serrés (et non un seul éventail centre-bord) : l'horizon arrondi plie les sommets,
    un grand triangle restait plat et passait sous les maisons (on voyait le ciel entre le sol et les boutiques) */
 mk(new THREE.CylinderGeometry(44, 44, .7, 96, 1, true), C(EARTH), 0, -.35, 0);
@@ -2643,6 +2643,72 @@ function makeFP() {
   if (!ms && THREE.FXAAShader) { fxaa = new THREE.ShaderPass(THREE.FXAAShader); fxaa.uniforms.resolution.value.set(1 / size.x, 1 / size.y); c.addPass(fxaa); }
   return c;
 }
+/* ---------- (08/12) Florence : rendu « carnet d'aquarelle » (?italia ; ?noaqua pour comparer) ----------
+   La scène est dessinée dans une image hors écran (couleurs + profondeur), puis une seule passe plein écran la repeint :
+   bords tremblés comme à main levée, lavis adoucis, pigment qui s'accumule au bord des taches de couleur, grain du papier
+   (plus marqué dans les sombres), papier qui transparaît dans les clairs, trait d'encre sépia tiré de la profondeur
+   (interrompu par endroits, effacé au loin), et la peinture qui s'arrête de façon irrégulière vers les bords de l'écran.
+   Une passe et neuf lectures de texture : pas de flou en plusieurs passes, pour rester supportable sur téléphone. */
+const AQUA = COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search);
+let aq = null;
+const AQ_FS = `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 px; uniform float near; uniform float far; uniform vec3 paper; varying vec2 vUv;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ return .5 * n(p) + .25 * n(p * 2.03) + .125 * n(p * 4.01) + .125; }
+float ld(vec2 uv){ float d = texture2D(tD, uv).x; return near * far / (far - d * (far - near)); }
+float lu(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+void main(){
+  vec2 sp = vUv / px; float u = px.y * 760.;
+  /* trait tremblé : on déforme un peu l'image, à basse fréquence */
+  vec2 uv = vUv + (vec2(n(sp * .02 * u), n(sp * .02 * u + 17.)) - .5) * px * 5.;
+  vec3 c = texture2D(tC, uv).rgb;
+  /* lavis : moyenne sur deux couronnes (2,5 px et 6 px) */
+  vec2 o = px * 2.5, o2 = px * 6.;
+  vec3 a1 = texture2D(tC, uv + vec2(o.x, 0.)).rgb + texture2D(tC, uv - vec2(o.x, 0.)).rgb + texture2D(tC, uv + vec2(0., o.y)).rgb + texture2D(tC, uv - vec2(0., o.y)).rgb;
+  vec3 a2 = texture2D(tC, uv + o2).rgb + texture2D(tC, uv - o2).rgb + texture2D(tC, uv + vec2(o2.x, -o2.y)).rgb + texture2D(tC, uv + vec2(-o2.x, o2.y)).rgb;
+  vec3 a = (a1 + a2) * .125;
+  vec3 col = mix(c, a, .6);
+  /* valeurs ramenées à quelques aplats (la lumière « plastique » disparaît) */
+  float l = lu(col), q = floor(l * 4. + .5) / 4.; col *= mix(1., (q + .06) / (l + .06), .5);
+  /* bord mouillé : le pigment s'accumule là où la couleur change */
+  float ce = length(c - a1 * .25) + length(c - a2 * .25) * .5;
+  col = mix(col, col * col * 1.2, smoothstep(.04, .22, ce) * .75);
+  /* transparence de l'aquarelle : tout est éclairci vers le papier, puis teinté par lui */
+  col = mix(vec3(lu(col)), col, 1.25); col = mix(paper, col, .88) * mix(vec3(1.), paper * 1.05, .3);
+  l = lu(col);
+  /* grain du papier (fin) et auréoles de séchage (larges) */
+  float g = fbm(sp * .5 * u), g2 = fbm(sp * .035 * u + 3.), g3 = fbm(sp * .012 * u + 7.);
+  col *= 1. - (g - .5) * .26 * (1.1 - l) - (g2 - .5) * .2 - (g3 - .5) * .12;
+  col = mix(col, paper, smoothstep(.8, .97, l) * .55);
+  /* trait d'encre : ruptures de profondeur (silhouettes) et forts contrastes (détails), plus épais près de nous */
+  vec2 k = px * 1.5;
+  float d0 = ld(uv), d1 = ld(uv + vec2(k.x, 0.)), d2 = ld(uv - vec2(k.x, 0.)), d3 = ld(uv + vec2(0., k.y)), d4 = ld(uv - vec2(0., k.y));
+  float de = (abs(d1 - d0) + abs(d2 - d0) + abs(d3 - d0) + abs(d4 - d0)) / d0;
+  float le = abs(lu(texture2D(tC, uv + vec2(k.x, 0.)).rgb) - lu(texture2D(tC, uv - vec2(k.x, 0.)).rgb)) + abs(lu(texture2D(tC, uv + vec2(0., k.y)).rgb) - lu(texture2D(tC, uv - vec2(0., k.y)).rgb));
+  float ink = max(smoothstep(.02, .07, de), smoothstep(.22, .45, le) * .55);
+  ink *= smoothstep(.15, .45, n(sp * .05 * u + 9.)) * (1. - smoothstep(22., 65., d0) * .8);
+  col = mix(col, vec3(.2, .13, .09), ink * .9);
+  /* la peinture s'arrête avant les bords, irrégulièrement */
+  vec2 e = abs(vUv - .5) * 2.;
+  float fade = smoothstep(.78, 1.02, max(e.x, e.y) + (fbm(sp * .01 * u) - .5) * .45);
+  gl_FragColor = vec4(mix(col, paper, fade), 1.);
+}`;
+function makeAqua() {
+  const sz = R.getDrawingBufferSize(new THREE.Vector2());
+  const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat });
+  rt.texture.encoding = THREE.sRGBEncoding; rt.texture.generateMipmaps = false;
+  rt.depthTexture = new THREE.DepthTexture(sz.x, sz.y, THREE.UnsignedIntType);
+  const mat = new THREE.ShaderMaterial({ uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / sz.x, 1 / sz.y) }, near: { value: cam.near }, far: { value: cam.far }, paper: { value: new THREE.Color('#f4ead3') } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: AQ_FS, depthTest: false, depthWrite: false, toneMapped: false });
+  const qs = new THREE.Scene(), qc = new THREE.Camera(); qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  const cur = new THREE.Vector2();
+  document.body.classList.add('aqua');
+  return { render() {
+    R.getDrawingBufferSize(cur); if (cur.x !== rt.width || cur.y !== rt.height) { rt.setSize(cur.x, cur.y); mat.uniforms.px.value.set(1 / cur.x, 1 / cur.y); }
+    R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(null);
+    mat.uniforms.near.value = cam.near; mat.uniforms.far.value = cam.far; R.render(qs, qc);
+  } };
+}
 addEventListener('resize', () => { if (fp) { fp.setSize(innerWidth, innerHeight); if (fxaa) { const s = R.getDrawingBufferSize(new THREE.Vector2()); fxaa.uniforms.resolution.value.set(1 / s.x, 1 / s.y); } } });
 
 /* ---------- vie des habitants ---------- */
@@ -3182,7 +3248,10 @@ function loop() {
   if (perfT > 2) qCheck(perfT / perfN);
   if (perfT > 2) { if (perfT / perfN > 1 / 40 && pr > 1) { pr = Math.max(1, pr - .25); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); evt('résolution ' + pr); qSave(); if (fp) { fp.setPixelRatio(pr); if (fxaa) { const s = R.getDrawingBufferSize(new THREE.Vector2()); fxaa.uniforms.resolution.value.set(1 / s.x, 1 / s.y); } } } perfT = 0; perfN = 0; }
   clayEnv();
-  if (fp) fp.render(); else R.render(scene, cam);
+  /* (08/12) aquarelle : coupée si le téléphone en est au dernier palier de qualité (rendu direct, le papier CSS reste) */
+  if (aq && lagLvl >= 3 && !/[?&]debug\b/.test(location.search)) { aq = null; window.PVAQOFF = 1; document.body.classList.remove('aqua'); evt('aquarelle coupée'); }
+  if (AQUA && !aq && !window.PVAQOFF) { try { aq = makeAqua(); } catch (e) { window.PVAQOFF = 1; console.warn(e); } }
+  if (aq) aq.render(); else if (fp) fp.render(); else R.render(scene, cam);
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
   if (DBG) dbgFrame();
   if (frameN < 5) { frameN++; tmark('image ' + frameN + ' : ' + Math.round(performance.now() - f0) + ' ms, ' + R.info.programs.length + ' shaders'); }
