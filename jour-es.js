@@ -113,7 +113,7 @@
   function station() {
     const T = town(); if (!T || !T.actor || !T.approach) { setTimeout(station, 400); return; }
     busy = true; T.lock(true); if (T.placeAtStation) T.placeAtStation(); step('station');
-    setTimeout(() => K.caption(tx('🚆 Coyoacán, Mexico City. Your great-aunt Lupita runs a small canteen at the market. You have come to help her.', '🚆 Coyoacán, à Mexico. Ta grand-tante Lupita tient une petite cantine au marché. Tu viens l’aider.'), () => { T.actor('maya', { show: true }); come('maya', 'maya1', follow); }), 1500);
+    setTimeout(() => K.caption(tx('🚆 Coyoacán, Mexico City. Your great-aunt Lupita runs a small canteen at the market. You have come to help her.', '🚆 Coyoacán, à Mexico. Ta grand-tante Lupita tient une petite cantine au marché. Tu viens l’aider.'), () => { T.actor('maya', { show: true }); const q = T.mePos(), d = Math.hypot(q.x, q.z) || 1, k = Math.max(0, d - 4.5) / d; T.actor('maya', { at: [q.x * k, q.z * k] }); come('maya', 'maya1', follow); }), 1500);
   }
   /* scène 2 : suivre Maya jusqu'à la fonda */
   function follow() {

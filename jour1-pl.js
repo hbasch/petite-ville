@@ -210,6 +210,8 @@
     step('station');
     setTimeout(() => K.caption(tx('🚆 … 🧳 ❓  Your suitcase! It’s still on the train.', '🚆 … 🧳 ❓  Ta valise ! Elle est restée dans le train.'), () => {
       T.actor('maya', { show: true });
+      /* (08/12) Maya attend déjà à quelques pas du quai : elle mettait trop longtemps à venir depuis la place */
+      { const q = T.mePos(), d = Math.hypot(q.x, q.z) || 1, k = Math.max(0, d - 4.5) / d; T.actor('maya', { at: [q.x * k, q.z * k] }); }
       const go = () => { if (!T.approach('maya', () => talk('maya', 'maya1', follow), true)) setTimeout(go, 300); };
       setTimeout(go, 250);
     }), 1500);
