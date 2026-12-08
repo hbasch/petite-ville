@@ -19,7 +19,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Onde de voix** : au-dessus de la tête de celui qui parle (`waveT` dans `town.js`) et dans la bulle (`#dWave`, classe `speaking` sur `<body>`, posée par `extras.js`).
 - **Révision** : `PVRevise(mots, suite)` dans `extras.js`, au matin d'un nouveau jour (Wrocław jours 2 et 3, Coyoacán jour 2) : on entend un mot de la veille, on touche la bonne image, 5 questions. Coupée pendant les tests (`?test`), sauf avec `&rev`.
 - **Proposition de compte** : `PVAskSignup()` en fin de jour ou de chapitre, pour les invités, au plus une fois tous les 3 jours. Sans effet en `?local`.
-- **Interface** : pendant un chapitre, le haut de l'écran cache la série, l'objectif de minutes, la photo et l'heure ; la bulle perd deux lignes d'aide ; sur grand écran elle se range en bas à gauche.
+- **Interface** : pendant un chapitre, le haut de l'écran cache la série, l'objectif de minutes, la photo et l'heure ; la bulle perd deux lignes d'aide (rangement à gauche sur grand écran retiré le soir même : elle sortait de l'écran).
 - **Site** : phrase pour les acheteurs (« Pay once, keep it forever: no subscription, no ads ») et section « Pricing » (gratuit / une ville ~10 € / toutes les villes ~20 €, marquées « Not on sale yet »). **Aucun paiement réel** : il faut un compte marchand de l'utilisateur.
 - Décision de l'utilisateur : **pas d'abonnement** ; l'univers continue après la première histoire (d'autres voyages dans le pays, vendus à part).
 - Pas fait : voix ElevenLabs (le connecteur de la session ne permet pas de récupérer les fichiers dans le dépôt), modèles Meshy de Crane et Babcia (plafond de téléchargements jusqu'au 27/12), caméra face à celui qui parle, écrans d'accueil en moins.

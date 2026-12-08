@@ -748,9 +748,9 @@ body.speaking #dWave{display:inline-flex}
 @media (prefers-reduced-motion:reduce){#dWave b{animation:none;height:12px}}
 /* (08/12) pendant un chapitre, le haut de l'écran s'allège : on garde le profil, la carte et le sac */
 body.story-on #streakPill,body.story-on #goalPill,body.story-on #photoBtn,body.story-on #timeBtn{display:none!important}
-/* (08/12) bulle plus légère pendant l'histoire, et sur grand écran elle se range en bas à gauche pour laisser voir le personnage */
+/* (08/12) bulle plus légère pendant l'histoire */
 body.story-on #dlg .mini,body.story-on #dlg .optsLbl{display:none}
-@media(min-width:900px){#dlg{inset:auto auto 0 0;align-items:flex-start;width:min(46vw,560px);padding-left:24px}}
+/* (08/12 au soir) retiré : la bulle rangée à gauche sur grand écran sortait de l'écran (« tout est décalé ») */
 /* (08/12) proposition de compte, en bas de l'écran */
 #signAsk{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.3s;background:#fff8ee;color:#2a2233;border-radius:18px;padding:14px 16px;width:min(92vw,420px);box-shadow:0 14px 34px -12px rgba(0,0,0,.55);display:grid;gap:8px;text-align:left}
 #signAsk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
