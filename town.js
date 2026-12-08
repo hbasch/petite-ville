@@ -1218,7 +1218,7 @@ const STORY_ACTORS = {
   okafor: [{ skin: SK[3], hair: '#1a1a22', style: 'short', shirt: '#ffffff', apron: '#e8f2ee', pants: '#3a4a5a', shoes: '#2a2a30' }, angOf('pharmacy') - .05, 8.4],
   pemberton: [{ skin: SK[0], hair: '#9a9a9a', style: 'flatcap', hat: '#3a3a44', mustache: true, shirt: '#5a5a6a', outfit: 'cardigan', pants: '#3a3a44', shoes: '#1a1a20' }, angOf('cafe') + .1, 8.4],
   /* (29/11) les commerçants devant leur porte, en attendant les intérieurs : Mrs Brodie (la poste) et Fiona (les souvenirs) */
-  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf(COUNTRY === 'pl' ? 'milkbar' : COUNTRY === 'mx' ? 'cafe' : 'post') + .06, 8.5] /* (04/12) à Wrocław, la poste est devenue le bar mleczny */,
+  brodie: [{ skin: SK[0], hair: '#cfcac4', style: 'bun', lashes: true, shirt: '#c8322f', outfit: 'cardigan', pants: '#2f3a5a', shoes: '#2a2a30' }, angOf(COUNTRY === 'pl' ? 'milkbar' : COUNTRY === 'mx' ? 'cafe' : 'post') + (COUNTRY === 'pl' ? -.09 /* (08/12) à côté de la table du bar, plus dedans */ : .06), 8.5] /* (04/12) à Wrocław, la poste est devenue le bar mleczny */,
   fiona: [{ skin: SK[0], hair: '#e0b25a', style: 'short', lashes: true, shirt: '#b8322f', outfit: 'dress', pants: '#2a3a2a', shoes: '#3a2a22' }, angOf('bookshop') + .06, 8.5],
   /* (07/12) Wrocław, jour 3 : Babcia, devant sa maison au bout de la rue (en code en attendant le modèle Meshy de la grand-mère au manteau vert) */
   ...(COUNTRY === 'pl' ? { babcia: [{ skin: SK[0], hair: '#e8e4dc', style: 'bun', lashes: true, eyes: '#4a6a8a', shirt: '#3f7a5a', outfit: 'cardigan', scarf: '#c8322f', pants: '#5a4a3a', shoes: '#3a2a22' }, angOf('house') + .05, 8.4] } : {})
