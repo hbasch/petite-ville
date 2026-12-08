@@ -6,6 +6,11 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 17 h 30 : site refait dans l'esprit de polderanimation.com
+
+- Demande : le site « faisait trop IA » et les images étaient trop zoomées. Nouveau site : fond bleu uni, Inter, en-tête logo + pastilles, grande image en haut, grilles d'images 16:9 non recadrées avec un titre simple dessous, peu de texte.
+- Nouvelles captures en paysage, caméra plus large : `?large` dans l'adresse du jeu permet de dézoomer plus loin (utile aussi pour filmer les vidéos), et `PVDBG.zoom(z)` en mode `?debug`.
+
 ## 8/12, 17 h : Édimbourg, chapitre 3 « La fête d'Arthur » codé en texte (sans voix)
 
 - Nouveau fichier `chapitre3.js` (module branché sur les crochets de `PVStory`, comme `jour1-pl.js`), état dans `L.ch3` (étapes `crane`, `tom`, `ask`, `when`, `invite`, `party`, `done`). Proposé par une carte à la fin du chapitre 2, ou à l'ouverture du jeu si le chapitre 2 est fini.
