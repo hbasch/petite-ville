@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 18 h : modèle économique creusé (rien de décidé par l'utilisateur)
+
+- Doc « Chatterville : modèle économique » : https://claude.ai/artifact/Ux5VnRCycoab7dvq26zfy7
+- Recommandation de Claude : début de chaque ville gratuit ; **achat unique par ville (~10 €) et pack (~20 €)** sur le site (via un intermédiaire qui gère la TVA) et sur Steam ; abonnement seulement plus tard (trois villes complètes, rythme régulier) ; écoles en parallèle. Avant tout : mesurer l'audience, le coût d'un joueur (la reconnaissance vocale sur iPhone passe par ElevenLabs, payante) et tester le prix en prix libre.
+- Le site dit pour l'instant, à la demande de l'utilisateur : « modèle en réflexion, proche de Duolingo ». L'ancien « freemium, ~10 €/an » du PRD n'est plus une décision ferme.
+
 ## 8/12, 17 h 30 : site refait dans l'esprit de polderanimation.com
 
 - Demande : le site « faisait trop IA » et les images étaient trop zoomées. Nouveau site : fond bleu uni, Inter, en-tête logo + pastilles, grande image en haut, grilles d'images 16:9 non recadrées avec un titre simple dessous, peu de texte.

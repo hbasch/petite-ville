@@ -15,7 +15,7 @@
 - **Pour qui** : des débutants adultes (de A0 à B1), francophones d'abord.
 - **Où** : dans le navigateur, **pensé pour le téléphone** (iPhone et Safari en priorité ; l'appareil de test est un iPhone 13 mini). Pas d'appli à installer pour l'instant.
 - **Le ton** : pâte à modeler, chaleureux, caméra façon Animal Crossing. Côté récit, la référence est Kingdom Come: Deliverance : on part de rien, chaque action a un sens dans l'histoire, et on ne peut pas échouer.
-- **Modèle économique visé** : freemium, avec un abonnement annuel d'environ 10 €.
+- **Modèle économique** : en réflexion (8/12). Piste d'origine : freemium avec abonnement annuel d'environ 10 €. Piste étudiée le 8/12 : début gratuit, achat unique par ville, abonnement plus tard (voir `FICHE-REPRISE.md`).
 - **En ligne** : https://hbasch.github.io/petite-ville/ (GitHub Pages, branche `main`).
 
 ## 2. Principes non négociables
