@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 14 h 30 : site de présentation et campagne Instagram / YouTube (rien publié sur les réseaux)
+
+- **Site de présentation** : `site/index.html` + `site/img/` (captures faites sans écran, en qualité haute : `pv_perf=high`, rendu 2x). Publié en page privée sur claude.ai (https://claude.ai/artifact/5pXuj42aGcH59xZCgAMrje). Comme il est dans le dépôt, il est aussi en ligne à hbasch.github.io/petite-ville/site/ (lien nulle part). Formulaire « Participer » : prépare un e-mail vers hadrienbasch@gmail.com (pas de serveur) ; à remplacer par FormSubmit une fois validé.
+- **Campagne** : doc « Chatterville : campagne Instagram et YouTube » (https://claude.ai/artifact/VBiaeggYd3V4z2hGXgGGGx) : avis « trop tôt pour lancer, bon moment pour construire en public », modèle économique, angle, 9 posts Instagram rédigés, 4 Shorts + 1 devlog, calendrier 4 semaines, mesures, liste avant le premier post.
+- **Modèle économique rappelé** : freemium, abonnement annuel ~10 € (début de chaque ville gratuit). Frontière gratuit / payant à écrire (était dans `LISEZ-MOI-REPRISE.md` sur le PC).
+- Bloquants avant de poster : fluidité iPhone, voix générées en offre gratuite ElevenLabs (inutilisables en promo), polonais non relu.
+
 ## 8/12, 0 h 15 : Mexique, jour 2 « Dos tacos, una agua » codé en texte
 
 - `jour-es.js` : étapes `d2_*`, fin `done2`, enchaîne après le jour 1. Lupita (chaise, pied bandé) dirige : marché avec Maya (trois tomates rouges, au MERCADO = l'ancienne mairie), service à la fonda (deux tacos, une grande eau, salsa verte), le soir la photo de la grand-mère (fil rouge ouvert). Test : `outils/tests/jour2_es.py`.
