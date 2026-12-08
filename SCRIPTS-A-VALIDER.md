@@ -152,3 +152,18 @@ Dans la maison d'Arthur. Chacun apporte un souvenir.
 **Fil rouge (ouvert)** : faire tourner la fonda jusqu'à ce que Lupita remarche, et découvrir l'histoire de ta grand-mère, avec en final l'autel du Día de Muertos (piste B du 29/11).
 
 **Ce que ça coûte** : une ville nouvelle (décor du marché et de la place), cinq ou six voix, les personnages existants recolorés ou de nouveaux modèles. C'est le plus gros des trois chantiers.
+
+## 5. Italie · « Il registro » · chapitre 1 « La bottega » (8/12, prototype codé, à relire)
+
+Niveau intermédiaire (B1) : le texte italien est affiché, la traduction à la demande. On répond par des phrases entières, avec des nuances (Lei / tu, s'excuser ou se justifier) qui changent la réaction. Événements réels, personnages et lieux inventés « inspirés de » (Villa Lanciotti, San Vettore, Ines Ferri, Giulia). Pas de violence montrée. **Italien à faire relire par un natif avant les voix.** Texte complet dans `jour-it.js` (tables `D`, `REG`, `QUAD`).
+
+1. **Arrivée** (Oltrarno). Annonce : « Atelier de reliure cherche apprenti. Patience exigée. »
+2. **Giulia** (24 ans, étudiante aux Archives d'État) : tutoiement. Si on la vouvoie : « Ah, no, dammi del tu! » Elle prévient : vouvoyer Ines, ne toucher à rien.
+3. **Ines** (79 ans, Ange de la boue en 1966) : « Lei è l'apprendista? È in ritardo di dieci minuti. » Trois réponses : s'excuser poliment (bon), la tutoyer (« Diamoci del Lei, per ora »), se justifier (« Le strade di Firenze sono le stesse dal Trecento. Sono gli apprendisti che cambiano. »).
+4. **Le buvard** : trouver l'objet décrit (« sotto i barattoli di colla »). Puis le registre sorti de l'Arno : « Se capisce quello che c'è scritto, il posto è Suo. »
+5. **Lecture du registre** (18 et 19 juillet 1944, passato remoto puis passato prossimo) : soldats, vin du gardien, 42 caisses, puis 41 : manque la n° 17, une Madone sur bois ; ligne rayée « San Vettore ». Toucher une ligne la lit et la traduit. Trois questions ; une erreur surligne la ligne à relire.
+6. **Répondre à Ines** par un résumé en phrase (deux résumés faux : « ont brûlé », « a vendu »). San Vettore = village du Chianti. Question optionnelle « Comment avez-vous trouvé ce registre ? » : elle esquive.
+7. **Le carnet d'Ines, chapitre 1** (1966) : la crue, les livres passés de main en main, « gli angeli del fango »… et elle a glissé le registre sous son manteau. Ne sait pas pourquoi.
+8. **Ce que tu as pratiqué** : Lei/tu, passato remoto (arrivarono, volle, dissi, rimasero), vocabulaire.
+
+Chapitres suivants (proposés) : 2 Il registro (archives, journal du 5/11/1966), 3 Le vendanges (San Vettore), 4 Les témoins (trois familles), 5 Le tableau (dans l'église depuis 80 ans), 6 Le choix.

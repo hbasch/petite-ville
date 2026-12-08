@@ -20,7 +20,7 @@
   var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + f[0] + '&family=' + f[1] + '&display=swap'; document.head.appendChild(l);
   var st = document.createElement('style'); st.textContent = 'html[data-font]{--disp:' + f[2] + ';--body:' + f[3] + '}'; document.head.appendChild(st);
   document.documentElement.dataset.font = k; })();</script>
-<link rel="stylesheet" href="style.css?v=65">
+<link rel="stylesheet" href="style.css?v=67">
 <script>
 /* pas de zoom de la page entière (iPhone) : le pincement sert à zoomer dans la ville */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
@@ -343,14 +343,16 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="i18n/es.js?v=3"></script><script src="i18n/pt.js?v=3"></script><script src="i18n/it.js?v=3"></script><script src="i18n/de.js?v=3"></script><script src="i18n/en.js?v=3"></script><script src="i18n/merge.js?v=12"></script>
 <script>/* (03/12) l'histoire en polonais : chargée tout de suite si la langue choisie est le polonais, sinon à la demande (app.js) */(function(){var l='';try{l=JSON.parse(localStorage.getItem('pv_ui')||'null')||(navigator.language||'').slice(0,2).toLowerCase();}catch(x){}if(l==='pl')document.write('<script src="i18n/story-pl.js?v=2"><\/script>');})();</script>
 <script src="mx-data.js?v=1"></script>
+<script src="it-data.js?v=1"></script>
 <script src="clay.js?v=28"></script>
 <script src="scene.js?v=38"></script>
-<script src="town.js?v=136"></script>
+<script src="town.js?v=137"></script>
 <script src="story.js?v=25"></script>
 <script src="extras.js?v=1"></script>
 <script src="jour1-pl.js?v=9"></script>
 <script src="jour-es.js?v=4"></script>
+<script src="jour-it.js?v=1"></script>
 <script src="chapitre3.js?v=2"></script>
-<script src="app.js?v=89"></script>
+<script src="app.js?v=90"></script>
 </body>
 </html>

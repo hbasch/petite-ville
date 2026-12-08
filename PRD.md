@@ -231,3 +231,10 @@
 - **Édimbourg, chapitre 3 « La fête d'Arthur »** : en jeu, en texte (voix à enregistrer). Nouvelles mécaniques : le **calendrier** (barrer les jours où un habitant n'est pas libre, d'après ce qu'il vient de dire) et l'**invitation** à remettre dans l'ordre. Les habitants se consultent dans l'ordre qu'on veut. Mr Crane est un personnage en code.
 - **Site de présentation** dans `site/` (en anglais), en ligne à hbasch.github.io/petite-ville/site/.
 - **Plus de passants** sur la place (8/12). **Révision** des mots de la veille au matin de chaque jour. **Onde de voix** quand un personnage parle. **Proposition de compte** en fin de jour pour les invités.
+
+## Ajout du 8/12 (soir) : Italie, « Il registro »
+
+- **Prototype caché derrière `?italia`** : chapitre 1 « La bottega » à Florence (Oltrarno), niveau intermédiaire. Script : `SCRIPTS-A-VALIDER.md` partie 5.
+- Décisions de l'utilisateur (8/12) : événements réels (œuvres cachées dans le Chianti en 1944, crue de 1966), personnages **inventés « inspirés de »**, **sans violence**, voix ElevenLabs avec accents (toscan) une fois le texte relu par un natif.
+- Mécaniques propres au niveau intermédiaire : texte affiché et traduction à la demande ; réponses en phrases entières avec nuances (Lei / tu) qui changent la réaction ; **lecture de vrais documents** (toucher une ligne = lue et traduite, questions qui renvoient à la ligne en cas d'erreur) ; le carnet d'Ines comme une nouvelle en italien, un chapitre par fin de chapitre.
+- **Style graphique propre à l'épisode : « carnet d'aquarelle »** (proposé par Claude) : couleurs lavées et chaudes (ocres, terre de Sienne, crème, vert sauge), persiennes vertes, cyprès, grain de papier et bords assombris par-dessus la scène, typographie à empattements. Version prototype = filtre et papier en CSS (pas de calcul en plus côté 3D). `?nopapier` le retire pour comparer.

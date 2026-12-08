@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 21 h : Italie, prototype « Il registro » (chapitre 1)
+
+- Caché derrière **`?italia`** (`it-data.js`, `jour-it.js`, palette et cyprès dans `town.js`, style dans `style.css`). Test : `outils/tests/jour1_it.py`.
+- Niveau intermédiaire : phrases entières, Lei / tu, lecture du registre de 1944 et du carnet d'Ines (1966). Style « carnet d'aquarelle » (sépia, papier, ocres).
+- À faire avant les voix : relecture de l'italien par un natif. Voix : synthèse du navigateur en attendant.
+
 ## 8/12, 20 h : passe téléphone (gain modeste, mesuré)
 
 - Détail des formes sur téléphone : `DET` .7 → .5, boîtes arrondies avec moins de lignes, neige 220 → 100 flocons. Mesure sans écran (Édimbourg, vue téléphone) : **183 000 → 170 000 triangles par image** (-7 %), 63 appels de dessin. Rendu vérifié sur capture.

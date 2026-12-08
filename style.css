@@ -756,3 +756,28 @@ body.story-on #dlg .mini,body.story-on #dlg .optsLbl{display:none}
 #signAsk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #signAsk p{margin:0;font-size:15px;line-height:1.4}#signAsk .link{justify-self:center;color:#7a5d48}
 body.dlg-open #signAsk{display:none}
+/* (08/12) Florence « carnet d'aquarelle » (?italia) : grain de papier posé sur la scène (une seule image fixe, multipliée),
+   bords du cadre assombris comme une feuille de carnet ; documents à lire sur papier crème, écriture à la plume */
+body.carnet-it #ct{filter:sepia(.22) saturate(.8) contrast(.94) brightness(1.04)}
+body.carnet-it.nopaper #ct{filter:none}
+body.carnet-it::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;opacity:.8;
+  background:radial-gradient(ellipse at center,rgba(255,250,236,0) 50%,rgba(140,100,55,.5) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .88 0 0 0 0 .78 0 0 0 -1.1 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+body.carnet-it.nopaper::after{display:none}
+body.carnet-it #dlg .bub,body.carnet-it #carnet{font-family:Georgia,"Times New Roman",serif}
+#stCard .itDoc{width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#f4ead2;color:#3a2a1e;border-radius:6px 6px 18px 18px;box-shadow:0 14px 40px rgba(0,0,0,.4),inset 0 0 60px rgba(150,110,60,.25)}
+#stCard .itDoc h2{font:700 24px Georgia,serif;color:#4a2a1e}
+#stCard .itDoc .itHelp{font:600 13px/1.4 var(--body);color:#7a6048}
+.itPage{padding:6px 4px;border-top:1px solid rgba(120,80,40,.25);border-bottom:1px solid rgba(120,80,40,.25)}
+.itL{margin:0 0 4px!important;padding:4px 8px;border-radius:8px;cursor:pointer;font:17px/1.5 Georgia,serif!important;transition:background .2s}
+.itDoc.hand .itL{font:italic 18px/1.5 "Segoe Script","Bradley Hand","Snell Roundhand",Georgia,cursive!important;color:#2a2a4a}
+.itL:hover{background:rgba(150,110,60,.12)}
+.itL.hint{background:rgba(242,178,51,.45)}
+.itL.del span{text-decoration:line-through;text-decoration-thickness:3px;color:#6a5a4a}
+.itL .itTr{display:none;font:600 13px/1.35 var(--body);color:#7a5a38;margin-top:2px}
+.itL.open .itTr{display:block}
+.itQ{display:flex;flex-direction:column;gap:8px}
+.itAsk b{display:block;font:700 17px/1.35 Georgia,serif}.itAsk small{display:block;font:600 13px var(--body);color:#7a6048}
+.itCh{display:flex;flex-direction:column;gap:6px}
+.itCh .opt{text-align:left;padding:10px 14px;border-radius:12px;border:2px solid #d8c4a0;background:#fffaf0;color:#3a2a1e;font:600 15px var(--body);cursor:pointer}
+.itCh .opt.ok{background:#cfe8c4;border-color:#5a9a4a}.itCh .opt.ko{background:#f4cfc4;border-color:#c8604a;opacity:.7}
