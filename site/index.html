@@ -1,153 +1,160 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville</title>
-<meta name="claude:search" content="Page de présentation de Chatterville, un jeu web pour apprendre une langue en vivant dans une petite ville en 3D et en parlant à ses habitants. On y voit des captures du jeu à Édimbourg, Wrocław et Coyoacán, la méthode (écouter et agir avant de parler), l'état du projet et ses pistes. Style cartes postales et pâte à modeler, ton chaleureux, comme un site de jeu indépendant.">
+<meta name="claude:search" content="Presentation website for Chatterville, a browser game for learning a language by living in a small 3D town and talking to its residents. Shows real screenshots from Edinburgh, Wrocław and Coyoacán, the listening-first method behind it, the current state of the prototype and how to take part. Warm clay-figure look, like an indie game site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE  occasion : site d'un jeu indépendant, chaleureux, concret, honnête sur l'état du projet
-   IDEA   le carnet de voyage du joueur : un téléphone posé sur des cartes postales des trois villes, avec timbres et tampons
-   PICTURE un vrai écran du jeu (Maya qui donne les directions) dans un téléphone, deux cartes postales des villes de part et d'autre
-   COLOUR crème des bulles du jeu, encre cacao, jaune beurre des étiquettes, vert canard des boutons, terre cuite en accent
-   TYPE   Baloo 2 (la police du jeu) + Nunito
-   LAYOUT titre en haut sur toute la largeur, l'image dessous ; sections en bandes ; sur téléphone : titre, image, boutons */
-:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#1d1612);--card:light-dark(#fffdf8,#2a201a);--ink:light-dark(#3a2618,#f6ead8);--soft:light-dark(#7a5d48,#c9b39c);--butter:#f5c542;--teal:light-dark(#139488,#38c2b3);--terra:light-dark(#d4552f,#f08a63);--line:light-dark(#ecd9bd,#4a3a2e);--band:light-dark(#fde9b8,#2c2216)}
+/* VOICE  everyday, honest indie project: warm but plain-spoken, every claim checkable
+   IDEA   the player's travel notebook: a phone resting on postcards of the three towns
+   PICTURE a real screen of the game in a phone, two postcards of the towns behind it
+   COLOUR cream from the game's speech bubbles, cocoa ink, butter yellow labels, teal buttons, terracotta accent
+   TYPE   Baloo 2 (the game's own face) for titles, Nunito for reading
+   LAYOUT title and pitch on top, picture beneath; bands below; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#1b1511);--card:light-dark(#ffffff,#271e18);--ink:light-dark(#2e1f14,#f7ecdc);--soft:light-dark(#5b4535,#d4c1ab);--butter:#f5c542;--teal:light-dark(#0f7f75,#3cc4b5);--terra:light-dark(#c24a26,#f08a63);--line:light-dark(#e8d6bb,#463629);--band:light-dark(#fdebc0,#2a2016)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.2vw,44px)}h3{font-size:22px;line-height:1.15}
-p{margin:0 0 12px}a{color:inherit}img{max-width:100%;display:block}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:700 17px/1 Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:23px;line-height:1.2}
+p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display:block}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:12px 24px;border-radius:999px;font:800 17px/1 Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.main{background:var(--teal);color:#fff}.btn.alt{background:transparent;border-color:var(--ink);color:var(--ink)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 56px;align-items:end;margin-bottom:32px}
+.intro p{margin:0;max-width:56ch}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.logo{font:800 24px/1 "Baloo 2",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 12%;background:var(--butter);color:#3a2618;font-size:20px}
-.nav nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px}
-.nav nav a{text-decoration:none;padding:8px 0}.nav nav a:hover{color:var(--terra)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font:800 25px/1 "Baloo 2",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 12%;background:var(--butter);color:#2e1f14;font-size:20px}
+.nav nav{display:flex;gap:2px 20px;flex-wrap:wrap;margin-left:auto;font-size:16px}
+.nav nav a{color:var(--ink);text-decoration:none;padding:8px 0}.nav nav a:hover{color:var(--terra)}
+@media(max-width:600px){.nav nav{margin-left:0;font-size:15px;gap:0 16px}}
 </style>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#haut"><b>C</b>Chatterville</a>
-  <nav aria-label="Sections"><a href="#methode">La méthode</a><a href="#villes">Les villes</a><a href="#etat">Où on en est</a><a href="#suite">La suite</a><a href="#aide">Participer</a></nav>
+  <a class="logo" href="#top"><b>C</b>Chatterville</a>
+  <nav aria-label="Sections"><a href="#method">Method</a><a href="#towns">Towns</a><a href="#status">Status</a><a href="#about">About</a><a href="#join">Get involved</a></nav>
 </div></header>
 
 <style>
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
-.hero h1{font-size:clamp(38px,6vw,64px);max-width:15ch}
-.lead{font-size:clamp(18px,1.6vw,20px);max-width:58ch;color:var(--soft);margin:18px 0 22px}
+.hero{padding-bottom:0;overflow:hidden}
+.hero h1{font-size:clamp(38px,5.6vw,62px);max-width:14ch}
+.heroTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 56px;align-items:end}
+@media(max-width:860px){.heroTop{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:clamp(19px,1.7vw,21px);max-width:54ch;margin:20px 0 24px}
+@media(min-width:861px){.lead{margin-top:0}}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.cta small{color:var(--soft);font-size:14px}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:700}
-.facts li{display:flex;gap:12px;align-items:baseline}
-.facts li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 3px color-mix(in srgb,var(--butter) 35%,transparent)}
-.scene{position:relative;height:clamp(500px,58vw,640px);margin-top:36px}
-.phone{position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);width:clamp(230px,26vw,300px);aspect-ratio:9/18.4;border-radius:38px;background:#2a1d14;padding:11px;box-shadow:0 30px 60px -30px rgba(58,38,24,.55);z-index:3}
+.cta small{flex-basis:100%;color:var(--soft);font-size:15px;margin-top:4px}
+.scene{position:relative;height:clamp(480px,54vw,600px);margin-top:44px}
+.phone{position:absolute;left:50%;bottom:-60px;transform:translateX(-50%);width:clamp(230px,25vw,290px);aspect-ratio:9/18.4;border-radius:38px;background:#241811;padding:11px;box-shadow:0 30px 60px -30px rgba(46,31,20,.6);z-index:3}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px}
-.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:28%;height:16px;border-radius:9px;background:#2a1d14;z-index:2}
-.card{position:absolute;width:clamp(260px,34vw,440px);background:var(--card);padding:12px 12px 14px;border-radius:6px;box-shadow:0 18px 36px -22px rgba(58,38,24,.5)}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:28%;height:16px;border-radius:9px;background:#241811;z-index:2}
+.card{position:absolute;margin:0;width:clamp(260px,34vw,430px);background:var(--card);padding:12px;border-radius:6px;box-shadow:0 18px 36px -22px rgba(46,31,20,.55)}
 .card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
-.card p{margin:10px 4px 0;font:700 15px/1.3 "Baloo 2",sans-serif;display:flex;justify-content:space-between;gap:8px}
-.card p span{font:600 13px/1.3 Nunito,sans-serif;color:var(--soft)}
-.c1{left:0;top:40px;transform:rotate(-5deg)}.c2{right:0;top:110px;transform:rotate(4deg)}
-.stamp{position:absolute;top:-14px;right:18px;width:62px;height:72px;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;font:800 13px/1.05 "Baloo 2",sans-serif;padding:6px;border-radius:2px;outline:3px dashed var(--card);outline-offset:-6px;transform:rotate(6deg)}
-.c2 .stamp{background:var(--teal);left:18px;right:auto;transform:rotate(-7deg)}
-.bubble{position:absolute;z-index:4;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;box-shadow:0 10px 20px -14px rgba(58,38,24,.5)}
-.bubble i{font-style:normal;display:block;font:600 13px/1.3 Nunito,sans-serif;color:var(--soft)}
-.b1{left:calc(50% + clamp(130px,15vw,170px));top:150px}.b2{right:calc(50% + clamp(130px,15vw,170px));top:300px}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.c1{left:-40px}.c2{right:-40px}}
-@media(max-width:600px){.scene{height:560px}.card{width:220px}.c1{left:-60px;top:10px}.c2{right:-60px;top:70px}.bubble{display:none}.stamp{width:50px;height:58px;font-size:11px}}
+.card figcaption{margin:10px 4px 0;font:800 16px/1.3 "Baloo 2",sans-serif;display:flex;justify-content:space-between;gap:8px}
+.card figcaption span{font:700 14px/1.3 Nunito,sans-serif;color:var(--soft)}
+.c1{left:0;top:30px;transform:rotate(-4deg)}.c2{right:0;top:90px;transform:rotate(3.5deg)}
+.shotnote{position:absolute;left:0;bottom:16px;font-size:14px;color:var(--soft);max-width:22ch;margin:0}
+@media(max-width:900px){.c1{left:-40px}.c2{right:-40px}.shotnote{display:none}}
+@media(max-width:600px){.scene{height:540px}.card{width:200px;padding:8px}.c1{left:-24px;top:0}.c2{right:-24px;top:60px}.card figcaption{font-size:14px}.card figcaption span{display:none}}
 </style>
-<section class="band hero" id="haut"><div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Apprends une langue comme si tu venais d'emménager.</h1>
-      <p class="lead">Chatterville est un jeu pour téléphone où l'on arrive dans une petite ville sans parler un mot de la langue. On écoute les habitants, on montre, on répond par un geste, puis on parle. Une ville par langue : Édimbourg pour l'anglais, Wrocław pour le polonais, Coyoacán pour l'espagnol.</p>
-      <div class="cta"><a class="btn main" href="https://hbasch.github.io/petite-ville/">Essayer le prototype</a><a class="btn alt" href="#aide">Être tenu au courant</a><small>Gratuit, dans le navigateur, sans rien installer.</small></div>
-    </div>
-    <ul class="facts">
-      <li>On comprend avant de parler</li>
-      <li>On ne peut pas échouer : on vous répète, plus lentement</li>
-      <li>Le micro reste facultatif</li>
-      <li>Une vraie histoire dans chaque ville</li>
-    </ul>
-  </div>
-  <div class="scene" aria-label="Le jeu sur un téléphone, posé entre deux cartes postales d'Édimbourg et de Coyoacán">
-    <figure class="card c1" style="margin:0"><span class="stamp">Edin­burgh</span><img src="img/ville-gb.jpg" alt="La place d'Édimbourg dans le jeu : façades écossaises, sapin de Noël, la boulangerie" width="1200" height="546"><p>Édimbourg <span>anglais</span></p></figure>
-    <figure class="card c2" style="margin:0"><span class="stamp">Méx­ico</span><img src="img/ville-mx.jpg" alt="La place de Coyoacán : maisons colorées, cactus, la fonda de tía Lupita" width="1200" height="546"><p>Coyoacán <span>espagnol</span></p></figure>
-    <div class="phone"><img src="img/directions.jpg" alt="Écran du jeu à Wrocław : Maya dit des directions en polonais, le joueur répond en touchant des flèches" width="520" height="1064"></div>
-    <div class="bubble b1">« W lewo! »<i>Maya, à Wrocław : à gauche !</i></div>
-    <div class="bubble b2">⬅️ touché<i>tu as compris, sans traduction</i></div>
+<section class="band hero" id="top"><div class="wrap">
+  <div class="heroTop"><h1>Learn a language as if you had just moved to a small town.</h1>
+  <div><p class="lead">Chatterville is a browser game for phones. You arrive in a town where nobody speaks your language. You listen to the residents, point, answer with a gesture, and start speaking when you are ready. Each language has its own town: English in Edinburgh, Polish in Wrocław, Spanish in Coyoacán, Mexico City.</p>
+  <div class="cta"><a class="btn main" href="https://hbasch.github.io/petite-ville/">Try the prototype</a><a class="btn alt" href="#join">Get updates</a><small>Free, in your browser, nothing to install. Early prototype: expect rough edges.</small></div></div></div>
+  <div class="scene" aria-label="The game on a phone, resting on postcards of Edinburgh and Coyoacán">
+    <figure class="card c1"><img src="img/ville-gb.jpg" alt="The town square in Edinburgh, in the game" width="1200" height="546"><figcaption>Edinburgh <span>English</span></figcaption></figure>
+    <figure class="card c2"><img src="img/ville-mx.jpg" alt="The town square in Coyoacán, Mexico City, in the game" width="1200" height="546"><figcaption>Coyoacán <span>Spanish</span></figcaption></figure>
+    <div class="phone"><img src="img/directions.jpg" alt="Wrocław: Maya gives directions in Polish and the player answers by tapping arrows" width="520" height="1064"></div>
+    <p class="shotnote">All images are unedited screenshots from the current prototype.</p>
   </div>
 </div></section>
+
+<style>
+.glance{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
+.glance ul{list-style:none;margin:0 auto;padding:0;max-width:1140px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
+.glance b{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 "Baloo 2",sans-serif;color:var(--butter)}
+.glance span{font-size:16px;line-height:1.45}
+@media(max-width:760px){.glance ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="glance" aria-label="The prototype at a glance"><ul>
+  <li><b>3 towns</b><span>English, Polish and Spanish, each with its own story</span></li>
+  <li><b>12 words</b><span>introduced per day of story, each heard several times</span></li>
+  <li><b>424 lines</b><span>of recorded dialogue so far: 333 in English, 91 in Polish</span></li>
+  <li><b>7 languages</b><span>for the menus: English, French, Spanish, Portuguese, Italian, German, Polish</span></li>
+</ul></section>
 
 <style>
 .method{background:var(--band)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
-.head p{color:var(--soft);margin:0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.step{background:var(--card);border-radius:22px;padding:12px 12px 18px;display:flex;flex-direction:column;gap:12px}
-.step img{width:100%;height:auto;border-radius:14px;aspect-ratio:3/4;object-fit:cover;object-position:bottom}
-.step h3{display:flex;gap:10px;align-items:baseline;padding:0 6px}
-.step h3 b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--butter);color:#3a2618;font-size:17px}
-.step p{padding:0 6px;margin:0;font-size:16px}
+.step{background:var(--card);border-radius:20px;padding:12px 12px 20px;display:flex;flex-direction:column;gap:12px}
+.step img{width:100%;height:auto;border-radius:12px;aspect-ratio:3/4;object-fit:cover;object-position:bottom}
+.step h3{padding:0 6px}.step h3 small{display:block;font:800 14px/1.4 Nunito,sans-serif;color:var(--terra)}
+.step p{padding:0 6px;margin:0;font-size:17px}
+.step .cap{font-size:14px;color:var(--soft);margin-top:auto}
+.refs{margin-top:28px;background:var(--card);border-radius:20px;padding:22px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:17px}
+.refs h3{grid-column:1/-1;font-size:21px}
+.refs p{margin:0}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step img{aspect-ratio:4/3}}
+@media(max-width:600px){.steps,.refs{grid-template-columns:minmax(0,1fr)}.step img{aspect-ratio:4/3}}
 </style>
-<section class="band method" id="methode"><div class="wrap">
-  <div class="head"><h2>On apprend comme sa première langue</h2><p>La méthode s'appuie sur la réponse physique totale (TPR) et l'acquisition automatique (ALG) : on entend beaucoup, on comprend grâce à la situation, et la parole vient ensuite, sans exercice de grammaire.</p></div>
+<section class="band method" id="method"><div class="wrap">
+  <div class="intro"><h2>Understand first, speak later</h2><p>No grammar drills and no flashcards. You learn the way you learned your first language: by hearing a lot of it in situations that make the meaning obvious. You cannot fail: a mistake just means the resident says it again, more slowly.</p></div>
   <div class="steps">
-    <article class="step"><img src="img/valise.jpg" alt="Maya demande en polonais si c'est ta valise ; le joueur répond Tak, moja walizka" width="520" height="1064"><h3><b>1</b>On écoute</h3><p>Les habitants parlent leur langue, lentement, avec des gestes. Le texte écrit est caché au début : on écoute d'abord.</p></article>
-    <article class="step"><img src="img/fleurs.jpg" alt="Chez la fleuriste : choisir les fleurs rouges ou jaunes, en touchant" width="520" height="1064"><h3><b>2</b>On montre</h3><p>On répond en touchant un geste, un objet, une direction. Une erreur ? Le personnage répète, plus lentement. On ne perd jamais.</p></article>
-    <article class="step"><img src="img/pharmacie.jpg" alt="À Édimbourg, le pharmacien répond ; deux phrases à dire, avec leur traduction" width="520" height="1064"><h3><b>3</b>On parle</h3><p>Quand on est prêt, on dit la phrase au micro, ou on la touche. Le niveau est un réglage : la même histoire, des phrases plus ou moins longues.</p></article>
-    <article class="step"><img src="img/mots.jpg" alt="Fin du premier jour au Mexique : les douze premiers mots compris, avec leur image" width="520" height="1064"><h3><b>4</b>On garde les mots</h3><p>Le soir, on retrouve la douzaine de mots entendus dans la journée, chacun dans la situation où on l'a compris.</p></article>
+    <article class="step"><img src="img/valise.jpg" alt="Maya asks in Polish whether this is your suitcase; the answer is chosen by tapping" width="520" height="1064"><h3><small>Step 1</small>Listen</h3><p>Residents speak their own language, slowly, with gestures. The written text is hidden at first, so you rely on your ears.</p></article>
+    <article class="step"><img src="img/fleurs.jpg" alt="At the florist: choosing red or yellow flowers by tapping" width="520" height="1064"><h3><small>Step 2</small>Show you understood</h3><p>You answer by tapping a gesture, an object or a direction. Getting it right proves you understood, without translating.</p></article>
+    <article class="step"><img src="img/pharmacie.jpg" alt="In Edinburgh, the pharmacist answers; the player picks one of two sentences to say" width="520" height="1064"><h3><small>Step 3</small>Speak when ready</h3><p>Say the sentence into the microphone, or tap it. The microphone is always optional. Difficulty is a setting: the same story, with shorter or longer sentences.</p><p class="cap">Shown here for a French speaker learning English.</p></article>
+    <article class="step"><img src="img/mots.jpg" alt="End of the first day in Mexico: the twelve words understood that day" width="520" height="1064"><h3><small>Step 4</small>Keep the words</h3><p>Each evening you review the dozen words you met that day, each linked to the moment you understood it.</p></article>
+  </div>
+  <div class="refs"><h3>Where the method comes from</h3>
+    <p><strong>Total Physical Response (TPR)</strong>, developed in the 1960s by psychologist James J. Asher at San José State: learners respond to spoken language with movement before they speak. <a href="https://en.wikipedia.org/wiki/Total_physical_response">Read more</a></p>
+    <p><strong>Automatic Language Growth (ALG)</strong>, developed from 1984 by linguist J. Marvin Brown at the AUA Language Center in Bangkok: a long period of understandable listening before speaking. <a href="https://en.wikipedia.org/wiki/J._Marvin_Brown">Read more</a></p>
   </div>
 </div></section>
 
 <style>
-.cities{display:grid;gap:28px}
-.city{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 36px;align-items:center;background:var(--card);border-radius:24px;padding:14px;border:1px solid var(--line)}
-.city:nth-child(even) .shot{order:2}
-.shot{position:relative}
-.shot img{border-radius:14px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}
-.shot .phonelet{position:absolute;right:-6px;bottom:-14px;width:28%;border-radius:14px;border:5px solid #2a1d14;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:bottom;box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
-.city .txt{padding:8px 12px 12px}
-.tag{display:inline-block;background:var(--butter);color:#3a2618;font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
-.city h3{font-size:28px;margin-bottom:10px}
-.city dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:14px 0 0;font-size:15px}
-.city dt{font-weight:800;color:var(--soft)}.city dd{margin:0}
-@media(max-width:760px){.city{grid-template-columns:minmax(0,1fr)}.city:nth-child(even) .shot{order:0}}
+.towns{display:grid;gap:28px}
+.town{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;align-items:center;background:var(--card);border-radius:22px;padding:14px;border:1px solid var(--line)}
+.town:nth-child(even) .shot{order:2}
+.shot{position:relative;padding-bottom:12px}
+.shot>img{width:100%;height:auto;border-radius:14px;aspect-ratio:16/9;object-fit:cover}
+.shot .mini{position:absolute;right:-4px;bottom:0;width:26%;height:auto;border-radius:14px;border:5px solid #241811;aspect-ratio:9/16;object-fit:cover;object-position:bottom;box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.town .txt{padding:6px 12px 12px}
+.tag{display:inline-block;background:var(--butter);color:#2e1f14;font-weight:800;font-size:15px;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.town h3{font-size:29px;margin-bottom:10px}
+.town dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 0;font-size:16px;border-top:1px solid var(--line);padding-top:14px}
+.town dt{font-weight:800}.town dd{margin:0}
+@media(max-width:760px){.town{grid-template-columns:minmax(0,1fr)}.town:nth-child(even) .shot{order:0}}
 </style>
-<section class="band" id="villes"><div class="wrap">
-  <div class="head"><h2>Trois villes, trois langues</h2><p>Des villes inspirées de vraies villes, pas des cartes postales : une place, une boulangerie, une fleuriste, une voisine qui parle trop. Chaque pays a son décor, ses commerces, sa monnaie et son histoire.</p></div>
-  <div class="cities">
-    <article class="city">
-      <div class="shot"><img src="img/ville-gb.jpg" alt="La place d'Édimbourg dans le jeu" width="1200" height="546"><img class="phonelet" src="img/tom.jpg" alt="Tom le boulanger accueille le joueur" width="520" height="1064"></div>
-      <div class="txt"><span class="tag">Anglais</span><h3>Édimbourg · La maison d'Arthur</h3><p>Ton grand-père écossais t'a laissé sa maison. À la gare, on te vole ta valise. Tom le boulanger t'héberge, et un promoteur prétend qu'Arthur lui a vendu la maison.</p>
-      <dl><dt>Jouable</dt><dd>chapitres 1 et 2</dd><dt>Prévu</dt><dd>7 chapitres ; le 3e, « La fête d'Arthur », est écrit</dd></dl></div>
+<section class="band" id="towns"><div class="wrap">
+  <div class="intro"><h2>Three towns, three languages</h2><p>Each town is inspired by a real place, not a postcard: a square with a bakery, a florist, a pharmacy and a neighbour who talks too much. Shops, money, food and street life change with the country.</p></div>
+  <div class="towns">
+    <article class="town">
+      <div class="shot"><img src="img/ville-gb.jpg" alt="The square in Edinburgh" width="1200" height="546"><img class="mini" src="img/tom.jpg" alt="Tom the baker welcomes the player" width="520" height="1064"></div>
+      <div class="txt"><span class="tag">Learn English</span><h3>Edinburgh: Arthur's house</h3><p>Your Scottish grandfather has left you his house. At the station your suitcase is stolen. Tom the baker takes you in, and a property developer claims Arthur sold him the house.</p>
+      <dl><dt>Playable</dt><dd>Chapters 1 and 2 (screens shown for a French speaker)</dd><dt>Next</dt><dd>Chapter 3 is written; seven chapters are planned</dd></dl></div>
     </article>
-    <article class="city">
-      <div class="shot"><img src="img/ville-pl.jpg" alt="La place de Wrocław : bar mleczny, pharmacie, façades colorées" width="1200" height="546"><img class="phonelet" src="img/directions.jpg" alt="Maya donne les directions en polonais" width="520" height="1064"></div>
-      <div class="txt"><span class="tag">Polonais</span><h3>Wrocław · Chez Babcia</h3><p>Tu descends du train, ta valise reste dedans, et tu ne parles pas un mot de polonais. Maya t'aide à la retrouver, puis te mène chez ta grand-mère, rue Kuźnicza.</p>
-      <dl><dt>Jouable</dt><dd>jours 1 à 3 (voix enregistrées pour les jours 1 et 2)</dd><dt>Prévu</dt><dd>les pierogi avec Babcia, le marché, les photos de famille</dd></dl></div>
+    <article class="town">
+      <div class="shot"><img src="img/ville-pl.jpg" alt="The square in Wrocław: milk bar, pharmacy, coloured facades" width="1200" height="546"><img class="mini" src="img/directions.jpg" alt="Maya gives directions in Polish" width="520" height="1064"></div>
+      <div class="txt"><span class="tag">Learn Polish</span><h3>Wrocław: grandma's address</h3><p>You step off the train, your suitcase stays on board, and you don't speak a word of Polish. Maya helps you get it back, then walks you to your grandmother's door on Kuźnicza Street.</p>
+      <dl><dt>Playable</dt><dd>Days 1 to 3 (days 1 and 2 voiced)</dd><dt>Next</dt><dd>Making pierogi with Babcia, the market, family photos</dd></dl></div>
     </article>
-    <article class="city">
-      <div class="shot"><img src="img/ville-mx.jpg" alt="La place de Coyoacán : maisons colorées, cactus, papel picado" width="1200" height="546"><img class="phonelet" src="img/lupita.jpg" alt="Tía Lupita propose un taco ou un tamal" width="520" height="1064"></div>
-      <div class="txt"><span class="tag">Espagnol du Mexique</span><h3>Coyoacán · La fonda de tía Lupita</h3><p>Tu viens aider ta grand-tante à sa petite cantine du marché. Le premier soir, elle se blesse au pied : c'est toi qui sers les tacos. Au mur, une vieille photo de ta grand-mère.</p>
-      <dl><dt>Jouable</dt><dd>jours 1 et 2, en essai, sans voix</dd><dt>Prévu</dt><dd>l'histoire de la grand-mère, jusqu'au Día de Muertos</dd></dl></div>
+    <article class="town">
+      <div class="shot"><img src="img/ville-mx.jpg" alt="The square in Coyoacán: painted houses, cacti, papel picado" width="1200" height="546"><img class="mini" src="img/lupita.jpg" alt="Tía Lupita offers a taco or a tamal" width="520" height="1064"></div>
+      <div class="txt"><span class="tag">Learn Spanish</span><h3>Coyoacán: tía Lupita's fonda</h3><p>You come to help your great-aunt at her small market canteen. On the first evening she hurts her foot, so you serve the tacos. On the wall hangs an old photo of your grandmother.</p>
+      <dl><dt>Playable</dt><dd>Days 1 and 2, as a test, not yet voiced</dd><dt>Next</dt><dd>Your grandmother's story, through to the Día de Muertos</dd></dl></div>
     </article>
   </div>
 </div></section>
@@ -155,104 +162,116 @@ p{margin:0 0 12px}a{color:inherit}img{max-width:100%;display:block}
 <style>
 .state{background:var(--band)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.box{background:var(--card);border-radius:22px;padding:22px 24px}
-.box h3{margin-bottom:12px}
-.box ul{margin:0;padding-left:20px}.box li{margin-bottom:8px}
-.box.todo h3{color:var(--terra)}.box.ok h3{color:var(--teal)}
-.note{margin-top:20px;color:var(--soft);font-size:15px;max-width:80ch}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:20px;padding:24px 26px}
+.box h3{margin-bottom:12px}.box ul{margin:0;padding-left:22px}.box li{margin-bottom:8px}
+.box.ok h3{color:var(--teal)}.box.todo h3{color:var(--terra)}
+.model{margin-top:24px;background:var(--card);border-radius:20px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:8px 32px;align-items:baseline}
+.model p{margin:0}
+@media(max-width:760px){.cols,.model{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band state" id="etat"><div class="wrap">
-  <div class="head"><h2>Où en est le projet</h2><p>Un prototype qui se joue en entier sur le début de chaque ville, fait par une seule personne. Voici, sans enjoliver, ce qui marche et ce qui manque.</p></div>
+<section class="band state" id="status"><div class="wrap">
+  <div class="intro"><h2>Where the project stands</h2><p>Chatterville is an early prototype built by one person. The opening of each town is playable from start to finish. Here is what works and what doesn't yet, as of December 2026.</p></div>
   <div class="cols">
-    <div class="box ok"><h3>Ce qui marche</h3><ul>
-      <li>Trois villes jouables dans le navigateur, sur ordinateur et sur téléphone</li>
-      <li>Le début de chaque histoire se joue sans compte à créer</li>
-      <li>Des voix enregistrées pour une partie des répliques en anglais et en polonais</li>
-      <li>La reconnaissance de la voix au micro, très tolérante aux accents</li>
-      <li>Des personnages en pâte à modeler, modelés en 3D</li>
+    <div class="box ok"><h3>Works today</h3><ul>
+      <li>Three towns, playable in a phone or computer browser</li>
+      <li>No account needed to start</li>
+      <li>Voice recognition that tolerates accents and pauses</li>
+      <li>Clay-figure characters and towns in real-time 3D</li>
+      <li>Progress saved in the browser</li>
     </ul></div>
-    <div class="box todo"><h3>Ce qui manque</h3><ul>
-      <li>La fluidité sur les téléphones anciens (un iPhone 13 mini saccade encore)</li>
-      <li>Une relecture du polonais par des natifs</li>
-      <li>Les voix du jour 3 polonais et de tout l'espagnol</li>
-      <li>La suite des histoires</li>
-      <li>Une version payante : rien n'est vendu aujourd'hui</li>
+    <div class="box todo"><h3>Not there yet</h3><ul>
+      <li>Smooth play on older phones (an iPhone 13 mini still stutters)</li>
+      <li>Review of the Polish by native speakers</li>
+      <li>Voices for Polish day 3 and all of the Spanish</li>
+      <li>The rest of each story</li>
+      <li>Any paid version: nothing is on sale</li>
     </ul></div>
   </div>
-  <p class="note">L'interface du jeu existe en français, en anglais et en polonais.</p>
+  <div class="model"><h3>Pricing plan</h3><p>The opening of every town will stay free. The rest of the stories are planned behind a low yearly subscription, around €10 a year. None of this exists yet.</p></div>
 </div></section>
 
 <style>
-.pot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
 .pot article{border-top:4px solid var(--butter);padding-top:16px}
 .pot article:nth-child(3n+2){border-color:var(--teal)}.pot article:nth-child(3n){border-color:var(--terra)}
-.pot h3{margin-bottom:8px}.pot p{font-size:16px;margin:0}
-.model{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px}
-.model strong{font:800 clamp(34px,5vw,48px)/1 "Baloo 2",sans-serif;color:var(--teal);white-space:nowrap}
-.model p{margin:0}
+.pot h3{margin-bottom:8px}.pot p{font-size:17px;margin:0}
 @media(max-width:900px){.pot{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pot{grid-template-columns:minmax(0,1fr)}.model{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pot{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="suite"><div class="wrap">
-  <div class="head"><h2>Ce que ça peut devenir</h2><p>Le jeu est construit pour grandir : une ville ajoutée réutilise toute la mécanique, seuls le décor, les commerces et l'histoire changent.</p></div>
+<section class="band" id="next"><div class="wrap">
+  <div class="intro"><h2>What it could become</h2><p>A new town reuses all of the game's machinery: only the setting, the shops and the story change. That makes it realistic to grow one language at a time.</p></div>
   <div class="pot">
-    <article><h3>D'autres villes</h3><p>Chaque langue a sa ville et son histoire. Les suivantes se choisiront avec les joueurs : Lisbonne, Berlin, Rome, Tokyo.</p></article>
-    <article><h3>En classe</h3><p>Un professeur de langue peut faire jouer un chapitre avant un cours : vocabulaire de voyage, directions, commerces, avec une situation qui donne envie de parler.</p></article>
-    <article><h3>Avec des chercheurs</h3><p>Le jeu peut servir de terrain d'étude : qu'est-ce qu'on retient quand on comprend avant de parler ? Le projet cherche des laboratoires partenaires.</p></article>
-    <article><h3>Corrigé par les natifs</h3><p>Chaque ville est montrée aux gens du pays, qui disent ce qui sonne faux. Le jeu s'améliore à chaque retour.</p></article>
-    <article><h3>Plusieurs langues de départ</h3><p>L'interface existe déjà en français, en anglais et en polonais : un Polonais peut apprendre l'anglais à Édimbourg, un Français l'espagnol à Coyoacán.</p></article>
-    <article><h3>Tous les niveaux</h3><p>Le niveau est un réglage de la même histoire : du grand débutant, qui répond par gestes, à l'intermédiaire, qui négocie et argumente.</p></article>
+    <article><h3>More towns</h3><p>One town per language, chosen with players. Lisbon, Berlin, Rome and Tokyo are the first candidates.</p></article>
+    <article><h3>In the classroom</h3><p>A teacher can set one chapter before a lesson: directions, shopping, travel problems, with a situation that gives students something to talk about.</p></article>
+    <article><h3>With researchers</h3><p>With a partner lab, the game could record which answers players choose and when, to study what adults retain from listening-first learning.</p></article>
+    <article><h3>Checked by locals</h3><p>Each town is shown to people from that country, who point out what rings false. Their corrections go straight into the game.</p></article>
+    <article><h3>From any language</h3><p>The menus already exist in seven languages, so a Polish speaker can learn English in Edinburgh and an Italian can learn Spanish in Coyoacán.</p></article>
+    <article><h3>Every level</h3><p>Beginners answer with gestures; intermediate players negotiate and argue. Both play the same story at a different setting.</p></article>
   </div>
-  <div class="model"><strong>Gratuit</strong><p>Le début de chaque ville restera gratuit. La suite des histoires passera par un abonnement annuel à petit prix, autour de 10 € par an. Rien n'est en vente aujourd'hui.</p></div>
 </div></section>
 
 <style>
-.help{background:var(--teal);color:#fff}
-.help h2{color:#fff}.help .head p{color:color-mix(in srgb,#fff 88%,transparent)}
-.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.who label{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,#fff 14%,transparent);border-radius:16px;padding:12px 14px;font-weight:700;cursor:pointer;min-height:48px}
-.who input{width:20px;height:20px;accent-color:var(--butter);flex:none}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;max-width:880px}
-form .full{grid-column:1/-1}
-form label{display:grid;gap:6px;font-weight:700;font-size:15px}
-input[type=email],input[type=text],textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:#fff;color:#3a2618;width:100%}
-textarea{min-height:110px;resize:vertical}
-.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.send .btn.main{background:var(--butter);color:#3a2618}
-.send .btn.alt{border-color:#fff;color:#fff}
-#res{display:none;background:#fff;color:#3a2618;border-radius:16px;padding:16px 18px;max-width:880px;margin-top:18px}
-#res.on{display:block}#res p{margin:0 0 10px}#res pre{white-space:pre-wrap;margin:0 0 12px;font:15px/1.5 Nunito,sans-serif;background:#fff6e6;border-radius:10px;padding:12px}
-@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+.about{background:var(--band)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.who p{margin:0 0 12px}
+.who ul{margin:0;padding-left:22px}.who li{margin-bottom:6px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band help" id="aide"><div class="wrap">
-  <div class="head"><h2>Participer au projet</h2><p>Le jeu cherche des testeurs, des natifs pour relire, des professeurs de langue et des chercheurs. Dites qui vous êtes : vous recevrez des nouvelles quand une nouvelle ville ou un nouveau chapitre sort.</p></div>
+<section class="band about" id="about"><div class="wrap">
+  <h2 style="margin-bottom:24px">Who is making it</h2>
+  <div class="who">
+    <div><p>Chatterville is designed and built by <strong>Hadrien Basch</strong>, an independent game developer and real-time 3D artist based in France. It runs on three.js in the browser, with no app to install, and is tested first on an iPhone.</p><p>Other projects: <a href="https://hbasch.github.io/">hbasch.github.io</a></p></div>
+    <div><p><strong>Currently looking for:</strong></p><ul><li>language teachers willing to try a chapter with a class</li><li>researchers in second language acquisition or game-based learning</li><li>native speakers of Polish and Mexican Spanish to review the dialogue</li><li>players who will say honestly what is confusing</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.join{background:var(--teal);color:#fff}
+.join h2{color:#fff}.join .intro p{color:#fff}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.roles label{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;min-height:52px}
+.roles input{width:20px;height:20px;accent-color:var(--butter);flex:none}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:900px}
+form .full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:800;margin-bottom:10px}
+form label.f{display:grid;gap:6px;font-weight:800;font-size:16px}
+input[type=email],input[type=text],textarea{font:17px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:#fff;color:#2e1f14;width:100%}
+textarea{min-height:110px;resize:vertical}
+.send{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.send .btn.main{background:var(--butter);color:#2e1f14}
+#res{display:none;background:#fff;color:#2e1f14;border-radius:16px;padding:18px 20px;max-width:900px;margin-top:20px}
+#res.on{display:block}#res p{margin:0 0 10px}
+#res pre{white-space:pre-wrap;margin:0 0 14px;font:16px/1.5 Nunito,sans-serif;background:#fff8ec;border-radius:10px;padding:12px}
+#res .btn.alt{border-color:#2e1f14;color:#2e1f14}
+@media(max-width:900px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.roles,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band join" id="join"><div class="wrap">
+  <div class="intro"><h2>Get involved</h2><p>Say who you are and you will hear when a new town or chapter is ready. A few emails a year at most.</p></div>
   <form id="f" novalidate>
-    <fieldset class="full" style="border:0;padding:0;margin:0"><legend style="font-weight:800;margin-bottom:10px">Vous êtes</legend>
-      <div class="who">
-        <label><input type="checkbox" id="w-test" value="testeur ou testeuse"> Je veux tester</label>
-        <label><input type="checkbox" id="w-nat" value="natif ou native pour relire"> Je suis natif ou native</label>
-        <label><input type="checkbox" id="w-prof" value="professeur de langue"> J'enseigne une langue</label>
-        <label><input type="checkbox" id="w-rech" value="chercheur ou chercheuse"> Je fais de la recherche</label>
+    <fieldset class="full"><legend>I am</legend>
+      <div class="roles">
+        <label><input type="checkbox" id="r-play" value="a player who wants to test"> A player</label>
+        <label><input type="checkbox" id="r-native" value="a native speaker who can review"> A native speaker</label>
+        <label><input type="checkbox" id="r-teach" value="a language teacher"> A teacher</label>
+        <label><input type="checkbox" id="r-res" value="a researcher"> A researcher</label>
       </div>
     </fieldset>
-    <label>Votre e-mail<input type="email" id="mail" autocomplete="email" placeholder="prenom@exemple.fr"></label>
-    <label>Langue qui vous intéresse<input type="text" id="lang" placeholder="polonais, anglais, espagnol…"></label>
-    <label class="full">Un mot (facultatif)<textarea id="msg" placeholder="Votre retour, votre école, votre labo…"></textarea></label>
-    <div class="send full"><button class="btn main" type="submit">Préparer mon message</button><span>ou écrivez directement à <strong>hadrienbasch@gmail.com</strong></span></div>
+    <label class="f">Your email<input type="email" id="mail" autocomplete="email" placeholder="name@example.com"></label>
+    <label class="f">Language you care about<input type="text" id="lang" placeholder="Polish, English, Spanish…"></label>
+    <label class="f full">Anything to add (optional)<textarea id="msg" placeholder="Feedback, your school, your lab…"></textarea></label>
+    <div class="send full"><button class="btn main" type="submit">Prepare my message</button><span>or write directly to <strong>hadrienbasch@gmail.com</strong></span></div>
   </form>
-  <div id="res" role="status" aria-live="polite"><p>Votre message est prêt. Ouvrez-le dans votre messagerie, ou copiez-le et envoyez-le à <strong>hadrienbasch@gmail.com</strong>.</p><pre id="txt"></pre><div class="send"><a class="btn main" id="open" href="#">Ouvrir ma messagerie</a><button class="btn alt" type="button" id="copy" style="border-color:#3a2618;color:#3a2618">Copier le message</button></div></div>
+  <div id="res" role="status" aria-live="polite"><p>Your message is ready. Open it in your email app, or copy it and send it to <strong>hadrienbasch@gmail.com</strong>.</p><pre id="txt"></pre><div class="send"><a class="btn main" id="open" href="#">Open my email app</a><button class="btn alt" type="button" id="copy">Copy the message</button></div></div>
 </div></section>
 
 <style>
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
-footer a{font-weight:700}
+footer{padding:28px max(5vw,16px);font-size:16px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
 <footer><div class="wrap">
-  <span><strong style="color:var(--ink)">Chatterville</strong> · un jeu de Hadrien Basch, en développement</span>
-  <span><a href="https://hbasch.github.io/petite-ville/">Le prototype</a> · <a href="https://hbasch.github.io/">Autres projets</a> · hadrienbasch@gmail.com</span>
+  <span><strong style="color:var(--ink)">Chatterville</strong> · in development · December 2026</span>
+  <span><a href="https://hbasch.github.io/petite-ville/">Play the prototype</a> · <a href="https://hbasch.github.io/">Other projects</a> · hadrienbasch@gmail.com</span>
 </div></footer>
 
 <script>
@@ -260,20 +279,20 @@ footer a{font-weight:700}
   const f = document.getElementById('f'), res = document.getElementById('res'), txt = document.getElementById('txt'), open = document.getElementById('open'), copy = document.getElementById('copy');
   f.addEventListener('submit', e => {
     e.preventDefault();
-    const who = [...f.querySelectorAll('.who input:checked')].map(i => i.value);
+    const roles = [...f.querySelectorAll('.roles input:checked')].map(i => i.value);
     const mail = document.getElementById('mail').value.trim(), lang = document.getElementById('lang').value.trim(), msg = document.getElementById('msg').value.trim();
-    const info = ['Je suis intéressé(e) par Chatterville.'];
-    if (who.length) info.push('Je suis : ' + who.join(', ') + '.');
-    if (lang) info.push('Langue : ' + lang + '.');
-    if (mail) info.push('Mon e-mail : ' + mail);
-    const body = ['Bonjour,', info.join('\n'), msg, 'Bonne journée'].filter(Boolean).join('\n\n');
+    const info = ['I am interested in Chatterville.'];
+    if (roles.length) info.push('I am ' + roles.join(', ') + '.');
+    if (lang) info.push('Language: ' + lang + '.');
+    if (mail) info.push('My email: ' + mail);
+    const body = ['Hello,', info.join('\n'), msg, 'Best wishes'].filter(Boolean).join('\n\n');
     txt.textContent = body;
-    open.href = 'mailto:hadrienbasch@gmail.com?subject=' + encodeURIComponent('Chatterville : je veux participer') + '&body=' + encodeURIComponent(body);
+    open.href = 'mailto:hadrienbasch@gmail.com?subject=' + encodeURIComponent('Chatterville: I would like to take part') + '&body=' + encodeURIComponent(body);
     res.classList.add('on'); res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   copy.addEventListener('click', () => {
-    const done = () => { copy.textContent = 'Copié'; setTimeout(() => { copy.textContent = 'Copier le message'; }, 1800); };
-    try { navigator.clipboard.writeText(txt.textContent).then(done, () => { copy.textContent = 'Sélectionnez le texte ci-dessus'; }); } catch (e) { copy.textContent = 'Sélectionnez le texte ci-dessus'; }
+    const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy the message'; }, 1800); };
+    try { navigator.clipboard.writeText(txt.textContent).then(done, () => { copy.textContent = 'Select the text above'; }); } catch (e) { copy.textContent = 'Select the text above'; }
   });
 }
 </script>
