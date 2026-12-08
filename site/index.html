@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chatterville</title>
 <meta name="claude:search" content="Presentation website for Chatterville, a browser game for learning a language by living in a small 3D town and talking to its residents. Shows real screenshots from Edinburgh, Wrocław and Coyoacán, the listening-first method behind it, the current state of the prototype and how to take part. Warm clay-figure look, like an indie game site.">
+<meta name="description" content="A browser game for phones and PC: learn English, Polish or Spanish by living in a small town and talking to its residents.">
+<meta property="og:title" content="Chatterville">
+<meta property="og:description" content="Learn a language as if you had just moved to a small town. A free browser game for phones and PC.">
+<meta property="og:image" content="https://hbasch.github.io/petite-ville/site/img/apercu.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,11 +49,13 @@ p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display
 .logo img{width:44px;height:44px;border-radius:12px}
 .nav nav{display:flex;gap:2px 20px;flex-wrap:wrap;margin-left:auto;font-size:16px}
 .nav nav a{color:var(--ink);text-decoration:none;padding:8px 0}.nav nav a:hover{color:var(--terra)}
-@media(max-width:600px){.nav nav{margin-left:0;font-size:15px;gap:0 16px}}
+.nav .play{min-height:40px;padding:8px 18px;font-size:15px}
+@media(max-width:760px){.nav .wrap{flex-wrap:nowrap;gap:12px}.nav nav{display:none}.nav .play{margin-left:auto}.logo{font-size:22px}}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><img src="img/logo.png" alt="" width="192" height="192">Chatterville</a>
-  <nav aria-label="Sections"><a href="#method">Method</a><a href="#towns">Towns</a><a href="#status">Status</a><a href="#about">About</a><a href="#join">Get involved</a></nav>
+  <nav aria-label="Sections"><a href="#method">Method</a><a href="#towns">Towns</a><a href="#status">Status</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#join">Get involved</a></nav>
+  <a class="btn main play" href="https://hbasch.github.io/petite-ville/">Play</a>
 </div></header>
 
 <style>
@@ -125,6 +133,7 @@ p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display
 .town h3{font-size:29px;margin-bottom:10px}
 .town dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0 0;font-size:16px;border-top:1px solid var(--line);padding-top:14px}
 .town dt{font-weight:800}.town dd{margin:0}
+.town .go{display:inline-block;margin-top:16px}
 @media(max-width:760px){.town{grid-template-columns:minmax(0,1fr)}.town:nth-child(even) .shot{order:0}}
 </style>
 <section class="band" id="towns"><div class="wrap">
@@ -133,17 +142,17 @@ p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display
     <article class="town">
       <div class="shot"><img src="img/ville-gb.jpg" alt="The square in Edinburgh" width="1200" height="546"><img class="mini" src="img/tom.jpg" alt="Tom the baker welcomes the player" width="520" height="1064"></div>
       <div class="txt"><span class="tag">Learn English</span><h3>Edinburgh: Arthur's house</h3><p>Your Scottish grandfather has left you his house. At the station your suitcase is stolen. Tom the baker takes you in, and a property developer claims Arthur sold him the house.</p>
-      <dl><dt>Playable</dt><dd>Chapters 1 and 2 (screens shown for a French speaker)</dd><dt>Next</dt><dd>Chapter 3 is written; seven chapters are planned</dd></dl></div>
+      <dl><dt>Playable</dt><dd>Chapters 1 and 2 (screens shown for a French speaker)</dd><dt>Next</dt><dd>Chapter 3 is written; seven chapters are planned</dd></dl><a class="go" href="https://hbasch.github.io/petite-ville/">Play Edinburgh →</a></div>
     </article>
     <article class="town">
       <div class="shot"><img src="img/ville-pl.jpg" alt="The square in Wrocław: milk bar, pharmacy, coloured facades" width="1200" height="546"><img class="mini" src="img/directions.jpg" alt="Maya gives directions in Polish" width="520" height="1064"></div>
       <div class="txt"><span class="tag">Learn Polish</span><h3>Wrocław: grandma's address</h3><p>You step off the train, your suitcase stays on board, and you don't speak a word of Polish. Maya helps you get it back, then walks you to your grandmother's door on Kuźnicza Street.</p>
-      <dl><dt>Playable</dt><dd>Days 1 to 3 (days 1 and 2 voiced)</dd><dt>Next</dt><dd>Making pierogi with Babcia, the market, family photos</dd></dl></div>
+      <dl><dt>Playable</dt><dd>Days 1 to 3 (days 1 and 2 voiced)</dd><dt>Next</dt><dd>Making pierogi with Babcia, the market, family photos</dd></dl><a class="go" href="https://hbasch.github.io/petite-ville/">Play Wrocław (choose Polish at the start) →</a></div>
     </article>
     <article class="town">
       <div class="shot"><img src="img/ville-mx.jpg" alt="The square in Coyoacán: painted houses, cacti, papel picado" width="1200" height="546"><img class="mini" src="img/lupita.jpg" alt="Tía Lupita offers a taco or a tamal" width="520" height="1064"></div>
       <div class="txt"><span class="tag">Learn Spanish</span><h3>Coyoacán: tía Lupita's fonda</h3><p>You come to help your great-aunt at her small market canteen. On the first evening she hurts her foot, so you serve the tacos. On the wall hangs an old photo of your grandmother.</p>
-      <dl><dt>Playable</dt><dd>Days 1 and 2, as a test, not yet voiced</dd><dt>Next</dt><dd>Your grandmother's story, through to the Día de Muertos</dd></dl></div>
+      <dl><dt>Playable</dt><dd>Days 1 and 2, as a test, not yet voiced</dd><dt>Next</dt><dd>Your grandmother's story, through to the Día de Muertos</dd></dl><a class="go" href="https://hbasch.github.io/petite-ville/?mexico">Play Coyoacán (test version) →</a></div>
     </article>
   </div>
 </div></section>
@@ -215,7 +224,24 @@ p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display
 </div></section>
 
 <style>
-.glance{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.faq h3{font-size:21px;margin-bottom:6px}.faq p{margin:0;font-size:17px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2 style="margin-bottom:28px">Common questions</h2>
+  <div class="faq">
+    <div><h3>Is it free?</h3><p>Yes. Everything playable today is free, and the opening of every town will stay free.</p></div>
+    <div><h3>What do I need?</h3><p>A recent phone or a computer with a web browser. There is no app to download and no account to create.</p></div>
+    <div><h3>Do I have to speak out loud?</h3><p>No. You can answer everything by tapping. The microphone is there when you feel ready to try.</p></div>
+    <div><h3>Who is it for?</h3><p>Adult beginners, from zero to lower-intermediate level. The story is the same for everyone; only the sentences get longer.</p></div>
+    <div><h3>Which language are the menus in?</h3><p>English, French, Spanish, Portuguese, Italian, German or Polish. The translated hints inside the stories are complete for French speakers; the other languages are in progress.</p></div>
+    <div><h3>Can I use it with my students?</h3><p>Yes, and feedback from classrooms is especially welcome. Use the form below to say what you teach.</p></div>
+  </div>
+</div></section>
+
+<style>
+.glance{background:#2e1f14;color:#fff8ec;padding:28px max(5vw,16px)}
 .glance ul{list-style:none;margin:0 auto;padding:0;max-width:1140px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px}
 .glance b{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 "Baloo 2",sans-serif;color:var(--butter)}
 .glance span{font-size:16px;line-height:1.45}
@@ -229,7 +255,7 @@ p{margin:0 0 14px}a{color:var(--teal);font-weight:700}img{max-width:100%;display
 </ul></section>
 
 <style>
-.join{background:var(--teal);color:#fff}
+.join{background:#0f7f75;color:#fff}
 .join h2{color:#fff}.join .intro p{color:#fff}
 .roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .roles label{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer;min-height:52px}
@@ -270,10 +296,10 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 footer{padding:28px max(5vw,16px);font-size:16px;color:var(--soft)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center}
 </style>
 <footer><div class="wrap">
-  <span style="display:flex;align-items:center;gap:10px"><img src="img/logo.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px"><strong style="color:var(--ink)">Chatterville</strong> · in development · December 2026</span>
+  <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><img src="img/logo.png" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:8px"><strong style="color:var(--ink)">Chatterville</strong> · in development · December 2026</span>
   <span><a href="https://hbasch.github.io/petite-ville/">Play the prototype</a> · <a href="https://hbasch.github.io/">Other projects</a> · hadrienbasch@gmail.com</span>
 </div></footer>
 
