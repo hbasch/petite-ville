@@ -69,12 +69,12 @@ PV.STORY1 = {
       morning: "Le lendemain matin. Ça sent le pain chaud : Tom a déjà ouvert la boulangerie.",
       poster: "Tu colles l'affiche : « LOST DOG · Biscuit · petit, blanc, collier rouge ». ({n}/3)",
       postersDone: "Les trois affiches sont collées. Pourvu que quelqu'un ait vu Biscuit… Mrs MacLeod a l'air si seule sans lui.",
-      teaser: "À suivre… Mr Crane a une promesse de vente signée par Arthur, datée du vendredi 14 mars. Mais ce jour-là, où était ton grand-père ? Et Biscuit, le petit chien blanc de Mrs MacLeod, reste introuvable.",
+      teaser: "À suivre… Mr Crane a un papier signé par Arthur, daté du vendredi 14 mars. Mais ce jour-là, où était ton grand-père ? Et Biscuit, le petit chien blanc de Mrs MacLeod, reste introuvable.",
       inside: "Tu montes la colline jusqu'à la maison de ton grand-père Arthur : volets bleus, rosier jaune. La clé tourne. Ça sent la poussière et le thé. Un gros chat roux descend l'escalier et se frotte à tes jambes : Marmalade, le chat de ton grand-père.",
       cassette: "Le soir, tu réécoutes la cassette de ton grand-père Arthur. Des mots ressortent : « my dear »… « the garden »… « yellow roses ». Ton grand-père parle d'un jardin.",
-      crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Cette maison m'a été promise par Arthur. » (Arthur, ton grand-père.) Une promesse de vente, signée…",
+      crane: "Sous la porte, une enveloppe épaisse : « Mr Crane, promoteur. Arthur m'a vendu cette maison. » (Arthur, ton grand-père.) Un papier signé, avec une date…",
     },
-    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme que ton grand-père lui a promis la maison, et Biscuit n'est toujours pas rentré. Prochain chapitre : « Le faux de Crane ».", ok: 'Continuer à explorer' },
+    endCard: { title: 'Chapitre 2 terminé !', text: "Tu as une clé, une maison et un chat. Mais Mr Crane affirme que ton grand-père lui a vendu la maison, et Biscuit n'est toujours pas rentré. Prochain chapitre : « La fête d'Arthur ».", ok: 'Continuer' },
   },
   /* ---------- à côté de l'histoire (29/11) : gagner et dépenser de l'argent, la carte postale pour maman ----------
      Toujours un besoin réel de voyageur : demander un prix, payer, envoyer du courrier, épeler son nom. */

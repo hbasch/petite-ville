@@ -244,7 +244,7 @@
     const T = town(); busy = true; const c = C2().cap;
     caption(c.inside, () => caption(c.cassette, () => caption(c.crane, () => caption(c.teaser || '', () => { /* (01/12) teaser du chapitre 3 */
       busy = false; set('step', 'done'); objective(tx('Chapitre 2 terminé. Explore ta nouvelle ville !')); A().reward(60);
-      const e = C2().endCard; card(e.title, e.text, [[e.ok, () => {}]]);
+      const e = C2().endCard; card(e.title, e.text, [[e.ok, () => { if (window.PVCh3) setTimeout(PVCh3.offer, 600); }]]); /* (08/12) le chapitre 3 s'enchaîne */
     }))));
   }
   function marks() {

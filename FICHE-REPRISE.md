@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 17 h : Édimbourg, chapitre 3 « La fête d'Arthur » codé en texte (sans voix)
+
+- Nouveau fichier `chapitre3.js` (module branché sur les crochets de `PVStory`, comme `jour1-pl.js`), état dans `L.ch3` (étapes `crane`, `tom`, `ask`, `when`, `invite`, `party`, `done`). Proposé par une carte à la fin du chapitre 2, ou à l'ouverture du jeu si le chapitre 2 est fini.
+- Déroulé : Crane et son papier daté ; Tom propose la fête ; **calendrier** (on barre les jours où chacun n'est pas libre, erreur refusée) pour Tom puis Rosa, Leo, Mrs Brodie, Mr Okafor, Sam, dans l'ordre qu'on veut ; question « quand ? » ; **invitation** à remettre dans l'ordre ; Mrs Brodie ; la fête (Rosa, Okafor, Leo), Crane, Pemberton ; carte de fin.
+- Mr Crane : personnage en code (`crane` dans `STORY_ACTORS`, Édimbourg seulement). Duke n'existe que dans les légendes. Finn = l'acteur `thief`. La fête se passe sur la place, pas dans la maison.
+- Textes du chapitre 2 corrigés (plus de « promesse de vente »). Les aides du chapitre 3 n'existent qu'en français et en anglais.
+- Test : `outils/tests/chapitre3.py` (passe). Chapitres 1 et 2 repassés. À faire : voix (une nouvelle : Crane), modèles Meshy de Crane et Duke, relecture par l'utilisateur.
+
 ## 8/12, 14 h 30 : site de présentation et campagne Instagram / YouTube (rien publié sur les réseaux)
 
 - **Site de présentation** : `site/index.html` + `site/img/` (captures faites sans écran, en qualité haute : `pv_perf=high`, rendu 2x). Publié en page privée sur claude.ai (https://claude.ai/artifact/5pXuj42aGcH59xZCgAMrje). Comme il est dans le dépôt, il est aussi en ligne à hbasch.github.io/petite-ville/site/ (lien nulle part). Formulaire « Participer » : prépare un e-mail vers hadrienbasch@gmail.com (pas de serveur) ; à remplacer par FormSubmit une fois validé.

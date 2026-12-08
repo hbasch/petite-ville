@@ -225,3 +225,8 @@
 - **Wrocław, jour 3 « Babcia »** : en jeu, en texte (voix à enregistrer). On écoute les directions (prosto, w lewo, w prawo, stop), on achète des fleurs, on reconnaît la porte n° 7 à l'oreille, la voisine, les retrouvailles, le thé. Babcia devient la source du polonais des jours suivants (jour 4 : les pierogi).
 - **Essai « espagnol à Coyoacán »** : caché derrière `?mexico`. Jour 1 « La fonda » seulement. Ce n'est pas encore une langue proposée aux joueurs.
 - **Édimbourg, chapitre 3** : la preuve de Crane est simplifiée (une date et une signature, pas de vocabulaire juridique).
+
+## Ajout du 8/12
+
+- **Édimbourg, chapitre 3 « La fête d'Arthur »** : en jeu, en texte (voix à enregistrer). Nouvelles mécaniques : le **calendrier** (barrer les jours où un habitant n'est pas libre, d'après ce qu'il vient de dire) et l'**invitation** à remettre dans l'ordre. Les habitants se consultent dans l'ordre qu'on veut. Mr Crane est un personnage en code.
+- **Site de présentation** dans `site/` (en anglais), en ligne à hbasch.github.io/petite-ville/site/.
