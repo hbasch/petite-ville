@@ -52,7 +52,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.png" alt="" width="192" height="192">Chatterville</a>
   <span class="tagline">A language-learning game for PC and phone</span>
-  <nav aria-label="Sections"><a class="pill" href="#towns">Towns</a><a class="pill" href="#method">Method</a><a class="pill" href="#status">Status</a><a class="pill" href="#about">About</a><a class="pill" href="#contact">Contact</a><a class="pill on" href="https://hbasch.github.io/petite-ville/">Play</a></nav>
+  <nav aria-label="Sections"><a class="pill" href="#towns">Towns</a><a class="pill" href="#method">Method</a><a class="pill" href="#pricing">Pricing</a><a class="pill" href="#status">Status</a><a class="pill" href="#about">About</a><a class="pill" href="#contact">Contact</a><a class="pill on" href="https://hbasch.github.io/petite-ville/">Play</a></nav>
 </div></header>
 
 <style>
@@ -78,7 +78,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
       <p>You arrive in a town where nobody speaks your language. You listen to the residents, point, answer with a gesture, and start speaking when you are ready. English in Edinburgh, Polish in Wrocław, Spanish in Coyoacán, Mexico City.</p>
       <div class="btns"><a class="btn dark" href="https://hbasch.github.io/petite-ville/">Play the prototype</a><a class="btn light" href="#contact">Get updates</a></div>
       <div class="devs"><span>PC</span><span>Phone</span><span>Free, in the browser</span></div>
-      <p class="small">Nothing to install. All images on this page are unedited screenshots from the prototype.</p>
+      <p class="small"><strong>Pay once, keep it forever: no subscription, no ads.</strong> The opening of every town is free. Nothing to install. All images on this page are unedited screenshots from the prototype.</p>
     </div>
   </section>
 </main>
@@ -122,11 +122,32 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 .cols p{font-size:16px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.plan{background:#fff;border-radius:16px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.plan.main{background:var(--navy);color:#f3f1ff}
+.plan h3{font-size:20px}.plan .amt{font:700 34px/1 "Inter Tight",sans-serif;margin:4px 0}
+.plan p{margin:0;font-size:15px}.plan ul{margin:6px 0 10px;padding-left:18px;font-size:15px}.plan li{margin-bottom:4px}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.plan.main .btn{background:#fff;color:var(--ink)}
+.soon{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#ffe08a;color:#3a2a00;align-self:flex-start}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap block" id="pricing">
+  <h2>Free to start, pay once to continue</h2>
+  <div class="price">
+    <div class="plan"><h3>The opening</h3><div class="amt">Free</div><p>Available now.</p><ul><li>The first chapter or days of every town</li><li>No account, no ads</li></ul><a class="btn dark" href="https://hbasch.github.io/petite-ville/">Play now</a></div>
+    <div class="plan main"><span class="soon">Not on sale yet</span><h3>One town, the whole story</h3><div class="amt">about €10</div><p>One payment. Yours to keep.</p><ul><li>Every chapter of one town</li><li>All voices and word reviews</li><li>Updates to that town included</li></ul><a class="btn" href="#contact">Tell me when it opens</a></div>
+    <div class="plan"><span class="soon">Not on sale yet</span><h3>The traveller's pass</h3><div class="amt">about €20</div><p>One payment for every town.</p><ul><li>All current towns</li><li>New journeys sold as separate stories later, never as a subscription</li></ul><a class="btn dark" href="#contact">Tell me when it opens</a></div>
+  </div>
+  <p class="small">Prices are indicative and may change before launch. Chatterville is a world that keeps growing: each town's first story is one chapter of a longer journey through the country.</p>
+</section>
+
 <div class="band cream"><section class="wrap block" id="status" style="padding-top:8px">
   <h2>Where the project stands</h2>
   <div class="cols">
     <div><h3>Works today</h3><ul><li>Three towns, in any recent browser</li><li>424 recorded voice lines (333 English, 91 Polish)</li><li>12 new words per story day, each heard several times</li><li>Menus in 7 languages</li><li>No account needed</li></ul></div>
-    <div style="grid-column:span 2"><h3>Business model</h3><p>Still being worked out. The likely direction is close to Duolingo's: the game stays free to play, with an optional paid subscription for extra content. Nothing is on sale today.</p></div>
+    <div style="grid-column:span 2"><h3>Business model</h3><p>Free opening, then a one-time payment per town. No subscription and no ads. New stories will come as separate journeys you can buy if you want to keep travelling. Nothing is on sale today.</p></div>
   </div>
 </section>
 

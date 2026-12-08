@@ -149,7 +149,7 @@
   function finish() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); T.actor('maya', { free: 1 }); T.actor('brodie', { free: 1 }); }
     set('step', 'done'); set('obj', ''); L.firstWin = 1; L.met = L.met || {}; L.met.maya = 1; L.met.brodie = 1; A().save(); carnet(); refresh();
-    K.caption(tx('🌮 Tomorrow, you run the fonda.', '🌮 Demain, c’est toi qui tiens la fonda.'), () => setTimeout(day2, 400));
+    K.caption(tx('🌮 Tomorrow, you run the fonda.', '🌮 Demain, c’est toi qui tiens la fonda.'), () => { if (window.PVAskSignup) PVAskSignup(); setTimeout(() => (window.PVRevise ? PVRevise(WORDS, day2) : day2()), 400); });
   }
 
   /* ================= jour 2 « Dos tacos, una agua » ================= */
@@ -184,12 +184,13 @@
   function finish2() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); ['maya', 'brodie', 'okafor', 'rosa'].forEach(id => T.actor(id, { free: 1 })); }
     set('step', 'done2'); set('obj', ''); A().save(); carnet(); refresh();
+    if (window.PVAskSignup) PVAskSignup();
     K.caption(tx('🖼️ Your grandmother, in front of this fonda? Lupita said no more… (day 3 is coming soon)', '🖼️ Ta grand-mère, devant cette fonda ? Lupita n’en a pas dit plus… (le jour 3 arrive bientôt)'));
   }
   function resume() {
     const s = st(), T = town(); if (!T || !T.actor) { setTimeout(resume, 400); return; }
     if (s.step === 'follow' || s.step === 'fonda') { T.actor('maya', { show: true }); follow(); return; }
-    if (s.step === 'done' || s.step === 'd2_morning') { day2(); return; }
+    if (s.step === 'done') { window.PVRevise ? PVRevise(WORDS, day2) : day2(); return; } if (s.step === 'd2_morning') { day2(); return; }
     if (s.step === 'd2_market') { T.actor('maya', { show: true }); toMarket(); return; }
     if (s.step === 'd2_service' || s.step === 'd2_evening') { T.actor('maya', { show: true }); toService(); return; }
     station();

@@ -188,7 +188,7 @@
   }
   function finish() {
     const T = town(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); ['rosa', 'okafor', 'leo', 'pemberton', 'tom'].forEach(id => T.actor(id, { free: 1 })); T.actor('tom', { show: false }); T.actor('okafor', { home: 1 }); T.actor('pemberton', { home: 1 }); }
-    set('step', 'done'); set('obj', ''); A().save(); if (A().reward) A().reward(60); refresh();
+    set('step', 'done'); set('obj', ''); A().save(); if (A().reward) A().reward(60); refresh(); if (window.PVAskSignup) PVAskSignup();
     K.caption(tx('📼 That night, the cassette again. New words come out: “hospital”… “March”… “the box under the roses”.', '📼 Cette nuit-là, la cassette. De nouveaux mots ressortent : « hospital »… « March »… « the box under the roses ».'), () =>
       K.card(tx('Chapter 3 complete!', 'Chapitre 3 terminé !'), tx('Crane is lying, and the whole square knows it. Now you need written proof. Chapter 4 is coming soon.', 'Crane ment, et toute la place le sait. Il te faut maintenant une preuve écrite. Le chapitre 4 arrive bientôt.'), [[tx('Keep exploring', 'Continuer à explorer'), () => {}]]));
   }

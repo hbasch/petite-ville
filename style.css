@@ -738,3 +738,21 @@ body.dlg-open #netActs,body.inBakery #netActs,body.inBakery #netLabs{display:non
 
 /* (07/12) geste + sa version polonaise à dire */
 .opt.gest b.say{font-size:19px;margin-left:6px;vertical-align:middle;font-weight:800}
+
+/* (08/12) l'onde de voix dans la bulle : cinq barres qui dansent tant que quelqu'un parle */
+#dWave{display:none;align-items:center;gap:3px;height:20px}
+body.speaking #dWave{display:inline-flex}
+#dWave b{width:4px;height:6px;border-radius:2px;background:var(--teal,#1fb5a3);animation:dwave .7s ease-in-out infinite}
+#dWave b:nth-child(2){animation-delay:.12s}#dWave b:nth-child(3){animation-delay:.24s}#dWave b:nth-child(4){animation-delay:.36s}#dWave b:nth-child(5){animation-delay:.48s}
+@keyframes dwave{0%,100%{height:5px}50%{height:19px}}
+@media (prefers-reduced-motion:reduce){#dWave b{animation:none;height:12px}}
+/* (08/12) pendant un chapitre, le haut de l'écran s'allège : on garde le profil, la carte et le sac */
+body.story-on #streakPill,body.story-on #goalPill,body.story-on #photoBtn,body.story-on #timeBtn{display:none!important}
+/* (08/12) bulle plus légère pendant l'histoire, et sur grand écran elle se range en bas à gauche pour laisser voir le personnage */
+body.story-on #dlg .mini,body.story-on #dlg .optsLbl{display:none}
+@media(min-width:900px){#dlg{inset:auto auto 0 0;align-items:flex-start;width:min(46vw,560px);padding-left:24px}}
+/* (08/12) proposition de compte, en bas de l'écran */
+#signAsk{position:fixed;z-index:30;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.3s;background:#fff8ee;color:#2a2233;border-radius:18px;padding:14px 16px;width:min(92vw,420px);box-shadow:0 14px 34px -12px rgba(0,0,0,.55);display:grid;gap:8px;text-align:left}
+#signAsk.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#signAsk p{margin:0;font-size:15px;line-height:1.4}#signAsk .link{justify-self:center;color:#7a5d48}
+body.dlg-open #signAsk{display:none}

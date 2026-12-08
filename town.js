@@ -1180,6 +1180,8 @@ for (let i = 0; i < (COUNTRY === 'pl' ? 11 : 6); i++) {
 tmark('décor de la place');
 /* ---------- habitants en pâte (modelés dans clay.js, partagés avec la boulangerie) ---------- */
 const makeChar = lk => PVClay.char(Object.assign({ leaf: PAL.leaf }, lk), { blob });
+/* (08/12) l'onde de voix : trois images de barres qui dansent au-dessus de celui qui parle */
+const waveT = [[.35, .8, .5, 1, .45], [.7, .4, 1, .55, .8], [.5, 1, .65, .35, .6]].map(hs => tex(128, 128, g => { g.fillStyle = '#fff8ee'; g.beginPath(); g.arc(64, 56, 46, 0, TAU); g.fill(); g.beginPath(); g.moveTo(48, 92); g.lineTo(60, 122); g.lineTo(74, 94); g.fill(); g.fillStyle = '#1fb5a3'; hs.forEach((h, i) => { const bh = 52 * h, x = 30 + i * 15; g.beginPath(); g.moveTo(x + 4, 56 - bh / 2); g.arcTo(x + 8, 56 - bh / 2, x + 8, 56 + bh / 2, 4); g.arcTo(x + 8, 56 + bh / 2, x, 56 + bh / 2, 4); g.arcTo(x, 56 + bh / 2, x, 56 - bh / 2, 4); g.arcTo(x, 56 - bh / 2, x + 8, 56 - bh / 2, 4); g.fill(); }); }));
 const bubbleT = tex(128, 128, (g) => { g.fillStyle = '#fff8ee'; g.beginPath(); g.arc(64, 56, 46, 0, TAU); g.fill(); g.beginPath(); g.moveTo(48, 92); g.lineTo(60, 122); g.lineTo(74, 94); g.fill(); g.fillStyle = '#2a2233'; [40, 64, 88].forEach(x => { g.beginPath(); g.arc(x, 56, 8, 0, TAU); g.fill(); }); });
 const questT = tex(128, 128, (g) => { g.fillStyle = '#ffb547'; g.beginPath(); g.arc(64, 56, 48, 0, TAU); g.fill(); g.beginPath(); g.moveTo(48, 94); g.lineTo(60, 124); g.lineTo(76, 96); g.fill(); g.strokeStyle = '#fff8ee'; g.lineWidth = 6; g.beginPath(); g.arc(64, 56, 44, 0, TAU); g.stroke(); g.fillStyle = '#1d2142'; g.font = '800 64px "Baloo 2",Nunito,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', 64, 60); });
 const heartT = tex(128, 128, (g) => { g.fillStyle = '#ff6f91'; g.strokeStyle = '#fff8ee'; g.lineWidth = 7; g.beginPath(); g.moveTo(64, 108); g.bezierCurveTo(10, 70, 18, 18, 64, 40); g.bezierCurveTo(110, 18, 118, 70, 64, 108); g.closePath(); g.fill(); g.stroke(); });
@@ -1207,7 +1209,7 @@ const glasses = new THREE.Group();
 const MAYA_A = G - 1.8; /* (30/11) Maya attend près de la fontaine, entre deux bancs (à G + .62 elle bouchait l'étal des légumes) */
 person('maya', { skin: SK[3], hair: '#1a1a22', style: 'curly', lashes: true, eyes: '#3a2418', outfit: 'hoodie', shirt: '#9fd8bf', /* (29/11) vert menthe : en jaune on la confondait avec le voleur */ backpack: PAL.accent, pants: '#2f3a5a', shoes: '#f4efe6' }, 'idle', Math.sin(MAYA_A) * 4.7, Math.cos(MAYA_A) * 4.7, MAYA_A + Math.PI); /* (30/11) Maya ne marche plus : elle suivait le promeneur au chien sur le même cercle (« trop creepy ») ; elle attend au bord de la place */
 { const a = G - .55, r = 5.6 - .95; person('sam', { skin: SK[2], hair: '#3a2418', style: 'cap', hat: PAL.roofs[0], mustache: true, eyes: '#3a2418', shirt: '#f3efe6', stripes: PAL.roofs[0], rolled: true, apron: '#c99a62' }, 'idle', Math.sin(a) * r, Math.cos(a) * r, a); }
-[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => (mobile && i !== 1) || i === 2 || (COUNTRY === 'pl' && i !== 1) ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
+[[SK[0], '#e8c070', 'bob', PAL.walls[4], '#3a3a4a', 'dress'], [SK[2], '#2a1a12', 'short', PAL.roofs[1], '#5a4a3a', 'cardigan'], [SK[1], '#8a3a1e', 'bun', PAL.walls[2], '#3a3a5a', 'hoodie']].forEach(([s, h, st, sh, pa, of], i) => true /* (08/12) plus de passants : « toujours trop de PNJ », et ils ressemblaient à des jumeaux de Maya */ ? null : person('passerby', { skin: s, hair: h, style: st, fringe: i !== 1, shirt: sh, pants: pa, outfit: of, lashes: i !== 1, tote: i === 0 ? '#efe3cf' : null, balloon: i === 2 ? '#e8423a' : null }, 'walk', 0, 0, 0, { r: i === 1 ? 6.6 : rnd(6.5, DA_AC ? 7.2 : 8.2), /* version village : le cercle ne traverse plus la haie côté caméra */ a: rnd(0, TAU), sp: (i === 1 ? .05 : rnd(.05, .085)) * (i % 2 ? 1 : -1), pause: 0, dog: i === 1 }));
 /* ---------- personnages de l'histoire (chapitre 1) : cachés tant que l'histoire n'en a pas besoin ---------- */
 const angOf = id => { const i = B.findIndex(b => b.id === id); return i < 0 ? G + Math.PI : a0 + span * i / (B.length - 1); };
 const spotAt = (a, r) => [Math.sin(a) * r, Math.cos(a) * r];
@@ -1801,7 +1803,7 @@ function makeDog() {
   return { d, P, t: 0, moving: false };
 }
 const dog = makeDog();
-{ const o = people.find(p => p.dog); dog.d.position.set(Math.sin(o.a) * (o.r - .25), 0, Math.cos(o.a) * (o.r - .25)); }
+{ const o = people.find(p => p.dog); if (!o) dog.d.visible = false; /* (08/12) plus de promeneur : son chien disparaît avec lui */ else dog.d.position.set(Math.sin(o.a) * (o.r - .25), 0, Math.cos(o.a) * (o.r - .25)); }
 const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5, 0), C('#d8323c', { bumpScale: 0 }), 0, 0, 0); leash.userData.keep = true; leash.userData.noCast = true;
 {
   const a = G - 1.2, cat = item('cat'); cat.position.set(Math.sin(a) * 4.1, .58, Math.cos(a) * 4.1); cat.rotation.y = a + Math.PI + .25;
@@ -2734,9 +2736,9 @@ function updatePeople(dt, t) {
     const mouthOpen = isTalk && speaking ? (.4 + Math.abs(Math.sin(o.t * 14)) * .9) : .01;
     P.open.scale.y += (mouthOpen - P.open.scale.y) * .4; P.smile.visible = !o.glb && P.open.scale.y < .3;
     if (o.bub) {
-      const heart = o.heartUntil > t, mp = heart ? heartT : o.quest ? questT : bubbleT;
+      const wav = isTalk && speaking, heart = o.heartUntil > t, mp = wav ? waveT[Math.floor(t * 7) % 3] : heart ? heartT : o.quest ? questT : bubbleT;
       if (o.bub.material.map !== mp) { o.bub.material.map = mp; o.bub.material.needsUpdate = true; }
-      o.bub.visible = !isTalk && (heart || o.quest || dist < 9); const sc = o.quest && !heart ? .58 : .42; o.bub.scale.set(sc, sc, 1);
+      o.bub.visible = wav || (!isTalk && (heart || o.quest || dist < 9)); const sc = wav ? .5 : o.quest && !heart ? .58 : .42; o.bub.scale.set(sc, sc, 1);
       o.bub.position.y = 1.78 + Math.sin(o.t * (o.quest ? 4 : 2.5)) * (o.quest ? .08 : .04);
     }
     if (o.happy > 0) happyPose(o, P, dt);

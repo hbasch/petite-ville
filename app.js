@@ -1877,6 +1877,7 @@ boot().catch(err => { console.error(err); renderOnb(); $('onb').classList.remove
 /* (29/11) on s'éloigne d'un habitant en pleine discussion : on ferme (comme le bouton ×) */
 window.PVWalkAway = () => { if ($('dlg').classList.contains('hidden')) return; show(null); };
 window.PVA = {
+  signup: () => openAuth('signup'), guest: () => !user, canAuth: () => typeof SB !== 'undefined' && !!SB, /* (08/12) proposer un compte */
   L: () => L, P: () => P, t: () => T, save: () => save(), town: () => town, today: () => today(), cardPhoto: () => cardPhoto, ui: () => ui,
   addFood(n) { L.catFood = Math.max(0, (L.catFood || 0) + n); save(); }, catFood: () => L.catFood || 0, hasCat: () => !!L.myCat,
   /* (29/11) une petite carte « objet ajouté » (accessoire acheté, cadeau) */

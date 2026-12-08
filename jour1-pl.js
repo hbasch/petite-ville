@@ -270,7 +270,7 @@
   function finish() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); }
     set('step', 'done'); set('obj', ''); L.firstWin = 1; L.met = L.met || {}; L.met.maya = 1; L.met.baker = 1; A().save(); carnet(); refresh();
-    setTimeout(day2, 600); /* (04/12) le lendemain matin, le jour 2 enchaîne */
+    setTimeout(() => { if (window.PVAskSignup) PVAskSignup(); }, 300); setTimeout(() => rev(WORDS, day2), 600); /* (04/12) le lendemain matin, le jour 2 enchaîne */
   }
 
   /* ================= jour 2 « Czerwona walizka » ================= */
@@ -283,6 +283,8 @@
       else if (nag && Date.now() - last > 16000) { last = Date.now(); nag(); } }, 400);
   }
   /* scène 1 : le matin chez Tom ; ta valise est grande et rouge */
+  /* (08/12) au matin d'un nouveau jour, une courte révision des mots de la veille */
+  const rev = (w, cb) => window.PVRevise ? PVRevise(w, cb) : cb();
   function day2() {
     const T = town(); if (!T || !T.actor) { setTimeout(day2, 400); return; }
     busy = true; T.lock(true); step('d2_morning'); if (T.suitcase) T.suitcase(null); if (T.placeAtBakery) T.placeAtBakery(); if (T.setHour) T.setHour(8.2);
@@ -353,7 +355,7 @@
   function finish2() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); }
     try { T.milkStand(['me', 'tom', 'maya']); T.crowd(false); } catch (e) { /* */ } if (T && T.actor) T.actor('tom', { show: false }); set('step', 'done2'); set('obj', ''); L.met = L.met || {}; L.met.rosa = 1; L.met.okafor = 1; A().save(); carnet(); refresh();
-    K.caption(tx('👵 Tomorrow: your grandmother. Kuźnicza Street, number 7.', '👵 Demain : ta grand-mère. Rue Kuźnicza, numéro 7.'), () => setTimeout(day3, 400));
+    K.caption(tx('👵 Tomorrow: your grandmother. Kuźnicza Street, number 7.', '👵 Demain : ta grand-mère. Rue Kuźnicza, numéro 7.'), () => { if (window.PVAskSignup) PVAskSignup(); setTimeout(() => rev(WORDS2, day3), 400); });
   }
 
   /* ================= (07/12) jour 3 « Babcia » ================= */
@@ -401,6 +403,7 @@
   function finish3() {
     const T = town(), L = A().L(); busy = false; if (T) { T.lock(false); if (T.setHour) T.setHour(null); T.actor('maya', { show: true, home: 1 }); }
     set('step', 'done3'); set('obj', ''); L.met = L.met || {}; L.met.brodie = 1; A().save(); carnet(); refresh();
+    if (window.PVAskSignup) PVAskSignup();
     K.caption(tx('🥟 Tomorrow, Babcia teaches you to make pierogi (day 4 is coming soon). Meanwhile, walk around Wrocław!', '🥟 Demain, Babcia t’apprend les pierogi (le jour 4 arrive bientôt). En attendant, promène-toi dans Wrocław !'));
   }
 
@@ -411,12 +414,12 @@
     if (k === 'follow') { T.actor('maya', { show: true }); follow(); return; }
     if (k === 'rynek' || k === 'dwarfs' || k === 'hungry') { hungry(); return; } /* 'dwarfs' : ancienne sauvegarde */
     if (k === 'bakery' || k === 'tom') { set('step', 'bakery'); objective(OBJ.bakery()); return; }
-    if (k === 'done' || k === 'd2_morning') { day2(); return; }
+    if (k === 'done') { rev(WORDS, day2); return; } if (k === 'd2_morning') { day2(); return; }
     if (k === 'd2_station') { T.actor('maya', { show: true }); toStation(); return; }
     if (k === 'd2_town' || k === 'd2_counter') { T.actor('maya', { show: true }); toTownhall(); return; }
     if (k === 'd2_card') { T.actor('maya', { show: true }); postcard(); return; } /* (04/12) avant : on sautait la carte postale de Babcia */
     if (k === 'd2_milk' || k === 'd2_pierogi') { T.actor('maya', { show: true }); evening(); return; }
-    if (k === 'done2' || k === 'd3_morning') { day3(); return; }
+    if (k === 'done2') { rev(WORDS2, day3); return; } if (k === 'd3_morning') { day3(); return; }
     if (k === 'd3_flowers') { T.actor('maya', { show: true }); toFlorist(); return; }
     if (k === 'd3_street') { T.actor('maya', { show: true }); toStreet(); return; }
     if (k === 'd3_door' || k === 'd3_babcia' || k === 'd3_home') { T.actor('maya', { show: true }); toStreet(); return; }

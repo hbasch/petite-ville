@@ -15,7 +15,7 @@
 - **Pour qui** : des débutants adultes (de A0 à B1), francophones d'abord.
 - **Où** : dans le navigateur, **pensé pour le téléphone** (iPhone et Safari en priorité ; l'appareil de test est un iPhone 13 mini). Pas d'appli à installer pour l'instant.
 - **Le ton** : pâte à modeler, chaleureux, caméra façon Animal Crossing. Côté récit, la référence est Kingdom Come: Deliverance : on part de rien, chaque action a un sens dans l'histoire, et on ne peut pas échouer.
-- **Modèle économique** : en réflexion (8/12). Piste d'origine : freemium avec abonnement annuel d'environ 10 €. Piste étudiée le 8/12 : début gratuit, achat unique par ville, abonnement plus tard (voir `FICHE-REPRISE.md`).
+- **Modèle économique** (décidé le 8/12) : pas d'abonnement, pas de publicité ; début de chaque ville gratuit, puis achat unique ; l'univers continue ensuite avec d'autres histoires vendues à part. Historique : Piste d'origine : freemium avec abonnement annuel d'environ 10 €. Piste étudiée le 8/12 : début gratuit, achat unique par ville, abonnement plus tard (voir `FICHE-REPRISE.md`).
 - **En ligne** : https://hbasch.github.io/petite-ville/ (GitHub Pages, branche `main`).
 
 ## 2. Principes non négociables
@@ -230,3 +230,4 @@
 
 - **Édimbourg, chapitre 3 « La fête d'Arthur »** : en jeu, en texte (voix à enregistrer). Nouvelles mécaniques : le **calendrier** (barrer les jours où un habitant n'est pas libre, d'après ce qu'il vient de dire) et l'**invitation** à remettre dans l'ordre. Les habitants se consultent dans l'ordre qu'on veut. Mr Crane est un personnage en code.
 - **Site de présentation** dans `site/` (en anglais), en ligne à hbasch.github.io/petite-ville/site/.
+- **Plus de passants** sur la place (8/12). **Révision** des mots de la veille au matin de chaque jour. **Onde de voix** quand un personnage parle. **Proposition de compte** en fin de jour pour les invités.
