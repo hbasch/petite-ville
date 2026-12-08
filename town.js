@@ -86,7 +86,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(mobile ? 70 : 62, innerWidth / innerHeight, .2, 420);
 const rnd = (a, b) => a + Math.random() * (b - a);
 const TAU = Math.PI * 2;
-const SEG = mobile ? 4 : 6;
+const SEG = mobile ? 3 : 6;
 
 /* ---------- palettes (choisies avec Claude Design) ---------- */
 const PALS = {
@@ -145,7 +145,8 @@ function rbox(w, h, d, r, seg) {
   /* (07/12) sans nombre de segments demandé : 3 segments par axe, les lignes posées juste au début de l'arrondi (là où elles servent),
      au lieu de 6 lignes régulières dont la plupart tombaient sur le plat : 4 fois moins de triangles, même arrondi.
      Un axe très arrondi (rayon > 35 % de la demi-largeur) garde ses segments réguliers. */
-  const auto = !seg; seg = seg || SEG; r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001);
+  const auto = !seg; seg = seg || SEG;
+  if (mobile && !auto) seg = Array.isArray(seg) ? seg.map(n => n > 3 ? Math.max(3, Math.round(n * .6)) : n) : (seg > 3 ? Math.max(3, Math.round(seg * .6)) : seg); /* (08/12) téléphone : moins de lignes sur les boîtes arrondies */ r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001);
   const H3 = [w / 2, h / 2, d / 2], tight = H3.map(H => auto && r > 0 && r < H * .35);
   const sg3 = Array.isArray(seg) ? seg : [seg, seg, seg].map((n, i) => tight[i] ? 3 : n), g = new THREE.BoxGeometry(w, h, d, sg3[0], sg3[1], sg3[2]); if (r <= 0) return g;
   const p = g.attributes.position, v = new THREE.Vector3(), inn = new THREE.Vector3();
@@ -160,7 +161,7 @@ function bend(g, R, fl) { const p = g.attributes.position; for (let i = 0; i < p
 function lump(g, a, f) { f = f || 1.3; const p = g.attributes.position; const s = rnd(0, 10); for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = Math.sin(x * 2.1 * f + s) * Math.cos(z * 1.7 * f + y * 1.3 * f + s) + Math.sin(y * 2.7 * f + s) * .5; p.setXYZ(i, x + n * a, y + n * a * .5, z + n * a); } g.computeVertexNormals(); return g; }
 const geoCache = {};
 function G_(key, fn) { return geoCache[key] || (geoCache[key] = fn()); }
-const DET = mobile ? .7 : 1, seg_ = s => Math.max(6, Math.round((s || 18) * DET));
+const DET = mobile ? .5 /* (08/12) .7 : 183 000 triangles par image sur téléphone, surtout des arrondis invisibles à cette taille */ : 1, seg_ = s => Math.max(6, Math.round((s || 18) * DET));
 const sph = (r, s) => new THREE.SphereGeometry(r, seg_(s), Math.max(6, Math.round(seg_(s) * .7)));
 const cyl = (a, b, h, s) => new THREE.CylinderGeometry(a, b, h, seg_(s));
 function mk(geo, mat, x, y, z, p) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); (p || scene).add(m); return m; }
@@ -1155,7 +1156,7 @@ if (NOEL) {
     colliders.push({ x, z, r: 1.3 }); sblob(x, z, 1.4, 1.0, a2 + Math.PI);
   });
   /* neige qui tombe autour du joueur */
-  const SN = mobile ? 220 : 450, sp2 = new Float32Array(SN * 3), sv = [];
+  const SN = mobile ? 100 : 450, sp2 = new Float32Array(SN * 3), sv = [];
   for (let k = 0; k < SN; k++) { sp2.set([rnd(-14, 14), rnd(0, 12), rnd(-14, 14)], k * 3); sv.push(rnd(.5, 1.1)); }
   const sg2 = new THREE.BufferGeometry(); sg2.setAttribute('position', new THREE.BufferAttribute(sp2, 3));
   snow = new THREE.Points(sg2, new THREE.PointsMaterial({ color: '#ffffff', size: .12, transparent: true, opacity: .9, depthWrite: false })); snow.userData.v = sv; snow.frustumCulled = false; scene.add(snow);
@@ -2205,6 +2206,7 @@ if (grassTop.setGrassMap) {
 
 tmark('rue, herbe');
 /* regroupement des objets immobiles : beaucoup moins d'appels de dessin */
+if (/[?&]trimesure\b/.test(location.search)) { /* (08/12) mesure : triangles par objet, avant la fusion du décor */ const by = {}; scene.traverse(o => { if (!o.isMesh || !o.geometry) return; const g = o.geometry; let n = (g.index ? g.index.count : g.attributes.position.count) / 3; if (o.isInstancedMesh) n *= o.count; let p = o, k = '?'; while (p) { if (p.userData && p.userData.id) { k = p.userData.id; break; } p = p.parent; } by[k] = (by[k] || 0) + n; }); window.PVTRI = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 40).map(([k, n]) => k + ' ' + Math.round(n / 100) / 10 + 'k'); }
 PVClay.bake(scene);
 /* mode léger : les décors fixes (façades, étals, lampadaires, cabine, château) de toutes les maisons sont fusionnés
    en quelques grands objets, une fois par matière : beaucoup moins d'appels de dessin, surtout sur téléphone.

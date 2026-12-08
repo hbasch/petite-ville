@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 8/12, 20 h : passe téléphone (gain modeste, mesuré)
+
+- Détail des formes sur téléphone : `DET` .7 → .5, boîtes arrondies avec moins de lignes, neige 220 → 100 flocons. Mesure sans écran (Édimbourg, vue téléphone) : **183 000 → 170 000 triangles par image** (-7 %), 63 appels de dessin. Rendu vérifié sur capture.
+- Déjà en place avant cette passe, donc rien à gagner : pas de halo (bloom) sur téléphone, ombres refaites seulement quand le soleil bouge, personnages sans ombre projetée.
+- `?trimesure` : remplit `window.PVTRI` (triangles par objet avant la fusion du décor). Résultat : les boutiques font ~10 000 triangles chacune, les personnages en code 10 000 à 15 000 chacun (cachés dès que leur modèle Meshy est chargé).
+- **Conclusion** : les triangles ne sont probablement pas la cause des saccades sur iPhone (170 000 triangles et ~400 000 pixels, c'est peu pour cet appareil). Pistes : à-coups pendant le chargement des modèles (un par un, pendant qu'on joue), compilation des matériaux, ramasse-miettes. **Il faut une capture `?bench` ou `?debug` prise sur l'iPhone** pour trancher. La version « légère » du matériau a déjà été essayée le 5/12 et retirée (pire sur iPhone).
+
 ## 8/12, 19 h : place vidée, onde de voix, révision, proposition de compte, prix sur le site
 
 - **Plus aucun passant** (ni le promeneur ni son chien) dans les trois villes : « toujours trop de PNJ ».
