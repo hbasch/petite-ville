@@ -51,7 +51,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 </style>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.png" alt="" width="192" height="192">Chatterville</a>
-  <span class="tagline">A language-learning game for phones and PC</span>
+  <span class="tagline">A language-learning game for PC and phone</span>
   <nav aria-label="Sections"><a class="pill" href="#towns">Towns</a><a class="pill" href="#method">Method</a><a class="pill" href="#status">Status</a><a class="pill" href="#about">About</a><a class="pill" href="#contact">Contact</a><a class="pill on" href="https://hbasch.github.io/petite-ville/">Play</a></nav>
 </div></header>
 
@@ -67,6 +67,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.dark{background:var(--navy);color:#fff}.btn.light{background:#fff;color:var(--ink)}
 .small{font-size:14px;color:var(--soft);margin-top:12px}
+.devs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.devs span{background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px}
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.hero .mark{padding:6px;font-size:0;gap:0}}
 </style>
 <main class="wrap" id="top">
@@ -76,13 +77,17 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
     <div>
       <p>You arrive in a town where nobody speaks your language. You listen to the residents, point, answer with a gesture, and start speaking when you are ready. English in Edinburgh, Polish in Wrocław, Spanish in Coyoacán, Mexico City.</p>
       <div class="btns"><a class="btn dark" href="https://hbasch.github.io/petite-ville/">Play the prototype</a><a class="btn light" href="#contact">Get updates</a></div>
-      <p class="small">Free, in the browser, on phones and PC. Nothing to install. All images on this page are unedited screenshots from the prototype.</p>
+      <div class="devs"><span>PC</span><span>Phone</span><span>Free, in the browser</span></div>
+      <p class="small">Nothing to install. All images on this page are unedited screenshots from the prototype.</p>
     </div>
   </section>
 </main>
 
 <style>
 .block{padding-top:56px;padding-bottom:8px}
+.band{margin-top:64px;padding:8px 0 64px}
+.band.navy{background:var(--navy);color:#f3f1ff}.band.navy .tile p,.band.navy .small{color:#c9c8ec}.band.navy a{color:#fff}
+.band.cream{background:#fbf5e8;color:var(--ink)}.band.cream .small{color:#4a4036}
 .block>h2{margin-bottom:22px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
 .tile img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--card)}
@@ -101,7 +106,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
   </div>
 </section>
 
-<section class="wrap block" id="method">
+<div class="band navy"><section class="wrap block" id="method">
   <h2>Understand first, speak later</h2>
   <div class="grid">
     <article class="tile"><img src="img/w-directions.jpg" alt="Wrocław: Maya says W lewo, the player answers by tapping the left arrow" width="1600" height="900"><h3>Listen and show</h3><p>Maya says “W lewo!” and you tap the left arrow. Getting it right proves you understood, without translating.</p></article>
@@ -109,7 +114,7 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
     <article class="tile"><img src="img/w-crane.jpg" alt="Edinburgh: Mr Crane shows a signed paper, the player picks an answer" width="1600" height="900"><h3>Speak when ready</h3><p>Say the answer into the microphone, or tap it. Difficulty is a setting: same story, longer sentences. Shown here for a French speaker.</p></article>
   </div>
   <p class="small" style="max-width:80ch">The approach draws on Total Physical Response, developed by psychologist James J. Asher in the 1960s (<a href="https://en.wikipedia.org/wiki/Total_physical_response">read more</a>), and on Automatic Language Growth, developed from 1984 by linguist J. Marvin Brown in Bangkok (<a href="https://en.wikipedia.org/wiki/J._Marvin_Brown">read more</a>): plenty of understandable listening before speaking.</p>
-</section>
+</section></div>
 
 <style>
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
@@ -117,12 +122,11 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
 .cols p{font-size:16px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="wrap block" id="status">
+<div class="band cream"><section class="wrap block" id="status" style="padding-top:8px">
   <h2>Where the project stands</h2>
   <div class="cols">
     <div><h3>Works today</h3><ul><li>Three towns, in any recent browser</li><li>424 recorded voice lines (333 English, 91 Polish)</li><li>12 new words per story day, each heard several times</li><li>Menus in 7 languages</li><li>No account needed</li></ul></div>
-    <div><h3>Not there yet</h3><ul><li>Smooth play on older phones</li><li>Native review of the Polish</li><li>Voices for the newest scenes and the Spanish</li><li>The rest of each story</li></ul></div>
-    <div><h3>Pricing plan</h3><p>The opening of every town stays free. The rest of the stories are planned behind a yearly subscription of around €10. Nothing is on sale yet.</p></div>
+    <div style="grid-column:span 2"><h3>Business model</h3><p>Still being worked out. The likely direction is close to Duolingo's: the game stays free to play, with an optional paid subscription for extra content. Nothing is on sale today.</p></div>
   </div>
 </section>
 
@@ -132,12 +136,12 @@ header nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
     <div style="grid-column:span 2"><p>Chatterville is designed and built by <strong>Hadrien Basch</strong>, an independent game developer and real-time 3D artist based in France. It runs on three.js in the browser and is tested first on an iPhone. Other projects: <a href="https://hbasch.github.io/">hbasch.github.io</a>.</p></div>
     <div><h3>Looking for</h3><ul><li>language teachers to try a chapter with a class</li><li>researchers in language acquisition</li><li>native speakers of Polish and Mexican Spanish</li><li>honest playtesters</li></ul></div>
   </div>
-</section>
+</section></div>
 
 <style>
-.contact{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,36px);margin:56px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 40px}
+.contact{background:#fff;border-radius:18px;padding:clamp(20px,3vw,36px);margin:64px auto 0;box-shadow:0 20px 40px -28px rgba(18,24,32,.5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px 40px}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.roles label{display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.roles label{display:flex;gap:8px;align-items:center;background:#eef3f9;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
 .roles input{width:18px;height:18px;accent-color:var(--navy)}
 form{display:grid;gap:12px}
 form label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
@@ -169,7 +173,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;margi
 </div></section>
 
 <style>
-footer{padding:40px 0 32px;font-size:14px;color:var(--soft)}
+footer{padding:36px 0 32px;font-size:14px;background:var(--navy);color:#c9c8ec;margin-top:64px}footer .brand{color:#fff}footer a{color:#fff}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 footer .brand{font-size:16px}footer .brand img{width:28px;height:28px;border-radius:7px}
 </style>
