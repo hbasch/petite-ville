@@ -8,7 +8,7 @@ exports.open=async(q,guest,opt={})=>{
  await pg.addInitScript(`localStorage.setItem('pv_help','1');localStorage.setItem('pv_nomic','1');localStorage.setItem('pv_perf','high');if(!localStorage.getItem('pv_guest'))localStorage.setItem('pv_guest',${JSON.stringify(JSON.stringify(guest))})`);
  await pg.route('**/*',route);
  pg.on('pageerror',e=>console.log('PAGEERR',String(e).slice(0,200)));
- await pg.goto('http://pv.test/index.html?local&test&debug&large'+q,{waitUntil:'load',timeout:90000});
+ await pg.goto('http://pv.test/index.html?local&test&debug&large&fps60'+q,{waitUntil:'load',timeout:90000});
  return {b,ctx,pg};
 };
 exports.sleep=ms=>new Promise(r=>setTimeout(r,ms));

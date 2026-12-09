@@ -8,6 +8,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## 9/12, soir : Shorts TikTok (rien publié)
 
+- **v3 (« images hachées »)** : mêmes 3 Shorts refilmés sans images sautées (le jeu sautait une image sur deux pendant le tournage pas à pas ; corrigé seulement pour le tournage), sans zoom de montage, sans voix anglaise : `tiktok/v3/`. Voir `outils/tiktok/LISEZMOI.md`.
 - **v2 (retours de l'utilisateur : meilleur son, pas de personnages hors Meshy, caméra moins proche, texte plus lent)** : 3 Shorts refaits dans `tiktok/v2/` (premier mot polonais 39 s, devlog 29 s, Édimbourg 22 s). Tout en pâte avec les modèles Meshy chargés ; les habitants sans modèle Meshy sont masqués ; caméra large (`&large`, discussions élargies) ; textes de 2,5 à 4 s ; musique du jeu (Suno) baissée sous les voix. Glow-up retiré (seulement d'anciennes versions). Détails : `outils/tiktok/LISEZMOI.md`.
 - v1 (ci-dessous) remplacée.
 

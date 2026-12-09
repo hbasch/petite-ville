@@ -13,3 +13,8 @@ Filmer le jeu en vertical sans écran, image par image, puis monter.
 - `escene.js` : une scène précise (Rosa : `PVT.openNpc('rosa')` ; Tom à Édimbourg : `PVT.enterBakery()` puis `openDlg()`).
 - Son (`edit.py`) : `assets/musique/village.mp3` en fond, baissée sous les voix (sidechaincompress), ambiance 0,18, clic du jeu, voix ×1,5, loudnorm -14.
 - Montage : `v2.py pol|dev|edi` (textes de 2,5 à 4 s).
+
+## Version 3 (9/12, « images hachées »)
+- Cause : pendant le tournage pas à pas, le jeu sautait une image sur deux (`idleSlow` → `ik = 2`) et les animations Meshy (`G.acc < 1 / 30`) ne se mettaient à jour qu'une image sur deux à cause de l'arrondi avec un pas de 1/30 s. `serve.js` corrige les deux à la volée (`ik = 1`, seuil 1/31) ; adresse avec `&fps60`. Le dépôt n'est pas modifié.
+- Montage sans zoom lent (`zrate=0`, le redimensionnement image par image tremblait). Voix anglaises jamais reprises (`voice=False` pour Rosa et Tom d'Édimbourg).
+- Tout relancer : `bash runall3.sh` puis `python3 v2.py pol|dev|edi`.
