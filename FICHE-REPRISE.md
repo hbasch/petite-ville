@@ -6,7 +6,7 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
-## 9/12, 10 h 30 : nouveau design (interface et graphismes) proposé avec Claude Design, en cours
+## 9/12, 11 h : nouveau design (interface et graphismes) proposé avec Claude Design
 
 - Demande de l'utilisateur : faire tourner Claude Design pour proposer un tout nouveau design de Chatterville, interface **et** graphismes.
 - **Trois pistes graphiques rendues pour de vrai dans le moteur**, derrière `?rendu=` (marche dans n'importe quelle ville) :
@@ -15,7 +15,11 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
   - `affiche` : affiche de voyage en gouache (palette réduite, ombres bleu nuit, lumières crème, contours dans la couleur, grain mat) ;
   - `non` : rendu normal. Une seule passe plein écran pour les trois (`makeAqua` dans `town.js`, shaders `AQ_FS`, `BD_FS`, `AF_FS`). Le contour se calcule sur les ruptures de profondeur (laplacien), donc les sols en pente ne se couvrent pas de traits.
 - Captures sans interface, format téléphone, rendu 2x, dans 3 villes (Édimbourg, Coyoacán, Florence) : `outils/tests/rendus_pistes.py` (cache l'interface, les pastilles du décor et `#wordTag`).
-- Maquettes en cours dans Claude Design (lien ajouté ici une fois publiées) : principes, palette et typographie de chaque piste, écrans téléphone (ville, dialogue, révision, mots), avant/après.
+- **Maquettes Claude Design** : https://claude.ai/artifact/UXMtPwGCmzZToG1LqGGWRQ (« Chatterville : nouveau design »). Une planche « Aujourd'hui », puis pour chaque piste une planche (couleurs, écriture, pièces, décor) et trois écrans téléphone : ville, dialogue, révision. Les décors sont les vraies captures du moteur.
+  - A « Carnet de voyage » : Fraunces, Literata, traduction au crayon (Caveat), tampons, étiquettes de bagage ; Florence.
+  - B « Ligne claire » : bulles attachées au personnage, cartouches jaunes pour l'objectif, traduction en « note du traducteur » ; Bangers et Comic Neue ; Coyoacán.
+  - C « Affiche de voyage » : grand titre de ville, progression en ligne de chemin de fer, aplats ; Big Shoulders et Work Sans ; Édimbourg.
+  - Recommandation de Claude : B pour l'interface du jeu (les bulles disent qui parle, le rendu est le plus léger, il unifie les modèles faits main et ceux de Meshy) ; l'aquarelle reste possible comme rendu propre à un pays (Florence).
 - Rien n'est décidé : l'utilisateur choisira une piste (ou un mélange) avant tout chantier d'interface.
 
 ## 8/12, 21 h 30 : rendu « aquarelle » pour Florence (brouillon)
