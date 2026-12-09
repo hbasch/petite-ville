@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cozy · moteur léger pour Chatterville</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Une table d'essai : la même place de Chatterville, quatre matières, et le compteur de ce que ça coûte.
+   Encre de nuit et miel, comme le jeu ; Baloo 2 pour les titres, Nunito pour le texte. */
+:root{--night:#1d2142;--honey:#ffb547;--paper:#fff8ee;--ink:#2a2233;--lav:#cfcce9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font:15px/1.45 Nunito,system-ui,sans-serif;color:#f3efff;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="La place de Chatterville en 3D"></canvas>
+
+<style>
+.top{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.pill{background:rgba(29,33,66,.88);border-radius:18px;padding:7px 14px;font:800 14px 'Baloo 2',sans-serif}
+.pill b{color:var(--honey)}
+.stats{text-align:right;font:700 13px Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.stats small{display:block;color:var(--lav);font-weight:600;font-size:11.5px}
+</style>
+<div class="top">
+  <div class="pill">Cozy · <b>moteur d'essai</b></div>
+  <div class="pill stats"><b id="fps">0</b> im/s · <b id="calls">0</b> appels · <b id="tris">0</b> triangles
+    <small>Le jeu actuel : 156 appels, 453 000 triangles</small></div>
+</div>
+
+<style>
+#bulles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bulle{position:absolute;left:0;top:0;background:var(--paper);color:var(--ink);border-radius:16px;padding:7px 13px;font-weight:700;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .18s;box-shadow:0 4px 0 rgba(42,34,51,.18)}
+.bulle.on{opacity:1}
+.bulle b{display:block;font:800 12px 'Baloo 2',sans-serif;color:#b56a1c;line-height:1.1}
+</style>
+<div id="bulles"></div>
+
+<style>
+#joy{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 178px);width:112px;height:112px;border-radius:50%;background:rgba(29,33,66,.4);border:2px solid rgba(255,255,255,.35);display:none;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--honey)}
+@media (pointer:coarse){#joy{display:block}}
+</style>
+<div id="joy" aria-hidden="true"><div id="knob"></div></div>
+
+<style>
+.panel{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(640px,calc(100% - 20px));background:rgba(29,33,66,.93);border-radius:22px;padding:10px}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#tabs button{border:0;border-radius:13px;min-height:50px;background:rgba(255,255,255,.08);color:#f3efff;font:800 14px/1.15 Nunito,sans-serif;cursor:pointer;padding:6px 4px}
+#tabs button small{display:block;font:600 11px/1.2 Nunito,sans-serif;color:var(--lav);margin-top:2px}
+#tabs button.on{background:var(--honey);color:var(--ink)}
+#tabs button.on small{color:#5a4a2a}
+#tabs button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.info{padding:8px 6px 2px}
+.info h1{font:800 20px/1.1 'Baloo 2',sans-serif;margin:0 0 2px;color:var(--honey)}
+.info p{margin:0;color:#e6e3f7;font-size:14px}
+.info .pour{color:var(--lav);font-size:13px;margin-top:4px}
+.info .pour b{color:#fff}
+.aide{color:var(--lav);font-size:12px;margin-top:4px}
+@media (max-width:520px){#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.info p{font-size:13px}.aide{display:none}}
+</style>
+<div class="panel">
+  <div id="tabs" role="group" aria-label="Style"></div>
+  <div class="info">
+    <h1 id="sname"></h1>
+    <p id="sdesc"></p>
+    <p class="pour">Irait bien pour : <b id="spour"></b></p>
+    <p class="aide">Flèches ou ZQSD pour marcher, ou clique sur le sol. Approche un habitant pour qu'il te parle.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="cozy.js"></script>
+<script src="ville.js"></script>
+</body>
+</html>
