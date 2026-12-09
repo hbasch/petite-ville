@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 9/12, 13 h : piste D « pixel art » (le monde entier en pixels)
+
+- Demande : un style graphique complètement différent pour le monde. Réponse : **`?rendu=pixel`**. La scène est rendue en basse définition (un pixel du jeu = 3 pixels d'écran sur téléphone, 4 sur ordinateur), agrandie sans lissage (`image-rendering: pixelated`), ramenée à une palette fixe de 32 couleurs (`PX_PAL` dans `town.js`) avec un tramage ordonné 4×4 et un contour sombre d'un pixel sur les silhouettes.
+- Avantage décisif : on calcule environ 10 fois moins de pixels, donc c'est le rendu le plus léger de tous ; il n'est jamais coupé par le réglage automatique de qualité (et il fige la résolution).
+- Ajouté au canevas Claude Design (rangée D : planche, Édimbourg, Coyoacán, Florence, détail en taille réelle).
+- Limites connues : léger scintillement des pixels quand la caméra bouge (pas de calage sur la grille), enseignes illisibles dans le décor (les mots restent dans l'interface).
+
 ## 9/12, 11 h : nouveau design (interface et graphismes) proposé avec Claude Design
 
 - Demande de l'utilisateur : faire tourner Claude Design pour proposer un tout nouveau design de Chatterville, interface **et** graphismes.

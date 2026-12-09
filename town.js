@@ -2651,7 +2651,7 @@ function makeFP() {
    Une passe et neuf lectures de texture : pas de flou en plusieurs passes, pour rester supportable sur téléphone. */
 /* (09/12) pistes graphiques à comparer, dans n'importe quelle ville : ?rendu=aqua | bd (ligne claire) | affiche (gouache, aplats) | non.
    Florence garde l'aquarelle par défaut. */
-const RENDU = (location.search.match(/[?&]rendu=(aqua|bd|affiche|non)\b/) || [])[1] || (COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search) ? 'aqua' : 'non');
+const RENDU = (location.search.match(/[?&]rendu=(aqua|bd|affiche|pixel|non)\b/) || [])[1] || (COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search) ? 'aqua' : 'non');
 const AQUA = RENDU !== 'non';
 let aq = null;
 const AQ_FS = `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 px; uniform float near; uniform float far; uniform vec3 paper; varying vec2 vUv;
@@ -2735,13 +2735,36 @@ const AF_FS = ST_LIB + `void main(){
   col *= 1. - (n1(sp * .7 * u) - .5) * .07 - (n1(sp * .05 * u + 5.) - .5) * .05;
   gl_FragColor = vec4(col, 1.);
 }`;
+/* (09/12) pixel art : toute la scène est rendue en basse définition (un pixel du jeu = 2 à 4 pixels de l'écran, agrandi sans
+   lissage par le navigateur), puis chaque pixel est ramené à une palette fixe de 32 couleurs avec un tramage ordonné (le
+   quadrillage de points des jeux 16 bits) et un contour sombre sur les silhouettes. Comme on calcule ~10 fois moins de pixels,
+   c'est aussi le rendu le plus léger pour le téléphone. */
+const PX_PAL = ['#1b1b2a', '#3a3346', '#5d5566', '#8b8193', '#c2b8b0', '#f2e8d5', '#fffaf0', '#6b3a2e', '#9a5a3c', '#c97b4a', '#e3a76a', '#f3cf8f',
+  '#a3324a', '#d65a5a', '#f0989a', '#c8407a', '#2f5a3d', '#4f8a4a', '#8cbf5a', '#cfe08a', '#233b6e', '#3f6fb0', '#6fa7d9', '#b8dcef', '#5b4a8a', '#3d8f8a', '#7a8a96', '#ffd166', '#d9d4cc', '#b8452f', '#e08a3a', '#7f2f2a'];
+const PX_FS = ST_LIB + `uniform vec3 pal[32];
+float b2(vec2 a){ a = floor(a); return fract(dot(a, vec2(.5, a.y * .75))); }
+float b4(vec2 a){ return b2(.5 * a) * .25 + b2(a); }
+void main(){
+  vec3 c = texture2D(tC, vUv).rgb;
+  c = mix(vec3(lu(c)), c, 1.2);
+  c += (b4(gl_FragCoord.xy) - .5) * .07;
+  vec3 col = pal[0]; float best = 99.;
+  for (int i = 0; i < 32; i++) { vec3 d = c - pal[i]; float e = dot(d * d, vec3(2., 4., 3.)); if (e < best) { best = e; col = pal[i]; } }
+  float d0 = ld(vUv), ink = smoothstep(.03, .08, dEdge(vUv, px)) * (1. - smoothstep(35., 100., d0) * .7);
+  gl_FragColor = vec4(mix(col, pal[0], ink * .85), 1.);
+}`;
 function makeAqua() {
+  if (RENDU === 'pixel') { /* résolution fixe : le réglage automatique de qualité ne la touche plus */
+    const spr = R.setPixelRatio.bind(R), pxr = () => 1 / Math.max(2, Math.round(innerHeight / 280));
+    R.setPixelRatio = () => spr(pxr()); R.setPixelRatio(); R.setSize(innerWidth, innerHeight);
+  }
   const sz = R.getDrawingBufferSize(new THREE.Vector2());
   const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat });
   rt.texture.encoding = THREE.sRGBEncoding; rt.texture.generateMipmaps = false;
   rt.depthTexture = new THREE.DepthTexture(sz.x, sz.y, THREE.UnsignedIntType);
-  const mat = new THREE.ShaderMaterial({ uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / sz.x, 1 / sz.y) }, near: { value: cam.near }, far: { value: cam.far }, paper: { value: new THREE.Color('#f4ead3') } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: RENDU === 'bd' ? BD_FS : RENDU === 'affiche' ? AF_FS : AQ_FS, depthTest: false, depthWrite: false, toneMapped: false });
+  if (RENDU === 'pixel') { rt.texture.minFilter = rt.texture.magFilter = THREE.NearestFilter; rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.NearestFilter; }
+  const mat = new THREE.ShaderMaterial({ uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / sz.x, 1 / sz.y) }, near: { value: cam.near }, far: { value: cam.far }, paper: { value: new THREE.Color('#f4ead3') }, pal: { value: PX_PAL.map(h => new THREE.Color(h)) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: RENDU === 'bd' ? BD_FS : RENDU === 'affiche' ? AF_FS : RENDU === 'pixel' ? PX_FS : AQ_FS, depthTest: false, depthWrite: false, toneMapped: false });
   const qs = new THREE.Scene(), qc = new THREE.Camera(); qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   const cur = new THREE.Vector2();
   document.body.classList.add(RENDU === 'aqua' ? 'aqua' : 'rendu-' + RENDU);
@@ -3291,7 +3314,7 @@ function loop() {
   if (perfT > 2) { if (perfT / perfN > 1 / 40 && pr > 1) { pr = Math.max(1, pr - .25); R.setPixelRatio(pr); R.setSize(innerWidth, innerHeight); evt('résolution ' + pr); qSave(); if (fp) { fp.setPixelRatio(pr); if (fxaa) { const s = R.getDrawingBufferSize(new THREE.Vector2()); fxaa.uniforms.resolution.value.set(1 / s.x, 1 / s.y); } } } perfT = 0; perfN = 0; }
   clayEnv();
   /* (08/12) aquarelle : coupée si le téléphone en est au dernier palier de qualité (rendu direct, le papier CSS reste) */
-  if (aq && lagLvl >= 3 && !/[?&]debug\b/.test(location.search)) { aq = null; window.PVAQOFF = 1; document.body.classList.remove('aqua'); evt('aquarelle coupée'); }
+  if (aq && RENDU !== 'pixel' && lagLvl >= 3 && !/[?&]debug\b/.test(location.search)) { aq = null; window.PVAQOFF = 1; document.body.classList.remove('aqua'); evt('aquarelle coupée'); }
   if (AQUA && !aq && !window.PVAQOFF) { try { aq = makeAqua(); } catch (e) { window.PVAQOFF = 1; console.warn(e); } }
   if (aq) aq.render(); else if (fp) fp.render(); else R.render(scene, cam);
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
