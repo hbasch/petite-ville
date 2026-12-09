@@ -218,7 +218,7 @@ function install(C) {
   eng.setStyle(STYLE); C.R.setClearColor(STYLE.clear, 1);
   C.cam.layers.set(LAYER);
   /* bulles, pastilles « ! » et « ? » : gardées (ce sont des images à plat, déjà dans l'esprit carte) */
-  C.scene.traverse(o => { if (!o.isSprite) return; let p = o, cloud = false; while (p) { if (p.userData && p.userData.id === 'cloud') cloud = true; p = p.parent; } if (!cloud && !(o.material && o.material.blending === T.AdditiveBlending)) o.layers.enable(LAYER); });
+  C.scene.traverse(o => { if (!o.isSprite) return; let p = o, cloud = false; while (p) { if (p.userData && p.userData.id === 'cloud') cloud = true; p = p.parent; } if (!cloud) o.layers.enable(LAYER); }); /* les halos des lanternes (invisibles le jour) s'allument la nuit */
   C.scene.updateMatrixWorld(true);
 
   /* ce qui est posé dans la ville d'origine */
@@ -310,11 +310,20 @@ function install(C) {
   fol.push({ src: () => C.get().me && C.get().me.g, a: mk(R.moi, 1.0, 1.6, .36), me: 1 });
   fol.forEach(f => { f.px = 0; f.pz = 0; f.flip = 1; f.mv = 0; f.ph = Math.random() * 6; });
   const _v = new T.Vector3();
+  /* la nuit : la table s'assombrit, le projecteur se resserre, les fenêtres s'allument (façades redessinées une fois) */
+  let night = null;
+  const NIGHT = Object.assign({}, STYLE, { shade: [.42, .46, .72], tint: [.5, .55, .82], spotMin: .06, spot: [0, 0, 11, 26], band: [-.15, .35], shadowA: .3, clear: '#06040a', fogCol: '#06040a' });
+  const setNight = on => {
+    night = on; eng.setStyle(on ? NIGHT : STYLE); C.R.setClearColor((on ? NIGHT : STYLE).clear, 1);
+    blds.forEach(b => { b.f.night = on; A.redraw('fa' + b.i, (g, w, h) => drawFacade(g, w, h, b.f, P), B, bc); });
+    if (eng.atlasTex) eng.atlasTex.needsUpdate = true;
+  };
 
   return {
     eng,
     frame(dt, t) {
-      const S = C.get(), yaw = S.camYaw, U = eng.uniforms;
+      const S = C.get(), yaw = S.camYaw, U = eng.uniforms, hr = S.hour, isN = hr != null && (hr < 6.5 || hr >= 20);
+      if (isN !== night) setNight(isN);
       U.uTime.value = t; U.uFocus.value.set(S.pos.x, 0, S.pos.z); U.uCut.value.set(S.pos.x, S.pos.z, S.photo ? 0 : 1.2); U.uBendDir.value.set(-Math.sin(yaw), -Math.cos(yaw)); U.uCurve.value = S.bend;
       U.uSpot.value.x = S.pos.x - Math.sin(yaw) * 4; U.uSpot.value.y = S.pos.z - Math.cos(yaw) * 4;
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);

@@ -83,6 +83,7 @@ uniform vec3 uShadowCol;
 uniform vec2 uBand;
 uniform vec4 uSpot;
 uniform vec3 uCut;
+uniform vec3 uTint;
 varying float vPart;
 varying vec3 vCol;
 varying vec2 vUv;
@@ -117,6 +118,9 @@ void main(){
   c*=1.+(hash(floor(gl_FragCoord.xy/uPx))-.5)*uGrain;
   float spot=1.-smoothstep(uSpot.z,uSpot.w,length(vW.xz-uSpot.xy));
   c*=mix(uSpotMin,1.,spot);
+  /* teinte d'ensemble (la nuit) ; les fenêtres allumées (jaune vif dans l'atlas) y échappent */
+  float glow=step(.95,t.r)*step(.75,t.g)*step(t.b,.6)*step(-.5,vUv.x);
+  c*=mix(uTint,vec3(1.15),glow);
   c=mix(c,uFogCol,vFog);
   gl_FragColor=vec4(c,1.);
 }`;
@@ -256,7 +260,7 @@ class Atlas{
     const f=this.free.splice(i,1)[0];
     this.free.unshift({x:f.x+W,y:f.y,w:f.w-W,h:H});this.free.push({x:f.x,y:f.y+H,w:f.w,h:f.h-H});
     const x=f.x+pad/2,y=f.y+pad/2,S=this.size,e=.75;
-    this.rects[name]={u0:(x+e)/S,u1:(x+w-e)/S,v0:1-(y+h-e)/S,v1:1-(y+e)/S,w:w,h:h};
+    this.rects[name]={u0:(x+e)/S,u1:(x+w-e)/S,v0:1-(y+h-e)/S,v1:1-(y+e)/S,w:w,h:h,x:x,y:y};
     return{x,y};
   }
   /* image pleine (sol, tuiles) */
@@ -270,6 +274,12 @@ class Atlas{
       for(let i=0;i<16;i++){const a=i/16*6.2832;this.g.drawImage(s,p.x+Math.cos(a)*border,p.y+Math.sin(a)*border)}
     }
     this.g.drawImage(c,p.x,p.y);return this.rects[name];
+  }
+  /* redessiner une image déjà placée (même taille), par exemple les fenêtres allumées la nuit ; penser à texture.needsUpdate */
+  redraw(name,draw,border,borderCol){
+    const r=this.rects[name];if(!r)return;const b=(border||0)+2;this.g.clearRect(r.x-b,r.y-b,r.w+2*b,r.h+2*b);
+    const keep=this._place;this._place=()=>({x:r.x,y:r.y});
+    try{if(border!=null)this.sticker(name,r.w,r.h,draw,border,borderCol);else this.add(name,r.w,r.h,draw)}finally{this._place=keep}
   }
   texture(){const t=new T.CanvasTexture(this.canvas);t.anisotropy=4;t.needsUpdate=true;return t}
 }
@@ -286,7 +296,7 @@ function create(canvas,opt){
   /* réglages partagés par toutes les matières (un seul changement, tout suit) */
   const U={uAtlas:{value:white},uFocus:{value:new T.Vector3()},uBendDir:{value:new T.Vector2(0,1)},uCurve:{value:0},uSun:{value:new T.Vector3(-.45,.75,.5).normalize()},uTime:{value:0},
     uFog:{value:new T.Vector2(40,80)},uMode:{value:0},uGrain:{value:0},uHemi:{value:0},uPx:{value:1},uShadowA:{value:.3},uSpotMin:{value:1},
-    uShade:{value:new T.Color()},uFogCol:{value:new T.Color()},uShadowCol:{value:new T.Color()},uBand:{value:new T.Vector2(0,.2)},uSpot:{value:new T.Vector4(0,0,1e4,2e4)},uCut:{value:new T.Vector3(0,0,0)}};
+    uShade:{value:new T.Color()},uFogCol:{value:new T.Color()},uShadowCol:{value:new T.Color()},uBand:{value:new T.Vector2(0,.2)},uSpot:{value:new T.Vector4(0,0,1e4,2e4)},uCut:{value:new T.Vector3(0,0,0)},uTint:{value:new T.Color(1,1,1)}};
   function material(shadow){
     const m=new T.ShaderMaterial({uniforms:Object.assign({},U,{uShadowPass:{value:shadow?1:0},uWalk:{value:0},uMove:{value:0}}),vertexShader:VERT,fragmentShader:FRAG,side:T.DoubleSide});
     if(shadow){
@@ -305,6 +315,7 @@ function create(canvas,opt){
     U.uSun.value.set(S.sun[0],S.sun[1],S.sun[2]).normalize();U.uShadowCol.value.set(S.shadowCol);U.uShadowA.value=S.shadowA;
     if(S.spot){U.uSpot.value.set(S.spot[0],S.spot[1],S.spot[2],S.spot[3]);U.uSpotMin.value=S.spotMin||0}else{U.uSpot.value.set(0,0,1e4,2e4);U.uSpotMin.value=1}
     if(!AT){R.setClearColor(S.clear,1);eng.resize()}
+    if(S.tint)U.uTint.value.setRGB(S.tint[0],S.tint[1],S.tint[2]);else U.uTint.value.setRGB(1,1,1);
   };
   eng.setAtlas=function(atlas){if(eng.atlasTex)eng.atlasTex.dispose();eng.atlasTex=atlas?atlas.texture():null;U.uAtlas.value=eng.atlasTex||white};
   /* décor fixe : un objet, plus son ombre */

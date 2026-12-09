@@ -3436,7 +3436,7 @@ function placeAtStation() {
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
 if (POPUP) { try { popup = PVPopup.install({ R, scene, cam, B, OPEN, hits, people, S2W, W2S, UMAX, frontV, country: COUNTRY, pal: PAL, camYaw0: G, playerLook: PVClay.playerLook,
-  get: () => ({ me, camYaw, pos, photo, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
+  get: () => ({ me, camYaw, pos, photo, hour: hourNow, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
 return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
