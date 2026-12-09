@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 9/12, soir : 4 Shorts TikTok montés (rien publié)
+
+- Demande : des Shorts TikTok qui racontent le projet avec Édimbourg et Wrocław, rythme et mots de TikTok. **Rien publié** (accord de l'utilisateur requis).
+- Livrés dans les fichiers du projet (`tiktok/`) : `short1-devlog` (27 s), `short2-premier-mot-polonais` (33 s, voix de Maya et Tom), `short3-glowup` (23 s, fin novembre → pâte → papier), `short4-edimbourg` (20 s), + `LEGENDES.md` (légendes, hashtags, ordre de publication).
+- Images : nouvelles captures verticales sans écran (Wrocław jour 1 en pop-up papier et en pâte, place de jour et de nuit, Édimbourg) + enregistrements d'écran du PC (28/11, 30/11, 4/12, modèle Meshy). Aucune voix anglaise (offre gratuite), seulement les voix polonaises (faites après le 29/11), l'ambiance et des bruitages.
+- Outils : `outils/tiktok/` (horloge virtuelle pour filmer image par image, montage ffmpeg avec légendes TikTok).
+
 ## 9/12, après-midi : décision « Pop-up papier », moteur Cozy branché dans le jeu (`?rendu=popup`)
 
 - **Décision de l'utilisateur** (conversation « proto ») : style **Pop-up papier** pour la suite : la ville est une maquette de cartes imprimées posées debout sur une table, sous un projecteur. Tranche le chantier 17. Florence : décider plus tard, après l'essai de Wrocław (choix de l'utilisateur).
