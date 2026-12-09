@@ -27,6 +27,7 @@ const VERT=`
 attribute vec3 aCol;
 attribute float aPart;
 uniform vec3 uFocus;
+uniform vec2 uBendDir;
 uniform float uCurve;
 uniform vec3 uSun;
 uniform float uShadowPass;
@@ -58,7 +59,7 @@ void main(){
   /* passe d'ombre : on aplatit l'objet au sol, dans la direction du soleil */
   if(uShadowPass>.5){w.xz-=uSun.xz*(max(w.y,0.)/uSun.y);w.y=.02;}
   /* le monde qui s'enroule : plus c'est loin (devant ou derrière), plus ça descend */
-  float dz=w.z-uFocus.z;w.y-=uCurve*dz*dz;
+  float dz=dot(w.xz-uFocus.xz,uBendDir);w.y-=uCurve*dz*dz;
   vW=w.xyz;
   vec4 mv=viewMatrix*w;
   gl_Position=projectionMatrix*mv;
@@ -271,12 +272,14 @@ class Atlas{
 /* ---------------- le moteur ---------------- */
 function create(canvas,opt){
   opt=opt||{};
-  const R=new T.WebGLRenderer({canvas:canvas,antialias:(window.devicePixelRatio||1)<2,stencil:true,powerPreference:'low-power'});
+  /* (09/12) opt.renderer/scene/camera : le moteur se greffe sur un rendu existant (le jeu, ?rendu=popup) ; il ne crée alors ni boucle ni réglage de taille */
+  const AT=!!opt.renderer;
+  const R=opt.renderer||new T.WebGLRenderer({canvas:canvas,antialias:(window.devicePixelRatio||1)<2,stencil:true,powerPreference:'low-power'});
   const dprMax=Math.min(window.devicePixelRatio||1,opt.dprMax||2);let dpr=dprMax;
-  const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,1,180);
+  const scene=opt.scene||new T.Scene(),cam=opt.camera||new T.PerspectiveCamera(35,1,1,180);
   const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);white.needsUpdate=true;
   /* réglages partagés par toutes les matières (un seul changement, tout suit) */
-  const U={uAtlas:{value:white},uFocus:{value:new T.Vector3()},uCurve:{value:0},uSun:{value:new T.Vector3(-.45,.75,.5).normalize()},uTime:{value:0},
+  const U={uAtlas:{value:white},uFocus:{value:new T.Vector3()},uBendDir:{value:new T.Vector2(0,1)},uCurve:{value:0},uSun:{value:new T.Vector3(-.45,.75,.5).normalize()},uTime:{value:0},
     uFog:{value:new T.Vector2(40,80)},uMode:{value:0},uGrain:{value:0},uHemi:{value:0},uPx:{value:1},uShadowA:{value:.3},uSpotMin:{value:1},
     uShade:{value:new T.Color()},uFogCol:{value:new T.Color()},uShadowCol:{value:new T.Color()},uBand:{value:new T.Vector2(0,.2)},uSpot:{value:new T.Vector4(0,0,1e4,2e4)}};
   function material(shadow){
@@ -296,7 +299,7 @@ function create(canvas,opt){
     U.uHemi.value=S.hemi||0;U.uGrain.value=S.grain||0;U.uFog.value.set(S.fog[0],S.fog[1]);U.uFogCol.value.set(S.fogCol||S.clear);
     U.uSun.value.set(S.sun[0],S.sun[1],S.sun[2]).normalize();U.uShadowCol.value.set(S.shadowCol);U.uShadowA.value=S.shadowA;
     if(S.spot){U.uSpot.value.set(S.spot[0],S.spot[1],S.spot[2],S.spot[3]);U.uSpotMin.value=S.spotMin||0}else{U.uSpot.value.set(0,0,1e4,2e4);U.uSpotMin.value=1}
-    R.setClearColor(S.clear,1);eng.resize();
+    if(!AT){R.setClearColor(S.clear,1);eng.resize()}
   };
   eng.setAtlas=function(atlas){if(eng.atlasTex)eng.atlasTex.dispose();eng.atlasTex=atlas?atlas.texture():null;U.uAtlas.value=eng.atlasTex||white};
   /* décor fixe : un objet, plus son ombre */
@@ -335,13 +338,13 @@ function create(canvas,opt){
   };
   /* point du monde vers l'écran (pour les bulles), en tenant compte de l'enroulement */
   const pv=new T.Vector3();
-  eng.project=function(x,y,z){const dz=z-U.uFocus.value.z;pv.set(x,y-U.uCurve.value*dz*dz,z).project(cam);return{x:(pv.x*.5+.5)*W,y:(-pv.y*.5+.5)*H,ok:pv.z<1&&pv.z>-1}};
+  eng.project=function(x,y,z){const F=U.uFocus.value,BD=U.uBendDir.value,dz=(x-F.x)*BD.x+(z-F.z)*BD.y;pv.set(x,y-U.uCurve.value*dz*dz,z).project(cam);return{x:(pv.x*.5+.5)*W,y:(-pv.y*.5+.5)*H,ok:pv.z<1&&pv.z>-1}};
   /* point de l'écran vers le sol (toucher pour marcher) */
   const ray=new T.Raycaster(),nd=new T.Vector2();
   eng.pick=function(cx,cy){
     const r=canvas.getBoundingClientRect();nd.set((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(nd,cam);
     const o=ray.ray.origin,d=ray.ray.direction;let y=0,x=0,z=0;
-    for(let i=0;i<4;i++){if(d.y>=-1e-4)return null;const t=(y-o.y)/d.y;x=o.x+d.x*t;z=o.z+d.z*t;const dz=z-U.uFocus.value.z;y=-U.uCurve.value*dz*dz}
+    const F=U.uFocus.value,BD=U.uBendDir.value;for(let i=0;i<4;i++){if(d.y>=-1e-4)return null;const t=(y-o.y)/d.y;x=o.x+d.x*t;z=o.z+d.z*t;const dz=(x-F.x)*BD.x+(z-F.z)*BD.y;y=-U.uCurve.value*dz*dz}
     return{x:x,z:z};
   };
 
@@ -367,7 +370,7 @@ function create(canvas,opt){
     requestAnimationFrame(loop);
   };
   eng.stop=function(){running=false};
-  window.addEventListener('resize',eng.resize);
+  if(!AT)window.addEventListener('resize',eng.resize);
   return eng;
 }
 

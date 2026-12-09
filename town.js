@@ -72,12 +72,14 @@ function glbDoor(g, dg, o) {
  /* qualité réduite activée par la boucle si le téléphone rame */
 /* (07/12) sur PC, la chaîne d'effets rend déjà en multi-échantillons : le canvas n'a pas besoin du sien (mémoire et résolution en moins à chaque image) */
 const MS_FX = !mobile && !!window.WebGL2RenderingContext && !!THREE.EffectComposer && !!THREE.WebGLMultisampleRenderTarget;
-const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: false });
+/* (09/12) style « Pop-up papier » (?rendu=popup) : la ville en cartes imprimées du moteur Cozy (popup.js), posée sur la ville d'origine devenue invisible */
+const POPUP = /[?&]rendu=popup\b/.test(location.search) && !!window.PVPopup && !!window.Cozy; let popup = null;
+const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP });
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
-R.shadowMap.enabled = true; R.shadowMap.type = (LITE || mobile) ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = !POPUP; R.shadowMap.type = (LITE || mobile) ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 /* (03/12) rectangle du canevas gardé en mémoire : le relire à chaque image forçait le navigateur à recalculer la mise en page (lag sur iPhone) */
 let _cvR = null; const cvRect = () => _cvR || (_cvR = canvas.getBoundingClientRect());
 ['resize', 'orientationchange'].forEach(ev => addEventListener(ev, () => { _cvR = null; }));
@@ -1205,7 +1207,7 @@ function person(id, lk, mode, x, z, rot, extra) {
   /* (29/11) la bulle se pose au-dessus du chapeau ou du chignon (à 1,78 m fixe, elle rentrait dans la casquette de Leo) et passe devant la tête */
   if (id !== 'passerby') { bub = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleT, depthWrite: false, depthTest: false })); bub.renderOrder = 20; bub.scale.set(.42, .42, 1); const bb = new THREE.Box3().setFromObject(grp); bub.position.set(0, Math.max(1.78, (bb.max.y - grp.position.y) + .32), 0); grp.add(bub); }
   grp.userData.dyn = true;
-  const o = Object.assign({ id, grp, c, mode, base: rot, bub, t: rnd(0, 10), blink: rnd(1, 4), wave: 0, talk: false, waved: false }, extra || {});
+  const o = Object.assign({ id, lk, grp, c, mode, base: rot, bub, t: rnd(0, 10), blink: rnd(1, 4), wave: 0, talk: false, waved: false }, extra || {});
   if (mode === 'sit') { c.P.legs.forEach(l => { l.rotation.x = -1.45; }); c.g.position.y = .12; c.P.shadow.visible = false; } else c.g.position.y = .03;
   people.push(o); return o;
 }
@@ -2652,7 +2654,7 @@ function makeFP() {
 /* (09/12) pistes graphiques à comparer, dans n'importe quelle ville : ?rendu=aqua | bd (ligne claire) | affiche (gouache, aplats) | non.
    Florence garde l'aquarelle par défaut. */
 const RENDU = (location.search.match(/[?&]rendu=(aqua|bd|affiche|pixel|non)\b/) || [])[1] || (COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search) ? 'aqua' : 'non');
-const AQUA = RENDU !== 'non';
+const AQUA = RENDU !== 'non' && !POPUP;
 let aq = null;
 const AQ_FS = `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 px; uniform float near; uniform float far; uniform vec3 paper; varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -3291,10 +3293,10 @@ function loop() {
   }
   if (bench && bench.i >= 0) { const e = (performance.now() - bench.t0) / 5500; yaw = tYaw = bench.yaw0 + e * Math.PI * 2; if (ACCAM) camYaw = yaw; }
   if (ACCAM) { if (booth) hideTag(); else updWordTag(t, spd, dt); updSign(); }
-  if (!window.PVTownReady) requestAnimationFrame(() => { prewarm('ville'); window.PVTownReady = true; spreadCats(); setTimeout(loadGlbChars, 30); });
+  if (!window.PVTownReady) requestAnimationFrame(() => { prewarm('ville'); window.PVTownReady = true; spreadCats(); if (!POPUP) setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
-  if (!fp && !fpFailed) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
+  if (!fp && !fpFailed && !POPUP) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
   /* (07/12) repos : rien ne bouge (ni touche, ni joystick, ni trajet, ni scène) depuis 1,2 s, sur PC seulement ; les mesures de fluidité ignorent ces images lentes */
   { const still = !mobile && !NOIDLE && !bench && !photo && !locked && !target && !pendingTalk && !joy && wish.lengthSq() === 0 && Math.hypot(vel.x, vel.z) < .05 && !people.some(o => o.go || o.appr) && !(typeof booth !== 'undefined' && booth) && !(typeof trainG !== 'undefined' && trainG && trainG.visible);
     idleT = still ? idleT + dt : 0; idleSlow = idleT > 1.2; }
@@ -3316,6 +3318,7 @@ function loop() {
   /* (08/12) aquarelle : coupée si le téléphone en est au dernier palier de qualité (rendu direct, le papier CSS reste) */
   if (aq && RENDU !== 'pixel' && lagLvl >= 3 && !/[?&]debug\b/.test(location.search)) { aq = null; window.PVAQOFF = 1; document.body.classList.remove('aqua'); evt('aquarelle coupée'); }
   if (AQUA && !aq && !window.PVAQOFF) { try { aq = makeAqua(); } catch (e) { window.PVAQOFF = 1; console.warn(e); } }
+  if (popup) popup.frame(dt, t);
   if (aq) aq.render(); else if (fp) fp.render(); else R.render(scene, cam);
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
   if (DBG) dbgFrame();
@@ -3432,6 +3435,8 @@ function placeAtStation() {
 }
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
+if (POPUP) { try { popup = PVPopup.install({ R, scene, cam, B, OPEN, hits, people, S2W, UMAX, frontV, country: COUNTRY, pal: PAL, camYaw0: G, playerLook: PVClay.playerLook,
+  get: () => ({ me, camYaw, pos, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
 return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */

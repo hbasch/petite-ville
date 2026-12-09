@@ -346,7 +346,8 @@ if (/[?&]debug\b/.test(location.search)) {
 <script src="it-data.js?v=1"></script>
 <script src="clay.js?v=28"></script>
 <script src="scene.js?v=38"></script>
-<script src="town.js?v=141"></script>
+<script>/* (09/12) style « Pop-up papier » : moteur Cozy chargé seulement avec ?rendu=popup */if(/[?&]rendu=popup\b/.test(location.search))document.write('<script src="moteur/cozy.js?v=2"><\/script><script src="popup.js?v=1"><\/script>');</script>
+<script src="town.js?v=142"></script>
 <script src="story.js?v=25"></script>
 <script src="extras.js?v=1"></script>
 <script src="jour1-pl.js?v=9"></script>
