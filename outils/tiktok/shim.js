@@ -29,9 +29,12 @@
  P.play=function(){ const el=this, src=el.src||''; const voice=/\/audio\/|assets\/sons\//.test(src) && !/silence|village|ambiance/.test(src);
   if(!voice){ return Promise.resolve(); }
   const rec={src:decodeURIComponent(src.split('pv.test/')[1]||src), t:vt}; __VOX.push(rec);
-  const fin=()=>{ const d=isFinite(el.duration)&&el.duration>0?el.duration:1.5; rec.d=d; setTimeout(()=>{ if(el.__gen===g) el.dispatchEvent(new Event('ended')); }, d*1000); };
-  const g=el.__gen=(el.__gen||0)+1;
+  const fin=()=>{ const d=isFinite(el.duration)&&el.duration>0?el.duration:1.5; rec.d=d; setTimeout(()=>{ if(el.__gen===g){ el.__on=false; el.__end=true; el.dispatchEvent(new Event('ended'));} }, d*1000); };
+  const g=el.__gen=(el.__gen||0)+1; el.__on=true; el.__end=false;
   if(el.readyState>=1) fin(); else { el.preload='auto'; el.addEventListener('loadedmetadata',fin,{once:true}); el.load&&0; }
   return Promise.resolve(); };
- const _pause=P.pause; P.pause=function(){ this.__gen=(this.__gen||0)+1; return _pause.call(this); };
+ const dP=Object.getOwnPropertyDescriptor(P,'paused'), dE=Object.getOwnPropertyDescriptor(P,'ended');
+ Object.defineProperty(P,'paused',{get(){ return this.__on===undefined? dP.get.call(this) : !this.__on; },configurable:true});
+ Object.defineProperty(P,'ended',{get(){ return this.__end===undefined? dE.get.call(this) : this.__end; },configurable:true});
+ const _pause=P.pause; P.pause=function(){ this.__gen=(this.__gen||0)+1; this.__on=false; return _pause.call(this); };
 })();

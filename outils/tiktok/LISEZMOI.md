@@ -18,3 +18,10 @@ Filmer le jeu en vertical sans écran, image par image, puis monter.
 - Cause : pendant le tournage pas à pas, le jeu sautait une image sur deux (`idleSlow` → `ik = 2`) et les animations Meshy (`G.acc < 1 / 30`) ne se mettaient à jour qu'une image sur deux à cause de l'arrondi avec un pas de 1/30 s. `serve.js` corrige les deux à la volée (`ik = 1`, seuil 1/31) ; adresse avec `&fps60`. Le dépôt n'est pas modifié.
 - Montage sans zoom lent (`zrate=0`, le redimensionnement image par image tremblait). Voix anglaises jamais reprises (`voice=False` pour Rosa et Tom d'Édimbourg).
 - Tout relancer : `bash runall3.sh` puis `python3 v2.py pol|dev|edi`.
+
+## v4 (9/12 soir) : fluidité mesurée, rythme plus lent
+- `serve.js` : en plus des patches v3, les ombres sont recalculées à chaque image (`const every = 1`, palier « ombres fixes » coupé). En v3, elles sautaient une image sur 2 à 12.
+- `shim.js` : `paused`/`ended` sont simulés pendant qu'une voix « joue ». Sans ça, `PVSpeaking()` restait faux et les bouches et les gestes étaient figés pendant les dialogues.
+- `edit.py` : fondus de 0,5 s entre les plans (xfade), et textes qui apparaissent en fondu au lieu du « pop ».
+- `v4.py` : 4 Shorts (pol, edi, dev, con), avec `yt` en 2e argument pour la version YouTube. Les plans durent environ 5 s, avec un texte par plan.
+- Contrôle : différence moyenne entre images successives (180×320, gris), mpdecimate. Le changement de caméra du jeu au début d'un dialogue (gare, 6,43 s) reste en dehors des plans.

@@ -6,6 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 9/12 soir (suite) : Shorts v4
+- La v3 restait saccadée selon l'utilisateur. Mesure : ombres recalculées 1 image sur 2 à 12, bouches figées (le tournage sans son faisait croire au jeu qu'aucune voix ne jouait), coupes sèches. Corrigé au tournage (`outils/tiktok/serve.js`, `shim.js`) ; montage en fondus, un texte court de 4-5 s par plan.
+- 4 Shorts (polonais, devlog, Édimbourg, concept), chacun en version TikTok et YouTube : fichiers du projet `tiktok/v4/` + `LEGENDES.md`. Rien publié.
+
 ## 9/12, soir : Shorts TikTok (rien publié)
 
 - **v3 (« images hachées »)** : mêmes 3 Shorts refilmés sans images sautées (le jeu sautait une image sur deux pendant le tournage pas à pas ; corrigé seulement pour le tournage), sans zoom de montage, sans voix anglaise : `tiktok/v3/`. Voir `outils/tiktok/LISEZMOI.md`.
