@@ -1,10 +1,20 @@
-# Chatterville : fiche de reprise (à jour au 9 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 9 décembre 2026, soir)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 9/12, après-midi : décision « Pop-up papier », moteur Cozy branché dans le jeu (`?rendu=popup`)
+
+- **Décision de l'utilisateur** (conversation « proto ») : style **Pop-up papier** pour la suite : la ville est une maquette de cartes imprimées posées debout sur une table, sous un projecteur. Tranche le chantier 17. Florence : décider plus tard, après l'essai de Wrocław (choix de l'utilisateur).
+- **Moteur** : `moteur/cozy.js` (+ démo `moteur/index.html`, `moteur/ville.js`, ouvrir `moteur/#popup`), copié de l'artefact « Cozy · moteur léger » (https://claude.ai/artifact/GobmK8u4ej7FzHRSBjs27Q). Ajouts du 9/12 : `Cozy.create(canvas, { renderer, scene, camera })` se greffe sur un rendu existant (ni boucle ni réglage de taille) ; horizon courbé dans l'axe de la caméra (`uBendDir`) ; `uCut` efface feuillage (part 5) et lanternes (part 6) entre la caméra et le joueur ; `uTint` (nuit, fenêtres jaunes épargnées) ; `Atlas.redraw`.
+- **Dans le jeu** : `popup.js`, chargé seulement avec `?rendu=popup` (index.html). Dans `town.js` : `POPUP` (renderer avec pochoir, pas de carte d'ombres, pas de chaîne d'effets, pas de chargement des personnages Meshy), `PVPopup.install(...)` juste avant le `return` de `buildTown`, `popup.frame()` avant le rendu. La ville en pâte reste construite et touchable (calque 0, invisible) ; les cartes (calque 1) suivent ses objets (`item(id)` : `tree`, `streetlamp`, `bench`, `fountain`, `stall`, `postbox`, `bicycle`, `cat`, `dog`, `pigeon`, bâtiments de `B`, habitants via `o.lk`, joueur, `trainG.userData.popTrain`, gare `userData.popStation`). Bulles et pastilles (sprites) gardées.
+- **Mesures sans écran** : téléphone simulé 60 img/s, 13 à 27 appels de dessin, 6 000 triangles (pâte : ~150 appels, 450 000). Pas encore mesuré sur l'iPhone 13 mini : `?rendu=popup&pays=pl&debug`.
+- **Vérifié** : `jour1_pl.py` passe en entier en pop-up (adresse avec `&rendu=popup`), et sans pop-up (jeu inchangé). Rendus : place, gare, nuit (`PVDBG.setHour(22)`).
+- **Pas encore en cartes** : intérieurs (boulangerie de Tom, bar mleczny : encore en pâte), cabine, décor de Noël, chats et habitants seulement dessinés en code (illustrations Gemini à faire, une conversation, bouches de rechange). Le modèle Meshy du joueur se charge encore (invisible).
+- **Suite proposée** : mesure iPhone ; cartes des personnages ; boulangerie en pop-up ; Édimbourg puis les autres villes.
 
 ## 9/12, 13 h : piste D « pixel art » (le monde entier en pixels)
 
