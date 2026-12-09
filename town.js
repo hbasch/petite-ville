@@ -2649,7 +2649,10 @@ function makeFP() {
    (plus marqué dans les sombres), papier qui transparaît dans les clairs, trait d'encre sépia tiré de la profondeur
    (interrompu par endroits, effacé au loin), et la peinture qui s'arrête de façon irrégulière vers les bords de l'écran.
    Une passe et neuf lectures de texture : pas de flou en plusieurs passes, pour rester supportable sur téléphone. */
-const AQUA = COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search);
+/* (09/12) pistes graphiques à comparer, dans n'importe quelle ville : ?rendu=aqua | bd (ligne claire) | affiche (gouache, aplats) | non.
+   Florence garde l'aquarelle par défaut. */
+const RENDU = (location.search.match(/[?&]rendu=(aqua|bd|affiche|non)\b/) || [])[1] || (COUNTRY === 'it' && !/[?&]noaqua\b/.test(location.search) ? 'aqua' : 'non');
+const AQUA = RENDU !== 'non';
 let aq = null;
 const AQ_FS = `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 px; uniform float near; uniform float far; uniform vec3 paper; varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -2693,16 +2696,55 @@ void main(){
   float fade = smoothstep(.78, 1.02, max(e.x, e.y) + (fbm(sp * .01 * u) - .5) * .45);
   gl_FragColor = vec4(mix(col, paper, fade), 1.);
 }`;
+const ST_LIB = `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 px; uniform float near; uniform float far; varying vec2 vUv;
+float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n1(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1., 0.)), f.x), mix(h1(i + vec2(0., 1.)), h1(i + vec2(1., 1.)), f.x), f.y); }
+float ld(vec2 uv){ float d = texture2D(tD, uv).x; return near * far / (far - d * (far - near)); }
+float lu(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+vec3 rgb2hsv(vec3 c){ vec4 K = vec4(0., -1. / 3., 2. / 3., -1.); vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g)); vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r)); float d = q.x - min(q.w, q.y); return vec3(abs(q.z + (q.w - q.y) / (6. * d + 1e-10)), d / (q.x + 1e-10), q.x); }
+vec3 hsv2rgb(vec3 c){ vec4 K = vec4(1., 2. / 3., 1. / 3., 3.); vec3 p = abs(fract(c.xxx + K.xyz) * 6. - K.www); return c.z * mix(K.xxx, clamp(p - K.xxx, 0., 1.), c.y); }
+/* rupture de profondeur : laplacien relatif (les sols en pente, qui varient régulièrement, ne déclenchent pas de trait) */
+float dEdge(vec2 uv, vec2 k){ float d0 = ld(uv); return (abs(ld(uv + vec2(k.x, 0.)) + ld(uv - vec2(k.x, 0.)) - 2. * d0) + abs(ld(uv + vec2(0., k.y)) + ld(uv - vec2(0., k.y)) - 2. * d0)) / d0; }
+`;
+/* ligne claire : trois valeurs nettes par couleur (ombre, demi-teinte, lumière), couleurs franches, trait noir régulier, blancs papier d'album */
+const BD_FS = ST_LIB + `void main(){
+  float u = px.y * 760.; vec2 k = px * max(1., 1.15 / u);
+  vec3 c = texture2D(tC, vUv).rgb, h = rgb2hsv(c);
+  float v = h.z, b = mix(.45, .76, smoothstep(.34, .38, v)); b = mix(b, .97, smoothstep(.7, .74, v)); b = mix(.24, b, smoothstep(.12, .16, v));
+  h.z = b; h.y = min(.74, h.y * 1.1);
+  vec3 col = hsv2rgb(h);
+  vec3 x1 = texture2D(tC, vUv + vec2(k.x, 0.)).rgb, x2 = texture2D(tC, vUv - vec2(k.x, 0.)).rgb, y1 = texture2D(tC, vUv + vec2(0., k.y)).rgb, y2 = texture2D(tC, vUv - vec2(0., k.y)).rgb;
+  float ce = length(x1 - x2) + length(y1 - y2), d0 = ld(vUv);
+  float ink = max(smoothstep(.02, .06, dEdge(vUv, k)), smoothstep(.38, .62, ce) * .65) * (1. - smoothstep(45., 140., d0) * .55);
+  col = mix(col, vec3(.08, .07, .07), ink);
+  col = mix(col, vec3(.99, .97, .91), smoothstep(.86, 1., lu(col)) * .45);
+  gl_FragColor = vec4(col, 1.);
+}`;
+/* affiche de voyage : palette réduite (teintes regroupées, quatre valeurs), aplats légèrement fondus, contour dans la couleur même, grain mat de gouache */
+const AF_FS = ST_LIB + `void main(){
+  float u = px.y * 760.; vec2 sp = vUv / px, o = px * 1.6, k = px * max(1., 1.15 / u);
+  vec3 c = (texture2D(tC, vUv).rgb * 2. + texture2D(tC, vUv + vec2(o.x, 0.)).rgb + texture2D(tC, vUv - vec2(o.x, 0.)).rgb + texture2D(tC, vUv + vec2(0., o.y)).rgb + texture2D(tC, vUv - vec2(0., o.y)).rgb) / 6.;
+  vec3 h = rgb2hsv(c);
+  h.x = mix(h.x, floor(h.x * 12. + .5) / 12., .5); h.y = clamp(h.y * 1.25, 0., .85);
+  /* trois valeurs, comme une affiche imprimée en peu d'encres : ombres bleu nuit, tons moyens, lumières crème */
+  float t1 = smoothstep(.36, .4, h.z), t2 = smoothstep(.68, .72, h.z);
+  vec3 base = hsv2rgb(vec3(h.x, h.y, .84));
+  vec3 col = mix(mix(base * .5, vec3(.16, .2, .36), .45), base * .88, t1);
+  col = mix(col, mix(base, vec3(1., .95, .84), .32), t2);
+  col = mix(col, col * .5, smoothstep(.02, .06, dEdge(vUv, k)) * .75);
+  col *= 1. - (n1(sp * .7 * u) - .5) * .07 - (n1(sp * .05 * u + 5.) - .5) * .05;
+  gl_FragColor = vec4(col, 1.);
+}`;
 function makeAqua() {
   const sz = R.getDrawingBufferSize(new THREE.Vector2());
   const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat });
   rt.texture.encoding = THREE.sRGBEncoding; rt.texture.generateMipmaps = false;
   rt.depthTexture = new THREE.DepthTexture(sz.x, sz.y, THREE.UnsignedIntType);
   const mat = new THREE.ShaderMaterial({ uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, px: { value: new THREE.Vector2(1 / sz.x, 1 / sz.y) }, near: { value: cam.near }, far: { value: cam.far }, paper: { value: new THREE.Color('#f4ead3') } },
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: AQ_FS, depthTest: false, depthWrite: false, toneMapped: false });
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: RENDU === 'bd' ? BD_FS : RENDU === 'affiche' ? AF_FS : AQ_FS, depthTest: false, depthWrite: false, toneMapped: false });
   const qs = new THREE.Scene(), qc = new THREE.Camera(); qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   const cur = new THREE.Vector2();
-  document.body.classList.add('aqua');
+  document.body.classList.add(RENDU === 'aqua' ? 'aqua' : 'rendu-' + RENDU);
   return { render() {
     R.getDrawingBufferSize(cur); if (cur.x !== rt.width || cur.y !== rt.height) { rt.setSize(cur.x, cur.y); mat.uniforms.px.value.set(1 / cur.x, 1 / cur.y); }
     R.setRenderTarget(rt); R.render(scene, cam); R.setRenderTarget(null);

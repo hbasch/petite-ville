@@ -1,10 +1,22 @@
-# Chatterville : fiche de reprise (à jour au 7 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 9 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 9/12, 10 h 30 : nouveau design (interface et graphismes) proposé avec Claude Design, en cours
+
+- Demande de l'utilisateur : faire tourner Claude Design pour proposer un tout nouveau design de Chatterville, interface **et** graphismes.
+- **Trois pistes graphiques rendues pour de vrai dans le moteur**, derrière `?rendu=` (marche dans n'importe quelle ville) :
+  - `aqua` : carnet d'aquarelle (lavis, encre sépia, grain du papier) ; c'est le rendu par défaut de Florence ;
+  - `bd` : ligne claire façon bande dessinée (trois valeurs par couleur, trait noir régulier, blancs papier d'album) ;
+  - `affiche` : affiche de voyage en gouache (palette réduite, ombres bleu nuit, lumières crème, contours dans la couleur, grain mat) ;
+  - `non` : rendu normal. Une seule passe plein écran pour les trois (`makeAqua` dans `town.js`, shaders `AQ_FS`, `BD_FS`, `AF_FS`). Le contour se calcule sur les ruptures de profondeur (laplacien), donc les sols en pente ne se couvrent pas de traits.
+- Captures sans interface, format téléphone, rendu 2x, dans 3 villes (Édimbourg, Coyoacán, Florence) : `outils/tests/rendus_pistes.py` (cache l'interface, les pastilles du décor et `#wordTag`).
+- Maquettes en cours dans Claude Design (lien ajouté ici une fois publiées) : principes, palette et typographie de chaque piste, écrans téléphone (ville, dialogue, révision, mots), avant/après.
+- Rien n'est décidé : l'utilisateur choisira une piste (ou un mélange) avant tout chantier d'interface.
 
 ## 8/12, 21 h 30 : rendu « aquarelle » pour Florence (brouillon)
 
