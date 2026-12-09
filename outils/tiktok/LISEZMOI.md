@@ -6,3 +6,10 @@ Filmer le jeu en vertical sans écran, image par image, puis monter.
 - `lib.js` (ouvrir, `rec`), `serve.js` (dépôt servi sur http://pv.test/, three 0.128 dans /tmp/review/three/package), `driver.js` (clique les légendes et les réponses, marche au clavier vers un point).
 - `jour1.js popup|clay <dossier> <secondes>` : Wrocław jour 1 depuis la gare ; `jour1b.js` : depuis « follow » (Rynek, Tom, nuit, mots) ; `balade2.js <pays> <rendu> <heure> <dossier> <s> <boutiques> [zoom]`.
 - Montage : `edit.py` (segments 1080×1920, zoom lent, légendes `cap.py` façon TikTok, fond flou pour les vidéos paysage, ambiance + voix + bruitages, loudnorm -14), `short2.py`, `shorts.py 1|3|4`. Chemins de travail en dur (/tmp/cap, /tmp/ed, /tmp/rec = enregistrements d'écran du PC).
+
+## Version 2 (9/12 soir, retours de l'utilisateur)
+- Seulement la pâte avec les modèles Meshy : `L.waitGlb` attend leur chargement, `__hideCode()` masque à chaque image les habitants sans modèle Meshy. Plus de pop-up papier.
+- Caméra large : `&large` + `PVDBG.zoom(1.6)` ; caméra des discussions élargie par `window.__TALKW=1.5` (patch de town.js à la volée dans `serve.js`, le dépôt n'est pas modifié).
+- `escene.js` : une scène précise (Rosa : `PVT.openNpc('rosa')` ; Tom à Édimbourg : `PVT.enterBakery()` puis `openDlg()`).
+- Son (`edit.py`) : `assets/musique/village.mp3` en fond, baissée sous les voix (sidechaincompress), ambiance 0,18, clic du jeu, voix ×1,5, loudnorm -14.
+- Montage : `v2.py pol|dev|edi` (textes de 2,5 à 4 s).

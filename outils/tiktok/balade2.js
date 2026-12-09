@@ -8,11 +8,11 @@ const G={gb:{ui:'fr',t:'en',pseudo:'Alex',L:{en:{firstWin:1,story:{step:'done',c
  await L.sleep(3000); if(await pg.isVisible('#onbGo')) await pg.click('#onbGo');
  for(let k=0;k<60;k++){ if(await pg.evaluate('!!(window.PVDBG&&window.PVTownReady)')) break; await L.sleep(500);} await L.sleep(5000);
  for(let r=0;r<3;r++){ for(const sel of ['#stCap','#intro .btn','#introGo','#helpOk']) { try{ if(await pg.isVisible(sel)){ await pg.click(sel,{timeout:1500}); await L.sleep(600);} }catch(e){} } }
- await pg.evaluate(`__prep(); PVDBG.setHour(${hour}); ${zoom?`PVDBG.zoom(${zoom});`:''}`);
+ await L.waitGlb(pg); await pg.evaluate(`__TALKW=1.5; __prep(); PVDBG.setHour(${hour}); ${zoom?`PVDBG.zoom(${zoom});`:''}`);
  await pg.addStyleTag({content:'#bugBtn,#ctrlHelp,#joy{display:none!important}'});
  await L.sleep(3000);
  const W=wps.split(','); let wi=0; const held=new Set();
- await L.rec(pg,out,+secs,30,async(t,pg)=>{ await pg.evaluate('__drv()');
+ await L.rec(pg,out,+secs,30,async(t,pg)=>{ await pg.evaluate('__hideCode()'); await pg.evaluate('__drv()');
    let want=[]; while(wi<W.length){ want=await pg.evaluate(`(()=>{const w='${W[wi]}';let p;if(w.includes(':')){p=w.split(':').map(Number)}else p=PVA.town().spot(w,8.2);return __keysToward(p[0],p[1],1.2)})()`); if(want.length) break; wi++; }
    for(const k of held) if(!want.includes(k)){ await pg.keyboard.up(k); held.delete(k); }
    for(const k of want) if(!held.has(k)){ await pg.keyboard.down(k); held.add(k); } });

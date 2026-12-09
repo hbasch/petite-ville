@@ -6,7 +6,10 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
-## 9/12, soir : 4 Shorts TikTok montés (rien publié)
+## 9/12, soir : Shorts TikTok (rien publié)
+
+- **v2 (retours de l'utilisateur : meilleur son, pas de personnages hors Meshy, caméra moins proche, texte plus lent)** : 3 Shorts refaits dans `tiktok/v2/` (premier mot polonais 39 s, devlog 29 s, Édimbourg 22 s). Tout en pâte avec les modèles Meshy chargés ; les habitants sans modèle Meshy sont masqués ; caméra large (`&large`, discussions élargies) ; textes de 2,5 à 4 s ; musique du jeu (Suno) baissée sous les voix. Glow-up retiré (seulement d'anciennes versions). Détails : `outils/tiktok/LISEZMOI.md`.
+- v1 (ci-dessous) remplacée.
 
 - Demande : des Shorts TikTok qui racontent le projet avec Édimbourg et Wrocław, rythme et mots de TikTok. **Rien publié** (accord de l'utilisateur requis).
 - Livrés dans les fichiers du projet (`tiktok/`) : `short1-devlog` (27 s), `short2-premier-mot-polonais` (33 s, voix de Maya et Tom), `short3-glowup` (23 s, fin novembre → pâte → papier), `short4-edimbourg` (20 s), + `LEGENDES.md` (légendes, hashtags, ordre de publication).

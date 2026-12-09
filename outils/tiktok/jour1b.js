@@ -5,10 +5,10 @@ const mode=process.argv[2]||'popup', out=process.argv[3], secs=+process.argv[4]|
  await L.sleep(3000); if(await pg.isVisible('#onbGo')) await pg.click('#onbGo');
  for(let k=0;k<60;k++){ if(await pg.evaluate('!!(window.PVDBG&&window.PVTownReady)')) break; await L.sleep(500);} await L.sleep(4000);
  for(let r=0;r<2;r++){ for(const sel of ['#intro .btn','#introGo','#helpOk']) { try{ if(await pg.isVisible(sel)){ await pg.click(sel,{timeout:1500}); await L.sleep(600);} }catch(e){} } }
- await pg.evaluate('__prep(); window.__PICKS=[0, 0,1,0,0,2,0,0,0,0,0,0]');
+ await L.waitGlb(pg); await pg.evaluate('__TALKW=1.5; PVDBG.zoom(1.6); __prep(); window.__PICKS=[0, 0,1,0,0,2,0,0,0,0,0,0]');
  await pg.addStyleTag({content:'#bugBtn,#ctrlHelp,#joy{display:none!important}'});
  let st='', lastTap=-9, bak=false; const held=new Set();
- const vox=await L.rec(pg,out,secs,30,async(t,pg)=>{
+ const vox=await L.rec(pg,out,secs,30,async(t,pg)=>{ await pg.evaluate('__hideCode()');
    const s=await pg.evaluate('__drv()'); const step=await pg.evaluate('(PVDay.st()||{}).step');
    if(step!==st){ console.log(t.toFixed(1),'step',step); st=step; }
    let want=[];

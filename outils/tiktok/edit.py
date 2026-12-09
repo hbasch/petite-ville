@@ -1,6 +1,7 @@
 import subprocess, json, os, sys, hashlib
 sys.path.insert(0,'/tmp/ed'); import cap as CAP
 FPS=30; W,H=1080,1920
+MUSIC={}; MUSIC_SS={}
 def sh(c): r=subprocess.run(c,shell=True,capture_output=True,text=True); 
 def run(c):
     r=subprocess.run(c,shell=True,capture_output=True,text=True)
@@ -35,7 +36,7 @@ def segment(i,S,outdir):
         t0,t1,text=c[0],c[1],c[2]; style=c[3] if len(c)>3 else 'outline'; y=c[4] if len(c)>4 else 520; size=c[5] if len(c)>5 else 76
         p=capimg(text,style,size,k); inputs+=f" -loop 1 -t {dur} -i {p}"
         # petit « pop » d'entrée : agrandissement 0.85→1 sur 0.12 s
-        vf+=(f";[{k}:v]format=rgba,scale=w='iw*min(1,0.82+1.5*t)':h=-1:eval=frame,setpts=PTS-STARTPTS+{t0}/TB[c{k}];"
+        vf+=(f";[{k}:v]format=rgba,scale=w='iw*min(1,0.9+0.8*t)':h=-1:eval=frame,setpts=PTS-STARTPTS+{t0}/TB[c{k}];"
              f"[{last}][c{k}]overlay=x='(W-w)/2':y='{y}-h/2':enable='between(t,{t0},{t1})':eval=frame[v{k}]")
         last=f'v{k}'; k+=1
     run(f"ffmpeg -v error -y {inputs} -filter_complex \"{vf}\" -map [{last}] -t {dur} -r {FPS} -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p {out}")
@@ -53,20 +54,30 @@ def build(name,segs,outdir='/tmp/ed/out',amb=0.35,voxvol=1.0,extra_audio=[]):
                 if ss-0.05<=v['t']<ss+S['dur']*sp-0.3:
                     events.append((T+(v['t']-ss)/sp, '/home/user/petite-ville/'+v['src'], S.get('vvol',1.0), (ss+S['dur']*sp-v['t'])/sp+S.get('vtail',0.25)))
         for c in S.get('caps',[]):
-            if not (len(c)>6 and c[6]=='nosfx'): events.append((T+c[0],'/tmp/ed/pop.wav',0.5))
-        if i>0 and S.get('whoosh',True): events.append((max(0,T-0.12),'/tmp/ed/whoosh.wav',0.55))
+            if not (len(c)>6 and c[6]=='nosfx'): events.append((T+c[0],'/home/user/petite-ville/assets/sons/clic.mp3',0.35))
+        if i>0 and S.get('whoosh',False): events.append((max(0,T-0.12),'/tmp/ed/whoosh.wav',0.55))
         for a in S.get('sfx',[]): events.append((T+a[0],a[1],a[2] if len(a)>2 else 1.0))
         T+=S['dur']
     for a in extra_audio: events.append(a)
     with open(f'{wd}/list.txt','w') as f: f.write(''.join(f"file '{p}'\n" for p in files))
     run(f"ffmpeg -v error -y -f concat -safe 0 -i {wd}/list.txt -c copy {wd}/video.mp4")
-    # audio
-    ins=f"-stream_loop -1 -i /home/user/petite-ville/assets/sons/ambiance.mp3"; fc=f"[0:a]atrim=0:{T},volume={amb},afade=t=in:d=0.4,afade=t=out:st={T-0.8}:d=0.8[a0]"; mix=['[a0]']
-    for j,ev in enumerate(events):
+    # audio v2 : musique du jeu (assets/musique/village.mp3) baissée sous les voix, ambiance légère, voix devant, bruitages du jeu
+    MUS='/home/user/petite-ville/assets/musique/'+MUSIC.get(name,'village.mp3')
+    ins=f"-ss {MUSIC_SS.get(name,2.5)} -i {MUS} -stream_loop -1 -i /home/user/petite-ville/assets/sons/ambiance.mp3"
+    fc=f"[0:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{T},volume=0.55,afade=t=in:d=0.6,afade=t=out:st={T-1.2}:d=1.2[mus];[1:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{T},volume=0.18[amb]"
+    vx=[];fx=[]
+    for j2,ev in enumerate(events):
         t,p,vol=ev[:3]; mx=ev[3] if len(ev)>3 else 30
-        ins+=f" -i \"{p}\""; d=int(max(0,t)*1000)
-        fc+=f";[{j+1}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{mx:.3f},afade=t=out:st={max(0,mx-0.12):.3f}:d=0.12,volume={vol*voxvol if 'audio/' in p else vol},adelay={d}|{d}[e{j}]"; mix.append(f'[e{j}]')
-    fc+=f";{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,alimiter=limit=0.95[aout]"
+        k=j2+2; ins+=f" -i \"{p}\""; d=int(max(0,t)*1000)
+        isv='audio/' in p
+        fc+=f";[{k}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{mx:.3f},afade=t=out:st={max(0,mx-0.12):.3f}:d=0.12,volume={vol*(1.5 if isv else 1)},adelay={d}|{d},apad=whole_dur={T}[e{j2}]"
+        (vx if isv else fx).append(f'[e{j2}]')
+    if not vx: fc+=f";anullsrc=r=44100:cl=stereo,atrim=0:{T}[e_v]"; vx=['[e_v]']
+    if not fx: fc+=f";anullsrc=r=44100:cl=stereo,atrim=0:{T}[e_f]"; fx=['[e_f]']
+    fc+=f";{''.join(vx)}amix=inputs={len(vx)}:normalize=0:duration=longest,acompressor=threshold=0.12:ratio=3:attack=5:release=120,asplit[vox][key]"
+    fc+=f";{''.join(fx)}amix=inputs={len(fx)}:normalize=0:duration=longest[sfx]"
+    fc+=f";[mus][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[musd]"
+    fc+=f";[musd][amb][vox][sfx]amix=inputs=4:normalize=0:duration=first,atrim=0:{T},alimiter=limit=0.95[aout]"
     run(f"ffmpeg -v error -y {ins} -filter_complex \"{fc}\" -map [aout] -t {T} -ac 2 -ar 44100 {wd}/audio.wav")
     out=f'{outdir}/{name}.mp4'
     run(f"ffmpeg -v error -y -i {wd}/video.mp4 -i {wd}/audio.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 44100 -c:a aac -b:a 192k -movflags +faststart -shortest {out}")
