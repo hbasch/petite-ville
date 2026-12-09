@@ -2098,13 +2098,13 @@ if (RONDE) {
     at(PU + .45, 3.2, .62, rbox(.44, .09, 2.1, .03, 2), C('#b07a4a')); at(PU + .7, 3.2, .9, rbox(.08, .45, 2.1, .03, 1), C('#b07a4a'));
     [2.3, 4.1].forEach(v => at(PU + .45, v, .43, rbox(.36, .3, .08, .02, 1), dark));
     /* panneau STATION sur deux poteaux, au bout du quai côté caméra */
-    const [sx, sz] = S2W(PU, -.2), sg = new THREE.Group(); scene.add(sg); sg.position.set(sx, 0, sz); sg.rotation.y = G;
+    const [sx, sz] = S2W(PU, -.2), sg = new THREE.Group(); scene.add(sg); sg.position.set(sx, 0, sz); sg.rotation.y = G; sg.userData.popStation = { u: PU }; /* (09/12) repère pour le pop-up */
     [-.75, .75].forEach(dx => mk(cyl(.045, .045, 2.0, 8), green, dx, 1.0, 0, sg));
     mk(rbox(1.75, .5, .08, .04, 2), green, 0, 2.05, 0, sg);
     const lab = mk(new THREE.PlaneGeometry(1.55, .38), new THREE.MeshBasicMaterial({ map: labelTex({ gb: 'STATION', pl: 'DWORZEC', fr: 'GARE' }[COUNTRY] || 'STATION', 512, 130, true), transparent: true }), 0, 2.05, .05, sg); lab.userData.keep = true;
     { const [cx, cz] = S2W(PU, 3.2); colliders.push({ x: cx, z: cz, r: 1.2 }); colliders.push({ x: sx, z: sz, r: .5 }); sblob(cx, cz, 1.3, 3.6, G); }
     /* le train : une locomotive verte et deux voitures crème, qui arrive, s'arrête à la halte, puis repart */
-    trainG = new THREE.Group(); scene.add(trainG); trainG.rotation.y = G;
+    trainG = new THREE.Group(); scene.add(trainG); trainG.rotation.y = G; trainG.userData.popTrain = true;
     const red = C('#c8463a'), gold = C('#e2b64a', { roughness: .35 }), maroon = C('#7a2f3a'), glass = C('#cfe4ee', { roughness: .15 }), black = C('#2b2b33');
     const wheels = (z0, n, gp) => { for (let k = 0; k < n; k++) [-1, 1].forEach(sd => { const w = mk(G_('trW', () => cyl(.2, .2, .1, 14)), black, sd * .52, .26, z0 + k * .7, gp); w.rotation.z = Math.PI / 2; }); };
     /* locomotive (devant = côté z négatif, le sens de la marche) */
@@ -3435,8 +3435,8 @@ function placeAtStation() {
 }
 function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.position.z), gr = Math.hypot(g.position.x, g.position.z), [bx, bz] = RONDE ? [g.position.x * (1 - 3.4 / gr), g.position.z * (1 - 3.4 / gr)] : S2W(bu - 1.2, frontV(bu) - .4), a = G + Math.PI; pos.set(bx, 1.45, bz); yaw = tYaw = a; pitch = tPitch = -.05; target = null; vel.set(0, 0, 0); camYaw = Math.atan2(-pos.x, -pos.z); camInit = false; if (me) me.yaw = a; }
 
-if (POPUP) { try { popup = PVPopup.install({ R, scene, cam, B, OPEN, hits, people, S2W, UMAX, frontV, country: COUNTRY, pal: PAL, camYaw0: G, playerLook: PVClay.playerLook,
-  get: () => ({ me, camYaw, pos, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
+if (POPUP) { try { popup = PVPopup.install({ R, scene, cam, B, OPEN, hits, people, S2W, W2S, UMAX, frontV, country: COUNTRY, pal: PAL, camYaw0: G, playerLook: PVClay.playerLook,
+  get: () => ({ me, camYaw, pos, photo, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
 return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */

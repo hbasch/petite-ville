@@ -40,8 +40,9 @@ varying vec2 vUv;
 varying vec3 vN;
 varying vec3 vW;
 varying float vFog;
+varying float vPart;
 void main(){
-  vCol=aCol;vUv=uv;
+  vCol=aCol;vUv=uv;vPart=aPart;
   /* aPart 9 = sol et grandes surfaces : pas d'ombre portée */
   if(uShadowPass>.5&&aPart>8.5){vN=vec3(0.,1.,0.);vW=vec3(0.);vFog=0.;gl_Position=vec4(2.,2.,2.,1.);return;}
   vec3 p=position;
@@ -81,6 +82,8 @@ uniform vec3 uFogCol;
 uniform vec3 uShadowCol;
 uniform vec2 uBand;
 uniform vec4 uSpot;
+uniform vec3 uCut;
+varying float vPart;
 varying vec3 vCol;
 varying vec2 vUv;
 varying vec3 vN;
@@ -90,6 +93,8 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
   vec4 t=vec4(1.);
   if(vUv.x>-.5){t=texture2D(uAtlas,vUv);if(t.a<.5)discard;}
+  /* aPart 5 (feuillage) et 6 (lampes) : effacés quand ils sont entre la caméra et le joueur (uCut = x, z du joueur, marge) */
+  if(uCut.z>0.&&vPart>4.5&&vPart<6.5){float dp=length(uCut.xy-cameraPosition.xz);if(length(vW.xz-cameraPosition.xz)<dp-uCut.z&&abs(dot(normalize(vec2(-(uCut.y-cameraPosition.z),uCut.x-cameraPosition.x)),vW.xz-cameraPosition.xz))<4.)discard;}
   if(uShadowPass>.5){gl_FragColor=vec4(uShadowCol,uShadowA);return;}
   vec3 n=normalize(vN);
   if(dot(n,cameraPosition-vW)<-.25*length(cameraPosition-vW))n=-n; /* carte vue de dos */
@@ -281,7 +286,7 @@ function create(canvas,opt){
   /* réglages partagés par toutes les matières (un seul changement, tout suit) */
   const U={uAtlas:{value:white},uFocus:{value:new T.Vector3()},uBendDir:{value:new T.Vector2(0,1)},uCurve:{value:0},uSun:{value:new T.Vector3(-.45,.75,.5).normalize()},uTime:{value:0},
     uFog:{value:new T.Vector2(40,80)},uMode:{value:0},uGrain:{value:0},uHemi:{value:0},uPx:{value:1},uShadowA:{value:.3},uSpotMin:{value:1},
-    uShade:{value:new T.Color()},uFogCol:{value:new T.Color()},uShadowCol:{value:new T.Color()},uBand:{value:new T.Vector2(0,.2)},uSpot:{value:new T.Vector4(0,0,1e4,2e4)}};
+    uShade:{value:new T.Color()},uFogCol:{value:new T.Color()},uShadowCol:{value:new T.Color()},uBand:{value:new T.Vector2(0,.2)},uSpot:{value:new T.Vector4(0,0,1e4,2e4)},uCut:{value:new T.Vector3(0,0,0)}};
   function material(shadow){
     const m=new T.ShaderMaterial({uniforms:Object.assign({},U,{uShadowPass:{value:shadow?1:0},uWalk:{value:0},uMove:{value:0}}),vertexShader:VERT,fragmentShader:FRAG,side:T.DoubleSide});
     if(shadow){

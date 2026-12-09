@@ -141,6 +141,21 @@ function drawCat(g, w, h, c) {
   g.fillStyle = c; g.beginPath(); g.moveTo(w * .27, h * .32); g.lineTo(w * .3, h * .08); g.lineTo(w * .46, h * .24); g.fill(); g.beginPath(); g.moveTo(w * .73, h * .32); g.lineTo(w * .7, h * .08); g.lineTo(w * .54, h * .24); g.fill();
   ell(g, w * .5, h * .38, w * .26, h * .22); g.fillStyle = '#2f2a3a'; ell(g, w * .41, h * .38, 3.5, 5); ell(g, w * .59, h * .38, 3.5, 5); g.fillStyle = '#f29aa8'; ell(g, w * .5, h * .45, 3, 2.2);
 }
+function drawTrain(g, w, h) { /* la locomotive vue de face */
+  const cx = w / 2; g.fillStyle = '#2b2b33'; ell(g, cx - 50, h - 14, 16, 14); ell(g, cx + 50, h - 14, 16, 14);
+  g.fillStyle = '#2f6b4f'; rr(g, cx - 78, 40, 156, h - 64, 18); g.fill(); g.fillStyle = '#e2b64a'; g.fillRect(cx - 78, h - 70, 156, 10);
+  g.fillStyle = '#cfe4ee'; rr(g, cx - 58, 60, 116, 62, 10); g.fill(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.moveTo(cx - 58, 60); g.lineTo(cx - 10, 60); g.lineTo(cx - 58, 110); g.closePath(); g.fill();
+  g.fillStyle = '#fff3c4'; ell(g, cx - 44, h - 92, 13, 13); ell(g, cx + 44, h - 92, 13, 13); g.fillStyle = '#c8463a'; rr(g, cx - 30, h - 104, 60, 26, 6); g.fill();
+  g.fillStyle = '#2b2b33'; rr(g, cx - 70, 22, 140, 26, 12); g.fill(); rr(g, cx - 14, 0, 28, 30, 5); g.fill();
+}
+function drawBike(g, w, h) {
+  g.strokeStyle = '#2b2b33'; g.lineWidth = 6; g.beginPath(); g.arc(34, h - 34, 28, 0, TAU); g.stroke(); g.beginPath(); g.arc(w - 34, h - 34, 28, 0, TAU); g.stroke();
+  g.strokeStyle = '#c8463a'; g.lineWidth = 7; g.lineJoin = 'round'; g.beginPath(); g.moveTo(34, h - 34); g.lineTo(78, h - 34); g.lineTo(104, h - 78); g.lineTo(58, h - 78); g.closePath(); g.moveTo(104, h - 78); g.lineTo(w - 34, h - 34); g.moveTo(58, h - 78); g.lineTo(54, h - 92); g.stroke();
+  g.fillStyle = '#5a3a2a'; rr(g, 40, h - 100, 30, 9, 4); g.fill(); g.strokeStyle = '#2b2b33'; g.lineWidth = 5; line(g, 104, h - 78, 110, h - 98); line(g, 98, h - 100, 124, h - 98);
+  g.fillStyle = '#d9b06c'; rr(g, w - 66, h - 108, 40, 26, 5); g.fill(); g.fillStyle = '#ff8fa3'; ell(g, w - 56, h - 110, 7, 7); g.fillStyle = '#ffd166'; ell(g, w - 40, h - 112, 7, 7);
+}
+function drawPigeon(g, w, h) { g.fillStyle = '#8e93a6'; ell(g, w * .48, h * .62, w * .32, h * .24); g.fillStyle = '#a7acbd'; ell(g, w * .72, h * .38, w * .15, h * .15); g.fillStyle = '#6f9a8a'; ell(g, w * .62, h * .5, w * .12, h * .08); g.fillStyle = '#e8a040'; g.beginPath(); g.moveTo(w * .86, h * .36); g.lineTo(w * .98, h * .4); g.lineTo(w * .86, h * .43); g.fill(); g.fillStyle = '#222'; ell(g, w * .76, h * .35, 2.5, 2.5); g.fillStyle = '#d86a5a'; g.fillRect(w * .4, h * .84, 3, h * .12); g.fillRect(w * .52, h * .84, 3, h * .12); }
+function drawStationSign(g, w, h, txt) { g.fillStyle = '#2f6b4f'; g.fillRect(w * .12, h * .4, 8, h * .6); g.fillRect(w * .88 - 8, h * .4, 8, h * .6); rr(g, 0, 0, w, h * .45, 8); g.fill(); g.fillStyle = '#f3e7cf'; rr(g, 6, 6, w - 12, h * .45 - 12, 5); g.fill(); g.fillStyle = '#2f6b4f'; g.font = '800 ' + Math.round(h * .24) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, w / 2, h * .225); }
 /* un habitant, d'après sa description en pâte à modeler (peau, cheveux, coiffure, tenue) */
 function drawPerson(g, w, h, lk, P) {
   const cx = w / 2, hy = 74, skin = lk.skin || '#eec2a2', hair = lk.hair || '#5a3a2a', top = lk.shirt || '#ffb547', bot = lk.pants || '#3f5f9a', shoe = lk.shoes || '#3a3350', st = lk.style || 'short';
@@ -230,6 +245,10 @@ function install(C) {
   A.sticker('fontaine', 200, 230, (g, w, h) => drawFountain(g, w, h, P, C.country === 'pl'), B, bc);
   A.sticker('etal', 200, 150, (g, w, h) => drawStall(g, w, h, P, C.pal.accent || '#b8323c'), B, bc);
   A.sticker('boite', 64, 100, (g, w, h) => drawPostbox(g, w, h, C.country === 'pl' ? '#d8402f' : C.country === 'gb' ? '#c8302a' : '#e8b030'), 4, bc);
+  A.sticker('train', 200, 230, drawTrain, B, bc);
+  A.sticker('velo', 200, 130, drawBike, 4, bc);
+  A.sticker('pigeon', 48, 40, drawPigeon, 3, bc);
+  A.sticker('gare', 220, 130, (g, w, h) => drawStationSign(g, w, h, { pl: 'DWORZEC', gb: 'STATION', fr: 'GARE', it: 'STAZIONE', mx: 'ESTACIÓN' }[C.country] || 'STATION'), 4, bc);
   A.sticker('chat', 96, 96, (g, w, h) => drawCat(g, w, h, '#8f96ad'), 4, bc);
   A.sticker('chien', 96, 96, (g, w, h) => drawCat(g, w, h, '#c08a55'), 4, bc);
   const looks = [];
@@ -265,11 +284,18 @@ function install(C) {
   pen.at(0, 0, 0, 0); pen.color('#ffffff');
   const cy = C.camYaw0;
   of('tree').forEach((t, k) => { const s = t.scale.x, w = 3.1 * s, h = 4.0 * s; pen.part = 5; pen.card(t.position.x, -.03, t.position.z, w, h, R['arbre' + k % 3], cy + .6).card(t.position.x, -.03, t.position.z, w, h, R['arbre' + k % 3], cy + .6 + Math.PI / 2); pen.part = 0; });
-  of('streetlamp').forEach(l => pen.card(l.position.x, -.03, l.position.z, .52, 2.08 * 1.8, R.lampe, cy + .3).card(l.position.x, -.03, l.position.z, .52, 2.08 * 1.8, R.lampe, cy + .3 + Math.PI / 2));
+  pen.part = 6; of('streetlamp').forEach(l => pen.card(l.position.x, -.03, l.position.z, .52, 2.08 * 1.8, R.lampe, cy + .3).card(l.position.x, -.03, l.position.z, .52, 2.08 * 1.8, R.lampe, cy + .3 + Math.PI / 2)); pen.part = 0;
   of('bench').forEach(b => pen.card(b.position.x, -.03, b.position.z, 1.8, 1.08, R.banc, b.rotation.y + Math.PI));
   of('fountain').forEach(f => { pen.color(P.stone).cyl(f.position.x, 0, f.position.z, 2.2, 2.2, .35, 20); pen.color('#ffffff').card(f.position.x, .02, f.position.z, 3.0, 3.45, R.fontaine, cy + .35).card(f.position.x, .02, f.position.z, 3.0, 3.45, R.fontaine, cy + .35 + Math.PI / 2); });
   of('stall').forEach(s => pen.card(s.position.x, -.03, s.position.z, 2.6, 1.95, R.etal, cy));
   of('postbox').forEach(p => pen.card(p.position.x, -.03, p.position.z, .55, .86, R.boite, cy));
+  of('bicycle').forEach(b => pen.card(b.position.x, -.03, b.position.z, 1.7, 1.1, R.velo, b.rotation.y + Math.PI / 2));
+  C.scene.children.filter(o => o.userData && o.userData.popStation).forEach(sg => {
+    const PU = sg.userData.popStation.u, [px, pz] = C.S2W(PU, 3.2); pen.at(px, 0, pz, C.camYaw0);
+    pen.color(P.stone2).box(0, .14, 0, 1.9, .28, 7.4); pen.color('#f2c200').box(-.9, .29, 0, .14, .03, 7.4);
+    pen.color('#2f6b4f').box(.25, 2.62, 0, 1.7, .12, 4.6); [-1.8, 1.8].forEach(v => pen.color('#2f6b4f').cyl(.55, 0, v, .06, .06, 2.6, 6));
+    pen.at(0, 0, 0, 0); pen.color('#ffffff').card(sg.position.x, -.03, sg.position.z, 1.9, 1.12, R.gare, cy);
+  });
   const deco = eng.batch(pen);
   [deco.mesh, deco.shadow].forEach(m => m && m.layers.set(LAYER));
 
@@ -279,6 +305,8 @@ function install(C) {
   looks.forEach((o, k) => fol.push({ src: () => o.grp, a: mk(R['p' + k], 1.0, 1.6, .36), sit: () => o.mode === 'sit' }));
   of('cat').forEach(c => fol.push({ src: () => c, a: mk(R.chat, .62, .62, .26), small: 1 }));
   of('dog').forEach(c => fol.push({ src: () => c, a: mk(R.chien, .7, .7, .28), small: 1 }));
+  C.scene.children.filter(o => o.userData && o.userData.popTrain).forEach(tg => fol.push({ src: () => tg, a: mk(R.train, 2.4, 2.76, 0), train: 1 }));
+  of('pigeon').forEach(c => fol.push({ src: () => c, a: mk(R.pigeon, .36, .3, 0), small: 1, bird: 1 }));
   fol.push({ src: () => C.get().me && C.get().me.g, a: mk(R.moi, 1.0, 1.6, .36), me: 1 });
   fol.forEach(f => { f.px = 0; f.pz = 0; f.flip = 1; f.mv = 0; f.ph = Math.random() * 6; });
   const _v = new T.Vector3();
@@ -287,7 +315,7 @@ function install(C) {
     eng,
     frame(dt, t) {
       const S = C.get(), yaw = S.camYaw, U = eng.uniforms;
-      U.uTime.value = t; U.uFocus.value.set(S.pos.x, 0, S.pos.z); U.uBendDir.value.set(-Math.sin(yaw), -Math.cos(yaw)); U.uCurve.value = S.bend;
+      U.uTime.value = t; U.uFocus.value.set(S.pos.x, 0, S.pos.z); U.uCut.value.set(S.pos.x, S.pos.z, S.photo ? 0 : 1.2); U.uBendDir.value.set(-Math.sin(yaw), -Math.cos(yaw)); U.uCurve.value = S.bend;
       U.uSpot.value.x = S.pos.x - Math.sin(yaw) * 4; U.uSpot.value.y = S.pos.z - Math.cos(yaw) * 4;
       const rx = Math.cos(yaw), rz = -Math.sin(yaw);
       fol.forEach(f => {
@@ -298,8 +326,9 @@ function install(C) {
         const moving = sp > .4 && sp < 30, sx = dx * rx + dz * rz;
         if (moving && Math.abs(sx) > 1e-3) f.flip = sx < 0 ? -1 : 1;
         f.mv += ((moving ? 1 : 0) - f.mv) * Math.min(1, dt * 9); if (moving) a.walk += dt * 11; a.move = f.mv;
+        if (f.train) { f.mv = 0; a.move = 0; f.flip = 1; }
         const hop = Math.abs(Math.sin(a.walk)) * f.mv;
-        a.position.set(_v.x, hop * (f.small ? .08 : .14) + (f.sit && f.sit() ? .25 : 0), _v.z); a.rotation.set(0, yaw, Math.sin(a.walk) * .1 * f.mv);
+        a.position.set(_v.x, (f.bird ? Math.max(0, _v.y - .14) : 0) + hop * (f.small ? .08 : .14) + (f.sit && f.sit() ? .25 : 0), _v.z); a.rotation.set(0, yaw, Math.sin(a.walk) * .1 * f.mv);
         a.scale.set(f.flip, 1 + Math.sin(t * 2.2 + f.ph) * .014 * (1 - f.mv), 1);
       });
     }
