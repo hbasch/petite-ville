@@ -82,12 +82,12 @@
   /* (03/12) histoire en polonais : i18n/story-pl.js (chargé à la demande) donne, pour chaque texte français de PV.STORY1,
      sa version polonaise (clé = empreinte du texte français). On garde l'original dans PV.STORY1_FR et on reconstruit PV.STORY1 :
      les textes anglais, les {n}, les couleurs et les fonctions ne bougent pas ; un objet { fr: … } reçoit aussi la même valeur sous la clé de la langue. */
-  const STORY_LANG_TABLES = { pl: () => PV.STORY_PL };
+  const STORY_LANG_TABLES = { pl: () => PV.STORY_PL, en: () => PV.STORY_EN /* (10/12) interface en anglais : récits en anglais, pas de traduction des répliques */ };
   const fnv = s => { let x = 0x811c9dc5; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x.toString(36); };
   function trStory(o, D, lang) {
     if (typeof o === 'string') { const k = fnv(o); return Object.prototype.hasOwnProperty.call(D, k) ? D[k] : o; }
     if (Array.isArray(o)) return o.map(x => trStory(x, D, lang));
-    if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach(k => { r[k] = trStory(o[k], D, lang); }); if (typeof o.fr === 'string') r[lang] = r.fr; return r; }
+    if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach(k => { r[k] = trStory(o[k], D, lang); }); if (typeof o.fr === 'string' && lang !== 'en') r[lang] = r.fr; return r; }
     return o;
   }
   /* renvoie true si l'histoire est maintenant dans la langue demandée (false : table pas encore chargée, on garde le français) */
