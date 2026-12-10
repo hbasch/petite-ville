@@ -130,14 +130,14 @@
     caption(S1().cap.arrive, () => {
       busy = false; T.lock(false); objective('fountain');
       const t0 = Date.now(); clearInterval(fIv);
-      fIv = setInterval(() => { const p = T.mePos(); if (Math.hypot(p.x, p.z) < 3.6 || Date.now() - t0 > 40000) { clearInterval(fIv); thiefScene(); } }, 300);
+      fIv = setInterval(() => { const p = T.mePos(); if (Math.hypot(p.x, p.z) < 6 || Date.now() - t0 > 5000) /* (10/12) le voleur arrive plus tôt (avant : 40 s ou tout près de la fontaine) */ { clearInterval(fIv); thiefScene(); } }, 300);
     });
   }
   function thiefScene() {
     const T = town(); busy = true; T.lock(true);
     const p = T.mePos(), ex = T.exitPt(13.5), L = Math.hypot(p.x - ex[0], p.z - ex[1]) || 1, ux = (ex[0] - p.x) / L, uz = (ex[1] - p.z) / L;
-    T.actor('thief', { show: true, at: [p.x + ux * 6, p.z + uz * 6] });
-    T.goTo('thief', [[p.x + ux * 1.1, p.z + uz * 1.1]], 1.3, () => talk('thief', 'thief', () => {
+    T.actor('thief', { show: true, at: [p.x + ux * 4.5, p.z + uz * 4.5] });
+    T.goTo('thief', [[p.x + ux * 1.1, p.z + uz * 1.1]], 2.2, /* (10/12) plus près et plus vite : il arrive en 2 s */ () => talk('thief', 'thief', () => {
       T.suitcase('thief');
       T.goTo('thief', [[p.x + ux * 7, p.z + uz * 7], ex], 4.8, () => { T.actor('thief', { show: false }); T.suitcase(null); });
       setTimeout(() => caption(S1().cap.stolen, () => { set('step', 'tom'); tom(); }), 1600);
