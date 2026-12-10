@@ -33,3 +33,10 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 2. Transcription Scribe de chaque prise (heure de chaque mot).
 3. Récupération : le site elevenlabsusercontent.com est bloqué depuis l'espace de travail et depuis le shell du PC. Passer par Chrome (onglet sur un des fichiers, `fetch` de tous, un seul fichier JSON en base64 téléchargé), puis **le dossier Téléchargements doit être connecté** à la conversation (bouton « Ajouter un dossier » de l'appli Claude), ou déplacer le fichier dans `Documents\Chatterville - reprise\`.
 4. `align.py` coupe et recale chaque réplique, écrit `audio/en/<qui>-NN.mp3` et `index.json`.
+
+## 10/12 : voix de l'histoire (chapitres 1 et 2), offre Starter (usage commercial OK)
+- 338 répliques des habitants (Tom, Pemberton, Jones, Okafor, Rosa, Leo, Maya, Fiona, Brodie, Patel, opératrice, voleur, MacLeod, Fraser, Ewan), eleven_v4, une prise par personnage : **7 550 crédits** (0,5 crédit par caractère).
+- Nouveaux : Mrs MacLeod = Laura, conteuse écossaise (XoCXkGhESdrCEEK4uJOV) ; Mr Fraser = Simon (7IXILmY64QeWUY7Ybhi9) ; Ewan = Jamie, jeune Glaswegian (4CYjTRGWz7CuLeT8ERKF).
+- Fichiers `audio/en/<qui>-hNN.mp3` (h = histoire, pour ne pas écraser les anciennes voix du mode libre). Flow ElevenLabs « Chatterville – voix histoire Édimbourg ch. 1-2 ».
+- Méthode qui marche : `creative_generate_speech` (generations_count 1) renvoie l'heure des mots pour les prises courtes ; pour les longues, `creative_transcribe_audio` (Scribe, 0 crédit) relié au nœud. Récupération : onglet du navigateur intégré sur un des mp3, `fetch` de tous + base64 dans un seul JSON téléchargé, dossier Téléchargements connecté, `align.py` dans un dossier vide puis fusion dans `audio/en/index.json`.
+- Restent muets : réponses du joueur (`you`), Jack (pas de voix d'enfant), chapitre 3.
