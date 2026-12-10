@@ -1,10 +1,18 @@
-# Chatterville : fiche de reprise (à jour au 10 décembre 2026, après-midi)
+# Chatterville : fiche de reprise (à jour au 10 décembre 2026, soir)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 10/12, soir : « où est passée la valise ? » (Édimbourg)
+
+- **Constat de l'utilisateur** (en voulant filmer pour TikTok) : pas de valise au début d'Édimbourg, « l'histoire ne commence pas », même en navigation privée.
+- **Vérifié** : rien n'avait disparu. Partie neuve rejouée sans écran (`outils/tests/chapitre1.py`, chapitre 1 complet OK) et sur le site en ligne : la carte de départ et le prologue se lancent. Mais au démarrage le panneau « Comment jouer » s'ouvrait par-dessus la carte de départ et le personnage, et la valise rouge était minuscule, cachée derrière les jambes.
+- **Corrigé (PR 2, fusionnée et en ligne)** : `app.js` n'ouvre plus « Comment jouer » tout seul quand l'histoire prend la main (reste sur le bouton ?) ; `town.js` valise ×1,45, un peu écartée du corps. Wrocław non touché.
+- Une partie déjà avancée reprend où elle en était : pour refilmer le début, bouton ? → « Recommencer l'histoire ».
+- Site : hbasch.github.io/petite-ville redirige vers hadrienbasch.com/petite-ville.
 
 ## 10/12, après-midi : piste « Lumière d'hiver » (décor Blender, lumière cuite), `?rendu=hiver&pays=pl`
 
