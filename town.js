@@ -1277,7 +1277,7 @@ suitcase.visible = false; suitcase.userData.carried = true; scene.add(suitcase);
 function holdSuitcase(who) {
   suitcase.visible = !!who; if (!who) return;
   const g = who === 'me' ? (me && me.g) : (people.find(p => p.id === who) || {}).grp; if (!g) { suitcase.visible = false; return; }
-  g.add(suitcase); suitcase.position.set(.26, .28, .02); suitcase.rotation.set(0, Math.PI / 2, 0);
+  g.add(suitcase); suitcase.position.set(.3, .3, .02); suitcase.rotation.set(0, Math.PI / 2, 0); suitcase.scale.setScalar(1.45); /* (10/12) plus grande : on la voit enfin à côté du personnage */
 }
 let locked = false;
 /* ---------- ton personnage ---------- */

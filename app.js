@@ -859,7 +859,7 @@ function start() {
         const l = mine && kind === 'pet' ? [CAT_TXT().petMine[0].replace('{n}', nm), CAT_TXT().petMine[1].replace('{n}', nm)] : lines[kind]; say(l[0], { who: 'me' }); toast('« ' + l[0] + ' » — ' + l[1]); return true;
       } };
     if (P.items && P.items.rose) PVClay.playerLook.rose = true;
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); if (PVNet) setTimeout(() => PVNet.start(), 800); updTime(); setTimeout(maybeReview, 9000); if (!(window.PVStory && PVStory.boot()) && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help')) setTimeout(() => helpShow(true), 1200); if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (window.PVStory && PVStory.applyLook) PVStory.applyLook(false); town = window.buildTown(H); refreshMarkers(); if (PVNet) setTimeout(() => PVNet.start(), 800); updTime(); setTimeout(maybeReview, 9000); const stOn = !!(window.PVStory && PVStory.boot()); if (!stOn && !L.found.some(id => TOWN.has(id))) showIntro('town'); if (!store.get('pv_help') && !stOn) setTimeout(() => helpShow(true), 1200); /* (10/12) plus de « Comment jouer » par-dessus le début de l'histoire (il cachait la valise et la carte de départ) */ if (L.firstWin || L.found.length) { L.firstWin = 1; setTimeout(announceQuest, 2500); } });
   }
   started = true;
 }
