@@ -144,7 +144,7 @@
 
 - Les modèles 3D viennent de **Meshy**, et le squelette est fait par le jeu au chargement. Un personnage en code sert de secours s'il n'y a pas de modèle ou s'il n'a pas chargé.
 - Les prompts et les règles sont dans `outils/meshy/`.
-- **Attention aux voix anglaises** : celles qui existent ont été générées en offre gratuite, donc sans licence commerciale. **Tout est à régénérer avant de vendre.** L'histoire d'Arthur n'a encore aucune voix.
+- **Attention aux voix anglaises** : celles qui existent ont été générées en offre gratuite, donc sans licence commerciale. **Tout est à régénérer avant de vendre.** L'histoire d'Arthur a ses voix (habitants, ch. 1-2, offre Starter, 10/12) ; restent muets : les réponses du joueur, Jack, le chapitre 3.
 
 ## 7. Technique
 

@@ -6,6 +6,11 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 10/12, nuit : voix ElevenLabs de l'histoire d'Édimbourg (ch. 1-2)
+
+- L'histoire d'Arthur n'avait **jamais** eu de voix (les 333 voix de novembre sont celles du mode libre, offre gratuite). Décision de l'utilisateur : voix des habitants seulement, distribution validée. 338 répliques, 7 550 crédits (il en reste ~12 300 jusqu'au 29/12). Détails et méthode : `outils/voix/CASTING.md`.
+- Restent muets : tes réponses, Jack, le chapitre 3.
+
 ## 10/12, soir : « où est passée la valise ? » (Édimbourg)
 
 - **Constat de l'utilisateur** (en voulant filmer pour TikTok) : pas de valise au début d'Édimbourg, « l'histoire ne commence pas », même en navigation privée.
