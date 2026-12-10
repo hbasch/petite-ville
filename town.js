@@ -74,12 +74,14 @@ function glbDoor(g, dg, o) {
 const MS_FX = !mobile && !!window.WebGL2RenderingContext && !!THREE.EffectComposer && !!THREE.WebGLMultisampleRenderTarget;
 /* (09/12) style « Pop-up papier » (?rendu=popup) : la ville en cartes imprimées du moteur Cozy (popup.js), posée sur la ville d'origine devenue invisible */
 const POPUP = /[?&]rendu=popup\b/.test(location.search) && !!window.PVPopup && !!window.Cozy; let popup = null;
+/* (10/12) piste « Lumière d'hiver » (?rendu=hiver) : décor modélisé et éclairé dans Blender, lumière cuite (hiver.js) */
+const HIVER = /[?&]rendu=hiver\b/.test(location.search) && !!window.PVHiver; let hiver = null;
 const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP });
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .86;
-R.shadowMap.enabled = !POPUP; R.shadowMap.type = (LITE || mobile) ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+R.shadowMap.enabled = !POPUP && !HIVER; R.shadowMap.type = (LITE || mobile) ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 /* (03/12) rectangle du canevas gardé en mémoire : le relire à chaque image forçait le navigateur à recalculer la mise en page (lag sur iPhone) */
 let _cvR = null; const cvRect = () => _cvR || (_cvR = canvas.getBoundingClientRect());
 ['resize', 'orientationchange'].forEach(ev => addEventListener(ev, () => { _cvR = null; }));
@@ -3296,7 +3298,7 @@ function loop() {
   if (!window.PVTownReady) requestAnimationFrame(() => { prewarm('ville'); window.PVTownReady = true; spreadCats(); if (!POPUP) setTimeout(loadGlbChars, 30); });
   sky.position.copy(cam.position); stars.position.copy(cam.position);
   /* effets dès la première image : rendre d'abord sans eux recompilerait tous les shaders (sortie sRGB puis linéaire) */
-  if (!fp && !fpFailed && !POPUP) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
+  if (!fp && !fpFailed && !POPUP && !HIVER) { try { fp = makeFP(); } catch (e) { fpFailed = true; console.warn(e); } }
   /* (07/12) repos : rien ne bouge (ni touche, ni joystick, ni trajet, ni scène) depuis 1,2 s, sur PC seulement ; les mesures de fluidité ignorent ces images lentes */
   { const still = !mobile && !NOIDLE && !bench && !photo && !locked && !target && !pendingTalk && !joy && wish.lengthSq() === 0 && Math.hypot(vel.x, vel.z) < .05 && !people.some(o => o.go || o.appr) && !(typeof booth !== 'undefined' && booth) && !(typeof trainG !== 'undefined' && trainG && trainG.visible);
     idleT = still ? idleT + dt : 0; idleSlow = idleT > 1.2; }
@@ -3319,6 +3321,7 @@ function loop() {
   if (aq && RENDU !== 'pixel' && lagLvl >= 3 && !/[?&]debug\b/.test(location.search)) { aq = null; window.PVAQOFF = 1; document.body.classList.remove('aqua'); evt('aquarelle coupée'); }
   if (AQUA && !aq && !window.PVAQOFF) { try { aq = makeAqua(); } catch (e) { window.PVAQOFF = 1; console.warn(e); } }
   if (popup) popup.frame(dt, t);
+  if (hiver) hiver.frame(dt, t);
   if (aq) aq.render(); else if (fp) fp.render(); else R.render(scene, cam);
   if (glCheck >= 0 && ++glCheck > 8) checkGL();
   if (DBG) dbgFrame();
@@ -3437,6 +3440,7 @@ function placeAtBakery() { const g = bld.bakery.g, [bu] = W2S(g.position.x, g.po
 
 if (POPUP) { try { popup = PVPopup.install({ R, scene, cam, B, OPEN, hits, people, S2W, W2S, UMAX, frontV, country: COUNTRY, pal: PAL, camYaw0: G, playerLook: PVClay.playerLook,
   get: () => ({ me, camYaw, pos, photo, hour: hourNow, bend: photo ? 0 : BENDK }) }); window.PVPOP = popup; } catch (e) { console.warn('pop-up', e); cam.layers.set(0); } }
+if (HIVER) { try { hiver = PVHiver.install({ R, scene, cam, people, hits, S2W, extra: () => coins.map(c => c.g), get: () => ({ me, camYaw, pos, photo, hour: hourNow }) }); window.PVHIV = hiver; } catch (e) { console.warn('hiver', e); } }
 return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
