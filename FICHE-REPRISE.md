@@ -1,10 +1,23 @@
-# Chatterville : fiche de reprise (à jour au 9 décembre 2026, soir)
+# Chatterville : fiche de reprise (à jour au 10 décembre 2026, après-midi)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 10/12, après-midi : piste « Lumière d'hiver » (décor Blender, lumière cuite), `?rendu=hiver&pays=pl`
+
+- **Demande** : tester un nouveau style graphique sur le mode de *T'es où ?* (hadrienbasch.com/tes-ou, décor fait avec des skills Blender, qui tourne bien), original, sur de vraies références, comme un artiste d'environnement. Le pop-up reste la décision en cours ; ceci est une piste à juger.
+- **Idée** : le Rynek de Wrocław un après-midi de décembre vers 15 h (soleil à 11° qui dore les façades, ombres longues et bleues sur le granit, neige sur les rebords, lanternes à gaz allumées). Calculé une fois dans Blender (Cycles), cuit dans des images ; le téléphone affiche sans éclairer. Références et choix : `outils/blender/DIRECTION.md`.
+- **Fabrication** (tout par script, Blender 5.3 en module Python : `/tmp/bvenv/bin/pip install bpy==5.3.1`) :
+  - `outils/blender/releve.py` → `disposition_pl.json` (positions des maisons, arbres, lampes, bancs, étals, gare… lues dans le jeu) ;
+  - `outils/blender/rynek_hiver.py disposition_pl.json assets/hiver` : kit de kamienica (embrasures de 20 cm, encadrements de stuc, frontons, bossages, corniches, pignons à redents ou baroques, toits à rangs de tuiles, portails de grès, enseignes polonaises en relief, auvents rayés), ratusz gothique (brique, pinacles, horloge astronomique, beffroi à bulbe de cuivre), pręgierz, fontaine gelée, grand sapin, cabanes du marché de Noël, tilleuls nus avec ampoules, lanternes à gaz, halte DWORZEC et voie, tour Sainte-Élisabeth au fond ; neige posée par le matériau sur toute face tournée vers le ciel ; cuisson ~10 min (`--rapide` : 1 min, pour régler) ;
+  - sorties : `assets/hiver/rynek.glb` (4,2 Mo, 104 000 triangles) + `decor.jpg` (2048), `sol.jpg` (2048), `fond.jpg` (1024).
+- **Dans le jeu** : `hiver.js`, chargé seulement avec `?rendu=hiver` (index.html). Dans `town.js` : `HIVER` (pas de carte d'ombres, pas d'effets plein écran), `PVHiver.install(...)` juste avant le `return` de `buildTown`, `hiver.frame()` avant le rendu. Les objets fixes de la ville en pâte prennent un matériau invisible (on peut toujours les toucher) ; les vivants restent (habitants, joueur, chats, pigeons, krasnale, train, Maluch, kiosque, vélo) avec une ombre de contact ; arrondi de l'horizon conservé (`PVClay.bendify`) ; ciel d'hiver dégradé ; soir et nuit : teinte bleue, fenêtres et lanternes allumées.
+- **Mesures sans écran** (téléphone simulé, même vue devant l'APTEKA, personnages chargés) : hiver 22 à 87 appels de dessin (selon les personnages chargés) et ~140 000 triangles par image ; pâte 135 et 222 000 (+ carte d'ombres et effets) ; pop-up 30 et 5 700. Le décor seul = 4 appels. Pas encore mesuré sur l'iPhone 13 mini : `?rendu=hiver&pays=pl&debug`.
+- **Vérifié** : `jour1_pl.py` passe en entier avec `&rendu=hiver`. Captures : fichiers du projet `hiver/` (APTEKA, PIEKARNIA, DWORZEC, nuit, comparaison pâte / pop-up / hiver).
+- **Limites connues** : heure figée (la vraie lumière ne tourne pas) ; personnages encore en pâte/Meshy (pas assortis au décor) ; la cabane du marché la plus proche de la caméra masque la vue ; textures 2048 un peu douces de près (4096 possible si l'iPhone suit) ; Wrocław seulement.
 
 ## 9/12, après-midi : décision « Pop-up papier », moteur Cozy branché dans le jeu (`?rendu=popup`)
 
