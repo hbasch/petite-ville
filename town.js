@@ -77,6 +77,13 @@ const POPUP = /[?&]rendu=popup\b/.test(location.search) && !!window.PVPopup && !
 /* (10/12) piste « Lumière d'hiver » (?rendu=hiver) : décor modélisé et éclairé dans Blender, lumière cuite (hiver.js) */
 const HIVER = /[?&]rendu=hiver\b/.test(location.search) && !!window.PVHiver; let hiver = null;
 const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP });
+/* (11/12) écran noir sous Firefox (PC de l'utilisateur) : si la carte graphique perd le contexte 3D, la ville restait noire pour toujours.
+   On demande au navigateur de le rendre, puis on recharge la page (la partie est enregistrée) ; deux fois au plus par séance, pour ne pas boucler. */
+canvas.addEventListener('webglcontextlost', e => {
+  e.preventDefault(); console.error('contexte WebGL perdu');
+  const again = () => { let n = 0; try { n = +sessionStorage.getItem('pv_glr') || 0; sessionStorage.setItem('pv_glr', n + 1); } catch (x) { /* */ } if (n < 2) location.reload(); };
+  canvas.addEventListener('webglcontextrestored', again, { once: true }); setTimeout(again, 4000);
+}, false);
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);

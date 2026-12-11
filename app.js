@@ -817,6 +817,8 @@ function start() {
   if (/[?&]mexico\b/.test(location.search)) { if (P.t !== 'es') P._t0 = P.t; P.t = 'es'; } else if (P.t === 'es') { P.t = P._t0 || 'en'; }
   /* (08/12) essai « Il registro » (italien, niveau intermédiaire) : seulement avec ?italia */
   if (/[?&]italia\b/.test(location.search)) { if (P.t !== 'it') P._t0 = P.t; P.t = 'it'; } else if (P.t === 'it') { P.t = P._t0 || 'en'; }
+  /* (11/12) le lien ?pays=pl ouvre la version polonaise même avec une partie d'anglais déjà commencée (sinon : l'histoire d'Édimbourg dans le décor de Wrocław) ; la progression en anglais est gardée */
+  if (/[?&]pays=pl\b/.test(location.search) && P.t !== 'pl' && P.ui !== 'pl') P.t = 'pl';
   if (P.ui === 'en' && !UI_PICKED && P.t !== 'pl') P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
   if (P.t === 'pl' && !UI_PICKED && P.ui !== 'en') P.ui = 'en'; /* (04/12) ceux qui apprennent le polonais parlent anglais : interface en anglais, sauf choix explicite */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
