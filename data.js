@@ -458,7 +458,7 @@ PV.NPCS = {
           { t: 'Yes, but a bit cold.', tr: { fr: 'Oui, mais un peu froid.', pl: 'Tak, ale trochę zimno.' }, to: 'END', reply: ['Ha ha, put on a scarf, like me! Have a nice walk!', { fr: 'Ha ha, mets une écharpe, comme moi ! Bonne promenade !', pl: 'Ha ha, załóż szalik, jak ja! Miłego spaceru!' }] },
           { t: 'Weather is yes.', tr: { fr: 'Le temps est oui.', pl: 'Pogoda jest tak.' }, to: 'q2', reply: ['Eh? Is the weather nice, or not?', { fr: "Hein ? Il fait beau, ou pas ?", pl: 'Co? Pogoda jest ładna czy nie?' }], tip: { fr: "Réponds avec un adjectif : « Yes, it's beautiful ».", pl: 'Odpowiedz przymiotnikiem: „Yes, it’s beautiful”.' } } ] } },
    pl: { nodes: {
-     start: ['Dzień dobry! Jak się dziś masz?', { fr: "Bonjour ! Comment ça va aujourd'hui ?", en: 'Good afternoon! How are you today?' }, 'a'],
+     start: ['Dzień dobry! Jak się dziś masz?', { fr: "Bonjour ! Comment ça va aujourd'hui ?", en: 'Hello! How are you today?' }, 'a'],
      q2: ['Bardzo dobrze, dziękuję. Piękna pogoda, prawda?', { fr: "Très bien, merci. Il fait beau, n'est-ce pas ?", en: 'Very well, thank you. Lovely weather, isn\'t it?' }, 'b'],
      end: ['Miłego spaceru!', { fr: 'Bonne promenade !', en: 'Have a nice walk!' }],
      huh: ['Co? Mam stare uszy, powtórz!', { fr: 'Hein ? Mes oreilles sont vieilles, répète !', en: 'Eh? My ears are old, say it again!' }] },
@@ -591,6 +591,8 @@ PV.QUESTS = [
  { id: 'car', c: 'pl', giver: 'sam', type: 'find', target: 'car', pl: ['Mój stary maluch stoi przy rynku. Znajdziesz go?', { fr: 'Ma vieille Maluch est garée au bord de la place. Tu la trouves ?', en: 'My old Maluch is parked by the square. Can you find it?' }] },
  { id: 'pillory', c: 'pl', giver: 'leo', type: 'find', target: 'pillory', pl: ['Na rynku stoi stary pręgierz. Wiesz, gdzie?', { fr: 'Sur la place, il y a un vieux pilori. Tu sais où ?', en: 'There is an old pillory on the square. Do you know where?' }] }
 ];
+/* (11/12) « le texte ne collait pas » : Leo demande « Où est le kiosque ? » et on répondait « Bien sûr ! » ; pour une recherche, on répond « Je vais chercher ! » */
+PV.QUEST_FIND = { en: { t: 'I’ll look for it!', tr: { fr: 'Je vais chercher !', pl: 'Poszukam!' } }, pl: { t: 'Poszukam!', tr: { fr: 'Je vais chercher !', en: 'I’ll look for it!' } } };
 PV.QUEST_OK = { en: { t: 'Of course!', tr: { fr: 'Bien sûr !', pl: 'Jasne!' }, reply: ['Thank you so much!', { fr: 'Merci beaucoup !', pl: 'Dziękuję bardzo!' }] }, pl: { t: 'Jasne!', tr: { fr: 'Bien sûr !', en: 'Of course!' }, reply: ['Dziękuję bardzo!', { fr: 'Merci beaucoup !', en: 'Thank you so much!' }] } };
 PV.COLLECT = { unicorn: 5, dwarf: 5 };
 Object.assign(PV.WORDS, { christmastree: { en: 'Christmas tree', pl: 'choinka', fr: 'sapin de Noël', ex: { en: 'The Christmas tree has lots of lights.', pl: 'Choinka ma dużo światełek.', fr: 'Le sapin de Noël a plein de lumières.' } } });

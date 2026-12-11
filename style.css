@@ -807,3 +807,13 @@ body.storyDlg #dlg .skipBtn{display:inline-block}
 @media(max-width:640px){#carnet{font-size:14px;padding:7px 12px}#carnet b,#carnet i,#carnetMail{font-size:14px}#carnet.open{font-size:15px}#carnetSide{font-size:13px}#stCap{font-size:17px;padding:16px 18px 12px}#stCap button{font-size:15px}}
 /* (11/12) « la palette dans l'appareil photo fait n'importe quoi » : elle rechargeait tout le jeu (en perdant les réglages de l'adresse) pour une palette que la ville n'utilise plus : retirée */
 #photoBar .phPal{display:none!important}
+/* (11/12) « mets ça en plus grand » (carte postale de Babcia, PC 2560×1050) : sur grand écran, toutes les cartes d'histoire
+   (carte postale, « Tes nouveaux mots », révision du matin, fins de jour) sont agrandies d'un bloc ; la hauteur reste dans l'écran */
+@media(min-width:1300px) and (min-height:700px){
+ #stCard .stBox{zoom:1.4}
+ #stCard .stBox.plWords{max-height:calc(86vh / 1.4)}
+}
+@media(min-width:2000px) and (min-height:950px){
+ #stCard .stBox{zoom:1.6}
+ #stCard .stBox.plWords{max-height:calc(86vh / 1.6)}
+}

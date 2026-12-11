@@ -316,7 +316,7 @@ const PVMUS = window.PVMUS = (() => {
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
   /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
      plus forte quand on s'en approche. Lues en tampons WebAudio (boucle sans trou : on saute le silence du début du mp3). */
-  const LAY = { ambiance: { vol: .9 }, marche: { vol: .5 }, fontaine: { vol: 1.6, near: true } }; /* fichiers très doux (−35 à −45 dB) : environ 10 dB sous la musique */ let layOk = [];
+  const LAY = { ambiance: { vol: .9 }, marche: { vol: .35 } /* (11/12) « clochettes qui reviennent souvent » : les cloches de ce fichier (3,5 s et 9,5 s de la boucle de 30 s) sont presque effacées, et le marché un peu moins fort */, fontaine: { vol: 1.6, near: true } }; /* fichiers très doux (−35 à −45 dB) : environ 10 dB sous la musique */ let layOk = [];
   fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { layOk = Object.keys(LAY).filter(k => Array.isArray(l) && l.includes(k)); apply(); }).catch(() => {});
   function layNode(k) {
     const L = LAY[k]; if (L.g) return L; if (L.loading || !actx) return null; L.loading = true;
@@ -836,7 +836,7 @@ function start() {
   if (!started && window.THREE && window.buildTown) {
     /* (29/11) les lieux des missions montrent toujours leur nom (avant : « ? » tant que le mot n'était pas appris) */
     const H = { palette: palette(), country: country(), label: id => (L.found.includes(id) || PLACE_TAGS.has(id)) && W[id] ? W[id][T] : '?',
-      pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id) && !(obj && obj.userData && obj.userData.collect)) { /* (07/12) les figurines à collectionner (krasnale, licornes) restaient muettes au toucher */ /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
+      pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id) && !(obj && obj.userData && obj.userData.collect) && !questTarget(id)) { /* (11/12) l'objet cherché pour la demande du jour (kiosque de Leo…) restait muet : demande impossible à finir */ /* (07/12) les figurines à collectionner (krasnale, licornes) restaient muettes au toucher */ /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
       active: () => place === 'town' && tab === 'town' && !document.hidden, /* (03/12) onglets Histoires, Mots, Progrès : page opaque par-dessus, inutile de dessiner la ville derrière */
       /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
       /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
@@ -1549,7 +1549,7 @@ function questToday() {
   }
   return PV.QUESTS.find(q => q.id === L.quest.id);
 }
-function questDlg(q) { const ok = PV.QUEST_OK[T]; return { nodes: { start: [q[T][0], q[T][1], 'a'], end: ok.reply, huh: PV.FOLLOW[T].nodes.huh }, opts: { a: [{ t: ok.t, tr: ok.tr, to: 'END' }] } }; }
+function questDlg(q) { const ok = PV.QUEST_OK[T], f = q.type === 'find' && PV.QUEST_FIND && PV.QUEST_FIND[T]; return { nodes: { start: [q[T][0], q[T][1], 'a'], end: ok.reply, huh: PV.FOLLOW[T].nodes.huh }, opts: { a: [{ t: (f || ok).t, tr: (f || ok).tr, to: 'END' }] } }; }
 function questHint() {
   const q = questToday(); if (!q) return '';
   const w = id => W[id] ? W[id][T] + ' (' + W[id][ui] + ')' : (PV.NPCS[id] ? PV.NPCS[id].name : id);
@@ -1562,6 +1562,7 @@ function refreshMarkers() { if (!town || !town.marker) return; if (town.prop) to
   if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom' || s.step === 'c2morning')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); town.shopMarks(ids); }
   /* (01/12) grande affiche orange au-dessus de la cabine pendant l'appel à maman (le brief : on ne la voyait pas) */
   if (town.sign) { const sg = window.PVStory && PVStory.sign ? PVStory.sign() : null; town.sign(sg ? sg[0] : null, sg ? sg[1] : ''); } }
+function questTarget(id) { const q = questToday(); return !!(q && q.type === 'find' && q.target === id && L.quest.told && !L.quest.done); }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;
