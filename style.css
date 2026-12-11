@@ -747,7 +747,8 @@ body.speaking #dWave{display:inline-flex}
 @keyframes dwave{0%,100%{height:5px}50%{height:19px}}
 @media (prefers-reduced-motion:reduce){#dWave b{animation:none;height:12px}}
 /* (08/12) pendant un chapitre, le haut de l'écran s'allège : on garde le profil, la carte et le sac */
-body.story-on #streakPill,body.story-on #goalPill,body.story-on #photoBtn,body.story-on #timeBtn{display:none!important}
+body.story-on #streakPill,body.story-on #goalPill,body.story-on #timeBtn{display:none!important}
+/* (11/12) le bouton photo reste visible pendant l'histoire : la carte pour maman demande une photo (il avait disparu le 8/12) */
 /* (08/12) bulle plus légère pendant l'histoire */
 body.story-on #dlg .mini,body.story-on #dlg .optsLbl{display:none}
 /* (08/12 au soir) retiré : la bulle rangée à gauche sur grand écran sortait de l'écran (« tout est décalé ») */
