@@ -22,7 +22,7 @@
      Le geste seul reste possible : on peut toujours toucher sans parler. */
   const SAY = { 'Wave': 'Cześć!', 'Yes, my suitcase': 'Tak, moja walizka.', 'OK': 'Okej.', 'OK!': 'Okej!', 'OK, tomorrow': 'Dobrze, jutro.', 'Follow her': 'Dobrze, idę.',
     'The big one': 'Duża.', 'The small one': 'Mała.', 'Red': 'Czerwona.', 'Blue': 'Niebieska.', 'Two?!': 'Dwie?!', 'Oh no…': 'O nie…', 'I don’t know': 'Nie wiem.',
-    'The croissant': 'Rogalik.', 'A croissant': 'Rogalik, proszę.', 'The cake': 'Ciasto.', 'The bread': 'Chleb.', 'Coffee': 'Kawa, proszę.', 'Thank you (gesture)': 'Dziękuję.',
+    'The croissant': 'Rogalik.', 'A croissant': 'Rogalik, proszę.', 'The cake': 'Ciasto.', 'The bread': 'Chleb.', 'Coffee': 'Kawę, proszę.', 'Thank you (gesture)': 'Dziękuję.',
     'My grandmother': 'Moja babcia.', 'Yes, I’m hungry': 'Tak, chętnie!', 'Show your ticket': 'Proszę, bilet.', 'Give your ticket': 'Proszę, bilet.',
     'Enjoy (gesture)': 'Smacznego!', 'Good night (gesture)': 'Dobranoc!',
     /* (07/12) jour 3 */ 'Straight on': 'Prosto.', 'Left': 'W lewo.', 'Right': 'W prawo.', 'Stop': 'Stop.', 'Flowers for Grandma': 'Kwiaty dla babci.', 'Red flowers': 'Czerwone, proszę.', 'Yellow flowers': 'Żółte, proszę.',
@@ -183,8 +183,8 @@
 
   function talk(who, key, cb) {
     const d = D[key], nodes = {}, opts = {};
-    Object.keys(d.n).forEach(k => { const v = d.n[k]; nodes[k] = [v[0], { en: v[1], fr: v[2] }, v[3], k === 'end' ? undefined : 'listen']; });
-    Object.keys(d.o).forEach(k => { opts[k] = d.o[k].map(o => Object.assign({}, o)); });
+    Object.keys(d.n).forEach(k => { const v = d.n[k]; nodes[k] = [v[0], { en: v[1], fr: v[2], [U_()]: tx(v[1], v[2]) }, v[3], k === 'end' ? undefined : 'listen']; });
+    Object.keys(d.o).forEach(k => { opts[k] = d.o[k].map(o => Object.assign({}, o, o.tr ? { tr: Object.assign({ [U_()]: tx(o.tr.en, o.tr.fr) }, o.tr) } : {})); /* (11/12) interface es/pt/it/de : anglais */ });
     after = cb || null; A().openStory(who, WHO[who] || who, { nodes, opts }, 1);
   }
   function line(who, pl, en, fr) { A().line(who, pl, tx(en, fr)); }
@@ -277,10 +277,10 @@
   /* aller quelque part : on surveille la distance au point devant le bâtiment */
   function reach(id, r, cb, nag) {
     const T = town(); const sp = T.spot && T.spot(id, 8.6); if (!sp) { setTimeout(() => reach(id, r, cb, nag), 400); return; }
-    const t0 = Date.now(); let last = t0; clearInterval(iv);
+    const t0 = Date.now(); let last = t0, gap = 16000; clearInterval(iv); /* (11/12) le rappel s'espace (16 s, 32 s, 64 s…) : Maya répétait « Tam! Ratusz! » toutes les 16 s sans fin */
     iv = setInterval(() => { if (busy) return; const q = T.mePos();
       if (Math.hypot(q.x - sp[0], q.z - sp[1]) < r) { clearInterval(iv); cb(); }
-      else if (nag && Date.now() - last > 16000) { last = Date.now(); nag(); } }, 400);
+      else if (nag && Date.now() - last > gap) { last = Date.now(); gap *= 2; nag(); } }, 400);
   }
   /* scène 1 : le matin chez Tom ; ta valise est grande et rouge */
   /* (08/12) au matin d'un nouveau jour, une courte révision des mots de la veille */

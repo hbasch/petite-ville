@@ -800,7 +800,7 @@ body.storyDlg #dlg .skipBtn{display:inline-block}
  #carnet b,#carnet i,#carnetMail{font-size:22px}
  #carnet.open{font-size:23px;padding:16px 24px}
  #carnetSide{font-size:19px}
- #stCap{width:min(800px,calc(100% - 24px));font-size:25px;padding:24px 30px 16px;top:90px}
+ #stCap{width:min(800px,calc(100% - 24px));font-size:25px;padding:24px 30px 16px;top:140px} /* (11/12) sous l'objectif agrandi, plus par-dessus */
  #stCap button{font-size:20px;padding:12px 24px}
  #dlg .skipBtn{font-size:18px;padding:11px 20px}
 }

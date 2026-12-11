@@ -76,7 +76,26 @@ const MS_FX = !mobile && !!window.WebGL2RenderingContext && !!THREE.EffectCompos
 const POPUP = /[?&]rendu=popup\b/.test(location.search) && !!window.PVPopup && !!window.Cozy; let popup = null;
 /* (10/12) piste « Lumière d'hiver » (?rendu=hiver) : décor modélisé et éclairé dans Blender, lumière cuite (hiver.js) */
 const HIVER = /[?&]rendu=hiver\b/.test(location.search) && !!window.PVHiver; let hiver = null;
-const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP });
+/* (11/12) écran noir sous Firefox : quand la 3D est indisponible (WebGL coupé) ou que l'image reste noire, un message dit quoi faire au lieu d'un écran noir muet */
+function glHelp(why) {
+  if (document.getElementById('glHelp')) return;
+  let gpu = '?'; try { const g = R.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) { /* */ }
+  const fr = (document.documentElement.lang || 'fr') === 'fr', ff = /Firefox\//.test(navigator.userAgent);
+  const d = document.createElement('div'); d.id = 'glHelp';
+  d.style.cssText = 'position:fixed;z-index:90;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));background:#fff8e6;color:#4a3a2a;padding:20px 22px;border-radius:20px;font:16px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px #0006;user-select:text';
+  d.innerHTML = (fr ? '<b>La ville 3D ne s’affiche pas</b> sur ce navigateur.<br>' + (ff ? 'Dans Firefox : Paramètres → Général → Performances, cochez « Utiliser l’accélération graphique si disponible », vérifiez que <code>webgl.disabled</code> vaut false dans <code>about:config</code>, désactivez la protection anti-empreinte pour ce site (bouclier dans la barre d’adresse), puis relancez Firefox.' : 'Activez l’accélération matérielle du navigateur, puis relancez-le.') + ' Sinon, essayez Chrome ou Edge.'
+    : '<b>The 3D town can’t be drawn</b> in this browser.<br>' + (ff ? 'In Firefox: Settings → General → Performance, tick “Use hardware acceleration when available”, make sure <code>webgl.disabled</code> is false in <code>about:config</code>, turn off fingerprinting protection for this site (shield in the address bar), then restart Firefox.' : 'Turn on hardware acceleration in your browser, then restart it.') + ' Otherwise, try Chrome or Edge.')
+    + '<br><small style="opacity:.6">' + why + ' · ' + String(gpu).replace(/[<>&]/g, '') + '</small><br><button style="margin-top:12px;padding:8px 18px;border-radius:12px;border:0;background:#22b5a0;color:#fff;font-weight:700;cursor:pointer">' + (fr ? 'Recharger' : 'Reload') + '</button>';
+  d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d); console.error('Chatterville 3D : ' + why + ' · ' + gpu);
+}
+let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP }); } catch (e) { glHelp('WebGL indisponible'); throw e; }
+/* (11/12) écran noir sous Firefox (PC de l'utilisateur) : si la carte graphique perd le contexte 3D, la ville restait noire pour toujours.
+   On demande au navigateur de le rendre, puis on recharge la page (la partie est enregistrée) ; deux fois au plus par séance, pour ne pas boucler. */
+canvas.addEventListener('webglcontextlost', e => {
+  e.preventDefault(); console.error('contexte WebGL perdu');
+  const again = () => { let n = 0; try { n = +sessionStorage.getItem('pv_glr') || 0; sessionStorage.setItem('pv_glr', n + 1); } catch (x) { /* */ } if (n < 2) location.reload(); };
+  canvas.addEventListener('webglcontextrestored', again, { once: true }); setTimeout(again, 4000);
+}, false);
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
@@ -2966,6 +2985,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let glCheck = 0;
 function checkGL() {
   glCheck = -1;
+  /* (11/12) image toute noire (vue sous Firefox) : on lit quelques points de l'image juste dessinée */
+  try { const g = R.getContext(), px = new Uint8Array(4), W = g.drawingBufferWidth, H = g.drawingBufferHeight; let lit = 0;
+    [[.5, .5], [.25, .3], [.75, .3], [.3, .75], [.7, .75]].forEach(([x, y]) => { g.readPixels(Math.floor(W * x), Math.floor(H * y), 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); if (px[0] + px[1] + px[2] > 12) lit++; });
+    if (!lit && !g.isContextLost()) { if (checkGL.black) glHelp('image noire'); else { checkGL.black = 1; setTimeout(() => { glCheck = 0; }, 6000); } } } catch (e) { /* */ }
   const bad = (R.info.programs || []).filter(p => p.diagnostics && p.diagnostics.runnable === false);
   if (!bad.length) return;
   const msg = bad.map(p => (p.name || '?') + ' | ' + (p.diagnostics.programLog || '') + ' | ' + (p.diagnostics.vertexShader.log || '') + ' | ' + (p.diagnostics.fragmentShader.log || '')).join('\n').slice(0, 3000);
