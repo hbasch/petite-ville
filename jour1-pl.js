@@ -201,7 +201,7 @@
   function objective(t) { const changed = (st() || {}).obj !== t; set('obj', t); carnet(); if (changed) { K.carnetOpen(true, 5500); if (window.PVSFX) PVSFX('step'); } refresh(); }
   function refresh() { try { A().refreshMarkers(); } catch (e) { /* */ } }
   function step(k) { set('step', k); refresh(); }
-  const OBJ = { town: () => tx('🏛️ Go to the ratusz (the big clock)', '🏛️ Va au ratusz (la grande horloge)'), flowers: () => tx('💐 Go to the florist with Maya', '💐 Va chez la fleuriste avec Maya'), street: () => tx('🏠 Kuźnicza Street: follow Maya to the last house', '🏠 Rue Kuźnicza : suis Maya jusqu’à la dernière maison'), milk: () => tx('🥟 Evening: join Maya and Tom at the bar mleczny', '🥟 Le soir : rejoins Maya et Tom au bar mleczny'), follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
+  const OBJ = { town: () => tx('🏛️ Go to the ratusz (the town hall)', '🏛️ Va au ratusz (la mairie)') /* (11/12) ratusz = town hall, pas « big clock » */, flowers: () => tx('💐 Go to the florist with Maya', '💐 Va chez la fleuriste avec Maya'), street: () => tx('🏠 Kuźnicza Street: follow Maya to the last house', '🏠 Rue Kuźnicza : suis Maya jusqu’à la dernière maison'), milk: () => tx('🥟 Evening: join Maya and Tom at the bar mleczny (the milk bar)', '🥟 Le soir : rejoins Maya et Tom au bar mleczny (la cantine)'), follow: () => tx('👣 Follow Maya to the fountain', '👣 Suis Maya jusqu’à la fontaine'), bakery: () => tx('🥐 Go to Tom’s bakery', '🥐 Va chez Tom, à la boulangerie') };
 
   /* ---------- scène 1 : la gare ---------- */
   function station() {
