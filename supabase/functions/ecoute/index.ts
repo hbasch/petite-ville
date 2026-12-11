@@ -10,7 +10,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ORIGINS = ['https://hbasch.github.io', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1', 'http://pv.test']; /* (30/11) chatterville.com prévu : à redéployer au moment du transfert */
+const ORIGINS = ['https://hbasch.github.io', 'https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1', 'http://pv.test']; /* (30/11) chatterville.com prévu ; (11/12) hadrienbasch.com ajouté : le site y redirige, le micro ElevenLabs y était refusé (Firefox retombait sur son téléchargement de 140 Mo) */
 const MAX_BYTES = 600_000;
 const MAX_PER_DAY = 400;
 const MODEL = 'scribe_v2';
