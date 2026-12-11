@@ -1766,7 +1766,9 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
       const pivot = new THREE.Group(); pivot.add(m); o.grp.add(pivot);
       o.c.g.traverse(c => { if (c.isMesh && c !== o.c.P.shadow) { c.visible = false; delete c.userData.preHide; } });
       if (suitcase.parent === o.c.g) suitcase.traverse(c => { if (c.isMesh) c.visible = true; }); /* (04/12) la valise restait cachée avec le corps en code */
-      o.glb = { pivot, rig, acc: 0, px: o.grp.position.x, pz: o.grp.position.z, walk: 0, ph: 0 };
+      /* (11/12) « ils sont DANS la chaise » : assis, la figurine descendait toujours de 20 cm ; on la pose maintenant pour que l'entrejambe arrive juste sur l'assise (~0,5 m) */
+      const sitY = rig && rig.legs && rig.info && rig.info.crY ? Math.max(-.4, Math.min(0, .58 - rig.info.crY * cfg.h)) : -.2;
+      o.glb = { pivot, rig, acc: 0, px: o.grp.position.x, pz: o.grp.position.z, walk: 0, ph: 0, sitY };
       if (R.shadowMap.autoUpdate === false) R.shadowMap.needsUpdate = true;
     }, undefined, () => { showCode(o.c); /* fichier absent ou illisible : on garde la version en code */ });
   });
@@ -1783,7 +1785,7 @@ function animGlb(o, dt, talk) {
   const breath = Math.sin(t * 2.1) * .014, talkB = talk ? Math.abs(Math.sin(t * 8.5)) * .03 : 0, sw = Math.sin(G.ph);
   /* avec de vraies jambes, la figurine ne se dandine presque plus : ce sont les jambes qui marchent */
   const sitting = o.mode === 'sit'; /* (07/12) assis : la figurine descend sur le banc et les jambes partent en avant */
-  p.position.y = sitting ? -.2 : w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
+  p.position.y = sitting ? (G.sitY != null ? G.sitY : -.2) : w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
   p.rotation.z = Math.sin(t * 1.1) * .02 + w * sw * (legs ? .035 : .09);
   p.rotation.x = (talk ? Math.sin(t * 6.3) * .035 : 0) + w * .05;
   p.rotation.y = talk ? Math.sin(t * 2.3) * .06 : 0;
@@ -2928,7 +2930,7 @@ function updatePeople(dt, t) {
 }
 const TALKWALK = /[?&]talkwalk\b/.test(location.search);
 function talkTo(id) {
-  const o = people.find(p => p.id === id); if (!o) return; talking = o; o.pause = 999; if (meGlb && meGlb.rg) meGlb.gesture('wave', 1.5);
+  const o = people.find(p => p.id === id); if (!o) return; talking = o; o.pause = 999; if (meGlb && meGlb.rg && !(meGlb.gest && meGlb.gest.k === 'sit' && meGlb.gest.t > 0)) meGlb.gesture('wave', 1.5); /* (11/12) assis au bar mleczny : le « coucou » du dialogue te relevait */
   /* façon Animal Crossing : en discussion, personne ne bouge. Ton personnage reste où il est et se tourne vers l'habitant,
      la caméra cadre une fois l'habitant (angle choisi au début) puis reste immobile. (?talkwalk : ancien comportement, on allait se placer) */
   target = null; vel.set(0, 0, 0);
@@ -3470,7 +3472,14 @@ return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.free) { p.appr = null; p.go = null; } /* (04/12) libérer un habitant gardé près de toi (approche « stay ») */ if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
-  goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
+  /* (11/12) « Maya passe dans les maisons » : la ligne droite entre deux points proches des façades coupait la courbe des façades.
+     On découpe le trajet tous les ~1,2 m et on garde chaque point intermédiaire à 0,9 m au moins devant les façades. */
+  goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null;
+    const out = []; let cx = p.grp.position.x, cz = p.grp.position.z;
+    if (!RONDE) pts.forEach(([tx, tz]) => { const n = Math.floor(Math.hypot(tx - cx, tz - cz) / 1.2);
+      for (let k = 1; k < n; k++) { const x = cx + (tx - cx) * k / n, z = cz + (tz - cz) * k / n, [u, v] = W2S(x, z), vm = frontV(u) - .9; if (v > vm) { const [nx, nz] = S2W(u, vm); out.push([nx, nz]); } else out.push([x, z]); }
+      out.push([tx, tz]); cx = tx; cz = tz; }); else out.push(...pts);
+    p.go = { pts: out, i: 0, spd: spd || 1.5, cb }; },
   /* (07/12) table du bar mleczny : s'asseoir (ids : 'me' ou un habitant, dans l'ordre des tabourets) puis se relever */
   crowd: off => { setCrowd(off ? 2 : Math.min(lagLvl, 2)); },
   milkSit: ids => { if (!milkTbl) return false; milkTbl.updateMatrixWorld(true); const c = milkTbl.getWorldPosition(new THREE.Vector3());
