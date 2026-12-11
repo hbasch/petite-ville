@@ -24,8 +24,10 @@ const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
    qu'en français (et polonais) ; un navigateur anglais tombait sur la « pratique libre » qui commence par Rosa */
 const UI_AUTO = l => l !== 'en' && (PV.UI_LANGS || ['fr', 'pl']).includes(l);
 const UI_PICKED = !!store.get('pv_ui_pick');
-let ui = store.get('pv_ui'); if (!ui || (ui === 'en' && !UI_PICKED)) ui = UI_AUTO(NAV_UI) ? NAV_UI : 'fr';
-if (!PV.UI[ui]) ui = 'fr';
+/* (11/12) décision de l'utilisateur : « globalement l'appli est en anglais, le français est en option » : un nouveau visiteur arrive en anglais,
+   quelle que soit la langue de son navigateur ; un choix déjà enregistré (ou fait dans la liste de l'accueil) est gardé */
+let ui = store.get('pv_ui') || 'en';
+if (!PV.UI[ui]) ui = 'en';
 let T = 'en', U = PV.UI[ui], S, D, user = null, P = null, L = null, started = false, tab = 'town', place = 'town', town = null, bakeryBuilt = false;
 const TOWN = new Set(PV.TOWN_IDS || []);
 const tasks = { talk: false, order: false, pay: false };
@@ -743,7 +745,7 @@ function renderOnb() {
 }
 /* (29/11) six langues d'interface : une liste déroulante (les boutons ne tenaient plus) */
 if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); store.set('pv_ui_pick', '1'); renderOnb(); };
-document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; if (!store.get('pv_ui_pick')) { ui = onbT === 'pl' ? 'en' : (UI_AUTO(NAV_UI) ? NAV_UI : 'fr'); if ($('uiSel')) $('uiSel').value = ui; } /* (04/12) apprendre le polonais : l'interface passe en anglais */ renderOnb(); });
+document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; if (!store.get('pv_ui_pick')) { ui = store.get('pv_ui') || 'en'; /* (11/12) anglais par défaut */ if ($('uiSel')) $('uiSel').value = ui; } /* (04/12) apprendre le polonais : l'interface passe en anglais */ renderOnb(); });
 $('onbGo').onclick = () => { P = normalizeP({ ui, t: onbT }); save(true); start(); };
 $('onbLogin').onclick = () => openAuth('login');
 
@@ -819,7 +821,6 @@ function start() {
   if (/[?&]italia\b/.test(location.search)) { if (P.t !== 'it') P._t0 = P.t; P.t = 'it'; } else if (P.t === 'it') { P.t = P._t0 || 'en'; }
   /* (11/12) le lien ?pays=pl ouvre la version polonaise même avec une partie d'anglais déjà commencée (sinon : l'histoire d'Édimbourg dans le décor de Wrocław) ; la progression en anglais est gardée */
   if (/[?&]pays=pl\b/.test(location.search) && P.t !== 'pl' && P.ui !== 'pl') P.t = 'pl';
-  if (P.ui === 'en' && !UI_PICKED && P.t !== 'pl') P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
   if (P.t === 'pl' && !UI_PICKED && P.ui !== 'en') P.ui = 'en'; /* (04/12) ceux qui apprennent le polonais parlent anglais : interface en anglais, sauf choix explicite */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
