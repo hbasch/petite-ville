@@ -1234,10 +1234,10 @@ function person(id, lk, mode, x, z, rot, extra) {
 }
 const SK = ['#eec2a2', '#e0a982', '#c38866', '#86573a'];
 B.forEach((sp, i) => { if (sp.id !== 'florist') return; const a = a0 + span * i / (B.length - 1) + .1; person('rosa', { skin: SK[0], hair: '#c2452e', style: 'bun', fringe: true, lashes: true, eyes: '#3f7a4a', outfit: 'dress', shirt: PAL.walls[4], collar: '#fff8ee', apron: PAL.leaf, pants: '#f6d3b5', shoes: '#7a3a2a', hold: 'flower' }, 'idle', Math.sin(a) * 8.6, Math.cos(a) * 8.6, a + Math.PI); });
-{ const a = G + 1.2, bx = Math.sin(a) * 4.15, bz = Math.cos(a) * 4.15; person('leo', { skin: SK[1], hair: '#ece8e0', style: COUNTRY === 'fr' ? 'beret' : 'flatcap', hat: COUNTRY === 'gb' ? '#6a5e48' : COUNTRY === 'pl' ? '#4a4a55' : '#3a4a6a', mustache: true, eyes: '#3a5a8a', outfit: 'cardigan', shirt: '#9a6a44', buttons: '#e8c35a', scarf: PAL.walls[0], pants: '#4a4a5a', shoes: '#3a2a22' }, 'sit', bx, bz, a); }
+{ const a = G + 1.2, bx = Math.sin(a) * 4.85, bz = Math.cos(a) * 4.85; /* (11/12) 4,15 → 4,85 : les bancs ont reculé à 4,8 le 30/11, Leo était resté debout derrière le dossier */ person('leo', { skin: SK[1], hair: '#ece8e0', style: COUNTRY === 'fr' ? 'beret' : 'flatcap', hat: COUNTRY === 'gb' ? '#6a5e48' : COUNTRY === 'pl' ? '#4a4a55' : '#3a4a6a', mustache: true, eyes: '#3a5a8a', outfit: 'cardigan', shirt: '#9a6a44', buttons: '#e8c35a', scarf: PAL.walls[0], pants: '#4a4a5a', shoes: '#3a2a22' }, 'sit', bx, bz, a); }
 /* (29/11) les lunettes rouges de Leo, sous son banc : visibles seulement au chapitre 2 quand on les cherche */
 const glasses = new THREE.Group();
-{ const a = G + 1.2, r = 3.9, t = .62; glasses.position.set(Math.sin(a) * r + Math.cos(a) * t, .04, Math.cos(a) * r - Math.sin(a) * t); glasses.rotation.y = a + .5;
+{ const a = G + 1.2, r = 4.6, t = .62; /* (11/12) suit le banc (4,8) */ glasses.position.set(Math.sin(a) * r + Math.cos(a) * t, .04, Math.cos(a) * r - Math.sin(a) * t); glasses.rotation.y = a + .5;
   const gm = C('#e0332a'); [-.13, .13].forEach(x => { mk(new THREE.TorusGeometry(.1, .026, 8, 20), gm, x, 0, 0, glasses).rotation.x = -Math.PI / 2; });
   mk(rbox(.09, .03, .03, .01, 1), gm, 0, 0, -.06, glasses); [-1, 1].forEach(sd => mk(rbox(.03, .03, .26, .01, 1), gm, sd * .23, 0, -.15, glasses));
   glasses.visible = false; scene.add(glasses); }
@@ -1843,7 +1843,7 @@ const dog = makeDog();
 { const o = people.find(p => p.dog); if (!o) dog.d.visible = false; /* (08/12) plus de promeneur : son chien disparaît avec lui */ else dog.d.position.set(Math.sin(o.a) * (o.r - .25), 0, Math.cos(o.a) * (o.r - .25)); }
 const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5, 0), C('#d8323c', { bumpScale: 0 }), 0, 0, 0); leash.userData.keep = true; leash.userData.noCast = true;
 {
-  const a = G - 1.2, cat = item('cat'); cat.position.set(Math.sin(a) * 4.1, .58, Math.cos(a) * 4.1); cat.rotation.y = a + Math.PI + .25;
+  const a = G - 1.2, cat = item('cat'); cat.position.set(Math.sin(a) * 4.85, .58, Math.cos(a) * 4.85); /* (11/12) sur le banc (reculé à 4,8 le 30/11) */ cat.rotation.y = a + Math.PI + .25;
   const fur = C('#df7a2c'), stripe = C('#a8501f'), cream = C('#fbe6c8');
   /* roulé en boule, tête posée sur les pattes vers l'avant du banc, yeux fermés ; il respire */
   const breath = new THREE.Group(); cat.add(breath);

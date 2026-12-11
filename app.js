@@ -575,7 +575,7 @@ function same(a, b, loose) {
   return false;
 }
 /* petits mots qui comptent peu : on peut les avaler sans rater sa réponse */
-const LIGHT = { en: new Set('a an the is am are to of and i you it please oh so well um uh can could have want would may do does did get got'.split(' ')), pl: new Set('i w z na to jest sie a no prosze'.split(' ')) };
+const LIGHT = { en: new Set('a an the is am are to of and i you it please oh so well um uh can could have want would may do does did get got'.split(' ')), pl: new Set('i w z na to jest sie a no prosze poprosze chce chcialbym chcialabym mnie'.split(' ')) /* (11/12) politesses : pas des mots en trop */ };
 /* les prénoms des habitants (« hello Rosa ») ne sont jamais des mots « en trop » */
 if (typeof PV !== 'undefined' && PV.NPCS) Object.values(PV.NPCS).forEach(n => { const w = (n.name || '').toLowerCase(); if (w) { LIGHT.en.add(w); LIGHT.pl.add(w); } });
 ['tom', 'rosa', 'leo', 'maya', 'sam'].forEach(w => LIGHT.en.add(w));
@@ -630,7 +630,9 @@ function bestOpt(alts, opts) {
   }
   /* sûr : nettement devant, ou ses mots à elle entendus et aucun mot propre aux autres */
   /* (28/11 : un peu plus indulgent, les petites fautes ne doivent pas frustrer) */
-  const sure = !!b.o && (b.mc > b.ex || (b.nc === 0 && b.base >= .6)) && ((b.s >= .45 && b.s - sec.s >= .1) || (b.d > 0 && sec.d === 0 && b.base >= .3 && b.s - sec.s >= .08));
+  /* (11/12) polonais (débutants, réponses d'un ou deux mots) : « Jeden rogalik proszę » pour « Rogalik. » était refusé (« jeden » = mot en trop) ;
+     on accepte quand tous les mots propres à la réponse sont entendus, aucun de ceux des autres, avec une nette avance */
+  const sure = !!b.o && (b.mc > b.ex || (b.nc === 0 && b.base >= .6) || (T === 'pl' && b.d === 1 && sec.d === 0 && b.s - sec.s >= .3)) && ((b.s >= .45 && b.s - sec.s >= .1) || (b.d > 0 && sec.d === 0 && b.base >= .3 && b.s - sec.s >= .08));
   return out(b, sure);
 }
 /* prononciation d'un mot ou d'une phrase seule */
