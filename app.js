@@ -652,7 +652,7 @@ function pronScore0(alts, target) {
   return { best, heard };
 }
 function micError(err, out) {
-  out.textContent = err === 'unsupported' ? U.noMic : (err === 'service-not-allowed' && IOS) ? U.micSiri : (err === 'not-allowed' || err === 'service-not-allowed') ? fill(U.micDenied, { b: S.baker })
+  out.textContent = err === 'unsupported' ? U.noMic : (err === 'service-not-allowed' && IOS) ? U.micSiri : (err === 'not-allowed' || err === 'service-not-allowed') ? fill(U.micDenied, { b: (!$('dlg').classList.contains('hidden') && $('dWho').textContent) || S.baker })
     : err === 'audio-capture' ? U.micBusy : err === 'network' ? U.micNet : err === 'quota' ? (U.micQuota || U.notUnderstood) : U.notUnderstood;
 }
 
@@ -732,7 +732,7 @@ setInterval(() => {
 }, 15000);
 
 /* ---------- accueil sans compte ---------- */
-let onbT = 'en';
+let onbT = /[?&]pays=pl\b/.test(location.search) ? 'pl' : 'en'; /* (11/12) lien ?pays=pl : la carte « Polonais » déjà choisie (sinon on apprenait l'anglais dans le décor de Wrocław) */
 function renderOnb() {
   applyUI();
   if (ui === 'pl' && onbT === 'pl') onbT = 'en';
@@ -1374,7 +1374,7 @@ function choose(o, spoken) {
 function skipDlg() {
   if (dlgMode !== 'story' || skipping) return;
   shush(); if (sess) sess.cancel(); skipping = true;
-  try { for (let i = 0; i < 40 && dlgMode === 'story' && curOpts.length; i++) { const o = curOpts.find(x => !x.tip && !x.again && !x.dk) || curOpts[0]; const end = o.to === 'END'; choose(o, false); if (end) break; } }
+  try { for (let i = 0; i < 40 && dlgMode === 'story' && curOpts.length; i++) { const ok = x => !x.tip && !x.again && !x.dk; const o = curOpts.find(x => ok(x) && !/^no\d*$/.test(x.to)) || curOpts.find(ok) || curOpts[0]; /* (11/12) en polonais les mauvaises réponses mènent à « no… » sans astuce : Skip tournait en boucle (Maya, jour 3) */ const end = o.to === 'END'; choose(o, false); if (end) break; } }
   finally { skipping = false; }
 }
 if ($('dSkip')) $('dSkip').onclick = skipDlg;
@@ -1393,10 +1393,12 @@ $('micYes').onclick = () => { setNoMic(false); micReady(dMicGo); };
 function dMicGo() {
   const mic = $('dMic'), out = $('dHeard');
   markMaybe([]); $('dTip').classList.add('hidden');
+  /* (11/12) « Dziękuję! » écrit et le geste 🙏 (dit « Dziękuję. ») menaient au même endroit mais restaient ex æquo : « pas sûr » à chaque fois */
+  const mOpts = curOpts.filter((o, i) => !curOpts.slice(0, i).some(p => p.to === o.to && norm(p.say || p.t).join(' ') === norm(o.say || o.t).join(' ')));
   /* « une seconde… » tant que le navigateur n'écoute pas encore, puis « à toi » : sinon les premiers mots se perdent */
   mic.classList.add('wait'); out.textContent = U.micWait;
   listen(t => { out.textContent = '« ' + t + ' »'; }, alts => {
-    const r = bestOpt(alts, curOpts);
+    const r = bestOpt(alts, mOpts);
     mlog('compris : ' + (r.sure ? '« ' + r.best.t + ' »' : 'pas sûr') + ' (' + r.ranked.slice(0, 3).map(x => x.s.toFixed(2)).join(' / ') + ')');
     out.textContent = '« ' + r.heard + ' »'; out.appendChild(el('small', null, U.heard));
     if (r.sure) { choose(r.best, true); return; }
@@ -1404,8 +1406,8 @@ function dMicGo() {
     const cand = r.ranked.filter(x => x.s >= .3 && x.s >= r.bs - .15).slice(0, 2);
     if (cand.length) { markMaybe(cand.map(x => x.o)); $('dTip').textContent = fill(U.maybe, { h: r.heard }); $('dTip').classList.remove('hidden'); }
     else { micFails++; $('dTip').textContent = micFails >= 2 ? (U.touchIt || 'Pas grave : touche ta réponse, ou réessaie.') : U.notUnderstood; $('dTip').classList.remove('hidden'); const hu = DD().nodes.huh; if (hu) say(fill(hu[0], CV()), { pitch: voiceP(), who: whoNow() }); } /* (04/12) les dialogues du jour 1 polonais n'ont pas de « huh » : un micro qui ne comprenait pas plantait */
-  }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, curOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
-  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: curOpts.map(o => o.say || o.t), good: alts => bestOpt(alts, curOpts).sure });
+  }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, mOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
+  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: mOpts.map(o => o.say || o.t), good: alts => bestOpt(alts, mOpts).sure });
 }
 
 function openNpc(id) {
@@ -1913,7 +1915,7 @@ window.PVA = {
   },
   /* une seule réplique, sans ouvrir de discussion (habitant déjà vu dans l'histoire) */
   line(who, en, tr, pitch) { if (town && town.wave) town.wave(who); say(en, { who, pitch: pitch || 1 }); toast('« ' + en + ' »' + (tr ? ' — ' + tr : '')); },
-  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if ($('dSkip')) $('dSkip').textContent = ({ fr: 'Passer ⏭', en: 'Skip ⏭', pl: 'Pomiń ⏭', es: 'Saltar ⏭', it: 'Salta ⏭', de: 'Überspringen ⏭' })[ui] || 'Skip ⏭'; if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
+  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if ($('dSkip')) $('dSkip').textContent = ({ fr: 'Passer ⏭', en: 'Skip ⏭', pl: 'Pomiń ⏭', es: 'Saltar ⏭', pt: 'Pular ⏭', it: 'Salta ⏭', de: 'Überspringen ⏭' })[ui] || 'Skip ⏭'; if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
   closeDlg() { const who = curNpc; show(null); finishNpc(who); },
   freeStart() { if (!L.found.some(id => TOWN.has(id))) showIntro('town'); },
   reward(n) { addXP(n); },
