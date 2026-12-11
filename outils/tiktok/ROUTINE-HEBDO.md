@@ -20,6 +20,10 @@ Compte : TikTok **@chatterville.game** (connecté dans le Chrome de l'utilisateu
 - Fusionner la PR du jeu s'il l'a validée.
 - Si une vidéo est refusée : la corriger d'après son retour, ou la retirer.
 
+## Commentaires (autorisé par l'utilisateur le 11/12)
+- Quand il y a beaucoup de commentaires sur @chatterville.game, Claude y répond depuis TikTok Studio dans son Chrome : réponses courtes, amicales, en anglais, sans promesse ni date de sortie. Ne rien supprimer, ne rien signaler, ne pas répondre aux messages privés. Une question délicate (prix, données, critique sérieuse) : la lui transmettre au lieu de répondre.
+- Noter dans `BILAN.md` les questions qui reviennent : ce sont des idées de vidéos.
+
 ## Le lundi suivant
 - Relever les chiffres des vidéos publiées (vues, durée de visionnage moyenne, % vu en entier, abonnés gagnés) dans TikTok Studio si le navigateur est disponible, sinon les lui demander. Les noter dans `BILAN.md` de la semaine passée, et choisir les formats de la semaine en fonction : garder ce qui retient, abandonner ce qui décroche avant 3 s.
 - Mettre à jour `FICHE-REPRISE.md`, `CHANTIERS.md` et la mémoire du projet.
