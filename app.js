@@ -1499,12 +1499,13 @@ function adoptCard(id) {
 const PV_SIDE_KEPT = () => (PV.STORY1 && PV.STORY1.side ? PV.STORY1.side.card.kept : '📷');
 const PLACE_TAGS = new Set(['bakeryShop', 'bakery', 'pharmacy', 'townhall', 'phonebox', 'post', 'bookshop', 'cafe', 'florist', 'pub', 'milkbar']); /* (30/11) le café et le fleuriste gardaient un « ? » pour toujours : on ne peut pas encore découvrir leur mot */
 /* ---------- cadeaux (29/11) : ce qu'un habitant t'offre se voit (la rose de Rosa à ta veste) ---------- */
-const ITEMS = { rose: { e: '🌹', name: { fr: 'Rosa t’offre une rose', pl: 'Rosa daje ci różę' }, sub: { fr: 'Tu la portes à ta veste.', pl: 'Nosisz ją przy kurtce.' }, again: { fr: 'Tu portes déjà sa rose.', pl: 'Już nosisz jej różę.' }, wear: 'rose' } };
+/* (11/12) textes anglais ajoutés : en interface anglaise la carte de la rose restait en français ; repli sur l'anglais */
+const ITEMS = { rose: { e: '🌹', name: { fr: 'Rosa t’offre une rose', pl: 'Rosa daje ci różę', en: 'Rosa gives you a rose' }, sub: { fr: 'Tu la portes à ta veste.', pl: 'Nosisz ją przy kurtce.', en: 'You wear it on your jacket.' }, again: { fr: 'Tu portes déjà sa rose.', pl: 'Już nosisz jej różę.', en: 'You’re already wearing her rose.' }, wear: 'rose' } };
 function giveItem(id) {
   const it = ITEMS[id]; if (!it || !P) return; P.items = P.items || {}; const first = !P.items[id]; if (first) { P.items[id] = today(); save(true); }
   if (it.wear === 'rose') { PVClay.playerLook.rose = true; if (town && town.wearRose) town.wearRose(); }
   const el = $('gift') || Object.assign(document.body.appendChild(document.createElement('div')), { id: 'gift' });
-  el.innerHTML = '<i>' + it.e + '</i><b></b><span></span>'; el.querySelector('b').textContent = first ? (it.name[ui] || it.name.fr) : (it.again[ui] || it.again.fr); el.querySelector('span').textContent = first ? (it.sub[ui] || it.sub.fr) : '';
+  el.innerHTML = '<i>' + it.e + '</i><b></b><span></span>'; el.querySelector('b').textContent = first ? (it.name[ui] || it.name.en) : (it.again[ui] || it.again.en); el.querySelector('span').textContent = first ? (it.sub[ui] || it.sub.en) : '';
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(giveItem.h); giveItem.h = setTimeout(() => el.classList.remove('show'), 3400); PVSFX('gift');
   if (first) { addXP(10); confetti(); }
 }
@@ -1574,9 +1575,9 @@ function collect(id, cid) {
   updMission();
 }
 /* bravo ! grand mot qui rebondit, +XP qui s'envole, option en vert, petite pluie de confettis, l'habitant saute de joie */
-const PRAISE = { fr: ['Parfait !', 'Super !', 'Excellent !', 'Bien dit !', 'Bravo !'], pl: ['Świetnie!', 'Super!', 'Doskonale!', 'Brawo!', 'Pięknie!'] };
+const PRAISE = { fr: ['Parfait !', 'Super !', 'Excellent !', 'Bien dit !', 'Bravo !'], pl: ['Świetnie!', 'Super!', 'Doskonale!', 'Brawo!', 'Pięknie!'], en: ['Perfect!', 'Great!', 'Excellent!', 'Well said!', 'Bravo!'] };
 function praise(spoken, word) {
-  const words = PRAISE[ui] || PRAISE.fr, w = words[(Math.random() * words.length) | 0];
+  const words = PRAISE[ui] || PRAISE.en, w = words[(Math.random() * words.length) | 0];
   const box = el('div', 'praise' + (spoken ? ' big' : '')); box.append(el('b', null, '✓ ' + w)); if (spoken) box.append(el('small', null, '+' + (word ? 10 : 5) + ' XP'));
   document.body.appendChild(box); setTimeout(() => box.remove(), 1600);
   const sel = document.querySelector('#dOpts .opt.picked'); if (sel) sel.classList.add('good');
