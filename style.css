@@ -805,3 +805,5 @@ body.storyDlg #dlg .skipBtn{display:inline-block}
  #dlg .skipBtn{font-size:18px;padding:11px 20px}
 }
 @media(max-width:640px){#carnet{font-size:14px;padding:7px 12px}#carnet b,#carnet i,#carnetMail{font-size:14px}#carnet.open{font-size:15px}#carnetSide{font-size:13px}#stCap{font-size:17px;padding:16px 18px 12px}#stCap button{font-size:15px}}
+/* (11/12) « la palette dans l'appareil photo fait n'importe quoi » : elle rechargeait tout le jeu (en perdant les réglages de l'adresse) pour une palette que la ville n'utilise plus : retirée */
+#photoBar .phPal{display:none!important}
