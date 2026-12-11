@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 11/12, après-midi : Shorts v8 en anglais + compte TikTok
+- Compte TikTok du jeu : **@chatterville.game** (ex-@johnlekaj03 / UnderPick, ses 2 vidéos supprimées à la demande de l'utilisateur). Logo `assets/logo.jpg`, bio anglaise. Nom affiché « UnderPick… » modifiable seulement après le 14/12 ; identifiant bloqué 30 jours.
+- Stratégie : vidéos surtout en anglais (un compte par langue, l'anglais d'abord).
+- Shorts v8 (fichiers du projet `tiktok/v8/`, 3 vidéos + LEGENDES.md) tournés sans écran en 1080×1920, interface anglaise ; outils `outils/tiktok/atelier/` (v8.py, histoire.js, photo.js). Rien publié : attend son accord.
+- Jeu (branche claude/project-thread-qv5kvt, pas encore sur main) : textes anglais de la carte de la rose et des félicitations, guillemets anglais pour « You: “…” ».
+- Reste : Jack (client) a le visage noir ; DD du PC : 17 Go de modèles IA dans `.cache\huggingface` (pas à nous, attente de son accord pour effacer).
+
 ## 11/12, midi : Shorts TikTok v6 depuis l'enregistrement PC
 
 - Source : `Videos\Enregistrements d’écran\Enregistrement de l'écran 2026-12-11 100357.mp4` (Édimbourg, interface anglaise, 7 min 14). Vidéos dans les fichiers du projet `tiktok/v6/` (13 vidéos : Édimbourg, devlog, concept, 2 courts « concept sans l'histoire », en FR, EN et YouTube), textes de publication dans `tiktok/v6/LEGENDES.md`. Rien publié.
