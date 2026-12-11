@@ -1759,7 +1759,7 @@ function animGlb(o, dt, talk) {
   const G = o.glb, gp = o.grp.position;
   const sp = Math.hypot(gp.x - G.px, gp.z - G.pz) / Math.max(dt, 1e-3); G.px = gp.x; G.pz = gp.z;
   G.walk += ((sp > .15 ? 1 : 0) - G.walk) * Math.min(1, dt * 6); G.ph += dt * (4 + sp * 5);
-  G.acc += dt; if (G.acc < 1 / 30) return; const sk = Math.min(1, G.acc * 9); G.acc = 0; /* (07/12) 30 fois/s au lieu de 12 (bras saccadés, « mécaniques ») */
+  G.acc += dt; if (!NOIDLE && G.acc < 1 / 30) return; /* ?fps60 (tournage, ralentis) : pose recalculée à chaque image */ const sk = Math.min(1, G.acc * 9); G.acc = 0; /* (07/12) 30 fois/s au lieu de 12 (bras saccadés, « mécaniques ») */
   const t = o.t, w = G.walk, hap = Math.max(0, o.happy || 0), p = G.pivot, rg = G.rig, legs = rg && rg.legs;
   const breath = Math.sin(t * 2.1) * .014, talkB = talk ? Math.abs(Math.sin(t * 8.5)) * .03 : 0, sw = Math.sin(G.ph);
   /* avec de vraies jambes, la figurine ne se dandine presque plus : ce sont les jambes qui marchent */
@@ -3232,7 +3232,7 @@ function loop() {
     if (vsGaps.length >= 90) { const g = vsGaps.sort((a, b) => a - b)[18]; vsGaps.length = 0; vsK = Math.max(1, Math.round((1000 / g) / 62)); window.PVHZ = Math.round(1000 / g); }
     const ik = idleSlow ? 2 : 1; /* (07/12) immobile depuis 1,2 s : une image sur deux en plus (30 im/s sur un écran 60 Hz) */
     if (!vsK) { if (n0 - lastFrT < FRAME_MIN * ik - 1) return; }
-    else if (++vsN % (vsK * ik)) return;
+    else if (!NOIDLE && ++vsN % (vsK * ik)) return; /* (11/12) ?fps60 (tournage des vidéos) : toutes les images, sans saut */
     lastFrT = n0; spikeCheck(n0); }
   const w0 = performance.now();
   const f0 = frameN < 5 ? performance.now() : 0;
