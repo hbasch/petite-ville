@@ -96,8 +96,9 @@ function runVox(it) {
   vox.src = 'audio/' + T + '/' + f; vox.playbackRate = it.o.slow ? .8 : 1;
   const p = vox.play(); if (p) p.catch(() => { if (g === voxGen && !done) viaTts(); });
 }
+let skipping = false; /* (11/12) « Passer » : on déroule le dialogue d'histoire sans voix */
 function say(t, o) {
-  o = o || {}; lastAct = Date.now();
+  o = o || {}; lastAct = Date.now(); if (skipping) return;
   if (!o.queue) { voxGen++; voxQ = []; voxBusy = false; try { vox.pause(); } catch (e) { /* none */ } try { speechSynthesis.cancel(); } catch (e) { /* none */ } }
   const it = { t, o };
   if (voxBusy) voxQ.push(it); else runVox(it);
@@ -1179,7 +1180,7 @@ function showWord(id) {
 function updSave() { $('wSaveTxt').textContent = L.cards[curWord] ? U.saved : U.save; }
 /* gros bouton « Entrer » quand on est devant la porte de la boulangerie (plus simple que l'étiquette) */
 $('enterBtn').onclick = () => { $('enterBtn').classList.add('hidden'); enterBakery(); };
-setInterval(() => { const ok = started && town && town.nearDoor && tab === 'town' && place === 'town' && !document.body.classList.contains('dlg-open') && !document.body.classList.contains('sheet-open') && town.nearDoor(); $('enterBtn').classList.toggle('hidden', !ok); }, 300);
+setInterval(() => { const ok = started && town && town.nearDoor && tab === 'town' && place === 'town' && !document.body.classList.contains('dlg-open') && !document.body.classList.contains('sheet-open') && town.nearDoor(); if (ok) { const w = W.bakeryShop && W.bakeryShop[T], t = (U.enterBtn || 'Entrer') + (w ? ' · ' + w[0].toUpperCase() + w.slice(1) : ''); if ($('enterBtn').textContent !== t) $('enterBtn').textContent = t; } /* (11/12) traduit (restait « Entrer » en interface anglaise) */ $('enterBtn').classList.toggle('hidden', !ok); }, 300);
 $('wEnter').onclick = () => { if (curWord === 'bakeryShop') enterBakery(); else toast(U.soon); }; /* pas de paiement pour l'instant : le café arrive bientôt, gratuit */
 $('wListen').onclick = () => { const w = W[curWord]; say(w[T], { who: 'word' }); say(w.ex[T], { queue: true, who: 'word' }); };
 $('wSave').onclick = () => { if (L.cards[curWord]) delete L.cards[curWord]; else L.cards[curWord] = { box: 1, due: dayNum() }; save(); updSave(); updHud(); };
@@ -1364,11 +1365,19 @@ function choose(o, spoken) {
     if (dlgMode === 'first') celebrateFirst();
     /* (01/12) on ferme quand l'habitant a fini de parler (au moins 3,2 s, au plus 12 s) : fermer coupait sa dernière phrase
        (« … for you », le policier qui parle de Maya) quand on touchait vite */
-    if (curNpc) { const who = curNpc; whenQuiet(() => { if (curNpc === who) { show(null); finishNpc(who); } }, 3200, 12000); return; }
+    if (curNpc) { const who = curNpc, fast = skipping; whenQuiet(() => { if (curNpc === who) { show(null); finishNpc(who); } }, fast ? 0 : 3200, fast ? 0 : 12000); return; }
     whenQuiet(() => { if (tasks.order && tasks.pay) win(); else show(null); }, 2400, 12000); return;
   }
   go(o.to, (o.self && o.self[curNpc]) || o.reply, true, o.again);
 }
+/* (11/12) bouton « Passer » des dialogues d'histoire (demande du 11/12) : choisit la bonne réponse à chaque étape, sans voix, jusqu'à la fin */
+function skipDlg() {
+  if (dlgMode !== 'story' || skipping) return;
+  shush(); if (sess) sess.cancel(); skipping = true;
+  try { for (let i = 0; i < 40 && dlgMode === 'story' && curOpts.length; i++) { const o = curOpts.find(x => !x.tip && !x.again && !x.dk) || curOpts[0]; const end = o.to === 'END'; choose(o, false); if (end) break; } }
+  finally { skipping = false; }
+}
+if ($('dSkip')) $('dSkip').onclick = skipDlg;
 function openDlg() { if (window.PVStory && PVStory.npc('baker')) return; curNpc = null; curDlg = null; dlgMode = null; $('dWho').textContent = S.baker; tasks.talk = true; discover('baker'); updMission(); $('dMe').textContent = ''; $('dTip').classList.add('hidden'); show('dlg'); go('start'); }
 $('dReplay').onclick = () => say(lastLine, { pitch: voiceP(), who: lastWho });
 let trManual = false;
@@ -1904,7 +1913,7 @@ window.PVA = {
   },
   /* une seule réplique, sans ouvrir de discussion (habitant déjà vu dans l'histoire) */
   line(who, en, tr, pitch) { if (town && town.wave) town.wave(who); say(en, { who, pitch: pitch || 1 }); toast('« ' + en + ' »' + (tr ? ' — ' + tr : '')); },
-  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
+  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if ($('dSkip')) $('dSkip').textContent = ({ fr: 'Passer ⏭', en: 'Skip ⏭', pl: 'Pomiń ⏭', es: 'Saltar ⏭', it: 'Salta ⏭', de: 'Überspringen ⏭' })[ui] || 'Skip ⏭'; if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
   closeDlg() { const who = curNpc; show(null); finishNpc(who); },
   freeStart() { if (!L.found.some(id => TOWN.has(id))) showIntro('town'); },
   reward(n) { addXP(n); },

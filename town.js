@@ -15,8 +15,8 @@ let perfMode = (() => { try { return localStorage.getItem('pv_perf') || 'auto'; 
 /* (30/11) chargements de modèles un par un (avant : tous en même temps juste après le premier affichage, d'où des à-coups au début) ;
    chaque modèle est lu, envoyé à la carte graphique et compilé, puis le suivant part 120 ms plus tard */
 const glbQ = []; let glbBusy = false;
-function qLoad(url, onLoad, onProg, onErr) {
-  glbQ.push([url, onLoad, onErr]); if (!glbBusy) glbPump();
+function qLoad(url, onLoad, onProg, onErr, first) {
+  glbQ[first ? 'unshift' : 'push']([url, onLoad, onErr]); if (!glbBusy) glbPump(); /* (11/12) first : passe devant (client qui entre à la boulangerie) */
 }
 /* (06/12) « ça lague quand on passe d'une zone à l'autre » : three.js ne prépare un matériau (shader) et n'envoie une texture à la
    carte graphique qu'au premier affichage de l'objet ; sur iPhone, chaque premier affichage coûte des dizaines à des centaines de ms.
@@ -1478,7 +1478,9 @@ const GLB_ON = !!THREE.GLTFLoader && !/[?&]glb=0/.test(location.search);
 function hideCode(c, keep) { c.g.traverse(m => { if (m.isMesh && m !== c.P.shadow && m !== keep && m.userData.preHide === undefined) { m.userData.preHide = m.visible; m.visible = false; } }); }
 function showCode(c) { c.g.traverse(m => { if (m.isMesh && m.userData.preHide !== undefined) { m.visible = m.userData.preHide; delete m.userData.preHide; } }); }
 window.PVGlb.hideCode = hideCode; window.PVGlb.showCode = showCode; window.PVGlb.on = GLB_ON;
-function makeGlbPlayer(onReady, onFail) {
+function makeGlbPlayer(onReady, onFail, opt) {
+  /* (11/12) opt = { id, vari } : un autre modèle (recoloré) animé de la même façon, pour les clients de la boulangerie */
+  const gid = (opt && opt.id) || 'player', vari = opt && opt.vari;
   const inst = { rg: null };
   inst.attach = c => {
     if (!inst.rg || !c) return;
@@ -1528,12 +1530,12 @@ function makeGlbPlayer(onReady, onFail) {
   };
   inst.gesture = (k, d) => { inst.gest = { k, t: d, d }; };
   if (!THREE.GLTFLoader || /[?&]glb=0/.test(location.search)) return inst;
-  qLoad(GLB_CHARS.player.url, gl => {
+  qLoad(GLB_CHARS[gid].url, gl => {
     try {
-      const cfg = GLB_CHARS.player, m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
+      const cfg = GLB_CHARS[gid], m = gl.scene, box = new THREE.Box3().setFromObject(m), sz = box.getSize(new THREE.Vector3()), s = cfg.h / sz.y;
       m.scale.setScalar(s); m.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
-      let mesh = null; m.traverse(x => { if (!x.isMesh) return; if (!mesh) mesh = x; x.castShadow = true; x.receiveShadow = true; glbMat(x.material); });
-      const w = new THREE.Group(); w.add(m); w.userData.glbPlayer = true;
+      let mesh = null; m.traverse(x => { if (!x.isMesh) return; if (!mesh) mesh = x; x.castShadow = true; x.receiveShadow = true; if (vari) [].concat(vari).forEach(v => recolorMap(x.material, v)); glbMat(x.material); });
+      const w = new THREE.Group(); w.add(m); w.userData.glbPlayer = gid === 'player';
       const rg = rigGlb(mesh, cfg); w.updateMatrixWorld(true);
       /* repères des accessoires : la tête du personnage en code (rayon .3) posée sur celle du modèle, son buste (écharpe à .56) au cou du modèle */
       const hc = new THREE.Group(), bc = new THREE.Group(); rg.head.add(hc); rg.chest.add(bc);
@@ -1542,7 +1544,7 @@ function makeGlbPlayer(onReady, onFail) {
       put(hc, rg.head, (cfg.chinY + 1) / 2 * cfg.h - .01, kh); put(bc, rg.chest, cfg.chinY * cfg.h - .02 - .56 * kb, kb);
       Object.assign(inst, { w, rg, hc, bc }); if (onReady) onReady(inst);
     } catch (e) { console.warn('joueur', e); inst.rg = null; if (onFail) onFail(); }
-  }, undefined, () => { if (onFail) onFail(); });
+  }, undefined, () => { if (onFail) onFail(); }, gid !== 'player');
   return inst;
 }
 window.PVGlb.player = makeGlbPlayer;
@@ -1701,7 +1703,7 @@ function recolorMap(mt, v) {
       const r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn + 1e-6;
       let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360;
       let s = mx > 0 ? d / mx : 0, val = mx; const cloth = h >= v.from[0] && h <= v.from[1] && s > .18 && val > .25;
-      if (v.red) { if (!((h < 18 || h > 340) && s > .35 && val > .3)) continue; h = v.hue; s = Math.min(1, v.sat * 1.1); val = Math.min(1, v.light * 1.08 + .04); }
+      if (v.red) { if (!((h < 18 || h > 340) && s > (v.redS || .35) && val > .3)) continue; h = v.hue; if (v.keepV) { s = Math.min(1, s * v.sat); val = Math.min(1, val * v.light); } else { s = Math.min(1, v.sat * 1.1); val = Math.min(1, v.light * 1.08 + .04); } }
       else if (cloth) { h = v.hue; if (v.clothS) s = Math.max(s, v.clothS); } else if (v.skin !== 1 && h >= 10 && h <= 40 && s > .2 && s < .75 && val > .12 && val < .95) { val = Math.min(1, val * v.skin); if (v.skin > 1) s /= Math.pow(v.skin, .6); }
       else if (v.hairC && val < .2) { h = v.hairC[0]; s = v.hairC[1]; val = v.hairC[2] + val * v.hairC[3]; }
       else if (v.hair && val < .2) { h = 22; s = .62; val = .2 + val * .6; } else continue;

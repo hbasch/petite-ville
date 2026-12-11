@@ -164,12 +164,27 @@ const rpm=mk(cyl(.035,.035,.3),wood('#e3b783'),0,0,0,rp);rpm.rotation.z=Math.PI/
 [-.2,.2].forEach(x=>{const h=mk(sph(1,12),wood('#b57c48'),x,0,0,rp);h.scale.set(.06,.018,.018)});
 const dust=mk(new THREE.CircleGeometry(.2,24),new THREE.MeshStandardMaterial({color:'#ffffff',transparent:true,opacity:.55,roughness:1}),.6,1.047,-1.0);dust.rotation.x=-Math.PI/2;dust.userData.noShadow=true;
 
-/* caisse enregistreuse */
-const till=item('till');
-mk(rbox(.44,.12,.36,.03,2),M('#c9a24a',{metalness:.6,roughness:.35}),1.45,1.1,-1.2,till);
-const tb=mk(rbox(.38,.16,.24,.03,2),M('#b38a37',{metalness:.6,roughness:.35}),1.45,1.24,-1.27,till);tb.rotation.x=-.25;
-for(let r=0;r<3;r++)for(let c=0;c<4;c++){const k=mk(rbox(.05,.02,.035,.008,1),M('#fbf4ea'),1.34+c*.075,1.335-r*.012,-1.33+r*.05,till);k.rotation.x=-.25}
-const scr=mk(rbox(.2,.07,.02,.008,1),B('#ffb347'),1.45,1.4,-1.4,till);scr.userData.glow=true;
+/* caisse enregistreuse (11/12 : refaite, « améliorer la caisse ») : caisse ancienne en laiton sur un tiroir en bois, touches rondes,
+   fanions des prix et manivelle ; plus petite et poussée au bout du comptoir pour ne plus boucher la vue pendant le service */
+const till=item('till');till.position.set(1.58,.157,-1.05);till.rotation.y=.63;till.scale.setScalar(.85);/* touches tournées vers toi (à la caisse, en SV) */
+const brass=M('#d8a93c',{metalness:.55,roughness:.32}),brassD=M('#a77a24',{metalness:.55,roughness:.4}),tWood=wood('#7a4a2a');
+mk(rbox(.36,.09,.3,.025,2),tWood,0,1.09,0,till);/* tiroir */
+mk(rbox(.3,.03,.012,.006,1),brass,0,1.09,-.153,till);/* poignée du tiroir */
+mk(rbox(.32,.16,.18,.03,2),brass,0,1.215,.04,till);/* corps */
+const kb=mk(rbox(.32,.05,.17,.02,2),M('#3a2a22',{roughness:.5}),0,1.165,-.115,till);kb.rotation.x=-.42;/* pupitre des touches, penché vers toi */
+const keyM=[M('#e2604e'),M('#fbf4ea'),M('#fbf4ea')],kg=new THREE.CylinderGeometry(.017,.019,.024,14);
+for(let r=0;r<3;r++)for(let c=0;c<5;c++)mk(kg,keyM[r],-.12+c*.06,.032,.05-r*.05,kb);
+mk(rbox(.34,.025,.2,.01,1),brassD,0,1.305,.04,till);/* corniche */
+/* afficheur : fanion du prix, lumineux */
+const tillT=tex(256,96,(g)=>{g.fillStyle='#2a1a12';g.fillRect(0,0,256,96);g.fillStyle='#ffcf6a';g.font='700 64px Fredoka,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('£ 2.10',128,52)});
+mk(rbox(.24,.11,.05,.015,1),brass,0,1.385,.06,till);
+const scr=mk(new THREE.PlaneGeometry(.2,.075),new THREE.MeshBasicMaterial({map:tillT}),0,1.385,.033,till);scr.rotation.y=Math.PI;scr.userData.glow=true;
+const scr2=mk(new THREE.PlaneGeometry(.2,.075),new THREE.MeshBasicMaterial({map:tillT}),0,1.385,.087,till);scr2.userData.glow=true;/* côté client */
+mk(sph(1,14),brass,0,1.46,.06,till).scale.set(.035,.035,.035);/* bouton du haut */
+/* manivelle sur le côté */
+const crk=mk(cyl(.012,.012,.12,10),brassD,.2,1.2,.04,till);crk.rotation.z=Math.PI/2;
+mk(cyl(.01,.01,.1,10),brassD,.26,1.16,.04,till);
+mk(sph(1,12),M('#e2604e'),.26,1.105,.04,till).scale.setScalar(.022);
 /* le comptoir et tout ce qu'il porte avancent de DZC (ancien z = -1,2 → CZ) */
 const DZC=CZ+1.2;[counter,dcase,croiss,dough,cup,cake,rp,till].forEach(g=>g.position.z+=DZC);dust.position.z+=DZC;
 
@@ -463,10 +478,13 @@ function reset(){camInit=false;pos.set(START.x,EYE,START.z);yaw=tYaw=START.yaw;p
 reset();
 /* histoire : tu tiens le comptoir. Toi derrière la caisse (vue à la première personne), Tom à ta droite,
    les clients entrent par la porte, viennent au comptoir puis repartent. SV = ta place, CU = celle du client */
-let job=null;const SV={x:.82,z:CZ-.85},CU=[.7,CZ+.9];
+let job=null;const SV={x:.82,z:CZ-.85},CU=[.72,CZ+1.4];/* (11/12) client un peu plus loin : on le voit en entier, pas seulement sa tête */
 function jobStart(){job={cust:null};baker.position.x=-1;pos.x=SV.x;pos.z=SV.z;vel.set(0,0,0);target=null;if(me)me.yaw=0;chalk2.visible=true;fpInit=false}
 function jobEnd(){if(job&&job.cust)scene.remove(job.cust.c.g);job=null;baker.position.x=.25;baker.rotation.y=0;chalk2.visible=false;reset()}
-function cust(look,cb){if(!job)return;const c=PVClay.char(look,{});PVClay.bake(c.g);if(look.scale)c.g.scale.setScalar(look.scale);scene.add(c.g);c.yaw=Math.PI;c.ph=0;c.g.position.set(DX,0,FZ-.7);job.cust={c,to:CU.slice(),cb}}
+/* (11/12) « changer les clients » : quand look.glb est donné, le client porte un modèle Meshy recoloré (même animation que ton personnage) */
+function cust(look,cb){if(!job)return;const c=PVClay.char(look,{});PVClay.bake(c.g);if(look.scale)c.g.scale.setScalar(look.scale);scene.add(c.g);c.yaw=Math.PI;c.ph=0;c.g.position.set(DX,0,FZ-.7);
+ let gm=null;if(look.glb&&window.PVGlb&&PVGlb.player&&PVGlb.on){PVGlb.hideCode(c,c.P.shadow);gm=PVGlb.player(i=>{if(c.g.parent)i.attach(c)},()=>PVGlb.showCode(c),look.glb);setTimeout(()=>{if(!(gm&&gm.rg))PVGlb.showCode(c)},8000)}
+ job.cust={c,gm,to:CU.slice(),cb}}
 function custLeave(cb){if(!job||!job.cust){if(cb)cb();return}const J=job.cust;J.to=[DX,FZ-.5];J.cb=()=>{scene.remove(J.c.g);if(job)job.cust=null;if(cb)cb()}}
 window.PVBakery={reset,jobStart,jobEnd,cust,custLeave,inJob:()=>!!job};
 if(/[?&]debug\b/.test(location.search))window.PVBAK={cam,R,scene,CAMT,CAMP,job:()=>job,sit:i=>sitGo(SEATS[i].g),seated:()=>!!seat,seats:()=>SEATS.length,go(x,z,yw,pt){pos.set(x,EYE,z);yaw=tYaw=yw||0;pitch=tPitch=pt||0;target=null;vel.set(0,0,0);place()}};
@@ -566,7 +584,7 @@ function loop(){requestAnimationFrame(loop);const _n=performance.now();if(_n-_lf
   }
  else{place();{const f=FOV*zoomV;if(Math.abs(cam.fov-f)>.01){cam.fov=f;cam.updateProjectionMatrix()}}}
  /* (30/11) les clients avancent aussi en vue à la 1re personne (avant, seulement en vue de dessus : « pas de client qui vient ») */
- if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI)}
+ if(job&&job.cust){const J=job.cust,g=J.c.g.position,dx=J.to[0]-g.x,dz=J.to[1]-g.z,L=Math.hypot(dx,dz);let sp=0;if(L>.05){const st=Math.min(L,1.3*dt);g.x+=dx/L*st;g.z+=dz/L*st;sp=1.3}else if(J.cb){const f=J.cb;J.cb=null;f()}PVClay.walk(J.c,dt,t,sp,L>.05?Math.atan2(dx,dz):Math.PI);if(J.gm&&J.gm.rg)J.gm.anim(J.c,dt,t,sp)}
  /* le boulanger tourne la tête vers nous */
  cam.getWorldPosition(tmp);const dx=tmp.x-baker.position.x,dz=tmp.z-baker.position.z;head.rotation.y+=(Math.max(-.6,Math.min(.6,Math.atan2(dx,dz)-baker.rotation.y))-head.rotation.y)*.08;
  clayEnv();R.render(scene,cam)}

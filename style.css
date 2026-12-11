@@ -784,3 +784,23 @@ body.carnet-it #dlg .bub,body.carnet-it #carnet{font-family:Georgia,"Times New R
 body.carnet-it.aqua #ct{filter:none}body.carnet-it.aqua::after{opacity:.3}
 /* (09/12) pixel art : le navigateur agrandit l'image basse définition sans la lisser ; pas de papier ni de filtre par-dessus */
 body.rendu-pixel #ct{image-rendering:pixelated;filter:none!important}body.rendu-pixel::after{display:none!important}
+/* (11/12) demande : objectif et légendes plus gros, bouton « Passer » dans les dialogues d'histoire */
+#dlg .skipBtn{display:none;border:0;border-radius:99px;padding:9px 16px;background:#1d2142;color:#fff8e6;font:800 15px var(--body);box-shadow:0 3px 0 #0e1130;cursor:pointer}
+body.storyDlg #dlg .skipBtn{display:inline-block}
+#carnet{font-size:17px;padding:10px 16px;gap:10px;border-radius:18px;max-width:min(620px,100%)}
+#carnet b,#carnet i,#carnetMail{font-size:17px}
+#carnet.open{font-size:18px;padding:12px 18px}
+#carnetSide{font-size:15px;padding:5px 10px}
+#stCap{width:min(640px,calc(100% - 24px));font-size:20px;padding:20px 24px 14px;border-radius:26px}
+#stCap p{margin-bottom:12px}
+#stCap button{font-size:17px;padding:10px 20px}
+@media(min-width:1300px) and (min-height:700px){
+ #carnet{font-size:22px;padding:13px 22px;border-radius:22px;max-width:min(760px,100%)}
+ #carnet b,#carnet i,#carnetMail{font-size:22px}
+ #carnet.open{font-size:23px;padding:16px 24px}
+ #carnetSide{font-size:19px}
+ #stCap{width:min(800px,calc(100% - 24px));font-size:25px;padding:24px 30px 16px;top:90px}
+ #stCap button{font-size:20px;padding:12px 24px}
+ #dlg .skipBtn{font-size:18px;padding:11px 20px}
+}
+@media(max-width:640px){#carnet{font-size:14px;padding:7px 12px}#carnet b,#carnet i,#carnetMail{font-size:14px}#carnet.open{font-size:15px}#carnetSide{font-size:13px}#stCap{font-size:17px;padding:16px 18px 12px}#stCap button{font-size:15px}}

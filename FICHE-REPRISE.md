@@ -1,10 +1,18 @@
-# Chatterville : fiche de reprise (à jour au 10 décembre 2026, soir)
+# Chatterville : fiche de reprise (à jour au 11 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 11/12 : retours de l'utilisateur sur sa vidéo PC (Édimbourg, interface anglaise)
+
+- Demande : « ça doit être plus gros / changer les customers de la bakery / améliorer la caisse enregistreuse / ajoute un truc pour pouvoir passer les dialogues / mets le message plus grand ». Il joue sur un grand écran PC (2560×1050) : l'interface paraissait minuscule.
+- **Fait** : `style.css` objectif (#carnet, argent, quête à côté) et légendes (#stCap) plus gros, encore plus sur grand écran (≥ 1300×700) ; bouton **Passer / Skip** (`#dSkip`, `app.js` `skipDlg`) dans les dialogues d'histoire : choisit la bonne réponse à chaque étape, sans voix, jusqu'à la fin (la suite de l'histoire s'enchaîne normalement).
+- **Clients de la boulangerie** : ils portent maintenant un modèle Meshy d'habitant **recoloré** (pas de nouveau crédit) : Jack et Ewan = le voleur (ciré bleu / violet, peau plus foncée pour Ewan), Mrs Patel = Mrs Brodie (cardigan rose, peau plus foncée), Mrs MacLeod = Mrs Brodie (cardigan vert), Mr Fraser = Sam (casquette et rayures orange). Réglage : `looks.*.glb` dans `story-data.js` ; `PVGlb.player(prêt, échec, { id, vari })` (town.js) anime n'importe quel modèle comme ton personnage ; `recolorMap` accepte `redS` / `keepV` et une liste de passes. Le client se tient un peu plus loin (`CU` dans scene.js) : on le voit en buste, plus seulement sa tête. Les modèles du client passent en tête de la file de chargement.
+- **Caisse** refaite (scene.js) : caisse ancienne en laiton sur tiroir en bois, touches rondes, afficheur « £ 2.10 », manivelle ; plus petite, au bout du comptoir, tournée vers toi : elle ne bouche plus la vue pendant le service.
+- Vérifié sans écran (PC 1600×900, interface anglaise) : captures dans les fichiers du projet `edimbourg/` (11-12).
 
 ## 10/12, nuit : voix ElevenLabs de l'histoire d'Édimbourg (ch. 1-2)
 

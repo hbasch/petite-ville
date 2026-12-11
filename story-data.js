@@ -149,12 +149,12 @@ PV.STORY1 = {
   pitch: { leo: .78, rosa: 1.15, thief: 1.0, tom: .9, jack: 1.35, patel: 1.1, okafor: .85, jones: .8, operator: 1.15, shop: 1.12, clerk: 1.0, fiona: 1.12, brodie: 1.0, maya: 1.15, pemberton: .82, fraser: .85, macleod: 1.05, ewan: 1.1 },
   /* allure des clients de la boulangerie */
   looks: {
-    jack: { skin: '#eec2a2', hair: '#c2752e', style: 'short', shirt: '#4b8fd8', pants: '#2f3a5a', shoes: '#f4efe6', scale: .78 },
-    patel: { skin: '#c38866', hair: '#d8d8d8', style: 'bun', outfit: 'cardigan', shirt: '#c94f7c', pants: '#5a4a3a', shoes: '#3a2a22' },
-    /* (01/12) les clients du chapitre 2 (en code en attendant leurs modèles Meshy : prompts dans outils/meshy/PROMPTS-PERSONNAGES.md) */
-    fraser: { skin: '#e8b892', hair: '#6a4a2a', style: 'short', mustache: true, shirt: '#ff8a1e', pants: '#4a5468', shoes: '#5a4030', scale: 1.05 },
-    macleod: { skin: '#f0c8a8', hair: '#ece8e4', style: 'bun', outfit: 'cardigan', shirt: '#3f6b5a', pants: '#5a3a4a', shoes: '#2a2222' },
-    ewan: { skin: '#8a5a3a', hair: '#1a1a1a', style: 'short', shirt: '#7a4fc9', pants: '#2f3a5a', shoes: '#f4efe6', scale: .9 }
+    jack: { skin: '#eec2a2', hair: '#c2752e', style: 'short', shirt: '#4b8fd8', pants: '#2f3a5a', shoes: '#f4efe6', glb: { id: 'thief', vari: { from: [40, 70], hue: 212, clothS: .55 } }, scale: .78 },
+    patel: { skin: '#c38866', hair: '#d8d8d8', style: 'bun', outfit: 'cardigan', shirt: '#c94f7c', pants: '#5a4a3a', shoes: '#3a2a22', glb: { id: 'brodie', vari: [{ from: [-1, -1], red: true, keepV: true, redS: .55, hue: 328, sat: .9, light: 1.05 }, { from: [-1, -1], hue: 0, skin: .62 }] } },
+    /* (11/12) glb : modèle Meshy d'un habitant, recoloré (scene.js cust) ; (01/12) les clients du chapitre 2 (en code en attendant leurs modèles Meshy : prompts dans outils/meshy/PROMPTS-PERSONNAGES.md) */
+    fraser: { skin: '#e8b892', hair: '#6a4a2a', style: 'short', mustache: true, shirt: '#ff8a1e', pants: '#4a5468', shoes: '#5a4030', glb: { id: 'sam', vari: { from: [-1, -1], red: true, keepV: true, redS: .66, hue: 26, sat: 1, light: 1.15 } }, scale: 1.05 },
+    macleod: { skin: '#f0c8a8', hair: '#ece8e4', style: 'bun', outfit: 'cardigan', shirt: '#3f6b5a', pants: '#5a3a4a', shoes: '#2a2222', glb: { id: 'brodie', vari: { from: [-1, -1], red: true, keepV: true, redS: .55, hue: 150, sat: .55, light: .85 } } },
+    ewan: { skin: '#8a5a3a', hair: '#1a1a1a', style: 'short', shirt: '#7a4fc9', pants: '#2f3a5a', shoes: '#f4efe6', glb: { id: 'thief', vari: { from: [40, 70], hue: 268, clothS: .5, skin: .5 } }, scale: .9 }
   },
   restart: { title: 'Recommencer ?', story: "L'histoire repart du prologue. Tes mots appris restent.", all: 'Tout est effacé : progression, mots, réglages. Tu repars comme un nouveau joueur.', yes: 'Recommencer', no: 'Annuler' },
   dlg: {

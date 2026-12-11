@@ -84,7 +84,8 @@
 - **Recommencer** l'histoire ou tout le jeu depuis les réglages.
 
 ### 5.4 Les mécaniques de l'histoire d'Édimbourg (chapitres 1 et 2)
-- **Le service chez Tom** : servir les clients au comptoir avec l'ardoise des prix, compter et rendre la monnaie, gagner un salaire. Tom propose de rejouer le service.
+- **Le service chez Tom** : servir les clients au comptoir avec l'ardoise des prix, compter et rendre la monnaie, gagner un salaire. Tom propose de rejouer le service. (11/12) Les clients portent des modèles d'habitants recolorés (en attendant leurs propres modèles Meshy) ; la caisse en laiton est au bout du comptoir.
+- **Passer un dialogue d'histoire** (11/12) : bouton « Passer / Skip » en haut de la bulle ; il prend la bonne réponse à chaque étape, sans voix, et l'histoire continue. Les dialogues hors histoire se ferment toujours avec ×.
 - **Les démarches** :
   - déclarer le vol au policier (épeler son nom, décrire la valise) ;
   - acheter une brosse à dents à la pharmacie ;
