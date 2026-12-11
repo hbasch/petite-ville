@@ -33,7 +33,7 @@ def fix(fr,log=None):
             while j<len(fr) and d[j]<0.15 and j-i<4: j+=1
             prev=d[i-1] if i>1 else 0; nxt=d[j] if j<len(fr) else 0
             ref=min(x for x in (prev,nxt) if x>0) if (prev>0 or nxt>0) else 0
-            if j<len(fr) and ref>0.3 and d[i]<0.25*ref and j-i<=3:
+            if j<len(fr) and ((ref>0.3 and d[i]<0.25*ref) or (ref>0.12 and d[i]<0.06)) and j-i<=3:
                 for k in range(i,j): out[k]=interp(fr[i-1],fr[j],(k-i+1)/(j-i+1)); n+=1
             i=j
         elif 0<i<len(fr)-1 and d[i]<0.2*min(d[i-1],d[i+1]) and min(d[i-1],d[i+1])>0.5:

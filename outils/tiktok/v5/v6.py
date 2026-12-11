@@ -3,7 +3,7 @@
 # bande son sans aucun chevauchement entre plans, versions FR / EN, versions courtes.
 import sys,os,subprocess,hashlib
 sys.path.insert(0,'/tmp/ed'); import cap as CAP, lisse
-SRC='/tmp/rec/full.mp4'; XD=0.5; FW,FH=1080,1044; FY=560
+SRC='/tmp/rec/full.mp4'; MUS='/home/user/petite-ville/assets/musique/village.mp3'; XD=0.5; FW,FH=1080,1044; FY=560
 def run(c):
     r=subprocess.run(c,shell=True,capture_output=True,text=True)
     if r.returncode: print(c[:800]); print(r.stderr[-2000:]); raise SystemExit(1)
@@ -42,14 +42,18 @@ def build(name,segs,outdir):
     fc+=f"{';' if fc else ''}[{prev}]fade=t=out:st={T-0.4:.3f}:d=0.4[vend]"
     run(f"ffmpeg -v error -y{ins} -filter_complex \"{fc}\" -map [vend] -r 30 -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p {wd}/video.mp4")
     # son : chaque plan garde SA part du temps, bout à bout, jamais deux plans en même temps
-    parts=[]
+    parts=[]; mpos=0.0
     for i,S in enumerate(segs):
         d=S['dur']-(XD if i<len(segs)-1 else 0); a=f'{wd}/a{i:02d}.wav'
-        run(f"ffmpeg -v error -y -ss {S['ss']} -i {SRC} -t {d} -vn -ac 2 -ar 44100 -af afade=t=in:d=0.08,afade=t=out:st={max(0,d-0.25)}:d=0.25 {a}"); parts.append(a)
+        if S.get('sp',1.0)!=1.0:
+            src=f"-ss {8+mpos} -i {MUS}"; lv=-19; mpos+=d
+        else:
+            src=f"-ss {S['ss']} -i {SRC}"; lv=-16
+        run(f"ffmpeg -v error -y {src} -t {d} -vn -ac 2 -ar 44100 -af loudnorm=I={lv}:TP=-2:LRA=7,afade=t=in:d=0.08,afade=t=out:st={max(0,d-0.25)}:d=0.25 {a}"); parts.append(a)
     with open(f'{wd}/alist.txt','w') as f: f.write(''.join(f"file '{p}'\n" for p in parts))
     run(f"ffmpeg -v error -y -f concat -safe 0 -i {wd}/alist.txt -af afade=t=out:st={T-1.0}:d=1.0,acompressor=threshold=0.1:ratio=2.5:attack=10:release=200,alimiter=limit=0.95 -t {T} {wd}/audio.wav")
     out=f'{outdir}/{name}.mp4'
-    run(f"ffmpeg -v error -y -i {wd}/video.mp4 -i {wd}/audio.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 44100 -c:a aac -b:a 192k -movflags +faststart -shortest {out}")
+    run(f"ffmpeg -v error -y -i {wd}/video.mp4 -i {wd}/audio.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 44100 -c:a aac -b:a 192k -movflags +faststart -shortest {out}")
     print(name,'ok',round(T,1),'s',flush=True); return out
 def S(ss,dur,fx,fr,en,style='box',**k): return dict(ss=ss,dur=dur,fx=fx,fr=fr,en=en,style=style,**k)
 END={'tt':('Tu testerais ? 👇','Would you play this? 👇'),'yt':('Abonne-toi pour la suite 🔔','Follow for more 🔔')}
@@ -60,33 +64,33 @@ def EDI(): return [
  S(30.3,5.4,.4,'Tom le boulanger accourt 🏃','Tom the baker rushes over 🏃',sp=0.7),
  S(78.0,6.0,.6,'Il t’héberge si tu l’aides 🥐','He’ll put you up if you help him 🥐','yellow'),
  S(137.3,6.0,.5,'Tu sers les clients en anglais 🗣️','You serve customers in English 🗣️'),
- S(267.3,5.9,.5,'Mode photo : choisis l’heure 📸','Photo mode: pick the time 📸','outline',sp=0.6),
+ S(267.3,5.9,.5,'Mode photo : choisis l’heure 📸','Photo mode: pick the time of day 📸','outline',sp=0.6),
  S(368.5,6.0,.45,'La photo de Maya… le voleur ? 🔍','Maya’s photo… the thief? 🔍','yellow'),
- S(156.5,6.0,.7,'END','END','outline')]
+ S(156.5,6.0,.9,'END','END','outline')]
 def DEV(): return [
- S(267.3,5.9,.5,'Je code un jeu pour apprendre l’anglais 🎮','I’m making a game to learn English 🎮','outline',sp=0.6),
+ S(156.5,6.0,.9,'Je code un jeu pour apprendre l’anglais 🎮','I’m making a game to learn English 🎮','outline'),
  S(22.3,6.0,.6,'Nouveau : une vraie histoire 🧳','New: a real story 🧳','yellow',sp=0.3),
- S(125.5,5.2,0.0,'Une caisse à l’ancienne 💷','A vintage cash register 💷'),
  S(137.3,6.0,.5,'Des clients qui parlent vraiment 🎙️','Customers with real voices 🎙️','yellow'),
+ S(142.8,6.0,.2,'Une caisse à l’ancienne 💷','A vintage cash register 💷'),
  S(368.5,6.0,.45,'Des photos pour mener l’enquête 🔍','Photos to solve the mystery 🔍'),
- S(156.5,6.0,.7,'Qu’est-ce que j’ajoute ensuite ? 👇','What should I add next? 👇','outline',endyt=True)]
+ S(267.3,5.9,.5,'Qu’est-ce que j’ajoute ensuite ? 👇','What should I add next? 👇','outline',sp=0.6,endyt=True)]
 def CON(): return [
  S(78.0,6.0,.6,'Apprendre une langue… en y vivant ? 🌍','Learn a language… by living there? 🌍','outline'),
  S(11.1,6.0,.5,'Tu arrives seul dans une ville 🚆','You arrive alone in a new city 🚆'),
  S(16.6,6.0,.55,'Tout le monde te parle anglais 🗣️','Everyone speaks English to you 🗣️','yellow'),
- S(198.0,6.0,.5,'Tu réponds en anglais 💬','You answer in English 💬'),
- S(137.3,6.0,.5,'Tu bosses pour te loger 🥐','You work for your room 🥐','yellow'),
+ S(311.0,6.0,.5,'Tu réponds en anglais 💬','You answer in English 💬'),
+ S(137.3,6.0,.5,'Tu bosses pour te loger 🥐','You work at the bakery for your room 🥐','yellow'),
  S(368.5,6.0,.45,'Une enquête à résoudre 🔍','A mystery to solve 🔍'),
- S(156.5,6.0,.7,'END','END','outline')]
+ S(156.5,6.0,.9,'END','END','outline')]
 def COURT1(): return [
  S(11.1,6.0,.5,'Pas de cours. Juste une ville 🏙️','No lessons. Just a city 🏙️','outline'),
  S(137.3,6.0,.5,'Tu y vis, tu y bosses… en anglais 🥐','You live and work there… in English 🥐','yellow'),
  S(267.3,5.9,.5,'END','END','outline',sp=0.6)]
 def COURT2(): return [
- S(78.0,6.0,.6,'Apprendre l’anglais en vivant à Édimbourg 🇬🇧','Learn English by living in Edinburgh 🇬🇧','outline'),
- S(198.0,6.0,.5,'Ici, on ne te parle qu’anglais 🗣️','Here, everyone only speaks English 🗣️','yellow'),
- S(137.3,6.0,.5,'Tu réponds au micro 🎙️','You answer with your voice 🎙️'),
- S(156.5,6.0,.7,'END','END','outline')]
+ S(311.0,6.0,.5,'Apprendre l’anglais en vivant à Édimbourg 🇬🇧','Learn English by living in Edinburgh 🇬🇧','outline'),
+ S(137.3,6.0,.5,'Ici, on ne te parle qu’anglais 🗣️','Here, everyone speaks only English 🗣️','yellow'),
+ S(142.8,6.0,.2,'Tu bosses à la boulangerie 🥐','You work at the bakery 🥐'),
+ S(156.5,6.0,.9,'END','END','outline')]
 NAMES={'edi':('short3-edimbourg',EDI),'dev':('short2-devlog',DEV),'con':('short4-concept',CON),'c1':('court1-pas-de-cours',COURT1),'c2':('court2-vivre-a-edimbourg',COURT2)}
 def make(w,lang,yt):
     n,f=NAMES[w]; segs=[]
