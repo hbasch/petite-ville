@@ -1349,7 +1349,7 @@ function choose(o, spoken) {
   /* une réponse touchée pendant que le micro écoute : on arrête l'écoute (sinon elle répondrait à la question suivante) */
   if (sess) sess.cancel();
   document.querySelectorAll('#dOpts .opt').forEach(b => b.classList.toggle('picked', b.firstChild && b.firstChild.textContent === o.t));
-  $('dMe').textContent = U.you + ' : « ' + o.t + ' »';
+  $('dMe').textContent = ui === 'fr' ? U.you + ' : « ' + o.t + ' »' : U.you + ': “' + o.t + '”'; /* (11/12) guillemets français seulement en interface française */
   if (o.task) tasks[o.task] = true;
   if (o.task === 'order') setTimeout(() => questProgress('bakery'), 2600);
   if (!o.tip && !o.again && !o.dk && L) { L.recall = L.recall || {}; L.recall[o.t] = (L.recall[o.t] || 0) + 1; }
