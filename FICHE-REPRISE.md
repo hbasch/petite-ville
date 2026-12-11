@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 11/12, après-midi : vérification de la version polonaise (Wrocław, jours 1-3)
+
+- Contrôle sans écran (interface anglaise, 1600×900 et 2560×1050, `outils/tests/skip_pl.py`) + revue indépendante par un agent (lecture du code). Jours 1-3 jouables de bout en bout, pas d'erreur de console, voix des jours 1-2 présentes (91 fichiers, aucun manquant).
+- **Corrigé (PR « Polonais : Skip… »)** : bouton Skip qui tournait en boucle sur 3 dialogues (Rosa étiquettes, Maya directions, Maya portes) ; micro : « Dziękuję » / « Smacznego » jamais validés (deux réponses identiques ex æquo) ; nom erroné (« Tom ») dans le message de micro refusé ; interface es/pt/it/de : traductions vides en polonais (retombent sur l'anglais) ; « Continuer › » français ; Skip en portugais ; « Kawę, proszę » (accusatif, réponse sans voix) ; rappel « Tam! Ratusz! » de Maya qui revenait toutes les 16 s sans fin (s'espace maintenant) ; légende sous l'objectif sur grand écran ; `?pays=pl` présélectionne le polonais à l'accueil.
+- **Reste (à décider)** : traduction des répliques jamais visible (toutes « à écouter ») ; fin de dialogue qui répète la dernière réplique (« Smacznego! » 3 fois) ; jour 3 à réécrire un peu avant ses voix (« Dziś babcia! », fins répétées) ; 29 phrases des gestes sans voix (haut-parleur muet) ; « £ » sur la carte, la caisse (£ 2.10) et la récompense au lieu de zł ; noms de la carte (Okafor/Brodie au lieu de Pan Nowak/Pani Brodzka) ; repère « Maya » sur la fontaine à l'étape des fleurs. Relecture par un natif polonais toujours à faire.
+
 ## 11/12 : retours de l'utilisateur sur sa vidéo PC (Édimbourg, interface anglaise)
 
 - Demande : « ça doit être plus gros / changer les customers de la bakery / améliorer la caisse enregistreuse / ajoute un truc pour pouvoir passer les dialogues / mets le message plus grand ». Il joue sur un grand écran PC (2560×1050) : l'interface paraissait minuscule.
