@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 11/12, fin d'après-midi : retours de l'utilisateur sur Wrocław (PR 9-12, en ligne)
+
+- **Anglais par défaut** (PR 9) : l'interface s'ouvre en anglais, le français est une option ; aperçu des liens (og/twitter) en anglais avec `site/img/apercu.jpg`. `?pays=pl` force la langue étudiée polonaise, même sur une ancienne partie anglaise.
+- **PR 10** : Leo assis sur son banc (rayon 4,85, lunettes et chat suivent) ; micro polonais plus tolérant (« Jeden rogalik proszę » accepté, mots de politesse ignorés), banc d'essai `outils/tests/micro_pl.js`.
+- **PR 11** : « ratusz » = town hall (plus « big clock ») ; cartes d'histoire (carte postale, mots) zoomées ×1,4 / ×1,6 sur grand écran.
+- **PR 12** : mots du jour 2 recoupés dans les voix existantes (« czerwona » entier, kawa, szybko, nie ma, tam, duża, mała, niebieska, bilet) ; bar mleczny : les modèles Meshy assis à la bonne hauteur (`sitY`), pas de « coucou » si tu es assis ; Maya ne traverse plus les façades (`goTo` découpe le trajet) ; kiosque de Leo : la quête se valide en le touchant (« Poszukam! ») ; clochettes de l'ambiance du marché atténuées.
+- **À proposer (prochaines séances)** : construire la maison de Babcia (le n° 7 n'existe pas : bout de rue ouvert près des rails) pour qu'elle sorte de chez elle ; pouvoir s'asseoir sur n'importe quelle chaise. Hauteur du joueur assis (modèle Meshy) au bar mleczny non vérifiée en image.
+
 ## 11/12, après-midi : vérification de la version polonaise (Wrocław, jours 1-3)
 
 - Contrôle sans écran (interface anglaise, 1600×900 et 2560×1050, `outils/tests/skip_pl.py`) + revue indépendante par un agent (lecture du code). Jours 1-3 jouables de bout en bout, pas d'erreur de console, voix des jours 1-2 présentes (91 fichiers, aucun manquant).
