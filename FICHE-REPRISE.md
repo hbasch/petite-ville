@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 11/12, midi : Shorts TikTok v6 depuis l'enregistrement PC
+
+- Source : `Videos\Enregistrements d’écran\Enregistrement de l'écran 2026-12-11 100357.mp4` (Édimbourg, interface anglaise, 7 min 14). Vidéos dans les fichiers du projet `tiktok/v6/` (13 vidéos : Édimbourg, devlog, concept, 2 courts « concept sans l'histoire », en FR, EN et YouTube), textes de publication dans `tiktok/v6/LEGENDES.md`. Rien publié.
+- Retours de l'utilisateur pris en compte : image du jeu montrée large sur fond flou (« recadre »), jamais deux plans qui jouent en même temps (« le son est en double »), versions anglaises, versions courtes.
+- Fluidité mesurée : l'enregistreur Windows répète des images (593 sur 13 015) ; elles sont remplacées par interpolation (flux optique). 0 image répétée restante mesurée. Trois relectures par un agent indépendant.
+- Outils : `outils/tiktok/v5/` (`v6.py`, `lisse.py`, `mesure.py`, `fige.py`, LISEZMOI).
+- Bug du jeu vu sur la vidéo : Jack (client de la boulangerie) a le visage tout noir.
+
 ## 11/12 : retours de l'utilisateur sur sa vidéo PC (Édimbourg, interface anglaise)
 
 - Demande : « ça doit être plus gros / changer les customers de la bakery / améliorer la caisse enregistreuse / ajoute un truc pour pouvoir passer les dialogues / mets le message plus grand ». Il joue sur un grand écran PC (2560×1050) : l'interface paraissait minuscule.
