@@ -14,7 +14,7 @@ Mesure sur l'enregistrement brut : 593 images répétées sur 13 015 (environ 1 
 
 ## v6 (11/12, retours de l'utilisateur : « recadre », « le son est en double », version anglaise, versions courtes)
 - `v6.py <edi|dev|con|c1|c2> <fr|en> [yt]` : image du jeu large (1440×1392 de la capture → 1080×1044) sur fond flou, texte dans la bande du haut (y = 330), FR et EN, deux courts sans l'histoire (c1 17 s, c2 22 s).
-- Son : chaque plan garde sa part de temps (durée moins le fondu), mis bout à bout. En v5, `acrossfade` superposait le son de deux plans pendant 0,5 s : c'est le « son en double » entendu.
+- Son : chaque plan garde sa part de temps (durée moins le fondu), mis bout à bout. En v5, `acrossfade` superposait le son de deux plans pendant 0,5 s à chaque raccord : cause probable du « son en double » (rien de doublé trouvé dans l’enregistrement lui-même, à confirmer à l’écoute).
 - `lisse.py` : flux optique DIS, quasi-doublons aussi remplacés, ralenti (`slow`) qui ne mélange pas les images quand un objet saute d'un coup (vol de la valise) mais mélange pour les changements de lumière (mode photo).
 - `fige.py *.npy` : images répétées restantes dans une vidéo finie (à partir des `.npy` de `mesure.py`).
 - Relecture : un agent indépendant regarde et mesure les vidéos avant chaque livraison (fluidité, durée des textes, visages cachés, emojis, cohérence avec les légendes, son).
