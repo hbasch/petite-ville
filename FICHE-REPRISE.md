@@ -1,10 +1,19 @@
-# Chatterville : fiche de reprise (à jour au 11 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 12 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 12/12 : copie de test « Édimbourg en turc » (branche claude/project-thread-f7e0gn, pas sur main)
+
+- Demande : copier Édimbourg, ne changer que le texte (en turc) et ~10 voix turques ElevenLabs, sur une adresse de test. Lu comme « 10 répliques » (essai), pas 10 personnages.
+- Copie = `tr/edimbourg-tr.js`, chargé seulement avec `?dil=tr` : les 369 répliques anglaises des chapitres 1-2 (`PV.STORY1`) deviennent turques, l'anglais d'origine devient la traduction (interface anglaise ; en français, la traduction française reste). Micro et voix du navigateur en `tr-TR`, ardoise de Tom en turc, prix en « sterlin ». Hors copie, rien ne change (`story.js` garde une clé `en` absente ailleurs, `app.js` lit `PV.VOX_DIR`).
+- Voix : `audio/tr/` (10 fichiers, eleven_multilingual_v2, ~460 crédits) : le voleur = Ege (TLaYWc7CycsdzMebMUym), Tom = Cem (XGmF8ef40uAmGiSNFK6y), voix turques natives de la bibliothèque. Répliques : le voleur au début, puis Tom (« Olamaz! İyi misin?… » jusqu'à « Müşterilere sen hizmet ediyorsun »). Le reste est muet.
+- Adresse de test : https://raw.githack.com/hbasch/petite-ville/claude/project-thread-f7e0gn/index.html?dil=tr (raw.githack sert la branche ; sauvegarde séparée du vrai jeu car autre domaine).
+- Restent en anglais : chapitre 3, mode libre, mots, étiquettes du décor. Traduction de Claude, **non relue par un natif**. Test : `outils/tests/turc_edimbourg.py`.
+- Réseau : `elevenlabsusercontent.com` est maintenant autorisé dans l'environnement cloud (12/12, accord de l'utilisateur) : les mp3 ElevenLabs se téléchargent directement.
 
 ## 11/12, fin d'après-midi : retours de l'utilisateur sur Wrocław (PR 9-12, en ligne)
 
