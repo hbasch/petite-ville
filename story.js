@@ -66,12 +66,12 @@
     const sp = letters.join(' - '), w = letters.slice(); if (w.length > 1) { const t = w[0]; w[0] = w[1]; w[1] = t; } else w.push('E');
     const fillS = x => typeof x === 'string' ? x.replace(/\{n\}/g, n).replace(/\{sp\}/g, sp).replace(/\{sw\}/g, w.join(' - ')) : x;
     const nodes = {}, opts = {};
-    Object.keys(d.nodes).forEach(k => { const v = d.nodes[k]; nodes[k] = [fillS(conf && v[3] ? v[3] : v[0]), { fr: fillS((conf && v[3] && v[4] ? v[4] : v[1]).fr) }, v[2], (d.listen || []).includes(k) ? 'listen' : undefined]; });
+    Object.keys(d.nodes).forEach(k => { const v = d.nodes[k]; nodes[k] = [fillS(conf && v[3] ? v[3] : v[0]), (x => ({ fr: fillS(x.fr), en: fillS(x.en) }))(conf && v[3] && v[4] ? v[4] : v[1]) /* (12/12) « en » : traduction anglaise de la copie turque (absente ailleurs) */, v[2], (d.listen || []).includes(k) ? 'listen' : undefined]; });
     Object.keys(d.opts).forEach(k => {
       opts[k] = d.opts[k].map(o => {
         const r = Object.assign({}, o);
-        r.t = fillS(conf && o.tc ? o.tc : o.t); r.tr = { fr: fillS(((conf && o.trc) || o.tr || {}).fr || '') };
-        if (o.reply) r.reply = [fillS(conf && o.reply[2] ? o.reply[2] : o.reply[0]), { fr: fillS((conf && o.reply[2] && o.reply[3] ? o.reply[3] : o.reply[1]).fr) }];
+        r.t = fillS(conf && o.tc ? o.tc : o.t); r.tr = (x => ({ fr: fillS(x.fr || ''), en: fillS(x.en) }))((conf && o.trc) || o.tr || {});
+        if (o.reply) r.reply = [fillS(conf && o.reply[2] ? o.reply[2] : o.reply[0]), (x => ({ fr: fillS(x.fr), en: fillS(x.en) }))(conf && o.reply[2] && o.reply[3] ? o.reply[3] : o.reply[1])];
         return r;
       });
       /* ordre mélangé : la bonne réponse n'est pas toujours la première ; « répéter » et « je ne comprends pas » restent en dernier */
@@ -94,7 +94,7 @@
     if (o.flag) flag(o.flag);
     if (!test || o.pl == null) return null;
     const lv = o.lv || 1; test.ans[lv] = (test.ans[lv] || 0) + 1; if (o.pl) test.ok[lv] = (test.ok[lv] || 0) + 1; else test.fail[lv] = 1;
-    if (test.fail[lv] && test.ans[lv] >= 2 && o.to !== 'END') return { to: 'END', reply: ["Don't worry. Let's talk later!", { fr: tx('Pas de souci. On parlera plus tard !') }] };
+    if (test.fail[lv] && test.ans[lv] >= 2 && o.to !== 'END') return { to: 'END', reply: [PV.TR_COPY ? 'Merak etme. Sonra konuşuruz!' : "Don't worry. Let's talk later!", { fr: tx('Pas de souci. On parlera plus tard !') }] };
     return null;
   }
   /* niveau du cadre européen : le plus haut niveau dont tous les niveaux en dessous sont validés */

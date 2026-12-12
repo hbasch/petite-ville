@@ -69,7 +69,7 @@ let voxOn = false;
 vox.addEventListener('playing', () => { voxOn = !String(vox.src).startsWith('data:'); });
 ['pause', 'ended', 'error', 'emptied', 'abort'].forEach(e => vox.addEventListener(e, () => { voxOn = false; }));
 const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAlgAenp6enp6enp6enp6enp6enp6enp6enp6pqampqampqampqampqampqampqampqamptPT09PT09PT09PT09PT09PT09PT09PT09P/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCcQAAAAAAAAJY+/rsqgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
-function loadVox() { if (voxLang === T) return; const l = voxLang = T; VOX = {}; fetch('audio/' + l + '/index.json?v=7').then(r => r.ok ? r.json() : {}).then(j => { if (voxLang === l) VOX = j || {}; }).catch(() => { /* pas de voix enregistrées */ }); }
+function loadVox() { if (voxLang === T) return; const l = voxLang = T; VOX = {}; fetch('audio/' + (PV.VOX_DIR || l) + '/index.json?v=7').then(r => r.ok ? r.json() : {}).then(j => { if (voxLang === l) VOX = j || {}; }).catch(() => { /* pas de voix enregistrées */ }); }
 /* iPhone : un lecteur audio « débloqué » par un premier toucher peut ensuite parler tout seul (habitants qui viennent te voir) */
 document.addEventListener('pointerdown', () => { try { vox.src = SILENT; const p = vox.play(); if (p) p.catch(() => { /* none */ }); } catch (e) { /* none */ } }, { once: true, capture: true });
 function tts(t, o, after) {
@@ -95,7 +95,7 @@ function runVox(it) {
   if (!f) { viaTts(); return; }
   vox.onended = () => { if (g === voxGen && it.o.onend) it.o.onend(); next(); };
   vox.onerror = () => { if (g === voxGen && !done) viaTts(); };
-  vox.src = 'audio/' + T + '/' + f; vox.playbackRate = it.o.slow ? .8 : 1;
+  vox.src = 'audio/' + (PV.VOX_DIR || T) + '/' + f; /* (12/12) PV.VOX_DIR : copie turque d'Édimbourg (?dil=tr) */ vox.playbackRate = it.o.slow ? .8 : 1;
   const p = vox.play(); if (p) p.catch(() => { if (g === voxGen && !done) viaTts(); });
 }
 let skipping = false; /* (11/12) « Passer » : on déroule le dialogue d'histoire sans voix */
