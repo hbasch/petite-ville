@@ -1,10 +1,16 @@
-# Chatterville : fiche de reprise (à jour au 11 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 14 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 14/12 : routine du lundi (jeu + vidéos TikTok)
+
+- Routine hebdomadaire en place depuis le 11/12 : `outils/tiktok/ROUTINE-HEBDO.md` (chaque lundi 8 h 47 : une petite amélioration du jeu en PR + la liste des scènes à enregistrer ; l'utilisateur enregistre, Claude monte ; rien publié sans son accord).
+- Amélioration de la semaine : **Jack, le petit client de la boulangerie, avait le visage tout noir**. Cause : `recolorMap` (town.js) multipliait la peau par `v.skin` même quand la variante n'en donnait pas (`undefined` → valeur NaN → noir). Corrigé : sans `skin`, la peau ne change pas. Vérifié sans écran (avant/après dans les fichiers du projet `tiktok/jack-avant-apres.jpg`).
+- Scènes à enregistrer cette semaine : `tiktok/semaine-2026-12-14/SCENES.md` (fichiers du projet).
 
 ## 11/12, fin d'après-midi : retours de l'utilisateur sur Wrocław (PR 9-12, en ligne)
 
