@@ -24,8 +24,10 @@ const NAV_UI = (navigator.language || '').toLowerCase().slice(0, 2);
    qu'en français (et polonais) ; un navigateur anglais tombait sur la « pratique libre » qui commence par Rosa */
 const UI_AUTO = l => l !== 'en' && (PV.UI_LANGS || ['fr', 'pl']).includes(l);
 const UI_PICKED = !!store.get('pv_ui_pick');
-let ui = store.get('pv_ui'); if (!ui || (ui === 'en' && !UI_PICKED)) ui = UI_AUTO(NAV_UI) ? NAV_UI : 'fr';
-if (!PV.UI[ui]) ui = 'fr';
+/* (11/12) décision de l'utilisateur : « globalement l'appli est en anglais, le français est en option » : un nouveau visiteur arrive en anglais,
+   quelle que soit la langue de son navigateur ; un choix déjà enregistré (ou fait dans la liste de l'accueil) est gardé */
+let ui = store.get('pv_ui') || 'en';
+if (!PV.UI[ui]) ui = 'en';
 let T = 'en', U = PV.UI[ui], S, D, user = null, P = null, L = null, started = false, tab = 'town', place = 'town', town = null, bakeryBuilt = false;
 const TOWN = new Set(PV.TOWN_IDS || []);
 const tasks = { talk: false, order: false, pay: false };
@@ -314,7 +316,7 @@ const PVMUS = window.PVMUS = (() => {
   /* (29/11) ambiance de la place (ElevenLabs, en boucle) : dehors seulement, avec le réglage « Sons » ; plus bas pendant les discussions */
   /* (30/11) trois couches en boucle (ElevenLabs) : le fond de la place (oiseaux, pas), le murmure du marché, et la fontaine,
      plus forte quand on s'en approche. Lues en tampons WebAudio (boucle sans trou : on saute le silence du début du mp3). */
-  const LAY = { ambiance: { vol: .9 }, marche: { vol: .5 }, fontaine: { vol: 1.6, near: true } }; /* fichiers très doux (−35 à −45 dB) : environ 10 dB sous la musique */ let layOk = [];
+  const LAY = { ambiance: { vol: .9 }, marche: { vol: .35 } /* (11/12) « clochettes qui reviennent souvent » : les cloches de ce fichier (3,5 s et 9,5 s de la boucle de 30 s) sont presque effacées, et le marché un peu moins fort */, fontaine: { vol: 1.6, near: true } }; /* fichiers très doux (−35 à −45 dB) : environ 10 dB sous la musique */ let layOk = [];
   fetch('assets/sons/sons.json').then(r => r.ok ? r.json() : []).then(l => { layOk = Object.keys(LAY).filter(k => Array.isArray(l) && l.includes(k)); apply(); }).catch(() => {});
   function layNode(k) {
     const L = LAY[k]; if (L.g) return L; if (L.loading || !actx) return null; L.loading = true;
@@ -575,7 +577,7 @@ function same(a, b, loose) {
   return false;
 }
 /* petits mots qui comptent peu : on peut les avaler sans rater sa réponse */
-const LIGHT = { en: new Set('a an the is am are to of and i you it please oh so well um uh can could have want would may do does did get got'.split(' ')), pl: new Set('i w z na to jest sie a no prosze'.split(' ')) };
+const LIGHT = { en: new Set('a an the is am are to of and i you it please oh so well um uh can could have want would may do does did get got'.split(' ')), pl: new Set('i w z na to jest sie a no prosze poprosze chce chcialbym chcialabym mnie'.split(' ')) /* (11/12) politesses : pas des mots en trop */ };
 /* les prénoms des habitants (« hello Rosa ») ne sont jamais des mots « en trop » */
 if (typeof PV !== 'undefined' && PV.NPCS) Object.values(PV.NPCS).forEach(n => { const w = (n.name || '').toLowerCase(); if (w) { LIGHT.en.add(w); LIGHT.pl.add(w); } });
 ['tom', 'rosa', 'leo', 'maya', 'sam'].forEach(w => LIGHT.en.add(w));
@@ -630,7 +632,9 @@ function bestOpt(alts, opts) {
   }
   /* sûr : nettement devant, ou ses mots à elle entendus et aucun mot propre aux autres */
   /* (28/11 : un peu plus indulgent, les petites fautes ne doivent pas frustrer) */
-  const sure = !!b.o && (b.mc > b.ex || (b.nc === 0 && b.base >= .6)) && ((b.s >= .45 && b.s - sec.s >= .1) || (b.d > 0 && sec.d === 0 && b.base >= .3 && b.s - sec.s >= .08));
+  /* (11/12) polonais (débutants, réponses d'un ou deux mots) : « Jeden rogalik proszę » pour « Rogalik. » était refusé (« jeden » = mot en trop) ;
+     on accepte quand tous les mots propres à la réponse sont entendus, aucun de ceux des autres, avec une nette avance */
+  const sure = !!b.o && (b.mc > b.ex || (b.nc === 0 && b.base >= .6) || (T === 'pl' && b.d === 1 && sec.d === 0 && b.s - sec.s >= .3)) && ((b.s >= .45 && b.s - sec.s >= .1) || (b.d > 0 && sec.d === 0 && b.base >= .3 && b.s - sec.s >= .08));
   return out(b, sure);
 }
 /* prononciation d'un mot ou d'une phrase seule */
@@ -652,7 +656,7 @@ function pronScore0(alts, target) {
   return { best, heard };
 }
 function micError(err, out) {
-  out.textContent = err === 'unsupported' ? U.noMic : (err === 'service-not-allowed' && IOS) ? U.micSiri : (err === 'not-allowed' || err === 'service-not-allowed') ? fill(U.micDenied, { b: S.baker })
+  out.textContent = err === 'unsupported' ? U.noMic : (err === 'service-not-allowed' && IOS) ? U.micSiri : (err === 'not-allowed' || err === 'service-not-allowed') ? fill(U.micDenied, { b: (!$('dlg').classList.contains('hidden') && $('dWho').textContent) || S.baker })
     : err === 'audio-capture' ? U.micBusy : err === 'network' ? U.micNet : err === 'quota' ? (U.micQuota || U.notUnderstood) : U.notUnderstood;
 }
 
@@ -732,7 +736,7 @@ setInterval(() => {
 }, 15000);
 
 /* ---------- accueil sans compte ---------- */
-let onbT = 'en';
+let onbT = /[?&]pays=pl\b/.test(location.search) ? 'pl' : 'en'; /* (11/12) lien ?pays=pl : la carte « Polonais » déjà choisie (sinon on apprenait l'anglais dans le décor de Wrocław) */
 function renderOnb() {
   applyUI();
   if (ui === 'pl' && onbT === 'pl') onbT = 'en';
@@ -743,7 +747,7 @@ function renderOnb() {
 }
 /* (29/11) six langues d'interface : une liste déroulante (les boutons ne tenaient plus) */
 if ($('uiSel')) $('uiSel').onchange = () => { ui = $('uiSel').value; store.set('pv_ui', ui); store.set('pv_ui_pick', '1'); renderOnb(); };
-document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; if (!store.get('pv_ui_pick')) { ui = onbT === 'pl' ? 'en' : (UI_AUTO(NAV_UI) ? NAV_UI : 'fr'); if ($('uiSel')) $('uiSel').value = ui; } /* (04/12) apprendre le polonais : l'interface passe en anglais */ renderOnb(); });
+document.querySelectorAll('.learnCard').forEach(b => b.onclick = () => { onbT = b.dataset.t; if (!store.get('pv_ui_pick')) { ui = store.get('pv_ui') || 'en'; /* (11/12) anglais par défaut */ if ($('uiSel')) $('uiSel').value = ui; } /* (04/12) apprendre le polonais : l'interface passe en anglais */ renderOnb(); });
 $('onbGo').onclick = () => { P = normalizeP({ ui, t: onbT }); save(true); start(); };
 $('onbLogin').onclick = () => openAuth('login');
 
@@ -817,7 +821,8 @@ function start() {
   if (/[?&]mexico\b/.test(location.search)) { if (P.t !== 'es') P._t0 = P.t; P.t = 'es'; } else if (P.t === 'es') { P.t = P._t0 || 'en'; }
   /* (08/12) essai « Il registro » (italien, niveau intermédiaire) : seulement avec ?italia */
   if (/[?&]italia\b/.test(location.search)) { if (P.t !== 'it') P._t0 = P.t; P.t = 'it'; } else if (P.t === 'it') { P.t = P._t0 || 'en'; }
-  if (P.ui === 'en' && !UI_PICKED && P.t !== 'pl') P.ui = ui; /* (04/12) profil créé en anglais sans l'avoir choisi : on repasse à la langue détectée */
+  /* (11/12) le lien ?pays=pl ouvre la version polonaise même avec une partie d'anglais déjà commencée (sinon : l'histoire d'Édimbourg dans le décor de Wrocław) ; la progression en anglais est gardée */
+  if (/[?&]pays=pl\b/.test(location.search) && P.t !== 'pl' && P.ui !== 'pl') P.t = 'pl';
   if (P.t === 'pl' && !UI_PICKED && P.ui !== 'en') P.ui = 'en'; /* (04/12) ceux qui apprennent le polonais parlent anglais : interface en anglais, sauf choix explicite */
   ui = P.ui; T = (P.ui === 'pl' && P.t === 'pl') ? 'en' : P.t; P.t = T; store.set('pv_ui', ui); /* (03/12) version polonaise de nouveau là (on ne peut pas apprendre sa propre langue) */
   S = PV.SCENE[T]; D = PV.DLG[T]; L = P.L[T]; pickVoice(); loadVox();
@@ -831,7 +836,7 @@ function start() {
   if (!started && window.THREE && window.buildTown) {
     /* (29/11) les lieux des missions montrent toujours leur nom (avant : « ? » tant que le mot n'était pas appris) */
     const H = { palette: palette(), country: country(), label: id => (L.found.includes(id) || PLACE_TAGS.has(id)) && W[id] ? W[id][T] : '?',
-      pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id) && !(obj && obj.userData && obj.userData.collect)) { /* (07/12) les figurines à collectionner (krasnale, licornes) restaient muettes au toucher */ /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
+      pick: (id, obj) => { if (tab !== 'town' || place !== 'town') return; if (id === 'npc:passerby') greetPasserby(obj); else if (id.startsWith('npc:')) openNpc(id.slice(4)); else if (window.PVStory && PVStory.obj(id, obj)) { /* l'histoire répond */ } else if (!OBJ_ON && !OBJ_KEEP.has(id) && !(obj && obj.userData && obj.userData.collect) && !questTarget(id)) { /* (11/12) l'objet cherché pour la demande du jour (kiosque de Leo…) restait muet : demande impossible à finir */ /* (07/12) les figurines à collectionner (krasnale, licornes) restaient muettes au toucher */ /* objets non touchables pour l'instant (28/11) */ } else { showWord(id); const cid = obj && obj.userData && obj.userData.collect; if (cid) setTimeout(() => collect(id, cid), 900); setTimeout(() => questProgress('find', id), cid ? 2200 : 1100); } },
       active: () => place === 'town' && tab === 'town' && !document.hidden, /* (03/12) onglets Histoires, Mots, Progrès : page opaque par-dessus, inutile de dessiner la ville derrière */
       /* (29/11) les chats : caresser (toujours), nourrir (une fois par jour et par chat) ; chaque geste fait dire une petite phrase */
       /* (29/11) trois pièces par terre chaque jour (mêmes places toute la journée) ; ramassées = une livre dans l'histoire, de l'XP sinon */
@@ -1374,7 +1379,7 @@ function choose(o, spoken) {
 function skipDlg() {
   if (dlgMode !== 'story' || skipping) return;
   shush(); if (sess) sess.cancel(); skipping = true;
-  try { for (let i = 0; i < 40 && dlgMode === 'story' && curOpts.length; i++) { const o = curOpts.find(x => !x.tip && !x.again && !x.dk) || curOpts[0]; const end = o.to === 'END'; choose(o, false); if (end) break; } }
+  try { for (let i = 0; i < 40 && dlgMode === 'story' && curOpts.length; i++) { const ok = x => !x.tip && !x.again && !x.dk; const o = curOpts.find(x => ok(x) && !/^no\d*$/.test(x.to)) || curOpts.find(ok) || curOpts[0]; /* (11/12) en polonais les mauvaises réponses mènent à « no… » sans astuce : Skip tournait en boucle (Maya, jour 3) */ const end = o.to === 'END'; choose(o, false); if (end) break; } }
   finally { skipping = false; }
 }
 if ($('dSkip')) $('dSkip').onclick = skipDlg;
@@ -1393,10 +1398,12 @@ $('micYes').onclick = () => { setNoMic(false); micReady(dMicGo); };
 function dMicGo() {
   const mic = $('dMic'), out = $('dHeard');
   markMaybe([]); $('dTip').classList.add('hidden');
+  /* (11/12) « Dziękuję! » écrit et le geste 🙏 (dit « Dziękuję. ») menaient au même endroit mais restaient ex æquo : « pas sûr » à chaque fois */
+  const mOpts = curOpts.filter((o, i) => !curOpts.slice(0, i).some(p => p.to === o.to && norm(p.say || p.t).join(' ') === norm(o.say || o.t).join(' ')));
   /* « une seconde… » tant que le navigateur n'écoute pas encore, puis « à toi » : sinon les premiers mots se perdent */
   mic.classList.add('wait'); out.textContent = U.micWait;
   listen(t => { out.textContent = '« ' + t + ' »'; }, alts => {
-    const r = bestOpt(alts, curOpts);
+    const r = bestOpt(alts, mOpts);
     mlog('compris : ' + (r.sure ? '« ' + r.best.t + ' »' : 'pas sûr') + ' (' + r.ranked.slice(0, 3).map(x => x.s.toFixed(2)).join(' / ') + ')');
     out.textContent = '« ' + r.heard + ' »'; out.appendChild(el('small', null, U.heard));
     if (r.sure) { choose(r.best, true); return; }
@@ -1404,8 +1411,8 @@ function dMicGo() {
     const cand = r.ranked.filter(x => x.s >= .3 && x.s >= r.bs - .15).slice(0, 2);
     if (cand.length) { markMaybe(cand.map(x => x.o)); $('dTip').textContent = fill(U.maybe, { h: r.heard }); $('dTip').classList.remove('hidden'); }
     else { micFails++; $('dTip').textContent = micFails >= 2 ? (U.touchIt || 'Pas grave : touche ta réponse, ou réessaie.') : U.notUnderstood; $('dTip').classList.remove('hidden'); const hu = DD().nodes.huh; if (hu) say(fill(hu[0], CV()), { pitch: voiceP(), who: whoNow() }); } /* (04/12) les dialogues du jour 1 polonais n'ont pas de « huh » : un micro qui ne comprenait pas plantait */
-  }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, curOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
-  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: curOpts.map(o => o.say || o.t), good: alts => bestOpt(alts, curOpts).sure });
+  }, err => micError(err, out), () => mic.classList.remove('on', 'wait'), alts => { const r = bestOpt(alts, mOpts); return r.sure && r.bs >= .85 && r.gap >= .25; },
+  { ready: () => { mic.classList.remove('wait'); mic.classList.add('on'); out.textContent = U.listening; }, phrases: mOpts.map(o => o.say || o.t), good: alts => bestOpt(alts, mOpts).sure });
 }
 
 function openNpc(id) {
@@ -1542,7 +1549,7 @@ function questToday() {
   }
   return PV.QUESTS.find(q => q.id === L.quest.id);
 }
-function questDlg(q) { const ok = PV.QUEST_OK[T]; return { nodes: { start: [q[T][0], q[T][1], 'a'], end: ok.reply, huh: PV.FOLLOW[T].nodes.huh }, opts: { a: [{ t: ok.t, tr: ok.tr, to: 'END' }] } }; }
+function questDlg(q) { const ok = PV.QUEST_OK[T], f = q.type === 'find' && PV.QUEST_FIND && PV.QUEST_FIND[T]; return { nodes: { start: [q[T][0], q[T][1], 'a'], end: ok.reply, huh: PV.FOLLOW[T].nodes.huh }, opts: { a: [{ t: (f || ok).t, tr: (f || ok).tr, to: 'END' }] } }; }
 function questHint() {
   const q = questToday(); if (!q) return '';
   const w = id => W[id] ? W[id][T] + ' (' + W[id][ui] + ')' : (PV.NPCS[id] ? PV.NPCS[id].name : id);
@@ -1555,6 +1562,7 @@ function refreshMarkers() { if (!town || !town.marker) return; if (town.prop) to
   if (town.shopMarks) { const s = L.story, ids = []; if (s && !s.off && (s.step === 'work' || s.step === 'c2tom' || s.step === 'c2morning')) ids.push('bakeryShop'); if (q && q.type === 'find' && L.quest.told && !L.quest.done) ids.push(q.target); if (window.PVStory && PVStory.shopMarks) PVStory.shopMarks().forEach(i => ids.push(i)); town.shopMarks(ids); }
   /* (01/12) grande affiche orange au-dessus de la cabine pendant l'appel à maman (le brief : on ne la voyait pas) */
   if (town.sign) { const sg = window.PVStory && PVStory.sign ? PVStory.sign() : null; town.sign(sg ? sg[0] : null, sg ? sg[1] : ''); } }
+function questTarget(id) { const q = questToday(); return !!(q && q.type === 'find' && q.target === id && L.quest.told && !L.quest.done); }
 function questProgress(type, id) {
   const q = questToday(); if (!q || !L.quest.told || L.quest.done || q.type !== type) return;
   let ok = false;
@@ -1913,7 +1921,7 @@ window.PVA = {
   },
   /* une seule réplique, sans ouvrir de discussion (habitant déjà vu dans l'histoire) */
   line(who, en, tr, pitch) { if (town && town.wave) town.wave(who); say(en, { who, pitch: pitch || 1 }); toast('« ' + en + ' »' + (tr ? ' — ' + tr : '')); },
-  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if ($('dSkip')) $('dSkip').textContent = ({ fr: 'Passer ⏭', en: 'Skip ⏭', pl: 'Pomiń ⏭', es: 'Saltar ⏭', it: 'Salta ⏭', de: 'Überspringen ⏭' })[ui] || 'Skip ⏭'; if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
+  openStory(who, label, dlg, pitch) { trDefault(); curNpc = who; curDlg = dlg; dlgMode = 'story'; storyPitch = pitch || 1; $('dWho').textContent = label; $('dMe').textContent = ''; $('dTip').classList.add('hidden'); document.body.classList.add('storyDlg'); if ($('dSkip')) $('dSkip').textContent = ({ fr: 'Passer ⏭', en: 'Skip ⏭', pl: 'Pomiń ⏭', es: 'Saltar ⏭', pt: 'Pular ⏭', it: 'Salta ⏭', de: 'Überspringen ⏭' })[ui] || 'Skip ⏭'; if (place === 'town' && town && town.talkTo && PV.NPCS[who]) town.talkTo(who); show('dlg'); go('start'); },
   closeDlg() { const who = curNpc; show(null); finishNpc(who); },
   freeStart() { if (!L.found.some(id => TOWN.has(id))) showIntro('town'); },
   reward(n) { addXP(n); },

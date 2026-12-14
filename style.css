@@ -800,10 +800,20 @@ body.storyDlg #dlg .skipBtn{display:inline-block}
  #carnet b,#carnet i,#carnetMail{font-size:22px}
  #carnet.open{font-size:23px;padding:16px 24px}
  #carnetSide{font-size:19px}
- #stCap{width:min(800px,calc(100% - 24px));font-size:25px;padding:24px 30px 16px;top:90px}
+ #stCap{width:min(800px,calc(100% - 24px));font-size:25px;padding:24px 30px 16px;top:140px} /* (11/12) sous l'objectif agrandi, plus par-dessus */
  #stCap button{font-size:20px;padding:12px 24px}
  #dlg .skipBtn{font-size:18px;padding:11px 20px}
 }
 @media(max-width:640px){#carnet{font-size:14px;padding:7px 12px}#carnet b,#carnet i,#carnetMail{font-size:14px}#carnet.open{font-size:15px}#carnetSide{font-size:13px}#stCap{font-size:17px;padding:16px 18px 12px}#stCap button{font-size:15px}}
 /* (11/12) « la palette dans l'appareil photo fait n'importe quoi » : elle rechargeait tout le jeu (en perdant les réglages de l'adresse) pour une palette que la ville n'utilise plus : retirée */
 #photoBar .phPal{display:none!important}
+/* (11/12) « mets ça en plus grand » (carte postale de Babcia, PC 2560×1050) : sur grand écran, toutes les cartes d'histoire
+   (carte postale, « Tes nouveaux mots », révision du matin, fins de jour) sont agrandies d'un bloc ; la hauteur reste dans l'écran */
+@media(min-width:1300px) and (min-height:700px){
+ #stCard .stBox{zoom:1.4}
+ #stCard .stBox.plWords{max-height:calc(86vh / 1.4)}
+}
+@media(min-width:2000px) and (min-height:950px){
+ #stCard .stBox{zoom:1.6}
+ #stCard .stBox.plWords{max-height:calc(86vh / 1.6)}
+}

@@ -31,7 +31,7 @@
   }
   let capCb = null;
   function caption(text, cb) {
-    ui(); $('stCapTxt').textContent = text; $('stCapGo').textContent = (A().ui && A().ui() === 'en') ? 'Continue ›' : tx('Continuer ›'); /* (04/12) bouton traduit */ $('stCap').classList.remove('hidden'); capCb = cb || null;
+    ui(); $('stCapTxt').textContent = text; $('stCapGo').textContent = (A().ui && A().ui() === 'fr') ? tx('Continuer ›') : ({ pl: 'Dalej ›', es: 'Continuar ›', pt: 'Continuar ›', it: 'Continua ›', de: 'Weiter ›' })[A().ui && A().ui()] || 'Continue ›'; /* (04/12) bouton traduit */ $('stCap').classList.remove('hidden'); capCb = cb || null;
     $('stCap').onclick = () => { $('stCap').classList.add('hidden'); const f = capCb; capCb = null; if (f) f(); };
   }
   function carnet() {

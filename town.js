@@ -76,7 +76,26 @@ const MS_FX = !mobile && !!window.WebGL2RenderingContext && !!THREE.EffectCompos
 const POPUP = /[?&]rendu=popup\b/.test(location.search) && !!window.PVPopup && !!window.Cozy; let popup = null;
 /* (10/12) piste « Lumière d'hiver » (?rendu=hiver) : décor modélisé et éclairé dans Blender, lumière cuite (hiver.js) */
 const HIVER = /[?&]rendu=hiver\b/.test(location.search) && !!window.PVHiver; let hiver = null;
-const R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP });
+/* (11/12) écran noir sous Firefox : quand la 3D est indisponible (WebGL coupé) ou que l'image reste noire, un message dit quoi faire au lieu d'un écran noir muet */
+function glHelp(why) {
+  if (document.getElementById('glHelp')) return;
+  let gpu = '?'; try { const g = R.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); gpu = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); } catch (e) { /* */ }
+  const fr = (document.documentElement.lang || 'fr') === 'fr', ff = /Firefox\//.test(navigator.userAgent);
+  const d = document.createElement('div'); d.id = 'glHelp';
+  d.style.cssText = 'position:fixed;z-index:90;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));background:#fff8e6;color:#4a3a2a;padding:20px 22px;border-radius:20px;font:16px/1.45 system-ui,sans-serif;box-shadow:0 10px 40px #0006;user-select:text';
+  d.innerHTML = (fr ? '<b>La ville 3D ne s’affiche pas</b> sur ce navigateur.<br>' + (ff ? 'Dans Firefox : Paramètres → Général → Performances, cochez « Utiliser l’accélération graphique si disponible », vérifiez que <code>webgl.disabled</code> vaut false dans <code>about:config</code>, désactivez la protection anti-empreinte pour ce site (bouclier dans la barre d’adresse), puis relancez Firefox.' : 'Activez l’accélération matérielle du navigateur, puis relancez-le.') + ' Sinon, essayez Chrome ou Edge.'
+    : '<b>The 3D town can’t be drawn</b> in this browser.<br>' + (ff ? 'In Firefox: Settings → General → Performance, tick “Use hardware acceleration when available”, make sure <code>webgl.disabled</code> is false in <code>about:config</code>, turn off fingerprinting protection for this site (shield in the address bar), then restart Firefox.' : 'Turn on hardware acceleration in your browser, then restart it.') + ' Otherwise, try Chrome or Edge.')
+    + '<br><small style="opacity:.6">' + why + ' · ' + String(gpu).replace(/[<>&]/g, '') + '</small><br><button style="margin-top:12px;padding:8px 18px;border-radius:12px;border:0;background:#22b5a0;color:#fff;font-weight:700;cursor:pointer">' + (fr ? 'Recharger' : 'Reload') + '</button>';
+  d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d); console.error('Chatterville 3D : ' + why + ' · ' + gpu);
+}
+let R; try { R = new THREE.WebGLRenderer({ canvas, antialias: !mobile && !MS_FX, powerPreference: 'high-performance', stencil: POPUP }); } catch (e) { glHelp('WebGL indisponible'); throw e; }
+/* (11/12) écran noir sous Firefox (PC de l'utilisateur) : si la carte graphique perd le contexte 3D, la ville restait noire pour toujours.
+   On demande au navigateur de le rendre, puis on recharge la page (la partie est enregistrée) ; deux fois au plus par séance, pour ne pas boucler. */
+canvas.addEventListener('webglcontextlost', e => {
+  e.preventDefault(); console.error('contexte WebGL perdu');
+  const again = () => { let n = 0; try { n = +sessionStorage.getItem('pv_glr') || 0; sessionStorage.setItem('pv_glr', n + 1); } catch (x) { /* */ } if (n < 2) location.reload(); };
+  canvas.addEventListener('webglcontextrestored', again, { once: true }); setTimeout(again, 4000);
+}, false);
 /* (05/12) version légère (?lite) : moins de pixels sur téléphone, ombres en un seul échantillon, pas de filtres finaux */
 const LITE = !!(window.PVClay && PVClay.LITE);
 R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.15 : 1.25)); R.setSize(innerWidth, innerHeight);
@@ -1215,10 +1234,10 @@ function person(id, lk, mode, x, z, rot, extra) {
 }
 const SK = ['#eec2a2', '#e0a982', '#c38866', '#86573a'];
 B.forEach((sp, i) => { if (sp.id !== 'florist') return; const a = a0 + span * i / (B.length - 1) + .1; person('rosa', { skin: SK[0], hair: '#c2452e', style: 'bun', fringe: true, lashes: true, eyes: '#3f7a4a', outfit: 'dress', shirt: PAL.walls[4], collar: '#fff8ee', apron: PAL.leaf, pants: '#f6d3b5', shoes: '#7a3a2a', hold: 'flower' }, 'idle', Math.sin(a) * 8.6, Math.cos(a) * 8.6, a + Math.PI); });
-{ const a = G + 1.2, bx = Math.sin(a) * 4.15, bz = Math.cos(a) * 4.15; person('leo', { skin: SK[1], hair: '#ece8e0', style: COUNTRY === 'fr' ? 'beret' : 'flatcap', hat: COUNTRY === 'gb' ? '#6a5e48' : COUNTRY === 'pl' ? '#4a4a55' : '#3a4a6a', mustache: true, eyes: '#3a5a8a', outfit: 'cardigan', shirt: '#9a6a44', buttons: '#e8c35a', scarf: PAL.walls[0], pants: '#4a4a5a', shoes: '#3a2a22' }, 'sit', bx, bz, a); }
+{ const a = G + 1.2, bx = Math.sin(a) * 4.85, bz = Math.cos(a) * 4.85; /* (11/12) 4,15 → 4,85 : les bancs ont reculé à 4,8 le 30/11, Leo était resté debout derrière le dossier */ person('leo', { skin: SK[1], hair: '#ece8e0', style: COUNTRY === 'fr' ? 'beret' : 'flatcap', hat: COUNTRY === 'gb' ? '#6a5e48' : COUNTRY === 'pl' ? '#4a4a55' : '#3a4a6a', mustache: true, eyes: '#3a5a8a', outfit: 'cardigan', shirt: '#9a6a44', buttons: '#e8c35a', scarf: PAL.walls[0], pants: '#4a4a5a', shoes: '#3a2a22' }, 'sit', bx, bz, a); }
 /* (29/11) les lunettes rouges de Leo, sous son banc : visibles seulement au chapitre 2 quand on les cherche */
 const glasses = new THREE.Group();
-{ const a = G + 1.2, r = 3.9, t = .62; glasses.position.set(Math.sin(a) * r + Math.cos(a) * t, .04, Math.cos(a) * r - Math.sin(a) * t); glasses.rotation.y = a + .5;
+{ const a = G + 1.2, r = 4.6, t = .62; /* (11/12) suit le banc (4,8) */ glasses.position.set(Math.sin(a) * r + Math.cos(a) * t, .04, Math.cos(a) * r - Math.sin(a) * t); glasses.rotation.y = a + .5;
   const gm = C('#e0332a'); [-.13, .13].forEach(x => { mk(new THREE.TorusGeometry(.1, .026, 8, 20), gm, x, 0, 0, glasses).rotation.x = -Math.PI / 2; });
   mk(rbox(.09, .03, .03, .01, 1), gm, 0, 0, -.06, glasses); [-1, 1].forEach(sd => mk(rbox(.03, .03, .26, .01, 1), gm, sd * .23, 0, -.15, glasses));
   glasses.visible = false; scene.add(glasses); }
@@ -1747,7 +1766,9 @@ if (THREE.GLTFLoader && !/[?&]glb=0/.test(location.search)) {
       const pivot = new THREE.Group(); pivot.add(m); o.grp.add(pivot);
       o.c.g.traverse(c => { if (c.isMesh && c !== o.c.P.shadow) { c.visible = false; delete c.userData.preHide; } });
       if (suitcase.parent === o.c.g) suitcase.traverse(c => { if (c.isMesh) c.visible = true; }); /* (04/12) la valise restait cachée avec le corps en code */
-      o.glb = { pivot, rig, acc: 0, px: o.grp.position.x, pz: o.grp.position.z, walk: 0, ph: 0 };
+      /* (11/12) « ils sont DANS la chaise » : assis, la figurine descendait toujours de 20 cm ; on la pose maintenant pour que l'entrejambe arrive juste sur l'assise (~0,5 m) */
+      const sitY = rig && rig.legs && rig.info && rig.info.crY ? Math.max(-.4, Math.min(0, .58 - rig.info.crY * cfg.h)) : -.2;
+      o.glb = { pivot, rig, acc: 0, px: o.grp.position.x, pz: o.grp.position.z, walk: 0, ph: 0, sitY };
       if (R.shadowMap.autoUpdate === false) R.shadowMap.needsUpdate = true;
     }, undefined, () => { showCode(o.c); /* fichier absent ou illisible : on garde la version en code */ });
   });
@@ -1764,7 +1785,7 @@ function animGlb(o, dt, talk) {
   const breath = Math.sin(t * 2.1) * .014, talkB = talk ? Math.abs(Math.sin(t * 8.5)) * .03 : 0, sw = Math.sin(G.ph);
   /* avec de vraies jambes, la figurine ne se dandine presque plus : ce sont les jambes qui marchent */
   const sitting = o.mode === 'sit'; /* (07/12) assis : la figurine descend sur le banc et les jambes partent en avant */
-  p.position.y = sitting ? -.2 : w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
+  p.position.y = sitting ? (G.sitY != null ? G.sitY : -.2) : w * Math.abs(sw) * (legs ? .025 : .05) + hap * Math.abs(Math.sin(t * 9)) * .07 + talkB * .6;
   p.rotation.z = Math.sin(t * 1.1) * .02 + w * sw * (legs ? .035 : .09);
   p.rotation.x = (talk ? Math.sin(t * 6.3) * .035 : 0) + w * .05;
   p.rotation.y = talk ? Math.sin(t * 2.3) * .06 : 0;
@@ -1824,7 +1845,7 @@ const dog = makeDog();
 { const o = people.find(p => p.dog); if (!o) dog.d.visible = false; /* (08/12) plus de promeneur : son chien disparaît avec lui */ else dog.d.position.set(Math.sin(o.a) * (o.r - .25), 0, Math.cos(o.a) * (o.r - .25)); }
 const leash = mk(new THREE.CylinderGeometry(.008, .008, 1, 4, 1).translate(0, .5, 0), C('#d8323c', { bumpScale: 0 }), 0, 0, 0); leash.userData.keep = true; leash.userData.noCast = true;
 {
-  const a = G - 1.2, cat = item('cat'); cat.position.set(Math.sin(a) * 4.1, .58, Math.cos(a) * 4.1); cat.rotation.y = a + Math.PI + .25;
+  const a = G - 1.2, cat = item('cat'); cat.position.set(Math.sin(a) * 4.85, .58, Math.cos(a) * 4.85); /* (11/12) sur le banc (reculé à 4,8 le 30/11) */ cat.rotation.y = a + Math.PI + .25;
   const fur = C('#df7a2c'), stripe = C('#a8501f'), cream = C('#fbe6c8');
   /* roulé en boule, tête posée sur les pattes vers l'avant du banc, yeux fermés ; il respire */
   const breath = new THREE.Group(); cat.add(breath);
@@ -2909,7 +2930,7 @@ function updatePeople(dt, t) {
 }
 const TALKWALK = /[?&]talkwalk\b/.test(location.search);
 function talkTo(id) {
-  const o = people.find(p => p.id === id); if (!o) return; talking = o; o.pause = 999; if (meGlb && meGlb.rg) meGlb.gesture('wave', 1.5);
+  const o = people.find(p => p.id === id); if (!o) return; talking = o; o.pause = 999; if (meGlb && meGlb.rg && !(meGlb.gest && meGlb.gest.k === 'sit' && meGlb.gest.t > 0)) meGlb.gesture('wave', 1.5); /* (11/12) assis au bar mleczny : le « coucou » du dialogue te relevait */
   /* façon Animal Crossing : en discussion, personne ne bouge. Ton personnage reste où il est et se tourne vers l'habitant,
      la caméra cadre une fois l'habitant (angle choisi au début) puis reste immobile. (?talkwalk : ancien comportement, on allait se placer) */
   target = null; vel.set(0, 0, 0);
@@ -2966,6 +2987,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let glCheck = 0;
 function checkGL() {
   glCheck = -1;
+  /* (11/12) image toute noire (vue sous Firefox) : on lit quelques points de l'image juste dessinée */
+  try { const g = R.getContext(), px = new Uint8Array(4), W = g.drawingBufferWidth, H = g.drawingBufferHeight; let lit = 0;
+    [[.5, .5], [.25, .3], [.75, .3], [.3, .75], [.7, .75]].forEach(([x, y]) => { g.readPixels(Math.floor(W * x), Math.floor(H * y), 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); if (px[0] + px[1] + px[2] > 12) lit++; });
+    if (!lit && !g.isContextLost()) { if (checkGL.black) glHelp('image noire'); else { checkGL.black = 1; setTimeout(() => { glCheck = 0; }, 6000); } } } catch (e) { /* */ }
   const bad = (R.info.programs || []).filter(p => p.diagnostics && p.diagnostics.runnable === false);
   if (!bad.length) return;
   const msg = bad.map(p => (p.name || '?') + ' | ' + (p.diagnostics.programLog || '') + ' | ' + (p.diagnostics.vertexShader.log || '') + ' | ' + (p.diagnostics.fragmentShader.log || '')).join('\n').slice(0, 3000);
@@ -3447,7 +3472,14 @@ return {
   setPerf, perfInfo, net: netApi, planImg, setPhoto, snapshot, placeAtBakery, placeAtStation, talkTo, endTalk, greet, wave: id => { const o = people.find(p => p.id === id); if (o) { o.wave = 1.6; o.happy = 1.2; } }, wearRose: () => { if (me) PVClay.addRose(me); }, prop: (id, on) => { R.shadowMap.needsUpdate = true; /* (06/12) un objet montré ou caché : ombres à refaire (sur téléphone elles ne se refont plus seules) */ if (id === 'glasses') glasses.visible = !!on; }, rewear, coins: placeCoins, stagePhoto, adoptCat, plan, walkToBld,
   /* histoire : montrer ou cacher un personnage, le faire marcher, la valise, bloquer les commandes pendant une scène */
   actor: (id, o) => { const p = people.find(q => q.id === id); if (!p) return; o = o || {}; if (o.free) { p.appr = null; p.go = null; } /* (04/12) libérer un habitant gardé près de toi (approche « stay ») */ if (o.show != null) p.grp.visible = !!o.show; if (o.home && p.home) { p.go = null; p.appr = null; p.grp.position.set(p.home[0], 0, p.home[1]); p.grp.rotation.y = p.base = p.home[2]; } if (o.at) { p.grp.position.set(o.at[0], 0, o.at[1]); } },
-  goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null; p.go = { pts, i: 0, spd: spd || 1.5, cb }; },
+  /* (11/12) « Maya passe dans les maisons » : la ligne droite entre deux points proches des façades coupait la courbe des façades.
+     On découpe le trajet tous les ~1,2 m et on garde chaque point intermédiaire à 0,9 m au moins devant les façades. */
+  goTo: (id, pts, spd, cb) => { const p = people.find(q => q.id === id); if (!p) return; p.appr = null;
+    const out = []; let cx = p.grp.position.x, cz = p.grp.position.z;
+    if (!RONDE) pts.forEach(([tx, tz]) => { const n = Math.floor(Math.hypot(tx - cx, tz - cz) / 1.2);
+      for (let k = 1; k < n; k++) { const x = cx + (tx - cx) * k / n, z = cz + (tz - cz) * k / n, [u, v] = W2S(x, z), vm = frontV(u) - .9; if (v > vm) { const [nx, nz] = S2W(u, vm); out.push([nx, nz]); } else out.push([x, z]); }
+      out.push([tx, tz]); cx = tx; cz = tz; }); else out.push(...pts);
+    p.go = { pts: out, i: 0, spd: spd || 1.5, cb }; },
   /* (07/12) table du bar mleczny : s'asseoir (ids : 'me' ou un habitant, dans l'ordre des tabourets) puis se relever */
   crowd: off => { setCrowd(off ? 2 : Math.min(lagLvl, 2)); },
   milkSit: ids => { if (!milkTbl) return false; milkTbl.updateMatrixWorld(true); const c = milkTbl.getWorldPosition(new THREE.Vector3());
