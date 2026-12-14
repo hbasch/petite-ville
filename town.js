@@ -1718,6 +1718,8 @@ function recolorMap(mt, v) {
     const id = cx.getImageData(0, 0, cv.width, cv.height), a = id.data;
     if (v.skinTo) { let sum = 0, n = 0; for (let i = 0; i < a.length; i += 16) { const r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn + 1e-6; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; const sa = mx > 0 ? d / mx : 0; if (h >= 10 && h <= 40 && sa > .2 && sa < .75 && mx > .12 && mx < .95) { sum += mx; n++; } }
       v = Object.assign({}, v, { skin: n ? Math.max(1, Math.min(4, v.skinTo / (sum / n))) : 1 }); }
+    /* (14/12) sans « skin » donné, la peau ne change pas (avant : val × undefined = visage tout noir, ex. Jack à la boulangerie) */
+    if (v.skin == null) v = Object.assign({}, v, { skin: 1 });
     for (let i = 0; i < a.length; i += 4) {
       const r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn + 1e-6;
       let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360;
