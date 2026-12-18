@@ -6,26 +6,28 @@
  "plans": [
   {
    "fichier": "marche-joueur.mp4",
-   "debut": 0.2,
-   "duree": 6.2,
-   "y": 170,
-   "carton": "How it works:\n1. Walk around\na tiny town.",
-   "voix": []
+   "debut": 0.5,
+   "duree": 6.0,
+   "y": 110,
+   "carton": "How it works:\n1. Explore a\ntiny town.",
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "place-joueur.mp4",
    "debut": 0.3,
    "duree": 6.2,
-   "y": 170,
-   "carton": "2. Talk to\nthe locals.\nIn English.",
-   "voix": []
+   "y": 110,
+   "carton": "2. Find places\nlike the bakery.",
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "s2hd.mp4",
    "debut": 1.55,
    "duree": 6.4,
    "y": 880,
-   "carton": "3. Get a job.\nUse real words\nfor real tasks.",
+   "carton": "3. Talk with locals.\nIn English.",
    "voix": [
     {
      "src": "audio/en/tom-h72.mp3",

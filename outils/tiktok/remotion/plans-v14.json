@@ -6,19 +6,21 @@
  "plans": [
   {
    "fichier": "marche-joueur.mp4",
-   "debut": 0.2,
-   "duree": 6.2,
-   "y": 170,
+   "debut": 0.5,
+   "duree": 6.0,
+   "y": 110,
    "carton": "What if you learned\nEnglish by living\nin a tiny town?",
-   "voix": []
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "place-joueur.mp4",
    "debut": 0.3,
    "duree": 6.2,
-   "y": 170,
-   "carton": "Meet the locals.\nEveryone speaks\nEnglish.",
-   "voix": []
+   "y": 110,
+   "carton": "Explore a cozy\nlittle town.",
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "s2hd.mp4",

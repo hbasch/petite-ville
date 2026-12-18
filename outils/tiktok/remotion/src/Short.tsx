@@ -9,7 +9,8 @@ const plan = z.object({
   debut: z.number(), // secondes coupées au début du fichier
   duree: z.number(), // secondes montrées (fondus compris)
   carton: z.string(), // texte TikTok (\n = retour à la ligne)
-  y: z.number(), // hauteur du haut du carton en pixels (jamais sur la tête des personnages)
+  y: z.number(),
+  h: z.number().optional(), // hauteur minimale de la boîte du carton (pour cacher l'encadré objectif) // hauteur du haut du carton en pixels (jamais sur la tête des personnages)
   voix: z.array(z.object({src: z.string(), t: z.number(), d: z.number()})), // t = secondes depuis le début du fichier, d = durée
 });
 export const schemaShort = z.object({
@@ -24,34 +25,36 @@ type Props = z.infer<typeof schemaShort>;
 export const dureeShort = (p: Props) =>
   Math.round(p.plans.reduce((s, x) => s + x.duree, 0) * p.fps - (p.plans.length - 1) * p.fondu * p.fps);
 
-// Carton façon TikTok : texte blanc très gras, contour noir épais, sans fond, apparition « pop ».
-const Carton: React.FC<{texte: string; y: number}> = ({texte, y}) => {
+// Carton façon TikTok : boîte noire arrondie, texte blanc très gras, apparition « pop ».
+// La boîte (largeur fixe, hauteur minimale « h ») recouvre aussi l'encadré « objectif » du jeu coupé par le recadrage vertical.
+const Carton: React.FC<{texte: string; y: number; h?: number}> = ({texte, y, h}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
-  const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 160}});
+  const pop = spring({frame: f, fps, config: {damping: 14, stiffness: 170}});
   const sortie = interpolate(f, [durationInFrames - 12, durationInFrames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: y}}>
       <div
         style={{
-          maxWidth: 900,
+          width: 1020,
+          minHeight: h ?? 0,
+          boxSizing: 'border-box',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '40px 44px',
+          borderRadius: 32,
+          background: 'rgba(12,12,14,.92)',
           textAlign: 'center',
           fontFamily: 'Inter, sans-serif',
           fontWeight: 900,
-          fontSize: 72,
-          letterSpacing: 1,
-          wordSpacing: 14,
-          lineHeight: 1.12,
+          fontSize: 74,
+          lineHeight: 1.14,
           color: 'white',
-          WebkitTextStroke: '12px black',
-          paintOrder: 'stroke fill',
-          textShadow: '0 6px 18px rgba(0,0,0,.55)',
           whiteSpace: 'pre-line',
-          transform: `scale(${0.6 + 0.4 * pop})`,
-          opacity: Math.min(pop, sortie),
         }}
       >
-        {texte}
+        <span style={{display: 'inline-block', transform: `scale(${0.7 + 0.3 * pop})`, opacity: Math.min(pop, sortie)}}>{texte}</span>
       </div>
     </AbsoluteFill>
   );
@@ -74,7 +77,7 @@ export const Short: React.FC<Props> = (p) => {
               {/* OffthreadVideo : chaque image extraite exactement par FFmpeg (le lecteur <Video> a produit une image corrompue) */}
               <OffthreadVideo src={staticFile(x.fichier)} trimBefore={Math.round(x.debut * fps)} muted />
               <Sequence from={i === 0 ? 10 : fondu} durationInFrames={d - (i === 0 ? 10 : fondu) - (i === p.plans.length - 1 ? 0 : fondu)}>
-                <Carton texte={x.carton} y={x.y} />
+                <Carton texte={x.carton} y={x.y} h={x.h} />
               </Sequence>
             </TransitionSeries.Sequence>
           );

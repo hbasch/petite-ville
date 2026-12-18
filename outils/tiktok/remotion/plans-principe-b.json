@@ -8,17 +8,19 @@
    "fichier": "place-joueur.mp4",
    "debut": 0.3,
    "duree": 6.2,
-   "y": 170,
+   "y": 110,
    "carton": "No flashcards.\nNo grammar drills.",
-   "voix": []
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "marche-joueur.mp4",
-   "debut": 0.2,
-   "duree": 6.2,
-   "y": 170,
+   "debut": 0.5,
+   "duree": 6.0,
+   "y": 110,
    "carton": "Just a tiny town\nwhere everyone\nspeaks English.",
-   "voix": []
+   "voix": [],
+   "h": 400
   },
   {
    "fichier": "s2hd.mp4",
