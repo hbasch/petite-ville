@@ -9,6 +9,7 @@ const plan = z.object({
   debut: z.number(), // secondes coupées au début du fichier
   duree: z.number(), // secondes montrées (fondus compris)
   carton: z.string(), // texte TikTok (\n = retour à la ligne)
+  y: z.number(), // hauteur du haut du carton en pixels (jamais sur la tête des personnages)
   voix: z.array(z.object({src: z.string(), t: z.number(), d: z.number()})), // t = secondes depuis le début du fichier, d = durée
 });
 export const schemaShort = z.object({
@@ -24,13 +25,13 @@ export const dureeShort = (p: Props) =>
   Math.round(p.plans.reduce((s, x) => s + x.duree, 0) * p.fps - (p.plans.length - 1) * p.fondu * p.fps);
 
 // Carton façon TikTok : texte blanc très gras, contour noir épais, sans fond, apparition « pop ».
-const Carton: React.FC<{texte: string}> = ({texte}) => {
+const Carton: React.FC<{texte: string; y: number}> = ({texte, y}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 160}});
   const sortie = interpolate(f, [durationInFrames - 12, durationInFrames], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: 560}}>
+    <AbsoluteFill style={{justifyContent: 'flex-start', alignItems: 'center', paddingTop: y}}>
       <div
         style={{
           maxWidth: 900,
@@ -72,7 +73,7 @@ export const Short: React.FC<Props> = (p) => {
             <TransitionSeries.Sequence key={'p' + i} name={'Plan ' + (i + 1)} durationInFrames={d}>
               <Video src={staticFile(x.fichier)} trimBefore={Math.round(x.debut * fps)} muted />
               <Sequence from={i === 0 ? 10 : fondu} durationInFrames={d - (i === 0 ? 10 : fondu) - (i === p.plans.length - 1 ? 0 : fondu)}>
-                <Carton texte={x.carton} />
+                <Carton texte={x.carton} y={x.y} />
               </Sequence>
             </TransitionSeries.Sequence>
           );
