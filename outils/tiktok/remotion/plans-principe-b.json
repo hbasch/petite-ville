@@ -1,0 +1,43 @@
+{
+ "fps": 60,
+ "fondu": 0.4,
+ "musique": "musique/village.mp3",
+ "volumeMusique": 0.18,
+ "plans": [
+  {
+   "fichier": "place-joueur.mp4",
+   "debut": 0.3,
+   "duree": 6.2,
+   "y": 170,
+   "carton": "No flashcards.\nNo grammar drills.",
+   "voix": []
+  },
+  {
+   "fichier": "marche-joueur.mp4",
+   "debut": 0.2,
+   "duree": 6.2,
+   "y": 170,
+   "carton": "Just a tiny town\nwhere everyone\nspeaks English.",
+   "voix": []
+  },
+  {
+   "fichier": "s2hd.mp4",
+   "debut": 1.55,
+   "duree": 6.4,
+   "y": 880,
+   "carton": "You learn it\nby living there.",
+   "voix": [
+    {
+     "src": "audio/en/tom-h72.mp3",
+     "t": 1.55,
+     "d": 2.96
+    },
+    {
+     "src": "audio/en/tom-h34.mp3",
+     "t": 4.9167,
+     "d": 1.34
+    }
+   ]
+  }
+ ]
+}
