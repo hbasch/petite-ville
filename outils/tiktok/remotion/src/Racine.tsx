@@ -11,6 +11,7 @@ export const Racine = () => (
     height={1920}
     fps={60}
     durationInFrames={dureeShort(plans)}
+    calculateMetadata={({props}) => ({durationInFrames: dureeShort(props)})}
     schema={schemaShort}
     defaultProps={plans}
   />

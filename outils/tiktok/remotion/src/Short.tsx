@@ -1,5 +1,5 @@
-import {AbsoluteFill, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Audio, Video} from '@remotion/media';
+import {AbsoluteFill, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Audio} from '@remotion/media';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {z} from 'zod';
@@ -71,7 +71,8 @@ export const Short: React.FC<Props> = (p) => {
           const d = Math.round(x.duree * fps);
           const seq = (
             <TransitionSeries.Sequence key={'p' + i} name={'Plan ' + (i + 1)} durationInFrames={d}>
-              <Video src={staticFile(x.fichier)} trimBefore={Math.round(x.debut * fps)} muted />
+              {/* OffthreadVideo : chaque image extraite exactement par FFmpeg (le lecteur <Video> a produit une image corrompue) */}
+              <OffthreadVideo src={staticFile(x.fichier)} trimBefore={Math.round(x.debut * fps)} muted />
               <Sequence from={i === 0 ? 10 : fondu} durationInFrames={d - (i === 0 ? 10 : fondu) - (i === p.plans.length - 1 ? 0 : fondu)}>
                 <Carton texte={x.carton} y={x.y} />
               </Sequence>

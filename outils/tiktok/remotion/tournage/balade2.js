@@ -14,6 +14,7 @@ const G={gb:{ui:'en',t:'en',pseudo:'Alex',L:{en:{firstWin:1,story:{step:'done',c
  const W=wps.split(','); let wi=0; const held=new Set();
  await L.rec(pg,out,+secs,30,async(t,pg)=>{ await pg.evaluate('__hideCode()'); await pg.evaluate('__drv()');
    let want=[]; while(wi<W.length){ want=await pg.evaluate(`(()=>{const w='${W[wi]}';let p;if(w.includes(':')){p=w.split(':').map(Number)}else p=PVA.town().spot(w,8.2);return __keysToward(p[0],p[1],1.2)})()`); if(want.length) break; wi++; }
+   if(want.length && !want.includes('ArrowDown') && !want.includes('ArrowUp')) want.push('ArrowUp'); /* (18/12) on garde la marche avant tenue : plus d'arrêts-départs saccadés */
    for(const k of held) if(!want.includes(k)){ await pg.keyboard.up(k); held.delete(k); }
    for(const k of want) if(!held.has(k)){ await pg.keyboard.down(k); held.add(k); } });
  await b.close();})();
