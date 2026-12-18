@@ -2,7 +2,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 const shim=fs.readFileSync('/tmp/cap/shim.js','utf8');const route=require('/tmp/cap/serve.js');
 exports.open=async(q,guest,opt={})=>{
  const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
- const ctx=await b.newContext({locale:opt.locale||'en-GB',viewport:{width:405,height:720},deviceScaleFactor:opt.dsf||2.6667,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1',hasTouch:true});
+ const ctx=await b.newContext({locale:opt.locale||'en-GB',viewport:{width:405,height:720},deviceScaleFactor:(opt.dsf||2.6667)*(+process.env.SS||1),userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1',hasTouch:true});
  const pg=await ctx.newPage();
  await pg.addInitScript(shim);
  await pg.addInitScript(`localStorage.setItem('pv_help','1');localStorage.setItem('pv_nomic','1');localStorage.setItem('pv_perf','high');localStorage.setItem('pv_ui',JSON.stringify(${JSON.stringify(opt.ui||guest.ui||'en')}));localStorage.setItem('pv_ui_pick','true');if(!localStorage.getItem('pv_guest'))localStorage.setItem('pv_guest',${JSON.stringify(JSON.stringify(guest))})`);
