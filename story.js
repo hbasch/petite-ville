@@ -289,7 +289,7 @@
       const own = !it.food && s.items[it.id];
       const b = document.createElement('button'); b.type = 'button'; b.className = 'shopIt' + (own ? ' mine' : '') + (own && s.wear[it.slot] === it.id ? ' on' : '');
       b.innerHTML = '<i></i><b></b><small></small><em></em>';
-      b.querySelector('i').textContent = it.e; b.querySelector('b').textContent = it.en.replace(/^an? /, ''); b.querySelector('small').textContent = it.fr;
+      b.querySelector('i').textContent = it.e; b.querySelector('b').textContent = it.en.replace(/^an? /, ''); b.querySelector('small').textContent = PV.STORY_LANG === 'en' ? '' : it.fr; /* (21/12) interface anglaise : plus de nom français sous l'objet */
       b.querySelector('em').textContent = own ? (s.wear[it.slot] === it.id ? D.shop.mine : D.shop.off) : '£' + it.price + (it.food && A().catFood() ? ' · ' + D.shop.have.replace('{n}', A().catFood()) : '');
       b.onclick = () => {
         if (own) { if (s.wear[it.slot] === it.id) { delete s.wear[it.slot]; A().line('me', D.offLine[0], D.shop.removed); } else { s.wear[it.slot] = it.id; A().line('me', D.wearLine[0], D.shop.on); } A().save(); applyLook(true); shop(); return; }
