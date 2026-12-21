@@ -1,10 +1,15 @@
-# Chatterville : fiche de reprise (à jour au 14 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 21 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 21/12 : routine du lundi
+
+- Semaine du 14/12 restée en attente : PR 14 (Jack) pas encore validée, scènes pas encore enregistrées. Rien de publié.
+- Amélioration de la semaine, ajoutée à la même PR 14 : **boutique de souvenirs en interface anglaise**, plus de nom français sous chaque objet (« une écharpe écossaise » sous « tartan scarf »). `story.js` shop() : sous-titre vide quand `PV.STORY_LANG === 'en'`. Vérifié sans écran (avant/après : fichiers du projet `tiktok/semaine-2026-12-21/`).
 
 ## 14/12 : routine du lundi (jeu + vidéos TikTok)
 
