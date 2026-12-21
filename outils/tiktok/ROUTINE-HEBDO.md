@@ -13,15 +13,15 @@ Compte : TikTok **@chatterville.game** (connecté dans le Chrome de l'utilisateu
 - Il enregistre lui-même sur son PC, **micro coupé** dans l'outil de capture, interface du jeu en anglais, si possible en 60 images/s.
 - Fichiers dans `C:\Users\hadri\Videos\Enregistrements d'écran` (dossier déjà autorisé) ; au-delà de 400 Mo, découper sur le PC avant transfert (`ffmpeg -c copy -f segment -segment_time 150`).
 
-## Montage (Claude, dès que les enregistrements arrivent)
-- Atelier `outils/tiktok/atelier/` (LISEZMOI ; sur `main` ou la branche `claude/project-thread-qv5kvt`) : `lisse.py` pour les images répétées par l'enregistreur, `v6.py` comme base (cadrage large sur fond flou, texte en haut).
-- Son reconstruit depuis les fichiers du jeu (musique + voix d'origine placées par `voix_trouve.py`), **jamais** l'audio de l'enregistrement.
-- Règles : **moins de 20 s**, accroche visible dès la 1re seconde, **une seule idée**, texte anglais court à l'écran (lisible 4-5 s), images fluides mesurées (`mesure.py` + `fige.py`), son ≈ -14 LUFS.
-- Une relecture rapide par un agent indépendant (fluidité, texte, son), puis corrections.
-- Déposer dans `/mnt/project-files/tiktok/semaine-AAAA-MM-JJ/` : les MP4, `LEGENDES.md` (légende anglaise, hashtags, créneau proposé pour chaque vidéo). Les présenter avec une carte de décision « que publier ».
+## Montage (Claude, dès que les enregistrements arrivent) — méthode validée le 18/12 (v13/v14)
+- **Remotion** : projet `outils/tiktok/remotion/` (branche `claude/project-thread-s99wzh`), `plans.json` → Short 1080×1920. Plans = **ses enregistrements** recadrés en vertical sur le personnage. **Claude ne filme jamais le jeu lui-même** (décision du 18/12).
+- Cartons blancs contour noir (style TikTok, distincts de l'interface du jeu), jamais sur les têtes ; vidéos très claires pour quelqu'un qui ne connaît pas le jeu (le texte dit ce qu'on voit).
+- Une seule piste son : musique + voix du jeu, jamais l'audio de l'enregistrement ; finir par `loudnorm=I=-14:TP=-1.5:LRA=9` et vérifier le niveau.
+- Moins de 20 s, accroche dès la 1re seconde, une seule idée. Un échantillon court avant tout montage complet.
+- Déposer dans `/mnt/project-files/tiktok/semaine-AAAA-MM-JJ/` avec `LEGENDES.md`, et les lui montrer.
 
 ## Après son accord
-- Publication par TikTok Studio dans son Chrome, en **programmant** chaque vidéo validée sur son créneau (TikTok permet de programmer jusqu'à 10 jours à l'avance), une seule séance. Créneaux par défaut : **mardi, jeudi, samedi (et dimanche si 4 vidéos), 19 h heure de Paris**.
+- Consigne du 18/12 : **1 à 2 vidéos par jour**, mais **toujours** après qu'il a vérifié chaque vidéo. Publication par TikTok Studio dans son Chrome (il choisit lui-même le fichier dans « Sélectionner une vidéo » : TikTok bloque l'envoi depuis la page), programmée vers 19 h heure de Paris.
 - Fusionner la PR du jeu s'il l'a validée.
 - Si une vidéo est refusée : la corriger d'après son retour, ou la retirer.
 
