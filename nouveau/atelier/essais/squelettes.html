@@ -1,0 +1,10 @@
+<body style="margin:0"><canvas id=c></canvas><script type=module>
+import * as T from '../../moteur/lib/three.module.min.js';import {habitant,animer,saluer,poserLumiere,commun} from '../../moteur/habitants.js';
+const R=new T.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true,preserveDrawingBuffer:true});const J=await(await fetch('../../personnages/personnages.json')).json();
+const cv=document.createElement('canvas');cv.width=cv.height=8;const x=cv.getContext('2d');x.fillStyle='#ccc';x.fillRect(0,0,8,8);poserLumiere(cv,[0,1,0,1],1);
+window.planche=async(ids,base,S=330)=>{const poses=["pose","face","dos","cote","parle","salut","marche","marche2"];R.setSize(S*poses.length,S*ids.length);R.setClearColor('#e8e4dc');R.setScissorTest(true);R.autoClear=true;
+for(const[r,id]of ids.entries()){const c=J[id];if(c.fixe)continue;const p=await habitant(id,c,base);const m=new T.MeshLambertMaterial({map:p.R.sk.material.uniforms.carte.value,side:T.FrontSide});p.R.sk.material=m;p.om.visible=p.tr.visible=false;
+const s=new T.Scene();s.add(new T.HemisphereLight('#fff','#998',2.2));const d=new T.DirectionalLight('#fff',1.6);d.position.set(1,2,2);s.add(d);s.add(p.G);
+for(const[k,q]of poses.entries()){p.t=1;p.ph=1.2;p.ph=q==="marche2"?4.3:1.2;p.vit=q.startsWith("marche")?4:0;p.parle=q==="parle"?3:0;p.geste=null;if(q==='salut')saluer(p);p.cap=p.G.rotation.y=q==='dos'?Math.PI:q==="cote"||q==="marche2"?1.2:q==='face'?.35:0;for(let i=0;i<(q==="marche"?4:24);i++)animer(p,.03);p.om.visible=p.tr.visible=false;if(q==='pose')for(const b of Object.values(p.R.O))b.rotation.set(0,0,0);
+const h=c.h,cam=new T.PerspectiveCamera(24,1,.1,30);cam.position.set(0,h*.62,h*(q==='pose'?2.9:2.2));cam.lookAt(0,h*.38,0);R.setViewport(k*S,(ids.length-1-r)*S,S,S);R.setScissor(k*S,(ids.length-1-r)*S,S,S);R.render(s,cam)}}
+return 1};window.pret=1</script>

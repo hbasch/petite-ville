@@ -106,7 +106,7 @@ function toucher(s) {
       };
     }
     boite.append(l); if (s.panier) boite.append(el('button', { type: 'button', className: 'pret', lang: J.E.aide, textContent: UI[J.E.aide].pret, onclick: () => { if (objets.every(o => (mis[o] || 0) === (voulu[o] || 0))) return fin(); for (const b of l.children) { mis[b.dataset.objet] = 0; b.dataset.nombre = ''; } rate(l); } }));
-    $('#reponses').replaceChildren(boite);
+    $('#reponses').replaceChildren(boite); J.attendre();
   });
 }
 

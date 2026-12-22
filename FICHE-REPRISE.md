@@ -12,6 +12,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Pas de relecture par un natif (sa décision). Reste : la mise en jeu sans voix, puis les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
+## 22/12 : interface du nouveau jeu refaite (demande : « améliore l'UI au max », esprit Animal Crossing)
+
+- Demande de l'utilisateur (22/12, 14 h 48) : améliorer l'interface au maximum en s'inspirant de ce qui existe, notamment Animal Crossing (l'esprit, pas ses éléments graphiques). Il joue sur un grand écran de PC (2560×1050) et voulait une interface plus grosse. Il peut faire des images avec Gemini (Nano Banana) si besoin : aucune n'a été nécessaire.
+- **Fait** dans `nouveau/` : `style.css` et `index.html` réécrits, nouveau module `moteur/interface.js`, textes dans `langues/interface.json` (clé `iu`, en trois langues). Dans `jeu.js`, seulement six petits crochets (`IU.ecrire`, `IU.attendre`, `IU.voix`, `IU.invite`).
+- Ce qui change : toutes les tailles suivent l'écran (en `rem`) ; accueil avec grand titre et deux questions en grosses tuiles ; objectif « À faire » en haut à gauche, qui tinte quand il change ; nom du lieu et trois boutons ronds en haut à droite (jour ou soir, vue large, réglages) ; les choix de test (style, langues, sons, images par seconde) sont rangés derrière la roue ; bulle avec étiquette du nom, texte qui s'écrit lettre à lettre (clic, Espace ou Entrée pour l'afficher d'un coup) ; réponses numérotées 1 à 4, à droite de la bulle sur écran large ; invitation « E · Parler à Maya » au-dessus de l'habitant proche ; petits sons fabriqués sur place (aucun fichier, aucun crédit), à couper dans les réglages ; écran de fin en ruban.
+- Vérifié sans écran en 2560×1050 et 390×760, dans les trois styles ; `atelier/essais/micro.js` passe. **Pas encore jugé par l'utilisateur**, ni essayé sur un vrai iPhone.
+- Le fil des chapitres 1 ajoute la logique (objectif sur deux lignes, 4 réponses, narration, plateau d'objets, choix du niveau) : l'interface les prévoit, le plateau et le niveau restent à habiller.
+
 ## 22/12 : nouveau départ, essai graphique et structure modulaire (dossier `nouveau/`)
 
 - Demande de l'utilisateur : repartir de zéro sur les graphismes de la ville, garder les personnages, jeu conçu autour de la beauté et de la fluidité, anglais, espagnol et français, polonais de côté. **Il veut choisir sur un test avant toute refonte.** Le jeu en ligne n'est pas touché.
@@ -23,7 +31,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - PRD validé par l'utilisateur le 22/12 ; Montmartre et Coyoacán en font partie.
 - Fluidité réelle non mesurée (pas de carte graphique dans le conteneur) : à lire en haut à droite du test sur son PC et son iPhone. Non testé sur Safari ni Firefox.
 - **Sur le site (demande de l'utilisateur, 22/12)** : https://hadrienbasch.com/petite-ville/nouveau/ (GitHub Pages sert le dossier `nouveau/` de `main`, sans préparation). Le jeu actuel, à la racine, n'est pas touché. La page n'est pas proposée aux moteurs de recherche (`noindex`).
-- **Micro branché** : `nouveau/moteur/micro.js` reprend la fonction Supabase « ecoute » et la clé publique de `config.js`, avec le même invité anonyme que le jeu actuel ; `comprendre.js` choisit la réponse dite (en, es, fr). Aucune clé secrète dans le dépôt. Il ne marche que sur le site (la fonction refuse les autres origines), donc pas dans le test claude.ai. Essais sans crédits : `nouveau/atelier/essais/`. Pas encore essayé avec le vrai service ni sur iPhone.
+- **Micro branché** : `nouveau/moteur/micro.js` reprend la fonction Supabase « ecoute » et la clé publique de `config.js`, avec le même invité anonyme que le jeu actuel ; `comprendre.js` choisit la réponse dite (en, es, fr). Aucune clé secrète dans le dépôt. Il ne marche que sur le site (la fonction refuse les autres origines), donc pas dans le test claude.ai. Essais sans crédits : `nouveau/atelier/essais/`. Vérifié sur le site avec le vrai service le 22/12 (session d’invité et reconnaissance) ; pas encore essayé sur iPhone.
 - Voix : neuf répliques anglaises existantes reprises. Voix espagnoles et françaises à générer après la mise en jeu, avec l'accord de l'utilisateur (aucun crédit dépensé).
 - Pas encore dans le test : comptes et sauvegarde, maison, intérieurs, histoires des chapitres 1 (`histoires/`).
 
