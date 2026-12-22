@@ -44,7 +44,8 @@
    "molette": "Wheel",
    "zoom": "Zoom",
    "toucher": "Tap the ground to walk, tap someone to talk",
-   "parler_a": "Talk to {x}"
+   "parler_a": "Talk to {x}",
+   "menu": "Menu"
   }
  },
  "fr": {
@@ -92,7 +93,8 @@
    "molette": "Molette",
    "zoom": "Zoomer",
    "toucher": "Touche le sol pour marcher, un habitant pour lui parler",
-   "parler_a": "Parler à {x}"
+   "parler_a": "Parler à {x}",
+   "menu": "Menu"
   }
  },
  "es": {
@@ -140,7 +142,8 @@
    "molette": "Rueda",
    "zoom": "Zoom",
    "toucher": "Toca el suelo para caminar, a un vecino para hablarle",
-   "parler_a": "Hablar con {x}"
+   "parler_a": "Hablar con {x}",
+   "menu": "Menú"
   }
  }
 }
