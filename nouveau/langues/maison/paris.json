@@ -314,7 +314,19 @@
      "En Montmartre hay un viñedo de verdad, ¿sabe? Tenga, una cesta."
     ]
    ]
-  }
+  },
+  "quoi": [
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?"
+   ],
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?"
+   ]
+  ]
  },
  "maya": {
   "bonjour": [

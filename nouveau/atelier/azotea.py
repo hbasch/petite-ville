@@ -73,9 +73,7 @@ def construire(B):
     B.pousse(Matrix.Translation((XD + .3, 2.72, 0)) @ Matrix.Rotation(1.25, 4, 'Z')); B.box('peinture', .6, 0, 0, 1.2, .05, 2.08, BLEU, .01); [B.box('peinture', q, s * .03, z, .42, .02, h, '#4a8ac8', .01) for q in (.32, .88) for s in (-1, 1) for z, h in ((.15, .75), (1.05, .85))]; B.boule('metal', 1.1, -.05, 1.0, .035, '#c9973f', n=1); B.tire()
     # le toit plat sur ses poutres, percé d'un puits de jour
     x0, x1, y0, y1 = TRAG
-    for a, b, d, e in ((XG - .3, x0, -.3, PROF + .4), (x1, XD + .35, -.3, PROF + .4), (x0, x1, -.3, y0), (x0, x1, y1, PROF + .4)): B.box('bois', (a + b) / 2, (d + e) / 2, H - .04, b - a, e - d, .04, '#d9b184', 0); B.box('crepi', (a + b) / 2, (d + e) / 2, H, b - a, e - d, .2, BRIQUE, 0)
-    for a, b, d, e in ((x0, x1, y0 - .06, y0), (x0, x1, y1, y1 + .06), (x0 - .06, x0, y0 - .06, y1 + .06), (x1, x1 + .06, y0 - .06, y1 + .06)): B.box('crepi', (a + b) / 2, (d + e) / 2, H - .04, b - a, e - d, .42, CHAUX, .01)
-    [B.box('metal', x0 + (x1 - x0) * k / 4, (y0 + y1) / 2, H + .33, .025, y1 - y0, .03, '#26302c', .004) for k in (1, 2, 3)]
+    for a, b, d, e in ((XG - .3, XD + .35, -.3, y0), (XG - .3, XD + .35, y1, PROF + .4), (XG - .3, x0, y0, y1), (x1, XD + .35, y0, y1)): B.box('bois', (a + b) / 2, (d + e) / 2, H - .04, b - a, e - d, .04, '#d9b184', 0); B.box('crepi', (a + b) / 2, (d + e) / 2, H, b - a, e - d, .2, BRIQUE, 0)
     x = XG + .35
     while x < XD: (x0 - .1 < x < x1 + .1) or B.tube('bois', [(x, -.62, H - .13), (x, PROF, H - .13)], .085, nuance('#8a5a38', .08), 9); x += .62
     for k, x in enumerate((x0 - .12, x1 + .12)): B.tube('bois', [(x, -.62, H - .13), (x, PROF, H - .13)], .085, '#7d5032', 9)
