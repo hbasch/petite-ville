@@ -19,6 +19,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Décors des trois villes** (`atelier/kit.py`) : escalier avec murets et rampes continues, réverbères sur des piles de chaque côté des marches, trottoirs à coins nets et bordés jusqu'au bout, dalles de la place taillées en coin, vélo redessiné, vitrines avec de vrais objets par commerce (`etal=`).
 - **Lumière** : les grandes faces dont les coins étaient cachés disparaissaient (panneaux d'enseigne, vitres de fenêtres) ; elles sont découpées et réparées à la cuisson. Bruit du soir lissé entre pierres voisines, points blancs entre les pavés supprimés, vitrines du soir moins blanches (`ranger.py`).
 - **Caméra** : pendant un dialogue, ce qui passe devant les visages disparaît entièrement. **Fluidité** : le nombre de points calculés est plafonné sur grand écran (il lisait 49 images/s) ; à relire sur son PC.
+- 14 h 40, nouvelle capture : « gros prb de 3D » (toits transparents de Montmartre). Même cause que les enseignes. `cuire.py` lance maintenant des rayons depuis toutes les places de la caméra : une face visible n’est plus jamais retirée (environ 700 par ville l’auraient été).
 - Pas encore jugé par l'utilisateur, ni essayé sur iPhone.
 
 ## 22/12 : chapitres 1 jouables dans `nouveau/`, sans voix
