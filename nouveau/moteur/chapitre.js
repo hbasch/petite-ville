@@ -22,7 +22,7 @@ export async function charger(ville) { UI = UI || await json('langues/chapitres/
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
 export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
 export function demarrer(c, jeu) {
-  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = {}; C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap, p.cache]])); C.prom = [...J.M.prom];
+  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = {}; C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
   for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
@@ -38,7 +38,7 @@ const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rom
 /* ---------- les étapes ---------- */
 function deplacer(place) {
   for (const [id, l] of Object.entries(place || {})) {
-    const p = J.M.hab.find(q => q.id === id); if (!p) continue; if (l === false) { if (!p.fuit) p.cache = true; continue; } p.fuit = 0; p.cache = l ? false : C.maisons[id][3]; const m = C.prom.find(q => q.p === p); let [x, y, cap] = l || C.maisons[id]; if (l && typeof l[0] === 'string') { const r = J.M.decor.reperes[l[0]]; x = r[0] + l[1]; y = r[1] + l[2]; cap = 0; }
+    const p = J.M.hab.find(q => q.id === id); if (!p) continue; if (l === false) { if (!p.fuit) p.cache = true; continue; } p.fuit = 0; p.cache = false; const m = C.prom.find(q => q.p === p); let [x, y, cap] = l || C.maisons[id]; if (l && typeof l[0] === 'string') { const r = J.M.decor.reperes[l[0]]; x = r[0] + l[1]; y = r[1] + l[2]; cap = 0; }
     if (!J.sol.libre(x, y)) [x, y] = J.sol.proche(x, y); Object.assign(p, { x, y, cap: cap || 0, cap0: cap || 0, trajet: null, vit: 0 }); if (m) J.M.prom = l ? J.M.prom.filter(q => q !== m) : J.M.prom.includes(m) ? J.M.prom : [...J.M.prom, m];
   }
 }

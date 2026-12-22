@@ -26,10 +26,16 @@ La ville est une vraie 3D. Blender calcule la lumière du ciel, ses rebonds et t
 ```
 python3 -m venv v && v/bin/pip install bpy numpy scipy pillow     # Python 3.13
 cd nouveau/atelier
-v/bin/python cuire.py edimbourg /tmp/cuit 10                       # environ 5 min sur 4 cœurs (2 au lieu de 10 : essai)
+v/bin/python cuire.py edimbourg /tmp/cuit 10                       # environ 5 min sur 4 cœurs, affiche les faces visibles sauvées (2 au lieu de 10 : essai)
 v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
 v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /tmp/sol edimbourg jour    # idem avec soir
 ```
+
+Pour une nouvelle boutique : `etal=` choisit ce qu'on voit derrière la vitrine (`pain`, `patisserie`, `fromage`, `livres`, `poste`, `fleurs`, `pharmacie`, `cafe`, `the`, `epicerie`, `cadeaux`, `poterie`, `tailleur`, `galerie`). `trottoir` dans `ville.json` est la largeur donnée à `trottoir()` dans le fichier de la ville : les habitants montent dessus.
+
+## Les personnages
+
+`python visages.py [noms]` (depuis `atelier/`) refait les modèles : visage, image, et squelette des bras (part de chaque sommet dans l'attribut `_BRAS` du GLB, articulations dans `os` de `personnages.json`). Un personnage qui réutilise un modèle (`modele`) recopie aussi son `os`. Planche de contrôle : `atelier/essais/squelettes.html`.
 
 ## La caméra
 

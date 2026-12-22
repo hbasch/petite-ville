@@ -54,28 +54,25 @@ def arriere(B):
 def construire(B):
     B.fumees = []; G, D = SOL; ab, lob, old = 'AbrilFatface-Regular.ttf', 'Lobster-Regular.ttf', 'OldStandard-Bold.ttf'
     def entre(P, k, u0, u1): (ax, ay), (bx, by) = P[k], P[k + 1]; f = lambda u: (ax + (bx - ax) * u, ay + (by - ay) * u); return f(u0), f(u1)
-    immeuble(B, *entre(G, 0, .0, .48), 2, '#c7ae88', dict(col='#5f7f52', nom='MARKET', etal='divers', police=ab), 2, chem=(0, 1))
+    immeuble(B, *entre(G, 0, .0, .48), 2, '#c7ae88', dict(col='#5f7f52', nom='MARKET', etal='epicerie', police=ab), 2, chem=(0, 1))
     immeuble(B, *entre(G, 0, .48, 1), 2, '#b99f7f', dict(col='#e3a72f', nom='Books', etal='livres', police=lob, or_='#4a2f1c'), 2, fleurs=(1,), chem=(0, 1), pign=True)
     immeuble(B, *entre(G, 1, 0, .5), 2, '#d3bd98', dict(col='#2f6f86', nom='PHARMACY', etal='pharmacie', police=ab), 2, fleurs=(0, 3), chem=(1, 0))
     immeuble(B, *entre(G, 1, .5, 1), 1, '#c0a582', dict(col='#b5322c', nom="Tom's Bakery", etal='pain', police=lob, banne=('#c8372f', '#fbf3e4')), 2, chem=(0, 1), fleurs=(0, 1), pign=True)
-    immeuble(B, *entre(G, 2, 0, 1), 1, '#cbb591', dict(col='#28473f', nom='THE THISTLE INN', etal='divers', police=old, cote=-1), 3, chem=(1, 1), fleurs=(0, 1, 2))
+    immeuble(B, *entre(G, 2, 0, 1), 1, '#cbb591', dict(col='#28473f', nom='THE THISTLE INN', etal='cafe', police=old, cote=-1), 3, chem=(1, 1), fleurs=(0, 1, 2))
     immeuble(B, *entre(D, 0, 0, .52), 1, '#bfa684', dict(col='#e58a9b', nom="Rosa's Flowers", etal='fleurs', police=lob, or_='#fff7ea', banne=('#fff4ea', '#e58a9b'), cote=-1), 2, fleurs=(0, 1, 2))
-    immeuble(B, *entre(D, 0, .52, 1), 1, '#d6c19c', dict(col='#33508c', nom='CAFE', etal='pain', police=ab), 2, pign=True, chem=(1, 0), fleurs=(1,))
-    immeuble(B, *entre(D, 1, 0, .5), 2, '#c4aa86', dict(col='#8c3f5f', nom='Fiona Gifts', etal='divers', police=lob, cote=-1), 2)
-    immeuble(B, *entre(D, 1, .5, 1), 2, '#cdb794', dict(col='#c4241c', nom='POST OFFICE', etal='livres', police=ab), 2, chem=(1, 1), fleurs=(0,))
-    immeuble(B, *entre(D, 2, 0, .5), 2, '#bba283', dict(col='#4f8f8a', nom='Tea Room', etal='pain', police=lob, cote=-1), 2, pign=True, chem=(1, 0), fleurs=(0, 1))
-    immeuble(B, *entre(D, 2, .5, 1), 3, '#d0ba96', dict(col='#6a4a78', nom='TAILOR', etal='divers', police=ab, cote=-1), 2)
+    immeuble(B, *entre(D, 0, .52, 1), 1, '#d6c19c', dict(col='#33508c', nom='CAFE', etal='cafe', police=ab), 2, pign=True, chem=(1, 0), fleurs=(1,))
+    immeuble(B, *entre(D, 1, 0, .5), 2, '#c4aa86', dict(col='#8c3f5f', nom='Fiona Gifts', etal='cadeaux', police=lob, cote=-1), 2)
+    immeuble(B, *entre(D, 1, .5, 1), 2, '#cdb794', dict(col='#c4241c', nom='POST OFFICE', etal='poste', police=ab), 2, chem=(1, 1), fleurs=(0,))
+    immeuble(B, *entre(D, 2, 0, .5), 2, '#bba283', dict(col='#4f8f8a', nom='Tea Room', etal='the', police=lob, cote=-1), 2, pign=True, chem=(1, 0), fleurs=(0, 1))
+    immeuble(B, *entre(D, 2, .5, 1), 3, '#d0ba96', dict(col='#6a4a78', nom='TAILOR', etal='tailleur', police=ab, cote=-1), 2)
     # les marches du « close », entre les deux rangées
-    for k in range(18): B.box('pierre', -.4, 7.9 + k * .34, -.1, 3.7, .36, .1 + (k + 1) * .165, nuance('#b3a690', .08), .02)
-    for s in (-1, 1): B.tube('metal', [(-.4 + s * 1.0, 7.8, .95), (-.4 + s * 1.0, 14, 3.9)], .025, '#1f3a35'); [B.tube('metal', [(-.4 + s * 1.0, 7.9 + k * 1.02, k * .5), (-.4 + s * 1.0, 7.9 + k * 1.02, .98 + k * .495)], .02, '#1f3a35') for k in range(6)]
+    escalier(B, -.4, 3.76, 7.75, 18, .34, .165, '#b3a690', '#1f3a35', centre=False)
     pot(B, -1.8, 7.3, .3, .45, ('#b48ad0', '#ffffff')); pot(B, 1.05, 7.3, .3, .45, ('#e0567a', '#f6d860'))
     fanions(B, (-2.4, 7.3, 6.4), (1.6, 7.3, 6.4), ('#c8372f', '#f4e9cf', '#33508c', '#e3a72f'), .5, 9)
     for P in SOL: trottoir(B, P, 1.5, '#c2b6a2')
     ins = lambda x, y: y < 6.3 - max(0, abs(x) - 8) * .30 - max(0, abs(x) - 16) * .62
-    paves(B, -26, 26, -14, 8, ('#a89c8b', '#988f84', '#b5a78f', '#8e8a86', '#a5958a'), dedans=lambda x, y: ((x - .2) / 4.35) ** 2 + ((y - .8) / 4.35) ** 2 > 1)
-    for k in range(9):   # rosace de dalles autour de la fontaine
-        q = .6 + k * .45; m = max(6, int(2 * math.pi * q / .62))
-        for i in range(m): a = (i + k * .5) * 2 * math.pi / m; B.box('pave', .2 + q * math.cos(a), .8 + q * math.sin(a), -.12, .43, 2 * math.pi * q / m - .02, .13, nuance('#cfc1a6' if k % 4 else '#8d6f5e', .1), .02, R=Matrix.Rotation(a, 3, 'Z'))
+    paves(B, -26, 26, -14, 8, ('#a89c8b', '#988f84', '#b5a78f', '#8e8a86', '#a5958a'), dedans=lambda x, y: (x - .2) ** 2 + (y - .8) ** 2 > 4.27 ** 2)
+    rosace(B, .2, .8, .6, .45, 9, .62, lambda k, i: nuance('#cfc1a6' if k % 4 else '#8d6f5e', .1))
     # la place
     # monument central : fontaine de pierre
     B.tour('pierre', .2, .8, 0, [(1.75, 0), (1.75, .14), (1.45, .15), (1.45, .55), (1.55, .58), (1.55, .7), (1.3, .7), (1.3, .5)], '#cdbd9f', 8, False); B.tour('vitre', .2, .8, .56, [(1.32, 0), (1.3, .01)], '#5f8f98', 24)
@@ -85,7 +82,7 @@ def construire(B):
     arbre(B, -7.9, 1.7, 4.9, 1.75); arbre(B, 13.2, 1.6, 5.1, 1.8, ('#8fae45', '#a9bf52', '#6f9440', '#d0b84a'))
     for x, y in ((-5.4, 3.6), (6.4, 3.4), (-14.6, .6), (15.2, .5)): reverbere(B, x, y)
     B.glb('phonebox', 4.35, 5.35, 0.1, 2.35, 0); B.obstacle(4.35, 5.3, .75); B.repere('cabine', 4.35, 4.2); boite_lettres(B, 11.2, 4.7)
-    B.glb('bicycle', -4.4, 5.3, .1, .98, .15); B.obstacle(-4.4, 5.3, .7); banc(B, -7.9, .3); banc(B, 13.2, .2)
+    velo(B, -4.4, 5.0, 0, .12); banc(B, -7.9, .3); banc(B, 13.2, .2)
     etal(B, -15.8, -2.6, .55, '#2f6f86', '#fbf3e4')
     etal(B, 16.6, -2.4, -.55, '#b5322c', '#fbf3e4', 2.0)
     for x, y, h in ((-13.6, -2.0, .7), (-13.0, -2.4, .7), (-13.35, -1.6, .7)): B.tour('bois', x, y, 0, [(.24, 0), (.3, h * .5), (.24, h)], '#8a5a34', 16); [B.tour('metal', x, y, h * q, [(.29, 0), (.29, .05)], '#3a3d3f', 16) for q in (.25, .68)]; B.obstacle(x, y, .4)

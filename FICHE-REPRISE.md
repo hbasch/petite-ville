@@ -20,6 +20,16 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Moteur : personnages cachés, qui s'enfuient, recolorés (Jack, Mrs Patel), lieu à qui parler (la cabine), ardoise de prix, réaction à chaque mauvaise réponse, voix. Voir l'en-tête de `moteur/chapitre.js`.
 - La version d'avant (4 scènes) est dans l'historique : commit 7ae197e.
 
+## 22/12 après-midi : défauts vus par l'utilisateur sur le site, corrigés (dossier `nouveau/`)
+
+- Ses retours : « les squelettes ils marchent pas » (capture de Maya), puis « toujours beaucoup de défauts » (capture de Montmartre le soir).
+- **Personnages** : poids des bras recalculés par Blender (`atelier/visages.py`), coudes et vraies mains, images nettoyées ; éclairés par les réverbères le soir ; pieds posés sur le trottoir (champ `trottoir` de `ville.json`), ombre de contact visible. Nouveaux modèles : `pemberton`, `brodie`, `jones`, `thief`.
+- **Décors des trois villes** (`atelier/kit.py`) : escalier avec murets et rampes continues, réverbères sur des piles de chaque côté des marches, trottoirs à coins nets et bordés jusqu'au bout, dalles de la place taillées en coin, vélo redessiné, vitrines avec de vrais objets par commerce (`etal=`).
+- **Lumière** : les grandes faces dont les coins étaient cachés disparaissaient (panneaux d'enseigne, vitres de fenêtres) ; elles sont découpées et réparées à la cuisson. Bruit du soir lissé entre pierres voisines, points blancs entre les pavés supprimés, vitrines du soir moins blanches (`ranger.py`).
+- **Caméra** : pendant un dialogue, ce qui passe devant les visages disparaît entièrement. **Fluidité** : le nombre de points calculés est plafonné sur grand écran (il lisait 49 images/s) ; à relire sur son PC.
+- 14 h 40, nouvelle capture : « gros prb de 3D » (toits transparents de Montmartre). Même cause que les enseignes. `cuire.py` lance maintenant des rayons depuis toutes les places de la caméra : une face visible n’est plus jamais retirée (environ 700 par ville l’auraient été).
+- Pas encore jugé par l'utilisateur, ni essayé sur iPhone.
+
 ## 22/12 : chapitres 1 jouables dans `nouveau/`, sans voix
 
 - Coyoacán (14 étapes), Montmartre (12) et les quatre scènes ajoutées d'Édimbourg (5 étapes), chacun en deux niveaux, choisis à l'accueil. Objets à toucher, commandes à préparer, ordre à trouver, nom et pays du joueur, bilan sans aide, bavardages, partie gardée dans le navigateur, bouton Rejouer. Mode d'emploi : « Les chapitres » dans `nouveau/LISEZMOI.md`.
@@ -32,6 +42,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Demande de l'utilisateur (22/12, 14 h 48) : améliorer l'interface au maximum en s'inspirant de ce qui existe, notamment Animal Crossing (l'esprit, pas ses éléments graphiques). Il joue sur un grand écran de PC (2560×1050) et voulait une interface plus grosse. Il peut faire des images avec Gemini (Nano Banana) si besoin : aucune n'a été nécessaire.
 - **Fait** dans `nouveau/` : `style.css` et `index.html` réécrits, nouveau module `moteur/interface.js`, textes dans `langues/interface.json` (clé `iu`, en trois langues). Dans `jeu.js`, seulement six petits crochets (`IU.ecrire`, `IU.attendre`, `IU.voix`, `IU.invite`).
 - Ce qui change : toutes les tailles suivent l'écran (en `rem`) ; accueil avec grand titre et deux questions en grosses tuiles ; objectif « À faire » en haut à gauche, qui tinte quand il change ; nom du lieu et trois boutons ronds en haut à droite (jour ou soir, vue large, réglages) ; les choix de test (style, langues, sons, images par seconde) sont rangés derrière la roue ; bulle avec étiquette du nom, texte qui s'écrit lettre à lettre (clic, Espace ou Entrée pour l'afficher d'un coup) ; réponses numérotées 1 à 4, à droite de la bulle sur écran large ; invitation « E · Parler à Maya » au-dessus de l'habitant proche ; petits sons fabriqués sur place (aucun fichier, aucun crédit), à couper dans les réglages ; écran de fin en ruban.
+- **Menu principal (demande du 22/12, 15 h 40)** : bouton « Menu » en haut à droite, qui ramène à l'accueil pour changer de langue ou de niveau. La partie de chaque ville reste gardée (`chatter_ch1_<ville>`) : le bouton devient « Continuer » et la ville en cours porte une pastille. Le choix « J'apprends » a quitté les réglages : il se fait au menu.
 - Vérifié sans écran en 2560×1050 et 390×760, dans les trois styles ; `atelier/essais/micro.js` passe. **Pas encore jugé par l'utilisateur**, ni essayé sur un vrai iPhone.
 - Le fil des chapitres 1 ajoute la logique (objectif sur deux lignes, 4 réponses, narration, plateau d'objets, choix du niveau) : l'interface les prévoit, le plateau et le niveau restent à habiller.
 
