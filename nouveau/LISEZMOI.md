@@ -13,6 +13,12 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 | `personnages/` | modèles du jeu actuel, affinés par `atelier/visages.py`, et leurs mesures |
 | `atelier/` | le kit Blender (`kit.py`), un fichier par ville, la cuisson (`cuire.py`, `ranger.py`), la lumière des habitants (`rendu.py`, `lumiere.py`), les personnages (`visages.py`) |
 
+## Les chapitres
+
+`histoires/*.md` (à la racine du dépôt) est la source unique des répliques. `python3 nouveau/atelier/chapitres.py` les convertit en `langues/chapitres/<ville>-1.json` (clé « scène.rang », deux niveaux, deux aides, bavardages) : relancer après toute retouche d'un texte. Le déroulé (étapes, choix, objets à toucher, narration, places des habitants) est dans `histoires/<ville>-1.json`, à modifier à la main. `moteur/chapitre.js` joue le tout et `moteur/objets.js` dessine les objets ; mise en forme dans `chapitre.css`, petits textes dans `langues/chapitres/interface.json`. La partie est gardée dans le navigateur (`chatter_ch1_<ville>`).
+
+Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).
+
 ## Comment le décor est fait
 
 La ville est une vraie 3D. Blender calcule la lumière du ciel, ses rebonds et tout le soir, et la range dans les sommets. Le jeu n'ajoute que le soleil direct, avec une ombre dessinée une seule fois au chargement. Les trois styles sont trois peintures du même décor : on en change sans rien recalculer.
@@ -43,7 +49,8 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
-- Voix : seules quelques répliques anglaises déjà enregistrées (offre gratuite, pas d'usage commercial). Aucune synthèse du navigateur.
+- Voix : aucune pour l'instant dans les chapitres 1. Aucune synthèse du navigateur.
+- Pas encore d'intérieurs ni de maison à meubler : ces scènes se passent sur la place et se racontent.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
 ## Le micro

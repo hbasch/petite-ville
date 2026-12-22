@@ -1,0 +1,75 @@
+{
+ "titre": {"fr": "Chapitre 1 : La maison d'Arthur", "es": "Capítulo 1: La casa de Arthur", "en": "Chapter 1: Arthur's house"},
+ "persos": {"patel": {"nom": "Mrs Patel", "modele": "brodie"}},
+ "habitants": [
+  {"id": "maya", "x": -3.6, "y": -1.4, "cap": 0.5},
+  {"id": "tom", "pres": "Tom's Bakery", "dx": -0.7, "dy": -1.15, "cap": 0.1},
+  {"id": "rosa", "x": 1.3, "y": 5.6, "cap": -0.1},
+  {"id": "sam", "pres": "marché", "dx": -1.8, "dy": -0.6, "cap": -0.2},
+  {"id": "leo", "x": 14.9, "y": -0.4, "cap": -0.5},
+  {"id": "fiona", "pres": "Fiona Gifts", "dx": 0.9, "dy": -0.5, "cap": -0.2},
+  {"id": "chat", "x": -9.6, "y": -0.6, "cap": 0.6}
+ ],
+ "promeneurs": [
+  {"id": "patel", "points": [[-12, -3.6], [-3.5, -5.2], [8, -4.6], [11, -3], [4.5, -3.2], [-6, -2.4]]},
+  {"id": "okafor", "points": [[17, -5.6], [7, -6.4], [-8, -6.4], [-17, -5], [-5, -4], [9, -2.4]]}
+ ],
+ "bavarde": {"tom": 2, "sam": 2, "rosa": 3, "leo": 3, "patel": 5, "maya": 5},
+ "mots": [
+  {"mot": "the oven", "fr": "le four", "es": "el horno"},
+  {"mot": "Here you are.", "fr": "Voilà.", "es": "Aquí tiene."},
+  {"mot": "How much is it?", "fr": "C'est combien ?", "es": "¿Cuánto es?"},
+  {"mot": "Deal!", "fr": "Marché conclu !", "es": "¡Trato hecho!"},
+  {"mot": "the seeds", "fr": "les graines", "es": "las semillas"},
+  {"mot": "the soil", "fr": "la terre", "es": "la tierra"},
+  {"mot": "a seeded loaf", "fr": "un pain aux graines", "es": "un pan con semillas"},
+  {"mot": "Can I help you?", "fr": "Je peux vous aider ?", "es": "¿Puedo ayudarle?"}
+ ],
+ "etapes": [
+  {"qui": "tom", "but": {"fr": "Va voir Tom à la boulangerie", "es": "Ve a ver a Tom a la panadería", "en": "Go and see Tom at the bakery"}, "soir": true, "avant": {"recit": {"fr": "Ton grand-père Arthur t'a laissé sa maison à Édimbourg. En arrivant, on t'a volé ta valise, avec les clés. Tom, le boulanger, te propose son grenier pour la nuit.", "es": "Tu abuelo Arthur te dejó su casa en Edimburgo. Al llegar, te robaron la maleta, con las llaves. Tom, el panadero, te ofrece su ático para pasar la noche.", "en": "Your grandfather Arthur left you his house in Edinburgh. When you arrived, someone stole your suitcase, with the keys. Tom, the baker, offers you his attic for the night."}}, "suite": [
+   {"demande": "nom"},
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   "1.6",
+   "1.7",
+   {"maison": "sac", "nom": "a flour sack"}
+  ]},
+  {"qui": "sam", "but": {"fr": "Obtiens la lampe de Sam : payer, aider ou convaincre", "es": "Consigue la lámpara de Sam: pagar, ayudar o convencer", "en": "Get Sam's lamp: pay, help or persuade"}, "soir": false, "avant": {"recit": {"fr": "Tu as travaillé toute la matinée à la boulangerie. Avec ta première paie, tu cherches une lampe pour le grenier.", "es": "Trabajaste toda la mañana en la panadería. Con tu primer sueldo, buscas una lámpara para el ático.", "en": "You worked at the bakery all morning. With your first pay, you want a lamp for the attic."}}, "suite": [
+   "2.1",
+   "2.2",
+   {"choix": [["2.3"], ["2.4", "2.5", {"recit": {"fr": "Tu portes les pommes à Rosa. Elle en garde une pour toi.", "es": "Le llevas las manzanas a Rosa. Te guarda una.", "en": "You take the apples to Rosa. She saves one for you."}}], ["2.6", "2.7", {"recit": {"fr": "Il appuie. Rien. Il tape dessus. La lampe s'allume, puis s'éteint.", "es": "Aprieta el botón. Nada. Le da un golpe. La lámpara se enciende y luego se apaga.", "en": "He presses the switch. Nothing. He taps it. The lamp comes on, then goes out."}}, "2.8"]]},
+   "2.9",
+   {"maison": "lampe", "nom": "the lamp"}
+  ]},
+  {"qui": "tom", "but": {"fr": "Regarde ce que Tom te garde", "es": "Mira lo que Tom te guarda", "en": "See what Tom has kept for you"}, "avant": {"recit": {"fr": "Le lendemain matin, Tom sort une petite boîte de derrière le four.", "es": "A la mañana siguiente, Tom saca una cajita de detrás del horno.", "en": "The next morning, Tom takes a small box from behind the oven."}}, "suite": [
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5",
+   "3.6",
+   {"ordre": ["terre", "graines", "eau"]},
+   "3.7",
+   "3.8",
+   "3.9",
+   {"maison": "pot", "nom": "the carrots"}
+  ]},
+  {"qui": "tom", "but": {"fr": "Parle à Tom", "es": "Habla con Tom", "en": "Talk to Tom"}, "sansAide": true, "avant": {"recit": {"fr": "Aujourd'hui, l'aide disparaît : il faut tout faire à l'oreille.", "es": "Hoy desaparece la ayuda: hay que hacerlo todo de oído.", "en": "Today, the help disappears: you have to do it by ear."}}, "suite": [
+   "4.1"
+  ]},
+  {"qui": "patel", "but": {"fr": "Sers la cliente de la boulangerie", "es": "Atiende a la clienta de la panadería", "en": "Serve the customer at the bakery"}, "place": {"patel": ["Tom's Bakery", 1.2, -2.4], "tom": [-16, -5.5]}, "sansAide": true, "suite": [
+   "4.2",
+   {"dis": "4.3", "pieges": ["1.6", "2.9"]},
+   "4.4",
+   {"panier": {"pain_graines": 1, "croissant": 2}, "parmi": ["baguette", "pain_graines", "croissant", "pomme"]},
+   {"dis": "4.5", "pieges": ["3.8", "2.1"]},
+   "4.6",
+   {"dis": "4.7", "pieges": ["1.4", "3.4"]},
+   "4.8",
+   {"recit": {"fr": "Le soir, tu réécoutes la cassette de ton grand-père. Cette fois, des mots ressortent : « house », « bakery », « thank you ». Fin du chapitre 1.", "es": "Por la noche, vuelves a escuchar la cinta de tu abuelo. Esta vez reconoces palabras: «house», «bakery», «thank you». Fin del capítulo 1.", "en": "In the evening, you listen to your grandfather’s tape again. This time, some words stand out: “house”, “bakery”, “thank you”. End of chapter 1."}}
+  ]}
+ ]
+}

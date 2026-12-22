@@ -1,0 +1,39 @@
+"""python nouveau/atelier/chapitres.py : range les textes validés de histoires/*.md dans langues/chapitres/*.json, pour le jeu.
+Les répliques ne se corrigent que dans histoires/ : relancer ensuite ce script. Clé d'une réplique : scène.rang (« 5.7 »)."""
+import json, os, re
+ICI = os.path.dirname(os.path.abspath(__file__)); TEXTES, SORTIE = ICI + '/../../histoires/', ICI + '/../langues/chapitres/'
+VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es']), 'edimbourg': ('en', ['fr', 'es'])}
+FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1'}
+QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafor', 'Okafor': 'okafor', 'Monsieur Okafor': 'okafor', 'Sam': 'sam', 'Doña Meche': 'meche', 'Cliente': 'meche', 'Rosa': 'rosa', 'Don Leo': 'leo', 'Leo': 'leo', 'Tom': 'tom', 'Pemberton': 'pemberton', 'Monsieur Pemberton': 'pemberton', 'Mrs Patel': 'patel'}
+
+def lignes(nom):
+    """toutes les lignes de tableau d'un fichier, avec le titre qui les précède"""
+    titre, scene = '', 0
+    for l in open(TEXTES + nom + '.md', encoding='utf-8'):
+        if l.startswith('## '): titre = l[3:].strip(); scene += 1
+        elif l.startswith('| ') and not re.match(r'\| (Qui|Moment|---)', l): yield scene, titre, [c.strip() for c in l.strip().strip('|').split('|')]
+
+def repliques(nom):
+    out, rang = {}, {}
+    for s, _, (qui, *textes) in lignes(nom):
+        assert len(textes) == 3 and all(textes), (nom, s, textes)
+        rang[s] = rang.get(s, 0) + 1; out[f'{s}.{rang[s]}'] = (QUI[qui.split(' (')[0]], textes)
+    return out
+
+def bavardages(nom):
+    out = {}
+    for _, titre, (_, niveau, *textes) in lignes(nom):
+        assert len(textes) == 3 and all(textes), (nom, titre, textes)
+        l = out.setdefault(QUI[titre.split(',')[0]], [])
+        if niveau == 'Je débute': l.append([textes])
+        else: l[-1].append(textes)
+    assert all(len(m) == 2 for l in out.values() for m in l), nom
+    return out
+
+if __name__ == '__main__':
+    os.makedirs(SORTIE, exist_ok=True)
+    for ville, (langue, aides) in VILLES.items():
+        f = FICHIERS[ville]; a, b = repliques(f), repliques(f + '-niveau2'); assert {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
+        d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1], b[k][1]]} for k in a}, 'bavardages': bavardages(f + '-bavardages')}
+        with open(SORTIE + ville + '-1.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+        print(ville, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards')

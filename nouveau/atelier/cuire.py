@@ -2,6 +2,7 @@
 Le soleil direct du jour n'est pas cuit : le jeu le calcule avec une ombre dessinée une seule fois. Le soir est cuit en entier.
 Fichiers : <ville>.bin (sommets puis triangles) et <ville>-3d.json (tranches, échelles, matières)."""
 import sys, json, time, importlib
+from scipy.spatial import cKDTree
 import kit; from kit import *
 ville, OUT = sys.argv[1], sys.argv[2]; SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 64; os.makedirs(OUT, exist_ok=True); t0 = time.time(); dit = lambda *a: print(*a, round(time.time() - t0), 's', flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -40,6 +41,16 @@ def cuire(filtre):
     dit('cuisson', filtre); return r
 dit('construit', sum(len(o.data.polygons) for o in objs), 'faces', sum(len(o.data.loops) for o in objs), 'coins')
 eclairage('jour'); g1 = cuire({'INDIRECT'}); eclairage('jour', False); g2 = cuire({'DIRECT'}); eclairage('soir'); g3 = cuire({'DIRECT', 'INDIRECT'})
+np.savez(f'{OUT}/{ville}-gi.npz', *g1, *g2, *g3)
+# ce que la caméra du jeu peut voir ne doit jamais être retiré : des rayons partent de toutes ses places, de près, de loin et au loin
+vus = {o.name: set() for o in objs}; dg = bpy.context.evaluated_depsgraph_get()
+for x in np.arange(-18, 19, 3.):
+    for y, z, pi_ in ((-36, 11, -.12), (-26, 11, -.2), (-12, 7, -.4), (-4, 6.5, -.45)):
+        for u in np.linspace(-.62, .62, 110):
+            for v in np.linspace(-.34, .34, 62):
+                dr = Vector((u, math.cos(pi_) - v * math.sin(pi_), math.sin(pi_) + v * math.cos(pi_))).normalized(); ok, _, _, i, ob, _ = sc.ray_cast(dg, Vector((x, y, z)), dr)
+                if ok and ob.name in vus: vus[ob.name].add(i)
+dit('faces vues', sum(map(len, vus.values())))
 V, T_, n0 = [], [], 0; S_ = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 1e-9, 1) ** (1 / 2.4) - .055)
 for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     me = o.data; M = np.array(o.matrix_world); nl, nv, nf = len(me.loops), len(me.vertices), len(me.polygons); get = lambda d, k, n, t=np.float32: (lambda x: (d.foreach_get(k, x), x)[1])(np.empty(n, t))
@@ -58,6 +69,11 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
             for _ in range(3):
                 for g_ in (fi, pl):
                     n_ = g_.max() + 1; k = np.bincount(g_[bon], minlength=n_); s_ = np.stack([np.bincount(g_[bon], a[bon, c], n_) for c in range(3)], 1) / np.maximum(k, 1)[:, None]; r_ = ~bon & (k[g_] > 0); a[r_] = s_[g_[r_]]; bon |= r_
+    vu = np.zeros(nf, bool); vu[list(vus[o.name])] = True; secours = 0
+    if nom != 'pave':
+        for a in (a1, a2, a3):   # une face vue mais sans aucune lumière connue prend celle du coin éclairé le plus proche
+            l = a.max(1); h = np.zeros(nf); np.maximum.at(h, fi, l); mal = (vu & (h < .012))[fi]; bon = l > .02
+            if mal.any() and bon.any(): secours += int(mal.sum()); a[mal] = a[bon][cKDTree(co[vi[bon]]).query(co[vi[mal]], workers=-1)[1]]
     # normale d'un coin : celle de la plus grande face voisine (les arêtes biseautées paraissent rondes), sinon la sienne
     if lisse: cn = vn[vi]
     else:
@@ -65,6 +81,7 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     # faces jamais vues : dessous, dos (la caméra regarde toujours vers le fond), et tout ce qui n'a ni soleil ni ciel
     gi = a1 + a2; clair = np.zeros(nf); np.maximum.at(clair, fi, gi.max(1) + a3.max(1)); garde = (clair > .012) & ((fn[:, 2] > -.6) | (nom in ('tissu', 'feuille', 'objet'))) & ((fn[:, 1] < .72) | (nom in ('tissu', 'feuille', 'objet')))
     ctr = np.zeros((nf, 3)); np.add.at(ctr, fi, co[vi]); ctr /= lt[:, None]; garde &= ~((ctr[:, 1] > 12) & (fn[:, 1] > .25)) & (ctr[:, 2] > -.5) | (nom in ('terre',))
+    if nom != 'pave': dit(nom, 'faces vues qui auraient manqué', int((vu & ~garde).sum()), 'coins sans lumière', secours); garde |= vu
     if nom == 'pave': garde &= fn[:, 2] > .3   # entre deux pavés, on ne voit que le fond sombre
     me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = get(me.loop_triangles, 'loops', nt * 3, np.int32).reshape(-1, 3); tp = get(me.loop_triangles, 'polygon_index', nt, np.int32); tl = tl[garde[tp]]
     if not len(tl): continue

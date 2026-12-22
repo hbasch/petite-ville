@@ -146,7 +146,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 /* ---------- téléphone ---------- */
 @media(max-width:760px){
   #accueil{padding-top:calc(4.3rem + env(safe-area-inset-top))}
-  #plaque{display:none}#mission{max-width:calc(100vw - 9.5rem);padding:.5rem 1rem .55rem .55rem;gap:.6rem}#mission svg{width:2.1rem;height:2.1rem;padding:.4rem}#mission span{font-size:1rem}
+  #plaque{display:none}#mission{max-width:calc(100vw - 11.2rem);padding:.5rem 1rem .55rem .55rem;gap:.6rem}#mission svg{width:2.1rem;height:2.1rem;padding:.4rem}#mission span{font-size:1rem}
   .rond{width:2.75rem;height:2.75rem}#coin{gap:.45rem}#aide{display:none}
   #bulle{padding:1.3rem 1.2rem 1rem}#dit{font-size:1.3rem}.rep{font-size:1.1rem}
   #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}

@@ -1,0 +1,143 @@
+{
+ "titre": {"en": "Chapter 1: Rien à louer", "es": "Capítulo 1: Rien à louer"},
+ "persos": {"okafor": {"nom": "M. Okafor", "modele": "okafor"}, "pemberton": {"nom": "M. Pemberton", "modele": "pemberton"}},
+ "habitants": [
+  {"id": "maya", "pres": "GALERIE", "dx": -3.0, "dy": -2.4, "cap": -0.2},
+  {"id": "tom", "pres": "Boulangerie Tom", "dx": -0.7, "dy": -1.15, "cap": 0.1},
+  {"id": "rosa", "pres": "GALERIE", "dx": 0.2, "dy": -1.7, "cap": -0.2},
+  {"id": "leo", "x": -10.2, "y": -0.7, "cap": 0.4},
+  {"id": "chat", "x": 2.6, "y": -0.8, "cap": -0.6},
+  {"id": "pemberton", "pres": "GALERIE", "dx": 2.8, "dy": -2.6, "cap": -0.4}
+ ],
+ "promeneurs": [
+  {"id": "sam", "points": [[-12, -3.6], [-3.5, -5.2], [8, -4.6], [13, -3], [4.5, -3.2], [-6, -2.4]]},
+  {"id": "okafor", "points": [[17, -4.6], [7, -6.4], [-8, -6.4], [-17, -5], [-5, -4], [9, -2.4]]}
+ ],
+ "bavarde": {"maya": 8, "tom": 6, "rosa": 10, "leo": 9, "okafor": 7, "pemberton": 7},
+ "mots": [
+  {"mot": "Bonjour !", "en": "Hello!", "es": "¡Buenos días!"},
+  {"mot": "s'il vous plaît", "en": "please", "es": "por favor"},
+  {"mot": "l'étage", "en": "the floor", "es": "el piso"},
+  {"mot": "le colis", "en": "the parcel", "es": "el paquete"},
+  {"mot": "la clé", "en": "the key", "es": "la llave"},
+  {"mot": "au deuxième", "en": "on the second floor", "es": "en el segundo piso"},
+  {"mot": "la poubelle jaune", "en": "the yellow bin", "es": "el bote amarillo"},
+  {"mot": "le matelas", "en": "the mattress", "es": "el colchón"},
+  {"mot": "la terre", "en": "the soil", "es": "la tierra"},
+  {"mot": "Je suis désolé, désolée.", "en": "I'm sorry.", "es": "Lo siento."}
+ ],
+ "etapes": [
+  {"qui": "maya", "but": {"en": "Ask Maya for help, in front of the building", "es": "Pide ayuda a Maya, frente al edificio"}, "soir": false, "avant": {"recit": {"en": "You arrive in front of the building with your suitcase and an address: third floor. The door code doesn't work.", "es": "Llegas al edificio con tu maleta y una dirección: tercer piso. El código de la puerta no funciona."}}, "suite": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   {"recit": {"en": "She looks at the ad on your phone. The photo shows a living room with a sea view.", "es": "Mira el anuncio en tu teléfono. La foto muestra una sala con vista al mar."}},
+   "1.6",
+   "1.7",
+   "1.8",
+   "1.9"
+  ]},
+  {"qui": "tom", "but": {"en": "Buy a croissant at Tom's bakery", "es": "Compra un cruasán en la panadería de Tom"}, "place": {"maya": ["Boulangerie Tom", 1.4, -2.2]}, "suite": [
+   {"choix": [["2.1", "2.2", "2.3", "2.4", "2.5"], ["2.5"]]},
+   {"touche": "croissant", "parmi": ["baguette", "croissant", "pomme"]},
+   "2.6",
+   "2.7",
+   "2.8",
+   {"touche": "1,30 €", "parmi": ["1,30 €", "3,10 €", "13 €"]},
+   "2.9",
+   "2.10",
+   "2.11",
+   "2.12"
+  ]},
+  {"qui": "rosa", "but": {"en": "Go and see Rosa", "es": "Ve a ver a Rosa"}, "place": {"maya": null}, "avant": {"recit": {"en": "Rosa, the florist, lives on the first floor and looks after the building. Downstairs, the caretaker's room has been empty for a year.", "es": "Rosa, la florista, vive en el primer piso y cuida el edificio. Abajo, la portería lleva un año vacía."}}, "suite": [
+   "3.1",
+   {"demande": "nom"},
+   "3.2",
+   "3.3",
+   {"demande": "pays"},
+   "3.4",
+   "3.5",
+   "3.6",
+   {"choix": [["3.7"], ["3.8"]]},
+   {"recit": {"en": "Rosa opens the cupboard. A mountain of boxes comes crashing down.", "es": "Rosa abre el armario. Una montaña de cajas se viene abajo."}},
+   "3.9",
+   "3.10",
+   {"maison": "cle", "nom": "la clé"}
+  ]},
+  {"qui": "rosa", "but": {"en": "Take the parcels from Rosa", "es": "Recoge los paquetes de Rosa"}, "avant": {"recit": {"en": "First night on the floor, in your coat. In the morning, the parcels are waiting.", "es": "Primera noche en el suelo, con tu abrigo. Por la mañana, los paquetes esperan."}}, "suite": [
+   "4.1",
+   {"touche": "4e", "parmi": ["1er", "2e", "3e", "4e", "5e"], "montre": "petit_carton"},
+   "4.2",
+   {"choix": [["4.3", "4.4"], [{"aide": {"en": "I understood the floor.", "es": "Entendí el piso."}}]]},
+   {"touche": "2e", "parmi": ["1er", "2e", "3e", "4e", "5e"], "montre": "grand_carton"}
+  ]},
+  {"qui": "okafor", "but": {"en": "Deliver the big box to Mr Okafor", "es": "Entrega la caja grande al señor Okafor"}, "place": {"okafor": ["GALERIE", -1.6, -2.8]}, "suite": [
+   {"recit": {"en": "Second floor. A note on the door: “I work nights. Do not ring in the morning!”", "es": "Segundo piso. Una nota en la puerta: «Trabajo de noche. ¡No toque el timbre por la mañana!»"}},
+   {"choix": [[{"aide": {"en": "Leave the parcel quietly", "es": "Dejar el paquete sin ruido"}}, "4.7"], [{"aide": {"en": "Ring the bell anyway", "es": "Tocar el timbre de todos modos"}}, {"met": "sonne"}, "4.5", "4.6"]]}
+  ]},
+  {"qui": "leo", "but": {"en": "Deliver the small box to Leo", "es": "Entrega la caja pequeña a Leo"}, "place": {"leo": ["GALERIE", -3.6, -3.4], "okafor": null}, "suite": [
+   {"recit": {"en": "Fourth floor. A trumpet. You wait for the end of the tune before knocking.", "es": "Cuarto piso. Una trompeta. Esperas el final de la canción para tocar la puerta."}},
+   "4.8",
+   {"choix": [["4.9", "4.11"], ["4.10", "4.12"]]}
+  ]},
+  {"qui": "pemberton", "but": {"en": "Deliver the last parcel to Mr Pemberton", "es": "Entrega el último paquete al señor Pemberton"}, "avant": {"recit": {"en": "One parcel left, for the third floor: the man whose flat you were looking for.", "es": "Queda un paquete, para el tercer piso: el hombre cuyo departamento buscabas."}}, "suite": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   {"recit": {"en": "The door closes. Then it opens again, just a crack.", "es": "La puerta se cierra. Luego se vuelve a abrir, apenas un poco."}},
+   "5.6"
+  ]},
+  {"qui": "maya", "but": {"en": "Sort the rubbish with Maya", "es": "Separa la basura con Maya"}, "soir": true, "avant": {"recit": {"en": "Bin night. In Paris, every object has its own colour.", "es": "Noche de basura. En París, cada cosa tiene su color."}}, "suite": [
+   "6.1",
+   "6.2",
+   "6.3",
+   {"touche": "bac_jaune", "parmi": ["bac_jaune", "bac_blanc", "bac_vert"], "montre": "journal"},
+   {"touche": "bac_vert", "parmi": ["bac_jaune", "bac_blanc", "bac_vert"], "montre": "banane"},
+   "6.4",
+   "6.5",
+   {"touche": "bac_blanc", "parmi": ["bac_jaune", "bac_blanc", "bac_vert"], "montre": "bouteille"},
+   "6.6",
+   "6.7",
+   "6.8",
+   "6.9"
+  ]},
+  {"qui": "leo", "but": {"en": "Get the mattress from Leo: pay, help or persuade", "es": "Consigue el colchón de Leo: pagar, ayudar o convencer"}, "soir": false, "avant": {"recit": {"en": "The floor of your room is hard. Leo has a mattress in his cellar.", "es": "El suelo de tu cuarto es duro. Leo tiene un colchón en el sótano."}}, "suite": [
+   "7.1",
+   "7.2",
+   {"choix": [["7.3"], ["7.4", "7.5", {"recit": {"en": "You do his shopping. Bread, three apples, four floors.", "es": "Le haces las compras. Pan, tres manzanas, cuatro pisos."}}], ["7.6", "7.7", "7.8", "7.9"]]},
+   "7.10",
+   {"maison": "lit", "nom": "le matelas"}
+  ]},
+  {"qui": "rosa", "but": {"en": "Plant the seeds with Rosa", "es": "Siembra las semillas con Rosa"}, "place": {"leo": null}, "avant": {"recit": {"en": "In the courtyard, a forgotten planter. Rosa puts a packet of seeds on your windowsill.", "es": "En el patio, una jardinera olvidada. Rosa deja un sobre de semillas en tu ventana."}}, "suite": [
+   "8.1",
+   "8.2",
+   "8.3",
+   "8.4",
+   {"ordre": ["terre", "graines", "eau"]},
+   "8.5",
+   {"maison": "pot", "nom": "les radis"}
+  ]},
+  {"qui": "rosa", "but": {"en": "Introduce yourself to the neighbours", "es": "Preséntate a los vecinos"}, "place": {"okafor": ["GALERIE", -1.4, -2.6], "leo": ["GALERIE", -2.6, -3.6], "maya": ["GALERIE", 1.6, -2.4], "pemberton": ["GALERIE", 2.8, -3.4]}, "sansAide": true, "avant": {"recit": {"en": "The week is over. Everyone meets in the courtyard to decide. Today, the help disappears.", "es": "La semana terminó. Todos se reúnen en el patio para decidir. Hoy desaparece la ayuda."}}, "suite": [
+   "9.1",
+   "9.2",
+   {"dis": "9.3", "pieges": ["2.7", "5.2"]},
+   "9.4",
+   {"dis": "9.5", "pieges": ["7.1", "4.3"]},
+   {"si": "sonne", "alors": [{"qui": "okafor", "dit": ["Un jour, il est huit heures, et on sonne…", "One day, it's eight o'clock, and someone rings…", "Un día, son las ocho, y tocan el timbre…"]}, {"recit": {"en": "He looks at you for a long time. Then he raises his hand: it is a yes.", "es": "Te mira un buen rato. Luego levanta la mano: es un sí."}}], "sinon": ["9.6"]},
+   "9.7",
+   "9.8",
+   "9.9",
+   "9.10"
+  ]},
+  {"qui": "pemberton", "but": {"en": "Find out where the water comes from", "es": "Averigua de dónde viene el agua"}, "soir": true, "place": {"okafor": null, "leo": null}, "avant": {"recit": {"en": "In the evening, in your room. Drip. A drop falls on your bed. Then another. It comes from the third floor.", "es": "Por la noche, en tu cuarto. Ploc. Cae una gota sobre tu cama. Luego otra. Viene del tercer piso."}}, "suite": [
+   "10.1",
+   "10.2",
+   {"recit": {"en": "Under your door, a letter for “the caretaker”. One sentence is underlined: “The caretaker’s room is for sale.”", "es": "Debajo de tu puerta, una carta para «el portero». Una frase está subrayada: «La portería está en venta.»"}},
+   {"recit": {"en": "End of chapter 1.", "es": "Fin del capítulo 1."}}
+  ]}
+ ]
+}

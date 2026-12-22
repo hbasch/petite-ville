@@ -1,6 +1,6 @@
 # Coyoacán, chapitre 1 : niveau « Je me débrouille »
 
-*Écrit le 22 décembre 2026. À relire par un natif avant toute voix. Même histoire, mêmes gestes et mêmes choix qu'au niveau « Je débute » (`coyoacan-1.md`, où se trouvent les indications de scène).*
+*Écrit le 22 décembre 2026. Même histoire, mêmes gestes et mêmes choix qu'au niveau « Je débute » (`coyoacan-1.md`, où se trouvent les indications de scène).*
 
 ## 1. La plaza
 
@@ -22,7 +22,7 @@
 | Lupita (erreur) | No, eso es un taco. ¡El tamal es el que está en la hoja! | No, that's a taco. The tamal is the one in the leaf! | Non, ça, c'est un taco. Le tamal, c'est celui qui est dans la feuille ! |
 | Lupita | ¿Le pones salsa? Cuidado, que esta sí pica. | Do you want salsa on it? Careful, this one really is hot. | Tu mets de la salsa ? Attention, celle-ci pique vraiment. |
 | Toi | ¡Ay! ¿Me das un vaso de agua, por favor? | Ow! Can you give me a glass of water, please? | Aïe ! Tu me donnes un verre d'eau, s'il te plaît ? |
-| Lupita | ¡Ja, ja! Te lo dije. Toma, bebe despacio. | Ha ha! I told you. Here, drink slowly. | Ha ha ! Je te l'avais dit. Tiens, bois doucement. |
+| Lupita | ¡Ja, ja! Te lo dije. Ten, tómala despacio. | Ha ha! I told you. Here, drink slowly. | Ha ha ! Je te l'avais dit. Tiens, bois doucement. |
 | Toi | Gracias, tía. ¡Está buenísimo! | Thank you, auntie. It's delicious! | Merci, tata. C'est délicieux ! |
 | Lupita | ¡Ay! ¡Me lastimé el pie! | Ouch! I've hurt my foot! | Aïe ! Je me suis fait mal au pied ! |
 | Maya | ¡No se mueva, doña Lupita! Voy por el doctor. | Don't move, Lupita! I'll get the doctor. | Ne bougez pas, Lupita ! Je vais chercher le docteur. |
@@ -76,17 +76,17 @@
 
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
-| Doña Meche | Buenos días. ¿Me pones dos tacos, por favor? Tengo prisa. | Good morning. Can I have two tacos, please? I'm in a hurry. | Bonjour. Tu me mets deux tacos, s'il te plaît ? Je suis pressée. |
+| Doña Meche | Buenos días. ¿Me das dos tacos, por favor? Tengo prisa. | Good morning. Can I have two tacos, please? I'm in a hurry. | Bonjour. Tu me mets deux tacos, s'il te plaît ? Je suis pressée. |
 | Lupita (erreur) | Te pidió dos, mi cielo. ¡Dos! | She asked you for two, my darling. Two! | Elle t'en a demandé deux, mon trésor. Deux ! |
 | Toi | Aquí están sus dos tacos, señora. | Here are your two tacos, ma'am. | Voici vos deux tacos, madame. |
 | Doña Meche | ¿Y no hay salsa? La roja me hace llorar. Mejor la verde. | And there's no salsa? The red one makes me cry. The green one's better. | Et il n'y a pas de salsa ? La rouge me fait pleurer. Plutôt la verte. |
 | Toi | Aquí tiene la verde. ¡Buen provecho! | Here's the green one. Enjoy your meal! | Voici la verte. Bon appétit ! |
 | Rosa | Hola. Quisiera una sopa bien caliente, por favor. | Hi. I'd like a nice hot soup, please. | Bonjour. Je voudrais une soupe bien chaude, s'il te plaît. |
 | Toi | Claro. ¿La quiere grande o chica? | Of course. Would you like it large or small? | Bien sûr. Vous la voulez grande ou petite ? |
-| Rosa | ¡La más grande que tengas! No como desde ayer. | The biggest you have! I haven't eaten since yesterday. | La plus grande que tu aies ! Je n'ai pas mangé depuis hier. |
+| Rosa | ¡La más grande que tengas! No he comido nada desde ayer. | The biggest you have! I haven't eaten since yesterday. | La plus grande que tu aies ! Je n'ai pas mangé depuis hier. |
 | Don Leo | Lo de siempre, por favor. Lupita ya sabe. | The usual, please. Lupita knows. | Comme d'habitude, s'il te plaît. Lupita sait. |
 | Toi | Es mi primer día, señor. ¿Qué pide siempre? | It's my first day, sir. What do you usually order? | C'est mon premier jour, monsieur. Vous prenez quoi, d'habitude ? |
-| Don Leo | Tres tacos y un agua de jamaica sin hielo. Hace cuarenta años. | Three tacos and a hibiscus drink with no ice. For forty years. | Trois tacos et une boisson à l'hibiscus sans glace. Depuis quarante ans. |
+| Don Leo | Tres tacos y un agua de jamaica sin hielo. Desde hace cuarenta años. | Three tacos and a hibiscus drink with no ice. For forty years. | Trois tacos et une boisson à l'hibiscus sans glace. Depuis quarante ans. |
 | Toi | Muy bien. Son sesenta pesos, por favor. | Very good. That's sixty pesos, please. | Très bien. Ça fait soixante pesos, s'il vous plaît. |
 | Don Leo | Ah, hoy no traigo dinero. Apúntalo, te pago mañana. | Ah, I haven't got any money on me today. Put it on my tab, I'll pay you tomorrow. | Ah, je n'ai pas d'argent sur moi. Note-le, je te paie demain. |
 | Lupita | Eso me dice desde el año pasado. | He's been telling me that since last year. | Il me dit ça depuis l'année dernière. |
@@ -132,7 +132,7 @@
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
 | Toi | Tía, encontré esta carta en el cuaderno. ¿Qué es? | Auntie, I found this letter in the notebook. What is it? | Tata, j'ai trouvé cette lettre dans le cahier. C'est quoi ? |
-| Lupita | Nada, nada. Cosas de papeles. | Nothing, nothing. Just paperwork. | Rien, rien. De la paperasse. |
+| Lupita | Nada, nada. Puro papeleo. | Nothing, nothing. Just paperwork. | Rien, rien. De la paperasse. |
 | Toi | Aquí dice que debemos tres mil pesos. | It says here that we owe three thousand pesos. | C'est écrit qu'on doit trois mille pesos. |
 | Lupita | Mañana hablamos, mi cielo. Hoy fue un buen día. | We'll talk tomorrow, my darling. Today was a good day. | On en parle demain, mon trésor. Aujourd'hui, c'était une belle journée. |
 | Toi | ¿Y la mujer de la foto? Se parece a mí. | And the woman in the photo? She looks like me. | Et la femme sur la photo ? Elle me ressemble. |

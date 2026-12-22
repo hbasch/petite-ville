@@ -42,7 +42,9 @@ def decouper(v, f, pas=1.):
         if eu * ew > .25: nu, nw = max(nu, 2 if eu > .3 else 1), max(nw, 2 if ew > .3 else 1)
         if nu * nw == 1: G.append(q); continue
         neuf = True; coin = {(0, 0): q[0], (nu, 0): q[1], (nu, nw): q[2], (0, nw): q[3]}
-        g = lambda i, j: coin[i, j] if (i, j) in coin else pt((a * (1 - i / nu) + b * i / nu) * (1 - j / nw) + (d * (1 - i / nu) + c * i / nu) * j / nw)
+        # coupes décalées : à intervalles réguliers, elles tomberaient toutes sous les joints d'un toit ou sous les lettres d'une enseigne
+        fr = lambda i, n, p0, p1: 0. if i == 0 else 1. if i == n else (i + .19) / n if tuple(np.round(p0, 3)) < tuple(np.round(p1, 3)) else (i - .19) / n
+        def g(i, j): s, r = fr(i, nu, a, b), fr(j, nw, a, d); return coin[i, j] if (i, j) in coin else pt((a * (1 - s) + b * s) * (1 - r) + (d * (1 - s) + c * s) * r)
         G += [[g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)] for i in range(nu) for j in range(nw)]
     return (np.array(P), G) if neuf else (v, f)
 class Chantier:
