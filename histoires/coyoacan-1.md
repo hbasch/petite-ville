@@ -185,3 +185,117 @@ Au mur, une vieille photo : une jeune femme devant la fonda. Elle te ressemble.
 | Lupita | Tu abuela. | Your grandmother. | Ta grand-mère. |
 
 Fin du chapitre 1. Le chapitre 2 s'ouvre sur la dette.
+
+# Missions ajoutées, dans l'esprit du jeu d'origine
+
+*Écrit le 22 décembre 2026 à la demande de l'utilisateur (« fait les mêmes missions, inspirées par KCD2 »). Pas encore lu par lui. L'ordre de jeu est dans `nouveau/histoires/coyoacan-1.json`.*
+
+## 11. El recetario
+
+Le lendemain du premier service. Le petit cahier rouge des recettes a disparu.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Lupita | ¡Mi recetario! ¡No está! | My recipe book! It's gone! | Mon cahier de recettes ! Il n'est plus là ! |
+| Toi | ¿De qué color es? | What colour is it? | Il est de quelle couleur ? |
+| Lupita | Rojo. Es chico y muy viejo. | Red. It's small and very old. | Rouge. Il est petit et très vieux. |
+| Toi | ¿Quién vino ayer? | Who came yesterday? | Qui est venu hier ? |
+| Lupita | Meche, Rosa y Leo. | Meche, Rosa and Leo. | Meche, Rosa et Leo. |
+| Toi | Voy a buscarlo, tía. | I'm going to look for it, auntie. | Je vais le chercher, tata. |
+
+## 12. La denuncia
+
+L'agent Juárez prend la déclaration : décrire le cahier, donner son prénom, l'épeler, retenir le numéro.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Oficial Juárez | Buenos días. ¿Qué pasó? | Good morning. What happened? | Bonjour. Qu'est-ce qui s'est passé ? |
+| Toi | Buenos días. No está el recetario de mi tía. | Good morning. My aunt's recipe book is gone. | Bonjour. Le cahier de recettes de ma tante a disparu. |
+| Toi | Buenas noches. Tengo sueño. | Good night. I'm sleepy. | Bonne nuit. J'ai sommeil. |
+| Oficial Juárez | ¿Sueño? ¡Son las nueve de la mañana! | Sleepy? It's nine in the morning! | Sommeil ? Il est neuf heures du matin ! |
+| Oficial Juárez | ¿Cómo es? | What does it look like? | Il est comment ? |
+| Toi | Es rojo y chico. | It's red and small. | Il est rouge et petit. |
+| Toi | Es verde y grande. | It's green and big. | Il est vert et grand. |
+| Oficial Juárez | ¿Verde? La señora Lupita dice que es rojo. | Green? Mrs Lupita says it's red. | Vert ? Madame Lupita dit qu'il est rouge. |
+| Oficial Juárez | ¿Cómo se llama usted? | What's your name? | Comment vous appelez-vous ? |
+| Toi | Me llamo {n}. | My name is {n}. | Je m'appelle {n}. |
+| Oficial Juárez | ¿Cómo se escribe? | How do you spell it? | Ça s'écrit comment ? |
+| Toi | {sp} | Your first name, letter by letter | Ton prénom, lettre par lettre |
+| Toi | {sw} | Your first name, letter by letter | Ton prénom, lettre par lettre |
+| Oficial Juárez | ¿Perdón? Otra vez, por favor. | Sorry? Again, please. | Pardon ? Encore une fois, s'il vous plaît. |
+| Oficial Juárez | Su número es ocho, tres, uno. | Your number is eight, three, one. | Votre numéro est le huit, trois, un. |
+| Toi | Ocho, tres, uno. ¡Gracias! | Eight, three, one. Thank you! | Huit, trois, un. Merci ! |
+| Toi | ¿Ocho, uno, tres? | Eight, one, three? | Huit, un, trois ? |
+| Oficial Juárez | No. Ocho, tres, uno. | No. Eight, three, one. | Non. Huit, trois, un. |
+| Oficial Juárez | Hable con Maya. Ella toma fotos de la plaza. | Talk to Maya. She takes photos of the square. | Parlez à Maya. Elle prend des photos de la place. |
+
+## 13. La pomada
+
+À la pharmacie, le docteur Okafor a préparé une pommade pour le pied de Lupita.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Dr. Okafor | ¡Hola! ¿Cómo está el pie de la señora? | Hi! How is Mrs Lupita's foot? | Bonjour ! Comment va le pied de madame Lupita ? |
+| Toi | Más o menos. Le duele. | So-so. It hurts. | Comme ci, comme ça. Elle a mal. |
+| Dr. Okafor | Tome esta pomada. Dos veces al día. | Take this cream. Twice a day. | Prenez cette pommade. Deux fois par jour. |
+| Toi | ¿Dos veces al día? | Twice a day? | Deux fois par jour ? |
+| Toi | ¿Diez veces al día? | Ten times a day? | Dix fois par jour ? |
+| Dr. Okafor | ¡No, no! Dos. Es pomada, no es sopa. | No, no! Two. It's cream, not soup. | Non, non ! Deux. C'est de la pommade, pas de la soupe. |
+| Dr. Okafor | Eso es. Son cuarenta pesos. | That's right. That's forty pesos. | C'est ça. Ça fait quarante pesos. |
+| Toi | Aquí tiene. Gracias, doctor. | Here you are. Thank you, doctor. | Voilà. Merci, docteur. |
+
+## 14. La foto de Maya
+
+Maya a photographié la fonda la veille.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Maya | ¡Hola! ¿Buscas el recetario? | Hi! Are you looking for the recipe book? | Salut ! Tu cherches le cahier de recettes ? |
+| Toi | Sí. ¿Tienes una foto de ayer? | Yes. Do you have a photo from yesterday? | Oui. Tu as une photo d'hier ? |
+| Maya | Sí, mira. ¿Quién es? | Yes, look. Who is it? | Oui, regarde. C'est qui ? |
+| Toi | ¡Es don Leo! Con un cuaderno rojo. | It's don Leo! With a red notebook. | C'est don Leo ! Avec un cahier rouge. |
+| Maya | Ay, don Leo… | Oh, don Leo… | Ah, don Leo… |
+
+## 15. Don Leo miente
+
+Don Leo commence par mentir. Une fois la preuve montrée, c'est toi qui décides : pardonner, le faire travailler, ou tout dire à Lupita. Le choix compte plus tard.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Don Leo | ¡Hola! ¿Hay tacos hoy? | Hi! Are there tacos today? | Bonjour ! Il y a des tacos aujourd'hui ? |
+| Toi | Don Leo, ¿tiene el recetario? | Don Leo, do you have the recipe book? | Don Leo, vous avez le cahier de recettes ? |
+| Don Leo | ¿Yo? ¡No! ¿Qué recetario? | Me? No! What recipe book? | Moi ? Non ! Quel cahier ? |
+| Toi | Mire esta foto, don Leo. | Look at this photo, don Leo. | Regardez cette photo, don Leo. |
+| Toi | Está bien. Perdón. | All right. Sorry. | D'accord. Pardon. |
+| Don Leo | No pasa nada. ¡Adiós! | No problem. Goodbye! | Ce n'est rien. Au revoir ! |
+| Don Leo | Ay… Sí. Lo tengo yo. Quiero cocinar en casa. No tengo dinero. | Oh… Yes. I have it. I want to cook at home. I have no money. | Ah… Oui. C'est moi qui l'ai. Je veux cuisiner chez moi. Je n'ai pas d'argent. |
+| Toi | Está bien, don Leo. Es nuestro secreto. | It's all right, don Leo. It's our secret. | C'est bon, don Leo. C'est notre secret. |
+| Don Leo | ¡Gracias! Eres muy amable. | Thank you! You're very kind. | Merci ! C'est très gentil. |
+| Toi | Usted ayuda en la fonda, y come con nosotros. | You help at the fonda, and you eat with us. | Vous aidez à la fonda, et vous mangez avec nous. |
+| Don Leo | ¿Lavar platos? Bueno… ¡Con mucho estilo! | Wash dishes? Well… With great style! | Faire la vaisselle ? Bon… Avec beaucoup de style ! |
+| Toi | Tiene que hablar con mi tía. | You have to talk to my aunt. | Il faut en parler à ma tante. |
+| Don Leo | ¿Con Lupita? Ay… ¡Mejor con la policía! | To Lupita? Oh… I'd rather talk to the police! | À Lupita ? Oh là… Plutôt à la police ! |
+| Don Leo | Toma. Un hombre de amarillo lo quería comprar. | Here. A man in yellow wanted to buy it. | Tiens. Un homme en jaune voulait l'acheter. |
+| Toi | ¿Un hombre de amarillo? | A man in yellow? | Un homme en jaune ? |
+| Don Leo | ¡Sí! ¡Ese! ¡Allá va! | Yes! That one! There he goes! | Oui ! Lui ! Le voilà qui file ! |
+
+## 16. Una postal
+
+À la poste, chez don Ernesto. On choisit une phrase par ligne.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Don Ernesto | Buenos días. ¿Una postal? | Good morning. A postcard? | Bonjour. Une carte postale ? |
+| Toi | Sí. Es para mi familia. | Yes. It's for my family. | Oui. C'est pour ma famille. |
+| Don Ernesto | El timbre: veinte pesos, por favor. | The stamp: twenty pesos, please. | Le timbre : vingt pesos, s'il vous plaît. |
+| Toi | Aquí tiene. | Here you are. | Voilà. |
+| Don Ernesto | Gracias. Escriba aquí. | Thank you. Write here. | Merci. Écrivez ici. |
+| Toi | Estoy bien. | I'm fine. | Je vais bien. |
+| Toi | Los extraño mucho. | I miss you very much. | Vous me manquez beaucoup. |
+| Toi | Tengo mucho calor. | I'm very hot. | J'ai très chaud. |
+| Toi | Coyoacán es precioso. | Coyoacán is beautiful. | Coyoacán est magnifique. |
+| Toi | ¡Hay flores en todas partes! | There are flowers everywhere! | Il y a des fleurs partout ! |
+| Toi | La salsa pica mucho. | The salsa is very hot. | La salsa pique beaucoup. |
+| Toi | Trabajo en la fonda. | I work at the fonda. | Je travaille à la fonda. |
+| Toi | Tengo una nueva amiga, Maya. | I have a new friend, Maya. | J'ai une nouvelle amie, Maya. |
+| Don Ernesto | Muy bonito. ¡Hasta luego! | Very nice. See you later! | Très joli. À bientôt ! |

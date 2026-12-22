@@ -136,3 +136,115 @@
 | --- | --- | --- | --- |
 | Toi | Oh non… Ça coule du plafond ! | Oh no… It's dripping from the ceiling! | Ay, no… ¡Gotea del techo! |
 | Pemberton (au loin) | Mais enfin, qui fait couler de l'eau à cette heure-ci ? | Good grief, who's running water at this hour? | Pero bueno, ¿quién abre el agua a esta hora? |
+
+# Missions ajoutées, dans l'esprit du jeu d'origine
+
+*Écrit le 22 décembre 2026 à la demande de l'utilisateur (« fait les mêmes missions, inspirées par KCD2 »). Pas encore lu par lui. L'ordre de jeu est dans `nouveau/histoires/paris-1.json`.*
+
+## 11. La plainte
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Agent Morel | Bonjour. Vous voulez porter plainte ? Je vous écoute. | Hello. Do you want to report something? Go ahead. | Buenos días. ¿Quiere poner una denuncia? Le escucho. |
+| Toi | Bonjour. J'ai payé un appartement qui n'existe pas. | Hello. I paid for a flat that doesn't exist. | Buenos días. Pagué un departamento que no existe. |
+| Toi | Bonjour. Deux croissants, s'il vous plaît. | Hello. Two croissants, please. | Buenos días. Dos cruasanes, por favor. |
+| Agent Morel | Des croissants ? Ici, c'est la police ! | Croissants? This is the police! | ¿Cruasanes? ¡Aquí es la policía! |
+| Agent Morel | Encore une ! Vous avez payé combien ? | Another one! How much did you pay? | ¡Otro! ¿Cuánto pagó? |
+| Toi | Quatre cents euros. | Four hundred euros. | Cuatrocientos euros. |
+| Agent Morel | Votre prénom, s'il vous plaît ? | Your first name, please? | ¿Su nombre, por favor? |
+| Toi | Je m'appelle {n}. | My name is {n}. | Me llamo {n}. |
+| Agent Morel | Comment ça s'écrit ? | How is that spelled? | ¿Cómo se escribe? |
+| Toi | {sp} | Your first name, letter by letter | Su nombre, letra por letra |
+| Toi | {sw} | Your first name, letter by letter | Su nombre, letra por letra |
+| Agent Morel | Pardon ? Encore une fois. | Sorry? Once more. | ¿Perdón? Otra vez. |
+| Agent Morel | Voici votre numéro de plainte : cinq, sept, deux. Gardez-le bien. | Here's your case number: five, seven, two. Keep it safe. | Este es su número de denuncia: cinco, siete, dos. Guárdelo bien. |
+| Toi | Cinq, sept, deux. Merci. | Five, seven, two. Thank you. | Cinco, siete, dos. Gracias. |
+| Toi | Cinq, deux, sept ? | Five, two, seven? | ¿Cinco, dos, siete? |
+| Agent Morel | Non : cinq, sept, deux. | No: five, seven, two. | No: cinco, siete, dos. |
+| Agent Morel | C'est la troisième plainte ce mois-ci, et c'est toujours la même photo. | It's the third complaint this month, and it's always the same photo. | Es la tercera denuncia de este mes, y siempre es la misma foto. |
+| Toi | La même photo ? | The same photo? | ¿La misma foto? |
+| Agent Morel | Oui. Si vous reconnaissez quelque chose dessus, venez me voir. | Yes. If you recognise anything in it, come and see me. | Sí. Si reconoce algo en ella, venga a verme. |
+
+## 12. Une matinée chez Tom
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Tom | Bonjour ! On m'a dit que vous cherchiez un peu d'argent. Vous savez servir ? | Hello! I heard you need a bit of money. Can you serve customers? | ¡Buenos días! Me dijeron que necesita algo de dinero. ¿Sabe atender? |
+| Toi | Oui ! Je commence quand ? | Yes! When do I start? | ¡Sí! ¿Cuándo empiezo? |
+| Tom | Maintenant ! Les prix sont sur l'ardoise. | Now! The prices are on the board. | ¡Ahora! Los precios están en la pizarra. |
+| Sam | Bonjour ! Il me faudrait deux baguettes, bien cuites. | Hello! I need two baguettes, well baked. | ¡Buenos días! Necesito dos baguettes, bien doradas. |
+| Toi | Voilà. Deux euros quarante, s'il vous plaît. | Here you are. Two euros forty, please. | Aquí tiene. Dos euros cuarenta, por favor. |
+| Toi | Voilà. Un euro vingt, s'il vous plaît. | Here you are. One euro twenty, please. | Aquí tiene. Un euro veinte, por favor. |
+| Sam | Pour deux baguettes ? Regardez l'ardoise ! | For two baguettes? Look at the board! | ¿Por dos baguettes? ¡Mire la pizarra! |
+| Sam | Merci ! Bonne journée ! | Thank you! Have a good day! | ¡Gracias! ¡Que tenga buen día! |
+| Leo | Tiens, vous êtes là ! Je prendrai une tarte et un croissant. | Oh, you're here! I'll have a tart and a croissant. | ¡Vaya, está aquí! Me llevo una tarta y un cruasán. |
+| Leo | Non, non ! Une tarte et un croissant. | No, no! A tart and a croissant. | ¡No, no! Una tarta y un cruasán. |
+| Toi | Ça fait quatre euros trente, s'il vous plaît. | That's four euros thirty, please. | Son cuatro euros treinta, por favor. |
+| Toi | Trois euros, s'il vous plaît. | Three euros, please. | Tres euros, por favor. |
+| Leo | Et le croissant ? Il est gratuit ? | And the croissant? Is it free? | ¿Y el cruasán? ¿Es gratis? |
+| Leo | Voilà. Vous travaillez bien ! | Here you are. You're doing well! | Aquí tiene. ¡Trabaja bien! |
+| Tom | Bravo, on dirait que vous avez fait ça toute votre vie ! Voici vingt euros. | Well done, it's as if you'd done this all your life! Here's twenty euros. | ¡Bravo, parece que lo ha hecho toda la vida! Aquí tiene veinte euros. |
+| Toi | Merci, Tom ! À demain ! | Thank you, Tom! See you tomorrow! | ¡Gracias, Tom! ¡Hasta mañana! |
+
+## 13. La mer ne bouge pas
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Maya | Montre-moi encore la photo. Tu ne trouves pas la mer bizarre ? | Show me the photo again. Don't you think the sea looks strange? | Enséñame otra vez la foto. ¿No te parece raro el mar? |
+| Toi | Elle est belle. | It's beautiful. | Es bonito. |
+| Toi | Elle a un cadre autour ! | It has a frame around it! | ¡Tiene un marco alrededor! |
+| Maya | Oui, mais regarde bien ! | Yes, but look closely! | Sí, ¡pero mira bien! |
+| Maya | Exactement, c'est un tableau ! Et je l'ai déjà vu, à la galerie. | Exactly, it's a painting! And I've seen it before, at the gallery. | ¡Exacto, es un cuadro! Y ya lo había visto, en la galería. |
+| Toi | Merci, Maya. J'y vais ! | Thanks, Maya. I'm going there! | Gracias, Maya. ¡Voy para allá! |
+
+## 14. La galerie
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Fiona | Bonjour ! Je peux vous renseigner ? | Hello! Can I help you? | ¡Buenos días! ¿Le puedo ayudar? |
+| Toi | Bonjour. Vous connaissez ce tableau ? | Hello. Do you know this painting? | Buenos días. ¿Conoce este cuadro? |
+| Fiona | Bien sûr, c'est la mer en Bretagne. Je l'ai vendu l'an dernier. | Of course, it's the sea in Brittany. I sold it last year. | Claro, es el mar en Bretaña. Lo vendí el año pasado. |
+| Toi | À qui ? | To whom? | ¿A quién? |
+| Fiona | Désolée, je ne donne jamais le nom de mes clients. | Sorry, I never give out my customers' names. | Lo siento, nunca doy el nombre de mis clientes. |
+| Toi | Cette carte postale, c'est combien ? | How much is this postcard? | ¿Cuánto cuesta esta postal? |
+| Fiona | Deux euros. Merci ! Bon… je vous aide. | Two euros. Thank you! Well… I'll help you. | Dos euros. ¡Gracias! Bueno… le ayudo. |
+| Toi | Ce cadre est lourd. Je vous aide ? | That frame is heavy. Shall I help you? | Ese marco pesa mucho. ¿Le ayudo? |
+| Fiona | Oh oui, merci ! À gauche… Encore… Parfait ! | Oh yes, thank you! To the left… A bit more… Perfect! | ¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto! |
+| Toi | On m'a volé quatre cents euros avec cette photo. | Someone stole four hundred euros from me with this photo. | Me robaron cuatrocientos euros con esta foto. |
+| Fiona | Quatre cents euros ? C'est terrible ! | Four hundred euros? That's terrible! | ¿Cuatrocientos euros? ¡Es terrible! |
+| Fiona | Je ne vous ai rien dit, mais le tableau est chez monsieur Pemberton. | You didn't hear it from me, but the painting is at Mr Pemberton's. | Yo no le dije nada, pero el cuadro está en casa del señor Pemberton. |
+
+## 15. Le salon de Pemberton
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Pemberton | Encore vous ? Je n'attends aucun colis aujourd'hui. | You again? I'm not expecting any parcel today. | ¿Otra vez usted? Hoy no espero ningún paquete. |
+| Toi | Cette photo, c'est votre salon ? | This photo, is it your living room? | Esta foto, ¿es su sala? |
+| Pemberton | Mon salon ? Certainement pas ! Quelle idée ! | My living room? Certainly not! What an idea! | ¿Mi sala? ¡Desde luego que no! ¡Qué idea! |
+| Toi | Pourtant, ce tableau est à vous. La galerie s'en souvient. | And yet this painting is yours. The gallery remembers it. | Sin embargo, este cuadro es suyo. La galería se acuerda. |
+| Toi | Pardon, monsieur. Au revoir. | Sorry, sir. Goodbye. | Perdón, señor. Adiós. |
+| Pemberton | C'est ça. Au revoir ! | That's right. Goodbye! | Eso es. ¡Adiós! |
+| Pemberton | Bon… D'accord. C'est bien mon salon. J'ai honte. | Well… All right. It is my living room. I'm ashamed. | Bueno… Está bien. Sí es mi sala. Me da vergüenza. |
+| Toi | Qui a pris la photo ? | Who took the photo? | ¿Quién tomó la foto? |
+| Pemberton | Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge. | A man in a yellow raincoat. He came about the heating, supposedly. He asked a lot of questions about the caretaker's room. | Un hombre de impermeable amarillo. Venía por la calefacción, supuestamente. Hacía muchas preguntas sobre la portería. |
+| Toi | Un ciré jaune ? Comme lui ? | A yellow raincoat? Like him? | ¿Un impermeable amarillo? ¿Como él? |
+| Pemberton | C'est lui ! C'est l'homme du chauffage ! | It's him! It's the heating man! | ¡Es él! ¡Es el hombre de la calefacción! |
+
+## 16. Une carte pour la famille
+
+| Qui | Français | Aide en anglais | Aide en espagnol |
+| --- | --- | --- | --- |
+| Madame Brodie | Bonjour ! Quelle jolie carte ! Elle part dans quel pays ? | Hello! What a pretty card! Which country is it going to? | ¡Buenos días! ¡Qué bonita postal! ¿A qué país va? |
+| Toi | Je viens de {pays}. C'est pour ma famille. | I'm from {country}. It's for my family. | Vengo de {país}. Es para mi familia. |
+| Madame Brodie | Un timbre : deux euros, s'il vous plaît. | One stamp: two euros, please. | Un timbre: dos euros, por favor. |
+| Toi | Voilà. | Here you are. | Aquí tiene. |
+| Madame Brodie | Merci ! Écrivez votre carte ici. | Thank you! Write your card here. | ¡Gracias! Escriba su postal aquí. |
+| Toi | Je vais bien. | I'm fine. | Estoy bien. |
+| Toi | Vous me manquez. | I miss you. | Los extraño. |
+| Toi | J'ai un peu froid. | I'm a bit cold. | Tengo un poco de frío. |
+| Toi | Paris est magnifique. | Paris is beautiful. | París es preciosa. |
+| Toi | Il y a beaucoup d'escaliers ! | There are a lot of stairs! | ¡Hay muchas escaleras! |
+| Toi | Le pain est très bon. | The bread is very good. | El pan es muy bueno. |
+| Toi | J'habite dans une loge. | I live in a caretaker's room. | Vivo en una portería. |
+| Toi | J'ai une nouvelle amie, Maya. | I have a new friend, Maya. | Tengo una nueva amiga, Maya. |
+| Madame Brodie | Très joli. Bonne journée ! | Very nice. Have a good day! | Muy bonito. ¡Que tenga buen día! |
