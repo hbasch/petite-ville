@@ -23,6 +23,7 @@ export const sons = {
   bravo: () => accord([523, 659, 784, 1047, 1319], { v: .05 })
 };
 /* la réplique enregistrée qui joue : pendant qu'on l'entend, les lettres s'écrivent sans bruit */
+export const silence = () => muet;
 export const voix = a => { voixEnCours = a; };
 
 /* ---------- la bulle : le texte s'écrit lettre à lettre ; un clic, Espace ou Entrée l'affiche d'un coup ---------- */

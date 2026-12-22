@@ -54,8 +54,17 @@ function squelette(mesh, c, matiere) {
 }
 const OEIL = new T.SphereGeometry(1, 20, 14), REGARD = 'uniform float soir, style; varying vec3 vL, vN; void main(){ vec2 q = vL.xy; float a = smoothstep(.30, .22, length(q - vec2(-.30, .42))), b = smoothstep(.15, .09, length(q - vec2(.30, -.38))); vec3 c = mix(vec3(.10,.065,.055), vec3(.25,.15,.11), smoothstep(-.1, -1., q.y)*.8); c = mix(c, vec3(1.)*mix(1., .85, soir), a + b*.55); gl_FragColor = vec4(c, .5); }';
 const GEO_OMBRE = new T.CircleGeometry(1, 28).rotateX(-Math.PI / 2);
+/* une variante d'un modèle : les couleurs d'une plage de teintes passent à une autre (« vari » d'un personnage de chapitre) */
+function reteindre(im, { de: [d0, d1], vers, vif = 0, clair = 1 }) {
+  const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const id = g.getImageData(0, 0, cv.width, cv.height), a = id.data;
+  for (let i = 0; i < a.length; i += 4) {
+    const r = a[i] / 255, v = a[i + 1] / 255, b = a[i + 2] / 255, x = Math.max(r, v, b), d = x - Math.min(r, v, b); if (!d || x < .25 || d / x < (d0 < 0 ? .55 : .18)) continue; let h = 60 * (x === r ? (v - b) / d : x === v ? (b - r) / d + 2 : (r - v) / d + 4); if (h < d0 || h > d1) continue;
+    const s = Math.max(d / x, vif), y = Math.min(1, x * clair), c = k => { const q = (k + vers / 60) % 6; return 255 * (y - y * s * Math.max(0, Math.min(q, 4 - q, 1))); }; a[i] = c(5); a[i + 1] = c(3); a[i + 2] = c(1);
+  }
+  g.putImageData(id, 0, 0); return cv;
+}
 export async function habitant(id, c, base) {
-  const gl = await brut(base + (c.modele || id) + '.glb'); let mesh = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; }); const carte = mesh.material.map.clone(); carte.colorSpace = T.NoColorSpace; carte.anisotropy = 4; carte.needsUpdate = true;
+  const gl = await brut(base + (c.modele || id) + '.glb'); let mesh = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; }); const carte = mesh.material.map.clone(); if (c.vari) carte.source = new T.Source(reteindre(carte.image, c.vari)); carte.colorSpace = T.NoColorSpace; carte.anisotropy = 4; carte.needsUpdate = true;
   const ici = { value: new T.Vector3(.8, .8, .8) }, vif = { value: 0 }, amb = { value: new T.Vector3(.4, .4, .4) }, lampe = { value: new T.Vector3(0, .5, .5) }, u = { carte: { value: carte }, ici, amb, lampe, solC: commun.solC, ombres: commun.ombres, vif, expo: commun.expo, style: commun.style, soir: commun.soir }, m = mat(COULEUR, u), G = new T.Group(), M = new T.Group(); G.add(M);
   /* le chat n'a pas de squelette de marche : il reste entier */
   let R = null, corps; if (c.fixe) { const g = mesh.geometry.clone(); flottants(g); g.applyMatrix4(mesh.matrixWorld); if (!g.attributes.normal) g.computeVertexNormals(); g.computeBoundingBox(); corps = new T.Mesh(g, m); corps.frustumCulled = false; R = { sk: corps, bb: g.boundingBox, H: g.boundingBox.max.y - g.boundingBox.min.y }; }

@@ -15,7 +15,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 ## Les chapitres
 
-`histoires/*.md` (à la racine du dépôt) est la source unique des répliques. `python3 nouveau/atelier/chapitres.py` les convertit en `langues/chapitres/<ville>-1.json` (clé « scène.rang », deux niveaux, deux aides, bavardages) : relancer après toute retouche d'un texte. Le déroulé (étapes, choix, objets à toucher, narration, places des habitants) est dans `histoires/<ville>-1.json`, à modifier à la main. `moteur/chapitre.js` joue le tout et `moteur/objets.js` dessine les objets ; mise en forme dans `chapitre.css`, petits textes dans `langues/chapitres/interface.json`. La partie est gardée dans le navigateur (`chatter_ch1_<ville>`).
+`histoires/*.md` (à la racine du dépôt) est la source unique des répliques. `python3 nouveau/atelier/chapitres.py` les convertit en `langues/chapitres/<ville>-1.json` (clé « scène.rang », deux niveaux, deux aides, bavardages) : relancer après toute retouche d'un texte. Le déroulé (étapes, choix, objets à toucher, narration, places des habitants) est dans `histoires/<ville>-1.json`, à modifier à la main. `moteur/chapitre.js` joue le tout et `moteur/objets.js` dessine les objets ; mise en forme dans `chapitre.css`, petits textes dans `langues/chapitres/interface.json`. La partie est gardée dans le navigateur (`chatter_ch1_<ville>`) ; changer `version` dans le déroulé la fait repartir du début quand l'ordre des étapes change.
 
 Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).
 
@@ -43,7 +43,7 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
-- Voix : aucune pour l'instant dans les chapitres 1. Aucune synthèse du navigateur.
+- Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur, Jack et les scènes nouvelles sont muets). Rien à Coyoacán ni à Montmartre. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
 - Pas encore d'intérieurs ni de maison à meubler : ces scènes se passent sur la place et se racontent.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
