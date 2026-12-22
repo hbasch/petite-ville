@@ -1,0 +1,443 @@
+{
+ "langue": "es",
+ "aides": [
+  "en",
+  "fr"
+ ],
+ "objets": {
+  "cobija": {
+   "mot": [
+    "la cobija",
+    "the blanket",
+    "la couverture"
+   ]
+  },
+  "lit": {
+   "modele": "catre",
+   "mot": [
+    "el catre",
+    "the camp bed",
+    "le lit de camp"
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "la silla",
+    "the chair",
+    "la chaise"
+   ]
+  },
+  "plante": {
+   "mot": [
+    "la planta",
+    "the plant",
+    "la plante"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "la lámpara",
+    "the lamp",
+    "la lampe"
+   ]
+  },
+  "tabouret": {
+   "mot": [
+    "el banco",
+    "the stool",
+    "le tabouret"
+   ]
+  },
+  "tableau": {
+   "modele": "tableau_mx",
+   "mot": [
+    "el cuadro",
+    "the painting",
+    "le tableau"
+   ]
+  },
+  "radio": {
+   "mot": [
+    "el radio",
+    "the radio",
+    "la radio"
+   ]
+  },
+  "table": {
+   "mot": [
+    "la mesa",
+    "the table",
+    "la table"
+   ]
+  },
+  "horloge": {
+   "mot": [
+    "el reloj",
+    "the clock",
+    "l'horloge"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "el tapete",
+    "the rug",
+    "le tapis"
+   ]
+  },
+  "fauteuil": {
+   "mot": [
+    "el sillón",
+    "the armchair",
+    "le fauteuil"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "el espejo",
+    "the mirror",
+    "le miroir"
+   ],
+   "phrases": [
+    [
+     "¡Qué bonito espejo!",
+     "What a lovely mirror!",
+     "Quel joli miroir !"
+    ],
+    [
+     "Este espejo queda perfecto aquí.",
+     "This mirror looks perfect here.",
+     "Ce miroir est parfait ici."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "la olla",
+    "the pot",
+    "la marmite"
+   ],
+   "phrases": [
+    [
+     "Tía, ¡mira mis tomates!",
+     "Auntie, look at my tomatoes!",
+     "Tata, regarde mes tomates !"
+    ],
+    [
+     "Tía, ya hay tomates. ¿Hacemos sopa?",
+     "Auntie, the tomatoes are ready. Shall we make soup?",
+     "Tata, les tomates sont mûres. On fait une soupe ?"
+    ]
+   ]
+  },
+  "panier": {
+   "modele": "panier_mx",
+   "mot": [
+    "la canasta",
+    "the basket",
+    "le panier"
+   ],
+   "phrases": [
+    [
+     "Tía, ¡mira mis chiles!",
+     "Auntie, look at my chillies!",
+     "Tata, regarde mes piments !"
+    ],
+    [
+     "Tía, ya puedes hacer salsa con mis chiles.",
+     "Auntie, you can make salsa with my chillies now.",
+     "Tata, tu peux faire de la sauce avec mes piments."
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "el florero",
+    "the vase",
+    "le vase"
+   ],
+   "phrases": [
+    [
+     "Estas flores son para la abuela.",
+     "These flowers are for Grandma.",
+     "Ces fleurs sont pour grand-mère."
+    ],
+    [
+     "Corté estas flores para la foto de la abuela.",
+     "I picked these flowers for Grandma's photo.",
+     "J'ai cueilli ces fleurs pour la photo de grand-mère."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "rojo",
+    "red",
+    "rouge"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "azul",
+    "blue",
+    "bleu"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "verde",
+    "green",
+    "vert"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "amarillo",
+    "yellow",
+    "jaune"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rosa",
+    "pink",
+    "rose"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "blanco",
+    "white",
+    "blanc"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "morado",
+    "purple",
+    "violet"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "café",
+    "brown",
+    "marron"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "¡Este es tu cuarto! Está vacío, ¿no? ¡Ayuda a la gente de la plaza!",
+    "This is your room! It's empty, isn't it? Help people in the square!",
+    "Voici ta chambre ! Elle est vide, non ? Aide les gens de la place !"
+   ],
+   [
+    "Aquí falta de todo, mi cielo. Si ayudas a los vecinos, ellos también te van a ayudar.",
+    "There's nothing in here, my dear. If you help the neighbours, they'll help you too.",
+    "Il manque tout ici, mon cœur. Si tu aides les voisins, ils t'aideront aussi."
+   ]
+  ],
+  "lesquels": [
+   "¿Qué puedo conseguir?",
+   "What can I get?",
+   "Qu'est-ce que je peux avoir ?"
+  ],
+  "merci": [
+   "¡Gracias, tía!",
+   "Thank you, Auntie!",
+   "Merci, Tata !"
+  ],
+  "rien": [
+   [
+    "¡Qué bonito cuarto! Ya es tu casa.",
+    "What a lovely room! It's your home now.",
+    "Quelle jolie chambre ! C'est chez toi maintenant."
+   ],
+   [
+    "Mira nada más. Ya no te falta nada, mi cielo.",
+    "Just look at it. You don't need anything else, my dear.",
+    "Regarde-moi ça. Il ne te manque plus rien, mon cœur."
+   ]
+  ],
+  "recolte": {
+   "tomates": [
+    [
+     "¡Qué rojos! Esta olla es para ti.",
+     "How red they are! This pot is for you.",
+     "Comme ils sont rouges ! Cette marmite est pour toi."
+    ],
+    [
+     "¡Mira qué rojos! Llévate esta olla. Hoy cocinas tú.",
+     "Look how red they are! Take this pot. You're cooking today.",
+     "Regarde comme ils sont rouges ! Prends cette marmite. Aujourd'hui, c'est toi qui cuisines."
+    ]
+   ],
+   "chiles": [
+    [
+     "¡Uy, pican mucho! Toma esta canasta.",
+     "Ooh, they're very hot! Take this basket.",
+     "Ouh, ça pique beaucoup ! Prends ce panier."
+    ],
+    [
+     "¡Uy, estos sí pican! Toma esta canasta para la próxima cosecha.",
+     "Ooh, these really are hot! Take this basket for the next harvest.",
+     "Ouh, ceux-là piquent vraiment ! Prends ce panier pour la prochaine récolte."
+    ]
+   ],
+   "cempasuchil": [
+    [
+     "¡Qué lindas flores! Toma este florero.",
+     "What pretty flowers! Take this vase.",
+     "Quelles jolies fleurs ! Prends ce vase."
+    ],
+    [
+     "Eran las flores favoritas de tu abuela. Toma, un florero.",
+     "They were your grandmother's favourite flowers. Here, a vase.",
+     "C'étaient les fleurs préférées de ta grand-mère. Tiens, un vase."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "¿Qué traes ahí?",
+    "What have you got there?",
+    "Qu'est-ce que tu apportes ?"
+   ],
+   [
+    "¿Qué traes ahí?",
+    "What have you got there?",
+    "Qu'est-ce que tu apportes ?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "¡Me gusta tu cuarto! ¿Me enseñas unas cosas?",
+    "I like your room! Will you show me some things?",
+    "J'aime bien ta chambre ! Tu me montres des choses ?"
+   ],
+   [
+    "¡Qué bien te quedó! A ver, enséñame todo.",
+    "It turned out so well! Come on, show me everything.",
+    "C'est très réussi ! Allez, montre-moi tout."
+   ]
+  ],
+  "oui": [
+   "¡Claro!",
+   "Of course!",
+   "Bien sûr !"
+  ],
+  "plus_tard": [
+   "Más tarde, ¿sí?",
+   "Later, OK?",
+   "Plus tard, d'accord ?"
+  ],
+  "montre": [
+   "Enséñame {x}.",
+   "Show me {x}.",
+   "Montre-moi {x}."
+  ],
+  "fin": [
+   [
+    "¡Muy bien! Este espejo es para ti.",
+    "Very good! This mirror is for you.",
+    "Très bien ! Ce miroir est pour toi."
+   ],
+   [
+    "¡Te las sabes todas! Toma, un espejo para tu pared.",
+    "You know them all! Here, a mirror for your wall.",
+    "Tu les connais tous ! Tiens, un miroir pour ton mur."
+   ]
+  ],
+  "fin2": [
+   [
+    "¡Muy bien! Te las sabes todas.",
+    "Very good! You know them all.",
+    "Très bien ! Tu les connais tous."
+   ],
+   [
+    "¡Muy bien! Te las sabes todas.",
+    "Very good! You know them all.",
+    "Très bien ! Tu les connais tous."
+   ]
+  ],
+  "merci": [
+   "¡Gracias, Maya!",
+   "Thank you, Maya!",
+   "Merci, Maya !"
+  ]
+ },
+ "plantes": {
+  "tomates": {
+   "mot": [
+    "los tomates",
+    "the tomatoes",
+    "les tomates"
+   ],
+   "seme": [
+    "Voy a plantar tomates.",
+    "I'll plant tomatoes.",
+    "Je plante des tomates."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "chiles": {
+   "mot": [
+    "los chiles",
+    "the chillies",
+    "les piments"
+   ],
+   "seme": [
+    "Voy a plantar chiles.",
+    "I'll plant chillies.",
+    "Je plante des piments."
+   ],
+   "prix": "panier",
+   "mots": [
+    "histoire",
+    6,
+    13
+   ]
+  },
+  "cempasuchil": {
+   "mot": [
+    "las flores de cempasúchil",
+    "the marigolds",
+    "les œillets d'Inde"
+   ],
+   "seme": [
+    "Voy a plantar flores.",
+    "I'll plant flowers.",
+    "Je plante des fleurs."
+   ],
+   "prix": "vase",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "El cuarto de la azotea",
+  "The rooftop room",
+  "La chambre sur le toit"
+ ]
+}

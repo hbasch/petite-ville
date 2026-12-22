@@ -412,11 +412,6 @@
     "red",
     "rouge",
     "rojo"
-   ],
-   "phrase": [
-    "The red one, please.",
-    "En rouge, s'il te plaît.",
-    "En rojo, por favor."
    ]
   },
   "blue": {
@@ -425,11 +420,6 @@
     "blue",
     "bleu",
     "azul"
-   ],
-   "phrase": [
-    "The blue one, please.",
-    "En bleu, s'il te plaît.",
-    "En azul, por favor."
    ]
   },
   "green": {
@@ -438,11 +428,6 @@
     "green",
     "vert",
     "verde"
-   ],
-   "phrase": [
-    "The green one, please.",
-    "En vert, s'il te plaît.",
-    "En verde, por favor."
    ]
   },
   "yellow": {
@@ -451,11 +436,6 @@
     "yellow",
     "jaune",
     "amarillo"
-   ],
-   "phrase": [
-    "The yellow one, please.",
-    "En jaune, s'il te plaît.",
-    "En amarillo, por favor."
    ]
   },
   "pink": {
@@ -464,11 +444,6 @@
     "pink",
     "rose",
     "rosa"
-   ],
-   "phrase": [
-    "The pink one, please.",
-    "En rose, s'il te plaît.",
-    "En rosa, por favor."
    ]
   },
   "white": {
@@ -477,11 +452,6 @@
     "white",
     "blanc",
     "blanco"
-   ],
-   "phrase": [
-    "The white one, please.",
-    "En blanc, s'il te plaît.",
-    "En blanco, por favor."
    ]
   },
   "purple": {
@@ -490,11 +460,6 @@
     "purple",
     "violet",
     "morado"
-   ],
-   "phrase": [
-    "The purple one, please.",
-    "En violet, s'il te plaît.",
-    "En morado, por favor."
    ]
   },
   "brown": {
@@ -503,73 +468,20 @@
     "brown",
     "marron",
     "café"
-   ],
-   "phrase": [
-    "The brown one, please.",
-    "En marron, s'il te plaît.",
-    "En café, por favor."
    ]
   }
  },
- "tom": {
+ "hote": {
   "bonjour": [
    [
-    "Welcome home! What do you need?",
-    "Bienvenue chez toi ! De quoi as-tu besoin ?",
-    "¡Bienvenido a casa! ¿Qué necesitas?"
+    "Welcome home! You need furniture. Help people in the square!",
+    "Bienvenue chez toi ! Il te faut des meubles. Aide les gens de la place !",
+    "¡Bienvenido a casa! Necesitas muebles. ¡Ayuda a la gente de la plaza!"
    ],
    [
-    "Settling in all right? What's missing up here?",
-    "Tu t'installes bien ? Qu'est-ce qui manque ici ?",
-    "¿Te estás instalando bien? ¿Qué falta aquí?"
-   ]
-  ],
-  "demande": [
-   [
-    "What do you need? Tell me.",
-    "De quoi as-tu besoin ? Dis-moi.",
-    "¿Qué necesitas? Dime."
-   ],
-   [
-    "Go on, I'm listening.",
-    "Vas-y, je t'écoute.",
-    "Anda, te escucho."
-   ]
-  ],
-  "faux": [
-   [
-    "Hmm, I don't think that's the one. Try again.",
-    "Hum, je ne crois pas que ce soit ça. Réessaie.",
-    "Mmm, creo que no es eso. Otra vez."
-   ],
-   [
-    "That's not what you're pointing at! Have another go.",
-    "Ce n'est pas ce que tu montres ! Essaie encore.",
-    "¡Eso no es lo que señalas! Inténtalo otra vez."
-   ]
-  ],
-  "couleur": [
-   [
-    "What colour would you like?",
-    "Tu veux quelle couleur ?",
-    "¿De qué color lo quieres?"
-   ],
-   [
-    "I can paint it. Any colour in mind?",
-    "Je peux le repeindre. Tu as une couleur en tête ?",
-    "Puedo pintarlo. ¿Qué color te gusta?"
-   ]
-  ],
-  "donne": [
-   [
-    "Here you are. It's yours!",
-    "Voilà. C'est à toi !",
-    "Aquí tienes. ¡Es tuyo!"
-   ],
-   [
-    "It was gathering dust downstairs. It's all yours!",
-    "Ça prenait la poussière en bas. C'est à toi !",
-    "Estaba llenándose de polvo abajo. ¡Es tuyo!"
+    "It's a bit bare up here, isn't it? Lend a hand in the square, and people will help you too.",
+    "C'est un peu vide ici, non ? Donne un coup de main sur la place, et les gens t'aideront aussi.",
+    "Está un poco vacío aquí, ¿no? Echa una mano en la plaza y la gente también te ayudará."
    ]
   ],
   "merci": [
@@ -584,9 +496,9 @@
     "Ya lo tienes todo. ¡Se ve genial!"
    ],
    [
-    "There's nothing left in my storeroom. What a room!",
-    "Il n'y a plus rien dans ma réserve. Quelle chambre !",
-    "Ya no queda nada en mi bodega. ¡Qué cuarto!"
+    "You've earned every last piece. What a room!",
+    "Tu as gagné tous les meubles, jusqu'au dernier. Quelle chambre !",
+    "Te has ganado hasta el último mueble. ¡Qué cuarto!"
    ]
   ],
   "recolte": {
@@ -626,7 +538,24 @@
      "Rosas amarillas, como las de Arthur. Necesitan un florero."
     ]
    ]
-  }
+  },
+  "lesquels": [
+   "What can I get?",
+   "Qu'est-ce que je peux avoir ?",
+   "¿Qué puedo conseguir?"
+  ],
+  "quoi": [
+   [
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?",
+    "¿Qué tienes ahí?"
+   ],
+   [
+    "What have you got there?",
+    "Qu'est-ce que tu as là ?",
+    "¿Qué tienes ahí?"
+   ]
+  ]
  },
  "maya": {
   "bonjour": [

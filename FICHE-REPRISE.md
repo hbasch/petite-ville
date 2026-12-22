@@ -12,15 +12,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Pas de relecture par un natif (sa décision). **Mis en jeu sans voix le 22/12** (voir juste dessous). Reste : les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
-## 22/12 : la première maison à meubler, le grenier de Tom (Édimbourg, `nouveau/`)
+## 22/12 : les trois maisons à meubler, meubles gagnés en mission (`nouveau/`)
 
-- Demande « supercontinue » (16 h 22). Une seule maison pour l'instant, **à juger par l'utilisateur avant de faire Coyoacán et Montmartre**. Aucun crédit dépensé, aucune voix (à générer avec son accord).
-- **On y entre** par le bouton « Ma maison » ou à côté de la boulangerie de Tom ; lien direct : `nouveau/#edimbourg-maquette-jour-maison`. Ouverte dès le début, sans attendre l'histoire, pour pouvoir juger.
-- **Meubler** : Tom montre sa réserve en images, on demande l'objet avec la bonne phrase (sans traduction, au toucher ou au micro), on choisit la couleur en anglais, puis on place, tourne, repeint, range. 21 objets. Toucher un objet redit son nom et la phrase qui l'a fait gagner. Les objets gagnés dans l'histoire (`{maison: …}`) arrivent dans « À placer ».
-- **Potager** : quatre bacs ; carottes, poireaux, roses jaunes. Arroser = retrouver quatre mots portés par la plante, le jour même puis 1, 3, 7 et 14 jours après le semis. Rien ne meurt. La récolte se montre à Tom, qui donne un objet. Pour essayer sans attendre : Réglages, « Essai : passer au lendemain » (à retirer avant la sortie).
-- **Maya visite** dès 5 objets posés : elle demande « Show me the… », on touche l'objet dans la pièce ; au bout, un miroir.
-- Fichiers : `moteur/maison.js`, `maison.css`, `langues/maison/`, `maisons/`, `atelier/grenier.py`, `atelier/meubles.py`. Détail dans `nouveau/LISEZMOI.md`, « La maison ».
-- Pas encore : argent, 40 objets par ville, autres voisins en visite, aide audio (le PRD parle de rappel à l'oreille), copie de cette fiche sur le PC.
+- Demande de l'utilisateur (22/12, 18 h 23) : « l'idée est de récupérer les meubles au fur et à mesure des missions ». Les trois maisons existent : **le grenier de Tom** (Édimbourg), **la chambre sur le toit de la fonda** (Coyoacán), **la loge et sa cour** (Montmartre). Aucun crédit dépensé, aucune voix (à générer avec son accord). À juger par lui.
+- **On y entre** par le bouton « Ma maison » ou sa porte sur la place, à partir du moment où l'histoire nous loge (étape `ouvre` de `MAISONS`). Une pastille compte les meubles gagnés à placer. Liens directs : `nouveau/#edimbourg-maquette-jour-maison`, `#coyoacan-affiche-jour-maison`, `#paris-gouache-jour-maison`.
+- **Meubler** : chaque mission donne un objet, qui se pose de lui-même là où il va bien, puis se glisse, se tourne, se repeint, se range. L'album « Mes meubles » montre tout ce qu'on peut avoir ; ce qui manque est en ombre, avec la mission qui le donne. Toucher un objet redit son nom, la mission, la phrase dite et de qui il vient. La réserve de Tom n'existe plus ; Tom, Lupita et Rosa rappellent où gagner des meubles et échangent les récoltes contre un objet. Maya fait nommer les objets et donne un miroir.
+- **Potager** : quatre bacs, trois plantes par ville (carottes, poireaux, roses ; tomates, piments, cempasúchil ; radis, haricots, vigne). Arroser = retrouver quatre mots, le jour même puis 1, 3, 7 et 14 jours après le semis. Rien ne meurt. Pour essayer sans attendre : Réglages, « Essai : passer au lendemain » (à retirer avant la sortie).
+- Vérifié en images sur ordinateur et téléphone simulé, et par script (gain, pose, sortie, retour, récolte) ; pas sur un vrai iPhone.
+- Fichiers : `moteur/maison.js`, `maison.css`, `langues/maison/`, `maisons/<ville>/plan.json`, `atelier/grenier.py`, `azotea.py`, `loge.py`, `meubles.py`. Détail dans `nouveau/LISEZMOI.md`, « La maison ».
 
 ## 22/12 : les missions du jeu d'origine reviennent (demande de l'utilisateur)
 

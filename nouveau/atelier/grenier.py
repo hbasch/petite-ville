@@ -14,10 +14,10 @@ def fond(B, trous):
         for c, d in sorted((t[2], t[3]) for t in trous if t[0] <= a + .01 and t[1] >= b - .01): B.prisme('crepi', [(a, z), (b, z), (b, c), (a, c)], PROF, PROF + .3, PLATRE); z = d
         n = max(1, round((b - a) / .8))
         for k in range(n): u, v = a + (b - a) * k / n, a + (b - a) * (k + 1) / n; B.prisme('crepi', [(u, z), (v, z), (v, toit(v)), (u, toit(u))], PROF, PROF + .3, PLATRE)
-def croisee(B, x, z, w, h, vol=True):
-    for s in (-1, 1): B.box('peinture', x + s * (w / 2 - .04), PROF + .1, z, .08, .16, h, '#fbf7ee', .01)
-    for q in (0, h - .08): B.box('peinture', x, PROF + .1, z + q, w, .16, .08, '#fbf7ee', .01)
-    B.box('peinture', x, PROF + .12, z, .045, .06, h, '#fbf7ee', .006); B.box('peinture', x, PROF + .12, z + h * .55, w, .06, .045, '#fbf7ee', .006); B.box('bois', x, PROF - .06, z - .07, w + .3, .3, .07, CLAIR, .015)
+def croisee(B, x, z, w, h, c='#fbf7ee', appui=None):
+    for s in (-1, 1): B.box('peinture', x + s * (w / 2 - .04), PROF + .1, z, .08, .16, h, c, .01)
+    for q in (0, h - .08): B.box('peinture', x, PROF + .1, z + q, w, .16, .08, c, .01)
+    B.box('peinture', x, PROF + .12, z, .045, .06, h, c, .006); B.box('peinture', x, PROF + .12, z + h * .55, w, .06, .045, c, .006); B.box('bois', x, PROF - .06, z - .07, w + .3, .3, .07, appui or CLAIR, .015)
 def pente(B, x0, z0, x1, z1, trous):
     """un pan du toit, avec ses fenêtres : lambris dessous, ardoises dessus"""
     L = math.hypot(x1 - x0, z1 - z0); a = math.atan2(z1 - z0, x1 - x0); B.pousse(Matrix.Translation((x0, 0, z0)) @ Matrix.Rotation(-a, 4, 'Y')); y = -.25
@@ -47,15 +47,18 @@ def poele(B, x, y):
     B.tube('metal', [(x + .2, y - .34, .62), (x + .2, y - .4, .62), (x + .2, y - .4, .5)], .014, '#c9973f', 6); B.tour('metal', x, y + .12, 1., [(.1, 0), (.1, toit(x) - .85)], '#2c2d31', 14); B.tour('metal', x, y + .12, 1.5, [(.12, 0), (.12, .06)], '#c9973f', 14)
     B.tour('peinture', x - .2, y, 1., [(.12, 0), (.15, .05), (.13, .16), (.05, .2), (.05, .22), (.015, .25)], '#3f8f86', 16); B.tube('peinture', [(x - .08, y - .02, 1.08), (x + .02, y - .04, 1.12), (x + .05, y - .05, 1.18)], .02, '#3f8f86', 6); B.tube('metal', [(x - .32, y, 1.14), (x - .2, y, 1.34), (x - .08, y, 1.14)], .012, '#2c2d31', 6)
     B.lampe(x, y - .75, .55, 26, '#ff8a3a', .18); B.obstacle(x, y, .5)
+def terre(B, x, y, w, d, h):
+    """la terre retournée d'un bac, et ses obstacles"""
+    n, m = 34, 17; g = np.random.default_rng(int(abs(x) * 100 + y * 10)); X, Y = np.meshgrid(np.linspace(-w / 2 + .03, w / 2 - .03, n), np.linspace(-d / 2 + .03, d / 2 - .03, m)); Z = h - .06 + .025 * np.cos(Y / d * 4 * math.pi) + g.uniform(-.012, .012, X.shape); V = np.stack([X + x, Y + y, Z], -1).reshape(-1, 3); F = np.array([[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(m - 1) for i in range(n - 1)])
+    B.add('mat', V, F, np.array([lin('#6b4630')] * len(V)) * g.uniform(.75, 1.15, (len(V), 1)))
+    for u in (-.55, 0, .55): B.obstacle(x + u, y, .42)
 def bac(B, x, y):
     w, d, h = 1.7, .82, .42
     for k in range(2):
         for s in (-1, 1): B.box('bois', x, y + s * d / 2, k * h / 2, w, .06, h / 2 - .012, nuance(CLAIR, .09), .012); B.box('bois', x + s * w / 2, y, k * h / 2, .06, d, h / 2 - .012, nuance(CLAIR, .09), .012)
     for sx in (-1, 1):
         for sy in (-1, 1): B.box('bois', x + sx * w / 2, y + sy * d / 2, 0, .1, .1, h + .05, BOIS, .012)
-    n, m = 34, 17; g = np.random.default_rng(int(x * 100 + y * 10)); X, Y = np.meshgrid(np.linspace(-w / 2 + .03, w / 2 - .03, n), np.linspace(-d / 2 + .03, d / 2 - .03, m)); Z = h - .06 + .025 * np.cos(Y / d * 4 * math.pi) + g.uniform(-.012, .012, X.shape); V = np.stack([X + x, Y + y, Z], -1).reshape(-1, 3); F = np.array([[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(m - 1) for i in range(n - 1)])
-    B.add('mat', V, F, np.array([lin('#6b4630')] * len(V)) * g.uniform(.75, 1.15, (len(V), 1)))
-    for u in (-.55, 0, .55): B.obstacle(x + u, y, .42)
+    terre(B, x, y, w, d, h)
 def terrasse(B):
     y = -.1
     while y < PROF + .3: # caillebotis
@@ -79,9 +82,15 @@ def terrasse(B):
         P = [tuple(p[i] + (q[i] - p[i]) * t - (.45 * 4 * t * (1 - t) if i == 2 else 0) for i in range(3)) for t in np.linspace(0, 1, 25)]; B.tube('metal', P, .008, '#26302c', 4)
         for k in range(2, 24, 3): B.tour('metal', *P[k][:2], P[k][2] - .06, [(.018, 0), (.018, .06)], '#26302c', 6); B.boule('lueur', P[k][0], P[k][1], P[k][2] - .1, .048, '#ffc36b', n=1)
         for t in (6, 18): B.lampe(*P[t][:2], P[t][2] - .25, 15, '#ffb765', .3)
+def trappe(B, x, y, bois=CLAIR, cadre=BOIS, fer='#1f3a35'):
+    B.box('mat', x, y, -.049, 1.0, 1.2, .055, '#1d1712', 0)
+    for k in range(4): B.box('bois', x, y - .5 + k * .27, .008 - k * .001, .9, .2, .012, melange(bois, '#1d1712', .25 * k), .003)
+    for s in (-1, 1): B.box('bois', x + s * .52, y, 0, .07, 1.3, .07, cadre, .012)
+    B.box('bois', x, y + .63, 0, 1.1, .07, .07, cadre, .012); B.tube('metal', [(x - .52, y - .6, .05), (x - .52, y - .6, .85), (x - .52, y + .6, .85), (x - .52, y + .6, .05)], .022, fer, 8); B.obstacle(x, y + .1, .5); B.repere('sortie', x, y - .95)
 def construire(B):
     B.fumees = []; ouest = [(-5.05, -3.75, .95, 2.25)]
     # plancher
+    B.box('mat', (XG + XD) / 2, PROF / 2 - .1, -.12, XD - XG, PROF + .2, .08, '#5a3a24', 0)
     y = -.22
     while y < PROF:
         x = XG - rnd.uniform(0, 1.2)
@@ -105,15 +114,13 @@ def construire(B):
     cheminee(B, -4.7, 3.9, 2.4, 1.0, 2.3, 3, melange(GRES, '#8a7a68', .2)); B.fumees.append([-4.7, 3.9, 5.3])
     poele(B, -5.35, 4.3)
     # la trappe qui descend à la boulangerie
-    x, y = .95, 4.25; B.box('mat', x, y, -.049, 1.0, 1.2, .055, '#1d1712', 0)
-    for k in range(4): B.box('bois', x, y - .5 + k * .27, .008 - k * .001, .9, .2, .012, melange(CLAIR, '#1d1712', .25 * k), .003)
-    for s in (-1, 1): B.box('bois', x + s * .52, y, 0, .07, 1.3, .07, BOIS, .012)
-    B.box('bois', x, y + .63, 0, 1.1, .07, .07, BOIS, .012); B.tube('metal', [(x - .52, y - .6, .05), (x - .52, y - .6, .85), (x - .52, y + .6, .85), (x - .52, y + .6, .05)], .022, '#1f3a35', 8); B.obstacle(x, y + .1, .5); B.repere('sortie', x, y - .95)
+    trappe(B, .95, 4.25)
     terrasse(B)
     # suspension et petites choses
     B.tube('metal', [(XF, 2.45, 2.9), (XF, 2.45, 2.5)], .01, '#26302c', 5); B.tour('peinture', XF, 2.45, 2.2, [(.27, 0), (.24, .06), (.09, .22), (.05, .3)], '#3f7a5a', 20); B.boule('lueur', XF, 2.45, 2.22, .08, '#ffcf87'); B.lampe(XF, 2.45, 2.0, 30, '#ffb765', .25)
     B.repere('porte', XD, 2.1); [B.obstacle(XD + .13, q, .22) for q in (-.1, .3, .7, 1.1, 1.3, 2.95, 3.3, 3.7, 4.1, 4.5, 4.9)]
     B.pousse(Matrix.Translation((0, 9, -9.2))); edimbourg.arriere(B); B.tire(); B.pousse(Matrix.Translation((8.5, 6, -5.8))); edimbourg.chateau(B); B.tire()
 INFOS = dict(cle='grenier', jour=dict(az=-28, el=44, force=4.8, sol='#ffdfae', ciel=('#a9d8ee', '#fbeed6'), amb='#f4eae0', brume='#dfe6e2'), soir=dict(ciel=('#28406f', '#e89a78'), brume='#6b6f98'), marche=[[-5.75, 7.5], [.1, 4.75]])
+CLARTE = [((-3., 1.6, 2.1), 55, lin('#fff0dc'), .8), ((-.3, 1.6, 1.9), 45, lin('#fff0dc'), .8)]
 VUES = [(x, -y, z, .0, 1.4) for y in (9, 15, 24, 34) for x in (-5, 0, 5) for z in (2.2, 5, 8.5)]      # places de la caméra, et le point qu'elle regarde (x, z)
 FEUILLE = [-6.2, 8.2, -.6, 5.4]                         # lumière reçue par ce qui bouge

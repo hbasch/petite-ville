@@ -1,0 +1,450 @@
+{
+ "langue": "fr",
+ "aides": [
+  "en",
+  "es"
+ ],
+ "objets": {
+  "cle": {
+   "mot": [
+    "la clé",
+    "the key",
+    "la llave"
+   ]
+  },
+  "chaise": {
+   "mot": [
+    "la chaise",
+    "the chair",
+    "la silla"
+   ]
+  },
+  "lampe": {
+   "mot": [
+    "la lampe",
+    "the lamp",
+    "la lámpara"
+   ]
+  },
+  "radio": {
+   "mot": [
+    "la radio",
+    "the radio",
+    "la radio"
+   ]
+  },
+  "fauteuil": {
+   "mot": [
+    "le fauteuil",
+    "the armchair",
+    "el sillón"
+   ]
+  },
+  "table": {
+   "mot": [
+    "la table",
+    "the table",
+    "la mesa"
+   ]
+  },
+  "lit": {
+   "modele": "matelas",
+   "mot": [
+    "le matelas",
+    "the mattress",
+    "el colchón"
+   ]
+  },
+  "bibliotheque": {
+   "mot": [
+    "la bibliothèque",
+    "the bookcase",
+    "la estantería"
+   ]
+  },
+  "tableau": {
+   "modele": "tableau_fr",
+   "mot": [
+    "le tableau",
+    "the painting",
+    "el cuadro"
+   ]
+  },
+  "tapis": {
+   "mot": [
+    "le tapis",
+    "the rug",
+    "la alfombra"
+   ]
+  },
+  "horloge": {
+   "mot": [
+    "l'horloge",
+    "the clock",
+    "el reloj"
+   ]
+  },
+  "theiere": {
+   "mot": [
+    "la théière",
+    "the teapot",
+    "la tetera"
+   ]
+  },
+  "armoire": {
+   "mot": [
+    "l'armoire",
+    "the wardrobe",
+    "el armario"
+   ]
+  },
+  "miroir": {
+   "mot": [
+    "le miroir",
+    "the mirror",
+    "el espejo"
+   ],
+   "phrases": [
+    [
+     "Quel joli miroir !",
+     "What a lovely mirror!",
+     "¡Qué espejo tan bonito!"
+    ],
+    [
+     "Ce miroir est parfait ici.",
+     "This mirror looks perfect here.",
+     "Este espejo queda perfecto aquí."
+    ]
+   ]
+  },
+  "marmite": {
+   "mot": [
+    "la marmite",
+    "the cooking pot",
+    "la olla"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! J'ai des haricots.",
+     "Look, Rosa! I have beans.",
+     "¡Mire, Rosa! Tengo judías verdes."
+    ],
+    [
+     "Rosa, les haricots sont prêts. On les mange ce soir ?",
+     "Rosa, the beans are ready. Shall we eat them tonight?",
+     "Rosa, las judías están listas. ¿Las comemos esta noche?"
+    ]
+   ]
+  },
+  "panier": {
+   "modele": "panier_fr",
+   "mot": [
+    "le panier",
+    "the basket",
+    "la cesta"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! Du raisin de Montmartre !",
+     "Look, Rosa! Grapes from Montmartre!",
+     "¡Mire, Rosa! ¡Uvas de Montmartre!"
+    ],
+    [
+     "Rosa, ma vigne a donné du raisin. Vous en voulez ?",
+     "Rosa, my vine has given grapes. Would you like some?",
+     "Rosa, mi parra ha dado uvas. ¿Quiere?"
+    ]
+   ]
+  },
+  "vase": {
+   "mot": [
+    "le vase",
+    "the vase",
+    "el jarrón"
+   ],
+   "phrases": [
+    [
+     "Regardez, Rosa ! Mes radis sont prêts.",
+     "Look, Rosa! My radishes are ready.",
+     "¡Mire, Rosa! Mis rábanos están listos."
+    ],
+    [
+     "Rosa, voilà mes premiers radis. Ils sont pour vous.",
+     "Rosa, here are my first radishes. They're for you.",
+     "Rosa, aquí están mis primeros rábanos. Son para usted."
+    ]
+   ]
+  }
+ },
+ "couleurs": {
+  "red": {
+   "teinte": "#b8382f",
+   "mot": [
+    "rouge",
+    "red",
+    "rojo"
+   ]
+  },
+  "blue": {
+   "teinte": "#2f5f96",
+   "mot": [
+    "bleu",
+    "blue",
+    "azul"
+   ]
+  },
+  "green": {
+   "teinte": "#4d8248",
+   "mot": [
+    "vert",
+    "green",
+    "verde"
+   ]
+  },
+  "yellow": {
+   "teinte": "#d99a26",
+   "mot": [
+    "jaune",
+    "yellow",
+    "amarillo"
+   ]
+  },
+  "pink": {
+   "teinte": "#d5798c",
+   "mot": [
+    "rose",
+    "pink",
+    "rosa"
+   ]
+  },
+  "white": {
+   "teinte": "#ece3d0",
+   "mot": [
+    "blanc",
+    "white",
+    "blanco"
+   ]
+  },
+  "purple": {
+   "teinte": "#6e4f86",
+   "mot": [
+    "violet",
+    "purple",
+    "morado"
+   ]
+  },
+  "brown": {
+   "teinte": "#80543a",
+   "mot": [
+    "marron",
+    "brown",
+    "marrón"
+   ]
+  }
+ },
+ "hote": {
+  "bonjour": [
+   [
+    "Voilà la loge. Elle est vide ! Aidez les gens du quartier.",
+    "Here's the caretaker's room. It's empty! Help the people around here.",
+    "Esta es la portería. ¡Está vacía! Ayude a la gente del barrio."
+   ],
+   [
+    "C'est un peu vide, non ? Rendez service aux voisins, ils vous le rendront.",
+    "It's a bit empty, isn't it? Do the neighbours a favour and they'll return it.",
+    "Está un poco vacía, ¿no? Haga favores a los vecinos y se los devolverán."
+   ]
+  ],
+  "lesquels": [
+   "Qu'est-ce que je peux avoir ?",
+   "What can I get?",
+   "¿Qué puedo conseguir?"
+  ],
+  "merci": [
+   "Merci, Rosa !",
+   "Thank you, Rosa!",
+   "¡Gracias, Rosa!"
+  ],
+  "rien": [
+   [
+    "C'est très joli ! Vous êtes chez vous.",
+    "It's very pretty! This is your home.",
+    "¡Qué bonito! Está en su casa."
+   ],
+   [
+    "Eh bien, il ne manque plus rien ! On dirait que vous avez toujours habité ici.",
+    "Well, nothing's missing now! It looks as if you've always lived here.",
+    "Vaya, ¡ya no falta nada! Parece que siempre ha vivido aquí."
+   ]
+  ],
+  "recolte": {
+   "radis": [
+    [
+     "Oh, merci ! Ce vase est pour vous.",
+     "Oh, thank you! This vase is for you.",
+     "¡Oh, gracias! Este jarrón es para usted."
+    ],
+    [
+     "Avec du beurre et du sel, c'est parfait. Tenez, un vase avec des roses de la cour.",
+     "With butter and salt, they're perfect. Here, a vase with roses from the courtyard.",
+     "Con mantequilla y sal, son perfectos. Tenga, un jarrón con rosas del patio."
+    ]
+   ],
+   "haricots": [
+    [
+     "Bravo ! Prenez cette marmite.",
+     "Well done! Take this cooking pot.",
+     "¡Bravo! Tome esta olla."
+    ],
+    [
+     "Quelle récolte ! Prenez ma vieille marmite, elle vous servira.",
+     "What a harvest! Take my old pot, you'll need it.",
+     "¡Qué cosecha! Tome mi vieja olla, le servirá."
+    ]
+   ],
+   "vigne": [
+    [
+     "Du raisin, à Paris ! Prenez ce panier.",
+     "Grapes, in Paris! Take this basket.",
+     "¡Uvas, en París! Tome esta cesta."
+    ],
+    [
+     "Il y a une vraie vigne à Montmartre, vous savez. Tenez, un panier.",
+     "There's a real vineyard in Montmartre, you know. Here, a basket.",
+     "En Montmartre hay un viñedo de verdad, ¿sabe? Tenga, una cesta."
+    ]
+   ]
+  },
+  "quoi": [
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?"
+   ],
+   [
+    "Qu'est-ce que vous avez là ?",
+    "What have you got there?",
+    "¿Qué tiene ahí?"
+   ]
+  ]
+ },
+ "maya": {
+  "bonjour": [
+   [
+    "J'aime bien ta loge ! Tu me montres des choses ?",
+    "I like your place! Will you show me some things?",
+    "¡Me gusta tu portería! ¿Me enseñas unas cosas?"
+   ],
+   [
+    "C'est devenu super, chez toi ! Allez, fais-moi visiter.",
+    "Your place looks great now! Come on, show me round.",
+    "¡Tu casa ha quedado genial! Venga, enséñamela."
+   ]
+  ],
+  "oui": [
+   "Bien sûr !",
+   "Of course!",
+   "¡Claro!"
+  ],
+  "plus_tard": [
+   "Plus tard, d'accord ?",
+   "Later, OK?",
+   "Más tarde, ¿vale?"
+  ],
+  "montre": [
+   "Montre-moi {x}.",
+   "Show me {x}.",
+   "Enséñame {x}."
+  ],
+  "fin": [
+   [
+    "Très bien ! Ce miroir est pour toi.",
+    "Very good! This mirror is for you.",
+    "¡Muy bien! Este espejo es para ti."
+   ],
+   [
+    "Tu les connais tous ! Tiens, un miroir pour ton mur.",
+    "You know them all! Here, a mirror for your wall.",
+    "¡Te los sabes todos! Toma, un espejo para tu pared."
+   ]
+  ],
+  "fin2": [
+   [
+    "Très bien ! Tu les connais tous.",
+    "Very good! You know them all.",
+    "¡Muy bien! Te los sabes todos."
+   ],
+   [
+    "Très bien ! Tu les connais tous.",
+    "Very good! You know them all.",
+    "¡Muy bien! Te los sabes todos."
+   ]
+  ],
+  "merci": [
+   "Merci, Maya !",
+   "Thank you, Maya!",
+   "¡Gracias, Maya!"
+  ]
+ },
+ "plantes": {
+  "radis": {
+   "mot": [
+    "les radis",
+    "the radishes",
+    "los rábanos"
+   ],
+   "seme": [
+    "Je plante des radis.",
+    "I'll plant radishes.",
+    "Voy a plantar rábanos."
+   ],
+   "prix": "vase",
+   "mots": [
+    "histoire",
+    0,
+    6
+   ]
+  },
+  "haricots": {
+   "mot": [
+    "les haricots",
+    "the beans",
+    "las judías verdes"
+   ],
+   "seme": [
+    "Je plante des haricots.",
+    "I'll plant beans.",
+    "Voy a plantar judías verdes."
+   ],
+   "prix": "marmite",
+   "mots": [
+    "histoire",
+    6,
+    13
+   ]
+  },
+  "vigne": {
+   "mot": [
+    "la vigne",
+    "the vine",
+    "la parra"
+   ],
+   "seme": [
+    "Je plante une vigne.",
+    "I'll plant a vine.",
+    "Voy a plantar una parra."
+   ],
+   "prix": "panier",
+   "mots": [
+    "objets",
+    0,
+    8
+   ]
+  }
+ },
+ "lieu": [
+  "La loge",
+  "The caretaker's room",
+  "La portería"
+ ]
+}
