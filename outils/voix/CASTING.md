@@ -40,3 +40,36 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 - Fichiers `audio/en/<qui>-hNN.mp3` (h = histoire, pour ne pas écraser les anciennes voix du mode libre). Flow ElevenLabs « Chatterville – voix histoire Édimbourg ch. 1-2 ».
 - Méthode qui marche : `creative_generate_speech` (generations_count 1) renvoie l'heure des mots pour les prises courtes ; pour les longues, `creative_transcribe_audio` (Scribe, 0 crédit) relié au nœud. Récupération : onglet du navigateur intégré sur un des mp3, `fetch` de tous + base64 dans un seul JSON téléchargé, dossier Téléchargements connecté, `align.py` dans un dossier vide puis fusion dans `audio/en/index.json`.
 - Restent muets : réponses du joueur (`you`), Jack (pas de voix d'enfant), chapitre 3.
+
+## 22/12 : chapitres 1 du nouveau jeu, niveau débutant (accord de l'utilisateur, 22/12)
+- eleven_v4, une prise par habitant, une seule variation, environ 3 700 crédits. Flow « Chatterville – voix chapitres 1, niveau débutant (22/12) » (sXBVcTdTYgk4eFMKRBsH). Liste des répliques : `python3 outils/voix/prises.py`. Niveau « Je me débrouille » : après le 29/12, mêmes voix.
+- **Attention au tarif** : Tom et Maya de Montmartre (Julien, Philippine) coûtent 2,25 fois le tarif normal (1,125 crédit par caractère au lieu de 0,5). `estimate_only` le montre ; le champ « price » d'une génération lancée ne le montre pas. Toutes les autres voix sont au tarif normal (vérifié le 22/12).
+- Trois générations à la fois au plus, sinon certaines échouent (sans être facturées). L'erreur « Query rejected by admin query settings » (411) vient d'ElevenLabs et n'est pas facturée : réessayer plus tard.
+- Ranger une prise : `<dossier>/<ville>/<qui>.mp3` et les mots horodatés à côté en `.json`, puis `python3 outils/voix/decouper.py <dossier>` et `python3 nouveau/atelier/chapitres.py`.
+- Fait le 22/12 : Montmartre, Édimbourg sauf Mrs Patel, et Lupita, Maya, Meche à Coyoacán. Reste au niveau débutant : `python3 outils/voix/prises.py`.
+- Édimbourg : mêmes voix que plus haut. Jack = Piku (EeQEodFZVtBkjtgK3HBc).
+
+| Montmartre | Voix | voice_id |
+|---|---|---|
+| Tom | Julien, enjoué | papd083UqIoSWdSkh3fG |
+| Maya | Philippine, jeune et vive | Yx2a8qp2EqI9c5i8MzBo |
+| Rosa | Corinne, posée | b9MUGtGAP6nQ8OvTjnzf |
+| M. Okafor | Kareem | 3Dkeuu9k6wXNzRODPRj4 |
+| Leo | Michel, éraillé | L8phDrTxRtCrTSWMqqk2 |
+| M. Pemberton | Olivier, vieux bougon | GFj5Qf6cNQ3Lgp8VKBwc |
+| Agent Morel | Étienne, direct | boxDtkT7vIGPntTHe9Ei |
+| Sam | Romain, jeune | IcwCKufwWtWEBFbnNWbF |
+| Fiona | Nathalie, voix basse | vJIkU9VKgBTSARRTRRcn |
+| Mme Brodie | Grandma Clo | EMuO6fFLrXKOryHzij6K |
+
+| Coyoacán | Voix | voice_id |
+|---|---|---|
+| Lupita | Carla, expressive | zToyonfw32ISLhxKO61A |
+| Maya | Marlene, jeune | JYyJjNPfmNJdaby8LdZs |
+| Dr. Okafor | Julián A, calme | JgmJ33RuT4tPQOENamHR |
+| Sam | MexiTony, drôle | lRf3yb6jZby4fn3q3Q7M |
+| Doña Meche | Azu, douce | D3ws14YxTqcjPaXEOehR |
+| Rosa | Liza, naturelle | kl7d390GatBPfqhRTyAl |
+| Don Leo | Aurelio, vieux monsieur | PHNjiQZ95SnMQ7rDQsXz |
+| Oficial Juárez | Carlos Corella, grave | LnGOA2SxH2fX1e1iNzEp |
+| Don Ernesto | Francisco, mûr | tI1Rufka5gOIKze9KhpE |

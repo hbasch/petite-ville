@@ -138,6 +138,8 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 ### Meubler
 
 - **On gagne chaque meuble en parlant.** On le demande, on en discute le prix, on se le fait livrer.
+- **Les meubles arrivent au fil des missions** (demande de l’utilisateur, 22/12). Presque chaque mission du chapitre en donne un, offert par la personne aidée. Quelques objets viennent des récoltes et du jeu de Maya.
+- **La maison s’ouvre quand l’histoire loge le joueur** : étape 2 à Édimbourg, 3 à Montmartre, 4 à Coyoacán.
 - **On place librement** sur une grille : déplacer, tourner, changer la couleur.
 - **Chaque objet parle.** Le toucher redit son nom et la phrase qui l’a fait gagner. La maison devient un carnet de vocabulaire en trois dimensions.
 - **Les voisins réagissent.** Ils viennent dîner et commentent ce qu’ils voient, ce qui crée une conversation différente chez chaque joueur.
