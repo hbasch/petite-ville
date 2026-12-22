@@ -23,6 +23,28 @@
    "micro": "The mic isn't responding. Tap an answer to go on.",
    "quota": "You've talked a lot today! Tap an answer to go on.",
    "reseau": "I can't reach the listening service. Tap an answer to go on."
+  },
+  "iu": {
+   "objectif": "To do",
+   "devise": "Learn a language by living in it.",
+   "reglages": "Settings",
+   "japprends": "I'm learning",
+   "jeparle": "I speak",
+   "style": "Look",
+   "maquette": "Model",
+   "affiche": "Poster",
+   "gouache": "Gouache",
+   "son": "Sound",
+   "son_oui": "On",
+   "son_non": "Off",
+   "moment": "Day or evening",
+   "large": "See the whole square",
+   "marcher": "Walk",
+   "parler": "Talk",
+   "molette": "Wheel",
+   "zoom": "Zoom",
+   "toucher": "Tap the ground to walk, tap someone to talk",
+   "parler_a": "Talk to {x}"
   }
  },
  "fr": {
@@ -49,6 +71,28 @@
    "micro": "Le micro ne répond pas. Touche une réponse pour continuer.",
    "quota": "Tu as beaucoup parlé aujourd'hui ! Touche une réponse pour continuer.",
    "reseau": "Je n'arrive pas à joindre le service d'écoute. Touche une réponse pour continuer."
+  },
+  "iu": {
+   "objectif": "À faire",
+   "devise": "Apprends une langue en y vivant.",
+   "reglages": "Réglages",
+   "japprends": "J'apprends",
+   "jeparle": "Je parle",
+   "style": "Style",
+   "maquette": "Maquette",
+   "affiche": "Affiche",
+   "gouache": "Gouache",
+   "son": "Sons",
+   "son_oui": "Activés",
+   "son_non": "Coupés",
+   "moment": "Jour ou soir",
+   "large": "Voir toute la place",
+   "marcher": "Marcher",
+   "parler": "Parler",
+   "molette": "Molette",
+   "zoom": "Zoomer",
+   "toucher": "Touche le sol pour marcher, un habitant pour lui parler",
+   "parler_a": "Parler à {x}"
   }
  },
  "es": {
@@ -75,6 +119,28 @@
    "micro": "El micro no responde. Toca una respuesta para seguir.",
    "quota": "¡Hoy has hablado mucho! Toca una respuesta para seguir.",
    "reseau": "No puedo conectar con el servicio de escucha. Toca una respuesta para seguir."
+  },
+  "iu": {
+   "objectif": "Por hacer",
+   "devise": "Aprende un idioma viviendo en él.",
+   "reglages": "Ajustes",
+   "japprends": "Aprendo",
+   "jeparle": "Hablo",
+   "style": "Estilo",
+   "maquette": "Maqueta",
+   "affiche": "Cartel",
+   "gouache": "Gouache",
+   "son": "Sonido",
+   "son_oui": "Activado",
+   "son_non": "Apagado",
+   "moment": "Día o tarde",
+   "large": "Ver toda la plaza",
+   "marcher": "Caminar",
+   "parler": "Hablar",
+   "molette": "Rueda",
+   "zoom": "Zoom",
+   "toucher": "Toca el suelo para caminar, a un vecino para hablarle",
+   "parler_a": "Hablar con {x}"
   }
  }
 }
