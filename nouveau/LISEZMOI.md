@@ -6,7 +6,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 | Dossier | Contenu |
 |---|---|
-| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `interface.js` (texte qui s'écrit, petits sons, réglages, invitation à parler : il suit le jeu en observant la page), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
 | `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |
@@ -28,6 +28,10 @@ v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /t
 ## La caméra
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
+
+## L'interface
+
+`style.css` mesure tout en `rem` ; la taille de base suit l'écran (`html{font-size}`). Trois habillages, un par style de ville (`:root[data-dir]`). Le jeu garde `bulle()`, `reponses()`, `objectif()` ; `interface.js` fait le reste. Textes : clé `iu` de `langues/interface.json`. Garder les classes `.rep` et `#micro` (l'essai du micro s'en sert).
 
 ## Limites connues
 

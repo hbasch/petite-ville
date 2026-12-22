@@ -1,5 +1,5 @@
 /* Le jeu : charge une ville + une langue + une histoire, et fait vivre la place. Aucun texte ni aucun lieu n'est écrit ici. */
-import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js';
+import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js'; import * as IU from './interface.js';
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 export const DIRECTIONS = { maquette: 'a', affiche: 'b', gouache: 'c' }, VILLES = ['edimbourg', 'paris', 'coyoacan'];
 const toile = $('#toile'), R = new T.WebGLRenderer({ canvas: toile, antialias: true, stencil: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.sortObjects = true;
@@ -55,9 +55,9 @@ function noeud(n, muet) { const N = M.hist.noeuds[n], L = M.langue, r = trad(N.d
   /* la réponse touchée se fait entendre si elle est enregistrée ; dite au micro, on ne la répète pas */
   reponses(N.reponses.map(([k, v]) => [trad(k), async dite => { taire(); moi.parle = .8; $('#reponses').replaceChildren(); if (L.voix[k] && dite !== true) await dire(k); else if (v !== 'FIN') await new Promise(r => setTimeout(r, 450)); if (dlg === ici) suite(v); }]), true); }
 /* joue une réplique enregistrée ; la promesse se termine avec le son (6 s au plus) */
-function dire(k) { const L = M.langue; if (son) son.pause(); son = new Audio(`langues/voix/${L.code}/${L.voix[k]}`); const s = son; return new Promise(r => { s.onended = s.onerror = s.onpause = r; setTimeout(r, 6000); s.play().catch(r); }); }
-function bulle([a, b]) { $('#qui').textContent = dlg.p.c.nom; $('#dit').textContent = a; $('#dit').lang = dlg.libre ? E.aide : M.langue.code; $('#trad').textContent = b; $('#bulle').classList.remove('la'); void $('#bulle').offsetWidth; $('#bulle').classList.add('la'); }
-function reponses(l, parlee) { taire(); $('#reponses').replaceChildren(...l.map(([t, f], i) => { const b = document.createElement('button'), s = document.createElement('small'); b.className = 'rep'; b.textContent = t[0]; if (t[1]) { s.textContent = t[1]; b.append(s); } b.onclick = f; b.style.setProperty('--i', i); return b; })); if (parlee && micro.disponible()) $('#reponses').append(boutonMicro(l)); }
+function dire(k) { const L = M.langue; if (son) son.pause(); son = new Audio(`langues/voix/${L.code}/${L.voix[k]}`); const s = son; IU.voix(s); return new Promise(r => { s.onended = s.onerror = s.onpause = r; setTimeout(r, 6000); s.play().catch(r); }); }
+function bulle([a, b]) { $('#qui').textContent = dlg.p.c.nom; $('#dit').textContent = a; $('#dit').lang = dlg.libre ? E.aide : M.langue.code; $('#trad').textContent = b; $('#bulle').classList.remove('la'); void $('#bulle').offsetWidth; $('#bulle').classList.add('la'); IU.ecrire($('#dit'), dlg.p.id); }
+function reponses(l, parlee) { taire(); $('#reponses').replaceChildren(...l.map(([t, f], i) => { const b = document.createElement('button'), s = document.createElement('small'); b.className = 'rep'; b.textContent = t[0]; if (t[1]) { s.textContent = t[1]; b.append(s); } b.onclick = f; b.style.setProperty('--i', i); return b; })); if (parlee && micro.disponible()) $('#reponses').append(boutonMicro(l)); IU.attendre(); }
 /* le micro : on dit une des réponses affichées ; toucher une réponse marche toujours */
 let ecoute = null; const taire = () => { if (ecoute) { ecoute.annuler(); ecoute = null; } };
 function boutonMicro(l) {
@@ -74,7 +74,7 @@ function finir() { const L = M.langue; $('#mots').replaceChildren(...M.hist.mots
 
 /* ---------- commandes ---------- */
 const T_ = {}; const FL = { arrowup: 'h', w: 'h', z: 'h', arrowdown: 'b', s: 'b', arrowleft: 'g', a: 'g', q: 'g', arrowright: 'd', d: 'd' };
-addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (FL[k]) { T_[FL[k]] = 1; if (k.startsWith('arrow')) e.preventDefault(); } if ((k === 'e' || k === 'enter') && !dlg && document.activeElement === document.body) { const p = voisin(); if (p) parler(p); } if (k === 'escape') fermer(); if (dlg && /^[1-3]$/.test(k)) { const b = document.querySelectorAll('#reponses .rep')[k - 1]; if (b) b.click(); } });
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (FL[k]) { T_[FL[k]] = 1; if (k.startsWith('arrow')) e.preventDefault(); } if ((k === 'e' || k === 'enter') && !dlg && document.activeElement === document.body) { const p = voisin(); if (p) parler(p); } if (k === 'escape') fermer(); if (dlg && /^[1-4]$/.test(k)) { const b = document.querySelectorAll('#reponses .rep')[k - 1]; if (b) b.click(); } });
 addEventListener('keyup', e => { const k = FL[e.key.toLowerCase()]; if (k) T_[k] = 0; }); addEventListener('blur', () => { for (const k in T_) T_[k] = 0; });
 /* on se place à côté de l'habitant, jamais devant lui */
 const cote = p => { const l = [[.85, -.95], [-.85, -.95], [1.1, -.45], [-1.1, -.45]].map(([a, b]) => [p.x + a, p.y + b]).filter(q => sol.libre(...q)); return l.sort((a, b) => Math.hypot(a[0] - moi.x, a[1] - moi.y) - Math.hypot(b[0] - moi.x, b[1] - moi.y))[0] || [p.x, p.y - 1.3]; };
@@ -109,8 +109,7 @@ export function pas(dt, t) {
   for (const q of M.prom) { const p = q.p, pres = dlg ? dlg.p === p : Math.hypot(p.x - moi.x, p.y - moi.y) < 1.5; let m = false; if (!pres) { if (p.trajet && p.trajet.length) m = suivre(p, dt, 1.35); else if ((q.att -= dt) < 0) { q.k = (q.k + 1) % q.pts.length; p.trajet = sol.aller([p.x, p.y], q.pts[q.k]); q.att = 1.5 + (q.k * 1.7) % 3; } } p.vit += ((m ? 1.35 : 0) - p.vit) * Math.min(1, dt * 8); if (m) p.cap0 = p.cap; }
   for (const p of [moi, ...M.hab]) animer(p, dt);
   cadrer(dt);
-  vivre(t, dt); const c = !dlg && cible(), b = $('#repere'); if (c) { const [x, y] = D.versEcran(c.x, c.y, c.c.h + .35, W, H), m = 34, X = Math.max(m, Math.min(W - m, x)), Y = Math.max(m + 60, Math.min(H - m, y)); b.style.transform = `translate(${X}px,${Y}px)`; b.classList.toggle('loin', X !== x || Y !== y); b.classList.add('la'); } else b.classList.remove('la');
-  if (dlg) { const B = $('#bulle'), bas = $('#reponses'); B.style.transform = `translate(${W / 2}px,${H - Math.max(130, bas.offsetHeight + 44)}px) translate(-50%,-100%)`; }
+  vivre(t, dt); const debut = document.body.classList.contains('debut'), pres = !dlg && !debut && !(moi.trajet && moi.trajet.length) && voisin(), c = !dlg && cible(), b = $('#repere'); IU.invite(pres && D.versEcran(pres.x, pres.y, pres.c.h + .3, W, H), pres && pres.c.nom, () => parler(pres)); if (c && c !== pres) { const [x, y] = D.versEcran(c.x, c.y, c.c.h + .35, W, H), m = 34, X = Math.max(m, Math.min(W - m, x)), Y = Math.max(m + 60, Math.min(H - m, y)); b.style.transform = `translate(${X}px,${Y}px)`; b.classList.toggle('loin', X !== x || Y !== y); b.classList.add('la'); } else b.classList.remove('la');
   D.rendre(scene, W, H, dpr);
 }
 /* ---------- boucle et mesure ---------- */

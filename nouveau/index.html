@@ -3,21 +3,46 @@
 <meta name="claude:search" content="Essai jouable du nouveau Chatterville : une place en 3D à parcourir au clavier ou au toucher, trois villes (Édimbourg, Paris, Coyoacán), chacune dans son style (maquette, affiche, gouache), de jour ou le soir, avec une petite histoire à la boulangerie.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body class="debut">
 <canvas id="toile" aria-label="La place de la ville"></canvas>
-<header id="barre">
-  <div class="choix" role="group" aria-label="Style"><span>Style</span><button data-d="maquette">Maquette</button><button data-d="affiche">Affiche</button><button data-d="gouache">Gouache</button></div>
-  <div class="choix" role="group" aria-label="Je veux apprendre"><span>J’apprends</span><button data-v="edimbourg">Anglais</button><button data-v="coyoacan">Espagnol</button><button data-v="paris">Français</button></div>
-  <div class="choix" role="group" aria-label="Je parle"><span>Je parle</span><button data-a="en" aria-label="Anglais">EN</button><button data-a="fr" aria-label="Français">FR</button><button data-a="es" aria-label="Espagnol">ES</button></div>
-  <div class="choix"><button id="moment">Soir</button><button id="ensemble" aria-pressed="false">Vue large</button></div>
+
+<!-- en haut à gauche : ce qu'il y a à faire -->
+<div id="mission" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1h10.5l-2.2 3.6 2.2 3.6H6"/></svg><div><small data-t="objectif"></small><span id="objectif"></span></div></div>
+
+<!-- en haut à droite : où l'on est, et trois boutons ronds -->
+<nav id="coin">
+  <div id="plaque"><b id="plieu"></b><span id="plangue"></span></div>
+  <button id="moment" class="rond" data-t="moment" data-ta="1"></button>
+  <button id="ensemble" class="rond" aria-pressed="false" data-t="large" data-ta="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="reglage" class="rond" aria-expanded="false" aria-controls="barre" data-t="reglages" data-ta="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+</nav>
+
+<!-- les réglages, rangés derrière la roue -->
+<header id="barre" aria-label="Réglages">
+  <h2 data-t="reglages"></h2>
+  <div class="choix" role="group"><span data-t="japprends"></span><button data-v="edimbourg">English</button><button data-v="coyoacan">Español</button><button data-v="paris">Français</button></div>
+  <div class="choix" role="group"><span data-t="jeparle"></span><button data-a="en">English</button><button data-a="fr">Français</button><button data-a="es">Español</button></div>
+  <div class="choix" role="group"><span data-t="style"></span><button data-d="maquette" data-t="maquette"></button><button data-d="affiche" data-t="affiche"></button><button data-d="gouache" data-t="gouache"></button></div>
+  <div class="choix" role="group"><span data-t="son"></span><button id="son" aria-pressed="true" data-t="son_oui"></button></div>
   <output id="mesure"></output>
 </header>
-<div id="mission" lang="en"><span id="objectif"></span></div>
+
 <div id="carton" lang="en"><b id="lieu"></b><span id="langue"></span></div>
 <div id="repere" aria-hidden="true"><i>!</i></div>
-<div id="bulle" role="status"><b id="qui"></b><p id="dit"></p><small id="trad"></small></div>
-<div id="reponses"></div>
-<section id="fin" lang="en" aria-label="Your words"><h2>Your words today</h2><dl id="mots"></dl><button id="encore">Keep exploring</button></section>
-<section id="accueil"><h1>Chatterville</h1><p id="q1"></p><div id="r1"></div><p id="q2"></p><div id="r2"></div><button id="partir"></button></section>
-<p id="aide">Flèches ou clic pour marcher, clic sur un habitant pour lui parler, molette pour zoomer</p>
-<div id="charge" class="la">La ville arrive…</div>
+<button id="invite" tabindex="-1"><kbd>E</kbd><span></span></button>
+
+<!-- le dialogue : la bulle de l'habitant, puis tes réponses -->
+<div id="parole">
+  <div id="bulle" role="status"><b id="qui"></b><p id="dit"></p><small id="trad"></small></div>
+  <div id="reponses"></div>
+</div>
+
+<section id="fin" lang="en" aria-label="Your words"><div class="ruban"><h2>Your words today</h2></div><dl id="mots"></dl><button id="encore">Keep exploring</button></section>
+
+<section id="accueil">
+  <div id="logo"><h1>Chatterville</h1><p data-t="devise"></p></div>
+  <div id="carte"><p id="q1"></p><div id="r1"></div><p id="q2"></p><div id="r2"></div><button id="partir"></button></div>
+</section>
+
+<p id="aide"><span class="clavier"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span data-t="marcher"></span><kbd>E</kbd><span data-t="parler"></span><kbd class="large" data-t="molette"></kbd><span data-t="zoom"></span></span><span class="doigt" data-t="toucher"></span></p>
+<div id="charge" class="la"><b>Chatterville</b><span><i></i><i></i><i></i></span></div>
 <script src="../config.js"></script>
 <script type="module" src="moteur/jeu.js"></script></body></html>
