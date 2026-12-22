@@ -18,7 +18,7 @@ if soir:
     soleil(J['az'] - 20, 16, 1.5, '#ff9a6a', 10)
     for p, e, c, r in B.lampes: l = bpy.data.lights.new('l', 'POINT'); l.energy = e * 2.4; l.color = c; l.shadow_soft_size = r; o = bpy.data.objects.new('l', l); o.location = p; sc.collection.objects.link(o)
 else: soleil(J['az'], J['el'], J['force'], J['sol'], 1.2)
-sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
+sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = True; c.adaptive_threshold = .035; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
 r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = LARG, LARG // 2, 100; r.use_persistent_data = True; r.film_transparent = False; vl = sc.view_layers[0]; vl.use_pass_z = vl.use_pass_normal = vl.use_pass_diffuse_color = vl.use_pass_emit = True
 r.image_settings.media_type = 'MULTI_LAYER_IMAGE'; r.image_settings.file_format = 'OPEN_EXR_MULTILAYER'; r.image_settings.color_depth = '16'; r.image_settings.exr_codec = 'ZIP'; r.filepath = f'{OUT}/{ville}-{heure}.exr'; bpy.ops.render.render(write_still=True); print('image', round(time.time() - t0), 's', flush=True)
 # lumière reçue par les habitants : une feuille invisible à 0,7 m du sol
