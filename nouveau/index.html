@@ -47,4 +47,5 @@
 <p id="aide"><span class="clavier"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span data-t="marcher"></span><kbd>E</kbd><span data-t="parler"></span><kbd class="large" data-t="molette"></kbd><span data-t="zoom"></span></span><span class="doigt" data-t="toucher"></span></p>
 <div id="charge" class="la"><b>Chatterville</b><span><i></i><i></i><i></i></span></div>
 <script src="../config.js"></script>
-<script type="module" src="moteur/jeu.js"></script></body></html>
+<!-- un module qui n'arrive pas : on recharge, trois fois au plus -->
+<script type="module" src="moteur/jeu.js" onload="sessionStorage.removeItem('recharge')" onerror="const n=+sessionStorage.recharge||0;if(n<3){sessionStorage.recharge=n+1;setTimeout(()=>location.reload(),600*(n+1))}"></script></body></html>
