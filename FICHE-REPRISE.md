@@ -9,8 +9,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 22/12 : nouveau départ
 
 - **Nouveau PRD validé par l'utilisateur** : une ville par langue (Édimbourg, Coyoacán, Montmartre), trois chapitres chacune, maison et potager, aide en anglais, français ou espagnol, chapitre 1 gratuit puis achat unique. Voir `PRD.md` ; l'ancien est dans `docs/PRD-ancien-jeu.md`.
-- **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Reste : relecture par un natif de chaque langue, puis les voix en une prise, avec son accord.
+- **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Pas de relecture par un natif (sa décision). **Mis en jeu sans voix le 22/12** (voir juste dessous). Reste : les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
+
+## 22/12 : chapitres 1 jouables dans `nouveau/`, sans voix
+
+- Coyoacán (14 étapes), Montmartre (12) et les quatre scènes ajoutées d'Édimbourg (5 étapes), chacun en deux niveaux, choisis à l'accueil. Objets à toucher, commandes à préparer, ordre à trouver, nom et pays du joueur, bilan sans aide, bavardages, partie gardée dans le navigateur, bouton Rejouer. Mode d'emploi : « Les chapitres » dans `nouveau/LISEZMOI.md`.
+- Vérifié : les six parties vont au bout sans écran (`nouveau/atelier/essais/chapitres.js`), le micro marche avec un faux serveur, rendu regardé en format PC et téléphone. Pas essayé sur un vrai iPhone ni jugé par l'utilisateur.
+- Limites : pas d'intérieurs ni de maison à meubler (scènes racontées sur la place), pas d'arrosage quotidien, commandes fixes ; l'ancien chapitre 1 d'Édimbourg n'est pas repris ; environ 85 répliques par niveau pour 200 à 250 visées. Dans certaines vues, un arbre ou un parasol passe en pointillé devant l'habitant (surtout Sam à Coyoacán, sur téléphone).
+- Les neuf voix anglaises de l'ancien essai du petit-déjeuner ne servent plus.
 
 ## 22/12 : interface du nouveau jeu refaite (demande : « améliore l'UI au max », esprit Animal Crossing)
 
@@ -32,8 +39,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Fluidité réelle non mesurée (pas de carte graphique dans le conteneur) : à lire en haut à droite du test sur son PC et son iPhone. Non testé sur Safari ni Firefox.
 - **Sur le site (demande de l'utilisateur, 22/12)** : https://hadrienbasch.com/petite-ville/nouveau/ (GitHub Pages sert le dossier `nouveau/` de `main`, sans préparation). Le jeu actuel, à la racine, n'est pas touché. La page n'est pas proposée aux moteurs de recherche (`noindex`).
 - **Micro branché** : `nouveau/moteur/micro.js` reprend la fonction Supabase « ecoute » et la clé publique de `config.js`, avec le même invité anonyme que le jeu actuel ; `comprendre.js` choisit la réponse dite (en, es, fr). Aucune clé secrète dans le dépôt. Il ne marche que sur le site (la fonction refuse les autres origines), donc pas dans le test claude.ai. Essais sans crédits : `nouveau/atelier/essais/`. Vérifié sur le site avec le vrai service le 22/12 (session d’invité et reconnaissance) ; pas encore essayé sur iPhone.
-- Voix : neuf répliques anglaises existantes reprises. Voix espagnoles et françaises à générer après la relecture par des natifs, avec l'accord de l'utilisateur (aucun crédit dépensé).
-- Pas encore dans le test : comptes et sauvegarde, maison, intérieurs, histoires des chapitres 1 (`histoires/`).
+- Voix : neuf répliques anglaises existantes reprises. Voix espagnoles et françaises à générer après la mise en jeu, avec l'accord de l'utilisateur (aucun crédit dépensé).
+- Pas encore dans le test : comptes et sauvegarde, maison, intérieurs.
 
 ## 21/12 : routine du lundi
 

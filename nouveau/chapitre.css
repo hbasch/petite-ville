@@ -1,0 +1,15 @@
+/* Ce que les chapitres ajoutent à l'interface : narration, objets à toucher. Couleurs, formes et tailles viennent de style.css. */
+#recit{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:1.2rem;background:#1a142466;animation:recit .3s}@keyframes recit{from{opacity:0}}
+#recit>div{width:min(92vw,34rem);max-height:86vh;overflow:auto;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre);padding:1.8rem 2rem;text-align:center}
+#recit p{margin:0 0 1.3rem;font-size:1.35rem;line-height:1.4;font-weight:700;text-wrap:pretty}#recit small{display:block;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+#recit>div>button,#reponses .pret{min-height:3.1rem;padding:0 2.2rem;border-radius:99px;background:var(--accent);color:#fff;box-shadow:0 .3rem 0 var(--accent-bas);font-weight:800;font-size:1.15rem}
+#recit input{display:block;width:100%;min-height:3.4rem;margin:0 0 1.3rem;padding:0 1rem;font:700 1.5rem Figtree,system-ui,sans-serif;text-align:center;color:inherit;background:var(--creux);border:.15rem solid var(--rebord);border-radius:1rem}
+.liste{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.liste button{min-height:3rem;padding:0 1.1rem;border-radius:1rem;font-weight:700;font-size:1.1rem;background:var(--creux);box-shadow:0 .2rem 0 var(--rebord)}.liste button:hover{background:var(--soleil)}
+.gain{height:6rem}.gain svg{height:6rem;stroke:none}.gain span{font-size:5rem;line-height:6rem}
+.plateau{display:grid;gap:.8rem;justify-items:center;pointer-events:auto}.objets{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.objet{position:relative;display:grid;place-items:center;min-width:5.4rem;height:5.4rem;padding:0 .7rem;font-size:1.5rem;font-weight:800;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre)}.objet svg{width:3.7rem;height:3.7rem;stroke:none}.objet span{font-size:3.1rem;line-height:1}.objet:hover{background:var(--soleil)}.objet:active{transform:translateY(.2rem)}.objet:disabled{opacity:.6;cursor:default}
+.objet[data-nombre]:not([data-nombre=""]):after{content:attr(data-nombre);position:absolute;right:-.5rem;top:-.6rem;min-width:1.9rem;height:1.9rem;padding:0 .4rem;border-radius:1rem;background:var(--accent);color:#fff;font:800 1.1rem/1.9rem Figtree,system-ui,sans-serif}
+.montre{display:grid;place-items:center;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--soleil);box-shadow:var(--ombre)}.montre svg{width:3.2rem;height:3.2rem;stroke:none}.montre span{font-size:2.7rem;line-height:1}
+.secoue{animation:secoue .4s!important}@keyframes secoue{25%{margin-left:-.8rem}50%{margin-left:.7rem}75%{margin-left:-.4rem}}
+#rejouer{display:block;margin:.8rem auto 0;padding:.4rem;text-decoration:underline;font-weight:700}
+@media(max-width:760px){.objet{min-width:4.4rem;height:4.6rem}.objet svg{width:3rem;height:3rem}.objet span{font-size:2.6rem}}

@@ -1,6 +1,6 @@
 # Montmartre, chapitre 1 : bavardages
 
-*Écrit le 22 décembre 2026. À relire par un natif avant toute voix. Ce que disent les habitants quand on leur parle en dehors d'une mission.*
+*Écrit le 22 décembre 2026. Ce que disent les habitants quand on leur parle en dehors d'une mission.*
 
 ## Maya
 
