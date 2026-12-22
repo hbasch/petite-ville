@@ -1,0 +1,93 @@
+{
+ "titre": "petit-dejeuner",
+ "etapes": [
+  {
+   "qui": "maya",
+   "noeud": "faim"
+  },
+  {
+   "qui": "tom",
+   "noeud": "bonjour"
+  },
+  {
+   "qui": "maya",
+   "noeud": "merci"
+  }
+ ],
+ "noeuds": {
+  "faim": {
+   "dit": "faim",
+   "reponses": [
+    [
+     "dac",
+     "FIN"
+    ]
+   ]
+  },
+  "bonjour": {
+   "dit": "bienvenue",
+   "reponses": [
+    [
+     "commande",
+     "autre"
+    ],
+    [
+     "bonne_nuit",
+     "erreur"
+    ]
+   ]
+  },
+  "erreur": {
+   "dit": "neuf_heures",
+   "reponses": [
+    [
+     "commande",
+     "autre"
+    ]
+   ]
+  },
+  "autre": {
+   "dit": "avec_ceci",
+   "reponses": [
+    [
+     "non_merci",
+     "prix"
+    ]
+   ]
+  },
+  "prix": {
+   "dit": "prix",
+   "reponses": [
+    [
+     "voila",
+     "revoir"
+    ]
+   ]
+  },
+  "revoir": {
+   "dit": "a_demain",
+   "reponses": [
+    [
+     "au_revoir",
+     "FIN"
+    ]
+   ]
+  },
+  "merci": {
+   "dit": "merci",
+   "reponses": [
+    [
+     "de_rien",
+     "FIN"
+    ]
+   ]
+  }
+ },
+ "mots": [
+  "m_pain",
+  "m_svp",
+  "m_voila",
+  "m_merci",
+  "m_demain"
+ ]
+}

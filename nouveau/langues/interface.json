@@ -1,0 +1,41 @@
+{
+ "en": {
+  "langue": "English",
+  "etapes": [
+   "Say hello to Maya",
+   "Buy bread at Tom's bakery",
+   "Bring the bread to Maya"
+  ],
+  "libre": "Explore the square",
+  "signe": "waves at you.",
+  "repondre": "Wave back",
+  "mots": "Your words today",
+  "suite": "Keep exploring"
+ },
+ "fr": {
+  "langue": "Français",
+  "etapes": [
+   "Va dire bonjour à Maya",
+   "Achète du pain chez Tom",
+   "Apporte le pain à Maya"
+  ],
+  "libre": "Promène-toi sur la place",
+  "signe": "te fait signe.",
+  "repondre": "Faire signe",
+  "mots": "Tes mots du jour",
+  "suite": "Continuer la promenade"
+ },
+ "es": {
+  "langue": "Español",
+  "etapes": [
+   "Saluda a Maya",
+   "Compra pan en la panadería de Tom",
+   "Lleva el pan a Maya"
+  ],
+  "libre": "Pasea por la plaza",
+  "signe": "te saluda.",
+  "repondre": "Saludar",
+  "mots": "Tus palabras de hoy",
+  "suite": "Seguir paseando"
+ }
+}

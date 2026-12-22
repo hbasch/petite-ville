@@ -1,0 +1,83 @@
+{
+ "code": "fr",
+ "nom": "Français",
+ "etat": "test",
+ "repliques": {
+  "faim": "J'ai faim ! Tu peux acheter quelque chose à la boulangerie ?",
+  "dac": "Bien sûr ! J'y vais.",
+  "bienvenue": "Bonjour ! Qu'est-ce que je vous sers ?",
+  "commande": "Deux croissants et une baguette, s'il vous plaît.",
+  "bonne_nuit": "Bonne nuit !",
+  "neuf_heures": "Ha ha ! Bonne nuit ? Il est neuf heures du matin !",
+  "avec_ceci": "Bien sûr. Deux croissants et une baguette. Avec ceci ?",
+  "non_merci": "C'est tout, merci.",
+  "prix": "Quatre euros cinquante, s'il vous plaît.",
+  "voila": "Voilà.",
+  "a_demain": "Au revoir ! À demain !",
+  "au_revoir": "Au revoir, Tom !",
+  "merci": "Merci beaucoup !",
+  "de_rien": "De rien !"
+ },
+ "aide": {
+  "en": {
+   "faim": "I'm hungry! Can you buy something at the bakery?",
+   "dac": "Sure! I'm going.",
+   "bienvenue": "Good morning! What can I get you?",
+   "commande": "Two croissants and a baguette, please.",
+   "bonne_nuit": "Good night!",
+   "neuf_heures": "Ha ha! Good night? It's nine in the morning!",
+   "avec_ceci": "Of course. Two croissants and a baguette. Anything else?",
+   "non_merci": "That's all, thank you.",
+   "prix": "Four euros fifty, please.",
+   "voila": "Here you are.",
+   "a_demain": "Bye! See you tomorrow!",
+   "au_revoir": "Bye, Tom!",
+   "merci": "Thank you so much!",
+   "de_rien": "You're welcome!"
+  },
+  "es": {
+   "faim": "¡Tengo hambre! ¿Puedes comprar algo en la panadería?",
+   "dac": "¡Claro! Ya voy.",
+   "bienvenue": "¡Buenos días! ¿Qué le doy?",
+   "commande": "Dos cruasanes y una baguette, por favor.",
+   "bonne_nuit": "¡Buenas noches!",
+   "neuf_heures": "¡Ja, ja! ¿Buenas noches? ¡Son las nueve de la mañana!",
+   "avec_ceci": "Claro. Dos cruasanes y una baguette. ¿Algo más?",
+   "non_merci": "Es todo, gracias.",
+   "prix": "Son cuatro euros cincuenta, por favor.",
+   "voila": "Aquí tiene.",
+   "a_demain": "¡Adiós! ¡Hasta mañana!",
+   "au_revoir": "¡Adiós, Tom!",
+   "merci": "¡Muchas gracias!",
+   "de_rien": "¡De nada!"
+  }
+ },
+ "mots": {
+  "m_pain": {
+   "en": "the bakery",
+   "fr": "la boulangerie",
+   "es": "la panadería"
+  },
+  "m_svp": {
+   "en": "please",
+   "fr": "s'il vous plaît",
+   "es": "por favor"
+  },
+  "m_voila": {
+   "en": "Here you are.",
+   "fr": "Voilà.",
+   "es": "Aquí tiene."
+  },
+  "m_merci": {
+   "en": "Thank you so much!",
+   "fr": "Merci beaucoup !",
+   "es": "¡Muchas gracias!"
+  },
+  "m_demain": {
+   "en": "See you tomorrow!",
+   "fr": "À demain !",
+   "es": "¡Hasta mañana!"
+  }
+ },
+ "voix": {}
+}

@@ -1,0 +1,11 @@
+{
+  "joueur": { "nom": "You", "modele": "player", "h": 1.55, "bras": { "x": 0.15, "y": 0.56, "ay": 0.46 }, "taille": 0.40, "menton": 0.66 },
+  "maya": { "nom": "Maya", "h": 1.6, "bras": { "x": 0.145, "y": 0.49, "ay": 0.43 }, "taille": 0.34, "menton": 0.62, "poignet": 0.235 },
+  "tom": { "nom": "Tom", "voix": "baker", "h": 1.62, "bras": { "x": 0.16, "y": 0.53, "ay": 0.47 }, "taille": 0.41, "menton": 0.645 },
+  "rosa": { "nom": "Rosa", "h": 1.42, "bras": { "x": 0.12, "y": 0.555, "ay": 0.47 }, "taille": 0.43, "menton": 0.66, "main": 0.028 },
+  "leo": { "nom": "Leo", "h": 1.52, "bras": { "x": 0.15, "y": 0.56, "ay": 0.47 }, "taille": 0.38, "menton": 0.69 },
+  "sam": { "nom": "Sam", "h": 1.6, "bras": { "x": 0.16, "y": 0.54, "ay": 0.47 }, "taille": 0.32, "menton": 0.65 },
+  "fiona": { "nom": "Fiona", "h": 1.52, "bras": { "x": 0.14, "y": 0.54, "ay": 0.47 }, "taille": 0.26, "menton": 0.65, "main": 0.028 },
+  "okafor": { "nom": "Mr Okafor", "h": 1.64, "bras": { "x": 0.15, "y": 0.56, "ay": 0.47 }, "taille": 0.40, "menton": 0.70 },
+  "chat": { "nom": "", "modele": "cat", "h": 0.55, "fixe": true }
+}
