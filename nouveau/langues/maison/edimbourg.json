@@ -412,11 +412,6 @@
     "red",
     "rouge",
     "rojo"
-   ],
-   "phrase": [
-    "The red one, please.",
-    "En rouge, s'il te plaît.",
-    "En rojo, por favor."
    ]
   },
   "blue": {
@@ -425,11 +420,6 @@
     "blue",
     "bleu",
     "azul"
-   ],
-   "phrase": [
-    "The blue one, please.",
-    "En bleu, s'il te plaît.",
-    "En azul, por favor."
    ]
   },
   "green": {
@@ -438,11 +428,6 @@
     "green",
     "vert",
     "verde"
-   ],
-   "phrase": [
-    "The green one, please.",
-    "En vert, s'il te plaît.",
-    "En verde, por favor."
    ]
   },
   "yellow": {
@@ -451,11 +436,6 @@
     "yellow",
     "jaune",
     "amarillo"
-   ],
-   "phrase": [
-    "The yellow one, please.",
-    "En jaune, s'il te plaît.",
-    "En amarillo, por favor."
    ]
   },
   "pink": {
@@ -464,11 +444,6 @@
     "pink",
     "rose",
     "rosa"
-   ],
-   "phrase": [
-    "The pink one, please.",
-    "En rose, s'il te plaît.",
-    "En rosa, por favor."
    ]
   },
   "white": {
@@ -477,11 +452,6 @@
     "white",
     "blanc",
     "blanco"
-   ],
-   "phrase": [
-    "The white one, please.",
-    "En blanc, s'il te plaît.",
-    "En blanco, por favor."
    ]
   },
   "purple": {
@@ -490,11 +460,6 @@
     "purple",
     "violet",
     "morado"
-   ],
-   "phrase": [
-    "The purple one, please.",
-    "En violet, s'il te plaît.",
-    "En morado, por favor."
    ]
   },
   "brown": {
@@ -503,11 +468,6 @@
     "brown",
     "marron",
     "café"
-   ],
-   "phrase": [
-    "The brown one, please.",
-    "En marron, s'il te plaît.",
-    "En café, por favor."
    ]
   }
  },

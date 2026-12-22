@@ -1,6 +1,6 @@
 """python cuire.py <ville> <dossier> [échantillons] : construit la ville et cuit sa lumière dans les sommets, pour un décor en vraie 3D.
 Le soleil direct du jour n'est pas cuit : le jeu le calcule avec une ombre dessinée une seule fois. Le soir est cuit en entier.
-Un module d'intérieur donne aussi VUES (places de la caméra) et FEUILLE (lumière reçue par ce qui bouge) ; un module d'objets donne OBJETS et CASES (voir grenier.py, meubles.py).
+Un module d'intérieur donne aussi CLARTE (lumière douce ajoutée le jour, pour une pièce sous un plafond), VUES (places de la caméra) et FEUILLE (lumière reçue par ce qui bouge) ; un module d'objets donne OBJETS et CASES (voir grenier.py, meubles.py).
 Fichiers : <ville>.bin (sommets puis triangles) et <ville>-3d.json (tranches, échelles, matières)."""
 import sys, json, time, importlib
 from scipy.spatial import cKDTree
@@ -23,6 +23,8 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree
 def soleil(az, el, f, c, ang):
     l = bpy.data.lights.new('s', 'SUN'); l.energy = f; l.color = lin(c); l.angle = math.radians(ang); o = bpy.data.objects.new('s', l); sc.collection.objects.link(o); a, e = math.radians(az), math.radians(el)
     o.rotation_euler = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e))).to_track_quat('Z', 'Y').to_euler(); lampes.append(o)
+def lampes_(liste):
+    for p, e, c, r in liste: l = bpy.data.lights.new('l', 'POINT'); l.energy = e; l.color = c; l.shadow_soft_size = r; o = bpy.data.objects.new('l', l); o.location = p; sc.collection.objects.link(o); lampes.append(o)
 def eclairage(h, sol=True):
     while lampes: bpy.data.objects.remove(lampes.pop())
     for n, v in FORCE[h].items():
@@ -30,9 +32,10 @@ def eclairage(h, sol=True):
     bg.inputs[0].default_value = (*(lin('#4a62a8') if h == 'soir' else lin(J['amb'])), 1); bg.inputs[1].default_value = 1.15 if h == 'soir' else .95
     if h == 'jour':
         if sol: soleil(J['az'], J['el'], J['force'], J['sol'], 1.2)
+        lampes_(getattr(mod, 'CLARTE', []))
     else:
         soleil(J['az'] - 20, 16, 1.5, '#ff9a6a', 10)
-        for p, e, c, r in B.lampes: l = bpy.data.lights.new('l', 'POINT'); l.energy = e * 2.4; l.color = c; l.shadow_soft_size = max(r, .15); o = bpy.data.objects.new('l', l); o.location = p; sc.collection.objects.link(o); lampes.append(o)
+        lampes_([(p, e * 2.4, c, max(r, .15)) for p, e, c, r in B.lampes])
 sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = False; c.max_bounces = 4; c.diffuse_bounces = 3; c.use_denoising = False; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12
 for o in objs: a = o.data.color_attributes.new('gi', 'FLOAT_COLOR', 'CORNER'); o.data.color_attributes.active_color = a; o.select_set(True)
 bpy.context.view_layer.objects.active = objs[0]

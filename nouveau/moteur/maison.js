@@ -9,7 +9,10 @@ const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
 const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 /* les villes qui ont une maison : l'endroit de la place d'où l'on y entre, et l'étape de l'histoire à partir de laquelle on y est logé */
-export const MAISONS = { edimbourg: { porte: ["Tom's Bakery", 1.25, -1], ouvre: 2, debut: [{ o: 'lit', x: -4, y: 3.9, r: 0, c: 'blue' }, { o: 'coffre', x: -4, y: 2.45, r: 0, c: 'green' }] } };
+export const MAISONS = {
+  edimbourg: { porte: ["Tom's Bakery", 1.25, -1], ouvre: 2, debut: [{ o: 'lit', x: -4, y: 3.9, r: 0, c: 'blue' }, { o: 'coffre', x: -4, y: 2.45, r: 0, c: 'green' }] },
+  coyoacan: { porte: ['Fonda Lupita', .9, -1], ouvre: 4, debut: [] }, paris: { porte: ['GALERIE', -2, -1], ouvre: 3, debut: [] }
+};
 const etape = v => { const s = lire('chatter_ch1_' + v, {}); return s.etape || 0; };
 export const ouverte = v => !!MAISONS[v] && (etape(v) >= MAISONS[v].ouvre || !!lire('chatter_chezmoi_' + v, null));
 /* combien d'objets gagnés attendent d'être placés */
@@ -20,10 +23,10 @@ const F = {
   lit: { l: 1.15, p: 2, h: 1.1, teint: 1 }, table: { l: 1.5, p: .95, h: .75, plateau: .722 }, chaise: { l: .5, p: .5, h: 1, teint: 1 }, fauteuil: { l: .95, p: .85, h: 1, teint: 1 }, tabouret: { l: .45, p: .45, h: .48, plateau: .474, teint: 1 },
   lampe: { dos: 1, l: .5, p: .5, h: 1.55, teint: 1, eclaire: 1.2 }, tapis: { l: 2.1, p: 1.42, h: .03, pose: 'tapis', teint: 1 }, bibliotheque: { dos: 1, l: 1.5, p: .44, h: 1.7, plateau: 1.692 }, coffre: { l: .98, p: .5, h: .6, plateau: .572, teint: 1 }, armoire: { dos: 1, l: 1.42, p: .54, h: 1.87, teint: 1 },
   plante: { dos: 1, l: .5, p: .5, h: 1.1, teint: 1 }, sac: { l: .48, p: .48, h: .62 }, brosse: { l: .18, p: .18, h: .25, pose: 'dessus', teint: 1 }, theiere: { l: .46, p: .36, h: .28, pose: 'dessus', teint: 1 }, radio: { l: .44, p: .24, h: .3, pose: 'dessus', teint: 1 },
-  horloge: { l: .46, p: .1, h: .46, pose: 'mur', teint: 1 }, tableau: { l: .86, p: .1, h: .62, pose: 'mur' }, miroir: { l: .52, p: .1, h: .74, pose: 'mur', teint: 1 }, marmite: { l: .44, p: .38, h: .3, pose: 'dessus', teint: 1 }, panier: { l: .4, p: .4, h: .4, pose: 'dessus' }, vase: { l: .24, p: .24, h: .5, pose: 'dessus', teint: 1 }
+  cobija: { l: 2.05, p: 1.17, h: .03, pose: 'tapis', teint: 1 }, cle: { l: .34, p: .1, h: .44, pose: 'mur', teint: 1 }, horloge: { l: .46, p: .1, h: .46, pose: 'mur', teint: 1 }, tableau: { l: .86, p: .1, h: .62, pose: 'mur' }, miroir: { l: .52, p: .1, h: .74, pose: 'mur', teint: 1 }, marmite: { l: .44, p: .38, h: .3, pose: 'dessus', teint: 1 }, panier: { l: .4, p: .4, h: .4, pose: 'dessus' }, vase: { l: .24, p: .24, h: .5, pose: 'dessus', teint: 1 }
 };
 /* la couleur d'un objet quand on vient de le gagner ; on la change ensuite sur sa fiche */
-const COULEUR = { tabouret: 'yellow', chaise: 'blue', fauteuil: 'green', lampe: 'yellow', tapis: 'red', armoire: 'brown', plante: 'pink', brosse: 'blue', theiere: 'red', radio: 'red', horloge: 'brown', miroir: 'yellow', marmite: 'red', vase: 'purple' };
+const COULEUR = { tabouret: 'yellow', chaise: 'blue', fauteuil: 'green', lampe: 'yellow', tapis: 'red', armoire: 'brown', plante: 'pink', brosse: 'blue', theiere: 'red', radio: 'red', horloge: 'brown', miroir: 'yellow', marmite: 'red', vase: 'purple', lit: 'blue', coffre: 'green', cobija: 'red', cle: 'blue' };
 /* le plan de la pièce (maisons/<ville>/plan.json) : zones où poser, endroits à laisser libres [x0, x1, y0, y1] */
 let PLAN = null, PRIS = [], BACS = []; const PAS = .125, debut = () => MAISONS[V].debut;
 const plafond = x => { const l = PLAN.plafond, i = Math.max(1, l.findIndex(q => q[0] >= x)), [a, b] = [l[i - 1], l[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
@@ -42,7 +45,7 @@ const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4
 export async function charger(v, D) { const [dec, t, ui, lieu, meubles, h, lo, ls, ch, plan] = await Promise.all([json(`maisons/${v}/decor.json`), json(`langues/maison/${v}.json`), U || json('langues/maison/interface.json'), D.charger(`maisons/${v}/`), OBJ ? null : D.charger('maisons/meubles/'), json(`histoires/${v}-1.json`), lireImage(`maisons/${v}/ombre-lumiere.png`), lireImage(`maisons/${v}/soir-lumiere.png`), json(`langues/chapitres/${v}-1.json`), json(`maisons/${v}/plan.json`)]); U = ui; return { v, dec, t, lieu, plan, meubles, mots: h.mots, lo, ls, gains: gains(h, ch), etapes: h.etapes }; }
 /* les gens et les endroits à qui parler ; un « lieu » n'a pas de corps (voir jeu.js) */
 export const gens = (persos, c) => { const lieu = nom => ({ ...persos.fiona, modele: 'fiona', nom, lieu: 1, h: .8 }); const { hote, maya } = c.plan.places; return { [c.plan.hote]: [persos[c.plan.hote], ...hote], maya: [persos.maya, ...maya], sortie: [lieu(''), c.dec.reperes.sortie[0], c.dec.reperes.sortie[1] + .5, 0], ...Object.fromEntries(c.plan.bacs.map(([x, y], i) => ['bac' + i, [lieu(''), x, y, 0]])) }; };
-export const depart = c => [c.dec.reperes.sortie[0] - 2, c.dec.reperes.sortie[1] - 1.2];
+export const depart = c => c.plan.depart;
 export function installer(c, jeu) {
   J = jeu; V = c.v; X = c.t; mots = c.mots; PLAN = c.plan; BACS = PLAN.bacs; PRIS = [...PLAN.pris, ...Object.values(PLAN.places).map(([x, y]) => [x - .32, x + .32, y - .32, y + .32]), ...BACS.map(([x, y]) => [x - .92, x + .92, y - .5, y + .5])]; GAINS = c.gains; histoire = c.etapes; if (c.meubles) OBJ = J.D.objets(c.meubles); const d = c.dec; Lj = lireLumiere(c.lo, d.feuille, d.lumiere.ombre); Ls = lireLumiere(c.ls, d.feuille, d.lumiere.soir); cherche = null; choisi = null;
   const s = lire('chatter_chezmoi_' + V, null); S = { poses: [], couleurs: {}, jardin: [null, null, null, null], recolte: [], decal: 0, phrase: {}, ...(s || {}) }; if (!s) { S.poses = debut().map(p => ({ z: 0, ...p })); for (const p of debut()) ajouter(p.o); } S.poses = S.poses.filter(p => F[p.o]);
@@ -128,9 +131,11 @@ addEventListener('keydown', e => {
 /* ---------- ce qui s'affiche ---------- */
 let effacer = 0; function dire(t, bon) { const m = $('#mot'); if (!m) return; m.textContent = t; m.classList.toggle('bon', !!bon); m.classList.remove('la'); void m.offsetWidth; m.classList.add('la'); clearTimeout(effacer); effacer = setTimeout(() => m.classList.remove('la'), 2600); }
 function bouton(t, f, classe = '') { return el('button', { type: 'button', textContent: t, className: classe, onclick: f }); }
+/* une réplique de l'histoire, avec le prénom du joueur ; celles qui dépendent d'autre chose ne sont pas reprises */
+const dite = t => { const l = ligne(t).map(q => q.replace('{n}', lire('chatter_nom', 'Alex'))); return /\{/.test(l.join('')) ? null : l; };
 /* chaque objet parle : son nom, et la phrase qui l'a fait gagner */
 function fiche(p) {
-  const f = F[p.o], t = X.objets[p.o], g = GAINS[p.o], ph = g ? g.dit && ligne(g.dit[niveau()] || g.dit[0]) : ligne(t.phrases[S.phrase[p.o] ?? niveau()]), b = $('#objet'), n = ligne(t.mot); b.lang = J.E.aide; const teintes = el('div', { className: 'teintes' }, ...(f.teint ? Object.entries(X.couleurs).map(([k, c]) => { const q = el('button', { type: 'button', title: c.mot[0], onclick: () => { p.c = S.couleurs[p.o] = k; M3.find(m => m.pose === p).u.teinte.value.copy(teinte(p.o, k)); sauver(); fiche(p); dire(c.mot[0], true); } }); q.style.setProperty('--c', c.teinte); q.setAttribute('aria-label', c.mot[0]); q.setAttribute('aria-pressed', (p.c || COULEUR[p.o] || 'white') === k); return q; }) : []));
+  const f = F[p.o], t = X.objets[p.o], g = GAINS[p.o], ph = g ? g.dit && dite(g.dit[niveau()] || g.dit[0]) : t.phrases && ligne(t.phrases[S.phrase[p.o] ?? niveau()]), b = $('#objet'), n = ligne(t.mot); b.lang = J.E.aide; const teintes = el('div', { className: 'teintes' }, ...(f.teint ? Object.entries(X.couleurs).map(([k, c]) => { const q = el('button', { type: 'button', title: c.mot[0], onclick: () => { p.c = S.couleurs[p.o] = k; M3.find(m => m.pose === p).u.teinte.value.copy(teinte(p.o, k)); sauver(); fiche(p); dire(c.mot[0], true); } }); q.style.setProperty('--c', c.teinte); q.setAttribute('aria-label', c.mot[0]); q.setAttribute('aria-pressed', (p.c || COULEUR[p.o] || 'white') === k); return q; }) : []));
   b.replaceChildren(el('div', { className: 'nom' }, el('b', { textContent: n[0], lang: X.langue }), el('span', { textContent: n[1] })), el('p', {}, el('small', { textContent: g ? `${u().mission} ${g.n + 1} : ${trad(g.but)}` : u().gagne }), ...(ph ? [el('q', { textContent: ph[0], lang: X.langue }), el('span', { textContent: ph[1] })] : [])), teintes, el('div', { className: 'gestes' }, ...(genre(p) === 'mur' ? [] : [bouton(u().tourner, tourner)]), bouton(u().ranger, ranger), bouton(u().ok, () => choisir(null), 'oui'))); b.classList.add('la');
 }
 function plateau() {
@@ -180,12 +185,12 @@ const aSoif = () => S.jardin.find(b => b && b.eau < 5 && jour() >= b.du);
 const DELAIS = [0, 1, 2, 4, 7], AGES = [['semis', .55], ['semis', 1.15], ['1', 1], ['2', .85], ['2', 1.05], ['3', 1]];
 function planter() { vider(P3); S.jardin.forEach((b, i) => { if (!b) return; const [a, k] = AGES[Math.min(5, b.eau)], m = J.D.meuble(OBJ[a === 'semis' ? a : b.g + a]), [x, y] = BACS[i]; m.pousse = m.pousse0 = k; m.bac = i; m.position.set(x, .375, -y); m.scale.setScalar(k); m.scale.x = m.scale.z = 1; m.u.ambJ.value.fromArray(lumiere(x, y - .75, Lj)); m.u.ambS.value.fromArray(lumiere(x, y - .75, Ls)); m.updateMatrixWorld(); G.add(m); P3.push(m); }); eclairer(); }
 /* les mots portés par une plante : ceux du chapitre, ou les objets de la maison */
-const motsDe = g => { const [d, a, b] = plante(g).mots; return d === 'objets' ? Object.values(X.objets).slice(a, b).map(o => o.mot) : mots.slice(a, b).map(m => [m.mot, m.fr, m.es]); };
+const motAide = m => [m.mot, ...X.aides.map(a => m[a])], motsDe = g => { const [d, a, b] = plante(g).mots; return d === 'objets' ? Object.values(X.objets).slice(a, b).map(o => o.mot) : mots.slice(a, b).map(motAide); };
 async function bac(p, i) {
   if (p.id === 'sortie') return; let b = S.jardin[i]; if (!b) { narre(u().seme); const l = Object.keys(X.plantes), k = await proposer(l.map(g => ligne(plante(g).seme))); b = S.jardin[i] = { g: l[k], eau: 0, du: jour() }; sauver(); planter(); nommer(); }
   if (b.eau >= 5) { narre(u().mure); await proposer([[u().recolte, '']], false); S.recolte.push(b.g); S.jardin[i] = null; sauver(); planter(); nommer(); IU.sons.bravo(); J.fermer(); J.objectif(); dire($('#objectif').textContent, true); return; }
   const du = jour() >= b.du; if (!du) { const n = b.du - jour(); narre(n === 1 ? u().demain1 : u().demain.replace('{n}', n)); if (await proposer([[u().repete, ''], [u().plus_tard, '']], false)) return; } else { narre(u().croissance.replace('{n}', b.eau + 1)); await proposer([[u().soif, '']], false); }
-  const tous = motsDe(b.g), autres = [...mots.map(m => [m.mot, m.fr, m.es]), ...Object.values(X.objets).map(o => o.mot)], file = melange(tous).slice(0, 4), fr = X.aides.includes(J.E.aide) ? X.aides.indexOf(J.E.aide) + 1 : 1; let su = 0; const n = file.length;
+  const tous = motsDe(b.g), autres = [...mots.map(motAide), ...Object.values(X.objets).map(o => o.mot)], file = melange(tous).slice(0, 4), fr = X.aides.includes(J.E.aide) ? X.aides.indexOf(J.E.aide) + 1 : 1; let su = 0; const n = file.length;
   while (file.length) { const m = file.shift(); let faute = false, l = melange([m, ...melange(autres.filter(q => q[0] !== m[0] && q[fr] !== m[fr])).slice(0, 2)]); narre(u().comment.replace('{x}', m[fr])); for (;;) { const k = await proposer(l.map(q => [q[0], ''])); if (l[k] === m) break; faute = true; l = l.filter((_, j) => j !== k); secoue(); } if (faute) { if (file.length < 6 && !m.revu) { const r = [...m]; r.revu = 1; file.push(r); } } else if (!m.revu) su++; arroser(i); }
   if (du) { b.eau++; b.du = jour() + (DELAIS[b.eau] || 0); sauver(); planter(); nommer(); IU.sons.objectif(); } narre(u().appris.replace('{n}', su)); await proposer([[b.eau >= 5 ? u().mure : b.du - jour() === 1 ? u().demain1 : u().demain.replace('{n}', b.du - jour()), '']], false);
 }
