@@ -1,0 +1,68 @@
+"""python cuire.py <ville> <dossier> [échantillons] : construit la ville et cuit sa lumière dans les sommets, pour un décor en vraie 3D.
+Le soleil direct du jour n'est pas cuit : le jeu le calcule avec une ombre dessinée une seule fois. Le soir est cuit en entier.
+Fichiers : <ville>.bin (sommets puis triangles) et <ville>-3d.json (tranches, échelles, matières)."""
+import sys, json, time, importlib
+import kit; from kit import *
+ville, OUT = sys.argv[1], sys.argv[2]; SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 64; os.makedirs(OUT, exist_ok=True); t0 = time.time(); dit = lambda *a: print(*a, round(time.time() - t0), 's', flush=True)
+bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
+FORCE = dict(jour=dict(vitre_allumee=.22, lueur=.9, interieur=.55), soir=dict(vitre_allumee=3.2, lueur=9, interieur=3.0)); kit.ECLAT.update(FORCE['jour'])
+mod = importlib.import_module(ville); B = Chantier(); mod.construire(B); B.finir(); I = mod.INFOS; J = I['jour']; bpy.context.view_layer.update()
+MATIERES = ['mat', 'crepi', 'pierre', 'pave', 'bois', 'peinture', 'metal', 'ardoise', 'zinc', 'tissu', 'feuille', 'terre', 'roche', 'vitre', 'vitre_allumee', 'lueur', 'interieur', 'objet']
+objs = [o for o in sc.objects if o.type == 'MESH']
+for o in objs:
+    if o.name.split('.')[0] in MATS and o.data.materials[0].name == o.data.name.split('.')[0]: continue
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.triangulate(bm, faces=bm.faces[:])   # objets importés : plus de sommets pour porter leur image en couleurs
+    if len(bm.faces) < 9000: bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
+    bm.to_mesh(o.data); bm.free(); o['objet'] = 1
+for m in MATS.values():   # un métal n'a pas de lumière diffuse à cuire
+    b = m.node_tree.nodes.get('Principled BSDF')
+    if b: b.inputs['Metallic'].default_value = 0
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; lampes = []
+def soleil(az, el, f, c, ang):
+    l = bpy.data.lights.new('s', 'SUN'); l.energy = f; l.color = lin(c); l.angle = math.radians(ang); o = bpy.data.objects.new('s', l); sc.collection.objects.link(o); a, e = math.radians(az), math.radians(el)
+    o.rotation_euler = Vector((math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e))).to_track_quat('Z', 'Y').to_euler(); lampes.append(o)
+def eclairage(h, sol=True):
+    while lampes: bpy.data.objects.remove(lampes.pop())
+    for n, v in FORCE[h].items():
+        if n in MATS: MATS[n].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = v
+    bg.inputs[0].default_value = (*(lin('#4a62a8') if h == 'soir' else lin(J['amb'])), 1); bg.inputs[1].default_value = 1.15 if h == 'soir' else .95
+    if h == 'jour':
+        if sol: soleil(J['az'], J['el'], J['force'], J['sol'], 1.2)
+    else:
+        soleil(J['az'] - 20, 16, 1.5, '#ff9a6a', 10)
+        for p, e, c, r in B.lampes: l = bpy.data.lights.new('l', 'POINT'); l.energy = e * 2.4; l.color = c; l.shadow_soft_size = max(r, .15); o = bpy.data.objects.new('l', l); o.location = p; sc.collection.objects.link(o); lampes.append(o)
+sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = SPP; c.use_adaptive_sampling = False; c.max_bounces = 4; c.diffuse_bounces = 3; c.use_denoising = False; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12
+for o in objs: a = o.data.color_attributes.new('gi', 'FLOAT_COLOR', 'CORNER'); o.data.color_attributes.active_color = a; o.select_set(True)
+bpy.context.view_layer.objects.active = objs[0]
+def cuire(filtre):
+    bpy.ops.object.bake(type='DIFFUSE', pass_filter=filtre, target='VERTEX_COLORS'); r = []
+    for o in objs: a = o.data.color_attributes['gi'].data; x = np.empty(len(a) * 4, np.float32); a.foreach_get('color', x); r.append(np.maximum(np.nan_to_num(x.reshape(-1, 4)[:, :3]), 0))
+    dit('cuisson', filtre); return r
+dit('construit', sum(len(o.data.polygons) for o in objs), 'faces', sum(len(o.data.loops) for o in objs), 'coins')
+eclairage('jour'); g1 = cuire({'INDIRECT'}); eclairage('jour', False); g2 = cuire({'DIRECT'}); eclairage('soir'); g3 = cuire({'DIRECT', 'INDIRECT'})
+V, T_, n0 = [], [], 0; S_ = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 1e-9, 1) ** (1 / 2.4) - .055)
+for o, a1, a2, a3 in zip(objs, g1, g2, g3):
+    me = o.data; M = np.array(o.matrix_world); nl, nv, nf = len(me.loops), len(me.vertices), len(me.polygons); get = lambda d, k, n, t=np.float32: (lambda x: (d.foreach_get(k, x), x)[1])(np.empty(n, t))
+    co = get(me.vertices, 'co', nv * 3).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; vi = get(me.loops, 'vertex_index', nl, np.int32); ls = get(me.polygons, 'loop_start', nf, np.int32); lt = get(me.polygons, 'loop_total', nf, np.int32); fi = np.repeat(np.arange(nf), lt)
+    R = np.linalg.inv(M[:3, :3]).T; fn = get(me.polygons, 'normal', nf * 3).reshape(-1, 3) @ R.T; fn /= np.maximum(np.linalg.norm(fn, axis=1), 1e-9)[:, None]; ar = get(me.polygons, 'area', nf); vn = get(me.vertices, 'normal', nv * 3).reshape(-1, 3) @ R.T; vn /= np.maximum(np.linalg.norm(vn, axis=1), 1e-9)[:, None]
+    objet = bool(o.get('objet')); nom = 'objet' if objet else me.materials[0].name; lisse = bool(get(me.polygons, 'use_smooth', nf, bool)[0]) or objet
+    if objet:
+        im = next((q.image for q in me.materials[0].node_tree.nodes if q.type == 'TEX_IMAGE' and any(k.to_socket.name == 'Base Color' for s in q.outputs for k in s.links)), None) or next(q.image for q in me.materials[0].node_tree.nodes if q.type == 'TEX_IMAGE')
+        px = np.array(im.pixels[:], np.float32).reshape(im.size[1], im.size[0], -1)[:, :, :3]; uv = get(me.uv_layers[0].data, 'uv', nl * 2).reshape(-1, 2); q = px[np.clip((uv[:, 1] % 1 * im.size[1]).astype(int), 0, im.size[1] - 1), np.clip((uv[:, 0] % 1 * im.size[0]).astype(int), 0, im.size[0] - 1)]; ca = np.where(q <= .04045, q / 12.92, ((q + .055) / 1.055) ** 2.4)
+    else: ca = get(me.color_attributes['Col'].data, 'color', nv * 4).reshape(-1, 4)[vi, :3]
+    # normale d'un coin : celle de la plus grande face voisine (les arêtes biseautées paraissent rondes), sinon la sienne
+    if lisse: cn = vn[vi]
+    else:
+        best = np.zeros(nv); np.maximum.at(best, vi, ar[fi]); dom = np.zeros((nv, 3)); k = ar[fi] >= best[vi] - 1e-9; dom[vi[k][::-1]] = fn[fi[k]][::-1]; cn = dom[vi]; own = (cn * fn[fi]).sum(1) < .52; cn[own] = fn[fi[own]]
+    # faces jamais vues : dessous, dos (la caméra regarde toujours vers le fond), et tout ce qui n'a ni soleil ni ciel
+    gi = a1 + a2; clair = np.zeros(nf); np.maximum.at(clair, fi, gi.max(1) + a3.max(1)); garde = (clair > .012) & ((fn[:, 2] > -.6) | (nom in ('tissu', 'feuille', 'objet'))) & ((fn[:, 1] < .72) | (nom in ('tissu', 'feuille', 'objet')))
+    ctr = np.zeros((nf, 3)); np.add.at(ctr, fi, co[vi]); ctr /= lt[:, None]; garde &= ~((ctr[:, 1] > 12) & (fn[:, 1] > .25)) & (ctr[:, 2] > -.5) | (nom in ('terre',))
+    if nom == 'pave': garde &= fn[:, 2] > .3   # entre deux pavés, on ne voit que le fond sombre
+    me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = get(me.loop_triangles, 'loops', nt * 3, np.int32).reshape(-1, 3); tp = get(me.loop_triangles, 'polygon_index', nt, np.int32); tl = tl[garde[tp]]
+    if not len(tl): continue
+    key = np.concatenate([vi[:, None], np.round(cn * 12).astype(np.int32)], 1); used = np.unique(tl); _, inv = np.unique(key[used], axis=0, return_inverse=True); inv = inv.ravel(); m = inv.max() + 1; pw = (ar[fi] + 1e-7)[used]; tw = np.bincount(inv, pw, m)
+    moy = lambda x: np.stack([np.bincount(inv, x[used, k] * pw, m) for k in range(3)], 1) / tw[:, None]; mp = np.zeros(nl, np.int64); mp[used] = inv
+    P, N_, A, G1, G3 = moy(co[vi]), moy(cn), moy(ca), moy(gi), moy(a3); N_ /= np.maximum(np.linalg.norm(N_, axis=1), 1e-9)[:, None]
+    V.append(np.concatenate([P, N_, A, G1, G3, np.full((m, 1), MATIERES.index(nom))], 1).astype(np.float32)); T_.append(mp[tl] + n0); n0 += m; print(nom, nf, '->', len(tl), 'triangles', m, 'sommets')
+V = np.concatenate(V); T_ = np.concatenate(T_); np.savez(f'{OUT}/{ville}-brut.npz', V=V, T=T_); dit('total', len(T_), 'triangles', len(V), 'sommets')
+json.dump(dict(soleil=dict(az=J['az'], el=J['el'], force=J['force'], couleur=[round(x, 4) for x in lin(J['sol'])]), ciel={h: [[round(x, 4) for x in lin(q)] for q in I[h]['ciel']] for h in ('jour', 'soir')}, brume={h: [round(x, 4) for x in lin(I[h]['brume'])] for h in ('jour', 'soir') if 'brume' in I[h]}, matieres=MATIERES, force=FORCE), open(f'{OUT}/{ville}-infos.json', 'w'))

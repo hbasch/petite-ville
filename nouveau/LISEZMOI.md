@@ -6,27 +6,33 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 | Dossier | Contenu |
 |---|---|
-| `moteur/` | `jeu.js` (boucle, dialogues, commandes), `decor.js` (image et profondeur), `habitants.js` (squelette, lumière, animation), `chemin.js` (où marcher) |
-| `villes/<ville>/` | `ville.json` écrit à la main (langue, habitants, promeneurs, départ) ; `decor.json` et les images sont fabriqués par l'atelier |
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher) |
+| `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |
-| `personnages/` | modèles repris du jeu actuel et leurs mesures |
-| `atelier/` | le kit Blender (`kit.py`), un fichier par ville, le calcul (`rendu.py`) et les trois directions (`styles.py`) |
+| `personnages/` | modèles du jeu actuel, affinés par `atelier/visages.py`, et leurs mesures |
+| `atelier/` | le kit Blender (`kit.py`), un fichier par ville, la cuisson (`cuire.py`, `ranger.py`), la lumière des habitants (`rendu.py`, `lumiere.py`), les personnages (`visages.py`) |
 
-## Refaire un décor
+## Comment le décor est fait
+
+La ville est une vraie 3D. Blender calcule la lumière du ciel, ses rebonds et tout le soir, et la range dans les sommets. Le jeu n'ajoute que le soleil direct, avec une ombre dessinée une seule fois au chargement. Les trois styles sont trois peintures du même décor : on en change sans rien recalculer.
 
 ```
-python3 -m venv v && v/bin/pip install bpy numpy scipy pillow OpenEXR     # Python 3.13
+python3 -m venv v && v/bin/pip install bpy numpy scipy pillow     # Python 3.13
 cd nouveau/atelier
-v/bin/python rendu.py edimbourg jour 1200 12 /tmp/essai      # essai en 30 s
-v/bin/python rendu.py edimbourg jour 4096 24 /tmp/final      # 8 à 11 min sur 4 cœurs
-PY=v/bin/python sh livrer.sh /tmp/final edimbourg jour       # tire A, B, C et range les fichiers
+v/bin/python cuire.py edimbourg /tmp/cuit 10                       # environ 5 min sur 4 cœurs (2 au lieu de 10 : essai)
+v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
+v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /tmp/sol edimbourg jour    # idem avec soir
 ```
+
+## La caméra
+
+Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
 
 ## Limites connues
 
-- Caméra à angle fixe : on se déplace et on zoome, on ne tourne pas. Au-delà de 89 pixels par mètre l'image est agrandie.
-- Les objets du décor sont dans l'image : ce qui bouge ou se déplace (meubles de la maison, potager) devra être un objet 3D.
+- La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
+- Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
 - Voix : seules quelques répliques anglaises déjà enregistrées (offre gratuite, pas d'usage commercial). Aucune synthèse du navigateur.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 

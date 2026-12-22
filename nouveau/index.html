@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Chatterville, essai graphique</title>
-<meta name="claude:search" content="Essai jouable du nouveau Chatterville : une place en 3D à parcourir au clavier ou au toucher, trois villes (Édimbourg, Paris, Coyoacán), trois directions graphiques à comparer (maquette, affiche, gouache), de jour ou le soir, avec une petite histoire à la boulangerie.">
+<meta name="claude:search" content="Essai jouable du nouveau Chatterville : une place en 3D à parcourir au clavier ou au toucher, trois villes (Édimbourg, Paris, Coyoacán), chacune dans son style (maquette, affiche, gouache), de jour ou le soir, avec une petite histoire à la boulangerie.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body class="debut">
 <canvas id="toile" aria-label="La place de la ville"></canvas>
 <header id="barre">
-  <div class="choix" role="group" aria-label="Direction graphique"><button data-d="maquette">A. Maquette</button><button data-d="affiche">B. Affiche</button><button data-d="gouache">C. Gouache</button></div>
+  <div class="choix" role="group" aria-label="Style"><span>Style</span><button data-d="maquette">Maquette</button><button data-d="affiche">Affiche</button><button data-d="gouache">Gouache</button></div>
   <div class="choix" role="group" aria-label="Je veux apprendre"><span>J’apprends</span><button data-v="edimbourg">Anglais</button><button data-v="coyoacan">Espagnol</button><button data-v="paris">Français</button></div>
   <div class="choix" role="group" aria-label="Je parle"><span>Je parle</span><button data-a="en" aria-label="Anglais">EN</button><button data-a="fr" aria-label="Français">FR</button><button data-a="es" aria-label="Espagnol">ES</button></div>
   <div class="choix"><button id="moment">Soir</button><button id="ensemble" aria-pressed="false">Vue large</button></div>
