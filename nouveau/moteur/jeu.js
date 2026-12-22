@@ -83,12 +83,13 @@ function cadrer(dt) {
   else { const l = Math.min(13, Math.max(6.5, asp * 8)) * .86, d = l / asp / tan(f) * cam.zoom, u = Math.max(0, Math.min(1, (cam.zoom - 1.15) / 1.6)), p = .54 - .3 * u, av = port ? .9 : .7; cl.set(x, .9 + 2.6 * u, z - av - 1.5 * u); cw.set(x, .95 + 2.4 * u + d * Math.sin(p), z - av - 1.5 * u + d * Math.cos(p)); K *= 1 - u; if (cam.t < 3.5) s = 1.2 + cam.t; }
   if (!cam.pret) { cam.pret = true; cam.p.set(0, 19, 42); cam.r.set(0, 7, -4); cam.K = 0; cam.f = f; cam.z0 = z; } const k = 1 - Math.exp(-dt * s); cam.p.lerp(cw, k); cam.r.lerp(cl, k); cam.K += (K - cam.K) * k; cam.f += (f - cam.f) * k; cam.z0 += (z - cam.z0) * (1 - Math.exp(-dt * 9));
   commun.coupe.value.set(x, cam.vue || debut || dlg ? 60 : 1, z); if (dlg) commun.coupe.value.set(dlg.p.x, 1.1, -dlg.p.y); D.placer(cam.p, cam.r, cam.f, cam.K, cam.z0, asp);
+  for (const p of M.hab) { const [a, b, q] = D.versEcran(p.x, p.y, .8, 2, 2); p.G.visible = q < 1 && a > -.5 && a < 2.5 && b > -.6 && b < 2.8; }
 }
 export function pas(dt, t) {
   if (!D || !moi) return; const V = 4.1; let dx = (T_.d || 0) - (T_.g || 0), dy = (T_.h || 0) - (T_.b || 0), va = false;
   if (document.body.classList.contains('debut')) dx = dy = 0; if (!dlg && (dx || dy)) { moi.trajet = null; moi.but = null; const n = Math.hypot(dx, dy); dx = dx / n * V * dt; dy = dy / n * V * dt * 1.15; const a = [moi.x, moi.y]; if (sol.libre(a[0] + dx, a[1] + dy)) { moi.x += dx; moi.y += dy; } else if (dx && sol.libre(a[0] + dx, a[1])) moi.x += dx; else if (dy && sol.libre(a[0], a[1] + dy)) moi.y += dy; else { const s = Math.abs(dx) > Math.abs(dy) ? [[dx * .5, dx], [dx * .5, -dx]] : [[dy, dy * .5], [-dy, dy * .5]]; const k = s.find(q => sol.libre(a[0] + q[0], a[1] + q[1])); if (k) { moi.x += k[0] * .7; moi.y += k[1] * .7; } } moi.cap = Math.atan2(dx, -dy); va = moi.x !== a[0] || moi.y !== a[1]; }
   else if (!dlg) { va = suivre(moi, dt, V); if (!va && moi.but && moi.trajet && !moi.trajet.length) { const p = moi.but; moi.but = null; moi.trajet = null; if (Math.hypot(p.x - moi.x, p.y - moi.y) < 2.6) parler(p); } }
-  else { va = suivre(moi, dt, 2.4); if (!va) moi.cap = Math.atan2(dlg.p.x - moi.x, -(dlg.p.y - moi.y)); dlg.p.cap = Math.atan2(moi.x - dlg.p.x, -(moi.y - dlg.p.y)) * .6; }
+  else { va = suivre(moi, dt, 2.4); if (!va) moi.cap = Math.atan2(dlg.p.x - moi.x, -(dlg.p.y - moi.y)); dlg.p.cap = Math.atan2(moi.x - dlg.p.x, -(moi.y - dlg.p.y)) * .35; }
   moi.vit += ((va ? V : 0) - moi.vit) * Math.min(1, dt * 12);
   for (const q of M.prom) { const p = q.p, pres = dlg ? dlg.p === p : Math.hypot(p.x - moi.x, p.y - moi.y) < 1.5; let m = false; if (!pres) { if (p.trajet && p.trajet.length) m = suivre(p, dt, 1.35); else if ((q.att -= dt) < 0) { q.k = (q.k + 1) % q.pts.length; p.trajet = sol.aller([p.x, p.y], q.pts[q.k]); q.att = 1.5 + (q.k * 1.7) % 3; } } p.vit += ((m ? 1.35 : 0) - p.vit) * Math.min(1, dt * 8); if (m) p.cap0 = p.cap; }
   for (const p of [moi, ...M.hab]) animer(p, dt);

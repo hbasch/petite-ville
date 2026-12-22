@@ -10,10 +10,11 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 - Demande de l'utilisateur : repartir de zéro sur les graphismes de la ville, garder les personnages, jeu conçu autour de la beauté et de la fluidité, anglais, espagnol et français, polonais de côté. **Il veut choisir sur un test avant toute refonte.** Le jeu en ligne n'est pas touché.
 - Précisé le 22/12 : une ville par langue (Édimbourg, une ville du Mexique, un quartier de Paris), une maison à meubler avec potager, accueil en deux questions : « Je parle » puis « Je veux apprendre ».
-- **Fait** : `nouveau/` (mode d'emploi : `nouveau/LISEZMOI.md`). Décors construits et calculés dans Blender en une image par lieu et par moment, personnages 3D actuels par-dessus. Trois directions tirées du même calcul : **A maquette, B affiche, C gouache**.
-- **Test en ligne** (privé, compte de l'utilisateur) : https://claude.ai/artifact/GtRdMZPKzThknppSso15Nt. Pour le mettre à jour : `sh nouveau/atelier/publier.sh <dossier>` (les `.glb` sont refusés en ligne, le script les range dans un json), puis republier. Structure modulaire : https://claude.ai/artifact/CmAwmqMVUcpHuJWZFtZ4q5.
+- **Retours de l'utilisateur (22/12, 14 h 21)** : « c'est super », « c'est incroyable » ; reprendre la **caméra d'origine** ; améliorer les modèles 3D ; gouache bien mais moins floue ; idéalement **un style par ville**.
+- **Fait** : `nouveau/` (mode d'emploi : `nouveau/LISEZMOI.md`). La ville est maintenant une vraie 3D dont la lumière est calculée dans Blender et rangée dans les sommets (l'image fixe du premier essai ne permettait pas la caméra d'origine). Caméra reprise de `town.js`. Personnages affinés sans crédit : formes lissées, vrais yeux qui clignent, ombres du décor sur eux.
+- **Un style par ville** (répartition proposée par Claude, à confirmer) : Édimbourg en maquette, Coyoacán en affiche, Montmartre en gouache. Champ `style` de `ville.json`.
+- **Test en ligne** (privé, compte de l'utilisateur) : https://claude.ai/artifact/GtRdMZPKzThknppSso15Nt. Pour le mettre à jour : `sh nouveau/atelier/publier.sh <dossier>` (les `.glb` et `.bin` sont refusés en ligne, le script les range dans des json), puis republier. Structure modulaire : https://claude.ai/artifact/CmAwmqMVUcpHuJWZFtZ4q5.
 - PRD validé par l'utilisateur le 22/12 ; Montmartre et Coyoacán en font partie.
-- **À décider par l'utilisateur** : la direction graphique (carte envoyée le 22/12, A maquette recommandée).
 - Fluidité réelle non mesurée (pas de carte graphique dans le conteneur) : à lire en haut à droite du test sur son PC et son iPhone. Non testé sur Safari ni Firefox.
 - Pas encore dans le test : micro, comptes, maison, intérieurs, voix espagnoles et françaises (aucun crédit dépensé).
 

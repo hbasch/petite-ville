@@ -33,7 +33,7 @@ void main(){
   if (em > 0.) c = vA*em;
   c = mix(c, brume*mix(.95, .5, soir), loin*mix(.42, .5, soir)); c = pow(max(neutre(c*mix(expo, 1.25, soir)), 0.), vec3(.4545));
   if (style > 1.5) { /* gouache : pigment, touches, ombres froides et lumières chaudes */
-    float l = lu(c); c = l + (c - l)*1.2; vec2 q = u*vec2(1.1, 2.7); float to = texture2D(bruit, q*.16 + g.xy*.02).r - .5, ta = texture2D(bruit, u.yx*vec2(.9, 2.2)*.33).g - .5; c *= 1. + to*.20 + ta*.12; c += (vec3(.05,.015,-.05)*smoothstep(.45, .9, l) + vec3(-.03,-.005,.055)*(1. - smoothstep(.1, .5, l)))*mix(.85, .5, soir); }
+    float l = lu(c); c = l + (c - l)*1.2; vec2 q = u*vec2(1.1, 2.7); float to = texture2D(bruit, q*.16 + g.xy*.02).r - .5, ta = texture2D(bruit, u.yx*vec2(.9, 2.2)*.33).g - .5; c *= 1. + to*.28 + ta*.18; c += (vec3(.05,.015,-.05)*smoothstep(.45, .9, l) + vec3(-.03,-.005,.055)*(1. - smoothstep(.1, .5, l)))*mix(.85, .5, soir); }
   gl_FragColor = vec4(c, n.x*.31 + n.y*.13 + .5); }`;
 const PLAN = 'varying vec2 q; void main(){ q = position.xy*.5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
 export class Decor {
@@ -68,7 +68,7 @@ export class Decor {
   }
   heure(soir) { const I = this.I, h = soir ? 'soir' : 'jour'; this.u.ref.value = I.ref[h]; I.matieres.forEach((m, i) => { this.u.fv.value[i] = I.force[h][m] || 0; }); const l = c => c.map(x => x ** 2.2); this.u.brume.value.fromArray(I.brume[h] || I.brume.jour); this.u.cielH.value.fromArray(l(I.ciel[h][0])); this.ciel.material.uniforms.h.value.fromArray(I.ciel[h][0]); this.ciel.material.uniforms.b.value.fromArray(I.ciel[h][1]); }
   /* caméra : position, point regardé (repère three), ouverture, courbure du monde autour de z0 */
-  placer(p, r, f, K, z0, ratio) { this.oeil.copy(p); this.f = f; this.K = K; commun.courbe.value.set(z0, K); const c = this.cam; c.fov = f; c.aspect = ratio; c.near = .5; c.far = 160; c.position.copy(p); c.lookAt(r); c.updateMatrixWorld(); c.updateProjectionMatrix(); const F = new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)), B = new T.Box3(); for (const m of this.mailles) { B.copy(m.boite); const d = Math.max((B.min.z - z0) ** 2, (B.max.z - z0) ** 2) * K; B.min.y -= d; m.visible = F.intersectsBox(B); } }
+  placer(p, r, f, K, z0, ratio) { this.oeil.copy(p); this.f = f; this.K = K; commun.courbe.value.set(z0, K); const c = this.cam; c.fov = f; c.aspect = ratio; c.near = .5; c.far = 160; c.position.copy(p); c.lookAt(r); c.updateMatrixWorld(); c.updateProjectionMatrix(); const F = new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)), B = new T.Box3(); for (const m of this.mailles) { B.copy(m.boite); const d = Math.max((B.min.z - z0) ** 2, (B.max.z - z0) ** 2) * K; B.min.y -= d; if (B.min.z > z0) B.max.y -= (B.min.z - z0) ** 2 * K; else if (B.max.z < z0) B.max.y -= (B.max.z - z0) ** 2 * K; m.visible = F.intersectsBox(B); } }
   baisse(y) { const [z0, K] = commun.courbe.value.toArray(); return K * (-y - z0) ** 2; }
   versEcran(x, y, z, W, H) { const v = new T.Vector3(x, z - this.baisse(y), -y).project(this.cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z]; }
   echelle(x, y, H) { return H / (2 * Math.tan(this.f * Math.PI / 360)) / this.oeil.distanceTo(new T.Vector3(x, .8, -y)); }
