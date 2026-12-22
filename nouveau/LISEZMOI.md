@@ -59,7 +59,7 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 
 ## Mettre en ligne
 
-- `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas : le site répond parfois 503.
+- `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas (503 vus deux fois en essayant le site) ; si c'est un module, `index.html` recharge la page, trois fois au plus.
 
 Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
 
