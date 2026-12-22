@@ -2,7 +2,9 @@
    Un seul appel de dessin, quelle que soit la richesse de la ville. Repère de l'atelier : x droite, y fond, z haut. */
 import * as T from './lib/three.module.min.js';
 export const PROCHE = 40, LOIN = 220;
-const tex = (url, lisse = true) => new Promise((ok, non) => { const im = new Image(); im.onload = () => { const t = new T.Texture(im); t.colorSpace = T.NoColorSpace; t.generateMipmaps = lisse; t.minFilter = lisse ? T.LinearMipmapLinearFilter : T.NearestFilter; t.magFilter = lisse ? T.LinearFilter : T.NearestFilter; t.anisotropy = 1; t.needsUpdate = true; ok(t); }; im.onerror = () => non(new Error('image ' + url)); im.src = url; });
+/* passer par un blob garde l'image lisible par WebGL même dans un cadre isolé */
+export const lireImage = async url => { const r = await fetch(url); if (!r.ok) throw new Error('image ' + url); const u = URL.createObjectURL(await r.blob()), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u); return im; };
+const tex = async (url, lisse = true) => { const t = new T.Texture(await lireImage(url)); t.colorSpace = T.NoColorSpace; t.generateMipmaps = lisse; t.minFilter = lisse ? T.LinearMipmapLinearFilter : T.NearestFilter; t.magFilter = lisse ? T.LinearFilter : T.NearestFilter; t.needsUpdate = true; return t; };
 export const chargerImage = tex;
 
 export class Decor {
