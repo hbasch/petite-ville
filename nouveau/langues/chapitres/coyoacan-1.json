@@ -1,0 +1,1529 @@
+{
+ "langue": "es",
+ "aides": [
+  "en",
+  "fr"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "¡Hola!",
+     "Hi!",
+     "Salut !"
+    ],
+    [
+     "¡Hola!",
+     "Hi!",
+     "Salut !"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¡Hola!",
+     "Hi!",
+     "Salut !"
+    ],
+    [
+     "¡Hola!",
+     "Hi!",
+     "Salut !"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "¡Hola! Soy Maya. Tu tía está en la fonda.",
+     "Hi! I'm Maya. Your aunt is at the fonda.",
+     "Salut ! Je suis Maya. Ta tante est à la fonda."
+    ],
+    [
+     "¡Hola! Soy Maya, la vecina de tu tía. Te está esperando en la fonda.",
+     "Hi! I'm Maya, your aunt's neighbour. She's waiting for you at the fonda.",
+     "Salut ! Je suis Maya, la voisine de ta tante. Elle t'attend à la fonda."
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿La fonda?",
+     "The fonda?",
+     "La fonda ?"
+    ],
+    [
+     "¿Qué es una fonda?",
+     "What's a fonda?",
+     "C'est quoi, une fonda ?"
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Sí. Tacos, sopa, agua… ¡La fonda! ¡Ven!",
+     "Yes. Tacos, soup, water… The fonda! Come!",
+     "Oui. Des tacos, de la soupe, de l'eau… La fonda ! Viens !"
+    ],
+    [
+     "Un restaurante chiquito, de comida casera. ¡Ven, que se enfría la sopa!",
+     "A tiny restaurant with home cooking. Come on, the soup's getting cold!",
+     "Un tout petit restaurant, avec de la cuisine maison. Viens, la soupe refroidit !"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Mi cielo! ¡Qué gusto! ¿Tienes hambre?",
+     "My darling! So good to see you! Are you hungry?",
+     "Mon trésor ! Quelle joie ! Tu as faim ?"
+    ],
+    [
+     "¡Mi cielo! ¡Cómo creciste! Seguro que tienes hambre.",
+     "My darling! How you've grown! I'm sure you're hungry.",
+     "Mon trésor ! Comme tu as grandi ! Je suis sûre que tu as faim."
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sí, tía.",
+     "Yes, auntie.",
+     "Oui, tata."
+    ],
+    [
+     "Sí, tía. No comí nada en el viaje.",
+     "Yes, auntie. I didn't eat anything on the journey.",
+     "Oui, tata. Je n'ai rien mangé pendant le voyage."
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¿Taco o tamal? Toma el tamal.",
+     "Taco or tamal? Take the tamal.",
+     "Taco ou tamal ? Prends le tamal."
+    ],
+    [
+     "¿Se te antoja un taco o un tamal? Prueba el tamal, está recién hecho.",
+     "Do you fancy a taco or a tamal? Try the tamal, it's freshly made.",
+     "Tu as envie d'un taco ou d'un tamal ? Goûte le tamal, il vient d'être fait."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "No, no. ¡El tamal!",
+     "No, no. The tamal!",
+     "Non, non. Le tamal !"
+    ],
+    [
+     "No, eso es un taco. ¡El tamal es el que está en la hoja!",
+     "No, that's a taco. The tamal is the one in the leaf!",
+     "Non, ça, c'est un taco. Le tamal, c'est celui qui est dans la feuille !"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¿Salsa? Pica… ¡Pica mucho!",
+     "Salsa? It's hot… very hot!",
+     "De la salsa ? Ça pique… ça pique beaucoup !"
+    ],
+    [
+     "¿Le pones salsa? Cuidado, que esta sí pica.",
+     "Do you want salsa on it? Careful, this one really is hot.",
+     "Tu mets de la salsa ? Attention, celle-ci pique vraiment."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¡Agua, por favor!",
+     "Water, please!",
+     "De l'eau, s'il te plaît !"
+    ],
+    [
+     "¡Ay! ¿Me das un vaso de agua, por favor?",
+     "Ow! Can you give me a glass of water, please?",
+     "Aïe ! Tu me donnes un verre d'eau, s'il te plaît ?"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Ja, ja! Toma. Agua.",
+     "Ha ha! Here. Water.",
+     "Ha ha ! Tiens. De l'eau."
+    ],
+    [
+     "¡Ja, ja! Te lo dije. Ten, tómala despacio.",
+     "Ha ha! I told you. Here, drink slowly.",
+     "Ha ha ! Je te l'avais dit. Tiens, bois doucement."
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¡Gracias!",
+     "Thank you!",
+     "Merci !"
+    ],
+    [
+     "Gracias, tía. ¡Está buenísimo!",
+     "Thank you, auntie. It's delicious!",
+     "Merci, tata. C'est délicieux !"
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Ay! ¡Mi pie!",
+     "Ouch! My foot!",
+     "Aïe ! Mon pied !"
+    ],
+    [
+     "¡Ay! ¡Me lastimé el pie!",
+     "Ouch! I've hurt my foot!",
+     "Aïe ! Je me suis fait mal au pied !"
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "¡Doctor! ¡Doctor!",
+     "Doctor! Doctor!",
+     "Docteur ! Docteur !"
+    ],
+    [
+     "¡No se mueva, doña Lupita! Voy por el doctor.",
+     "Don't move, Lupita! I'll get the doctor.",
+     "Ne bougez pas, Lupita ! Je vais chercher le docteur."
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Una semana en la silla, señora.",
+     "One week in the chair, ma'am.",
+     "Une semaine sur la chaise, madame."
+    ],
+    [
+     "No está roto, señora. Pero tiene que descansar una semana.",
+     "It isn't broken, ma'am. But you have to rest for a week.",
+     "Il n'est pas cassé, madame. Mais vous devez vous reposer une semaine."
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¿Una semana? ¡No! ¿Y mi fonda?",
+     "A week? No! And my fonda?",
+     "Une semaine ? Non ! Et ma fonda ?"
+    ],
+    [
+     "¿Una semana? ¡Imposible! ¿Quién va a abrir la fonda?",
+     "A week? Impossible! Who's going to open the fonda?",
+     "Une semaine ? Impossible ! Qui va ouvrir la fonda ?"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "En la silla. ¿Sí o no?",
+     "In the chair. Yes or no?",
+     "Sur la chaise. Oui ou non ?"
+    ],
+    [
+     "Usted no. Usted se queda sentada. ¿Me lo promete?",
+     "Not you. You're staying seated. Do you promise?",
+     "Pas vous. Vous restez assise. Vous me le promettez ?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sí, doctor.",
+     "Yes, doctor.",
+     "Oui, docteur."
+    ],
+    [
+     "No se preocupe, doctor. Yo la cuido.",
+     "Don't worry, doctor. I'll look after her.",
+     "Ne vous inquiétez pas, docteur. Je m'occupe d'elle."
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "No, doctor. Es muy fuerte.",
+     "No, doctor. She's very strong.",
+     "Non, docteur. Elle est très forte."
+    ],
+    [
+     "Mi tía es muy fuerte, doctor. Quizás dos días…",
+     "My aunt is very strong, doctor. Maybe two days…",
+     "Ma tante est très forte, docteur. Peut-être deux jours…"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Traición!",
+     "Betrayal!",
+     "Trahison !"
+    ],
+    [
+     "¡Traición! ¡Y en mi propia cocina!",
+     "Betrayal! And in my own kitchen!",
+     "Trahison ! Et dans ma propre cuisine !"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Eso! ¡Ay… mi pie!",
+     "That's right! Ouch… my foot!",
+     "Voilà ! Aïe… mon pied !"
+    ],
+    [
+     "¡Eso! ¡Escuche a mi familia! ¡Ay… mi pie!",
+     "That's right! Listen to my family! Ouch… my foot!",
+     "Voilà ! Écoutez ma famille ! Aïe… mon pied !"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Mañana… tú.",
+     "Tomorrow… you.",
+     "Demain… toi."
+    ],
+    [
+     "Bueno. Entonces, mañana abres tú.",
+     "Well then. Tomorrow, you're opening up.",
+     "Bon. Alors demain, c'est toi qui ouvres."
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Yo?",
+     "Me?",
+     "Moi ?"
+    ],
+    [
+     "¿Yo? ¡Pero si no sé cocinar!",
+     "Me? But I can't cook!",
+     "Moi ? Mais je ne sais pas cuisiner !"
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Tú, mi cielo.",
+     "You, my darling.",
+     "Toi, mon trésor."
+    ],
+    [
+     "Tú sirves y yo mando. Así funcionan las familias.",
+     "You serve and I give the orders. That's how families work.",
+     "Toi, tu sers, et moi, je commande. C'est comme ça, les familles."
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Es tu cuarto.",
+     "It's your room.",
+     "C'est ta chambre."
+    ],
+    [
+     "Este era el cuarto de tu abuela. Ahora es tuyo.",
+     "This was your grandmother's room. Now it's yours.",
+     "C'était la chambre de ta grand-mère. Maintenant, elle est à toi."
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Y la cama?",
+     "And the bed?",
+     "Et le lit ?"
+    ],
+    [
+     "Es bonito. Pero… ¿dónde está la cama?",
+     "It's nice. But… where's the bed?",
+     "Elle est jolie. Mais… où est le lit ?"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "No hay cama. Hay una cobija.",
+     "There's no bed. There's a blanket.",
+     "Il n'y a pas de lit. Il y a une couverture."
+    ],
+    [
+     "La vendí hace años. Te dejo una cobija bien calientita.",
+     "I sold it years ago. I'll leave you a nice warm blanket.",
+     "Je l'ai vendu il y a des années. Je te laisse une couverture bien chaude."
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gracias, tía. Buenas noches.",
+     "Thank you, auntie. Good night.",
+     "Merci, tata. Bonne nuit."
+    ],
+    [
+     "Con eso me basta. Gracias, tía. Que descanses.",
+     "That's enough for me. Thank you, auntie. Rest well.",
+     "Ça me suffit. Merci, tata. Repose-toi bien."
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Buenas noches, mi cielo.",
+     "Good night, my darling.",
+     "Bonne nuit, mon trésor."
+    ],
+    [
+     "Que descanses, mi cielo. Abrimos a las ocho.",
+     "Rest well, my darling. We open at eight.",
+     "Repose-toi bien, mon trésor. On ouvre à huit heures."
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Buenos días! Tres tomates rojos. ¡Rojos!",
+     "Good morning! Three red tomatoes. Red!",
+     "Bonjour ! Trois tomates rouges. Rouges !"
+    ],
+    [
+     "¡Buenos días! Necesito tres tomates rojos, bien maduros.",
+     "Good morning! I need three red tomatoes, nice and ripe.",
+     "Bonjour ! J'ai besoin de trois tomates rouges, bien mûres."
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Tres?",
+     "Three?",
+     "Trois ?"
+    ],
+    [
+     "¿Solo tres? ¿Algo más?",
+     "Only three? Anything else?",
+     "Seulement trois ? Autre chose ?"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Tres. Y dos cebollas.",
+     "Three. And two onions.",
+     "Trois. Et deux oignons."
+    ],
+    [
+     "Sí, dos cebollas. Y saluda a Sam, que es muy sensible.",
+     "Yes, two onions. And say hello to Sam, he's very sensitive.",
+     "Oui, deux oignons. Et salue Sam, il est très sensible."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "¿Quién sigue?",
+     "Who's next?",
+     "À qui le tour ?"
+    ],
+    [
+     "¡Pásele, pásele! ¿A quién atiendo?",
+     "Come in, come in! Who's next?",
+     "Approchez, approchez ! C'est à qui ?"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tres tomates.",
+     "Three tomatoes.",
+     "Trois tomates."
+    ],
+    [
+     "Quiero tres tomates.",
+     "I want three tomatoes.",
+     "Je veux trois tomates."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Mmm… Primero, buenos días.",
+     "Hmm… First, good morning.",
+     "Hum… D'abord, bonjour."
+    ],
+    [
+     "Mmm… Aquí primero nos saludamos.",
+     "Hmm… Here, we say hello first.",
+     "Hum… Ici, on se salue d'abord."
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¡Buenos días! Tres tomates rojos, por favor.",
+     "Good morning! Three red tomatoes, please.",
+     "Bonjour ! Trois tomates rouges, s'il vous plaît."
+    ],
+    [
+     "¡Buenos días! ¿Me da tres tomates rojos, por favor?",
+     "Good morning! Could I have three red tomatoes, please?",
+     "Bonjour ! Vous me donnez trois tomates rouges, s'il vous plaît ?"
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "¡Buenos días! ¿Rojos o verdes?",
+     "Good morning! Red or green?",
+     "Bonjour ! Rouges ou vertes ?"
+    ],
+    [
+     "¡Buenos días! Claro que sí. ¿Para salsa o para ensalada?",
+     "Good morning! Of course. For salsa or for salad?",
+     "Bonjour ! Bien sûr. Pour une salsa ou pour une salade ?"
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Rojos. Y dos cebollas.",
+     "Red. And two onions.",
+     "Rouges. Et deux oignons."
+    ],
+    [
+     "Para salsa. Y también me llevo dos cebollas.",
+     "For salsa. And I'll take two onions too.",
+     "Pour une salsa. Et je prends aussi deux oignons."
+    ]
+   ]
+  },
+  "5.10": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "¿Para la señora Lupita?",
+     "For Mrs Lupita?",
+     "Pour madame Lupita ?"
+    ],
+    [
+     "¿Eres de la familia de doña Lupita?",
+     "Are you from Lupita's family?",
+     "Tu es de la famille de Lupita ?"
+    ]
+   ]
+  },
+  "5.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sí. Es mi tía.",
+     "Yes. She's my aunt.",
+     "Oui. C'est ma tante."
+    ],
+    [
+     "Sí, es mi tía. Se lastimó el pie ayer.",
+     "Yes, she's my aunt. She hurt her foot yesterday.",
+     "Oui, c'est ma tante. Elle s'est fait mal au pied hier."
+    ]
+   ]
+  },
+  "5.12": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Son treinta pesos. Y un tomate más, para su pie.",
+     "That's thirty pesos. And one more tomato, for her foot.",
+     "Ça fait trente pesos. Et une tomate de plus, pour son pied."
+    ],
+    [
+     "¡Pobrecita! Son treinta pesos, y el otro tomate va de regalo.",
+     "Poor thing! That's thirty pesos, and the other tomato is a gift.",
+     "La pauvre ! Ça fait trente pesos, et l'autre tomate est offerte."
+    ]
+   ]
+  },
+  "5.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Cuánto es?",
+     "How much is it?",
+     "C'est combien ?"
+    ],
+    [
+     "Perdón, ¿cuánto dijo?",
+     "Sorry, how much did you say?",
+     "Pardon, vous avez dit combien ?"
+    ]
+   ]
+  },
+  "5.14": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Treinta. Tres, cero.",
+     "Thirty. Three, zero.",
+     "Trente. Trois, zéro."
+    ],
+    [
+     "Treinta pesitos. Con el regalo, sale barato.",
+     "Thirty little pesos. With the gift, it's a bargain.",
+     "Trente petits pesos. Avec le cadeau, c'est donné."
+    ]
+   ]
+  },
+  "5.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Aquí tiene. ¡Gracias!",
+     "Here you are. Thank you!",
+     "Voilà. Merci !"
+    ],
+    [
+     "Aquí tiene. ¡Muchas gracias! Le digo que la saluda.",
+     "Here you are. Thank you very much! I'll tell her you say hello.",
+     "Voilà. Merci beaucoup ! Je lui dirai que vous la saluez."
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "meche",
+   "niveaux": [
+    [
+     "Buenos días. Dos tacos, por favor.",
+     "Good morning. Two tacos, please.",
+     "Bonjour. Deux tacos, s'il vous plaît."
+    ],
+    [
+     "Buenos días. ¿Me das dos tacos, por favor? Tengo prisa.",
+     "Good morning. Can I have two tacos, please? I'm in a hurry.",
+     "Bonjour. Tu me mets deux tacos, s'il te plaît ? Je suis pressée."
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "No, no. ¡Dos!",
+     "No, no. Two!",
+     "Non, non. Deux !"
+    ],
+    [
+     "Te pidió dos, mi cielo. ¡Dos!",
+     "She asked you for two, my darling. Two!",
+     "Elle t'en a demandé deux, mon trésor. Deux !"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dos tacos. Aquí tiene.",
+     "Two tacos. Here you are.",
+     "Deux tacos. Voilà."
+    ],
+    [
+     "Aquí están sus dos tacos, señora.",
+     "Here are your two tacos, ma'am.",
+     "Voici vos deux tacos, madame."
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "meche",
+   "niveaux": [
+    [
+     "¿Y la salsa? La verde, no la roja.",
+     "And the salsa? The green one, not the red.",
+     "Et la salsa ? La verte, pas la rouge."
+    ],
+    [
+     "¿Y no hay salsa? La roja me hace llorar. Mejor la verde.",
+     "And there's no salsa? The red one makes me cry. The green one's better.",
+     "Et il n'y a pas de salsa ? La rouge me fait pleurer. Plutôt la verte."
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La verde. ¡Provecho!",
+     "The green one. Enjoy your meal!",
+     "La verte. Bon appétit !"
+    ],
+    [
+     "Aquí tiene la verde. ¡Buen provecho!",
+     "Here's the green one. Enjoy your meal!",
+     "Voici la verte. Bon appétit !"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Hola. Una sopa grande, por favor.",
+     "Hi. A big soup, please.",
+     "Bonjour. Une grande soupe, s'il te plaît."
+    ],
+    [
+     "Hola. Quisiera una sopa bien caliente, por favor.",
+     "Hi. I'd like a nice hot soup, please.",
+     "Bonjour. Je voudrais une soupe bien chaude, s'il te plaît."
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Grande o chica?",
+     "Big or small?",
+     "Grande ou petite ?"
+    ],
+    [
+     "Claro. ¿La quiere grande o chica?",
+     "Of course. Would you like it large or small?",
+     "Bien sûr. Vous la voulez grande ou petite ?"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Grande. ¡Tengo mucha hambre!",
+     "Big. I'm very hungry!",
+     "Grande. J'ai très faim !"
+    ],
+    [
+     "¡La más grande que tengas! No he comido nada desde ayer.",
+     "The biggest you have! I haven't eaten since yesterday.",
+     "La plus grande que tu aies ! Je n'ai pas mangé depuis hier."
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Lo de siempre.",
+     "The usual.",
+     "Comme d'habitude."
+    ],
+    [
+     "Lo de siempre, por favor. Lupita ya sabe.",
+     "The usual, please. Lupita knows.",
+     "Comme d'habitude, s'il te plaît. Lupita sait."
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Qué es \"lo de siempre\"?",
+     "What is \"the usual\"?",
+     "C'est quoi, « comme d'habitude » ?"
+    ],
+    [
+     "Es mi primer día, señor. ¿Qué pide siempre?",
+     "It's my first day, sir. What do you usually order?",
+     "C'est mon premier jour, monsieur. Vous prenez quoi, d'habitude ?"
+    ]
+   ]
+  },
+  "6.11": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Tres tacos. Y un agua de jamaica.",
+     "Three tacos. And a hibiscus drink.",
+     "Trois tacos. Et une boisson à l'hibiscus."
+    ],
+    [
+     "Tres tacos y un agua de jamaica sin hielo. Desde hace cuarenta años.",
+     "Three tacos and a hibiscus drink with no ice. For forty years.",
+     "Trois tacos et une boisson à l'hibiscus sans glace. Depuis quarante ans."
+    ]
+   ]
+  },
+  "6.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Son sesenta pesos, señor.",
+     "That's sixty pesos, sir.",
+     "Ça fait soixante pesos, monsieur."
+    ],
+    [
+     "Muy bien. Son sesenta pesos, por favor.",
+     "Very good. That's sixty pesos, please.",
+     "Très bien. Ça fait soixante pesos, s'il vous plaît."
+    ]
+   ]
+  },
+  "6.13": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Mañana, mañana. ¡Apúntalo!",
+     "Tomorrow, tomorrow. Put it on my tab!",
+     "Demain, demain. Note-le !"
+    ],
+    [
+     "Ah, hoy no traigo dinero. Apúntalo, te pago mañana.",
+     "Ah, I haven't got any money on me today. Put it on my tab, I'll pay you tomorrow.",
+     "Ah, je n'ai pas d'argent sur moi. Note-le, je te paie demain."
+    ]
+   ]
+  },
+  "6.14": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Ay, Leo… Siempre mañana.",
+     "Oh, Leo… Always tomorrow.",
+     "Ah, Leo… Toujours demain."
+    ],
+    [
+     "Eso me dice desde el año pasado.",
+     "He's been telling me that since last year.",
+     "Il me dit ça depuis l'année dernière."
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hola, Sam. Necesito una cama.",
+     "Hi, Sam. I need a bed.",
+     "Salut, Sam. J'ai besoin d'un lit."
+    ],
+    [
+     "Hola, Sam. Estoy buscando una cama barata. ¿Sabes de alguna?",
+     "Hi, Sam. I'm looking for a cheap bed. Do you know of one?",
+     "Salut, Sam. Je cherche un lit pas cher. Tu en connais un ?"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Tengo un catre. Cien pesos.",
+     "I have a folding bed. A hundred pesos.",
+     "J'ai un lit pliant. Cent pesos."
+    ],
+    [
+     "Tengo un catre allá atrás. Te lo dejo en cien pesos.",
+     "I have a folding bed in the back. You can have it for a hundred pesos.",
+     "J'ai un lit pliant derrière. Je te le laisse à cent pesos."
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cien pesos. Está bien.",
+     "A hundred pesos. All right.",
+     "Cent pesos. D'accord."
+    ],
+    [
+     "Me parece bien. Aquí tienes cien pesos.",
+     "That sounds good. Here's a hundred pesos.",
+     "Ça me va. Voilà cent pesos."
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "No tengo cien pesos. ¿Te ayudo?",
+     "I don't have a hundred pesos. Shall I help you?",
+     "Je n'ai pas cent pesos. Je t'aide ?"
+    ],
+    [
+     "No me alcanza. ¿Te puedo ayudar con algo?",
+     "I don't have enough. Can I help you with something?",
+     "Je n'ai pas assez. Je peux t'aider à quelque chose ?"
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "¿Sí? Estas cajas van a la fuente.",
+     "Yes? These boxes go to the fountain.",
+     "Oui ? Ces caisses vont à la fontaine."
+    ],
+    [
+     "¡Claro! Lleva estas cajas a la fuente y el catre es tuyo.",
+     "Of course! Take these boxes to the fountain and the bed is yours.",
+     "Bien sûr ! Porte ces caisses à la fontaine et le lit est à toi."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Es muy caro. El catre es viejo.",
+     "It's very expensive. The bed is old.",
+     "C'est très cher. Le lit est vieux."
+    ],
+    [
+     "¿Cien pesos? Le falta una pata.",
+     "A hundred pesos? It's missing a leg.",
+     "Cent pesos ? Il lui manque un pied."
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "¿Viejo? Mi abuelo es viejo. El catre es… clásico. Sesenta.",
+     "Old? My grandfather is old. The bed is… a classic. Sixty.",
+     "Vieux ? Mon grand-père est vieux. Le lit est… classique. Soixante."
+    ],
+    [
+     "No le falta nada… solo descansa. Está bien, sesenta.",
+     "It's not missing anything… it's just resting. All right, sixty.",
+     "Il ne lui manque rien… il se repose. D'accord, soixante."
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¡Gracias, Sam!",
+     "Thanks, Sam!",
+     "Merci, Sam !"
+    ],
+    [
+     "¡Trato hecho! Gracias, Sam.",
+     "Deal! Thanks, Sam.",
+     "Marché conclu ! Merci, Sam."
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "No la tires. ¡Hay semillas!",
+     "Don't throw it away. There are seeds!",
+     "Ne la jette pas. Il y a des graines !"
+    ],
+    [
+     "¡No tires ese tomate! Adentro hay una planta entera.",
+     "Don't throw that tomato away! There's a whole plant inside.",
+     "Ne jette pas cette tomate ! Il y a une plante entière dedans."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Semillas?",
+     "Seeds?",
+     "Des graines ?"
+    ],
+    [
+     "¿De verdad? ¿Cómo se siembra?",
+     "Really? How do you plant it?",
+     "C'est vrai ? Comment on la plante ?"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Tierra, semillas, agua. Y paciencia.",
+     "Soil, seeds, water. And patience.",
+     "De la terre, des graines, de l'eau. Et de la patience."
+    ],
+    [
+     "Pones tierra, luego las semillas, y la riegas poquito. Lo difícil es esperar.",
+     "You put in soil, then the seeds, and you water it a little. The hard part is waiting.",
+     "Tu mets de la terre, puis les graines, et tu arroses un peu. Le plus dur, c'est d'attendre."
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tierra. Semillas. Agua.",
+     "Soil. Seeds. Water.",
+     "De la terre. Des graines. De l'eau."
+    ],
+    [
+     "Primero la tierra, luego las semillas y al final el agua.",
+     "First the soil, then the seeds, and finally the water.",
+     "D'abord la terre, puis les graines et enfin l'eau."
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Muy bien! Mañana, más agua.",
+     "Very good! Tomorrow, more water.",
+     "Très bien ! Demain, encore de l'eau."
+    ],
+    [
+     "¡Muy bien! Si la riegas mañana, va a crecer contenta.",
+     "Very good! If you water it tomorrow, it'll grow happily.",
+     "Très bien ! Si tu l'arroses demain, elle poussera contente."
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Hoy no hablo. Hoy, tú.",
+     "Today I don't speak. Today, you.",
+     "Aujourd'hui, je ne parle pas. Aujourd'hui, toi."
+    ],
+    [
+     "Hoy no voy a decir nada. Imagina que no estoy.",
+     "Today I'm not going to say anything. Pretend I'm not here.",
+     "Aujourd'hui, je ne vais rien dire. Fais comme si je n'étais pas là."
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "meche",
+   "niveaux": [
+    [
+     "Buenas tardes. ¿Qué hay hoy?",
+     "Good afternoon. What is there today?",
+     "Bonjour. Qu'est-ce qu'il y a aujourd'hui ?"
+    ],
+    [
+     "Buenas tardes. ¿Qué me recomienda hoy?",
+     "Good afternoon. What do you recommend today?",
+     "Bonjour. Qu'est-ce que vous me conseillez aujourd'hui ?"
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hay tacos, sopa y tamales.",
+     "There are tacos, soup and tamales.",
+     "Il y a des tacos, de la soupe et des tamales."
+    ],
+    [
+     "Le recomiendo los tamales, están recién hechos. También hay sopa.",
+     "I recommend the tamales, they're freshly made. There's soup too.",
+     "Je vous conseille les tamales, ils viennent d'être faits. Il y a aussi de la soupe."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "meche",
+   "niveaux": [
+    [
+     "Una sopa chica y dos tamales. ¿Pica?",
+     "A small soup and two tamales. Is it spicy?",
+     "Une petite soupe et deux tamales. Ça pique ?"
+    ],
+    [
+     "Entonces dos tamales y una sopa chica. ¿Pica mucho?",
+     "Then two tamales and a small soup. Is it very hot?",
+     "Alors deux tamales et une petite soupe. Ça pique beaucoup ?"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La sopa no. La salsa roja, ¡mucho!",
+     "Not the soup. The red salsa, a lot!",
+     "La soupe, non. La salsa rouge, beaucoup !"
+    ],
+    [
+     "La sopa no pica. Pero con la salsa roja, tenga cuidado.",
+     "The soup isn't hot. But be careful with the red salsa.",
+     "La soupe ne pique pas. Mais avec la salsa rouge, faites attention."
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "meche",
+   "niveaux": [
+    [
+     "¿Cuánto es?",
+     "How much is it?",
+     "C'est combien ?"
+    ],
+    [
+     "Estaba todo muy rico. ¿Cuánto le debo?",
+     "Everything was delicious. How much do I owe you?",
+     "Tout était très bon. Je vous dois combien ?"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Son cincuenta pesos. ¡Provecho!",
+     "That's fifty pesos. Enjoy your meal!",
+     "Ça fait cinquante pesos. Bon appétit !"
+    ],
+    [
+     "Son cincuenta pesos. ¡Que le vaya bien!",
+     "That's fifty pesos. Take care!",
+     "Ça fait cinquante pesos. Bonne journée !"
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "¡Mi cielo! ¡Qué orgullo!",
+     "My darling! I'm so proud!",
+     "Mon trésor ! Quelle fierté !"
+    ],
+    [
+     "¡No dije nada! Pero casi lloro del orgullo.",
+     "I didn't say anything! But I nearly cried with pride.",
+     "Je n'ai rien dit ! Mais j'ai failli pleurer de fierté."
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tía… ¿qué es esto?",
+     "Auntie… what is this?",
+     "Tata… c'est quoi, ça ?"
+    ],
+    [
+     "Tía, encontré esta carta en el cuaderno. ¿Qué es?",
+     "Auntie, I found this letter in the notebook. What is it?",
+     "Tata, j'ai trouvé cette lettre dans le cahier. C'est quoi ?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "No es nada.",
+     "It's nothing.",
+     "Ce n'est rien."
+    ],
+    [
+     "Nada, nada. Puro papeleo.",
+     "Nothing, nothing. Just paperwork.",
+     "Rien, rien. De la paperasse."
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Tres mil pesos?",
+     "Three thousand pesos?",
+     "Trois mille pesos ?"
+    ],
+    [
+     "Aquí dice que debemos tres mil pesos.",
+     "It says here that we owe three thousand pesos.",
+     "C'est écrit qu'on doit trois mille pesos."
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Mañana, mi cielo. Mañana.",
+     "Tomorrow, my darling. Tomorrow.",
+     "Demain, mon trésor. Demain."
+    ],
+    [
+     "Mañana hablamos, mi cielo. Hoy fue un buen día.",
+     "We'll talk tomorrow, my darling. Today was a good day.",
+     "On en parle demain, mon trésor. Aujourd'hui, c'était une belle journée."
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "¿Quién es?",
+     "Who is she?",
+     "C'est qui ?"
+    ],
+    [
+     "¿Y la mujer de la foto? Se parece a mí.",
+     "And the woman in the photo? She looks like me.",
+     "Et la femme sur la photo ? Elle me ressemble."
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "lupita",
+   "niveaux": [
+    [
+     "Tu abuela.",
+     "Your grandmother.",
+     "Ta grand-mère."
+    ],
+    [
+     "Es tu abuela. Esta fonda era su sueño.",
+     "She's your grandmother. This fonda was her dream.",
+     "C'est ta grand-mère. Cette fonda, c'était son rêve."
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "¿Todo bien?",
+     "All good?",
+     "Tout va bien ?"
+    ],
+    [
+     "¿Cómo vas con tu tía? Ella manda, pero te quiere.",
+     "How's it going with your aunt? She's bossy, but she loves you.",
+     "Ça se passe bien avec ta tante ? Elle commande, mais elle t'aime."
+    ]
+   ],
+   [
+    [
+     "¡Qué rico huele!",
+     "That smells so good!",
+     "Ça sent bon !"
+    ],
+    [
+     "Huele a salsa hasta mi ventana. ¿Me guardas un poco?",
+     "I can smell the salsa from my window. Will you save me some?",
+     "Ça sent la salsa jusqu'à ma fenêtre. Tu m'en gardes un peu ?"
+    ]
+   ],
+   [
+    [
+     "Buenas noches. ¡Hasta mañana!",
+     "Good night. See you tomorrow!",
+     "Bonne nuit. À demain !"
+    ],
+    [
+     "Ya es tarde. Mañana me cuentas todo, ¿sí?",
+     "It's late. You'll tell me everything tomorrow, all right?",
+     "Il est tard. Demain, tu me racontes tout, d'accord ?"
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "¡Buenos días! Hay mangos.",
+     "Good morning! There are mangoes.",
+     "Bonjour ! Il y a des mangues."
+    ],
+    [
+     "Llévate un mango. Si no está dulce, te lo cambio.",
+     "Take a mango. If it isn't sweet, I'll swap it for you.",
+     "Prends une mangue. Si elle n'est pas sucrée, je te l'échange."
+    ]
+   ],
+   [
+    [
+     "¿Y el catre? ¿Bien?",
+     "And the folding bed? Good?",
+     "Et le lit pliant ? Ça va ?"
+    ],
+    [
+     "¿Ya se cayó el catre? ¿No? Entonces era de buena calidad.",
+     "Has the folding bed collapsed yet? No? Then it was good quality.",
+     "Le lit pliant s'est déjà écroulé ? Non ? Alors c'était de la bonne qualité."
+    ]
+   ],
+   [
+    [
+     "Está cerrado. ¡Hasta mañana!",
+     "We're closed. See you tomorrow!",
+     "C'est fermé. À demain !"
+    ],
+    [
+     "Ya estoy cerrando, pero para ti siempre hay un tomate.",
+     "I'm closing up, but there's always a tomato for you.",
+     "Je suis en train de fermer, mais pour toi, il y a toujours une tomate."
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Buenos días. Hace sol.",
+     "Good morning. It's sunny.",
+     "Bonjour. Il fait soleil."
+    ],
+    [
+     "Me siento en este banco desde antes de que nacieras.",
+     "I've been sitting on this bench since before you were born.",
+     "Je m'assois sur ce banc depuis avant ta naissance."
+    ]
+   ],
+   [
+    [
+     "Tres tacos… ¡Qué ricos!",
+     "Three tacos… So good!",
+     "Trois tacos… Un délice !"
+    ],
+    [
+     "Los tacos estaban muy buenos. La cuenta, no tanto.",
+     "The tacos were very good. The bill, not so much.",
+     "Les tacos étaient très bons. L'addition, un peu moins."
+    ]
+   ],
+   [
+    [
+     "¿Pagar? Mañana.",
+     "Pay? Tomorrow.",
+     "Payer ? Demain."
+    ],
+    [
+     "No me mires así. Dije mañana, y todavía es hoy.",
+     "Don't look at me like that. I said tomorrow, and it's still today.",
+     "Ne me regarde pas comme ça. J'ai dit demain, et on est encore aujourd'hui."
+    ]
+   ]
+  ],
+  "meche": [
+   [
+    [
+     "Hola. ¿Acabas de llegar?",
+     "Hello. Have you just arrived?",
+     "Bonjour. Tu viens d'arriver ?"
+    ],
+    [
+     "A ti no te conozco. Y yo conozco a todo el mundo.",
+     "I don't know you. And I know everybody.",
+     "Toi, je ne te connais pas. Et je connais tout le monde."
+    ]
+   ],
+   [
+    [
+     "La salsa verde, ¡muy buena!",
+     "The green salsa, very good!",
+     "La salsa verte, très bonne !"
+    ],
+    [
+     "Le conté a mis vecinas de tu salsa verde. Prepárate.",
+     "I told my neighbours about your green salsa. Get ready.",
+     "J'ai parlé de ta salsa verte à mes voisines. Prépare-toi."
+    ]
+   ],
+   [
+    [
+     "Mis pies… ¡Ay!",
+     "My feet… Ouch!",
+     "Mes pieds… Aïe !"
+    ],
+    [
+     "Caminé todo el día. Mañana desayuno en tu fonda.",
+     "I walked all day. Tomorrow I'm having breakfast at your fonda.",
+     "J'ai marché toute la journée. Demain, je prends le petit déjeuner dans ta fonda."
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "¿Una flor para tu tía?",
+     "A flower for your aunt?",
+     "Une fleur pour ta tante ?"
+    ],
+    [
+     "A tu tía le gustan las flores amarillas. Dice que no, pero sí.",
+     "Your aunt likes yellow flowers. She says she doesn't, but she does.",
+     "Ta tante aime les fleurs jaunes. Elle dit que non, mais si."
+    ]
+   ],
+   [
+    [
+     "¿Y tu planta?",
+     "And your plant?",
+     "Et ta plante ?"
+    ],
+    [
+     "Riega tu planta por la mañana. A mediodía hace demasiado calor.",
+     "Water your plant in the morning. It's too hot at midday.",
+     "Arrose ta plante le matin. À midi, il fait trop chaud."
+    ]
+   ],
+   [
+    [
+     "Tengo sueño. ¡Adiós!",
+     "I'm sleepy. Bye!",
+     "J'ai sommeil. Au revoir !"
+    ],
+    [
+     "Las flores se cierran de noche, y yo también. ¡Que descanses!",
+     "Flowers close at night, and so do I. Rest well!",
+     "Les fleurs se ferment la nuit, et moi aussi. Repose-toi bien !"
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "¿Tu tía está en la silla?",
+     "Is your aunt in her chair?",
+     "Ta tante est sur sa chaise ?"
+    ],
+    [
+     "Dime la verdad: ¿tu tía sigue sentada?",
+     "Tell me the truth: is your aunt still sitting down?",
+     "Dis-moi la vérité : ta tante est toujours assise ?"
+    ]
+   ],
+   [
+    [
+     "Agua, fruta… y menos salsa.",
+     "Water, fruit… and less salsa.",
+     "De l'eau, des fruits… et moins de salsa."
+    ],
+    [
+     "Come fruta, bebe agua y no le creas a Lupita cuando dice que no pica.",
+     "Eat fruit, drink water, and don't believe Lupita when she says it isn't hot.",
+     "Mange des fruits, bois de l'eau et ne crois pas Lupita quand elle dit que ça ne pique pas."
+    ]
+   ],
+   [
+    [
+     "Su pie está mejor.",
+     "Her foot is better.",
+     "Son pied va mieux."
+    ],
+    [
+     "El pie va mejor. El carácter sigue igual.",
+     "The foot is getting better. The temper hasn't changed.",
+     "Le pied va mieux. Le caractère n'a pas changé."
+    ]
+   ]
+  ]
+ }
+}

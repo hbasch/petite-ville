@@ -1,0 +1,119 @@
+/* Joue un chapitre : histoires/<ville>-1.json (le déroulé) et langues/chapitres/<ville>-1.json (les répliques, faites par atelier/chapitres.py).
+   Une étape = un habitant à aller voir, puis une suite de pas :
+   "5.7"                         réplique ; dite par un habitant, ou à dire par le joueur
+   {recit}                       narration dans la langue d'aide
+   {choix: [[pas…], …]}          la première réplique de chaque branche est proposée au joueur ; {aide: {…}} pour un geste
+   {dis, pieges}                 la bonne réplique à retrouver parmi d'autres (bilan)
+   {touche, parmi, montre, faux} le bon objet ; {panier} les bonnes quantités ; {ordre} dans le bon ordre
+   {demande: "nom" | "pays"}, {maison, nom}, {met} et {si, alors, sinon} pour ce que l'histoire retient */
+import { dessin } from './objets.js';
+const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
+const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
+const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const ARRET = Symbol('conversation fermée');
+let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, tour = 0, rompre = null, recit = false;
+
+/* ---------- charger ---------- */
+export async function charger(ville) { UI = UI || await json('langues/chapitres/interface.json'); const [h, t] = await Promise.all([json(`histoires/${ville}-1.json`), json(`langues/chapitres/${ville}-1.json`)]); return { ville, h, t }; }
+/* un personnage du chapitre reprend un modèle existant sous un autre nom */
+export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; } return o; }
+export function demarrer(c, jeu) {
+  arreter(); J = jeu; C = c; const s = lire('chatter_ch1_' + c.ville, {}); C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = {}; C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
+  for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); const t = tour, go = () => { if (t === tour) ouvrir(); };
+  if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
+}
+/* coupe la conversation ou la narration en cours (changement de ville, de langue, touche Échap) */
+export function arreter() { tour++; if (rompre) { const r = rompre; rompre = null; r(ARRET); } $('#recit')?.remove(); recit = false; }
+export const actif = () => !!C, occupe = () => recit, fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
+export const but = () => fini() ? UI[J.E.aide].libre : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === etape().qui);
+export const mots = () => C.h.mots.map(m => [m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots;
+const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => garder('chatter_ch1_' + C.ville, { etape: C.etape, retient: C.retient });
+/* attendre un geste du joueur, sauf si la conversation est fermée entre-temps */
+const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rompre === non) rompre = null; oui(v); }); });
+
+/* ---------- les étapes ---------- */
+function deplacer(place) {
+  for (const [id, l] of Object.entries(place || {})) {
+    const p = J.M.hab.find(q => q.id === id); if (!p) continue; const m = C.prom.find(q => q.p === p); let [x, y, cap] = l || C.maisons[id]; if (l && typeof l[0] === 'string') { const r = J.M.decor.reperes[l[0]]; x = r[0] + l[1]; y = r[1] + l[2]; cap = 0; }
+    if (!J.sol.libre(x, y)) [x, y] = J.sol.proche(x, y); Object.assign(p, { x, y, cap: cap || 0, cap0: cap || 0, trajet: null, vit: 0 }); if (m) J.M.prom = l ? J.M.prom.filter(q => q !== m) : J.M.prom.includes(m) ? J.M.prom : [...J.M.prom, m];
+  }
+}
+async function ouvrir() {
+  const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) await J.moment(e.soir); if (t !== tour) return;
+  if (e.avant && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { await narrer(e.avant.recit); } catch (x) { if (x !== ARRET) throw x; } }
+}
+async function suivante() { C.etape++; sauver(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
+/* le joueur aborde un habitant : l'étape si c'est lui qu'on cherche, sinon un bavardage */
+export async function parler(p) {
+  tour++; if (fini() || etape().qui !== p.id) return bavarder(p); const e = etape();
+  try { await jouer(e.suite, e); } catch (x) { if (x === ARRET) return; throw x; } J.fermer(); await suivante();
+}
+function bavarder(p) {
+  const l = C.t.bavardages[p.id], u = J.UI[J.E.aide]; J.dlg.libre = 1; const signe = [[u.repondre, ''], () => { J.saluer(J.moi); J.fermer(); }]; if (!l) { J.bulle([p.c.nom + ' ' + u.signe, '']); return J.reponses([signe]); }
+  const i = J.E.soir ? 2 : C.etape >= (C.h.bavarde[p.id] ?? 99) ? 1 : 0, r = ligne(l[i][niveau]); J.dlg.libre = 0; J.dlg.p.parle = .6 + r[0].length * .05; J.bulle(r); J.reponses([signe]);
+}
+
+/* ---------- les répliques ---------- */
+const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => s.replace('{n}', lire('chatter_nom', 'Alex')).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país)\}/, () => PAYS()[l]);
+const ligne = q => { const a = C.t.aides, i = a.indexOf(J.E.aide); return [jokers(q[0], C.t.langue), C.etape < C.h.etapes.length && etape().sansAide ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide)]; };
+const replique = k => { const r = C.t.repliques[k]; if (!r) throw new Error('réplique ' + k); return { qui: r.qui, textes: ligne(r.niveaux[niveau]) }; };
+function dire(qui, textes) { const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.bulle(textes); }
+const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee));
+const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre;
+
+async function jouer(pas, e, apres) {
+  /* « apres » : ce qui suit la branche, pour ne pas demander « Suite » juste avant une réponse du joueur */
+  for (let i = 0; i < pas.length; i++) {
+    const s = pas[i], puis = pas[i + 1] ?? apres; if (typeof s === 'string') { const r = replique(s); if (r.qui === 'joueur') { await proposer([r.textes]); continue; } dire(r.qui, r.textes); if (!duJoueur(puis)) await suite(); }
+    else if (s.dit) { dire(s.qui, ligne(s.dit)); await suite(); }
+    else if (s.recit) await narrer(s.recit);
+    else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); await jouer(s.choix[k].slice(1), e, puis); }
+    else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const k = await proposer(l.map(q => replique(q).textes)); if (l[k] === s.dis) break; const faux = l[k]; l = l.filter(q => q !== faux); secouer($('#bulle')); } }
+    else if (s.touche || s.panier || s.ordre) await toucher(s);
+    else if (s.demande) await demander(s.demande);
+    else if (s.maison) { const m = lire('chatter_maison', {}); m[C.ville] = [...new Set([...(m[C.ville] || []), s.maison])]; garder('chatter_maison', m); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue })); }
+    else if (s.met) C.retient[s.met] = 1;
+    else if (s.si) await jouer(C.retient[s.si] ? s.alors : s.sinon, e, puis);
+    else throw new Error('pas inconnu : ' + JSON.stringify(s));
+  }
+}
+
+/* ---------- narration, questions, objets ---------- */
+/* une carte au milieu de l'écran, sans personnage ; le reste du jeu attend */
+async function carte(...contenu) {
+  $('#recit')?.remove(); recit = true; $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); const b = el('button', { textContent: UI[J.E.aide].suite, type: 'button' }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, ...contenu, b)); d.setAttribute('role', 'dialog'); document.body.append(d); b.focus({ preventScroll: true });
+  try { return await attendre(ok => { b.onclick = () => ok(); d.valider = ok; }); } finally { d.remove(); recit = false; }
+}
+const narrer = r => carte(el('p', { textContent: trad(r) }));
+async function demander(quoi) {
+  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => el('button', { type: 'button', textContent: p[C.t.langue].replace(/^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
+  const c = el('input', { type: 'text', maxLength: 16, value: lire('chatter_nom', ''), autocomplete: 'off' }); c.setAttribute('aria-label', u.nom); c.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#recit').valider(); }; const fin = carte(el('p', { textContent: u.nom }), c); $('#recit > div > button').textContent = u.valider; c.focus({ preventScroll: true }); await fin; const n = c.value.trim(); garder('chatter_nom', n || 'Alex');
+}
+const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
+function toucher(s) {
+  const boite = el('div', { className: 'plateau' }), voulu = s.panier || {}, mis = {}, demande = [J.dlg.p, $('#dit').textContent, $('#trad').textContent]; let rang = 0, retour = 0;
+  /* on se trompe : quelqu'un corrige, puis la demande revient à l'écran */
+  const rate = b => { secouer(b); if (!s.faux) return; const r = replique(s.faux); dire(r.qui, r.textes); clearTimeout(retour); retour = setTimeout(() => { if (boite.isConnected) dire(demande[0].id, demande.slice(1)); }, 2600); }; if (s.montre) boite.append(el('div', { className: 'montre', innerHTML: dessin(s.montre) }));
+  return attendre(ok => {
+    const fin = () => { clearTimeout(retour); $('#reponses').replaceChildren(); ok(); }, l = el('div', { className: 'objets' }), objets = s.ordre ? melange(s.ordre) : s.parmi;
+    for (const o of objets) {
+      const d = dessin(o), b = el('button', { type: 'button', className: 'objet' }); if (d) b.innerHTML = d; else b.textContent = o; b.dataset.objet = o; b.setAttribute('aria-label', o.replace('_', ' ')); l.append(b);
+      b.onclick = () => {
+        if (s.touche) { if (o === s.touche) fin(); else rate(b); }
+        else if (s.ordre) { if (o !== s.ordre[rang]) return rate(b); b.disabled = true; b.dataset.nombre = ++rang; if (rang === s.ordre.length) fin(); }
+        else { mis[o] = ((mis[o] || 0) + 1) % 6; b.dataset.nombre = mis[o] || ''; }
+      };
+    }
+    boite.append(l); if (s.panier) boite.append(el('button', { type: 'button', className: 'pret', lang: J.E.aide, textContent: UI[J.E.aide].pret, onclick: () => { if (objets.every(o => (mis[o] || 0) === (voulu[o] || 0))) return fin(); for (const b of l.children) { mis[b.dataset.objet] = 0; b.dataset.nombre = ''; } rate(l); } }));
+    $('#reponses').replaceChildren(boite);
+  });
+}
+
+/* ---------- accueil et fin ---------- */
+/* « Mon niveau » sous les deux questions de l'accueil */
+export async function accueil(aide) {
+  UI = UI || await json('langues/chapitres/interface.json'); const u = UI[aide]; if (!$('#r3')) $('#partir').before(el('p', { id: 'q3' }), el('div', { id: 'r3' })); $('#q3').textContent = u.niveau;
+  $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
+}
+export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; b.onclick = () => { $('#fin').classList.remove('la'); garder('chatter_ch1_' + C.ville, {}); J.ville(C.ville, true); }; }
