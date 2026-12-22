@@ -37,9 +37,11 @@ ecrire('c', c)
 # B : aplats, ombre franche colorée, trait
 Af = A.copy()
 for i in range(3): Af[..., i] = median_filter(A[..., i], size=3)
-Af = pinceau(Af, max(1.5, 2.6 * S), 8); sol = (Nn[..., 2] > .8) & (Y < 6); sol = G((sol & (np.abs(-4.6 + 23 * (1 - (np.arange(h)[:, None] + .5) / h) - 34 + 34 * 90 / (90 + Y)) < .15)).astype(np.float32), 2 * S)[..., None] * .7; Af = Af * (1 - sol) + b(Af, 34 * S) * sol; ir = lum(X - E) / np.maximum(lum(A), .03); ir = G(ir, 1.2 * S) * (1 - sol[..., 0] / .7) + G(ir, 7 * S) * sol[..., 0] / .7; ref = np.percentile(ir[~ciel & (Y < 9)], 88); t = ir / ref; e1, e2 = fin(.30, .36, t), fin(.08, .12, t)
+Af = pinceau(Af, max(1.5, 2.6 * S), 8); sol = (Nn[..., 2] > .8) & (Y < 6); sol = G((sol & (np.abs(-4.6 + 23 * (1 - (np.arange(h)[:, None] + .5) / h) - 34 + 34 * 90 / (90 + Y)) < .15)).astype(np.float32), 2 * S)[..., None] * .7; Af = Af * (1 - sol) + b(Af, 34 * S) * sol; ir = lum(X - E) / np.maximum(lum(A), .03); ir = G(ir, 1.2 * S) * (1 - sol[..., 0] / .7) + G(ir, 7 * S) * sol[..., 0] / .7; ref = np.percentile(ir[~ciel & (Y < 9)], 88 if not soir else 97); t = ir / ref
+# le soir, seules les flaques des lampes sont en pleine lumière, tout le reste est bleu nuit
+e1, e2 = (fin(.30, .36, t), fin(.08, .12, t)) if not soir else (fin(.55, .85, t), fin(.05, .11, t))
 sv = lambda x, k: np.clip(lum(x)[..., None] + (x - lum(x)[..., None]) * k, 0, 1); base = sv(srgb(Af), 1.42) ** .86
-omb = np.array([.60, .56, .80]) if not soir else np.array([.34, .34, .66]); nuit = np.array([.38, .32, .62]) if not soir else np.array([.2, .2, .48]); plein = np.array([1.06, 1.0, .9]) if not soir else np.array([1.0, .74, .62])
+omb = np.array([.60, .56, .80]) if not soir else np.array([.44, .40, .74]); nuit = np.array([.38, .32, .62]) if not soir else np.array([.28, .26, .56]); plein = np.array([1.06, 1.0, .9]) if not soir else np.array([1.0, .74, .62])
 af = base * (omb * (1 - e1[..., None]) + plein * e1[..., None]) * (1 - (1 - e2[..., None]) * (1 - nuit / omb)); em = srgb(neutre(E)); ke = fin(.05, .3, lum(E))[..., None]; af = af * (1 - ke) + np.clip(sv(em, 1.3) + (.12 if soir else 0), 0, 1) * ke
 ht = srgb(hexl(CIEL[0])); lo = srgb(hexl(CIEL[1])); v = np.linspace(1, 0, h)[:, None, None]; gg = np.floor(fin(.62, 1, v) * 6) / 5; cl = np.clip(lo * (1 - gg) + ht * gg, 0, 1) * np.ones((h, w, 1)); yy, xx = np.mgrid[0:h, 0:w]; so = np.hypot(xx - .3 * w, yy - .13 * h) < .052 * w; cl = np.where(so[..., None], np.array([1, .95, .82]) if not soir else np.array([1, .72, .5]), cl)
 fb = (np.round(np.clip((Y - 10) / 30, 0, 1) * 4) / 4 * .5)[..., None]; af = af * (1 - fb) + sv(srgb(hexl(BR)), 1.3) * fb; af = np.where(ciel[..., None], cl, af)
