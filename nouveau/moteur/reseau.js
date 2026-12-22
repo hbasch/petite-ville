@@ -1,14 +1,22 @@
-// Un fichier du jeu qui n'arrive pas (coupure, serveur occupé, réponse trop lente) est redemandé trois fois, sinon l'écran de chargement resterait bloqué.
-const demander = window.fetch.bind(window), ESSAIS = 4, PATIENCE = 15000;
+// Un fichier du jeu qui n'arrive pas (coupure, serveur occupé, téléchargement qui se fige) est redemandé trois fois, sinon l'écran de chargement resterait bloqué.
+const demander = window.fetch.bind(window), ESSAIS = 4, PATIENCE = 10000;      // PATIENCE : silence toléré, en ms, pas la durée totale
 window.fetch = async (quoi, options) => {
   // three.js demande les modèles avec un objet Request, le reste du jeu avec une adresse
   const requete = quoi instanceof Request, adresse = new URL(requete ? quoi.url : quoi, location.href);
   if (options || adresse.origin !== location.origin || (requete && quoi.method !== 'GET')) return demander(quoi, options);
   for (let n = 1; ; n++) {
-    const arret = new AbortController(), t = setTimeout(() => arret.abort(), PATIENCE);
-    try { const r = await demander(requete ? quoi.clone() : quoi, { signal: arret.signal }); if (r.status < 500 || n === ESSAIS) return r; }
-    catch (e) { if (n === ESSAIS) throw e; }
-    finally { clearTimeout(t); }
+    const arret = new AbortController(); let veille;
+    const attendre = () => { clearTimeout(veille); veille = setTimeout(() => arret.abort(), PATIENCE); };
+    try {
+      attendre();
+      const r = await demander(requete ? quoi.clone() : quoi, { signal: arret.signal, cache: n > 1 ? 'reload' : 'default' });
+      if (r.status >= 500 && n < ESSAIS) throw new Error(adresse.pathname + ' : ' + r.status);
+      if (!r.body) return r;
+      const morceaux = [], lecteur = r.body.getReader();
+      for (let m; !(m = await lecteur.read()).done;) { morceaux.push(m.value); attendre(); }
+      return new Response(new Blob(morceaux), { status: r.status, statusText: r.statusText, headers: { 'Content-Type': r.headers.get('Content-Type') || '' } });
+    } catch (e) { if (n === ESSAIS) throw e; }
+    finally { clearTimeout(veille); }
     await new Promise(suite => setTimeout(suite, 400 * n));
   }
 };
