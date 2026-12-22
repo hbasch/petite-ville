@@ -12,5 +12,5 @@ s = sys.argv[1]
 json.dump({os.path.basename(f): base64.b64encode(open(f, 'rb').read()).decode() for f in sorted(glob.glob('personnages/modeles/*.glb'))}, open(s + '/personnages/modeles.json', 'w'))
 for f in glob.glob(s + '/villes/*/decor.bin'):   # le décor 3D, en base64 lui aussi
     json.dump(base64.b64encode(open(f, 'rb').read()).decode(), open(f + '.json', 'w')); os.remove(f)
-p = s + '/index.html'; h = open(p).read(); assert '<html' in h; open(p, 'w').write(h.replace('<html', '<html data-modeles="paquet"', 1))
+p = s + '/index.html'; h = open(p).read(); assert '<html' in h; open(p, 'w').write(h.replace('<html', '<html data-modeles="paquet"', 1).replace('<script src="../config.js"></script>\n', ''))
 E

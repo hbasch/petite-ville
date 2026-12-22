@@ -10,7 +10,20 @@
   "signe": "waves at you.",
   "repondre": "Wave back",
   "mots": "Your words today",
-  "suite": "Keep exploring"
+  "suite": "Keep exploring",
+  "micro": {
+   "dire": "Say it out loud",
+   "ouvre": "Opening the mic…",
+   "ecoute": "Go ahead, I'm listening…",
+   "envoie": "Let me think…",
+   "info": "Your sentence is sent to ElevenLabs to be recognised.",
+   "pas_compris": "I heard “{x}”. Try again, or tap an answer.",
+   "rien": "I didn't hear anything. Try again, or tap an answer.",
+   "refus": "The mic is blocked. Allow it in your browser, or tap an answer.",
+   "micro": "The mic isn't responding. Tap an answer to go on.",
+   "quota": "You've talked a lot today! Tap an answer to go on.",
+   "reseau": "I can't reach the listening service. Tap an answer to go on."
+  }
  },
  "fr": {
   "langue": "Français",
@@ -23,7 +36,20 @@
   "signe": "te fait signe.",
   "repondre": "Faire signe",
   "mots": "Tes mots du jour",
-  "suite": "Continuer la promenade"
+  "suite": "Continuer la promenade",
+  "micro": {
+   "dire": "Dis-le à voix haute",
+   "ouvre": "J'ouvre le micro…",
+   "ecoute": "Parle, je t'écoute…",
+   "envoie": "Je réfléchis…",
+   "info": "Ta phrase est envoyée à ElevenLabs pour être reconnue.",
+   "pas_compris": "J'ai entendu « {x} ». Réessaie, ou touche une réponse.",
+   "rien": "Je n'ai rien entendu. Réessaie, ou touche une réponse.",
+   "refus": "Le micro est bloqué. Autorise-le dans ton navigateur, ou touche une réponse.",
+   "micro": "Le micro ne répond pas. Touche une réponse pour continuer.",
+   "quota": "Tu as beaucoup parlé aujourd'hui ! Touche une réponse pour continuer.",
+   "reseau": "Je n'arrive pas à joindre le service d'écoute. Touche une réponse pour continuer."
+  }
  },
  "es": {
   "langue": "Español",
@@ -36,6 +62,19 @@
   "signe": "te saluda.",
   "repondre": "Saludar",
   "mots": "Tus palabras de hoy",
-  "suite": "Seguir paseando"
+  "suite": "Seguir paseando",
+  "micro": {
+   "dire": "Dilo en voz alta",
+   "ouvre": "Abriendo el micro…",
+   "ecoute": "Habla, te escucho…",
+   "envoie": "Déjame pensar…",
+   "info": "Tu frase se envía a ElevenLabs para reconocerla.",
+   "pas_compris": "He oído «{x}». Inténtalo otra vez o toca una respuesta.",
+   "rien": "No he oído nada. Inténtalo otra vez o toca una respuesta.",
+   "refus": "El micro está bloqueado. Permítelo en tu navegador o toca una respuesta.",
+   "micro": "El micro no responde. Toca una respuesta para seguir.",
+   "quota": "¡Hoy has hablado mucho! Toca una respuesta para seguir.",
+   "reseau": "No puedo conectar con el servicio de escucha. Toca una respuesta para seguir."
+  }
  }
 }
