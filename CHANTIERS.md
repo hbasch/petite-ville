@@ -5,6 +5,10 @@ Vue d'ensemble : tableau blanc « Carte de Chatterville » https://claude.ai/art
 Règle : on ne passe au chantier suivant que quand l'utilisateur a validé le précédent dans le jeu.
 Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mettre à jour à la fin de chaque séance.
 
+## Nouveau départ (22/12) : l'ordre des chantiers
+
+Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du style graphique (étape 2) et la validation des répliques des chapitres 1 (`histoires/`). Le tableau ci-dessous décrit les chantiers de l'ancien jeu.
+
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|
 | 1 | Sensations | Caméra qui suit le joueur comme dans Animal Crossing, marche douce et lisible, joueur immobile pendant les dialogues | Vidéo de référence comparée à une capture du jeu ; essai sur téléphone | Caméra fixe et joueur immobile en dialogue en ligne le 28/11 : à valider sur téléphone |
