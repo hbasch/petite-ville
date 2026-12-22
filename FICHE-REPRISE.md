@@ -1,10 +1,16 @@
-# Chatterville : fiche de reprise (à jour au 21 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 22 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 22/12 : nouveau départ
+
+- **Nouveau PRD validé par l'utilisateur** : une ville par langue (Édimbourg, Coyoacán, Montmartre), trois chapitres chacune, maison et potager, aide en anglais, français ou espagnol, chapitre 1 gratuit puis achat unique. Voir `PRD.md` ; l'ancien est dans `docs/PRD-ancien-jeu.md`.
+- **Répliques des chapitres 1** écrites dans `histoires/` (niveau « Je débute ») : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. **À valider par l'utilisateur**, puis relecture par des natifs, avant toute voix.
+- Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
 ## 21/12 : routine du lundi
 
