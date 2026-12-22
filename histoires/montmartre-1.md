@@ -1,6 +1,6 @@
 # Montmartre, chapitre 1 : Rien à louer
 
-*Proposition du 22 décembre 2026, à valider par l'utilisateur puis à relire par un natif avant toute voix. Niveau « Je débute ».*
+*Proposition du 22 décembre 2026, validée par l'utilisateur le jour même, à relire par un natif avant toute voix. Niveau « Je débute ».*
 
 ## 1. Troisième étage
 
