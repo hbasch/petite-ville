@@ -49,7 +49,7 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
-- Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur, Jack et les scènes nouvelles sont muets). Rien à Coyoacán ni à Montmartre. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
+- Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur est toujours muet). Au niveau « Je débute », tous les habitants parlent à Montmartre (`../audio/fr/`) et à Édimbourg sauf Mrs Patel ; à Coyoacán (`../audio/es/`), seulement Lupita, Maya et Meche, les autres après le 29/12. Niveau « Je me débrouille » : après le 29/12. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
 - Une seule maison à meubler, à Édimbourg (voir « La maison ») ; ailleurs, ces scènes se passent sur la place et se racontent.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
