@@ -12,6 +12,21 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Reste : relecture par un natif de chaque langue, puis les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
+## 22/12 : nouveau départ, essai graphique et structure modulaire (dossier `nouveau/`)
+
+- Demande de l'utilisateur : repartir de zéro sur les graphismes de la ville, garder les personnages, jeu conçu autour de la beauté et de la fluidité, anglais, espagnol et français, polonais de côté. **Il veut choisir sur un test avant toute refonte.** Le jeu en ligne n'est pas touché.
+- Précisé le 22/12 : une ville par langue (Édimbourg, une ville du Mexique, un quartier de Paris), une maison à meubler avec potager, accueil en deux questions : « Je parle » puis « Je veux apprendre ».
+- **Retours de l'utilisateur (22/12, 14 h 21)** : « c'est super », « c'est incroyable » ; reprendre la **caméra d'origine** ; améliorer les modèles 3D ; gouache bien mais moins floue ; idéalement **un style par ville**.
+- **Fait** : `nouveau/` (mode d'emploi : `nouveau/LISEZMOI.md`). La ville est maintenant une vraie 3D dont la lumière est calculée dans Blender et rangée dans les sommets (l'image fixe du premier essai ne permettait pas la caméra d'origine). Caméra reprise de `town.js`. Personnages affinés sans crédit : formes lissées, vrais yeux qui clignent, ombres du décor sur eux.
+- **Un style par ville** (répartition proposée par Claude, à confirmer) : Édimbourg en maquette, Coyoacán en affiche, Montmartre en gouache. Champ `style` de `ville.json`.
+- **Test en ligne** (privé, compte de l'utilisateur) : https://claude.ai/artifact/GtRdMZPKzThknppSso15Nt. Pour le mettre à jour : `sh nouveau/atelier/publier.sh <dossier>` (les `.glb` et `.bin` sont refusés en ligne, le script les range dans des json), puis republier. Structure modulaire : https://claude.ai/artifact/CmAwmqMVUcpHuJWZFtZ4q5.
+- PRD validé par l'utilisateur le 22/12 ; Montmartre et Coyoacán en font partie.
+- Fluidité réelle non mesurée (pas de carte graphique dans le conteneur) : à lire en haut à droite du test sur son PC et son iPhone. Non testé sur Safari ni Firefox.
+- **Sur le site (demande de l'utilisateur, 22/12)** : https://hadrienbasch.com/petite-ville/nouveau/ (GitHub Pages sert le dossier `nouveau/` de `main`, sans préparation). Le jeu actuel, à la racine, n'est pas touché. La page n'est pas proposée aux moteurs de recherche (`noindex`).
+- **Micro branché** : `nouveau/moteur/micro.js` reprend la fonction Supabase « ecoute » et la clé publique de `config.js`, avec le même invité anonyme que le jeu actuel ; `comprendre.js` choisit la réponse dite (en, es, fr). Aucune clé secrète dans le dépôt. Il ne marche que sur le site (la fonction refuse les autres origines), donc pas dans le test claude.ai. Essais sans crédits : `nouveau/atelier/essais/`. Pas encore essayé avec le vrai service ni sur iPhone.
+- Voix : neuf répliques anglaises existantes reprises. Voix espagnoles et françaises à générer après la relecture par des natifs, avec l'accord de l'utilisateur (aucun crédit dépensé).
+- Pas encore dans le test : comptes et sauvegarde, maison, intérieurs, histoires des chapitres 1 (`histoires/`).
+
 ## 21/12 : routine du lundi
 
 - Semaine du 14/12 restée en attente : PR 14 (Jack) pas encore validée, scènes pas encore enregistrées. Rien de publié.

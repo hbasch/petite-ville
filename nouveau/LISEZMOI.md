@@ -1,0 +1,47 @@
+# Chatterville, nouveau départ : le test jouable
+
+Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe : `#<ville>-<direction>-<moment>`, par exemple `#paris-gouache-soir`.
+
+## Les modules
+
+| Dossier | Contenu |
+|---|---|
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
+| `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
+| `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
+| `histoires/` | étapes et enchaînement des dialogues, sans texte |
+| `personnages/` | modèles du jeu actuel, affinés par `atelier/visages.py`, et leurs mesures |
+| `atelier/` | le kit Blender (`kit.py`), un fichier par ville, la cuisson (`cuire.py`, `ranger.py`), la lumière des habitants (`rendu.py`, `lumiere.py`), les personnages (`visages.py`) |
+
+## Comment le décor est fait
+
+La ville est une vraie 3D. Blender calcule la lumière du ciel, ses rebonds et tout le soir, et la range dans les sommets. Le jeu n'ajoute que le soleil direct, avec une ombre dessinée une seule fois au chargement. Les trois styles sont trois peintures du même décor : on en change sans rien recalculer.
+
+```
+python3 -m venv v && v/bin/pip install bpy numpy scipy pillow     # Python 3.13
+cd nouveau/atelier
+v/bin/python cuire.py edimbourg /tmp/cuit 10                       # environ 5 min sur 4 cœurs (2 au lieu de 10 : essai)
+v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
+v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /tmp/sol edimbourg jour    # idem avec soir
+```
+
+## La caméra
+
+Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
+
+## Limites connues
+
+- La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
+- Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
+- Voix : seules quelques répliques anglaises déjà enregistrées (offre gratuite, pas d'usage commercial). Aucune synthèse du navigateur.
+- three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
+
+## Le micro
+
+Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la fonction `supabase/functions/ecoute`, qui garde la clé ElevenLabs. Servir donc **le dépôt entier** (`npx http-server .`) et ouvrir `/nouveau/`. Sans `config.js`, ou avec `?local`, le bouton du micro n'apparaît pas et on touche les réponses. Essais sans crédits : `atelier/essais/comprendre.mjs` et `atelier/essais/micro.js`.
+
+## Mettre en ligne
+
+Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
+
+`sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
