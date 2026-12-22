@@ -12,6 +12,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Pas de relecture par un natif (sa décision). **Mis en jeu sans voix le 22/12** (voir juste dessous). Reste : les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
+## 22/12 : les missions du jeu d'origine reviennent (demande de l'utilisateur)
+
+- « Il faut reprendre les scénarios, les missions, comme c'était dans le test 1 » : le test 1 est bien le jeu d'origine (confirmé à 15 h 55), et il veut le même genre de missions, inspirées de KCD2, dans les autres villes.
+- **Édimbourg fait** : 14 étapes. Vol de la valise, Tom, matinée au comptoir (commandes et prix sur l'ardoise), déclaration à PC Jones (épeler son prénom, numéro 247), brosse à dents, cabine rouge, photo de Maya, mensonge de Mr Pemberton, puis les quatre scènes du 22/12 et la carte postale pour maman. Anglais repris mot pour mot : 96 voix existantes resservent, aucun crédit dépensé. Au bilan, la cliente est maintenant Fiona (Mrs Patel a déjà été servie le premier matin).
+- Pas repris : test de niveau (remplacé par le choix du niveau), boutique de souvenirs, pièces par terre, chat à adopter, appareil photo, chapitres 2 et 3.
+- Moteur : personnages cachés, qui s'enfuient, recolorés (Jack, Mrs Patel), lieu à qui parler (la cabine), ardoise de prix, réaction à chaque mauvaise réponse, voix. Voir l'en-tête de `moteur/chapitre.js`.
+- La version d'avant (4 scènes) est dans l'historique : commit 7ae197e.
+
 ## 22/12 après-midi : défauts vus par l'utilisateur sur le site, corrigés (dossier `nouveau/`)
 
 - Ses retours : « les squelettes ils marchent pas » (capture de Maya), puis « toujours beaucoup de défauts » (capture de Montmartre le soir).

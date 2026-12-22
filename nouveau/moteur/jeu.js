@@ -34,10 +34,10 @@ export async function ville(v, garde) {
   M.cache = M.cache || {}; const tous = await Promise.all([cree('joueur', ...f.depart, Math.PI), ...f.habitants.map(q => cree(q.id, ...lieu(q), q.cap)), ...f.promeneurs.map(q => cree(q.id, ...q.points[0]))]); if (j !== jeton) return;
   moi = tous[0]; M.hab = tous.slice(1); M.prom = f.promeneurs.map((q, i) => ({ p: tous[1 + f.habitants.length + i], pts: q.points, k: 0, att: i })); refaireSol(); tous.forEach(p => scene.add(p.G));
   document.documentElement.style.setProperty('--titre', `'${f.police}'`); $('#lieu').textContent = f.nom; $('#langue').textContent = lg.nom; choixAide(); cam.cible = cam.zoom = 1; cam.t = 0; cam.pret = false; appliquer(); charge(false); adresse(); $('#carton').classList.add('vu'); setTimeout(() => $('#carton').classList.remove('vu'), 3800);
-  CH.demarrer(ch, { E, M, UI, ville, moment, bulle, reponses, attendre: IU.attendre, fermer, finir, saluer, objectif, refaireSol, tourner, get sol() { return sol; }, get moi() { return moi; }, get dlg() { return dlg; } }); objectif();
+  CH.demarrer(ch, { E, M, UI, ville, moment, bulle, reponses, attendre: IU.attendre, fermer, finir, saluer, objectif, refaireSol, tourner, voix, get sol() { return sol; }, get moi() { return moi; }, get dlg() { return dlg; } }); objectif();
 }
 /* les habitants immobiles sont des obstacles ; à refaire quand l'histoire les déplace */
-function refaireSol() { const fixes = M.hab.filter(p => !M.prom.some(q => q.p === p)).map(p => [p.x, p.y, .32]); sol = new Sol({ ...M.decor, obstacles: [...M.decor.obstacles, ...fixes] }, M.f.facades, M.f.trottoir); commun.sol = sol; }
+function refaireSol() { const fixes = M.hab.filter(p => !p.cache && !p.c.lieu && !M.prom.some(q => q.p === p)).map(p => [p.x, p.y, .32]); sol = new Sol({ ...M.decor, obstacles: [...M.decor.obstacles, ...fixes] }, M.f.facades, M.f.trottoir); commun.sol = sol; }
 async function eclairer(v) { const h = E.soir ? 'soir' : 'jour', im = await lireImage(`villes/${v}/${h}-lumiere.png`); commun.lampes = M.decor.lampes; poserLumiere(im, M.decor.feuille, M.decor.lumiere[h]); }
 const S = { maquette: 0, affiche: 1, gouache: 2 };
 function appliquer() { const [a, e] = M.f.soleil.map(q => q * Math.PI / 180); commun.soleil.value.set(Math.cos(e) * Math.cos(a), Math.sin(e), -Math.cos(e) * Math.sin(a)); commun.style.value = S[E.dir]; taille(); commun.soir.value = E.soir ? 1 : 0; document.documentElement.dataset.dir = E.dir; document.documentElement.dataset.moment = E.soir ? 'soir' : 'jour'; document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === E.dir)); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === E.ville)); $('#moment').textContent = E.soir ? 'Jour' : 'Soir'; }
@@ -54,6 +54,8 @@ export function aide(a) { E.aide = a; choixAide(); try { localStorage.setItem('c
 function parler(p) { $('#carton')?.classList.remove('vu'); for (const q of M.prom) if (q.p !== p && Math.hypot(q.p.x - p.x, q.p.y - p.y) < 6) { const l = q.pts.reduce((a, b) => Math.hypot(b[0] - p.x, b[1] - p.y) > Math.hypot(a[0] - p.x, a[1] - p.y) ? b : a); q.p.trajet = sol.aller([q.p.x, q.p.y], l); } moi.trajet = sol.aller([moi.x, moi.y], cote(p)); moi.cap = Math.atan2(p.x - moi.x, -(p.y - moi.y)); p.cap = Math.atan2(moi.x - p.x, -(moi.y - p.y)); p.regarde = moi; moi.regarde = p; dlg = { p, a: moi.x > p.x ? -.28 : .28 }; saluer(p); document.body.classList.add('parle'); CH.parler(p).catch(e => { console.error(e); fermer(); }); }
 /* un autre habitant prend la parole dans la même conversation */
 function tourner(p) { const v = dlg.p; v.regarde = p; v.parle = 0; v.cap = v.cap0; dlg.p = p; p.regarde = moi; moi.regarde = p; dlg.a = moi.x > p.x ? -.28 : .28; dlg.vus = [...(dlg.vus || []), v]; }
+/* une réplique déjà enregistrée (dossier audio/ du dépôt) ; un seul lecteur, pour que l'iPhone accepte la suite après le premier toucher */
+function voix(f) { if (son) son.pause(); IU.voix(null); if (!f || IU.silence()) return; son = son || new Audio(); son.src = '../audio/' + f; IU.voix(son); son.play().catch(() => {}); }
 function bulle([a, b]) { $('#qui').textContent = dlg.p.c.nom; $('#dit').textContent = a; $('#dit').lang = dlg.libre ? E.aide : M.langue.code; $('#trad').textContent = b; $('#bulle').classList.remove('la'); void $('#bulle').offsetWidth; $('#bulle').classList.add('la'); IU.ecrire($('#dit'), dlg.p.id); }
 function reponses(l, parlee) { taire(); $('#reponses').replaceChildren(...l.map(([t, f], i) => { const b = document.createElement('button'), s = document.createElement('small'); b.className = 'rep'; b.textContent = t[0]; if (t[1]) { s.textContent = t[1]; b.append(s); } b.onclick = f; b.style.setProperty('--i', i); return b; })); if (parlee && micro.disponible()) $('#reponses').append(boutonMicro(l)); IU.attendre(); }
 /* le micro : on dit une des réponses affichées ; toucher une réponse marche toujours */
@@ -76,8 +78,8 @@ addEventListener('keydown', e => { const k = e.key.toLowerCase(); if (FL[k]) { T
 addEventListener('keyup', e => { const k = FL[e.key.toLowerCase()]; if (k) T_[k] = 0; }); addEventListener('blur', () => { for (const k in T_) T_[k] = 0; });
 /* on se place à côté de l'habitant, jamais devant lui */
 const cote = p => { const l = [[.85, -.95], [-.85, -.95], [1.1, -.45], [-1.1, -.45]].map(([a, b]) => [p.x + a, p.y + b]).filter(q => sol.libre(...q)); return l.sort((a, b) => Math.hypot(a[0] - moi.x, a[1] - moi.y) - Math.hypot(b[0] - moi.x, b[1] - moi.y))[0] || [p.x, p.y - 1.3]; };
-const voisin = () => { let m = null, d = 1.9; for (const p of M.hab) { if (p.c.fixe) continue; const q = Math.hypot(p.x - moi.x, p.y - moi.y); if (q < d) { d = q; m = p; } } return m; }, vers = (cx, cy) => D.versSol(cx / W * 2 - 1, 1 - cy / H * 2);
-const sous = (cx, cy) => { let m = null, d = 1e9; for (const p of M.hab) { const [a, b] = D.versEcran(p.x, p.y, p.c.h * .5, W, H), u = D.echelle(p.x, p.y, H) * p.c.h * .62, q = Math.hypot(cx - a, cy - b); if (q < u && q < d) { d = q; m = p; } } return m; };
+const voisin = () => { let m = null, d = 1.9; for (const p of M.hab) { if (p.c.fixe || p.cache) continue; const q = Math.hypot(p.x - moi.x, p.y - moi.y); if (q < d) { d = q; m = p; } } return m; }, vers = (cx, cy) => D.versSol(cx / W * 2 - 1, 1 - cy / H * 2);
+const sous = (cx, cy) => { let m = null, d = 1e9; for (const p of M.hab) { if (p.cache) continue; const [a, b] = D.versEcran(p.x, p.y, p.c.h * .5, W, H), u = D.echelle(p.x, p.y, H) * p.c.h * .62, q = Math.hypot(cx - a, cy - b); if (q < u && q < d) { d = q; m = p; } } return m; };
 toile.addEventListener('pointermove', e => { if (!moi) return; const p = sous(e.clientX, e.clientY); M.hab.forEach(q => { q.surligne = q === p; }); toile.style.cursor = p ? 'pointer' : ''; });
 toile.addEventListener('pointerup', e => { if (!moi || dlg || pince.n > 1) return; const p = sous(e.clientX, e.clientY); if (p) { if (p.c.fixe) { p.G.rotation.y += .6; return; } const b = cote(p); moi.but = p; moi.trajet = Math.hypot(p.x - moi.x, p.y - moi.y) < 1.4 ? [] : sol.aller([moi.x, moi.y], b); } else { moi.but = null; const b = vers(e.clientX, e.clientY); if (b) moi.trajet = sol.aller([moi.x, moi.y], b); } });
 const zoom = k => { cam.vue = false; cam.cible = Math.max(.75, Math.min(3, cam.cible * k)); }; toile.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0012)); }, { passive: false });
@@ -96,7 +98,7 @@ function cadrer(dt) {
   else { const l = Math.min(13, Math.max(6.5, asp * 8)) * .86, d = l / asp / tan(f) * cam.zoom, u = Math.max(0, Math.min(1, (cam.zoom - 1.15) / 1.6)), p = .54 - .3 * u, av = port ? .9 : .7; cl.set(x, .9 + 2.6 * u, z - av - 1.5 * u); cw.set(x, .95 + 2.4 * u + d * Math.sin(p), z - av - 1.5 * u + d * Math.cos(p)); K *= 1 - u; if (cam.t < 3.5) s = 1.2 + cam.t; }
   if (!cam.pret) { cam.pret = true; cam.p.set(0, 19, 42); cam.r.set(0, 7, -4); cam.K = 0; cam.f = f; cam.z0 = z; } const k = 1 - Math.exp(-dt * s); cam.p.lerp(cw, k); cam.r.lerp(cl, k); cam.K += (K - cam.K) * k; cam.f += (f - cam.f) * k; cam.z0 += (z - cam.z0) * (1 - Math.exp(-dt * 9));
   commun.coupe.value.set(x, cam.vue || debut || dlg ? 60 : 1, z); commun.rayon.value = dlg ? 2.1 : 1; if (dlg) commun.coupe.value.set((dlg.p.x + x) / 2, 1, (z - dlg.p.y) / 2); D.placer(cam.p, cam.r, cam.f, cam.K, cam.z0, asp);
-  for (const p of M.hab) { const [a, b, q] = D.versEcran(p.x, p.y, .8, 2, 2); p.G.visible = q < 1 && a > -.5 && a < 2.5 && b > -.6 && b < 2.8; }
+  for (const p of M.hab) { const [a, b, q] = D.versEcran(p.x, p.y, .8, 2, 2); p.G.visible = !p.cache && !p.c.lieu && q < 1 && a > -.5 && a < 2.5 && b > -.6 && b < 2.8; }
 }
 export function pas(dt, t) {
   if (!D || !moi) return; const V = 4.1; let dx = (T_.d || 0) - (T_.g || 0), dy = (T_.h || 0) - (T_.b || 0), va = false;
@@ -105,7 +107,9 @@ export function pas(dt, t) {
   else { va = suivre(moi, dt, 2.4); if (!va) moi.cap = Math.atan2(dlg.p.x - moi.x, -(dlg.p.y - moi.y)); dlg.p.cap = Math.atan2(moi.x - dlg.p.x, -(moi.y - dlg.p.y)) * .35; }
   moi.vit += ((va ? V : 0) - moi.vit) * Math.min(1, dt * 12);
   for (const q of M.prom) { const p = q.p, pres = dlg ? dlg.p === p : Math.hypot(p.x - moi.x, p.y - moi.y) < 1.5; let m = false; if (!pres) { if (p.trajet && p.trajet.length) m = suivre(p, dt, 1.35); else if ((q.att -= dt) < 0) { q.k = (q.k + 1) % q.pts.length; p.trajet = sol.aller([p.x, p.y], q.pts[q.k]); q.att = 1.5 + (q.k * 1.7) % 3; } } p.vit += ((m ? 1.35 : 0) - p.vit) * Math.min(1, dt * 8); if (m) p.cap0 = p.cap; }
-  for (const p of [moi, ...M.hab]) animer(p, dt);
+  /* quelqu'un que l'histoire fait partir en courant */
+  for (const p of M.hab) if (p.fuit) { const m = suivre(p, dt, 5); p.vit = m ? 4.1 : 0; if (!m) { p.fuit = 0; p.cache = true; } }
+  for (const p of [moi, ...M.hab]) if (!p.cache) animer(p, dt);
   cadrer(dt);
   vivre(t, dt); const debut = document.body.classList.contains('debut'), pres = !dlg && !debut && !CH.occupe() && !(moi.trajet && moi.trajet.length) && voisin(), c = !dlg && cible(), b = $('#repere'); IU.invite(pres && D.versEcran(pres.x, pres.y, pres.c.h + .3, W, H), pres && pres.c.nom, () => parler(pres)); if (c && c !== pres) { const [x, y] = D.versEcran(c.x, c.y, c.c.h + .35, W, H), m = 34, X = Math.max(m, Math.min(W - m, x)), Y = Math.max(m + 60, Math.min(H - m, y)); b.style.transform = `translate(${X}px,${Y}px)`; b.classList.toggle('loin', X !== x || Y !== y); b.classList.add('la'); } else b.classList.remove('la');
   D.rendre(scene, W, H, dpr);

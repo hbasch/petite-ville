@@ -67,3 +67,36 @@
 | Après la boutique | Je me débrouille | I heard you ran the bakery on your own. Not bad at all! | On m'a dit que tu avais tenu la boulangerie sans aide. Pas mal du tout ! | Me contaron que atendiste la panadería sin ayuda. ¡Nada mal! |
 | Le soir | Je débute | See you tomorrow! | À demain ! | ¡Hasta mañana! |
 | Le soir | Je me débrouille | Get some rest. Tomorrow's going to be a long day. | Repose-toi. Demain, la journée va être longue. | Descansa. Mañana va a ser un día largo. |
+
+## PC Jones, le policier
+
+| Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Good afternoon. All quiet today. | Bonjour. Tout est calme aujourd'hui. | Buenas tardes. Hoy todo está tranquilo. |
+| Au début | Je me débrouille | Good afternoon. All quiet today. | Bonjour. Tout est calme aujourd'hui. | Buenas tardes. Hoy todo está tranquilo. |
+| Après la déclaration | Je débute | Your number is two, four, seven. Good luck! | Ton numéro est le 247. Bonne chance ! | Tu número es dos, cuatro, siete. ¡Buena suerte! |
+| Après la déclaration | Je me débrouille | Your number is two, four, seven. Good luck! | Ton numéro est le 247. Bonne chance ! | Tu número es dos, cuatro, siete. ¡Buena suerte! |
+| Le soir | Je débute | Good luck! | Bonne chance ! | ¡Buena suerte! |
+| Le soir | Je me débrouille | Good luck! | Bonne chance ! | ¡Buena suerte! |
+
+## Mr Pemberton, le notaire
+
+| Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, buenos días! |
+| Au début | Je me débrouille | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, buenos días! |
+| Après ses aveux | Je débute | I am so sorry about your suitcase. I talk too much… | Je suis vraiment désolé pour ta valise. Je parle trop… | Lamento mucho lo de tu maleta. Hablo demasiado… |
+| Après ses aveux | Je me débrouille | I am so sorry about your suitcase. I talk too much… | Je suis vraiment désolé pour ta valise. Je parle trop… | Lamento mucho lo de tu maleta. Hablo demasiado… |
+| Le soir | Je débute | Good day! | Bonne journée ! | ¡Buenos días! |
+| Le soir | Je me débrouille | Good day! | Bonne journée ! | ¡Buenos días! |
+
+## Mrs Brodie, la postière
+
+| Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Have a nice day! | Bonne journée ! | ¡Que tenga un buen día! |
+| Au début | Je me débrouille | Have a nice day! | Bonne journée ! | ¡Que tenga un buen día! |
+| Après la carte | Je débute | Bye! | Au revoir ! | ¡Adiós! |
+| Après la carte | Je me débrouille | Bye! | Au revoir ! | ¡Adiós! |
+| Le soir | Je débute | Bye! | Au revoir ! | ¡Adiós! |
+| Le soir | Je me débrouille | Bye! | Au revoir ! | ¡Adiós! |
