@@ -29,10 +29,12 @@ if len(g):
 J, S = adoucir(J), adoucir(S); lum = lambda x: x @ np.array([.2126, .7152, .0722]); kj, ks = float(np.percentile(J, 99.9)), float(min(np.percentile(S, 99.7), 9))
 E = 40.; v = np.zeros(len(V), np.dtype([('p', '<i2', 4), ('n', 'i1', 4), ('c', 'u1', 4), ('j', 'u1', 4), ('s', 'u1', 4)])); xyz = lambda q: np.stack([q[:, 0], q[:, 2], -q[:, 1]], 1)
 v['p'][:, :3] = np.clip(np.round(xyz(P) / E * 32767), -32767, 32767); v['n'][:, :3] = np.round(xyz(N) * 127); v['c'][:, :3] = np.round(srgb(A) * 255); v['c'][:, 3] = m; v['j'][:, :3] = np.round(np.clip(J / kj, 0, 1) ** .5 * 255); v['s'][:, :3] = np.round(np.clip(S / ks, 0, 1) ** (1 / 3) * 255)
-C = P[F].mean(1); X = np.clip(np.floor((C[:, 0] + 24) / 6).astype(int), 0, 7); H = (C[:, 2] > 4.2) | (C[:, 1] > 9); T = X + 8 * np.where(H, 2 + (C[:, 1] > 9), C[:, 1] > 1); T[np.ptp(P[F], axis=1).max(1) > 9] = 32; o = np.lexsort((m[F[:, 0]], T)); F, T = F[o], T[o]
+C = P[F].mean(1); X = np.clip(np.floor((C[:, 0] + 24) / 6).astype(int), 0, 7); H = (C[:, 2] > 4.2) | (C[:, 1] > 9); T = X + 8 * np.where(H, 2 + (C[:, 1] > 9), C[:, 1] > 1); T[np.ptp(P[F], axis=1).max(1) > 9] = 32
+if 'cases' in I: T = np.argmin([np.hypot(C[:, 0] - x, C[:, 1] - y) for _, x, y in I['cases']], 0)   # des objets : une tranche par objet, dans l'ordre des cases
+o = np.lexsort((m[F[:, 0]], T)); F, T = F[o], T[o]
 # les sommets suivent l'ordre des triangles (lecture plus rapide par la carte graphique)
 u, pr = np.unique(F.ravel(), return_index=True); r = np.argsort(pr); new = np.empty(len(V), np.int64); new[u[r]] = np.arange(len(u)); v = v[u[r]]; Q = xyz(P)[u[r]]; F = new[F]; tr = []
-for t in range(33):   # la dernière : les très grands triangles, toujours dessinés
+for t in range(max(33, T.max() + 1)):   # la dernière : les très grands triangles, toujours dessinés
     q = np.flatnonzero(T == t)
     if len(q): z = Q[np.unique(F[q])]; a, b = z.min(0), z.max(0); tr.append([int(q[0]) * 3, len(q) * 3, *[round(float(x), 2) for x in (*a, *b)]])
 # compression : composantes séparées, écarts d'un sommet au suivant, octets forts et faibles à part, puis gzip (deux à trois fois plus petit)

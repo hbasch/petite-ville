@@ -1,5 +1,6 @@
 """python cuire.py <ville> <dossier> [échantillons] : construit la ville et cuit sa lumière dans les sommets, pour un décor en vraie 3D.
 Le soleil direct du jour n'est pas cuit : le jeu le calcule avec une ombre dessinée une seule fois. Le soir est cuit en entier.
+Un module d'intérieur donne aussi VUES (places de la caméra) et FEUILLE (lumière reçue par ce qui bouge) ; un module d'objets donne OBJETS et CASES (voir grenier.py, meubles.py).
 Fichiers : <ville>.bin (sommets puis triangles) et <ville>-3d.json (tranches, échelles, matières)."""
 import sys, json, time, importlib
 from scipy.spatial import cKDTree
@@ -40,16 +41,29 @@ def cuire(filtre):
     for o in objs: a = o.data.color_attributes['gi'].data; x = np.empty(len(a) * 4, np.float32); a.foreach_get('color', x); r.append(np.maximum(np.nan_to_num(x.reshape(-1, 4)[:, :3]), 0))
     dit('cuisson', filtre); return r
 dit('construit', sum(len(o.data.polygons) for o in objs), 'faces', sum(len(o.data.loops) for o in objs), 'coins')
-eclairage('jour'); g1 = cuire({'INDIRECT'}); eclairage('jour', False); g2 = cuire({'DIRECT'}); eclairage('soir'); g3 = cuire({'DIRECT', 'INDIRECT'})
+eclairage('jour'); g1 = cuire({'INDIRECT'}); eclairage('jour', False); g2 = cuire({'DIRECT'}); TOUT = getattr(mod, 'OBJETS', False); TOUT or eclairage('soir'); g3 = [x.copy() for x in g2] if TOUT else cuire({'DIRECT', 'INDIRECT'})
+if hasattr(mod, 'FEUILLE'):   # une feuille à 0,7 m du sol : le jour sans et avec soleil, puis le soir
+    from scipy.ndimage import gaussian_filter; from PIL import Image
+    X0, X1, Y0, Y1 = mod.FEUILLE; n, m = round((X1 - X0) * 20), round((Y1 - Y0) * 20); me = bpy.data.meshes.new('f'); me.from_pydata([(X0, Y0, .7), (X1, Y0, .7), (X1, Y1, .7), (X0, Y1, .7)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new()
+    for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[i].uv = q
+    fe = bpy.data.objects.new('f', me); sc.collection.objects.link(fe); mf = bpy.data.materials.new('f'); mf.use_nodes = True; mf.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (1, 1, 1, 1); im = bpy.data.images.new('f', n, m, float_buffer=True); t = mf.node_tree.nodes.new('ShaderNodeTexImage'); t.image = im; mf.node_tree.nodes.active = t; me.materials.append(mf)
+    for o in objs: o.select_set(False)
+    fe.select_set(True); bpy.context.view_layer.objects.active = fe; c.samples = max(64, SPP); lum = {}
+    for nom, h, sol in (('jour', 'jour', True), ('ombre', 'jour', False), ('soir', 'soir', True)):
+        eclairage(h, sol); bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, target='IMAGE_TEXTURES', margin=0); l = np.array(im.pixels[:], np.float32).reshape(m, n, 4)[::-1, :, :3]; l = np.maximum(np.stack([gaussian_filter(l[..., i], 2.5) for i in range(3)], -1), 0); k = float(np.percentile(l, 99.5)); lum[nom] = round(k, 4)
+        Image.fromarray((np.clip(l / k, 0, 1) ** .5 * 255).astype(np.uint8)).save(f'{OUT}/{ville}-{nom}-lumiere.png')
+    json.dump(dict(feuille=mod.FEUILLE, obstacles=B.col, reperes=B.reperes, lampes=[[round(q, 2) for q in p] for p, e, *_ in B.lampes], fumees=B.fumees, marche=I['marche'], lumiere=lum), open(f'{OUT}/{ville}-decor.json', 'w')); bpy.data.objects.remove(fe); dit('feuille', lum)
 np.savez(f'{OUT}/{ville}-gi.npz', *g1, *g2, *g3)
 # ce que la caméra du jeu peut voir ne doit jamais être retiré : des rayons partent de toutes ses places, de près, de loin et au loin
 vus = {o.name: set() for o in objs}; dg = bpy.context.evaluated_depsgraph_get()
-for x in np.arange(-18, 19, 3.):
-    for y, z, pi_ in ((-36, 11, -.12), (-26, 11, -.2), (-12, 7, -.4), (-4, 6.5, -.45)):
-        for u in np.linspace(-.62, .62, 110):
-            for v in np.linspace(-.34, .34, 62):
-                dr = Vector((u, math.cos(pi_) - v * math.sin(pi_), math.sin(pi_) + v * math.cos(pi_))).normalized(); ok, _, _, i, ob, _ = sc.ray_cast(dg, Vector((x, y, z)), dr)
-                if ok and ob.name in vus: vus[ob.name].add(i)
+PLACES = [(x, y, z, pi_) for x in np.arange(-18, 19, 3.) for y, z, pi_ in ((-36, 11, -.12), (-26, 11, -.2), (-12, 7, -.4), (-4, 6.5, -.45))]
+FIN = 260 if hasattr(mod, 'VUES') else 110
+if hasattr(mod, 'VUES'): PLACES = [(x, y, z, math.atan2(cz - z, -y)) for x, y, z, _, cz in mod.VUES]
+for x, y, z, pi_ in () if TOUT else PLACES:
+    for u in np.linspace(-.62, .62, FIN):
+        for v in np.linspace(-.34, .34, FIN * 9 // 16):
+            dr = Vector((u, math.cos(pi_) - v * math.sin(pi_), math.sin(pi_) + v * math.cos(pi_))).normalized(); ok, _, _, i, ob, _ = sc.ray_cast(dg, Vector((x, y, z)), dr)
+            if ok and ob.name in vus: vus[ob.name].add(i)
 dit('faces vues', sum(map(len, vus.values())))
 V, T_, n0 = [], [], 0; S_ = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.clip(x, 1e-9, 1) ** (1 / 2.4) - .055)
 for o, a1, a2, a3 in zip(objs, g1, g2, g3):
@@ -82,6 +96,7 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     gi = a1 + a2; clair = np.zeros(nf); np.maximum.at(clair, fi, gi.max(1) + a3.max(1)); garde = (clair > .012) & ((fn[:, 2] > -.6) | (nom in ('tissu', 'feuille', 'objet'))) & ((fn[:, 1] < .72) | (nom in ('tissu', 'feuille', 'objet')))
     ctr = np.zeros((nf, 3)); np.add.at(ctr, fi, co[vi]); ctr /= lt[:, None]; garde &= ~((ctr[:, 1] > 12) & (fn[:, 1] > .25)) & (ctr[:, 2] > -.5) | (nom in ('terre',))
     if nom != 'pave': dit(nom, 'faces vues qui auraient manqué', int((vu & ~garde).sum()), 'coins sans lumière', secours); garde |= vu
+    if TOUT: garde[:] = nom != 'terre'
     if nom == 'pave': garde &= fn[:, 2] > .3   # entre deux pavés, on ne voit que le fond sombre
     me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = get(me.loop_triangles, 'loops', nt * 3, np.int32).reshape(-1, 3); tp = get(me.loop_triangles, 'polygon_index', nt, np.int32); tl = tl[garde[tp]]
     if not len(tl): continue
@@ -90,4 +105,4 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     P, N_, A, G1, G3 = moy(co[vi]), moy(cn), moy(ca), moy(gi), moy(a3); N_ /= np.maximum(np.linalg.norm(N_, axis=1), 1e-9)[:, None]
     V.append(np.concatenate([P, N_, A, G1, G3, np.full((m, 1), MATIERES.index(nom))], 1).astype(np.float32)); T_.append(mp[tl] + n0); n0 += m; print(nom, nf, '->', len(tl), 'triangles', m, 'sommets')
 V = np.concatenate(V); T_ = np.concatenate(T_); np.savez(f'{OUT}/{ville}-brut.npz', V=V, T=T_); dit('total', len(T_), 'triangles', len(V), 'sommets')
-json.dump(dict(soleil=dict(az=J['az'], el=J['el'], force=J['force'], couleur=[round(x, 4) for x in lin(J['sol'])]), ciel={h: [[round(x, 4) for x in lin(q)] for q in I[h]['ciel']] for h in ('jour', 'soir')}, brume={h: [round(x, 4) for x in lin(I[h]['brume'])] for h in ('jour', 'soir') if 'brume' in I[h]}, matieres=MATIERES, force=FORCE), open(f'{OUT}/{ville}-infos.json', 'w'))
+json.dump(dict(soleil=dict(az=J['az'], el=J['el'], force=J['force'], couleur=[round(x, 4) for x in lin(J['sol'])]), ciel={h: [[round(x, 4) for x in lin(q)] for q in I[h]['ciel']] for h in ('jour', 'soir')}, brume={h: [round(x, 4) for x in lin(I[h]['brume'])] for h in ('jour', 'soir') if 'brume' in I[h]}, matieres=MATIERES, force=FORCE, **(dict(cases=mod.CASES) if TOUT else {})), open(f'{OUT}/{ville}-infos.json', 'w'))

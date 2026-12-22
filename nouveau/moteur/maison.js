@@ -1,0 +1,180 @@
+/* La maison du joueur : on y entre depuis la ville, on la meuble et on y cultive.
+   Décor : maisons/<ville>/ (atelier/grenier.py). Meubles et plantes : maisons/meubles/ (atelier/meubles.py). Textes : langues/maison/<ville>.json et interface.json.
+   Un objet gagné pendant l'histoire (pas {maison} d'un chapitre) est lu dans « chatter_maison » ; on le retrouve ici, à placer.
+   Arroser, c'est réviser : chaque plante porte quelques mots, à redire le jour même puis 1, 3, 7 et 14 jours après. Rien ne meurt jamais. */
+import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { commun, lireLumiere, lumiere, COURBE } from './habitants.js'; import * as IU from './interface.js';
+const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
+const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
+const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+/* les villes qui ont une maison, et l'endroit de la place d'où l'on y entre */
+export const MAISONS = { edimbourg: { porte: ["Tom's Bakery", 1.25, -1] } };
+
+/* ---------- les meubles : largeur, profondeur, hauteur ; « pose » : sol, tapis, dessus (se met sur un meuble) ou mur ; « plateau » : hauteur où poser ; « teint » : on choisit la couleur ---------- */
+const F = {
+  lit: { l: 1.15, p: 2, h: 1.1, teint: 1 }, table: { l: 1.5, p: .95, h: .75, plateau: .722 }, chaise: { l: .5, p: .5, h: 1, teint: 1 }, fauteuil: { l: .95, p: .85, h: 1, teint: 1 }, tabouret: { l: .45, p: .45, h: .48, plateau: .474, teint: 1 },
+  lampe: { dos: 1, l: .5, p: .5, h: 1.55, teint: 1, eclaire: 1.2 }, tapis: { l: 2.1, p: 1.42, h: .03, pose: 'tapis', teint: 1 }, bibliotheque: { dos: 1, l: 1.5, p: .44, h: 1.7, plateau: 1.692 }, coffre: { l: .98, p: .5, h: .6, teint: 1 }, armoire: { dos: 1, l: 1.42, p: .54, h: 1.87, teint: 1 },
+  plante: { dos: 1, l: .5, p: .5, h: 1.1, teint: 1 }, sac: { l: .48, p: .48, h: .62 }, brosse: { l: .18, p: .18, h: .25, pose: 'dessus', teint: 1 }, theiere: { l: .46, p: .36, h: .28, pose: 'dessus', teint: 1 }, radio: { l: .44, p: .24, h: .3, pose: 'dessus', teint: 1 },
+  horloge: { l: .46, p: .1, h: .46, pose: 'mur', teint: 1 }, tableau: { l: .86, p: .1, h: .62, pose: 'mur' }, miroir: { l: .52, p: .1, h: .74, pose: 'mur', teint: 1 }, marmite: { l: .44, p: .38, h: .3, pose: 'dessus', teint: 1 }, panier: { l: .4, p: .4, h: .4, pose: 'dessus' }, vase: { l: .24, p: .24, h: .5, pose: 'dessus', teint: 1 }
+};
+/* ce que Tom a dans sa réserve ; le reste se gagne dans l'histoire, au potager ou avec Maya */
+const RESERVE_DE_TOM = ['table', 'chaise', 'tapis', 'fauteuil', 'bibliotheque', 'plante', 'horloge', 'theiere', 'armoire', 'tableau', 'radio', 'tabouret'];
+const DEBUT = [{ o: 'lit', x: -4, y: 3.9, r: 0, c: 'blue' }, { o: 'coffre', x: -4, y: 2.45, r: 0, c: 'green' }];
+/* la pièce, vue de l'atelier : zones où poser, endroits à laisser libres [x0, x1, y0, y1] */
+const PIECE = [-5.95, 1.55, .02, 4.97], TERRASSE = [1.98, 7.75, .02, 4.97], MUR = 4.97, BACS = [[3.35, 3.75], [5.75, 3.75], [3.35, 1.75], [5.75, 1.75]], TOM = [-.05, 4.2], MAYA = [7.2, 2.75], FENETRES = [[-5.2, -3.6], [-1.15, .45]];
+const PRIS = [[-5.95, -4.75, 3.7, 4.97], [.4, 1.55, 2.95, 4.97], [.95, 2.5, 1.45, 2.75], [6.45, 7.75, .02, .95], [1.8, 2.95, 4.45, 5], [TOM[0] - .33, TOM[0] + .33, TOM[1] - .33, TOM[1] + .33], [MAYA[0] - .3, MAYA[0] + .3, MAYA[1] - .3, MAYA[1] + .3], ...BACS.map(([x, y]) => [x - .92, x + .92, y - .5, y + .5])];
+const plafond = x => x < -2.6 ? 1.35 + 3 * (x + 6) / 3.4 : 4.35 - 1.75 * (x + 2.6) / 4.2, PAS = .125;
+
+let J = null, V = null, X = null, U = null, S = null, OBJ = null, Lj = null, Ls = null, G = null, M3 = [], P3 = [], choisi = null, prise = null, rompre = null, gouttes = [], cherche = null, mots = null; const ARRET = Symbol('fermé'), images = {};
+export const actif = () => !!V, occupe = () => !!$('#recit') || !!prise;
+const u = () => U[J.E.aide], niveau = () => lire('chatter_niveau', 0) ? 1 : 0, aide = t => J.E.aide === X.langue ? '' : t[1 + X.aides.indexOf(J.E.aide)] ?? t[1], ligne = t => [t[0], aide(t)];
+const sauver = () => garder('chatter_chezmoi_' + V, { poses: S.poses, couleurs: S.couleurs, jardin: S.jardin, recolte: S.recolte, decal: S.decal, phrase: S.phrase });
+const possede = () => (lire('chatter_maison', {})[V] || []).filter(o => F[o]), aPlacer = () => possede().filter(o => !S.poses.some(p => p.o === o)), ajouter = o => { const m = lire('chatter_maison', {}); m[V] = [...new Set([...(m[V] || []), o])]; garder('chatter_maison', m); };
+const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) + S.decal;
+
+/* ---------- entrer, sortir ---------- */
+export async function charger(v, D) { const [dec, t, ui, lieu, meubles, h, lo, ls] = await Promise.all([json(`maisons/${v}/decor.json`), json(`langues/maison/${v}.json`), U || json('langues/maison/interface.json'), D.charger(`maisons/${v}/`), OBJ ? null : D.charger('maisons/meubles/'), json(`histoires/${v}-1.json`), lireImage(`maisons/${v}/ombre-lumiere.png`), lireImage(`maisons/${v}/soir-lumiere.png`)]); U = ui; return { v, dec, t, lieu, meubles, mots: h.mots, lo, ls }; }
+/* les gens et les endroits à qui parler ; un « lieu » n'a pas de corps (voir jeu.js) */
+export const gens = (persos, c) => { const lieu = nom => ({ ...persos.fiona, modele: 'fiona', nom, lieu: 1, h: .8 }); return { tom: [persos.tom, ...TOM, .1], maya: [persos.maya, ...MAYA, -.2], sortie: [lieu(''), c.dec.reperes.sortie[0], c.dec.reperes.sortie[1] + .5, 0], ...Object.fromEntries(BACS.map(([x, y], i) => ['bac' + i, [lieu(''), x, y, 0]])) }; };
+export const depart = c => [c.dec.reperes.sortie[0] - 2, c.dec.reperes.sortie[1] - 1.2];
+export function installer(c, jeu) {
+  J = jeu; V = c.v; X = c.t; mots = c.mots; if (c.meubles) OBJ = J.D.objets(c.meubles); const d = c.dec; Lj = lireLumiere(c.lo, d.feuille, d.lumiere.ombre); Ls = lireLumiere(c.ls, d.feuille, d.lumiere.soir); cherche = null; choisi = null;
+  const s = lire('chatter_chezmoi_' + V, null); S = { poses: [], couleurs: {}, jardin: [null, null, null, null], recolte: [], decal: 0, phrase: {}, ...(s || {}) }; if (!s) { S.poses = DEBUT.map(p => ({ z: 0, ...p })); for (const p of DEBUT) ajouter(p.o); } S.poses = S.poses.filter(p => F[p.o]);
+  G = new T.Group(); J.scene.add(G); document.body.classList.add('maison'); document.body.append(el('div', { id: 'reserve' }), el('section', { id: 'objet' }), el('p', { id: 'mot' })); $('#mot').setAttribute('role', 'status'); refaire(); planter(); nommer(); jeu.M.hab.find(p => p.id === 'maya').cache = S.poses.length < 5; J.refaireSol();
+}
+export function quitter() { if (!V) return; arreter(); vider(M3); vider(P3); J.scene.remove(G); G = null; V = null; choisi = prise = null; commun.posees = []; for (const v of J.D.u.lam.value) v.w = 0; document.body.classList.remove('maison'); for (const q of ['#reserve', '#objet', '#mot', '#recit']) $(q)?.remove(); }
+function vider(l) { for (const m of l.splice(0)) { G.remove(m); m.material.dispose(); if (m.rond) { G.remove(m.rond); } } }
+
+/* ---------- dessiner les meubles posés ---------- */
+const GEO = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), matRond = new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 q; ' + COURBE + ' void main(){ q = uv*2. - 1.; vec4 w = modelMatrix*vec4(position, 1.); w.y -= courber(w.z); gl_Position = projectionMatrix*viewMatrix*w; }', uniforms: { courbe: commun.courbe }, fragmentShader: 'varying vec2 q; void main(){ vec2 a = smoothstep(vec2(1.), vec2(.55), abs(q)); gl_FragColor = vec4(.10, .06, .07, a.x*a.y*.5); }' });
+const matPlace = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { c: { value: new T.Color() } }, vertexShader: 'varying vec2 q; void main(){ q = uv*2. - 1.; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 q; uniform vec3 c; void main(){ float b = max(abs(q.x), abs(q.y)); gl_FragColor = vec4(c, b > .93 ? .95 : .28); }' }), place = new T.Mesh(GEO, matPlace); place.renderOrder = 30; place.frustumCulled = false;
+const teinte = (o, c) => new T.Color(X.couleurs[c || S.couleurs[o]]?.teinte || '#ece3d0');
+function refaire() { vider(M3); for (const p of S.poses) { const m = J.D.meuble(OBJ[p.o]); m.pose = p; m.u.teinte.value.copy(teinte(p.o, p.c)); if ((F[p.o].pose || 'sol') === 'sol') { m.rond = new T.Mesh(GEO, matRond); m.rond.renderOrder = -3; m.rond.frustumCulled = false; G.add(m.rond); } G.add(m); M3.push(m); situer(m); } eclairer(); plateau(); }
+function situer(m) { const p = m.pose, f = F[p.o]; m.position.set(p.x, p.z || 0, -p.y); m.rotation.y = p.r * Math.PI / 2; m.updateMatrixWorld(); const y = f.pose === 'mur' ? p.y - .6 : p.y; m.u.ambJ.value.fromArray(lumiere(p.x, y, Lj)); m.u.ambS.value.fromArray(lumiere(p.x, y, Ls)); if (m.rond) { const [a, b] = taille(p); m.rond.position.set(p.x, .028, -p.y); m.rond.scale.set(a + .34, 1, b + .34); } }
+/* les lampes posées éclairent le soir ; l'ombre du soleil est redessinée quand quelque chose bouge */
+function eclairer() { const l = S.poses.filter(p => F[p.o].eclaire).slice(0, 4); J.D.u.lam.value.forEach((v, i) => l[i] ? v.set(l[i].x, F[l[i].o].eclaire + (l[i].z || 0), -l[i].y, .55) : v.set(0, 0, 0, 0)); commun.posees = l.map(p => [p.x, p.y, 1.2, .55]); J.D.ombrer([...M3, ...P3].map(m => { m.updateMatrixWorld(); return { geo: m.geometry, matrice: m.matrixWorld, centre: m.u.centre.value }; })); }
+/* les petites images de la réserve et du catalogue sont prises sur les vrais modèles */
+function vignette(o, c) {
+  const cle = o + (c || ''); if (images[cle]) return images[cle]; const f = OBJ[o], n = 176, R = J.D.R, rt = new T.WebGLRenderTarget(n, n, { samples: 4 }), sc = new T.Scene(), m = J.D.meuble(f, { VIGNETTE: 1 }), b = f.boite, ce = b.getCenter(new T.Vector3()), r = b.getSize(new T.Vector3()).length() / 2, ca = new T.PerspectiveCamera(24, 1, .1, 60), g = commun, av = [g.soir.value, g.style.value, g.courbe.value.y], fond = new T.Color(); m.position.set(100, 0, 0); m.rotation.y = F[o]?.pose === 'mur' ? 0 : -.5; m.u.teinte.value.copy(teinte(o, c)); m.u.ambJ.value.set(.85, .85, .88); sc.add(m);
+  const d = r / Math.sin(12 * Math.PI / 180) * .98; ca.position.set(100, ce.y + d * (o === 'tapis' ? .72 : .34), d * (o === 'tapis' ? .69 : .94)); ca.lookAt(100, ce.y, 0); g.soir.value = 0; g.style.value = 0; g.courbe.value.y = 0; const co = J.D.u.coupe.value.y; J.D.u.coupe.value.y = 900; R.getClearColor(fond); const al = R.getClearAlpha(); R.setClearColor(0, 0); R.setRenderTarget(rt); R.clear(); R.render(sc, ca); const px = new Uint8Array(n * n * 4); R.readRenderTargetPixels(rt, 0, 0, n, n, px); R.setRenderTarget(null); R.setClearColor(fond, al); [g.soir.value, g.style.value, g.courbe.value.y] = av; J.D.u.coupe.value.y = co; rt.dispose(); m.material.dispose();
+  const cv = el('canvas', { width: n, height: n }), q = cv.getContext('2d'), im = q.createImageData(n, n); for (let y = 0; y < n; y++) im.data.set(px.subarray((n - 1 - y) * n * 4, (n - y) * n * 4), y * n * 4); q.putImageData(im, 0, 0); return images[cle] = cv.toDataURL();
+}
+const image = (o, c) => el('img', { src: vignette(o, c), alt: '', draggable: false });
+
+/* ---------- où un meuble peut aller ---------- */
+const taille = p => { const f = F[p.o]; return p.r % 2 ? [f.p, f.l] : [f.l, f.p]; }, rect = p => { const [a, b] = taille(p); return [p.x - a / 2, p.x + a / 2, p.y - b / 2, p.y + b / 2]; }, touche = (a, b, e = .01) => a[0] < b[1] - e && a[1] > b[0] + e && a[2] < b[3] - e && a[3] > b[2] + e, dans = (a, z) => a[0] >= z[0] - .01 && a[1] <= z[1] + .01 && a[2] >= z[2] - .01 && a[3] <= z[3] + .01, genre = p => F[p.o].pose || 'sol';
+const dessus = p => F[p.o].plateau ? S.poses.filter(q => genre(q) === 'dessus' && Math.abs((q.z || 0) - F[p.o].plateau) < .02 && dans([q.x, q.x, q.y, q.y], rect(p))) : [], appui = (x, y) => S.poses.filter(q => F[q.o].plateau && dans([x, x, y, y], rect(q))).sort((a, b) => F[b.o].plateau - F[a.o].plateau)[0];
+function tient(p) {
+  const g = genre(p), a = rect(p), autres = S.poses.filter(q => q !== p && q.o !== p.o);
+  if (g === 'mur') { const f = F[p.o], z = p.z, m = [p.x - f.l / 2, p.x + f.l / 2, z, z + f.h]; return m[0] > -5 && m[1] < 1.5 && z > .9 && m[3] < Math.min(plafond(m[0]), plafond(m[1])) - .12 && !FENETRES.some(([c, d]) => touche(m, [c, d, .8, 2.36])) && !autres.some(q => genre(q) === 'mur' && touche(m, [q.x - F[q.o].l / 2, q.x + F[q.o].l / 2, q.z, q.z + F[q.o].h])); }
+  const dedans = dans(a, PIECE); if (!dedans && !dans(a, TERRASSE)) return false; if (dedans && Math.min(plafond(a[0]), plafond(a[1])) < F[p.o].h + (p.z || 0) + .05) return false;
+  if (g === 'dessus' && p.z > .1) { const s = appui(p.x, p.y); return !!s && dans(a, rect(s).map((v, i) => v + (i % 2 ? .06 : -.06))) && !autres.some(q => genre(q) === 'dessus' && Math.abs(q.z - p.z) < .1 && touche(a, rect(q), .04)); }
+  return !PRIS.some(b => touche(a, b)) && !autres.some(q => (g === 'tapis' ? genre(q) === 'tapis' : ['sol', 'dessus'].includes(genre(q)) && (q.z || 0) < .1) && touche(a, rect(q)));
+}
+function placeLibre(o) {
+  const g = F[o].pose || 'sol', l = []; if (g === 'mur') { for (let z = 1.3; z < 3; z += .15) for (let x = -4.6; x < 1.3; x += .125) l.push([x, MUR, z, Math.hypot(x + 2.4, z - 1.45)]); } else { if (g === 'dessus') for (const s of S.poses.filter(q => F[q.o].plateau)) { const b = rect(s); for (let x = b[0]; x <= b[1]; x += PAS) for (let y = b[2]; y <= b[3]; y += PAS) l.push([x, y, F[s.o].plateau, Math.hypot(x - s.x, y - s.y) * .1 + F[s.o].plateau]); } for (let x = -5.75; x < 7.6; x += .25) for (let y = .25; y < 4.9; y += .25) l.push([x, F[o].dos && y > 4.6 ? MUR - F[o].p / 2 : y, 0, 5 + (F[o].dos ? (MUR - F[o].p / 2 - y) * 4 + Math.abs(x + 2) : Math.hypot(x + 2.2, y - 2.1)) + (x > 1.6 ? 9 : 0)]); }
+  l.sort((a, b) => a[3] - b[3]); for (const [x, y, z] of l) { const p = { o, x, y, z, r: 0 }; if (tient(p)) return p; } return null;
+}
+/* les obstacles pour marcher */
+export const obstacles = () => S.poses.filter(p => genre(p) === 'sol').flatMap(p => { const [a, b, c, d] = rect(p), n = Math.max(1, Math.round((b - a) / .35)), m = Math.max(1, Math.round((d - c) / .35)), o = []; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) o.push([a + (b - a) * (i + .5) / n, c + (d - c) * (j + .5) / m, .15]); return o; });
+function bouge() { sauver(); eclairer(); J.refaireSol(); const m = J.moi; if (!J.sol.libre(m.x, m.y)) { const q = J.sol.proche(m.x, m.y); if (q) { m.x = q[0]; m.y = q[1]; m.trajet = null; } } const y = J.M.hab.find(p => p.id === 'maya'); if (y && S.poses.length >= 5) y.cache = false; J.objectif(); }
+
+/* ---------- toucher un meuble, le faire glisser ---------- */
+const rayon = e => { const c = J.D.R.domElement, d = new T.Vector3(e.clientX / c.clientWidth * 2 - 1, 1 - e.clientY / c.clientHeight * 2, .5).unproject(J.D.cam), o = J.D.oeil.clone(); return new T.Ray(o, d.sub(o).normalize()); };
+function vise(ray) { let m = null, d = 1e9; const q = new T.Vector3(); for (const k of M3) { const b = OBJ[k.pose.o].boite.clone().expandByScalar(genre(k.pose) === 'sol' ? 0 : .06).applyMatrix4(k.matrixWorld); if (ray.intersectBox(b, q)) { const e = q.distanceTo(ray.origin) + (genre(k.pose) === 'tapis' ? .6 : 0) - (k.pose === choisi ? .4 : 0); if (e < d) { d = e; m = k; } } } return m; }
+const auSol = (ray, h = 0) => { const t = (h - ray.origin.y) / ray.direction.y; return t > 0 ? [ray.origin.x + ray.direction.x * t, -(ray.origin.z + ray.direction.z * t)] : null; }, auMur = ray => { const t = (-MUR - ray.origin.z) / ray.direction.z; return t > 0 ? [ray.origin.x + ray.direction.x * t, ray.origin.y + ray.direction.y * t] : null; };
+const cran = v => Math.round(v / PAS) * PAS;
+/* renvoie vrai quand la maison s'occupe du geste ; sinon le jeu marche ou parle comme d'habitude */
+export function geste(type, e, pince) {
+  if (!V || J.dlg || $('#recit')) return false; if (pince > 1) { if (prise) lacher(false); return true; }
+  if (type === 'down') { if (cherche || J.sous(e.clientX, e.clientY)) return false; const ray = rayon(e), m = vise(ray); if (!m) return false; const p = m.pose, a = genre(p) === 'mur' ? auMur(ray) : auSol(ray, p.z || 0); prise = { m, p, x0: e.clientX, y0: e.clientY, dec: a ? [p.x - a[0], (genre(p) === 'mur' ? p.z : p.y) - a[1]] : [0, 0], avant: S.poses.map(q => ({ ...q })), suit: dessus(p).map(q => [q, q.x - p.x, q.y - p.y]), va: false }; return true; }
+  if (type === 'move') { if (!prise) { if (e.pointerType === 'mouse') { const m = !cherche && !J.sous(e.clientX, e.clientY) && vise(rayon(e)); survol(m || null); if (m) { J.D.R.domElement.style.cursor = 'grab'; return true; } } return false; } if (!prise.va && Math.hypot(e.clientX - prise.x0, e.clientY - prise.y0) < 7) return true; if (!prise.va) { prise.va = true; choisir(prise.p); } glisser(rayon(e)); return true; }
+  if (type === 'up') { if (cherche) { const m = vise(rayon(e)); if (m && !J.sous(e.clientX, e.clientY)) { montrer(m); return true; } return false; } if (prise) { const va = prise.va, p = prise.p; if (va) lacher(true); else { prise = null; choisir(p); } return true; } if (choisi) { choisir(null); return true; } }
+  return false;
+}
+function survol(m) { for (const k of M3) k.vise = k === m; }
+function glisser(ray) {
+  const { m, p, dec, suit } = prise, g = genre(p); let q = null, z = 0; if (g === 'mur') { const a = auMur(ray); if (!a) return; p.x = cran(a[0] + dec[0]); p.z = cran(Math.max(.9, a[1] + dec[1])); situer(m); return marquer(p); }
+  if (g === 'dessus') for (const s of S.poses.filter(k => F[k.o].plateau).sort((a, b) => F[b.o].plateau - F[a.o].plateau)) { const a = auSol(ray, F[s.o].plateau); if (a && dans([a[0], a[0], a[1], a[1]], rect(s))) { q = a; z = F[s.o].plateau; break; } } q = q || auSol(ray); if (!q) return; const k = z ? [0, 0] : dec; p.x = cran(q[0] + k[0]); p.y = cran(q[1] + k[1]); p.z = z; coller(p); for (const [r, dx, dy] of suit) { r.x = p.x + dx; r.y = p.y + dy; situer(M3.find(k => k.pose === r)); } situer(m); marquer(p);
+}
+/* tout près d'un mur, le meuble s'y colle */
+function coller(p) { const [a, b] = taille(p); if (p.z) return; for (const z of [PIECE, TERRASSE]) if (p.x > z[0] - .3 && p.x < z[1] + .3) { if (p.y + b / 2 > z[3] - .14) p.y = z[3] - b / 2; if (p.y - b / 2 < z[2] + .1) p.y = z[2] + b / 2; if (p.x - a / 2 < z[0] + .14 && z === PIECE) p.x = z[0] + a / 2; if (p.x + a / 2 > z[1] - .1 && z === TERRASSE) p.x = z[1] - a / 2; break; } }
+function marquer(p) { const ok = tient(p); matPlace.uniforms.c.value.set(ok ? '#9be08a' : '#ff5a43'); const f = F[p.o]; if (genre(p) === 'mur') { place.rotation.x = Math.PI / 2; place.position.set(p.x, p.z + f.h / 2, -p.y + .075); place.scale.set(f.l + .06, 1, f.h + .06); } else { const [a, b] = taille(p); place.rotation.x = 0; place.position.set(p.x, (p.z || 0) + .035, -p.y); place.scale.set(a, 1, b); } if (!place.parent) G.add(place); return ok; }
+function lacher(garde) { const { p, avant } = prise, ok = garde && tient(p); if (!ok) { S.poses.forEach((q, i) => Object.assign(q, avant[i])); if (garde) dire(u().interdit); M3.forEach(situer); } prise = null; bouge(); if (choisi) marquer(choisi); }
+function tourner() { const p = choisi; if (!p || genre(p) === 'mur') return; const suit = dessus(p), av = { ...p }; for (let k = 0; k < 4; k++) { p.r = (p.r + 1) % 4; if (tient(p)) { const n = (p.r - av.r + 4) % 4; for (const q of suit) { let dx = q.x - p.x, dy = q.y - p.y; for (let i = 0; i < n; i++) [dx, dy] = [-dy, dx]; q.x = p.x + dx; q.y = p.y + dy; q.r = (q.r + n) % 4; } break; } } if (p.r === av.r) dire(u().interdit); M3.forEach(situer); marquer(p); bouge(); }
+function ranger() { const p = choisi; if (!p) return; const suit = dessus(p); S.poses = S.poses.filter(q => q !== p && !suit.includes(q)); choisir(null); refaire(); bouge(); }
+function poser(o) { const p = placeLibre(o); if (!p) return dire(u().non_place); p.c = S.couleurs[o]; S.poses.push(p); refaire(); bouge(); choisir(p); }
+function choisir(p) { choisi = p; if (!p) { G.remove(place); $('#objet').classList.remove('la'); plateau(); return; } marquer(p); fiche(p); plateau(); }
+addEventListener('keydown', e => {
+  if (!V || !choisi || J.dlg || $('#recit')) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (e.key === 'Escape') { choisir(null); return e.stopPropagation(); } if (e.key === 'Delete' || e.key === 'Backspace') { ranger(); return e.preventDefault(); } if (e.key.toLowerCase() === 'r') return tourner(); if (!d) return;
+  e.preventDefault(); e.stopPropagation(); const p = choisi, av = { ...p }, suit = dessus(p), mur = genre(p) === 'mur'; p.x = cran(p.x) + d[0] * PAS; if (mur) p.z += d[1] * PAS; else p.y = cran(p.y) + d[1] * PAS; if (!tient(p)) Object.assign(p, av); else for (const q of suit) { q.x += p.x - av.x; q.y += p.y - av.y; } M3.forEach(situer); marquer(p); bouge();
+}, true);
+
+/* ---------- ce qui s'affiche ---------- */
+let effacer = 0; function dire(t, bon) { const m = $('#mot'); if (!m) return; m.textContent = t; m.classList.toggle('bon', !!bon); m.classList.remove('la'); void m.offsetWidth; m.classList.add('la'); clearTimeout(effacer); effacer = setTimeout(() => m.classList.remove('la'), 2600); }
+function bouton(t, f, classe = '') { return el('button', { type: 'button', textContent: t, className: classe, onclick: f }); }
+/* chaque objet parle : son nom, et la phrase qui l'a fait gagner */
+function fiche(p) {
+  const f = F[p.o], t = X.objets[p.o], ph = ligne(t.phrases[S.phrase[p.o] ?? niveau()]), b = $('#objet'), n = ligne(t.mot); b.lang = J.E.aide; const teintes = el('div', { className: 'teintes' }, ...(f.teint ? Object.entries(X.couleurs).map(([k, c]) => { const q = el('button', { type: 'button', title: c.mot[0], onclick: () => { p.c = S.couleurs[p.o] = k; M3.find(m => m.pose === p).u.teinte.value.copy(teinte(p.o, k)); sauver(); fiche(p); dire(c.mot[0], true); } }); q.style.setProperty('--c', c.teinte); q.setAttribute('aria-label', c.mot[0]); q.setAttribute('aria-pressed', (p.c || 'white') === k); return q; }) : []));
+  b.replaceChildren(el('div', { className: 'nom' }, el('b', { textContent: n[0], lang: X.langue }), el('span', { textContent: n[1] })), el('p', {}, el('small', { textContent: u().gagne }), el('q', { textContent: ph[0], lang: X.langue }), el('span', { textContent: ph[1] })), teintes, el('div', { className: 'gestes' }, ...(genre(p) === 'mur' ? [] : [bouton(u().tourner, tourner)]), bouton(u().ranger, ranger), bouton(u().ok, () => choisir(null), 'oui'))); b.classList.add('la');
+}
+function plateau() { const r = $('#reserve'); if (!r) return; const l = aPlacer(); r.lang = J.E.aide; r.classList.toggle('la', l.length > 0 && !choisi); r.replaceChildren(el('small', { textContent: u().reserve }), el('div', {}, ...l.map(o => { const b = el('button', { type: 'button', onclick: () => poser(o) }, image(o), el('span', { textContent: X.objets[o].mot[0], lang: X.langue })); return b; }))); }
+export function traduire() { nommer(); plateau(); if (choisi) fiche(choisi); }
+const plante = g => X.plantes[g];
+function nommer() { for (const p of J.M.hab) { const i = p.id.startsWith('bac') ? +p.id[3] : -1; if (p.id === 'sortie') p.c.invite = u().dehors; if (i < 0) continue; const b = S.jardin[i]; p.c.nom = b ? plante(b.g).mot[0] : u().jardin; p.c.invite = !b ? u().seme : b.eau >= 5 ? u().recolte : plante(b.g).mot[0]; } }
+
+/* ---------- la conversation ---------- */
+const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rompre === non) rompre = null; oui(v); }); });
+export function arreter() { if (rompre) { const r = rompre; rompre = null; r(ARRET); } }
+const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 400 : 0); }]), parlee)), parle = t => { J.dlg.libre = 0; J.dlg.p.parle = .6 + t[0].length * .05; J.bulle(ligne(t)); }, narre = t => { J.dlg.libre = 1; J.bulle([t, '']); };
+const secoue = () => { const e = $('#bulle'); e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
+function carte(o, c) { const t = X.objets[o], b = el('button', { type: 'button', textContent: u().ok }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('div', { className: 'gain' }, image(o, c)), el('small', { textContent: u().reserve }), el('p', { textContent: t.mot[0], lang: X.langue }), b)); d.setAttribute('role', 'dialog'); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true }); IU.sons.bravo(); return attendre(ok => { b.onclick = () => ok(); }).finally(() => d.remove()); }
+async function gagner(o, c) { ajouter(o); if (c) S.couleurs[o] = c; S.phrase[o] = niveau(); sauver(); await carte(o, c); J.fermer(); poser(o); }
+export async function parler(p) {
+  choisir(null); try { if (p.id === 'tom') await tom(); else if (p.id === 'maya') await maya(); else await bac(p, +p.id[3]); } catch (e) { if (e !== ARRET) throw e; return; } if (J.dlg) J.fermer(); J.objectif();
+}
+async function tom() {
+  const L = X.tom, n = niveau(); if (S.recolte.length) { const g = S.recolte[0], o = plante(g).prix; parle(L.bonjour[n]); await proposer([ligne(X.objets[o].phrases[n])]); parle(L.recolte[g][n]); await proposer([ligne(L.merci)]); S.recolte.shift(); sauver(); if (!possede().includes(o)) return gagner(o, 'white'); return; }
+  const l = RESERVE_DE_TOM.filter(o => !possede().includes(o)).slice(0, 6); if (!l.length) { parle(L.rien[n]); await proposer([ligne(L.merci)]); return; }
+  /* 1. on montre du doigt ; 2. on le demande avec la bonne phrase, sans traduction ; 3. on choisit la couleur */
+  parle(L.bonjour[n]); const o = await attendre(ok => { const d = el('div', { className: 'plateau catalogue', lang: J.E.aide }, el('small', { textContent: u().catalogue }), el('div', { className: 'objets' }, ...l.map(o => { const b = el('button', { type: 'button', className: 'objet', onclick: () => { $('#reponses').replaceChildren(); ok(o); } }, image(o)); b.setAttribute('aria-label', aide(X.objets[o].mot) || X.objets[o].mot[0]); return b; }))); $('#reponses').replaceChildren(d); IU.attendre(); });
+  parle(L.demande[n]); let r = melange([o, ...melange(RESERVE_DE_TOM.filter(q => q !== o)).slice(0, 2)]); for (;;) { const c = proposer(r.map(q => [X.objets[q].phrases[n][0], ''])); $('#reponses').prepend(el('div', { className: 'montre' }, image(o))); const k = await c; if (r[k] === o) break; r = r.filter((_, i) => i !== k); parle(L.faux[n]); secoue(); }
+  let c = null; if (F[o].teint) { parle(L.couleur[n]); const l = melange(Object.keys(X.couleurs)).slice(0, 3); c = l[await proposer(l.map(k => ligne(X.couleurs[k].phrase)))]; } parle(L.donne[n]); await proposer([ligne(L.merci)]); await gagner(o, c);
+}
+/* Maya visite : elle nomme un objet, on le lui montre dans la pièce */
+async function maya() {
+  const L = X.maya, n = niveau(); if (cherche?.fini) { cherche = null; const neuf = !possede().includes('miroir'); parle((neuf ? L.fin : L.fin2)[n]); await proposer([ligne(L.merci)]); if (neuf) return gagner('miroir', 'yellow'); return; }
+  parle(L.bonjour[n]); if (await proposer([ligne(L.oui), ligne(L.plus_tard)])) return; cherche = { l: melange(S.poses.map(p => p.o)).slice(0, 4), i: 0 };
+}
+function montrer(m) { const o = m.pose.o, v = cherche.l[cherche.i]; m.eclat = 1; if (cherche.fini) return; if (o !== v) return dire(u().pas_ca.replace('{x}', X.objets[o].mot[0])); IU.sons.choix(); dire(u().bravo + ' ' + X.objets[o].mot[0], true); if (++cherche.i >= cherche.l.length) cherche.fini = true; J.objectif(); }
+export const cible = () => { const h = id => J.M.hab.find(p => p.id === id); return cherche ? cherche.fini ? h('maya') : null : S.recolte.length || possede().length < 4 ? h('tom') : null; };
+export const but = () => cherche && !cherche.fini ? u().montre + ' : ' + X.maya.montre[0].replace('{x}', X.objets[cherche.l[cherche.i]].mot[0]) : S.recolte.length ? u().a_tom : possede().length < 4 ? u().but : aSoif() ? u().soif + ' : ' + plante(aSoif().g).mot[0] : S.jardin.every(b => !b) ? u().plante : u().but;
+const aSoif = () => S.jardin.find(b => b && b.eau < 5 && jour() >= b.du);
+
+/* ---------- le potager ---------- */
+const DELAIS = [0, 1, 2, 4, 7], AGES = [['semis', .55], ['semis', 1.15], ['1', 1], ['2', .85], ['2', 1.05], ['3', 1]];
+function planter() { vider(P3); S.jardin.forEach((b, i) => { if (!b) return; const [a, k] = AGES[Math.min(5, b.eau)], m = J.D.meuble(OBJ[a === 'semis' ? a : b.g + a]), [x, y] = BACS[i]; m.pousse = m.pousse0 = k; m.bac = i; m.position.set(x, .375, -y); m.scale.setScalar(k); m.scale.x = m.scale.z = 1; m.u.ambJ.value.fromArray(lumiere(x, y - .75, Lj)); m.u.ambS.value.fromArray(lumiere(x, y - .75, Ls)); m.updateMatrixWorld(); G.add(m); P3.push(m); }); eclairer(); }
+/* les mots portés par une plante : ceux du chapitre, ou les objets de la maison */
+const motsDe = g => { const [d, a, b] = plante(g).mots; return d === 'objets' ? Object.values(X.objets).slice(a, b).map(o => o.mot) : mots.slice(a, b).map(m => [m.mot, m.fr, m.es]); };
+async function bac(p, i) {
+  if (p.id === 'sortie') return; let b = S.jardin[i]; if (!b) { narre(u().seme); const l = Object.keys(X.plantes), k = await proposer(l.map(g => ligne(plante(g).seme))); b = S.jardin[i] = { g: l[k], eau: 0, du: jour() }; sauver(); planter(); nommer(); }
+  if (b.eau >= 5) { narre(u().mure); await proposer([[u().recolte, '']], false); S.recolte.push(b.g); S.jardin[i] = null; sauver(); planter(); nommer(); IU.sons.bravo(); J.fermer(); dire(u().a_tom, true); return; }
+  const du = jour() >= b.du; if (!du) { const n = b.du - jour(); narre(n === 1 ? u().demain1 : u().demain.replace('{n}', n)); if (await proposer([[u().repete, ''], [u().plus_tard, '']], false)) return; } else { narre(u().croissance.replace('{n}', b.eau + 1)); await proposer([[u().soif, '']], false); }
+  const tous = motsDe(b.g), autres = [...mots.map(m => [m.mot, m.fr, m.es]), ...Object.values(X.objets).map(o => o.mot)], file = melange(tous).slice(0, 4), fr = X.aides.includes(J.E.aide) ? X.aides.indexOf(J.E.aide) + 1 : 1; let su = 0; const n = file.length;
+  while (file.length) { const m = file.shift(); let faute = false, l = melange([m, ...melange(autres.filter(q => q[0] !== m[0] && q[fr] !== m[fr])).slice(0, 2)]); narre(u().comment.replace('{x}', m[fr])); for (;;) { const k = await proposer(l.map(q => [q[0], ''])); if (l[k] === m) break; faute = true; l = l.filter((_, j) => j !== k); secoue(); } if (faute) { if (file.length < 6 && !m.revu) { const r = [...m]; r.revu = 1; file.push(r); } } else if (!m.revu) su++; arroser(i); }
+  if (du) { b.eau++; b.du = jour() + (DELAIS[b.eau] || 0); sauver(); planter(); nommer(); IU.sons.objectif(); } narre(u().appris.replace('{n}', su)); await proposer([[b.eau >= 5 ? u().mure : b.du - jour() === 1 ? u().demain1 : u().demain.replace('{n}', b.du - jour()), '']], false);
+}
+function arroser(i) { const [x, y] = BACS[i]; for (let k = 0; k < 22; k++) gouttes.push({ x: x + (Math.random() - .5) * 1.4, y: y + (Math.random() - .5) * .5, z: 1.5 + Math.random() * .5, t: Math.random() * .35 }); const m = P3.find(q => q.bac === i); if (m) m.saut = 1; }
+export const passerJour = () => { S.decal++; sauver(); nommer(); J.objectif(); const n = S.jardin.filter(b => b && b.eau < 5 && jour() >= b.du).length; dire(u().jour + ' ✓' + (n ? ' · ' + u().soif + ' : ' + n : '')); }, texte = k => u()[k], textes = async a => (U = U || await json('langues/maison/interface.json'))[a];
+
+/* ---------- à chaque image ---------- */
+export function pas(dt, met) {
+  for (const m of M3) { const c = m.vise || m.pose === choisi ? .5 : 0; m.eclat = Math.max(0, (m.eclat || 0) - dt); m.u.vif.value += (Math.max(c, m.eclat) - m.u.vif.value) * Math.min(1, dt * 10); }
+  for (const m of P3) if (m.saut) { m.saut = Math.max(0, m.saut - dt * 1.6); m.scale.y = m.pousse * (1 + Math.sin(m.saut * 9) * .22 * m.saut); }
+  gouttes = gouttes.filter(g => (g.t -= dt) > 0 || (g.z -= dt * 3.4) > .5); for (const g of gouttes) if (g.t <= 0) met(g.x, g.y, g.z, .11, .5, .75, .95, .6);
+}
+/* la caméra : de face, comme devant une maison de poupée ; elle suit le joueur quand tout ne tient pas à l'écran */
+export function cadrer(cw, cl, asp, moi, cam) {
+  const f = 26, t = 2 * Math.tan(f * Math.PI / 360), port = asp < 1; if (J.dlg?.p.id.startsWith('bac')) { const { x, y } = J.dlg.p, d = Math.max(3.1, 2.9 / asp) / t; cl.set(x + (port ? 0 : .5), port ? -.35 : .1, -y); cw.set(cl.x, cl.y + d * .5, -y + d * .86); return f; }
+  const l = cam.vue || (cherche && !cherche.fini && !port) ? 15.4 : Math.min(15.4, Math.max(port ? 5.6 : 7, asp * 6.5) * cam.zoom), h = l / asp, a = -6.75, b = 8.5, vx = choisi && !prise ? choisi.x : moi.x, x = l >= b - a ? (a + b) / 2 : Math.max(a + l / 2, Math.min(b - l / 2, prise ? cl.x : vx)), p = choisi ? .36 : .2, d = h / t, y = (port ? 1.9 : Math.min(1.75, Math.max(1.05, h * .285))) - (choisi ? h * .16 : 0); cl.set(x, y, -1.6); cw.set(x, y + d * Math.sin(p), -1.6 + d * Math.cos(p)); return f;
+}
