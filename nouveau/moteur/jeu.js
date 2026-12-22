@@ -1,5 +1,5 @@
 /* Le jeu : charge une ville + une langue + une histoire, et fait vivre la place. Aucun texte ni aucun lieu n'est écrit ici. */
-import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as MA from './maison.js';
+import './reseau.js'; import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as MA from './maison.js';
 /* ce qui mène la partie : le chapitre sur la place, ou la maison quand on y est */
 const H_ = () => MA.actif() ? MA : CH;
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });

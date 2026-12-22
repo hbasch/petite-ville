@@ -59,6 +59,8 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 
 ## Mettre en ligne
 
+- `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas : le site répond parfois 503.
+
 Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
 
 `sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
