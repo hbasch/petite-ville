@@ -45,9 +45,9 @@ $('#parole').addEventListener('pointerdown', () => passer());
 
 /* ---------- l'invitation à parler, au-dessus de l'habitant le plus proche ---------- */
 let agir = null; const inv = $('#invite');
-export function invite(pos, nom, action) {
+export function invite(pos, nom, action, texte) {
   agir = pos ? action : null; inv.classList.toggle('la', !!pos); if (!pos) return;
-  inv.style.transform = `translate(${pos[0]}px,${pos[1]}px) translate(-50%,-100%)`; const s = inv.lastElementChild, t = (textes().parler_a || '').replace('{x}', nom); if (s.textContent !== t) s.textContent = t;
+  inv.style.transform = `translate(${pos[0]}px,${pos[1]}px) translate(-50%,-100%)`; const s = inv.lastElementChild, t = texte || (textes().parler_a || '').replace('{x}', nom); if (s.textContent !== t) s.textContent = t;
 }
 inv.onclick = () => agir && agir();
 
