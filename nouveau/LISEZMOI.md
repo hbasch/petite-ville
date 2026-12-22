@@ -6,7 +6,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 | Dossier | Contenu |
 |---|---|
-| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher) |
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
 | `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |
@@ -36,6 +36,12 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 - Voix : seules quelques répliques anglaises déjà enregistrées (offre gratuite, pas d'usage commercial). Aucune synthèse du navigateur.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
+## Le micro
+
+Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la fonction `supabase/functions/ecoute`, qui garde la clé ElevenLabs. Servir donc **le dépôt entier** (`npx http-server .`) et ouvrir `/nouveau/`. Sans `config.js`, ou avec `?local`, le bouton du micro n'apparaît pas et on touche les réponses. Essais sans crédits : `atelier/essais/comprendre.mjs` et `atelier/essais/micro.js`.
+
 ## Mettre en ligne
+
+Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
 
 `sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).

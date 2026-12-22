@@ -1,6 +1,6 @@
 # Règles de travail (Chatterville / Petite Ville)
 
-**À lire en premier, obligatoirement : `PRD.md` (document maître : le jeu tel qu'il est, ses mécaniques et les règles qui ne se discutent pas). Le mettre à jour dans la même séance dès qu'une mécanique ou une décision change.**
+**À lire en premier, obligatoirement : `PRD.md` (document maître : le jeu à fabriquer, ses mécaniques et les règles qui ne se discutent pas). Le mettre à jour dans la même séance dès qu'une mécanique ou une décision change.**
 
 ## Principe de base : valider l'angle avant de dépenser
 

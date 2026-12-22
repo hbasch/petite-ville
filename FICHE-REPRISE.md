@@ -1,10 +1,16 @@
-# Chatterville : fiche de reprise (à jour au 21 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 22 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 22/12 : nouveau départ
+
+- **Nouveau PRD validé par l'utilisateur** : une ville par langue (Édimbourg, Coyoacán, Montmartre), trois chapitres chacune, maison et potager, aide en anglais, français ou espagnol, chapitre 1 gratuit puis achat unique. Voir `PRD.md` ; l'ancien est dans `docs/PRD-ancien-jeu.md`.
+- **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Reste : relecture par un natif de chaque langue, puis les voix en une prise, avec son accord.
+- Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
 ## 22/12 : nouveau départ, essai graphique et structure modulaire (dossier `nouveau/`)
 
@@ -16,7 +22,10 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Test en ligne** (privé, compte de l'utilisateur) : https://claude.ai/artifact/GtRdMZPKzThknppSso15Nt. Pour le mettre à jour : `sh nouveau/atelier/publier.sh <dossier>` (les `.glb` et `.bin` sont refusés en ligne, le script les range dans des json), puis republier. Structure modulaire : https://claude.ai/artifact/CmAwmqMVUcpHuJWZFtZ4q5.
 - PRD validé par l'utilisateur le 22/12 ; Montmartre et Coyoacán en font partie.
 - Fluidité réelle non mesurée (pas de carte graphique dans le conteneur) : à lire en haut à droite du test sur son PC et son iPhone. Non testé sur Safari ni Firefox.
-- Pas encore dans le test : micro, comptes, maison, intérieurs, voix espagnoles et françaises (aucun crédit dépensé).
+- **Sur le site (demande de l'utilisateur, 22/12)** : https://hadrienbasch.com/petite-ville/nouveau/ (GitHub Pages sert le dossier `nouveau/` de `main`, sans préparation). Le jeu actuel, à la racine, n'est pas touché. La page n'est pas proposée aux moteurs de recherche (`noindex`).
+- **Micro branché** : `nouveau/moteur/micro.js` reprend la fonction Supabase « ecoute » et la clé publique de `config.js`, avec le même invité anonyme que le jeu actuel ; `comprendre.js` choisit la réponse dite (en, es, fr). Aucune clé secrète dans le dépôt. Il ne marche que sur le site (la fonction refuse les autres origines), donc pas dans le test claude.ai. Essais sans crédits : `nouveau/atelier/essais/`. Pas encore essayé avec le vrai service ni sur iPhone.
+- Voix : neuf répliques anglaises existantes reprises. Voix espagnoles et françaises à générer après la relecture par des natifs, avec l'accord de l'utilisateur (aucun crédit dépensé).
+- Pas encore dans le test : comptes et sauvegarde, maison, intérieurs, histoires des chapitres 1 (`histoires/`).
 
 ## 21/12 : routine du lundi
 
