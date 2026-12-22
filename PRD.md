@@ -235,7 +235,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 Pour chaque chapitre : écrire, faire valider, mettre en jeu sans voix, enregistrer les voix en une prise, tester avec des débutants.
 
-Les répliques des chapitres 1 sont dans `histoires/` : niveau « Je débute » (`*-1.md`), niveau « Je me débrouille » (`*-niveau2.md`) et bavardages (`*-bavardages.md`). L'avancement se lit dans l'outil [Fabrication de Chatterville](https://claude.ai/artifact/DheybNEdScQX5xPtRuGHXA).
+Les chapitres 1 se jouent sans voix dans `nouveau/` depuis le 22/12. Leurs répliques sont dans `histoires/` : niveau « Je débute » (`*-1.md`), niveau « Je me débrouille » (`*-niveau2.md`) et bavardages (`*-bavardages.md`). L'avancement se lit dans l'outil [Fabrication de Chatterville](https://claude.ai/artifact/DheybNEdScQX5xPtRuGHXA).
 
 ## Risques
 

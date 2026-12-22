@@ -40,7 +40,7 @@ function deplacer(place) {
   }
 }
 async function ouvrir() {
-  const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) await J.moment(e.soir); if (t !== tour) return;
+  const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
   if (e.avant && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { await narrer(e.avant.recit); } catch (x) { if (x !== ARRET) throw x; } }
 }
 async function suivante() { C.etape++; sauver(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
@@ -60,7 +60,7 @@ const ligne = q => { const a = C.t.aides, i = a.indexOf(J.E.aide); return [joker
 const replique = k => { const r = C.t.repliques[k]; if (!r) throw new Error('réplique ' + k); return { qui: r.qui, textes: ligne(r.niveaux[niveau]) }; };
 function dire(qui, textes) { const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.bulle(textes); }
 const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee));
-const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre;
+const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.demande;
 
 async function jouer(pas, e, apres) {
   /* « apres » : ce qui suit la branche, pour ne pas demander « Suite » juste avant une réponse du joueur */
