@@ -1279,6 +1279,1176 @@
      "Pero bueno, ¿quién abre el agua a esta hora?"
     ]
    ]
+  },
+  "11.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Bonjour. Qu'est-ce qui se passe ?",
+     "Hello. What's going on?",
+     "Buenos días. ¿Qué pasa?"
+    ],
+    [
+     "Bonjour. Vous voulez porter plainte ? Je vous écoute.",
+     "Hello. Do you want to report something? Go ahead.",
+     "Buenos días. ¿Quiere poner una denuncia? Le escucho."
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. J'ai payé une fausse annonce.",
+     "Hello. I paid for a fake ad.",
+     "Buenos días. Pagué un anuncio falso."
+    ],
+    [
+     "Bonjour. J'ai payé un appartement qui n'existe pas.",
+     "Hello. I paid for a flat that doesn't exist.",
+     "Buenos días. Pagué un departamento que no existe."
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. Deux croissants, s'il vous plaît.",
+     "Hello. Two croissants, please.",
+     "Buenos días. Dos cruasanes, por favor."
+    ],
+    [
+     "Bonjour. Deux croissants, s'il vous plaît.",
+     "Hello. Two croissants, please.",
+     "Buenos días. Dos cruasanes, por favor."
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Des croissants ? Ici, c'est la police !",
+     "Croissants? This is the police!",
+     "¿Cruasanes? ¡Aquí es la policía!"
+    ],
+    [
+     "Des croissants ? Ici, c'est la police !",
+     "Croissants? This is the police!",
+     "¿Cruasanes? ¡Aquí es la policía!"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Ah. Combien ?",
+     "Ah. How much?",
+     "Ah. ¿Cuánto?"
+    ],
+    [
+     "Encore une ! Vous avez payé combien ?",
+     "Another one! How much did you pay?",
+     "¡Otro! ¿Cuánto pagó?"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quatre cents euros.",
+     "Four hundred euros.",
+     "Cuatrocientos euros."
+    ],
+    [
+     "Quatre cents euros.",
+     "Four hundred euros.",
+     "Cuatrocientos euros."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Votre prénom, s'il vous plaît ?",
+     "Your first name, please?",
+     "¿Su nombre, por favor?"
+    ],
+    [
+     "Votre prénom, s'il vous plaît ?",
+     "Your first name, please?",
+     "¿Su nombre, por favor?"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{n}.",
+     "{n}.",
+     "{n}."
+    ],
+    [
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Vous pouvez épeler ?",
+     "Can you spell it?",
+     "¿Puede deletrearlo?"
+    ],
+    [
+     "Comment ça s'écrit ?",
+     "How is that spelled?",
+     "¿Cómo se escribe?"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{sp}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra"
+    ],
+    [
+     "{sp}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra"
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{sw}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra"
+    ],
+    [
+     "{sw}",
+     "Your first name, letter by letter",
+     "Su nombre, letra por letra"
+    ]
+   ]
+  },
+  "11.12": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Pardon ? Encore une fois.",
+     "Sorry? Once more.",
+     "¿Perdón? Otra vez."
+    ],
+    [
+     "Pardon ? Encore une fois.",
+     "Sorry? Once more.",
+     "¿Perdón? Otra vez."
+    ]
+   ]
+  },
+  "11.13": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Votre numéro : cinq, sept, deux.",
+     "Your number: five, seven, two.",
+     "Su número: cinco, siete, dos."
+    ],
+    [
+     "Voici votre numéro de plainte : cinq, sept, deux. Gardez-le bien.",
+     "Here's your case number: five, seven, two. Keep it safe.",
+     "Este es su número de denuncia: cinco, siete, dos. Guárdelo bien."
+    ]
+   ]
+  },
+  "11.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cinq, sept, deux. Merci.",
+     "Five, seven, two. Thank you.",
+     "Cinco, siete, dos. Gracias."
+    ],
+    [
+     "Cinq, sept, deux. Merci.",
+     "Five, seven, two. Thank you.",
+     "Cinco, siete, dos. Gracias."
+    ]
+   ]
+  },
+  "11.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cinq, deux, sept ?",
+     "Five, two, seven?",
+     "¿Cinco, dos, siete?"
+    ],
+    [
+     "Cinq, deux, sept ?",
+     "Five, two, seven?",
+     "¿Cinco, dos, siete?"
+    ]
+   ]
+  },
+  "11.16": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Non : cinq, sept, deux.",
+     "No: five, seven, two.",
+     "No: cinco, siete, dos."
+    ],
+    [
+     "Non : cinq, sept, deux.",
+     "No: five, seven, two.",
+     "No: cinco, siete, dos."
+    ]
+   ]
+  },
+  "11.17": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "C'est la troisième annonce avec cette photo.",
+     "It's the third ad with this photo.",
+     "Es el tercer anuncio con esta foto."
+    ],
+    [
+     "C'est la troisième plainte ce mois-ci, et c'est toujours la même photo.",
+     "It's the third complaint this month, and it's always the same photo.",
+     "Es la tercera denuncia de este mes, y siempre es la misma foto."
+    ]
+   ]
+  },
+  "11.18": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La même photo ?",
+     "The same photo?",
+     "¿La misma foto?"
+    ],
+    [
+     "La même photo ?",
+     "The same photo?",
+     "¿La misma foto?"
+    ]
+   ]
+  },
+  "11.19": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Oui. Regardez bien la photo.",
+     "Yes. Look closely at the photo.",
+     "Sí. Mire bien la foto."
+    ],
+    [
+     "Oui. Si vous reconnaissez quelque chose dessus, venez me voir.",
+     "Yes. If you recognise anything in it, come and see me.",
+     "Sí. Si reconoce algo en ella, venga a verme."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bonjour ! Vous cherchez du travail ?",
+     "Hello! Are you looking for work?",
+     "¡Buenos días! ¿Busca trabajo?"
+    ],
+    [
+     "Bonjour ! On m'a dit que vous cherchiez un peu d'argent. Vous savez servir ?",
+     "Hello! I heard you need a bit of money. Can you serve customers?",
+     "¡Buenos días! Me dijeron que necesita algo de dinero. ¿Sabe atender?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oui ! Je commence quand ?",
+     "Yes! When do I start?",
+     "¡Sí! ¿Cuándo empiezo?"
+    ],
+    [
+     "Oui ! Je commence quand ?",
+     "Yes! When do I start?",
+     "¡Sí! ¿Cuándo empiezo?"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Maintenant ! Les prix sont sur l'ardoise.",
+     "Now! The prices are on the board.",
+     "¡Ahora! Los precios están en la pizarra."
+    ],
+    [
+     "Maintenant ! Les prix sont sur l'ardoise.",
+     "Now! The prices are on the board.",
+     "¡Ahora! Los precios están en la pizarra."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Bonjour ! Deux baguettes, s'il vous plaît.",
+     "Hello! Two baguettes, please.",
+     "¡Buenos días! Dos baguettes, por favor."
+    ],
+    [
+     "Bonjour ! Il me faudrait deux baguettes, bien cuites.",
+     "Hello! I need two baguettes, well baked.",
+     "¡Buenos días! Necesito dos baguettes, bien doradas."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà. Deux euros quarante, s'il vous plaît.",
+     "Here you are. Two euros forty, please.",
+     "Aquí tiene. Dos euros cuarenta, por favor."
+    ],
+    [
+     "Voilà. Deux euros quarante, s'il vous plaît.",
+     "Here you are. Two euros forty, please.",
+     "Aquí tiene. Dos euros cuarenta, por favor."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà. Un euro vingt, s'il vous plaît.",
+     "Here you are. One euro twenty, please.",
+     "Aquí tiene. Un euro veinte, por favor."
+    ],
+    [
+     "Voilà. Un euro vingt, s'il vous plaît.",
+     "Here you are. One euro twenty, please.",
+     "Aquí tiene. Un euro veinte, por favor."
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Pour deux baguettes ? Regardez l'ardoise !",
+     "For two baguettes? Look at the board!",
+     "¿Por dos baguettes? ¡Mire la pizarra!"
+    ],
+    [
+     "Pour deux baguettes ? Regardez l'ardoise !",
+     "For two baguettes? Look at the board!",
+     "¿Por dos baguettes? ¡Mire la pizarra!"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Merci ! Bonne journée !",
+     "Thank you! Have a good day!",
+     "¡Gracias! ¡Que tenga buen día!"
+    ],
+    [
+     "Merci ! Bonne journée !",
+     "Thank you! Have a good day!",
+     "¡Gracias! ¡Que tenga buen día!"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Bonjour ! Une tarte et un croissant.",
+     "Hello! A tart and a croissant.",
+     "¡Buenos días! Una tarta y un cruasán."
+    ],
+    [
+     "Tiens, vous êtes là ! Je prendrai une tarte et un croissant.",
+     "Oh, you're here! I'll have a tart and a croissant.",
+     "¡Vaya, está aquí! Me llevo una tarta y un cruasán."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Non, non ! Une tarte et un croissant.",
+     "No, no! A tart and a croissant.",
+     "¡No, no! Una tarta y un cruasán."
+    ],
+    [
+     "Non, non ! Une tarte et un croissant.",
+     "No, no! A tart and a croissant.",
+     "¡No, no! Una tarta y un cruasán."
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quatre euros trente, s'il vous plaît.",
+     "Four euros thirty, please.",
+     "Cuatro euros treinta, por favor."
+    ],
+    [
+     "Ça fait quatre euros trente, s'il vous plaît.",
+     "That's four euros thirty, please.",
+     "Son cuatro euros treinta, por favor."
+    ]
+   ]
+  },
+  "12.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Trois euros, s'il vous plaît.",
+     "Three euros, please.",
+     "Tres euros, por favor."
+    ],
+    [
+     "Trois euros, s'il vous plaît.",
+     "Three euros, please.",
+     "Tres euros, por favor."
+    ]
+   ]
+  },
+  "12.13": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Et le croissant ? Il est gratuit ?",
+     "And the croissant? Is it free?",
+     "¿Y el cruasán? ¿Es gratis?"
+    ],
+    [
+     "Et le croissant ? Il est gratuit ?",
+     "And the croissant? Is it free?",
+     "¿Y el cruasán? ¿Es gratis?"
+    ]
+   ]
+  },
+  "12.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Voilà. Vous travaillez bien !",
+     "Here you are. You're doing well!",
+     "Aquí tiene. ¡Trabaja bien!"
+    ],
+    [
+     "Voilà. Vous travaillez bien !",
+     "Here you are. You're doing well!",
+     "Aquí tiene. ¡Trabaja bien!"
+    ]
+   ]
+  },
+  "12.15": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bravo ! Voici vingt euros.",
+     "Well done! Here's twenty euros.",
+     "¡Bravo! Aquí tiene veinte euros."
+    ],
+    [
+     "Bravo, on dirait que vous avez fait ça toute votre vie ! Voici vingt euros.",
+     "Well done, it's as if you'd done this all your life! Here's twenty euros.",
+     "¡Bravo, parece que lo ha hecho toda la vida! Aquí tiene veinte euros."
+    ]
+   ]
+  },
+  "12.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci, Tom ! À demain !",
+     "Thank you, Tom! See you tomorrow!",
+     "¡Gracias, Tom! ¡Hasta mañana!"
+    ],
+    [
+     "Merci, Tom ! À demain !",
+     "Thank you, Tom! See you tomorrow!",
+     "¡Gracias, Tom! ¡Hasta mañana!"
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Montre la photo. Regarde la mer.",
+     "Show me the photo. Look at the sea.",
+     "Enséñame la foto. Mira el mar."
+    ],
+    [
+     "Montre-moi encore la photo. Tu ne trouves pas la mer bizarre ?",
+     "Show me the photo again. Don't you think the sea looks strange?",
+     "Enséñame otra vez la foto. ¿No te parece raro el mar?"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Elle est belle.",
+     "It's beautiful.",
+     "Es bonito."
+    ],
+    [
+     "Elle est belle.",
+     "It's beautiful.",
+     "Es bonito."
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Elle ne bouge pas !",
+     "It isn't moving!",
+     "¡No se mueve!"
+    ],
+    [
+     "Elle a un cadre autour !",
+     "It has a frame around it!",
+     "¡Tiene un marco alrededor!"
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Oui, mais regarde bien !",
+     "Yes, but look closely!",
+     "Sí, ¡pero mira bien!"
+    ],
+    [
+     "Oui, mais regarde bien !",
+     "Yes, but look closely!",
+     "Sí, ¡pero mira bien!"
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "C'est un tableau ! Il vient de la galerie.",
+     "It's a painting! It comes from the gallery.",
+     "¡Es un cuadro! Viene de la galería."
+    ],
+    [
+     "Exactement, c'est un tableau ! Et je l'ai déjà vu, à la galerie.",
+     "Exactly, it's a painting! And I've seen it before, at the gallery.",
+     "¡Exacto, es un cuadro! Y ya lo había visto, en la galería."
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merci, Maya. J'y vais !",
+     "Thanks, Maya. I'm going there!",
+     "Gracias, Maya. ¡Voy para allá!"
+    ],
+    [
+     "Merci, Maya. J'y vais !",
+     "Thanks, Maya. I'm going there!",
+     "Gracias, Maya. ¡Voy para allá!"
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Bonjour ! Vous aimez la peinture ?",
+     "Hello! Do you like painting?",
+     "¡Buenos días! ¿Le gusta la pintura?"
+    ],
+    [
+     "Bonjour ! Je peux vous renseigner ?",
+     "Hello! Can I help you?",
+     "¡Buenos días! ¿Le puedo ayudar?"
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bonjour. Vous connaissez ce tableau ?",
+     "Hello. Do you know this painting?",
+     "Buenos días. ¿Conoce este cuadro?"
+    ],
+    [
+     "Bonjour. Vous connaissez ce tableau ?",
+     "Hello. Do you know this painting?",
+     "Buenos días. ¿Conoce este cuadro?"
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Oui ! La mer en Bretagne. Il est vendu.",
+     "Yes! The sea in Brittany. It's sold.",
+     "¡Sí! El mar en Bretaña. Está vendido."
+    ],
+    [
+     "Bien sûr, c'est la mer en Bretagne. Je l'ai vendu l'an dernier.",
+     "Of course, it's the sea in Brittany. I sold it last year.",
+     "Claro, es el mar en Bretaña. Lo vendí el año pasado."
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "À qui ?",
+     "To whom?",
+     "¿A quién?"
+    ],
+    [
+     "À qui ?",
+     "To whom?",
+     "¿A quién?"
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Ah non. C'est un secret.",
+     "Oh no. It's a secret.",
+     "Ah, no. Es un secreto."
+    ],
+    [
+     "Désolée, je ne donne jamais le nom de mes clients.",
+     "Sorry, I never give out my customers' names.",
+     "Lo siento, nunca doy el nombre de mis clientes."
+    ]
+   ]
+  },
+  "14.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cette carte postale, c'est combien ?",
+     "How much is this postcard?",
+     "¿Cuánto cuesta esta postal?"
+    ],
+    [
+     "Cette carte postale, c'est combien ?",
+     "How much is this postcard?",
+     "¿Cuánto cuesta esta postal?"
+    ]
+   ]
+  },
+  "14.7": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Deux euros. Merci ! Bon… je vous aide.",
+     "Two euros. Thank you! Well… I'll help you.",
+     "Dos euros. ¡Gracias! Bueno… le ayudo."
+    ],
+    [
+     "Deux euros. Merci ! Bon… je vous aide.",
+     "Two euros. Thank you! Well… I'll help you.",
+     "Dos euros. ¡Gracias! Bueno… le ayudo."
+    ]
+   ]
+  },
+  "14.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ce cadre est lourd. Je vous aide ?",
+     "That frame is heavy. Shall I help you?",
+     "Ese marco pesa mucho. ¿Le ayudo?"
+    ],
+    [
+     "Ce cadre est lourd. Je vous aide ?",
+     "That frame is heavy. Shall I help you?",
+     "Ese marco pesa mucho. ¿Le ayudo?"
+    ]
+   ]
+  },
+  "14.9": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Oh oui, merci ! À gauche… Encore… Parfait !",
+     "Oh yes, thank you! To the left… A bit more… Perfect!",
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!"
+    ],
+    [
+     "Oh oui, merci ! À gauche… Encore… Parfait !",
+     "Oh yes, thank you! To the left… A bit more… Perfect!",
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!"
+    ]
+   ]
+  },
+  "14.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On m'a volé quatre cents euros avec cette photo.",
+     "Someone stole four hundred euros from me with this photo.",
+     "Me robaron cuatrocientos euros con esta foto."
+    ],
+    [
+     "On m'a volé quatre cents euros avec cette photo.",
+     "Someone stole four hundred euros from me with this photo.",
+     "Me robaron cuatrocientos euros con esta foto."
+    ]
+   ]
+  },
+  "14.11": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Quatre cents euros ? C'est terrible !",
+     "Four hundred euros? That's terrible!",
+     "¿Cuatrocientos euros? ¡Es terrible!"
+    ],
+    [
+     "Quatre cents euros ? C'est terrible !",
+     "Four hundred euros? That's terrible!",
+     "¿Cuatrocientos euros? ¡Es terrible!"
+    ]
+   ]
+  },
+  "14.12": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Le tableau est chez monsieur Pemberton.",
+     "The painting is at Mr Pemberton's.",
+     "El cuadro está en casa del señor Pemberton."
+    ],
+    [
+     "Je ne vous ai rien dit, mais le tableau est chez monsieur Pemberton.",
+     "You didn't hear it from me, but the painting is at Mr Pemberton's.",
+     "Yo no le dije nada, pero el cuadro está en casa del señor Pemberton."
+    ]
+   ]
+  },
+  "15.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Encore vous ? Je n'ai pas de colis.",
+     "You again? I have no parcel.",
+     "¿Otra vez usted? No tengo ningún paquete."
+    ],
+    [
+     "Encore vous ? Je n'attends aucun colis aujourd'hui.",
+     "You again? I'm not expecting any parcel today.",
+     "¿Otra vez usted? Hoy no espero ningún paquete."
+    ]
+   ]
+  },
+  "15.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cette photo, c'est votre salon ?",
+     "This photo, is it your living room?",
+     "Esta foto, ¿es su sala?"
+    ],
+    [
+     "Cette photo, c'est votre salon ?",
+     "This photo, is it your living room?",
+     "Esta foto, ¿es su sala?"
+    ]
+   ]
+  },
+  "15.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Mon salon ? Non ! Pas du tout !",
+     "My living room? No! Not at all!",
+     "¿Mi sala? ¡No! ¡Para nada!"
+    ],
+    [
+     "Mon salon ? Certainement pas ! Quelle idée !",
+     "My living room? Certainly not! What an idea!",
+     "¿Mi sala? ¡Desde luego que no! ¡Qué idea!"
+    ]
+   ]
+  },
+  "15.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Regardez le tableau. Il est à vous.",
+     "Look at the painting. It's yours.",
+     "Mire el cuadro. Es suyo."
+    ],
+    [
+     "Pourtant, ce tableau est à vous. La galerie s'en souvient.",
+     "And yet this painting is yours. The gallery remembers it.",
+     "Sin embargo, este cuadro es suyo. La galería se acuerda."
+    ]
+   ]
+  },
+  "15.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pardon, monsieur. Au revoir.",
+     "Sorry, sir. Goodbye.",
+     "Perdón, señor. Adiós."
+    ],
+    [
+     "Pardon, monsieur. Au revoir.",
+     "Sorry, sir. Goodbye.",
+     "Perdón, señor. Adiós."
+    ]
+   ]
+  },
+  "15.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "C'est ça. Au revoir !",
+     "That's right. Goodbye!",
+     "Eso es. ¡Adiós!"
+    ],
+    [
+     "C'est ça. Au revoir !",
+     "That's right. Goodbye!",
+     "Eso es. ¡Adiós!"
+    ]
+   ]
+  },
+  "15.7": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Bon… Oui. C'est mon salon.",
+     "Well… Yes. It's my living room.",
+     "Bueno… Sí. Es mi sala."
+    ],
+    [
+     "Bon… D'accord. C'est bien mon salon. J'ai honte.",
+     "Well… All right. It is my living room. I'm ashamed.",
+     "Bueno… Está bien. Sí es mi sala. Me da vergüenza."
+    ]
+   ]
+  },
+  "15.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Qui a pris la photo ?",
+     "Who took the photo?",
+     "¿Quién tomó la foto?"
+    ],
+    [
+     "Qui a pris la photo ?",
+     "Who took the photo?",
+     "¿Quién tomó la foto?"
+    ]
+   ]
+  },
+  "15.9": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. »",
+     "A man in a yellow raincoat. He said: \"It's for the heating.\"",
+     "Un hombre de impermeable amarillo. Dijo: «Es para la calefacción»."
+    ],
+    [
+     "Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge.",
+     "A man in a yellow raincoat. He came about the heating, supposedly. He asked a lot of questions about the caretaker's room.",
+     "Un hombre de impermeable amarillo. Venía por la calefacción, supuestamente. Hacía muchas preguntas sobre la portería."
+    ]
+   ]
+  },
+  "15.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un ciré jaune ? Comme lui ?",
+     "A yellow raincoat? Like him?",
+     "¿Un impermeable amarillo? ¿Como él?"
+    ],
+    [
+     "Un ciré jaune ? Comme lui ?",
+     "A yellow raincoat? Like him?",
+     "¿Un impermeable amarillo? ¿Como él?"
+    ]
+   ]
+  },
+  "15.11": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "C'est lui ! C'est l'homme du chauffage !",
+     "It's him! It's the heating man!",
+     "¡Es él! ¡Es el hombre de la calefacción!"
+    ],
+    [
+     "C'est lui ! C'est l'homme du chauffage !",
+     "It's him! It's the heating man!",
+     "¡Es él! ¡Es el hombre de la calefacción!"
+    ]
+   ]
+  },
+  "16.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Bonjour ! C'est pour quel pays ?",
+     "Hello! Which country is it for?",
+     "¡Buenos días! ¿Para qué país es?"
+    ],
+    [
+     "Bonjour ! Quelle jolie carte ! Elle part dans quel pays ?",
+     "Hello! What a pretty card! Which country is it going to?",
+     "¡Buenos días! ¡Qué bonita postal! ¿A qué país va?"
+    ]
+   ]
+  },
+  "16.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je viens de {pays}. C'est pour ma famille.",
+     "I'm from {country}. It's for my family.",
+     "Vengo de {país}. Es para mi familia."
+    ],
+    [
+     "Je viens de {pays}. C'est pour ma famille.",
+     "I'm from {country}. It's for my family.",
+     "Vengo de {país}. Es para mi familia."
+    ]
+   ]
+  },
+  "16.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Un timbre : deux euros, s'il vous plaît.",
+     "One stamp: two euros, please.",
+     "Un timbre: dos euros, por favor."
+    ],
+    [
+     "Un timbre : deux euros, s'il vous plaît.",
+     "One stamp: two euros, please.",
+     "Un timbre: dos euros, por favor."
+    ]
+   ]
+  },
+  "16.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene."
+    ],
+    [
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene."
+    ]
+   ]
+  },
+  "16.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Merci ! Écrivez votre carte ici.",
+     "Thank you! Write your card here.",
+     "¡Gracias! Escriba su postal aquí."
+    ],
+    [
+     "Merci ! Écrivez votre carte ici.",
+     "Thank you! Write your card here.",
+     "¡Gracias! Escriba su postal aquí."
+    ]
+   ]
+  },
+  "16.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Je vais bien.",
+     "I'm fine.",
+     "Estoy bien."
+    ],
+    [
+     "Je vais bien.",
+     "I'm fine.",
+     "Estoy bien."
+    ]
+   ]
+  },
+  "16.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vous me manquez.",
+     "I miss you.",
+     "Los extraño."
+    ],
+    [
+     "Vous me manquez.",
+     "I miss you.",
+     "Los extraño."
+    ]
+   ]
+  },
+  "16.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'ai un peu froid.",
+     "I'm a bit cold.",
+     "Tengo un poco de frío."
+    ],
+    [
+     "J'ai un peu froid.",
+     "I'm a bit cold.",
+     "Tengo un poco de frío."
+    ]
+   ]
+  },
+  "16.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Paris est magnifique.",
+     "Paris is beautiful.",
+     "París es preciosa."
+    ],
+    [
+     "Paris est magnifique.",
+     "Paris is beautiful.",
+     "París es preciosa."
+    ]
+   ]
+  },
+  "16.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Il y a beaucoup d'escaliers !",
+     "There are a lot of stairs!",
+     "¡Hay muchas escaleras!"
+    ],
+    [
+     "Il y a beaucoup d'escaliers !",
+     "There are a lot of stairs!",
+     "¡Hay muchas escaleras!"
+    ]
+   ]
+  },
+  "16.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Le pain est très bon.",
+     "The bread is very good.",
+     "El pan es muy bueno."
+    ],
+    [
+     "Le pain est très bon.",
+     "The bread is very good.",
+     "El pan es muy bueno."
+    ]
+   ]
+  },
+  "16.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'habite dans une loge.",
+     "I live in a caretaker's room.",
+     "Vivo en una portería."
+    ],
+    [
+     "J'habite dans une loge.",
+     "I live in a caretaker's room.",
+     "Vivo en una portería."
+    ]
+   ]
+  },
+  "16.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "J'ai une nouvelle amie, Maya.",
+     "I have a new friend, Maya.",
+     "Tengo una nueva amiga, Maya."
+    ],
+    [
+     "J'ai une nouvelle amie, Maya.",
+     "I have a new friend, Maya.",
+     "Tengo una nueva amiga, Maya."
+    ]
+   ]
+  },
+  "16.14": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Très joli. Bonne journée !",
+     "Very nice. Have a good day!",
+     "Muy bonito. ¡Que tenga buen día!"
+    ],
+    [
+     "Très joli. Bonne journée !",
+     "Very nice. Have a good day!",
+     "Muy bonito. ¡Que tenga buen día!"
+    ]
+   ]
   }
  },
  "bavardages": {
