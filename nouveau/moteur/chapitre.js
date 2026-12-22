@@ -5,7 +5,7 @@
    {choix: [[pas…], …]}          la première réplique de chaque branche est proposée au joueur ; {aide: {…}} pour un geste
    {dis, pieges}                 la bonne réplique à retrouver parmi d'autres (bilan)
    {touche, parmi, montre, faux} le bon objet ; {panier} les bonnes quantités ; {ordre} dans le bon ordre
-   {demande: "nom" | "pays"}, {maison, nom}, {met} et {si, alors, sinon} pour ce que l'histoire retient
+   {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient
    {fuit, de, vers}              un habitant s'en va en courant et disparaît
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari. */
@@ -22,7 +22,7 @@ export async function charger(ville) { UI = UI || await json('langues/chapitres/
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
 export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
 export function demarrer(c, jeu) {
-  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[c.ville] || (VUS[c.ville] = {}); C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
+  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[c.ville] || (VUS[c.ville] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
   for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
@@ -67,18 +67,20 @@ function dire(qui, textes, voix) { const p = J.M.hab.find(q => q.id === qui) || 
 const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee));
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.demande;
 
+/* ce que l'histoire donne pour la maison */
+function gagner(pas) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[C.ville] = [...new Set([...(m[C.ville] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
 async function jouer(pas, e, apres) {
   /* « apres » : ce qui suit la branche, pour ne pas demander « Suite » juste avant une réponse du joueur */
   for (let i = 0; i < pas.length; i++) {
     const s = pas[i], puis = pas[i + 1] ?? apres; if (typeof s === 'string') { const r = replique(s); if (r.qui === 'joueur') { await proposer([r.textes]); continue; } dire(r.qui, r.textes, r.voix); if (!duJoueur(puis)) await suite(); }
     else if (s.dit) { dire(s.qui, ligne(s.dit)); await suite(); }
-    else if (s.recit) await narrer(s.recit, s.dessin);
+    else if (s.recit && !s.maison) await narrer(s.recit, s.dessin);
     else if (s.fuit) await fuir(s);
     else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); await jouer(s.choix[k].slice(1), e, puis); }
     else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const choix = proposer(l.map(q => replique(q).textes)); if (s.ardoise) $('#reponses').prepend(ardoise(s.ardoise)); const k = await choix; if (l[k] === s.dis) break; const faux = l[k], r = s.repond?.[faux]; l = l.filter(q => q !== faux); if (r) { const v = replique(r); dire(v.qui, v.textes, v.voix); } secouer($('#bulle')); } }
     else if (s.touche || s.panier || s.ordre) await toucher(s);
     else if (s.demande) await demander(s.demande);
-    else if (s.maison) { const m = lire('chatter_maison', {}); m[C.ville] = [...new Set([...(m[C.ville] || []), s.maison])]; garder('chatter_maison', m); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue })); }
+    else if (s.maison) { gagner([s]); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
     else if (s.met) C.retient[s.met] = 1;
     else if (s.si) await jouer(C.retient[s.si] ? s.alors : s.sinon, e, puis);
     else throw new Error('pas inconnu : ' + JSON.stringify(s));
