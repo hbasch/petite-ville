@@ -50,6 +50,14 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
         im = next((q.image for q in me.materials[0].node_tree.nodes if q.type == 'TEX_IMAGE' and any(k.to_socket.name == 'Base Color' for s in q.outputs for k in s.links)), None) or next(q.image for q in me.materials[0].node_tree.nodes if q.type == 'TEX_IMAGE')
         px = np.array(im.pixels[:], np.float32).reshape(im.size[1], im.size[0], -1)[:, :, :3]; uv = get(me.uv_layers[0].data, 'uv', nl * 2).reshape(-1, 2); q = px[np.clip((uv[:, 1] % 1 * im.size[1]).astype(int), 0, im.size[1] - 1), np.clip((uv[:, 0] % 1 * im.size[0]).astype(int), 0, im.size[0] - 1)]; ca = np.where(q <= .04045, q / 12.92, ((q + .055) / 1.055) ** 2.4)
     else: ca = get(me.color_attributes['Col'].data, 'color', nv * 4).reshape(-1, 4)[vi, :3]
+    # un coin pris dans un objet voisin (ou caché sous une lettre d'enseigne) est noir : il reprend la lumière des coins visibles de sa face, puis des faces qui la prolongent
+    if nom in ('mat', 'crepi', 'pierre', 'brique', 'bois', 'peinture', 'metal', 'zinc', 'ardoise', 'vitre'):
+        _, pl = np.unique(np.concatenate([vi[:, None], np.round(fn[fi] * 20).astype(np.int32)], 1), axis=0, return_inverse=True); pl = pl.ravel(); seuil = [.02, .02, .02]
+        for a, se in zip((a1, a2, a3), seuil):
+            l = a.max(1); h = np.zeros(nf); np.maximum.at(h, fi, l); bon = l > np.maximum(h[fi] * .05, se)
+            for _ in range(3):
+                for g_ in (fi, pl):
+                    n_ = g_.max() + 1; k = np.bincount(g_[bon], minlength=n_); s_ = np.stack([np.bincount(g_[bon], a[bon, c], n_) for c in range(3)], 1) / np.maximum(k, 1)[:, None]; r_ = ~bon & (k[g_] > 0); a[r_] = s_[g_[r_]]; bon |= r_
     # normale d'un coin : celle de la plus grande face voisine (les arêtes biseautées paraissent rondes), sinon la sienne
     if lisse: cn = vn[vi]
     else:

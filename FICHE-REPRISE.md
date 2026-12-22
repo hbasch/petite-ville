@@ -12,6 +12,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Répliques des chapitres 1** dans `histoires/` : Coyoacán, Montmartre, et quatre scènes ajoutées à Édimbourg. Niveau « Je débute » **validé par l'utilisateur**. Niveau « Je me débrouille » (`*-niveau2.md`) et bavardages des habitants (`*-bavardages.md`) écrits et **validés le 22/12**. Reste : relecture par un natif de chaque langue, puis les voix en une prise, avec son accord.
 - Le style graphique et le test jouable se préparent à part. Polonais en pause.
 
+## 22/12 après-midi : défauts vus par l'utilisateur sur le site, corrigés (dossier `nouveau/`)
+
+- Ses retours : « les squelettes ils marchent pas » (capture de Maya), puis « toujours beaucoup de défauts » (capture de Montmartre le soir).
+- **Personnages** : poids des bras recalculés par Blender (`atelier/visages.py`), coudes et vraies mains, images nettoyées ; éclairés par les réverbères le soir ; pieds posés sur le trottoir (champ `trottoir` de `ville.json`), ombre de contact visible. Nouveaux modèles : `pemberton`, `brodie`, `jones`, `thief`.
+- **Décors des trois villes** (`atelier/kit.py`) : escalier avec murets et rampes continues, réverbères sur des piles de chaque côté des marches, trottoirs à coins nets et bordés jusqu'au bout, dalles de la place taillées en coin, vélo redessiné, vitrines avec de vrais objets par commerce (`etal=`).
+- **Lumière** : les grandes faces dont les coins étaient cachés disparaissaient (panneaux d'enseigne, vitres de fenêtres) ; elles sont découpées et réparées à la cuisson. Bruit du soir lissé entre pierres voisines, points blancs entre les pavés supprimés, vitrines du soir moins blanches (`ranger.py`).
+- **Caméra** : pendant un dialogue, ce qui passe devant les visages disparaît entièrement. **Fluidité** : le nombre de points calculés est plafonné sur grand écran (il lisait 49 images/s) ; à relire sur son PC.
+- Pas encore jugé par l'utilisateur, ni essayé sur iPhone.
+
 ## 22/12 : interface du nouveau jeu refaite (demande : « améliore l'UI au max », esprit Animal Crossing)
 
 - Demande de l'utilisateur (22/12, 14 h 48) : améliorer l'interface au maximum en s'inspirant de ce qui existe, notamment Animal Crossing (l'esprit, pas ses éléments graphiques). Il joue sur un grand écran de PC (2560×1050) et voulait une interface plus grosse. Il peut faire des images avec Gemini (Nano Banana) si besoin : aucune n'a été nécessaire.
