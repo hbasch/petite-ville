@@ -166,7 +166,7 @@ La ville est entièrement refaite et les personnages sont gardés. Le style sera
 ### Voix
 
 - **Tous les habitants sont doublés** avec ElevenLabs : accent écossais, mexicain ou parisien selon la ville.
-- **Une seule prise, après relecture par un natif.** Une réplique changée est une réplique à refaire.
+- **Une seule prise, une fois les textes validés et joués sans voix.** Une réplique changée est une réplique à refaire.
 - **Jamais de voix robot.** Une réplique non enregistrée reste muette.
 - **À refaire avant la vente :** les anciennes voix anglaises créées avec l’offre gratuite d’ElevenLabs, [interdites d’usage commercial](https://elevenlabs.io/docs/overview/administration/billing). Celles de l’histoire d’Édimbourg, chapitres 1 et 2, viennent de l’offre payante et sont utilisables.
 
@@ -191,7 +191,7 @@ Le moteur ne connaît aucune langue. Ajouter une ville revient à ajouter un dos
 Un chapitre n’est livré que si les huit points sont vrais :
 
 1. On peut le jouer du début à la fin sans blocage, avec et sans micro.
-2. Un natif a relu toutes les répliques.
+2. Toutes les répliques sont validées par l'utilisateur (22/12 : pas de relecture par un natif).
 3. Tous les habitants ont leur voix.
 4. L’aide est complète en anglais, en français et en espagnol.
 5. Chaque action fait avancer l’histoire, la maison ou une relation.
@@ -233,7 +233,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 | 6. Chapitres 2 et 3, en commençant par la ville la plus jouée | Les huit points de qualité sont vrais |
 | 7. Vente et lancement | Un achat réel fonctionne de A à Z |
 
-Pour chaque chapitre : écrire, faire valider, faire relire par un natif, mettre en jeu sans voix, enregistrer les voix en une prise, tester avec des débutants.
+Pour chaque chapitre : écrire, faire valider, mettre en jeu sans voix, enregistrer les voix en une prise, tester avec des débutants.
 
 Les répliques des chapitres 1 sont dans `histoires/` : niveau « Je débute » (`*-1.md`), niveau « Je me débrouille » (`*-niveau2.md`) et bavardages (`*-bavardages.md`). L'avancement se lit dans l'outil [Fabrication de Chatterville](https://claude.ai/artifact/DheybNEdScQX5xPtRuGHXA).
 
@@ -243,7 +243,7 @@ Les répliques des chapitres 1 sont dans `histoires/` : niveau « Je débute » 
 | --- | --- |
 | Neuf chapitres, c’est beaucoup | Chapitre modèle d’abord, structure en briques, une ville terminée à la fois |
 | Beau mais lent sur téléphone | Mesure sur l’iPhone 13 mini à chaque étape |
-| Langue fausse ou clichés | Relecteur natif payé avant les voix |
+| Langue fausse ou clichés | Relecture attentive par Claude, puis correction selon les retours des joueurs (22/12 : pas de relecteur natif) |
 | Peu de joueurs | Chapitres gratuits publics avant de finir le contenu payant |
 | Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; refaire les voix gratuites |
 

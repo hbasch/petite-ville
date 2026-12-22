@@ -7,7 +7,7 @@ Chaque chantier : ce qu'on veut obtenir, comment on vérifie, son état. À mett
 
 ## Nouveau départ (22/12) : l'ordre des chantiers
 
-Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du style graphique (étape 2) et la relecture par des natifs des répliques des chapitres 1 (`histoires/`, deux niveaux et bavardages écrits, tout validé par l'utilisateur le 22/12). Le tableau ci-dessous décrit les chantiers de l'ancien jeu.
+Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du style graphique (étape 2). Les répliques des chapitres 1 (`histoires/`, deux niveaux et bavardages) sont validées le 22/12, sans relecture par un natif : prochaine étape, la mise en jeu sans voix. Le tableau ci-dessous décrit les chantiers de l'ancien jeu.
 
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|

@@ -1,6 +1,6 @@
 # Montmartre, chapitre 1 : niveau « Je me débrouille »
 
-*Écrit le 22 décembre 2026. À relire par un natif avant toute voix. Même histoire, mêmes gestes et mêmes choix qu'au niveau « Je débute » (`montmartre-1.md`, où se trouvent les indications de scène).*
+*Écrit le 22 décembre 2026. Même histoire, mêmes gestes et mêmes choix qu'au niveau « Je débute » (`montmartre-1.md`, où se trouvent les indications de scène).*
 
 ## 1. Troisième étage
 
