@@ -1,7 +1,9 @@
 /* Les habitants : les modèles du jeu actuel, avec leur squelette fabriqué au chargement (repris de town.js), éclairés par la lumière calculée du décor. */
 import * as T from './lib/three.module.min.js'; import { GLTFLoader } from './lib/GLTFLoader.js';
 const ld = new GLTFLoader(); ld.register(p => { p.textureLoader = new T.TextureLoader(p.options.manager); return { name: 'images' }; });
-const pris = {}, brut = url => pris[url] || (pris[url] = ld.loadAsync(url));
+/* en ligne, certains hébergeurs refusent les .glb : atelier/publier.sh les range alors en base64 dans personnages/modeles.json */
+const paquets = {}, paquet = url => paquets[url] || (paquets[url] = fetch(url).then(r => r.json()));
+const pris = {}, brut = url => pris[url] || (pris[url] = document.documentElement.dataset.modeles === 'paquet' ? paquet(url.replace(/modeles\/[^/]*$/, 'modeles.json')).then(p => ld.parseAsync(Uint8Array.from(atob(p[url.split('/').pop()]), c => c.charCodeAt(0)).buffer, '')) : ld.loadAsync(url));
 export const commun = { lum: { value: null }, feuille: { value: new T.Vector4() }, forceLum: { value: 1 }, soleil: { value: new T.Vector3() }, expo: { value: 1.12 }, style: { value: 0 }, soir: { value: 0 }, trait: { value: 0 } };
 const SOMMET = `#include <common>
 #include <skinning_pars_vertex>

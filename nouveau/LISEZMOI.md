@@ -29,3 +29,7 @@ PY=v/bin/python sh livrer.sh /tmp/final edimbourg jour       # tire A, B, C et r
 - Les objets du décor sont dans l'image : ce qui bouge ou se déplace (meubles de la maison, potager) devra être un objet 3D.
 - Voix : seules quelques répliques anglaises déjà enregistrées (offre gratuite, pas d'usage commercial). Aucune synthèse du navigateur.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
+
+## Mettre en ligne
+
+`sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
