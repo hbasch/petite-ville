@@ -31,6 +31,12 @@ v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
 v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /tmp/sol edimbourg jour    # idem avec soir
 ```
 
+Pour une nouvelle boutique : `etal=` choisit ce qu'on voit derrière la vitrine (`pain`, `patisserie`, `fromage`, `livres`, `poste`, `fleurs`, `pharmacie`, `cafe`, `the`, `epicerie`, `cadeaux`, `poterie`, `tailleur`, `galerie`). `trottoir` dans `ville.json` est la largeur donnée à `trottoir()` dans le fichier de la ville : les habitants montent dessus.
+
+## Les personnages
+
+`python visages.py [noms]` (depuis `atelier/`) refait les modèles : visage, image, et squelette des bras (part de chaque sommet dans l'attribut `_BRAS` du GLB, articulations dans `os` de `personnages.json`). Un personnage qui réutilise un modèle (`modele`) recopie aussi son `os`. Planche de contrôle : `atelier/essais/squelettes.html`.
+
 ## La caméra
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.

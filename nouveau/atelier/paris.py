@@ -45,16 +45,15 @@ def construire(B):
     def e(P, k, u0, u1): (ax, ay), (bx, by) = P[k], P[k + 1]; f = lambda u: (ax + (bx - ax) * u, ay + (by - ay) * u); return f(u0), f(u1)
     immeuble(B, *e(G, 0, 0, .5), 2, '#eadcc0', dict(col='#6b7f4a', nom='Fleurs', etal='fleurs', police=lob, banne=('#6b7f4a', '#fbf6ea')), 2, chem=(0, 1), fleurs=(1,))
     immeuble(B, *e(G, 0, .5, 1), 3, '#f1e6d0', dict(col='#1f4f52', nom='LIBRAIRIE', etal='livres', police=lim), 2, volet='#7f9aa0', fleurs=(0, 3))
-    immeuble(B, *e(G, 1, 0, .5), 2, '#e6d2b0', dict(col='#d9962b', nom='FROMAGERIE', etal='pain', police=ab, or_='#fff6e2'), 2, volet='#f3efe6', fleurs=(1, 2), chem=(1, 0))
+    immeuble(B, *e(G, 1, 0, .5), 2, '#e6d2b0', dict(col='#d9962b', nom='FROMAGERIE', etal='fromage', police=ab, or_='#fff6e2'), 2, volet='#f3efe6', fleurs=(1, 2), chem=(1, 0))
     immeuble(B, *e(G, 1, .5, 1), 1, '#f4ead6', dict(col='#2c4f86', nom='Boulangerie Tom', etal='pain', police=lob, banne=('#2c4f86', '#fbf6ea')), 2, volet='#8fb0c4', fleurs=(0, 1), chem=(0, 1))
-    immeuble(B, *e(G, 2, 0, 1), 1, '#eddcbf', dict(col='#a8241f', nom='CAFÉ DES ARTISTES', etal='divers', police=lim, banne=('#a8241f', '#a8241f'), cote=-1), 4, volet='#a9b8a0', fleurs=(0, 2), lierre=1)
-    immeuble(B, *e(D, 0, 0, 1), 1, '#f0dfc6', dict(col='#3b3f46', nom='GALERIE', etal='divers', police=lim), 3, volet='#c08a78', fleurs=(0, 1, 2), lierre=-1)
+    immeuble(B, *e(G, 2, 0, 1), 1, '#eddcbf', dict(col='#a8241f', nom='CAFÉ DES ARTISTES', etal='cafe', police=lim, banne=('#a8241f', '#a8241f'), cote=-1), 4, volet='#a9b8a0', fleurs=(0, 2), lierre=1)
+    immeuble(B, *e(D, 0, 0, 1), 1, '#f0dfc6', dict(col='#3b3f46', nom='GALERIE', etal='galerie', police=lim), 3, volet='#c08a78', fleurs=(0, 1, 2), lierre=-1)
     immeuble(B, *e(D, 1, 0, .36), 2, '#e8d8ba', dict(col='#2f7a5c', nom='PHARMACIE', etal='pharmacie', police=ab), 2, fleurs=(1,), chem=(1, 0))
-    immeuble(B, *e(D, 1, .36, .7), 2, '#f3e9d8', dict(col='#c9607a', nom='Pâtisserie', etal='pain', police=lob, banne=('#f7d9df', '#c9607a'), cote=-1), 2, volet='#d9c7b0', fleurs=(0, 2))
-    immeuble(B, *e(D, 1, .7, 1), 3, '#e9dabe', dict(col='#2b3f6a', nom='LA POSTE', etal='livres', police=ab, cote=-1), 2, chem=(1, 1))
-    for k in range(20): B.box('pierre', 3.5, 7.9 + k * .4, -.1, 5.7, .42, .1 + (k + 1) * .16, nuance('#cbbfa8', .07), .02)
-    for q in (1.0, 3.5, 6.0): B.tube('metal', [(q, 7.8, .95), (q, 15.8, 4.1)], .03, '#24302c'); [B.tube('metal', [(q, 7.9 + k * 1.3, k * .52), (q, 7.9 + k * 1.3, .98 + k * .51)], .022, '#24302c') for k in range(7)]
-    B.pousse(Matrix.Translation((0, 0, 0))); reverbere(B, 2.2, 7.5, 3.2, '#24302c'); reverbere(B, 4.8, 7.5, 3.2, '#24302c'); B.tire()
+    immeuble(B, *e(D, 1, .36, .7), 2, '#f3e9d8', dict(col='#c9607a', nom='Pâtisserie', etal='patisserie', police=lob, banne=('#f7d9df', '#c9607a'), cote=-1), 2, volet='#d9c7b0', fleurs=(0, 2))
+    immeuble(B, *e(D, 1, .7, 1), 3, '#e9dabe', dict(col='#2b3f6a', nom='LA POSTE', etal='poste', police=ab, cote=-1), 2, chem=(1, 1))
+    escalier(B, 3.5, 5.76, 7.75, 20, .4, .16, '#cbbfa8')
+    B.pousse(Matrix.Translation((0, 0, 1.0))); [reverbere(B, x, 7.67, 2.35, '#24302c') for x in (.77, 6.23)]; B.tire()   # sur les piles, de part et d'autre des marches
     trottoir(B, G, 1.7, '#cdc4b4', '#a8a49c'); trottoir(B, D, 1.7, '#cdc4b4', '#a8a49c'); paves(B, -26, 26, -14, 8, ('#8f8b88', '#a09a92', '#7f7f82', '#aaa196'), .24, .2, arcs=True)
     # fontaine Wallace
     v = '#1f5a48'; fx, fy = -3.2, .6; B.tour('pierre', fx, fy, 0, [(.85, 0), (.85, .16), (.6, .17), (.6, .3)], '#cbbfa8', 8, False); B.tour('peinture', fx, fy, .3, [(.42, 0), (.42, .15), (.3, .25), (.33, .75), (.45, .85), (.45, .95), (.3, .96)], v, 8, False)
@@ -68,11 +67,11 @@ def construire(B):
     vert = ('#6f9a3e', '#8bb34d', '#577f34', '#a4c25c'); arbre(B, -12.3, 1.3, 5.2, 1.85, vert); arbre(B, 14.6, 1.2, 4.9, 1.7, ('#f3b6c8', '#f9d3dc', '#ec9ab4', '#ffffff'), n=1800)
     reverbere(B, -9.4, 2.2, 3.3, '#24302c'); reverbere(B, -6.6, 3.0, 3.3, '#24302c'); reverbere(B, 11.8, 3.0, 3.3, '#24302c')
     for x, y, c in ((-6.0, 4.6, '#b5322c'), (-4.0, 4.7, '#2c6f5a'), (-1.9, 4.8, '#b5322c'), (0.2, 4.8, '#2c6f5a'), (-1.0, 3.3, '#b5322c')): table_cafe(B, x, y, '#fbf6ea', c)
-    B.glb('bicycle', 8.2, 5.3, .1, .98, -.1); B.obstacle(8.2, 5.3, .7); banc(B, -12.3, -.1, 0, '#3f6b4a'); banc(B, 14.6, -.2, 0, '#3f6b4a'); etal(B, -16.4, -2.6, .55, '#6b7f4a', '#fbf6ea'); etal(B, 18.4, -3.0, -.6, '#c9607a', '#fbf6ea', 2.0); ardoise_menu(B, -8.4, 5.0, .1, 'Menu'); ardoise_menu(B, 2.0, 5.6, -.1, 'Crêpes')
+    velo(B, 8.3, 5.2, 0, -.12); banc(B, -12.3, -.1, 0, '#3f6b4a'); banc(B, 14.6, -.2, 0, '#3f6b4a'); etal(B, -16.4, -2.6, .55, '#6b7f4a', '#fbf6ea'); etal(B, 18.4, -3.0, -.6, '#c9607a', '#fbf6ea', 2.0); ardoise_menu(B, -8.4, 5.0, .1, 'Menu'); ardoise_menu(B, 2.0, 5.6, -.1, 'Crêpes')
     # chevalet de peintre
     ex, ey = 4.6, 1.4; [B.tube('bois', [(ex + a, ey + b, 0), (ex, ey + .05, 1.6)], .022, '#a5784a') for a, b in ((-.38, -.1), (.38, -.1), (0, .5))]; B.pousse(Matrix.Translation((ex, ey - .06, .75)) @ Matrix.Rotation(-.12, 4, 'X')); B.box('mat', 0, 0, 0, .95, .04, .7, '#fbf6ea', .01); B.add('mat', [(-.44, -.025, .04), (.44, -.025, .04), (.44, -.025, .32), (-.44, -.025, .25)], [[0, 1, 2, 3]], '#8fae5a'); B.add('mat', [(-.44, -.026, .25), (.44, -.026, .32), (.44, -.026, .66), (-.44, -.026, .66)], [[0, 1, 2, 3]], '#a9cfe2'); B.boule('mat', .05, -.02, .36, .11, '#ffffff', (1, .1, 1.4)); [B.boule('mat', .05 + s * .17, -.02, .32, .06, '#ffffff', (1, .1, 1.3)) for s in (-1, 1)]; B.tire(); B.obstacle(ex, ey, .55)
-    for x, y in ((7.2, 6.3), (12.9, 5.2), (-15.4, 3.7), (-7.3, 6.2), (.4, 6.2), (6.7, 6.4), (17.2, 2.5)): pot(B, x, y, .26, .42, rnd.choice((('#e0567a', '#ffffff'), ('#e9432f', '#ff7a5a'), ('#a884d8', '#ffffff'))), rnd.choice(('#b8623c', '#5a7f86', '#d8cdb8')))
-    g = ('#fff3cf', '#ffe2a0'); fanions(B, (-6.6, 3.0, 3.7), (2.2, 7.5, 3.6), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 18); fanions(B, (4.8, 7.5, 3.6), (11.8, 3.0, 3.7), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 16)
+    for x, y in ((9.6, 6.2), (12.9, 5.2), (-15.4, 3.7), (-7.3, 6.2), (-.1, 6.45), (7.2, 6.75), (17.2, 2.5)): pot(B, x, y, .26, .42, rnd.choice((('#e0567a', '#ffffff'), ('#e9432f', '#ff7a5a'), ('#a884d8', '#ffffff'))), rnd.choice(('#b8623c', '#5a7f86', '#d8cdb8')))
+    g = ('#fff3cf', '#ffe2a0'); fanions(B, (-6.6, 3.0, 3.7), (.77, 7.67, 3.55), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 18); fanions(B, (6.23, 7.67, 3.55), (11.8, 3.0, 3.7), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 16)
     for s in (-1, 1):
         for k in range(3): B.box('pierre', s * 18, -8.6, k * .26, 12.8, .42, .25, nuance('#d5c9b2', .06), .03)
         for k in range(20): B.feuilles(s * (12 + k * .62), -9.5, .75 + rnd.uniform(0, .3), rnd.uniform(.45, .7), ('#5c8c45', '#7bab57', '#4a7638', '#93b85f'), 300, .1, fleurs=(rnd.choice(('#a884d8', '#ffffff', '#e0567a', '#c5a6ea')),), nf=90)

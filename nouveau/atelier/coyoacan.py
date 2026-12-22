@@ -41,17 +41,15 @@ def construire(B):
     B.fumees = []; ab, lob, ry = 'AbrilFatface-Regular.ttf', 'Lobster-Regular.ttf', 'Rye-Regular.ttf'
     def e(P, k, u0, u1): (ax, ay), (bx, by) = P[k], P[k + 1]; f = lambda u: (ax + (bx - ax) * u, ay + (by - ay) * u); return f(u0), f(u1)
     maison(B, *e(G, 0, 0, .5), '#3f86b8', dict(col='#1f5a86', nom='LIBROS', etal='livres', police=ry, or_='#ffe9b0'), etage=True, bougain=1)
-    maison(B, *e(G, 0, .5, 1), '#f0b13a', dict(col='#c23a2a', nom='Mercado', etal='divers', police=lob, or_='#ffe9b0', banne=('#c23a2a', '#f7efe0')), haut=5.0)
+    maison(B, *e(G, 0, .5, 1), '#f0b13a', dict(col='#c23a2a', nom='Mercado', etal='epicerie', police=lob, or_='#ffe9b0', banne=('#c23a2a', '#f7efe0')), haut=5.0)
     maison(B, *e(G, 1, 0, .48), '#e98aa0', dict(col='#8f2f5a', nom='FARMACIA', etal='pharmacie', police=ab, or_='#ffe9b0'), etage=True)
-    maison(B, *e(G, 1, .48, 1), '#e0633f', dict(col='#1f6f6a', nom='Fonda Lupita', etal='divers', police=lob, or_='#ffe9b0', banne=('#f3c23c', '#1f6f6a')), haut=4.8, tuiles=True, bougain=1)
+    maison(B, *e(G, 1, .48, 1), '#e0633f', dict(col='#1f6f6a', nom='Fonda Lupita', etal='poterie', police=lob, or_='#ffe9b0', banne=('#f3c23c', '#1f6f6a')), haut=4.8, tuiles=True, bougain=1)
     maison(B, *e(D, 0, 0, .5), '#4aa08c', dict(col='#e0902a', nom='Panadería Tom', etal='pain', police=lob, or_='#fff6e2', banne=('#e0902a', '#f7efe0')), haut=4.8, tuiles=True, bougain=-1)
     maison(B, *e(D, 0, .5, 1), '#f3d9a8', dict(col='#b8327a', nom='FLORES', etal='fleurs', police=ry, or_='#ffe9b0', cote=-1), etage=True)
-    maison(B, *e(D, 1, 0, .5), '#d9483a', dict(col='#27508f', nom='CORREOS', etal='livres', police=ab, or_='#ffe9b0'), haut=5.0)
-    maison(B, *e(D, 1, .5, 1), '#8a6ab8', dict(col='#e9b53a', nom='Artesanías', etal='divers', police=lob, or_='#5a2a1f', cote=-1), etage=True, bougain=-1)
-    trottoir(B, G, 1.6, '#d9a184', '#c9b49a'); trottoir(B, D, 1.6, '#d9a184', '#c9b49a'); paves(B, -26, 26, -14, 24, ('#c79a80', '#b98a74', '#d3aa8c', '#b5917f', '#cfa38e'), .46, .3, dedans=lambda x, y: ((x) ** 2 + (y - .6) ** 2 > 19.1) and (y < 8.2 or abs(x) < 6))
-    for k in range(9):
-        q = .7 + k * .44; m = max(6, int(2 * math.pi * q / .6))
-        for i in range(m): a = (i + k * .5) * 2 * math.pi / m; B.box('pave', q * math.cos(a), .6 + q * math.sin(a), -.12, .42, 2 * math.pi * q / m - .02, .13, nuance(('#e9d3b0', '#2f6fb0', '#e9d3b0')[(i + k) % 3] if k in (6, 7) else '#e3c8a4', .1), .02, R=Matrix.Rotation(a, 3, 'Z'))
+    maison(B, *e(D, 1, 0, .5), '#d9483a', dict(col='#27508f', nom='CORREOS', etal='poste', police=ab, or_='#ffe9b0'), haut=5.0)
+    maison(B, *e(D, 1, .5, 1), '#8a6ab8', dict(col='#e9b53a', nom='Artesanías', etal='poterie', police=lob, or_='#5a2a1f', cote=-1), etage=True, bougain=-1)
+    trottoir(B, G, 1.6, '#d9a184', '#c9b49a'); trottoir(B, D, 1.6, '#d9a184', '#c9b49a'); paves(B, -26, 26, -14, 24, ('#c79a80', '#b98a74', '#d3aa8c', '#b5917f', '#cfa38e'), .46, .3, dedans=lambda x, y: ((x) ** 2 + (y - .6) ** 2 > 17.6) and (y < 8.2 or abs(x) < 6))
+    rosace(B, 0, .6, .7, .44, 9, .6, lambda k, i: nuance(('#e9d3b0', '#2f6fb0', '#e9d3b0')[(i + k) % 3] if k in (6, 7) else '#e3c8a4', .1))
     # le kiosque
     f = '#1f5f52'; B.tour('pierre', 0, .6, 0, [(1.95, 0), (1.95, .5), (2.05, .52), (2.05, .62), (0, .62)], '#d8b48c', 8, False)
     for k in range(3): B.box('pierre', 0, -1.35 - .28 * k, 0, 1.3, .3, .5 - .16 * k, '#d8b48c', .02)
@@ -67,7 +65,7 @@ def construire(B):
     pc = ('#e0368f', '#f3c23c', '#2f8fc0', '#e9632f', '#6ab04a', '#8a5ac0'); fanions(B, (-12.5, 6.0, 5.4), (0, .6, 5.0), pc, .55, 20, True); fanions(B, (0, .6, 5.0), (12.5, 6.0, 5.4), pc, .55, 20, True); fanions(B, (-5.2, 7.2, 4.9), (5.2, 7.2, 4.9), pc, .6, 17, True)
     etal(B, -15.6, -2.8, .5, '#c23a2a', '#f3c23c'); etal(B, 16.0, -2.8, -.5, '#1f6f6a', '#f7efe0'); etal(B, -14.0, 2.8, .3, '#e0368f', '#f7efe0', 1.9)
     for x, y, c in ((-9.9, 4.6, '#c23a2a'), (7.2, 5.1, '#2f8fc0'), (9.3, 4.8, '#e0902a')): table_cafe(B, x, y, '#fff6e2', c)
-    B.glb('bicycle', 13.0, 4.5, .1, .98, -.2); B.obstacle(13, 4.5, .7); ardoise_menu(B, 5.9, 5.2, -.1, 'Conchas'); ardoise_menu(B, -12.2, 4.4, .15, 'Tacos'); boite_lettres(B, 17.6, 2.3)
+    velo(B, 13.0, 4.2, 0, -.3, '#c23a2a'); ardoise_menu(B, 5.9, 5.2, -.1, 'Conchas'); ardoise_menu(B, -12.2, 4.4, .15, 'Tacos'); boite_lettres(B, 17.6, 2.3)
     for x, y in ((-5.6, 6.1), (5.6, 6.1), (-15.6, 3.6), (15.4, 3.8), (-19.4, .4), (11.2, 5.0), (2.6, 7.9), (-2.6, 7.9)): pot(B, x, y, .3, .5, rnd.choice((('#e9432f', '#ff8fb0'), ('#f3c23c', '#ff8a3a'), ('#ff5fa2', '#ffffff'))), rnd.choice(('#2f6fb0', '#c8562f', '#e0a03a')))
     for x, y in ((-3.9, 6.6), (3.9, 6.6)): B.tour('mat', x, y, 0, [(.32, 0), (.42, .6), (.34, .6)], '#2f6fb0', 14); [B.tour('feuille', x + q, y, .5, [(.13, 0), (.16, .5), (.14, h), (.03, h + .1)], '#4f8a4a', 10) for q, h in ((0, 1.7), (.27, 1.0), (-.26, .8))]; B.obstacle(x, y, .5)
     for s in (-1, 1):
