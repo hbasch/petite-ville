@@ -32,9 +32,9 @@ def pente(B, x0, z0, x1, z1, trous):
             y += .3
         r += 1
     for u0, u1, v0, v1 in trous:
-        for v in (v0, v1): B.box('peinture', (u0 + u1) / 2, v, .03, u1 - u0 + .14, .08, .24, '#fbf7ee', .01)
-        for u in (u0, u1): B.box('peinture', u, (v0 + v1) / 2, .03, .08, v1 - v0, .24, '#fbf7ee', .01)
-        B.box('peinture', (u0 + u1) / 2, (v0 + v1) / 2, .1, u1 - u0, .04, .05, '#fbf7ee', .006)
+        for v, q in ((v0, -1), (v1, 1)): B.box('zinc', (u0 + u1) / 2, v + q * .07, .05, u1 - u0 + .4, .2, .24, '#6d7b84', .015); B.box('peinture', (u0 + u1) / 2, v, .0, u1 - u0, .07, .26, '#fbf7ee', .01)
+        for u, q in ((u0, -1), (u1, 1)): B.box('zinc', u + q * .07, (v0 + v1) / 2, .05, .2, v1 - v0 + .4, .24, '#6d7b84', .015); B.box('peinture', u, (v0 + v1) / 2, .0, .07, v1 - v0, .26, '#fbf7ee', .01)
+        B.box('peinture', (u0 + u1) / 2, (v0 + v1) / 2, .14, u1 - u0, .045, .05, '#fbf7ee', .006)
     B.tire()
 def poutre(B, p, q, e=.17, c=BOIS, y=0):
     (x0, z0), (x1, z1) = p, q; L = math.hypot(x1 - x0, z1 - z0); B.box('bois', (x0 + x1) / 2, y, (z0 + z1) / 2 - e / 2, L, e, e, nuance(c, .07), .02, R=Matrix.Rotation(-math.atan2(z1 - z0, x1 - x0), 3, 'Y'))

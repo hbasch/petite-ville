@@ -50,7 +50,7 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
 - Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur, Jack et les scènes nouvelles sont muets). Rien à Coyoacán ni à Montmartre. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
-- Pas encore d'intérieurs ni de maison à meubler : ces scènes se passent sur la place et se racontent.
+- Une seule maison à meubler, à Édimbourg (voir « La maison ») ; ailleurs, ces scènes se passent sur la place et se racontent.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
 ## Le micro
@@ -62,3 +62,11 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
 
 `sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
+
+## La maison
+
+- `moteur/maison.js` fait tout (entrer, placer, parler à Tom et Maya, potager) ; `jeu.js` lui passe la main quand `MA.actif()`. Pour ouvrir une maison dans une autre ville : l'ajouter à `MAISONS`, puis `maisons/<ville>/`, `langues/maison/<ville>.json` et un module d'atelier comme `grenier.py`.
+- **Un nouveau meuble** : une fonction dans `atelier/meubles.py` (un gris pur sur `tissu` ou `peinture` = partie que le joueur peut teindre), sa taille dans `F` de `maison.js`, son nom et ses deux phrases dans `langues/maison/<ville>.json`.
+- **Refaire les fichiers 3D** (environ 1 min 30) : dans `atelier/`, `python cuire.py meubles <dossier> 48` puis `python ranger.py <dossier> meubles <sortie>` vers `maisons/meubles/` ; de même `grenier` (24) vers `maisons/edimbourg/`, avec `grenier-decor.json` (renommé `decor.json`) et les trois `grenier-*-lumiere.png`.
+- Les zones interdites aux meubles (poêle, trappe, porte, bacs) sont dans `PRIS`, à changer si le décor bouge.
+- Mémoire du joueur : `chatter_maison` (objets gagnés par ville, écrit aussi par les chapitres) et `chatter_chezmoi_<ville>` (places, couleurs, potager).

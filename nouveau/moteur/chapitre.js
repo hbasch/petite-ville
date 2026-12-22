@@ -15,14 +15,14 @@ const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
 const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const ARRET = Symbol('conversation fermée');
-let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, tour = 0, rompre = null, recit = false;
+let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, tour = 0, rompre = null, recit = false; const VUS = {}; /* narrations déjà lues : elles ne reviennent pas quand on ressort de la maison */
 
 /* ---------- charger ---------- */
 export async function charger(ville) { UI = UI || await json('langues/chapitres/interface.json'); const [h, t] = await Promise.all([json(`histoires/${ville}-1.json`), json(`langues/chapitres/${ville}-1.json`)]); return { ville, h, t }; }
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
 export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
 export function demarrer(c, jeu) {
-  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = {}; C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
+  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[c.ville] || (VUS[c.ville] = {}); C.retient = s.retient || {}; C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
   for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
@@ -127,4 +127,4 @@ export async function accueil(aide) {
   UI = UI || await json('langues/chapitres/interface.json'); const u = UI[aide]; if (!$('#r3')) $('#partir').before(el('p', { id: 'q3' }), el('div', { id: 'r3' })); $('#q3').textContent = u.niveau;
   $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
 }
-export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; b.onclick = () => { $('#fin').classList.remove('la'); garder('chatter_ch1_' + C.ville, {}); J.ville(C.ville, true); }; }
+export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; b.onclick = () => { $('#fin').classList.remove('la'); garder('chatter_ch1_' + C.ville, {}); delete VUS[C.ville]; J.ville(C.ville, true); }; }

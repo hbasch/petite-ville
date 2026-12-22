@@ -15,3 +15,4 @@
 #demain{display:none}.maison #demain{display:block;margin-top:.3rem;min-height:2.6rem;padding:0 .8rem;border-radius:.8rem;background:var(--creux);font-weight:700}
 @media(max-width:760px){#objet{grid-template-columns:1fr;padding:.8rem 1rem;gap:.55rem}.teintes,.gestes{grid-column:1;grid-row:auto;justify-content:start}.gestes button{flex:1}#objet .nom b{font-size:1.55rem}#reserve{width:94vw}#reserve button{width:5.4rem}#reserve img{width:3.6rem;height:3.6rem}#chezmoi span,.maison #menu span{display:none}#chezmoi,.maison #menu{padding:0;width:3rem;justify-content:center}.objet img{width:4.4rem;height:4.4rem}#mot{font-size:1.1rem;top:17%}}
 @media(min-width:900px){#reserve{left:auto;right:1rem;max-width:min(60vw,56rem);transform:translate(0,1.5rem)}#reserve.la{transform:none}}
+@media(max-width:760px){body:has(#chezmoi:not([hidden])) #mission{top:calc(4.4rem + env(safe-area-inset-top));max-width:calc(100vw - 2rem)}.gestes button{padding:0 .5rem;white-space:nowrap}}
