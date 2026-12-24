@@ -20,6 +20,11 @@ export const sons = {
   choix: () => { note(587, { d: .07, v: .05 }); note(880, { d: .11, v: .05, quand: .06 }); },
   ouvre: () => note(420, { d: .09, v: .045, glisse: 1.5 }),
   objectif: () => accord([523, 659, 784], { v: .045 }),
+  /* retrouver une phrase : chaque mot posé monte d'une note ; une erreur descend ; une bougie s'allume */
+  pose: n => note([523, 587, 659, 698, 784, 880, 988, 1047][Math.min(n, 8) - 1], { d: .16, v: .05 }),
+  rate: () => note(233, { d: .2, v: .05, glisse: .75 }),
+  trouve: () => accord([659, 784, 1047], { v: .045 }),
+  flamme: n => accord([523, 587, 659, 784, 880, 1047, 1175].slice(n, n + 1).flatMap(f => [f, f * 1.5]), { v: .04, d: .4 }),
   bravo: () => accord([523, 659, 784, 1047, 1319], { v: .05 })
 };
 /* la réplique enregistrée qui joue : pendant qu'on l'entend, les lettres s'écrivent sans bruit */
@@ -32,7 +37,7 @@ let ecrit = null;
 export function ecrire(el, qui) {
   if (ecrit) ecrit.fin(); const P = $('#parole'), texte = el.textContent, a = document.createElement('span'), b = document.createElement('span'); b.className = 'reste'; el.replaceChildren(a, b);
   $('#bulle').style.setProperty('--perso', COULEURS[code(qui) % COULEURS.length]); const ton = 340 + (code(qui) % 7) * 55, t0 = performance.now(); let n = 0;
-  const e = ecrit = { fin() { clearInterval(e.h); if (ecrit === e) ecrit = null; a.textContent = texte; b.textContent = ''; P.classList.remove('ecrit'); tous('#reponses button').forEach(x => { x.disabled = x.classList.contains('place'); }); } };
+  const e = ecrit = { fin() { clearInterval(e.h); if (ecrit === e) ecrit = null; a.textContent = texte; b.textContent = ''; P.classList.remove('ecrit'); el.dispatchEvent(new CustomEvent('ecrit', { bubbles: true })); tous('#reponses button').forEach(x => { x.disabled = x.classList.contains('place'); }); } };
   if (!texte || matchMedia('(prefers-reduced-motion:reduce)').matches) return e.fin();
   P.classList.add('ecrit'); b.textContent = texte; sons.ouvre();
   e.h = setInterval(() => { const m = Math.min(texte.length, Math.floor((performance.now() - t0) / 1000 * VITESSE)); if (m > n) { const parle = voixEnCours && !voixEnCours.paused && !voixEnCours.ended; for (let k = n; k < m; k++) if (k % 3 === 0 && /\p{L}/u.test(texte[k]) && !parle) { sons.lettre(ton); break; } n = m; a.textContent = texte.slice(0, n); b.textContent = texte.slice(n); } if (n >= texte.length) e.fin(); }, 30);
