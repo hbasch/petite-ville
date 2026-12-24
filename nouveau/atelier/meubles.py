@@ -173,17 +173,83 @@ def cadre(B):
     B.prisme('mat', [(-.14, .076), (.14, .076), (.125, .2), (.06, .245), (-.06, .245), (-.125, .2)], -.056, -.047, '#4f6b52'); B.prisme('mat', [(-.035, .245), (.035, .245), (0, .17)], -.06, -.055, '#fdf8ea'); B.boule('mat', 0, -.05, .32, .072, '#e8b792', (.95, .22, 1.1)); [B.boule('mat', s * .072, -.05, .32, .02, '#e8b792', (1, .3, 1), 1) for s in (-1, 1)]
     B.boule('mat', 0, -.057, .29, .058, '#f4f0e6', (1, .22, .8)); [B.boule('mat', s * .027, -.067, .335, .008, '#2a2233', (1, .4, 1), 1) for s in (-1, 1)]; B.boule('mat', 0, -.068, .315, .014, '#dd9f7c', (1, .5, 1), 1); B.box('mat', 0, -.062, .366, .2, .018, .016, '#5a4a3a', .004); B.prisme('mat', [(-.075, .376), (.075, .376), (.06, .44), (-.055, .45)], -.066, -.05, '#6a5a48'); B.box('mat', 0, -.068, .38, .152, .004, .018, '#b5322c', 0)
     B.boule('mat', .08, -.062, .14, .045, '#5c8c45', (1.1, .25, .9), 1); [B.boule('mat', .08 + x, -.07, .16 + z, .021, '#f6c52e', (1, .4, 1), 1) for x, z in ((-.035, .0), (.0, .025), (.035, .0), (-.015, -.02), (.02, -.018))]
+# ---------- les cadeaux des chapitres 2 (Coyoacán, Montmartre) et 3 ----------
+FACE = Matrix.Rotation(math.pi / 2, 4, 'X')   # un tour couché, face vers -y
+def guitare(B):
+    [B.tube('bois', [(s * .13, .1, 0), (s * .1, .0, .16), (s * .1, -.1, .13)], .014, '#4a3428', 7) for s in (-1, 1)]; B.tube('bois', [(0, .17, 0), (0, .06, .5)], .014, '#4a3428', 7)
+    B.pousse(Matrix.Translation((0, .0, .15)) @ Matrix.Rotation(-.16, 4, 'X'))
+    for z, r in ((.2, .2), (.45, .148)): B.pousse(Matrix.Translation((0, .045, z)) @ FACE); B.tour('bois', 0, 0, 0, [(0, 0), (r, 0), (r + .004, .012), (r + .004, .088), (r, .1), (0, .1)], BOIS, 30); B.tour('peinture', 0, 0, .1, [(r - .012, 0), (r - .016, .004), (0, .004)], TEINT, 30); B.tire()
+    B.box('peinture', 0, -.0565, .27, .24, .008, .13, TEINT, 0); B.pousse(Matrix.Translation((0, -.058, .36)) @ FACE); B.tour('mat', 0, 0, 0, [(.062, 0), (.06, .006), (0, .006)], '#f6ead0', 24); B.tour('mat', 0, 0, .005, [(.048, 0), (.046, .003), (0, .003)], '#2a1a14', 24); B.tire()
+    B.box('bois', 0, -.066, .13, .13, .016, .024, '#3a241a', .004); B.box('bois', 0, -.056, .42, .046, .03, .6, '#4a2f20', .006); B.box('bois', 0, -.052, 1.02, .08, .026, .14, BOIS, .012); [B.boule('metal', s * .052, -.052, 1.05 + k * .036, .012, OR, n=1) for s in (-1, 1) for k in range(3)]; [B.box('metal', -.014 + k * .0094, -.075, .14, .0028, .003, .89, '#fdf6e6', 0) for k in range(4)]; [B.box('metal', 0, -.073, .58 + k * .07, .046, .004, .005, '#d8dcde', 0) for k in range(6)]; B.tire()
+    B.tube('tissu', [(.05, -.03, 1.1), (.2, .0, .8), (.17, .06, .3)], .012, '#d9447e', 6)
+def molcajete(B):
+    P = '#6a6568'; [B.tour('pierre', .1 * math.cos(q), .1 * math.sin(q), 0, [(.02, 0), (.035, .06), (.04, .09)], P, 10) for q in (1.57, 3.66, 5.76)]; B.tour('pierre', 0, 0, .06, [(.05, 0), (.13, .03), (.185, .1), (.19, .13), (.165, .13), (.14, .1), (0, .085)], P, 26)
+    B.tour('mat', 0, 0, .155, [(.15, 0), (.08, .008), (0, .01)], '#6fa03c', 22); [B.box('mat', .1 * math.cos(k * 2.1) * (.5 + k % 3 * .25), .1 * math.sin(k * 2.1) * (.5 + k % 3 * .25), .162, .02, .02, .008, ('#e2553f', '#f6f0dc', '#3f7535')[k % 3], .003) for k in range(9)]; B.tube('pierre', [(.03, .0, .17), (.15, .05, .31)], .035, '#7a7478', 10, .024); B.boule('pierre', .152, .051, .315, .026, '#7a7478', n=1)
+def photo(B, fond, gens):
+    """une photo encadrée ; gens : (x, échelle, peau, cheveux, habit, ce qu'on ajoute)"""
+    w, h = .46, .58; B.box('bois', 0, -.018, 0, w, .036, h, OR, .014); B.box('mat', 0, -.036, .035, w - .07, .012, h - .07, '#f6ecd6', 0); B.box('mat', 0, -.043, .075, w - .15, .008, h - .15, fond, 0)
+    for x, e, peau, poil, habit, plus in gens:
+        B.pousse(Matrix.Translation((x, -.047, .078)) @ Matrix.Diagonal((e, 1, e, 1))); B.prisme('mat', [(-.1, 0), (.1, 0), (.085, .13), (.04, .17), (-.04, .17), (-.085, .13)], -.012, 0, habit)
+        if plus == 'chignon': B.boule('mat', 0, -.004, .32, .036, poil, (1, .2, .9)); [B.boule('mat', q * .034, -.018, .298 - abs(q) * .012, .014, '#f6a02e', (1, .4, 1), 1) for q in (-1, 0, 1)]
+        B.boule('mat', 0, -.004, .245, .066, poil, (1.02, .16, 1.05)); B.boule('mat', 0, -.012, .23, .054, peau, (.95, .22, 1.08)); [B.boule('mat', s * .02, -.022, .236, .006, '#2a2233', (1, .4, 1), 1) for s in (-1, 1)]; B.box('mat', 0, -.0235, .205, .024, .003, .006, '#a8443a', 0)
+        if plus == 'noeud': [B.prisme('mat', [(0, .165), (s * .04, .145), (s * .04, .185)][::s], -.022, -.014, '#c4423a') for s in (-1, 1)]; B.boule('mat', .02, -.016, .06, .058, '#c9803c', (1.1, .16, .9)); B.box('mat', -.05, -.024, .055, .11, .006, .016, '#5a3826', 0); B.boule('mat', .02, -.026, .062, .016, '#2a1a14', (1, .2, 1), 1)
+        if plus == 'beret': B.boule('mat', -.012, -.014, .29, .062, '#c4423a', (1.1, .24, .42))
+        if plus == 'lunettes': [B.boule('mat', s * .021, -.024, .236, .017, '#4a3a2e', (1, .12, 1), 1) for s in (-1, 1)]; [B.boule('mat', s * .021, -.027, .236, .012, '#dfeaf0', (1, .12, 1), 1) for s in (-1, 1)]
+        B.tire()
+def cadre_mx(B): photo(B, '#f3d9a8', [(-.066, 1.12, '#c98a62', '#2f211c', '#c4326a', 'chignon'), (.074, 1.12, '#dba27c', '#3a2a22', '#3f4f6b', 'noeud')])
+def cadre_fr(B): photo(B, '#c4d4d8', [(-.088, .84, '#e8b792', '#e4dfd6', '#4f6b52', 'lunettes'), (.0, 1.02, '#7a4a32', '#241a16', '#c4326a', ''), (.09, .9, '#e2ac86', '#6a4a34', '#e0a02e', 'beret')])
+def gramophone(B):
+    B.tour('bois', 0, 0, 0, [(.2, 0), (.2, .03), (.05, .07), (.04, .3), (.07, .52), (.2, .56), (.2, .58), (0, .58)], BOIS, 22); B.box('bois', 0, 0, .58, .42, .42, .16, BOIS, .02); B.box('bois', 0, -.005, .6, .35, .425, .1, CLAIR, .008); B.box('metal', 0, 0, .74, .38, .38, .01, OR, .004)
+    B.tour('mat', 0, -.02, .75, [(.165, 0), (.165, .012), (.05, .014)], '#2a2228', 30); B.tour('mat', 0, -.02, .763, [(.05, 0), (0, .002)], '#d23a2e', 20); [B.tour('mat', 0, -.02, .763, [(r, 0), (r - .006, .0015)], '#4a4048', 28) for r in (.08, .11, .14)]; B.tube('metal', [(.215, 0, .66), (.27, 0, .66), (.27, 0, .6)], .01, '#d8dcde', 6)
+    B.tube('metal', [(.0, -.05, .775), (.09, .06, .79), (.12, .15, .82), (.06, .17, .98), (-.01, .1, 1.08)], .017, OR, 9, .024); B.pousse(Matrix.Translation((-.01, .1, 1.07)) @ Matrix.Rotation(.75, 4, 'X')); B.tour('metal', 0, 0, 0, [(.024, 0), (.04, .1), (.08, .22), (.15, .32), (.25, .38), (.262, .384), (.245, .372), (.14, .3), (.06, .2), (0, .1)], TEINT, 26); B.tour('metal', 0, 0, .376, [(.258, 0), (.268, .01), (.252, .012)], OR, 26); B.tire()
+def chevalet(B):
+    [B.tube('bois', [(s * .34, -.1, 0), (s * .05, .1, 1.62)], .02, CLAIR, 8) for s in (-1, 1)]; B.tube('bois', [(0, .42, 0), (0, .1, 1.55)], .02, CLAIR, 8); B.box('bois', 0, -.06, .56, .8, .09, .04, CLAIR, .008); B.box('bois', 0, .08, 1.42, .2, .05, .06, CLAIR, .008); B.pousse(Matrix.Translation((0, -.02, .6)) @ Matrix.Rotation(-.12, 4, 'X')); toile(B, 'fr'); B.tire()
+    B.tour('mat', .3, -.08, .6, [(.0, 0), (.04, 0), (.045, .07), (.038, .07)], '#8fb0b8', 12); [B.tube('bois', [(.3, -.08, .62), (.3 + a, -.08 + b, .78)], .006, c, 5) for a, b, c in ((.03, .02, '#d23a2e'), (-.03, .01, '#3f74b8'), (.0, -.03, '#e0a02e'))]
+def papel(B):
+    n = 6; f = lambda x: .36 - .07 * (1 - (x / .82) ** 2); B.tube('mat', [(x, -.02, f(x)) for x in np.linspace(-.82, .82, 13)], .007, '#f6ead0', 5)
+    for k in range(n):
+        x = -.68 + k * .272; z = f(x); c = ('#e0438a', '#f6a02e', '#3f9a8f', '#7a4ab0', '#e2553f', '#4f8fd0')[k]; B.box('mat', x, -.024, z - .2, .235, .008, .2, c, 0); [B.box('mat', x - .088 + j * .0587, -.024, z - .235, .04, .008, .036, c, 0) for j in range(4)]
+        for a, b in ((-.06, .06), (.06, .06), (0, .1), (-.06, .15), (.06, .15)): B.boule('mat', x + a, -.028, z - b, .019, '#fdf3dc', (1, .2, 1.2), 1)
+def guirlande(B):
+    f = lambda x: .3 - .12 * abs(math.sin(x * 3.9)); B.tube('mat', [(x, -.03, f(x)) for x in np.linspace(-.8, .8, 25)], .008, '#3a4a3a', 5)
+    for k in range(9): x = -.72 + k * .18; z = f(x); B.tube('mat', [(x, -.03, z), (x, -.035, z - .035)], .012, '#3a4a3a', 6); B.boule('lueur', x, -.036, z - .065, .034, ('#ffd08a', '#ffb0a0', '#ffe6a8', '#b8e0c8')[k % 4], (1, 1, 1.2), 1)
+def fanions(B):
+    f = lambda x: .32 - .1 * (1 - (x / .82) ** 2); B.tube('mat', [(x, -.02, f(x)) for x in np.linspace(-.82, .82, 13)], .008, '#f6ead0', 5)
+    for k in range(7):
+        x = -.7 + k * .233; z = f(x); B.prisme('mat', [(x - .1, z), (x, z - .24), (x + .1, z)], -.028, -.02, ('#2f5f9a', '#f6ead0', '#c4423a', '#e0a02e')[k % 4]); B.prisme('mat', [(x - .05, z - .02), (x, z - .14), (x + .05, z - .02)], -.032, -.028, ('#f6ead0', '#c4423a', '#f6ead0', '#2f5f9a')[k % 4])
+def ofrenda(B):
+    for k, (h, y, c) in enumerate(((.42, -.0, '#e0438a'), (.74, .14, '#f6a02e'), (1.02, .27, '#7a4ab0'))): B.box('tissu', 0, y, 0, 1.3 - k * .12, .8 - k * .28, h, c, .012); B.box('mat', 0, y - (.8 - k * .28) / 2 - .006, h - .13, 1.3 - k * .12, .008, .12, '#fdf3dc', 0); [B.boule('mat', x, y - (.8 - k * .28) / 2 - .012, h - .075, .026, c, (1, .2, 1), 1) for x in np.linspace(-.52 + k * .05, .52 - k * .05, 8)]
+    r = lambda x, y, z, q=.045: (B.boule('feuille', x, y, z, q, nuance('#f28a1e', .1), (1, 1, .8), 1), B.boule('feuille', x, y, z + q * .5, q * .6, nuance('#f6b03a', .08), (1, 1, .8), 1))
+    t = np.linspace(0, math.pi, 27); [r(.58 * math.cos(q), .33, .98 + .62 * math.sin(q), .052) for q in t]; B.tube('feuille', [(.58 * math.cos(q), .345, .98 + .62 * math.sin(q)) for q in t], .03, '#4f7d3a', 6)
+    B.pousse(Matrix.Translation((0, .3, 1.02)) @ Matrix.Diagonal((.78, 1, .78, 1))); cadre_mx(B); B.tire(); [r(x, .16, 1.05, .035) for x in (-.4, -.33, .33, .4)]
+    for x, y, z, h in ((-.46, .0, .74, .12), (.46, .0, .74, .12), (-.52, -.3, .42, .15), (.52, -.3, .42, .15), (-.27, .0, .74, .08), (.27, .0, .74, .08)): B.tour('mat', x, y, z, [(.034, 0), (.034, h), (0, h)], '#fdf6e6', 12); B.boule('lueur', x, y, z + h + .024, .017, '#ffd08a', (1, 1, 1.7), 1)
+    B.boule('mat', 0, -.02, .77, .1, '#c98a45', (1, 1, .5)); [B.tube('mat', [(.085 * math.cos(q), -.02 + .085 * math.sin(q), .78), (0, -.02, .825), (-.085 * math.cos(q), -.02 - .085 * math.sin(q), .78)], .015, '#d9a35c', 6) for q in (.8, 2.36)]; B.boule('mat', 0, -.02, .835, .022, '#d9a35c', n=1)
+    B.tour('mat', -.2, -.24, .42, [(.1, 0), (.12, .02), (.03, .025), (0, .025)], '#fdf6e6', 22); B.boule('mat', -.2, -.24, .45, .075, '#4a2a1e', (1.1, 1, .5)); [B.boule('mat', -.2 + a, -.24 + b, .487, .007, '#f6ead0', n=1) for a, b in ((0, 0), (.03, .02), (-.03, .01), (.01, -.04), (-.02, -.03))]; B.tour('vitre', .06, -.26, .42, [(.032, 0), (.04, .12)], '#b9d2dc', 14); [r(x, y, .45, .04) for x, y in ((.22, -.3), (.3, -.24), (.26, -.18), (.35, -.31), (-.38, -.3), (-.34, -.2))]
+def tonneau(B):
+    B.tour('bois', 0, 0, 0, [(.25, 0), (.29, .14), (.31, .36), (.31, .44), (.29, .66), (.25, .8), (.235, .8), (.235, .775), (0, .775)], BOIS, 24); [B.tour('metal', 0, 0, z, [(r, 0), (r + .012, .005), (r + .012, .045), (r, .05)], '#5a5f62', 24) for z, r in ((.06, .266), (.2, .299), (.54, .303), (.69, .272))]; [B.box('bois', .312 * math.cos(q), .312 * math.sin(q), .26, .004, .004, .26, '#3a241a', 0) for q in np.arange(12) * .5236]
+    B.box('bois', 0, 0, .776, .44, .02, .008, CLAIR, 0); B.tour('bois', 0, 0, .784, [(.3, 0), (.31, .01), (.31, .03), (.3, .04), (0, .04)], CLAIR, 28); B.pousse(Matrix.Translation((0, -.3, .3)) @ FACE); B.tour('bois', 0, 0, 0, [(.03, 0), (.026, .06), (0, .06)], CLAIR, 12); B.tire(); B.boule('peinture', .1, -.312, .44, .02, '#5a2f6e', n=1); [B.boule('peinture', .1 + a, -.314, .44 - b, .019, nuance('#5a2f6e', .1), n=1) for a, b in ((-.03, .0), (.03, .0), (-.015, .028), (.017, .03), (0, .058))]; B.boule('feuille', .1, -.315, .475, .03, '#5c8c45', (1.3, .3, .8), 1)
+def cornemuse(B):
+    B.boule('tissu', 0, 0, .16, .17, '#b5322c', (1.35, .75, .85)); [B.boule('tissu', x, 0, .16, .17 * e, c, (.12, .77 , .87), 2) for x, e, c in ((-.13, .84, '#2f4f3a'), (-.04, 1.005, '#2f4f3a'), (.05, 1.0, '#f0c75a'), (.13, .84, '#2f4f3a'))]
+    for a, h in ((-.12, .52), (-.02, .4), (.07, .4)): B.tube('bois', [(-.05 + a * .5, .02, .26), (a * 1.7, .1, .28 + h)], .017, '#2a1d1a', 9); [B.boule('mat', (-.05 + a * .5) * (1 - q) + a * 1.7 * q, .02 + .08 * q, .26 + (.02 + h) * q, .027, '#f6ead0', (1, 1, .7), 1) for q in (.15, .6, 1)]
+    B.tube('tissu', [(-.105, .1, .72), (.0, .06, .6), (.115, .1, .62)], .008, '#e0a02e', 5); B.tube('bois', [(.2, -.04, .12), (.32, -.12, .03)], .016, '#2a1d1a', 9, .024); B.tube('bois', [(.16, 0, .26), (.27, -.05, .42)], .012, '#2a1d1a', 8)
+def piano(B):
+    w = 1.44; B.box('bois', 0, .14, 0, w, .3, 1.16, BOIS, .02); B.box('bois', 0, .12, 1.16, w + .06, .38, .04, BOIS, .012); B.box('bois', 0, -.1, .6, w, .32, .09, BOIS, .015); [B.box('bois', s * (w / 2 - .05), -.2, 0, .08, .08, .62, BOIS, .012) for s in (-1, 1)]; [B.box('bois', s * (w / 2 - .035), -.1, .69, .07, .32, .09, BOIS, .015) for s in (-1, 1)]
+    n = 28; e = (w - .16) / n; [B.box('mat', -(w - .16) / 2 + (k + .5) * e, -.14, .69, e - .004, .2, .022, '#fdfaf0', .002) for k in range(n)]; [B.box('mat', -(w - .16) / 2 + (k + 1) * e, -.1, .71, e * .55, .12, .02, '#1f1a1c', .002) for k in range(n - 1) if k % 7 not in (2, 6)]
+    B.box('bois', 0, -.014, .84, .62, .01, .24, CLAIR, .004); [B.box('mat', s * .11, -.03, .86, .2, .008, .26, '#fdf8ea', 0) for s in (-1, 1)]; [B.box('mat', s * .11, -.0355, .9 + k * .05, .16, .003, .004, '#6a5a48', 0) for s in (-1, 1) for k in range(4)]; [B.boule('mat', s * .11 - .06 + k * .04, -.036, .91 + (k * 7 % 5) * .035, .009, '#2a2233', (1.2, .3, .9), 1) for s in (-1, 1) for k in range(4)]
+    [B.box('bois', s * .5, -.014, .82, .26, .008, .26, CLAIR, .006) for s in (-1, 1)]; [B.box('metal', s * .07, -.05, .05, .05, .12, .014, OR, .004) for s in (-1, 1)]
+    B.box('bois', 0, -.62, .4, .62, .3, .05, BOIS, .012); B.box('tissu', 0, -.62, .45, .6, .28, .05, TEINT, .02, 2); [B.box('bois', a * .26, -.62 + b * .11, 0, .045, .045, .4, BOIS, .006) for a in (-1, 1) for b in (-1, 1)]
 PIECES = dict(lit=lit, table=table, chaise=chaise, fauteuil=fauteuil, tabouret=tabouret, lampe=lampe, tapis=tapis, bibliotheque=bibliotheque, coffre=coffre, armoire=armoire, plante=plante, sac=sac, brosse=brosse, theiere=theiere_, radio=radio, horloge=horloge, tableau=tableau_, miroir=miroir, marmite=marmite, panier=panier, vase=vase, semis=semis,
     cobija=cobija, catre=catre, matelas=matelas, cle=cle, panier_mx=lambda B: panier_de(B, 'mx'), panier_fr=lambda B: panier_de(B, 'fr'), tableau_mx=lambda B: toile(B, 'mx'), tableau_fr=lambda B: toile(B, 'fr'))
 for n_, f_ in (('carrots', carotte), ('leeks', poireau), ('roses', rosier), ('tomates', tomate), ('chiles', piment), ('cempasuchil', cempasuchil), ('radis', radis), ('haricots', haricot), ('vigne', vigne)):
     for k_ in range(3): PIECES[f'{n_}{k_ + 1}'] = lambda B, f=f_, k=k_: f(B, k)
 PIECES.update(portemanteau=portemanteau, rosier=rosier_pot, couchette=couchette, echiquier=echiquier, magnetophone=magnetophone, cadre=cadre)
+PIECES.update(guitare=guitare, molcajete=molcajete, cadre_mx=cadre_mx, cadre_fr=cadre_fr, gramophone=gramophone, chevalet=chevalet, papel=papel, guirlande=guirlande, fanions=fanions, ofrenda=ofrenda, tonneau=tonneau, cornemuse=cornemuse, piano=piano)
 CASES = [[n, (i % 8 - 3.5) * 4., (i // 8 - 3.5) * 4.] for i, n in enumerate(PIECES)]
 def construire(B):
     B.fumees = []
     for n, x, y in CASES:
         z = .0
         B.pousse(Matrix.Translation((x, y, z))); PIECES[n](B); B.tire()
-        if n not in ('horloge', 'tableau', 'miroir', 'cle', 'tableau_mx', 'tableau_fr', 'cadre'): B.dalle('terre', [(x - 1.6, y - 1.6), (x + 1.6, y - 1.6), (x + 1.6, y + 1.6), (x - 1.6, y + 1.6)], -.2, -.06 if n[-1] in '123' or n == 'semis' else -.002, '#9a8468')
+        if n not in ('horloge', 'tableau', 'miroir', 'cle', 'tableau_mx', 'tableau_fr', 'cadre', 'cadre_mx', 'cadre_fr', 'papel', 'guirlande', 'fanions'): B.dalle('terre', [(x - 1.6, y - 1.6), (x + 1.6, y - 1.6), (x + 1.6, y + 1.6), (x - 1.6, y + 1.6)], -.2, -.06 if n[-1] in '123' or n == 'semis' else -.002, '#9a8468')
 INFOS = dict(cle='meubles', jour=dict(az=0, el=60, force=0, sol='#ffffff', ciel=('#ffffff', '#ffffff'), amb='#ffffff', brume='#ffffff'), soir=dict(ciel=('#ffffff', '#ffffff'), brume='#ffffff'), marche=[[0, 1], [0, 1]])
 OBJETS = True   # vus de tous les côtés : on garde toutes les faces, et le jour suffit

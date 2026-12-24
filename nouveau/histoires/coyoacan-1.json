@@ -18,7 +18,7 @@
   {"id": "okafor", "points": [[17, -4.6], [7, -6.4], [-8, -6.4], [-17, -5], [-5, -4], [9, -2.4]]},
   {"id": "meche", "points": [[-12, -3.6], [-3.5, -5.2], [8, -4.6], [13, -3], [4.5, -3.2], [-6, -2.4]]}
  ],
- "bavarde": {"maya": 6, "sam": 15, "leo": 14, "meche": 14, "rosa": 17, "okafor": 14},
+ "bavarde": {"maya": 6, "sam": 15, "leo": 14, "meche": 14, "rosa": 17, "okafor": 14, "lupita": 15, "tom": 6, "pemberton": 17},
  "mots": [
   {"mot": "el tamal", "en": "the tamal", "fr": "le tamal"},
   {"mot": "pica", "en": "it's hot (spicy)", "fr": "ça pique"},

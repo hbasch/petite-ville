@@ -2523,6 +2523,82 @@
      "¡Adiós!"
     ]
    ]
+  ],
+  "fiona": [
+   [
+    [
+     "Hello! Lovely day!",
+     "Bonjour ! Belle journée !",
+     "¡Hola! ¡Qué bonito día!"
+    ],
+    [
+     "Four seasons in one day. Welcome to Edinburgh!",
+     "Quatre saisons en une journée. Bienvenue à Édimbourg !",
+     "Cuatro estaciones en un día. ¡Así es Edimburgo!"
+    ]
+   ],
+   [
+    [
+     "Do you like Edinburgh?",
+     "Tu aimes Édimbourg ?",
+     "¿Te gusta Edimburgo?"
+    ],
+    [
+     "Have you seen the castle at sunset? You must.",
+     "Tu as vu le château au coucher du soleil ? Il le faut.",
+     "¿Ya viste el castillo al atardecer? Tienes que verlo."
+    ]
+   ],
+   [
+    [
+     "Good night! Take care!",
+     "Bonne nuit ! Fais attention à toi !",
+     "¡Buenas noches! ¡Cuídate!"
+    ],
+    [
+     "I love the city when the lamps come on.",
+     "J'adore la ville quand les réverbères s'allument.",
+     "Me encanta la ciudad cuando se encienden los faroles."
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Hello. Are you well?",
+     "Bonjour. Vous allez bien ?",
+     "Buenos días. ¿Está bien?"
+    ],
+    [
+     "Drink some water and wear a scarf. That's free advice.",
+     "Buvez de l'eau et mettez une écharpe. C'est un conseil gratuit.",
+     "Beba agua y póngase una bufanda. Es un consejo gratis."
+    ]
+   ],
+   [
+    [
+     "Do you sleep well at Tom's?",
+     "Vous dormez bien chez Tom ?",
+     "¿Duerme bien en casa de Tom?"
+    ],
+    [
+     "You look better today. Is it the sleep or the croissants?",
+     "Vous avez meilleure mine. C'est le sommeil ou les croissants ?",
+     "Hoy tiene mejor cara. ¿Es el sueño o son los croissants?"
+    ]
+   ],
+   [
+    [
+     "The pharmacy is closed. Good night!",
+     "La pharmacie est fermée. Bonne nuit !",
+     "La farmacia está cerrada. ¡Buenas noches!"
+    ],
+    [
+     "I'm closing now. For a headache, try going to bed.",
+     "Je ferme. Contre le mal de tête, essayez votre lit.",
+     "Ya cierro. Para el dolor de cabeza, pruebe la cama."
+    ]
+   ]
   ]
  },
  "voix": {
