@@ -2,7 +2,8 @@
  "langue": "fr",
  "aides": [
   "en",
-  "es"
+  "es",
+  "tr"
  ],
  "repliques": {
   "1.1": {
@@ -11,12 +12,14 @@
     [
      "Bonjour ! Vous cherchez quelqu'un ?",
      "Hello! Are you looking for someone?",
-     "¡Hola! ¿Busca a alguien?"
+     "¡Hola! ¿Busca a alguien?",
+     "Merhaba! Birini mi arıyorsunuz?"
     ],
     [
      "Bonjour ! Vous cherchez quelque chose ? Je peux vous aider ?",
      "Hello! Are you looking for something? Can I help you?",
-     "¡Hola! ¿Busca algo? ¿Le puedo ayudar?"
+     "¡Hola! ¿Busca algo? ¿Le puedo ayudar?",
+     "Merhaba! Bir şey mi arıyorsunuz? Yardımcı olabilir miyim?"
     ]
    ]
   },
@@ -26,12 +29,14 @@
     [
      "Bonjour ! L'appartement, s'il vous plaît.",
      "Hello! The flat, please.",
-     "¡Hola! El departamento, por favor."
+     "¡Hola! El departamento, por favor.",
+     "Merhaba! Daire için gelmiştim, lütfen."
     ],
     [
      "Bonjour ! J'ai loué un appartement ici, mais le code ne marche pas.",
      "Hello! I've rented a flat here, but the code doesn't work.",
-     "¡Hola! Renté un departamento aquí, pero el código no funciona."
+     "¡Hola! Renté un departamento aquí, pero el código no funciona.",
+     "Merhaba! Burada bir daire kiraladım ama kapı kodu çalışmıyor."
     ]
    ]
   },
@@ -41,12 +46,14 @@
     [
      "Quel étage ?",
      "Which floor?",
-     "¿Qué piso?"
+     "¿Qué piso?",
+     "Kaçıncı kat?"
     ],
     [
      "C'est bizarre. C'est à quel étage ?",
      "That's strange. Which floor is it on?",
-     "Qué raro. ¿En qué piso está?"
+     "Qué raro. ¿En qué piso está?",
+     "Tuhaf. Kaçıncı katta?"
     ]
    ]
   },
@@ -56,12 +63,14 @@
     [
      "Troisième étage.",
      "Third floor.",
-     "Tercer piso."
+     "Tercer piso.",
+     "Üçüncü kat."
     ],
     [
      "Au troisième, avec vue sur la mer.",
      "On the third, with a sea view.",
-     "En el tercero, con vista al mar."
+     "En el tercero, con vista al mar.",
+     "Üçüncü katta, deniz manzaralı."
     ]
    ]
   },
@@ -71,12 +80,14 @@
     [
      "Le troisième ? C'est chez monsieur Pemberton.",
      "The third? That's Mr Pemberton's place.",
-     "¿El tercero? Es la casa del señor Pemberton."
+     "¿El tercero? Es la casa del señor Pemberton.",
+     "Üçüncü mü? Orası Bay Pemberton'ın evi."
     ],
     [
      "Au troisième, il y a monsieur Pemberton. Il y habite depuis trente ans.",
      "On the third, there's Mr Pemberton. He's lived there for thirty years.",
-     "En el tercero vive el señor Pemberton. Lleva treinta años ahí."
+     "En el tercero vive el señor Pemberton. Lleva treinta años ahí.",
+     "Üçüncü katta Bay Pemberton var. Otuz yıldır orada oturuyor."
     ]
    ]
   },
@@ -86,12 +97,14 @@
     [
      "La mer ? À Paris ?",
      "The sea? In Paris?",
-     "¿El mar? ¿En París?"
+     "¿El mar? ¿En París?",
+     "Deniz mi? Paris'te mi?"
     ],
     [
      "Et la mer… à Paris ? Elle est un peu loin.",
      "And the sea… in Paris? It's a bit far.",
-     "Y el mar… ¿en París? Queda un poco lejos."
+     "Y el mar… ¿en París? Queda un poco lejos.",
+     "Hem deniz… Paris'te mi? Biraz uzak kalıyor."
     ]
    ]
   },
@@ -101,12 +114,14 @@
     [
      "Oh non…",
      "Oh no…",
-     "Ay, no…"
+     "Ay, no…",
+     "Olamaz…"
     ],
     [
      "Oh non… J'ai déjà payé !",
      "Oh no… I've already paid!",
-     "Ay, no… ¡Ya pagué!"
+     "Ay, no… ¡Ya pagué!",
+     "Olamaz… Parasını ödedim bile!"
     ]
    ]
   },
@@ -116,12 +131,14 @@
     [
      "C'est une fausse annonce. Je suis désolée.",
      "It's a fake ad. I'm sorry.",
-     "Es un anuncio falso. Lo siento."
+     "Es un anuncio falso. Lo siento.",
+     "Bu sahte bir ilan. Üzgünüm."
     ],
     [
      "Je suis désolée, c'est une fausse annonce. Ça arrive souvent.",
      "I'm sorry, it's a fake ad. It happens a lot.",
-     "Lo siento, es un anuncio falso. Pasa mucho."
+     "Lo siento, es un anuncio falso. Pasa mucho.",
+     "Üzgünüm, bu sahte bir ilan. Sık sık oluyor."
     ]
    ]
   },
@@ -131,12 +148,14 @@
     [
      "Vous avez faim ? Venez !",
      "Are you hungry? Come!",
-     "¿Tiene hambre? ¡Venga!"
+     "¿Tiene hambre? ¡Venga!",
+     "Aç mısınız? Gelin!"
     ],
     [
      "Venez, on va manger quelque chose. On réfléchit mieux après.",
      "Come on, let's eat something. You think better afterwards.",
-     "Venga, vamos a comer algo. Después se piensa mejor."
+     "Venga, vamos a comer algo. Después se piensa mejor.",
+     "Gelin, bir şeyler yiyelim. İnsan yedikten sonra daha iyi düşünür."
     ]
    ]
   },
@@ -146,12 +165,14 @@
     [
      "Un croissant, s'il vous plaît.",
      "A croissant, please.",
-     "Un cruasán, por favor."
+     "Un cruasán, por favor.",
+     "Bir kruvasan, lütfen."
     ],
     [
      "Je voudrais un croissant, s'il vous plaît.",
      "I'd like a croissant, please.",
-     "Quisiera un cruasán, por favor."
+     "Quisiera un cruasán, por favor.",
+     "Bir kruvasan rica ediyorum, lütfen."
     ]
    ]
   },
@@ -161,12 +182,14 @@
     [
      "Bonjour !",
      "Hello!",
-     "¡Buenos días!"
+     "¡Buenos días!",
+     "Merhaba!"
     ],
     [
      "Bonjour !",
      "Hello!",
-     "¡Buenos días!"
+     "¡Buenos días!",
+     "Merhaba!"
     ]
    ]
   },
@@ -176,12 +199,14 @@
     [
      "Un croissant ?",
      "A croissant?",
-     "¿Un cruasán?"
+     "¿Un cruasán?",
+     "Bir kruvasan?"
     ],
     [
      "Euh… un croissant, si c'est possible ?",
      "Er… a croissant, if possible?",
-     "Eh… ¿un cruasán, si es posible?"
+     "Eh… ¿un cruasán, si es posible?",
+     "Şey… bir kruvasan, mümkünse?"
     ]
    ]
   },
@@ -191,12 +216,14 @@
     [
      "Bon-jour !",
      "Hel-lo!",
-     "¡Bue-nos dí-as!"
+     "¡Bue-nos dí-as!",
+     "Mer-ha-ba!"
     ],
     [
      "On commence par quoi, chez nous ? Bon-jour !",
      "What do we start with, around here? Hel-lo!",
-     "¿Con qué empezamos aquí? ¡Bue-nos dí-as!"
+     "¿Con qué empezamos aquí? ¡Bue-nos dí-as!",
+     "Bizde söze neyle başlanır? Mer-ha-ba!"
     ]
    ]
   },
@@ -206,12 +233,14 @@
     [
      "Bonjour ! Un croissant, s'il vous plaît.",
      "Hello! A croissant, please.",
-     "¡Buenos días! Un cruasán, por favor."
+     "¡Buenos días! Un cruasán, por favor.",
+     "Merhaba! Bir kruvasan, lütfen."
     ],
     [
      "Bonjour, monsieur ! Je voudrais un croissant, s'il vous plaît.",
      "Hello, sir! I'd like a croissant, please.",
-     "¡Buenos días, señor! Quisiera un cruasán, por favor."
+     "¡Buenos días, señor! Quisiera un cruasán, por favor.",
+     "Merhaba, efendim! Bir kruvasan rica ediyorum, lütfen."
     ]
    ]
   },
@@ -221,12 +250,14 @@
     [
      "Ah ! Bonjour ! Et avec ceci ?",
      "Ah! Hello! Anything else?",
-     "¡Ah! ¡Buenos días! ¿Algo más?"
+     "¡Ah! ¡Buenos días! ¿Algo más?",
+     "Hah! Merhaba! Başka bir şey?"
     ],
     [
      "Eh bien voilà ! Bonjour ! Il vous faut autre chose ?",
      "There we go! Hello! Do you need anything else?",
-     "¡Eso es! ¡Buenos días! ¿Necesita algo más?"
+     "¡Eso es! ¡Buenos días! ¿Necesita algo más?",
+     "İşte oldu! Merhaba! Başka bir şey lazım mı?"
     ]
    ]
   },
@@ -236,12 +267,14 @@
     [
      "C'est tout, merci.",
      "That's all, thank you.",
-     "Es todo, gracias."
+     "Es todo, gracias.",
+     "Hepsi bu, teşekkürler."
     ],
     [
      "Non merci, ce sera tout.",
      "No thank you, that'll be all.",
-     "No, gracias, eso es todo."
+     "No, gracias, eso es todo.",
+     "Hayır, teşekkürler, bu kadar."
     ]
    ]
   },
@@ -251,12 +284,14 @@
     [
      "Un euro trente, s'il vous plaît.",
      "One euro thirty, please.",
-     "Un euro treinta, por favor."
+     "Un euro treinta, por favor.",
+     "Bir euro otuz sent, lütfen."
     ],
     [
      "Ça vous fait un euro trente.",
      "That comes to one euro thirty.",
-     "Es un euro treinta."
+     "Es un euro treinta.",
+     "Bir euro otuz sent ediyor."
     ]
    ]
   },
@@ -266,12 +301,14 @@
     [
      "Voilà.",
      "Here you are.",
-     "Aquí tiene."
+     "Aquí tiene.",
+     "Buyurun."
     ],
     [
      "Tenez. Gardez la monnaie.",
      "Here. Keep the change.",
-     "Tenga. Quédese con el cambio."
+     "Tenga. Quédese con el cambio.",
+     "Alın. Üstü kalsın."
     ]
    ]
   },
@@ -281,12 +318,14 @@
     [
      "Merci. Vous habitez ici ?",
      "Thank you. Do you live here?",
-     "Gracias. ¿Vive aquí?"
+     "Gracias. ¿Vive aquí?",
+     "Teşekkürler. Burada mı oturuyorsunuz?"
     ],
     [
      "C'est gentil ! Vous venez d'emménager dans le quartier ?",
      "That's kind! Have you just moved to the area?",
-     "¡Qué amable! ¿Se acaba de mudar al barrio?"
+     "¡Qué amable! ¿Se acaba de mudar al barrio?",
+     "Çok naziksiniz! Mahalleye yeni mi taşındınız?"
     ]
    ]
   },
@@ -296,12 +335,14 @@
     [
      "Non. L'appartement n'existe pas.",
      "No. The flat doesn't exist.",
-     "No. El departamento no existe."
+     "No. El departamento no existe.",
+     "Hayır. O daire yok."
     ],
     [
      "Pas vraiment. L'appartement de l'annonce n'existe pas.",
      "Not really. The flat in the ad doesn't exist.",
-     "No exactamente. El departamento del anuncio no existe."
+     "No exactamente. El departamento del anuncio no existe.",
+     "Pek sayılmaz. İlandaki daire aslında yok."
     ]
    ]
   },
@@ -311,12 +352,14 @@
     [
      "Aïe. Il faut voir Rosa.",
      "Ouch. You need to see Rosa.",
-     "Ay. Hay que ver a Rosa."
+     "Ay. Hay que ver a Rosa.",
+     "Eyvah. Rosa'yla görüşmeniz lazım."
     ],
     [
      "Aïe. Allez voir Rosa, elle s'occupe de l'immeuble.",
      "Ouch. Go and see Rosa, she looks after the building.",
-     "Ay. Vaya a ver a Rosa, ella se encarga del edificio."
+     "Ay. Vaya a ver a Rosa, ella se encarga del edificio.",
+     "Eyvah. Gidip Rosa'yla görüşün, binaya o bakıyor."
     ]
    ]
   },
@@ -326,12 +369,14 @@
     [
      "Bonjour. Vous vous appelez comment ?",
      "Hello. What's your name?",
-     "Buenos días. ¿Cómo se llama?"
+     "Buenos días. ¿Cómo se llama?",
+     "Merhaba. Adınız ne?"
     ],
     [
      "Bonjour. Maya m'a tout raconté. Comment vous appelez-vous ?",
      "Hello. Maya told me everything. What's your name?",
-     "Buenos días. Maya me contó todo. ¿Cómo se llama?"
+     "Buenos días. Maya me contó todo. ¿Cómo se llama?",
+     "Merhaba. Maya bana her şeyi anlattı. Adınız nedir?"
     ]
    ]
   },
@@ -341,12 +386,14 @@
     [
      "Je m'appelle {n}.",
      "My name is {n}.",
-     "Me llamo {n}."
+     "Me llamo {n}.",
+     "Adım {n}."
     ],
     [
      "Je m'appelle {n}.",
      "My name is {n}.",
-     "Me llamo {n}."
+     "Me llamo {n}.",
+     "Adım {n}."
     ]
    ]
   },
@@ -356,12 +403,14 @@
     [
      "Vous venez d'où ?",
      "Where are you from?",
-     "¿De dónde viene?"
+     "¿De dónde viene?",
+     "Nereden geliyorsunuz?"
     ],
     [
      "Et vous êtes d'où ?",
      "And where are you from?",
-     "¿Y de dónde es?"
+     "¿Y de dónde es?",
+     "Peki nerelisiniz?"
     ]
    ]
   },
@@ -371,12 +420,14 @@
     [
      "Je viens de {pays}.",
      "I'm from {country}.",
-     "Vengo de {país}."
+     "Vengo de {país}.",
+     "{ülke} geliyorum."
     ],
     [
      "Je viens de {pays}. Je suis à Paris pour apprendre le français.",
      "I'm from {country}. I'm in Paris to learn French.",
-     "Vengo de {país}. Estoy en París para aprender francés."
+     "Vengo de {país}. Estoy en París para aprender francés.",
+     "{ülke} geliyorum. Fransızca öğrenmek için Paris'teyim."
     ]
    ]
   },
@@ -386,12 +437,14 @@
     [
      "Voici la loge. Il n'y a pas de lit.",
      "This is the caretaker's room. There's no bed.",
-     "Esta es la portería. No hay cama."
+     "Esta es la portería. No hay cama.",
+     "İşte kapıcı dairesi. Yatak yok."
     ],
     [
      "Voici la loge du gardien. Elle est vide depuis un an, alors il n'y a pas de lit.",
      "This is the caretaker's room. It's been empty for a year, so there's no bed.",
-     "Esta es la portería. Lleva un año vacía, así que no hay cama."
+     "Esta es la portería. Lleva un año vacía, así que no hay cama.",
+     "İşte kapıcı dairesi. Bir yıldır boş, o yüzden yatak yok."
     ]
    ]
   },
@@ -401,12 +454,14 @@
     [
      "Vous restez une semaine. Vous montez les colis. D'accord ?",
      "You stay one week. You take the parcels up. OK?",
-     "Se queda una semana. Sube los paquetes. ¿De acuerdo?"
+     "Se queda una semana. Sube los paquetes. ¿De acuerdo?",
+     "Bir hafta kalırsınız. Paketleri yukarı çıkarırsınız. Tamam mı?"
     ],
     [
      "Vous pouvez y dormir une semaine. En échange, vous distribuez les colis. Ça vous va ?",
      "You can sleep here for a week. In exchange, you deliver the parcels. Does that suit you?",
-     "Puede dormir aquí una semana. A cambio, reparte los paquetes. ¿Le parece bien?"
+     "Puede dormir aquí una semana. A cambio, reparte los paquetes. ¿Le parece bien?",
+     "Bir hafta burada uyuyabilirsiniz. Karşılığında paketleri dağıtırsınız. Size uyar mı?"
     ]
    ]
   },
@@ -416,12 +471,14 @@
     [
      "D'accord. Merci beaucoup !",
      "OK. Thank you very much!",
-     "De acuerdo. ¡Muchas gracias!"
+     "De acuerdo. ¡Muchas gracias!",
+     "Tamam. Çok teşekkür ederim!"
     ],
     [
      "Ça me va très bien. Vous me sauvez la vie !",
      "That suits me very well. You're saving my life!",
-     "Me parece muy bien. ¡Me salva la vida!"
+     "Me parece muy bien. ¡Me salva la vida!",
+     "Bana çok uyar. Hayatımı kurtarıyorsunuz!"
     ]
    ]
   },
@@ -431,12 +488,14 @@
     [
      "Les colis ? Quels colis ?",
      "The parcels? What parcels?",
-     "¿Los paquetes? ¿Qué paquetes?"
+     "¿Los paquetes? ¿Qué paquetes?",
+     "Paketler mi? Hangi paketler?"
     ],
     [
      "Attendez… il y en a combien, des colis ?",
      "Wait… how many parcels are there?",
-     "Espere… ¿cuántos paquetes hay?"
+     "Espere… ¿cuántos paquetes hay?",
+     "Durun… kaç tane paket var?"
     ]
    ]
   },
@@ -446,12 +505,14 @@
     [
      "Ces colis-là.",
      "Those parcels.",
-     "Esos paquetes."
+     "Esos paquetes.",
+     "Şu paketler."
     ],
     [
      "Quelques-uns.",
      "A few.",
-     "Unos cuantos."
+     "Unos cuantos.",
+     "Birkaç tane."
     ]
    ]
   },
@@ -461,12 +522,14 @@
     [
      "Voici la clé. Bonne nuit !",
      "Here's the key. Good night!",
-     "Aquí está la llave. ¡Buenas noches!"
+     "Aquí está la llave. ¡Buenas noches!",
+     "İşte anahtar. İyi geceler!"
     ],
     [
      "Voici la clé. Ne la perdez pas, c'est la seule. Bonne nuit !",
      "Here's the key. Don't lose it, it's the only one. Good night!",
-     "Aquí está la llave. No la pierda, es la única. ¡Buenas noches!"
+     "Aquí está la llave. No la pierda, es la única. ¡Buenas noches!",
+     "İşte anahtar. Kaybetmeyin, başka yok. İyi geceler!"
     ]
    ]
   },
@@ -476,12 +539,14 @@
     [
      "Le petit carton, c'est pour Leo, au quatrième.",
      "The small box is for Leo, on the fourth.",
-     "La caja pequeña es para Leo, en el cuarto."
+     "La caja pequeña es para Leo, en el cuarto.",
+     "Küçük koli Leo için, dördüncü kata."
     ],
     [
      "Le petit carton est pour Leo. Il habite au quatrième, porte de gauche.",
      "The small box is for Leo. He lives on the fourth floor, left-hand door.",
-     "La caja pequeña es para Leo. Vive en el cuarto piso, puerta izquierda."
+     "La caja pequeña es para Leo. Vive en el cuarto piso, puerta izquierda.",
+     "Küçük koli Leo için. Dördüncü katta oturuyor, soldaki kapı."
     ]
    ]
   },
@@ -491,12 +556,14 @@
     [
      "Le grand carton, c'est pour monsieur Okafor, au deuxième.",
      "The big box is for Mr Okafor, on the second.",
-     "La caja grande es para el señor Okafor, en el segundo."
+     "La caja grande es para el señor Okafor, en el segundo.",
+     "Büyük koli Bay Okafor için, ikinci kata."
     ],
     [
      "Et le plus grand, c'est pour monsieur Okafor, au deuxième.",
      "And the biggest one is for Mr Okafor, on the second.",
-     "Y la más grande es para el señor Okafor, en el segundo."
+     "Y la más grande es para el señor Okafor, en el segundo.",
+     "En büyüğü de Bay Okafor için, ikinci katta."
     ]
    ]
   },
@@ -506,12 +573,14 @@
     [
      "Pardon, quel étage ?",
      "Sorry, which floor?",
-     "Perdón, ¿qué piso?"
+     "Perdón, ¿qué piso?",
+     "Pardon, kaçıncı kat?"
     ],
     [
      "Pardon, vous pouvez répéter l'étage ?",
      "Sorry, could you repeat the floor?",
-     "Perdón, ¿puede repetir el piso?"
+     "Perdón, ¿puede repetir el piso?",
+     "Pardon, katı tekrar söyler misiniz?"
     ]
    ]
   },
@@ -521,12 +590,14 @@
     [
      "Deuxième. Un, deux !",
      "Second. One, two!",
-     "Segundo. ¡Uno, dos!"
+     "Segundo. ¡Uno, dos!",
+     "İkinci. Bir, iki!"
     ],
     [
      "Au deuxième, juste en dessous de monsieur Pemberton.",
      "On the second, just below Mr Pemberton.",
-     "En el segundo, justo debajo del señor Pemberton."
+     "En el segundo, justo debajo del señor Pemberton.",
+     "İkinci katta, Bay Pemberton'ın hemen altında."
     ]
    ]
   },
@@ -536,12 +607,14 @@
     [
      "Il est huit heures… Je dors…",
      "It's eight o'clock… I'm sleeping…",
-     "Son las ocho… Estoy durmiendo…"
+     "Son las ocho… Estoy durmiendo…",
+     "Saat sekiz… Uyuyorum…"
     ],
     [
      "Il est huit heures du matin… Vous n'avez pas lu le mot ?",
      "It's eight in the morning… Didn't you read the note?",
-     "Son las ocho de la mañana… ¿No leyó la nota?"
+     "Son las ocho de la mañana… ¿No leyó la nota?",
+     "Sabahın sekizi… Notu okumadınız mı?"
     ]
    ]
   },
@@ -551,12 +624,14 @@
     [
      "Pardon, monsieur ! Votre colis.",
      "Sorry, sir! Your parcel.",
-     "¡Perdón, señor! Su paquete."
+     "¡Perdón, señor! Su paquete.",
+     "Özür dilerim, efendim! Paketiniz."
     ],
     [
      "Pardon pour le bruit, vraiment ! Voici votre colis.",
      "I'm really sorry about the noise! Here's your parcel.",
-     "¡Lamento mucho el ruido! Aquí está su paquete."
+     "¡Lamento mucho el ruido! Aquí está su paquete.",
+     "Gürültü için gerçekten özür dilerim! Buyurun, paketiniz."
     ]
    ]
   },
@@ -566,12 +641,14 @@
     [
      "Merci pour le colis. Et merci pour le silence !",
      "Thank you for the parcel. And thank you for the silence!",
-     "Gracias por el paquete. ¡Y gracias por el silencio!"
+     "Gracias por el paquete. ¡Y gracias por el silencio!",
+     "Paket için teşekkürler. Sessizlik için de teşekkürler!"
     ],
     [
      "Merci d'avoir laissé le colis sans sonner. J'ai dormi comme un bébé.",
      "Thank you for leaving the parcel without ringing. I slept like a baby.",
-     "Gracias por dejar el paquete sin tocar el timbre. Dormí como un bebé."
+     "Gracias por dejar el paquete sin tocar el timbre. Dormí como un bebé.",
+     "Paketi zili çalmadan bıraktığınız için teşekkürler. Bebek gibi uyudum."
     ]
    ]
   },
@@ -581,12 +658,14 @@
     [
      "Entrez, entrez ! Vous aimez la musique ?",
      "Come in, come in! Do you like music?",
-     "¡Pase, pase! ¿Le gusta la música?"
+     "¡Pase, pase! ¿Le gusta la música?",
+     "Girin, girin! Müzik sever misiniz?"
     ],
     [
      "Entrez, c'est ouvert ! Dites-moi, vous aimez le jazz ?",
      "Come in, it's open! Tell me, do you like jazz?",
-     "¡Pase, está abierto! Dígame, ¿le gusta el jazz?"
+     "¡Pase, está abierto! Dígame, ¿le gusta el jazz?",
+     "Girin, açık! Söyleyin bakalım, caz sever misiniz?"
     ]
    ]
   },
@@ -596,12 +675,14 @@
     [
      "Oui, j'aime beaucoup !",
      "Yes, I like it a lot!",
-     "¡Sí, me gusta mucho!"
+     "¡Sí, me gusta mucho!",
+     "Evet, çok severim!"
     ],
     [
      "J'adore ça ! Vous jouez depuis longtemps ?",
      "I love it! Have you been playing long?",
-     "¡Me encanta! ¿Toca desde hace mucho?"
+     "¡Me encanta! ¿Toca desde hace mucho?",
+     "Bayılırım! Uzun zamandır mı çalıyorsunuz?"
     ]
    ]
   },
@@ -611,12 +692,14 @@
     [
      "Oui… mais pas la nuit.",
      "Yes… but not at night.",
-     "Sí… pero no de noche."
+     "Sí… pero no de noche.",
+     "Evet… ama gece değil."
     ],
     [
      "J'aime bien, mais pas après dix heures du soir.",
      "I quite like it, but not after ten in the evening.",
-     "Me gusta, pero no después de las diez de la noche."
+     "Me gusta, pero no después de las diez de la noche.",
+     "Severim, ama gece ondan sonra değil."
     ]
    ]
   },
@@ -626,12 +709,14 @@
     [
      "Enfin ! Une personne de goût.",
      "At last! A person of taste.",
-     "¡Por fin! Una persona con buen gusto."
+     "¡Por fin! Una persona con buen gusto.",
+     "Nihayet! Zevk sahibi biri."
     ],
     [
      "Depuis soixante ans ! Enfin quelqu'un qui a de l'oreille.",
      "For sixty years! At last, someone with an ear for music.",
-     "¡Desde hace sesenta años! Por fin alguien con buen oído."
+     "¡Desde hace sesenta años! Por fin alguien con buen oído.",
+     "Altmış yıldır! Nihayet müzik kulağı olan biri."
     ]
    ]
   },
@@ -641,12 +726,14 @@
     [
      "Ha ! Vous parlez comme Pemberton.",
      "Ha! You sound like Pemberton.",
-     "¡Ja! Habla como Pemberton."
+     "¡Ja! Habla como Pemberton.",
+     "Ha! Pemberton gibi konuşuyorsunuz."
     ],
     [
      "Ha ! On croirait entendre Pemberton.",
      "Ha! You sound just like Pemberton.",
-     "¡Ja! Parece que oigo a Pemberton."
+     "¡Ja! Parece que oigo a Pemberton.",
+     "Ha! Sanki Pemberton konuşuyor."
     ]
    ]
   },
@@ -656,12 +743,14 @@
     [
      "Oui ? C'est pour quoi ?",
      "Yes? What is it?",
-     "¿Sí? ¿Qué desea?"
+     "¿Sí? ¿Qué desea?",
+     "Evet? Ne vardı?"
     ],
     [
      "Oui ? Je n'attends personne.",
      "Yes? I'm not expecting anyone.",
-     "¿Sí? No espero a nadie."
+     "¿Sí? No espero a nadie.",
+     "Evet? Kimseyi beklemiyorum."
     ]
    ]
   },
@@ -671,12 +760,14 @@
     [
      "Bonjour, monsieur. J'ai un colis pour vous.",
      "Hello, sir. I have a parcel for you.",
-     "Buenos días, señor. Tengo un paquete para usted."
+     "Buenos días, señor. Tengo un paquete para usted.",
+     "Merhaba, efendim. Size bir paket var."
     ],
     [
      "Bonjour, monsieur. Excusez-moi de vous déranger, j'ai un colis pour vous.",
      "Hello, sir. Sorry to disturb you, I have a parcel for you.",
-     "Buenos días, señor. Disculpe la molestia, tengo un paquete para usted."
+     "Buenos días, señor. Disculpe la molestia, tengo un paquete para usted.",
+     "Merhaba, efendim. Rahatsız ettiğim için özür dilerim, size bir paket var."
     ]
    ]
   },
@@ -686,12 +777,14 @@
     [
      "Et vous êtes ?",
      "And you are?",
-     "¿Y usted es?"
+     "¿Y usted es?",
+     "Peki siz kimsiniz?"
     ],
     [
      "Et vous êtes, au juste ?",
      "And who are you, exactly?",
-     "¿Y usted quién es, exactamente?"
+     "¿Y usted quién es, exactamente?",
+     "Siz tam olarak kimsiniz?"
     ]
    ]
   },
@@ -701,12 +794,14 @@
     [
      "Je suis dans la loge.",
      "I'm in the caretaker's room.",
-     "Estoy en la portería."
+     "Estoy en la portería.",
+     "Kapıcı dairesinde kalıyorum."
     ],
     [
      "Je m'occupe des colis. Je loge en bas, pour une semaine.",
      "I'm looking after the parcels. I'm staying downstairs for a week.",
-     "Me encargo de los paquetes. Me quedo abajo una semana."
+     "Me encargo de los paquetes. Me quedo abajo una semana.",
+     "Paketlerle ben ilgileniyorum. Bir haftalığına aşağıda kalıyorum."
     ]
    ]
   },
@@ -716,12 +811,14 @@
     [
      "Dans la loge ? Je ne suis pas d'accord.",
      "In the caretaker's room? I don't agree.",
-     "¿En la portería? No estoy de acuerdo."
+     "¿En la portería? No estoy de acuerdo.",
+     "Kapıcı dairesinde mi? Ben buna razı değilim."
     ],
     [
      "Dans la loge ? Personne ne m'a demandé mon avis !",
      "In the caretaker's room? Nobody asked for my opinion!",
-     "¿En la portería? ¡Nadie me pidió mi opinión!"
+     "¿En la portería? ¡Nadie me pidió mi opinión!",
+     "Kapıcı dairesinde mi? Kimse bana fikrimi sormadı!"
     ]
    ]
   },
@@ -731,12 +828,14 @@
     [
      "Et mon colis ?",
      "And my parcel?",
-     "¿Y mi paquete?"
+     "¿Y mi paquete?",
+     "Peki ya paketim?"
     ],
     [
      "Et mon colis, vous comptez le garder ?",
      "And my parcel, are you planning to keep it?",
-     "¿Y mi paquete? ¿Piensa quedárselo?"
+     "¿Y mi paquete? ¿Piensa quedárselo?",
+     "Peki paketim, onu kendinize mi saklayacaksınız?"
     ]
    ]
   },
@@ -746,12 +845,14 @@
     [
      "Le papier, c'est dans la jaune.",
      "Paper goes in the yellow one.",
-     "El papel va en el amarillo."
+     "El papel va en el amarillo.",
+     "Kâğıt, sarı kutuya."
     ],
     [
      "Le papier et les cartons vont dans la poubelle jaune.",
      "Paper and cardboard go in the yellow bin.",
-     "El papel y el cartón van en el bote amarillo."
+     "El papel y el cartón van en el bote amarillo.",
+     "Kâğıtlar ve kartonlar sarı çöp kutusuna atılır."
     ]
    ]
   },
@@ -761,12 +862,14 @@
     [
      "Le verre, dans la blanche.",
      "Glass, in the white one.",
-     "El vidrio, en el blanco."
+     "El vidrio, en el blanco.",
+     "Cam, beyaz kutuya."
     ],
     [
      "Les bouteilles en verre, c'est dans la blanche.",
      "Glass bottles go in the white one.",
-     "Las botellas de vidrio van en el blanco."
+     "Las botellas de vidrio van en el blanco.",
+     "Cam şişeler beyaz kutuya."
     ]
    ]
   },
@@ -776,12 +879,14 @@
     [
      "Le reste, dans la verte.",
      "The rest, in the green one.",
-     "Lo demás, en el verde."
+     "Lo demás, en el verde.",
+     "Geri kalanı, yeşil kutuya."
     ],
     [
      "Et tout ce qui reste, dans la verte.",
      "And everything else in the green one.",
-     "Y todo lo demás, en el verde."
+     "Y todo lo demás, en el verde.",
+     "Geri kalan her şey de yeşile."
     ]
    ]
   },
@@ -791,12 +896,14 @@
     [
      "La bouteille, dans la jaune ?",
      "The bottle, in the yellow one?",
-     "¿La botella, en el amarillo?"
+     "¿La botella, en el amarillo?",
+     "Şişe sarı kutuya mı?"
     ],
     [
      "Et cette bouteille, je la mets dans la jaune ?",
      "And this bottle, do I put it in the yellow one?",
-     "Y esta botella, ¿la pongo en el amarillo?"
+     "Y esta botella, ¿la pongo en el amarillo?",
+     "Peki bu şişe, onu sarıya mı atıyorum?"
     ]
    ]
   },
@@ -806,12 +913,14 @@
     [
      "Non ! Le verre, dans la blanche.",
      "No! Glass, in the white one.",
-     "¡No! El vidrio, en el blanco."
+     "¡No! El vidrio, en el blanco.",
+     "Hayır! Cam, beyaz kutuya."
     ],
     [
      "Non, elle est en verre. Regarde la couleur du couvercle !",
      "No, it's glass. Look at the colour of the lid!",
-     "No, es de vidrio. ¡Mira el color de la tapa!"
+     "No, es de vidrio. ¡Mira el color de la tapa!",
+     "Hayır, o camdan. Kapağın rengine bak!"
     ]
    ]
   },
@@ -821,12 +930,14 @@
     [
      "La bouteille, dans la blanche.",
      "The bottle, in the white one.",
-     "La botella, en el blanco."
+     "La botella, en el blanco.",
+     "Şişe, beyaz kutuya."
     ],
     [
      "Ah oui, je la mets dans la blanche.",
      "Oh yes, I'll put it in the white one.",
-     "Ah, sí, la pongo en el blanco."
+     "Ah, sí, la pongo en el blanco.",
+     "Ha evet, beyaza atıyorum."
     ]
    ]
   },
@@ -836,12 +947,14 @@
     [
      "Parfait ! On se dit « tu » ?",
      "Perfect! Shall we use \"tu\"?",
-     "¡Perfecto! ¿Nos tuteamos?"
+     "¡Perfecto! ¿Nos tuteamos?",
+     "Harika! Birbirimize \"sen\" diyelim mi?"
     ],
     [
      "Parfait ! Au fait, on peut se tutoyer, non ?",
      "Perfect! By the way, we can use \"tu\", can't we?",
-     "¡Perfecto! Por cierto, podemos tutearnos, ¿no?"
+     "¡Perfecto! Por cierto, podemos tutearnos, ¿no?",
+     "Harika! Bu arada, birbirimize \"sen\" diyebiliriz, değil mi?"
     ]
    ]
   },
@@ -851,12 +964,14 @@
     [
      "Oui ! Tu habites à quel étage ?",
      "Yes! Which floor do you live on?",
-     "¡Sí! ¿En qué piso vives?"
+     "¡Sí! ¿En qué piso vives?",
+     "Olur! Sen kaçıncı katta oturuyorsun?"
     ],
     [
      "Avec plaisir ! Toi, tu habites à quel étage ?",
      "With pleasure! Which floor do you live on?",
-     "¡Con gusto! Y tú, ¿en qué piso vives?"
+     "¡Con gusto! Y tú, ¿en qué piso vives?",
+     "Memnuniyetle! Sen kaçıncı katta oturuyorsun?"
     ]
    ]
   },
@@ -866,12 +981,14 @@
     [
      "Au cinquième. Sans ascenseur !",
      "On the fifth. No lift!",
-     "En el quinto. ¡Sin elevador!"
+     "En el quinto. ¡Sin elevador!",
+     "Beşinci katta. Asansör yok!"
     ],
     [
      "Au cinquième, sans ascenseur. C'est mon sport de la journée !",
      "On the fifth, with no lift. It's my daily workout!",
-     "En el quinto, sin elevador. ¡Es mi ejercicio del día!"
+     "En el quinto, sin elevador. ¡Es mi ejercicio del día!",
+     "Beşinci katta, asansör de yok. Günlük sporum bu!"
     ]
    ]
   },
@@ -881,12 +998,14 @@
     [
      "Bonjour, Leo. Je cherche un lit.",
      "Hello, Leo. I'm looking for a bed.",
-     "Buenos días, Leo. Busco una cama."
+     "Buenos días, Leo. Busco una cama.",
+     "Merhaba Leo. Bir yatak arıyorum."
     ],
     [
      "Bonjour, Leo. Vous n'auriez pas un lit à me prêter ?",
      "Hello, Leo. You wouldn't have a bed to lend me, would you?",
-     "Buenos días, Leo. ¿No tendría una cama que prestarme?"
+     "Buenos días, Leo. ¿No tendría una cama que prestarme?",
+     "Merhaba Leo. Bana ödünç verebileceğiniz bir yatak var mı acaba?"
     ]
    ]
   },
@@ -896,12 +1015,14 @@
     [
      "J'ai un matelas. Vingt euros.",
      "I have a mattress. Twenty euros.",
-     "Tengo un colchón. Veinte euros."
+     "Tengo un colchón. Veinte euros.",
+     "Bir şiltem var. Yirmi euro."
     ],
     [
      "J'ai un vieux matelas à la cave. Je vous le laisse pour vingt euros.",
      "I have an old mattress in the cellar. You can have it for twenty euros.",
-     "Tengo un colchón viejo en el sótano. Se lo dejo en veinte euros."
+     "Tengo un colchón viejo en el sótano. Se lo dejo en veinte euros.",
+     "Bodrumda eski bir şiltem var. Yirmi euroya sizin olsun."
     ]
    ]
   },
@@ -911,12 +1032,14 @@
     [
      "Vingt euros ? D'accord. Voilà.",
      "Twenty euros? OK. Here you are.",
-     "¿Veinte euros? De acuerdo. Aquí tiene."
+     "¿Veinte euros? De acuerdo. Aquí tiene.",
+     "Yirmi euro mu? Tamam. Buyurun."
     ],
     [
      "Vingt euros, ça me va. Tenez.",
      "Twenty euros is fine with me. Here.",
-     "Veinte euros, me parece bien. Tenga."
+     "Veinte euros, me parece bien. Tenga.",
+     "Yirmi euro bana uyar. Alın."
     ]
    ]
   },
@@ -926,12 +1049,14 @@
     [
      "Je n'ai pas vingt euros. Je peux vous aider ?",
      "I don't have twenty euros. Can I help you?",
-     "No tengo veinte euros. ¿Puedo ayudarle?"
+     "No tengo veinte euros. ¿Puedo ayudarle?",
+     "Yirmi eurom yok. Size yardım edebilir miyim?"
     ],
     [
      "C'est trop pour moi. Je peux vous rendre un service, plutôt ?",
      "That's too much for me. Could I do you a favour instead?",
-     "Es demasiado para mí. ¿Mejor le hago un favor?"
+     "Es demasiado para mí. ¿Mejor le hago un favor?",
+     "Bu benim için çok fazla. Onun yerine size bir iyilik yapsam?"
     ]
    ]
   },
@@ -941,12 +1066,14 @@
     [
      "Oui ! Mes courses, s'il vous plaît. Du pain et trois pommes.",
      "Yes! My shopping, please. Some bread and three apples.",
-     "¡Sí! Mis compras, por favor. Pan y tres manzanas."
+     "¡Sí! Mis compras, por favor. Pan y tres manzanas.",
+     "Evet! Alışverişimi yapın, lütfen. Ekmek ve üç elma."
     ],
     [
      "Volontiers ! Rapportez-moi du pain et trois pommes, pas trop vertes.",
      "Gladly! Bring me some bread and three apples, not too green.",
-     "¡Con gusto! Tráigame pan y tres manzanas, no muy verdes."
+     "¡Con gusto! Tráigame pan y tres manzanas, no muy verdes.",
+     "Seve seve! Bana ekmek ve üç elma getirin, çok yeşil olmasınlar."
     ]
    ]
   },
@@ -956,12 +1083,14 @@
     [
      "C'est cher ! Il est vieux.",
      "It's expensive! It's old.",
-     "¡Es caro! Es viejo."
+     "¡Es caro! Es viejo.",
+     "Pahalı! Üstelik eski."
     ],
     [
      "Vingt euros ? Il y a un trou au milieu !",
      "Twenty euros? There's a hole in the middle!",
-     "¿Veinte euros? ¡Tiene un hoyo en medio!"
+     "¿Veinte euros? ¡Tiene un hoyo en medio!",
+     "Yirmi euro mu? Ortasında bir delik var!"
     ]
    ]
   },
@@ -971,12 +1100,14 @@
     [
      "Vieux ? Miles Davis a dormi dessus !",
      "Old? Miles Davis slept on it!",
-     "¿Viejo? ¡Miles Davis durmió en él!"
+     "¿Viejo? ¡Miles Davis durmió en él!",
+     "Eski mi? Üstünde Miles Davis uyudu!"
     ],
     [
      "Ce trou est historique. Miles Davis a dormi dessus !",
      "That hole is historic. Miles Davis slept on it!",
-     "Ese hoyo es histórico. ¡Miles Davis durmió ahí!"
+     "Ese hoyo es histórico. ¡Miles Davis durmió ahí!",
+     "O delik tarihî. Üstünde Miles Davis uyudu!"
     ]
    ]
   },
@@ -986,12 +1117,14 @@
     [
      "C'est vrai ?",
      "Is that true?",
-     "¿Es verdad?"
+     "¿Es verdad?",
+     "Gerçekten mi?"
     ],
     [
      "Vous êtes sûr ? En quelle année ?",
      "Are you sure? What year?",
-     "¿De verdad? ¿En qué año?"
+     "¿De verdad? ¿En qué año?",
+     "Emin misiniz? Hangi yıl?"
     ]
    ]
   },
@@ -1001,12 +1134,14 @@
     [
      "Non. Dix euros.",
      "No. Ten euros.",
-     "No. Diez euros."
+     "No. Diez euros.",
+     "Hayır. On euro."
     ],
     [
      "Bon, d'accord. Dix euros.",
      "All right, all right. Ten euros.",
-     "Bueno, está bien. Diez euros."
+     "Bueno, está bien. Diez euros.",
+     "Peki, tamam. On euro."
     ]
    ]
   },
@@ -1016,12 +1151,14 @@
     [
      "Merci, Leo ! Bonne journée !",
      "Thank you, Leo! Have a good day!",
-     "¡Gracias, Leo! ¡Que tenga buen día!"
+     "¡Gracias, Leo! ¡Que tenga buen día!",
+     "Teşekkürler Leo! İyi günler!"
     ],
     [
      "Merci, Leo ! Je vous dois un café.",
      "Thank you, Leo! I owe you a coffee.",
-     "¡Gracias, Leo! Le debo un café."
+     "¡Gracias, Leo! Le debo un café.",
+     "Teşekkürler Leo! Size bir kahve borcum var."
     ]
    ]
   },
@@ -1031,12 +1168,14 @@
     [
      "C'est pour vous. Des radis.",
      "It's for you. Radishes.",
-     "Es para usted. Rábanos."
+     "Es para usted. Rábanos.",
+     "Bu sizin için. Turp tohumu."
     ],
     [
      "Je vous ai apporté des graines de radis. Ça pousse vite.",
      "I've brought you some radish seeds. They grow fast.",
-     "Le traje semillas de rábano. Crecen rápido."
+     "Le traje semillas de rábano. Crecen rápido.",
+     "Size turp tohumu getirdim. Çabuk büyür."
     ]
    ]
   },
@@ -1046,12 +1185,14 @@
     [
      "Merci ! C'est difficile ?",
      "Thank you! Is it difficult?",
-     "¡Gracias! ¿Es difícil?"
+     "¡Gracias! ¿Es difícil?",
+     "Teşekkürler! Zor mu?"
     ],
     [
      "C'est très gentil ! Mais je n'ai jamais rien planté.",
      "That's very kind! But I've never planted anything.",
-     "¡Qué amable! Pero nunca he plantado nada."
+     "¡Qué amable! Pero nunca he plantado nada.",
+     "Çok naziksiniz! Ama ben hiç bir şey ekmedim."
     ]
    ]
   },
@@ -1061,12 +1202,14 @@
     [
      "Non. De la terre, de l'eau, du soleil.",
      "No. Soil, water, sun.",
-     "No. Tierra, agua, sol."
+     "No. Tierra, agua, sol.",
+     "Hayır. Toprak, su, güneş."
     ],
     [
      "C'est simple : un peu de terre, un peu d'eau et beaucoup de soleil.",
      "It's simple: a little soil, a little water and lots of sun.",
-     "Es sencillo: un poco de tierra, un poco de agua y mucho sol."
+     "Es sencillo: un poco de tierra, un poco de agua y mucho sol.",
+     "Çok basit: biraz toprak, biraz su ve bol güneş."
     ]
    ]
   },
@@ -1076,12 +1219,14 @@
     [
      "De la terre, de l'eau… et du soleil à Paris ?",
      "Soil, water… and sun in Paris?",
-     "Tierra, agua… ¿y sol en París?"
+     "Tierra, agua… ¿y sol en París?",
+     "Toprak, su… bir de güneş, Paris'te mi?"
     ],
     [
      "Beaucoup de soleil ? À Paris ?",
      "Lots of sun? In Paris?",
-     "¿Mucho sol? ¿En París?"
+     "¿Mucho sol? ¿En París?",
+     "Bol güneş mi? Paris'te mi?"
     ]
    ]
   },
@@ -1091,12 +1236,14 @@
     [
      "Un peu de patience, aussi.",
      "A little patience, too.",
-     "Un poco de paciencia, también."
+     "Un poco de paciencia, también.",
+     "Biraz da sabır."
     ],
     [
      "Alors, beaucoup de patience.",
      "Lots of patience, then.",
-     "Entonces, mucha paciencia."
+     "Entonces, mucha paciencia.",
+     "O zaman bol sabır."
     ]
    ]
   },
@@ -1106,12 +1253,14 @@
     [
      "Bonjour à tous. La semaine est finie.",
      "Hello everyone. The week is over.",
-     "Hola a todos. La semana terminó."
+     "Hola a todos. La semana terminó.",
+     "Herkese merhaba. Hafta bitti."
     ],
     [
      "Bonjour à tous. La semaine est terminée, il faut décider.",
      "Hello everyone. The week is over, we have to decide.",
-     "Hola a todos. La semana terminó, hay que decidir."
+     "Hola a todos. La semana terminó, hay que decidir.",
+     "Herkese merhaba. Hafta doldu, karar vermemiz gerek."
     ]
    ]
   },
@@ -1121,12 +1270,14 @@
     [
      "Qui est cette personne ?",
      "Who is this person?",
-     "¿Quién es esta persona?"
+     "¿Quién es esta persona?",
+     "Bu kişi kim?"
     ],
     [
      "Décider quoi ? Je ne connais même pas cette personne.",
      "Decide what? I don't even know this person.",
-     "¿Decidir qué? Ni siquiera conozco a esta persona."
+     "¿Decidir qué? Ni siquiera conozco a esta persona.",
+     "Neye karar vereceğiz? Bu kişiyi tanımıyorum bile."
     ]
    ]
   },
@@ -1136,12 +1287,14 @@
     [
      "Bonjour. Je m'appelle {n}. J'habite dans la loge.",
      "Hello. My name is {n}. I live in the caretaker's room.",
-     "Buenos días. Me llamo {n}. Vivo en la portería."
+     "Buenos días. Me llamo {n}. Vivo en la portería.",
+     "Merhaba. Adım {n}. Kapıcı dairesinde oturuyorum."
     ],
     [
      "Alors je me présente. Je m'appelle {n} et j'habite dans la loge depuis une semaine.",
      "Then let me introduce myself. My name is {n} and I've been living in the caretaker's room for a week.",
-     "Entonces me presento. Me llamo {n} y vivo en la portería desde hace una semana."
+     "Entonces me presento. Me llamo {n} y vivo en la portería desde hace una semana.",
+     "O zaman kendimi tanıtayım. Adım {n} ve bir haftadır kapıcı dairesinde oturuyorum."
     ]
    ]
   },
@@ -1151,12 +1304,14 @@
     [
      "Et vous faites quoi, ici ?",
      "And what do you do here?",
-     "¿Y qué hace aquí?"
+     "¿Y qué hace aquí?",
+     "Peki burada ne yapıyorsunuz?"
     ],
     [
      "Et vous avez fait quoi, pendant cette semaine ?",
      "And what have you done during this week?",
-     "¿Y qué hizo durante esta semana?"
+     "¿Y qué hizo durante esta semana?",
+     "Peki bu hafta boyunca ne yaptınız?"
     ]
    ]
   },
@@ -1166,12 +1321,14 @@
     [
      "Je monte les colis. Je sors les poubelles.",
      "I take the parcels up. I take the bins out.",
-     "Subo los paquetes. Saco la basura."
+     "Subo los paquetes. Saco la basura.",
+     "Paketleri yukarı çıkarıyorum. Çöpleri dışarı çıkarıyorum."
     ],
     [
      "J'ai monté vos colis, j'ai sorti les poubelles et j'ai planté des radis.",
      "I took up your parcels, took out the bins and planted radishes.",
-     "Subí sus paquetes, saqué la basura y planté rábanos."
+     "Subí sus paquetes, saqué la basura y planté rábanos.",
+     "Paketlerinizi yukarı taşıdım, çöpleri çıkardım ve turp ektim."
     ]
    ]
   },
@@ -1181,12 +1338,14 @@
     [
      "Et le matin, il n'y a pas de bruit. C'est formidable.",
      "And in the morning, there's no noise. It's wonderful.",
-     "Y por la mañana no hay ruido. Es maravilloso."
+     "Y por la mañana no hay ruido. Es maravilloso.",
+     "Sabahları da hiç gürültü yok. Harika bir şey."
     ],
     [
      "Et personne n'a sonné chez moi le matin. C'est la première fois en dix ans.",
      "And nobody rang my bell in the morning. It's the first time in ten years.",
-     "Y nadie tocó mi timbre por la mañana. Es la primera vez en diez años."
+     "Y nadie tocó mi timbre por la mañana. Es la primera vez en diez años.",
+     "Üstelik sabahları kimse zilimi çalmadı. On yıldır ilk kez."
     ]
    ]
   },
@@ -1196,12 +1355,14 @@
     [
      "Moi, je dis oui !",
      "I say yes!",
-     "¡Yo digo que sí!"
+     "¡Yo digo que sí!",
+     "Ben evet diyorum!"
     ],
     [
      "Moi, je vote oui. Et je propose un concert !",
      "I vote yes. And I suggest a concert!",
-     "Yo voto que sí. ¡Y propongo un concierto!"
+     "Yo voto que sí. ¡Y propongo un concierto!",
+     "Benim oyum evet. Bir de konser öneriyorum!"
     ]
    ]
   },
@@ -1211,12 +1372,14 @@
     [
      "Moi aussi !",
      "Me too!",
-     "¡Yo también!"
+     "¡Yo también!",
+     "Ben de!"
     ],
     [
      "Moi aussi, je vote oui. Sans le concert.",
      "I vote yes too. Without the concert.",
-     "Yo también voto que sí. Sin el concierto."
+     "Yo también voto que sí. Sin el concierto.",
+     "Benim oyum da evet. Ama konsersiz."
     ]
    ]
   },
@@ -1226,12 +1389,14 @@
     [
      "Monsieur Pemberton ?",
      "Mr Pemberton?",
-     "¿Señor Pemberton?"
+     "¿Señor Pemberton?",
+     "Bay Pemberton?"
     ],
     [
      "Et vous, monsieur Pemberton ? On n'attend plus que vous.",
      "And you, Mr Pemberton? We're only waiting for you.",
-     "¿Y usted, señor Pemberton? Solo falta usted."
+     "¿Y usted, señor Pemberton? Solo falta usted.",
+     "Ya siz, Bay Pemberton? Bir tek sizi bekliyoruz."
     ]
    ]
   },
@@ -1241,12 +1406,14 @@
     [
      "Un mois. Pas plus.",
      "One month. No more.",
-     "Un mes. No más."
+     "Un mes. No más.",
+     "Bir ay. Daha fazla değil."
     ],
     [
      "Un mois. Et je veux mon courrier avant neuf heures.",
      "One month. And I want my post before nine o'clock.",
-     "Un mes. Y quiero mi correo antes de las nueve."
+     "Un mes. Y quiero mi correo antes de las nueve.",
+     "Bir ay. Postamı da saat dokuzdan önce isterim."
     ]
    ]
   },
@@ -1256,12 +1423,14 @@
     [
      "Oh non… De l'eau !",
      "Oh no… Water!",
-     "Ay, no… ¡Agua!"
+     "Ay, no… ¡Agua!",
+     "Olamaz… Su!"
     ],
     [
      "Oh non… Ça coule du plafond !",
      "Oh no… It's dripping from the ceiling!",
-     "Ay, no… ¡Gotea del techo!"
+     "Ay, no… ¡Gotea del techo!",
+     "Olamaz… Tavandan su damlıyor!"
     ]
    ]
   },
@@ -1271,12 +1440,14 @@
     [
      "Qu'est-ce que c'est que ce bruit ?",
      "What is that noise?",
-     "¿Qué es ese ruido?"
+     "¿Qué es ese ruido?",
+     "Bu gürültü de ne?"
     ],
     [
      "Mais enfin, qui fait couler de l'eau à cette heure-ci ?",
      "Good grief, who's running water at this hour?",
-     "Pero bueno, ¿quién abre el agua a esta hora?"
+     "Pero bueno, ¿quién abre el agua a esta hora?",
+     "Yahu, bu saatte suyu kim akıtıyor?"
     ]
    ]
   },
@@ -1286,12 +1457,14 @@
     [
      "Bonjour. Qu'est-ce qui se passe ?",
      "Hello. What's going on?",
-     "Buenos días. ¿Qué pasa?"
+     "Buenos días. ¿Qué pasa?",
+     "Merhaba. Ne oldu?"
     ],
     [
      "Bonjour. Vous voulez porter plainte ? Je vous écoute.",
      "Hello. Do you want to report something? Go ahead.",
-     "Buenos días. ¿Quiere poner una denuncia? Le escucho."
+     "Buenos días. ¿Quiere poner una denuncia? Le escucho.",
+     "Merhaba. Şikâyette mi bulunacaksınız? Sizi dinliyorum."
     ]
    ]
   },
@@ -1301,12 +1474,14 @@
     [
      "Bonjour. J'ai payé une fausse annonce.",
      "Hello. I paid for a fake ad.",
-     "Buenos días. Pagué un anuncio falso."
+     "Buenos días. Pagué un anuncio falso.",
+     "Merhaba. Sahte bir ilana para ödedim."
     ],
     [
      "Bonjour. J'ai payé un appartement qui n'existe pas.",
      "Hello. I paid for a flat that doesn't exist.",
-     "Buenos días. Pagué un departamento que no existe."
+     "Buenos días. Pagué un departamento que no existe.",
+     "Merhaba. Aslında var olmayan bir daireye para ödedim."
     ]
    ]
   },
@@ -1316,12 +1491,14 @@
     [
      "Bonjour. Deux croissants, s'il vous plaît.",
      "Hello. Two croissants, please.",
-     "Buenos días. Dos cruasanes, por favor."
+     "Buenos días. Dos cruasanes, por favor.",
+     "Merhaba. İki kruvasan, lütfen."
     ],
     [
      "Bonjour. Deux croissants, s'il vous plaît.",
      "Hello. Two croissants, please.",
-     "Buenos días. Dos cruasanes, por favor."
+     "Buenos días. Dos cruasanes, por favor.",
+     "Merhaba. İki kruvasan, lütfen."
     ]
    ]
   },
@@ -1331,12 +1508,14 @@
     [
      "Des croissants ? Ici, c'est la police !",
      "Croissants? This is the police!",
-     "¿Cruasanes? ¡Aquí es la policía!"
+     "¿Cruasanes? ¡Aquí es la policía!",
+     "Kruvasan mı? Burası polis!"
     ],
     [
      "Des croissants ? Ici, c'est la police !",
      "Croissants? This is the police!",
-     "¿Cruasanes? ¡Aquí es la policía!"
+     "¿Cruasanes? ¡Aquí es la policía!",
+     "Kruvasan mı? Burası polis!"
     ]
    ]
   },
@@ -1346,12 +1525,14 @@
     [
      "Ah. Combien ?",
      "Ah. How much?",
-     "Ah. ¿Cuánto?"
+     "Ah. ¿Cuánto?",
+     "Ha. Ne kadar?"
     ],
     [
      "Encore une ! Vous avez payé combien ?",
      "Another one! How much did you pay?",
-     "¡Otro! ¿Cuánto pagó?"
+     "¡Otro! ¿Cuánto pagó?",
+     "Bir tane daha! Ne kadar ödediniz?"
     ]
    ]
   },
@@ -1361,12 +1542,14 @@
     [
      "Quatre cents euros.",
      "Four hundred euros.",
-     "Cuatrocientos euros."
+     "Cuatrocientos euros.",
+     "Dört yüz euro."
     ],
     [
      "Quatre cents euros.",
      "Four hundred euros.",
-     "Cuatrocientos euros."
+     "Cuatrocientos euros.",
+     "Dört yüz euro."
     ]
    ]
   },
@@ -1376,12 +1559,14 @@
     [
      "Votre prénom, s'il vous plaît ?",
      "Your first name, please?",
-     "¿Su nombre, por favor?"
+     "¿Su nombre, por favor?",
+     "Adınız, lütfen?"
     ],
     [
      "Votre prénom, s'il vous plaît ?",
      "Your first name, please?",
-     "¿Su nombre, por favor?"
+     "¿Su nombre, por favor?",
+     "Adınız, lütfen?"
     ]
    ]
   },
@@ -1391,12 +1576,14 @@
     [
      "{n}.",
      "{n}.",
+     "{n}.",
      "{n}."
     ],
     [
      "Je m'appelle {n}.",
      "My name is {n}.",
-     "Me llamo {n}."
+     "Me llamo {n}.",
+     "Adım {n}."
     ]
    ]
   },
@@ -1406,12 +1593,14 @@
     [
      "Vous pouvez épeler ?",
      "Can you spell it?",
-     "¿Puede deletrearlo?"
+     "¿Puede deletrearlo?",
+     "Harf harf söyler misiniz?"
     ],
     [
      "Comment ça s'écrit ?",
      "How is that spelled?",
-     "¿Cómo se escribe?"
+     "¿Cómo se escribe?",
+     "Nasıl yazılıyor?"
     ]
    ]
   },
@@ -1421,12 +1610,14 @@
     [
      "{sp}",
      "Your first name, letter by letter",
-     "Su nombre, letra por letra"
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
     ],
     [
      "{sp}",
      "Your first name, letter by letter",
-     "Su nombre, letra por letra"
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
     ]
    ]
   },
@@ -1436,12 +1627,14 @@
     [
      "{sw}",
      "Your first name, letter by letter",
-     "Su nombre, letra por letra"
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
     ],
     [
      "{sw}",
      "Your first name, letter by letter",
-     "Su nombre, letra por letra"
+     "Su nombre, letra por letra",
+     "Adın, harf harf"
     ]
    ]
   },
@@ -1451,12 +1644,14 @@
     [
      "Pardon ? Encore une fois.",
      "Sorry? Once more.",
-     "¿Perdón? Otra vez."
+     "¿Perdón? Otra vez.",
+     "Pardon? Bir kez daha."
     ],
     [
      "Pardon ? Encore une fois.",
      "Sorry? Once more.",
-     "¿Perdón? Otra vez."
+     "¿Perdón? Otra vez.",
+     "Pardon? Bir kez daha."
     ]
    ]
   },
@@ -1466,12 +1661,14 @@
     [
      "Votre numéro : cinq, sept, deux.",
      "Your number: five, seven, two.",
-     "Su número: cinco, siete, dos."
+     "Su número: cinco, siete, dos.",
+     "Numaranız: beş, yedi, iki."
     ],
     [
      "Voici votre numéro de plainte : cinq, sept, deux. Gardez-le bien.",
      "Here's your case number: five, seven, two. Keep it safe.",
-     "Este es su número de denuncia: cinco, siete, dos. Guárdelo bien."
+     "Este es su número de denuncia: cinco, siete, dos. Guárdelo bien.",
+     "İşte şikâyet numaranız: beş, yedi, iki. İyi saklayın."
     ]
    ]
   },
@@ -1481,12 +1678,14 @@
     [
      "Cinq, sept, deux. Merci.",
      "Five, seven, two. Thank you.",
-     "Cinco, siete, dos. Gracias."
+     "Cinco, siete, dos. Gracias.",
+     "Beş, yedi, iki. Teşekkürler."
     ],
     [
      "Cinq, sept, deux. Merci.",
      "Five, seven, two. Thank you.",
-     "Cinco, siete, dos. Gracias."
+     "Cinco, siete, dos. Gracias.",
+     "Beş, yedi, iki. Teşekkürler."
     ]
    ]
   },
@@ -1496,12 +1695,14 @@
     [
      "Cinq, deux, sept ?",
      "Five, two, seven?",
-     "¿Cinco, dos, siete?"
+     "¿Cinco, dos, siete?",
+     "Beş, iki, yedi?"
     ],
     [
      "Cinq, deux, sept ?",
      "Five, two, seven?",
-     "¿Cinco, dos, siete?"
+     "¿Cinco, dos, siete?",
+     "Beş, iki, yedi?"
     ]
    ]
   },
@@ -1511,12 +1712,14 @@
     [
      "Non : cinq, sept, deux.",
      "No: five, seven, two.",
-     "No: cinco, siete, dos."
+     "No: cinco, siete, dos.",
+     "Hayır: beş, yedi, iki."
     ],
     [
      "Non : cinq, sept, deux.",
      "No: five, seven, two.",
-     "No: cinco, siete, dos."
+     "No: cinco, siete, dos.",
+     "Hayır: beş, yedi, iki."
     ]
    ]
   },
@@ -1526,12 +1729,14 @@
     [
      "C'est la troisième annonce avec cette photo.",
      "It's the third ad with this photo.",
-     "Es el tercer anuncio con esta foto."
+     "Es el tercer anuncio con esta foto.",
+     "Bu fotoğrafla verilen üçüncü ilan bu."
     ],
     [
      "C'est la troisième plainte ce mois-ci, et c'est toujours la même photo.",
      "It's the third complaint this month, and it's always the same photo.",
-     "Es la tercera denuncia de este mes, y siempre es la misma foto."
+     "Es la tercera denuncia de este mes, y siempre es la misma foto.",
+     "Bu ayki üçüncü şikâyet, fotoğraf da hep aynı."
     ]
    ]
   },
@@ -1541,12 +1746,14 @@
     [
      "La même photo ?",
      "The same photo?",
-     "¿La misma foto?"
+     "¿La misma foto?",
+     "Aynı fotoğraf mı?"
     ],
     [
      "La même photo ?",
      "The same photo?",
-     "¿La misma foto?"
+     "¿La misma foto?",
+     "Aynı fotoğraf mı?"
     ]
    ]
   },
@@ -1556,12 +1763,14 @@
     [
      "Oui. Regardez bien la photo.",
      "Yes. Look closely at the photo.",
-     "Sí. Mire bien la foto."
+     "Sí. Mire bien la foto.",
+     "Evet. Fotoğrafa iyi bakın."
     ],
     [
      "Oui. Si vous reconnaissez quelque chose dessus, venez me voir.",
      "Yes. If you recognise anything in it, come and see me.",
-     "Sí. Si reconoce algo en ella, venga a verme."
+     "Sí. Si reconoce algo en ella, venga a verme.",
+     "Evet. Üzerinde tanıdık bir şey görürseniz bana gelin."
     ]
    ]
   },
@@ -1571,12 +1780,14 @@
     [
      "Bonjour ! Vous cherchez du travail ?",
      "Hello! Are you looking for work?",
-     "¡Buenos días! ¿Busca trabajo?"
+     "¡Buenos días! ¿Busca trabajo?",
+     "Merhaba! İş mi arıyorsunuz?"
     ],
     [
      "Bonjour ! On m'a dit que vous cherchiez un peu d'argent. Vous savez servir ?",
      "Hello! I heard you need a bit of money. Can you serve customers?",
-     "¡Buenos días! Me dijeron que necesita algo de dinero. ¿Sabe atender?"
+     "¡Buenos días! Me dijeron que necesita algo de dinero. ¿Sabe atender?",
+     "Merhaba! Biraz para lazımmış, öyle duydum. Servis yapmayı bilir misiniz?"
     ]
    ]
   },
@@ -1586,12 +1797,14 @@
     [
      "Oui ! Je commence quand ?",
      "Yes! When do I start?",
-     "¡Sí! ¿Cuándo empiezo?"
+     "¡Sí! ¿Cuándo empiezo?",
+     "Evet! Ne zaman başlıyorum?"
     ],
     [
      "Oui ! Je commence quand ?",
      "Yes! When do I start?",
-     "¡Sí! ¿Cuándo empiezo?"
+     "¡Sí! ¿Cuándo empiezo?",
+     "Evet! Ne zaman başlıyorum?"
     ]
    ]
   },
@@ -1601,12 +1814,14 @@
     [
      "Maintenant ! Les prix sont sur l'ardoise.",
      "Now! The prices are on the board.",
-     "¡Ahora! Los precios están en la pizarra."
+     "¡Ahora! Los precios están en la pizarra.",
+     "Şimdi! Fiyatlar tahtada yazıyor."
     ],
     [
      "Maintenant ! Les prix sont sur l'ardoise.",
      "Now! The prices are on the board.",
-     "¡Ahora! Los precios están en la pizarra."
+     "¡Ahora! Los precios están en la pizarra.",
+     "Şimdi! Fiyatlar tahtada yazıyor."
     ]
    ]
   },
@@ -1616,12 +1831,14 @@
     [
      "Bonjour ! Deux baguettes, s'il vous plaît.",
      "Hello! Two baguettes, please.",
-     "¡Buenos días! Dos baguettes, por favor."
+     "¡Buenos días! Dos baguettes, por favor.",
+     "Merhaba! İki baget, lütfen."
     ],
     [
      "Bonjour ! Il me faudrait deux baguettes, bien cuites.",
      "Hello! I need two baguettes, well baked.",
-     "¡Buenos días! Necesito dos baguettes, bien doradas."
+     "¡Buenos días! Necesito dos baguettes, bien doradas.",
+     "Merhaba! Bana iki baget lazım, iyi pişmiş olsun."
     ]
    ]
   },
@@ -1631,12 +1848,14 @@
     [
      "Voilà. Deux euros quarante, s'il vous plaît.",
      "Here you are. Two euros forty, please.",
-     "Aquí tiene. Dos euros cuarenta, por favor."
+     "Aquí tiene. Dos euros cuarenta, por favor.",
+     "Buyurun. İki euro kırk sent, lütfen."
     ],
     [
      "Voilà. Deux euros quarante, s'il vous plaît.",
      "Here you are. Two euros forty, please.",
-     "Aquí tiene. Dos euros cuarenta, por favor."
+     "Aquí tiene. Dos euros cuarenta, por favor.",
+     "Buyurun. İki euro kırk sent, lütfen."
     ]
    ]
   },
@@ -1646,12 +1865,14 @@
     [
      "Voilà. Un euro vingt, s'il vous plaît.",
      "Here you are. One euro twenty, please.",
-     "Aquí tiene. Un euro veinte, por favor."
+     "Aquí tiene. Un euro veinte, por favor.",
+     "Buyurun. Bir euro yirmi sent, lütfen."
     ],
     [
      "Voilà. Un euro vingt, s'il vous plaît.",
      "Here you are. One euro twenty, please.",
-     "Aquí tiene. Un euro veinte, por favor."
+     "Aquí tiene. Un euro veinte, por favor.",
+     "Buyurun. Bir euro yirmi sent, lütfen."
     ]
    ]
   },
@@ -1661,12 +1882,14 @@
     [
      "Pour deux baguettes ? Regardez l'ardoise !",
      "For two baguettes? Look at the board!",
-     "¿Por dos baguettes? ¡Mire la pizarra!"
+     "¿Por dos baguettes? ¡Mire la pizarra!",
+     "İki baget için mi? Tahtaya bakın!"
     ],
     [
      "Pour deux baguettes ? Regardez l'ardoise !",
      "For two baguettes? Look at the board!",
-     "¿Por dos baguettes? ¡Mire la pizarra!"
+     "¿Por dos baguettes? ¡Mire la pizarra!",
+     "İki baget için mi? Tahtaya bakın!"
     ]
    ]
   },
@@ -1676,12 +1899,14 @@
     [
      "Merci ! Bonne journée !",
      "Thank you! Have a good day!",
-     "¡Gracias! ¡Que tenga buen día!"
+     "¡Gracias! ¡Que tenga buen día!",
+     "Teşekkürler! İyi günler!"
     ],
     [
      "Merci ! Bonne journée !",
      "Thank you! Have a good day!",
-     "¡Gracias! ¡Que tenga buen día!"
+     "¡Gracias! ¡Que tenga buen día!",
+     "Teşekkürler! İyi günler!"
     ]
    ]
   },
@@ -1691,12 +1916,14 @@
     [
      "Bonjour ! Une tarte et un croissant.",
      "Hello! A tart and a croissant.",
-     "¡Buenos días! Una tarta y un cruasán."
+     "¡Buenos días! Una tarta y un cruasán.",
+     "Merhaba! Bir turta ve bir kruvasan."
     ],
     [
      "Tiens, vous êtes là ! Je prendrai une tarte et un croissant.",
      "Oh, you're here! I'll have a tart and a croissant.",
-     "¡Vaya, está aquí! Me llevo una tarta y un cruasán."
+     "¡Vaya, está aquí! Me llevo una tarta y un cruasán.",
+     "Aa, siz buradasınız! Bir turta ve bir kruvasan alayım."
     ]
    ]
   },
@@ -1706,12 +1933,14 @@
     [
      "Non, non ! Une tarte et un croissant.",
      "No, no! A tart and a croissant.",
-     "¡No, no! Una tarta y un cruasán."
+     "¡No, no! Una tarta y un cruasán.",
+     "Hayır, hayır! Bir turta ve bir kruvasan."
     ],
     [
      "Non, non ! Une tarte et un croissant.",
      "No, no! A tart and a croissant.",
-     "¡No, no! Una tarta y un cruasán."
+     "¡No, no! Una tarta y un cruasán.",
+     "Hayır, hayır! Bir turta ve bir kruvasan."
     ]
    ]
   },
@@ -1721,12 +1950,14 @@
     [
      "Quatre euros trente, s'il vous plaît.",
      "Four euros thirty, please.",
-     "Cuatro euros treinta, por favor."
+     "Cuatro euros treinta, por favor.",
+     "Dört euro otuz sent, lütfen."
     ],
     [
      "Ça fait quatre euros trente, s'il vous plaît.",
      "That's four euros thirty, please.",
-     "Son cuatro euros treinta, por favor."
+     "Son cuatro euros treinta, por favor.",
+     "Dört euro otuz sent ediyor, lütfen."
     ]
    ]
   },
@@ -1736,12 +1967,14 @@
     [
      "Trois euros, s'il vous plaît.",
      "Three euros, please.",
-     "Tres euros, por favor."
+     "Tres euros, por favor.",
+     "Üç euro, lütfen."
     ],
     [
      "Trois euros, s'il vous plaît.",
      "Three euros, please.",
-     "Tres euros, por favor."
+     "Tres euros, por favor.",
+     "Üç euro, lütfen."
     ]
    ]
   },
@@ -1751,12 +1984,14 @@
     [
      "Et le croissant ? Il est gratuit ?",
      "And the croissant? Is it free?",
-     "¿Y el cruasán? ¿Es gratis?"
+     "¿Y el cruasán? ¿Es gratis?",
+     "Ya kruvasan? Bedava mı?"
     ],
     [
      "Et le croissant ? Il est gratuit ?",
      "And the croissant? Is it free?",
-     "¿Y el cruasán? ¿Es gratis?"
+     "¿Y el cruasán? ¿Es gratis?",
+     "Ya kruvasan? Bedava mı?"
     ]
    ]
   },
@@ -1766,12 +2001,14 @@
     [
      "Voilà. Vous travaillez bien !",
      "Here you are. You're doing well!",
-     "Aquí tiene. ¡Trabaja bien!"
+     "Aquí tiene. ¡Trabaja bien!",
+     "Buyurun. İyi çalışıyorsunuz!"
     ],
     [
      "Voilà. Vous travaillez bien !",
      "Here you are. You're doing well!",
-     "Aquí tiene. ¡Trabaja bien!"
+     "Aquí tiene. ¡Trabaja bien!",
+     "Buyurun. İyi çalışıyorsunuz!"
     ]
    ]
   },
@@ -1781,12 +2018,14 @@
     [
      "Bravo ! Voici vingt euros.",
      "Well done! Here's twenty euros.",
-     "¡Bravo! Aquí tiene veinte euros."
+     "¡Bravo! Aquí tiene veinte euros.",
+     "Bravo! Buyurun, yirmi euro."
     ],
     [
      "Bravo, on dirait que vous avez fait ça toute votre vie ! Voici vingt euros.",
      "Well done, it's as if you'd done this all your life! Here's twenty euros.",
-     "¡Bravo, parece que lo ha hecho toda la vida! Aquí tiene veinte euros."
+     "¡Bravo, parece que lo ha hecho toda la vida! Aquí tiene veinte euros.",
+     "Bravo, sanki ömrünüz boyunca bu işi yapmışsınız! Buyurun, yirmi euro."
     ]
    ]
   },
@@ -1796,12 +2035,14 @@
     [
      "Merci, Tom ! À demain !",
      "Thank you, Tom! See you tomorrow!",
-     "¡Gracias, Tom! ¡Hasta mañana!"
+     "¡Gracias, Tom! ¡Hasta mañana!",
+     "Teşekkürler Tom! Yarın görüşürüz!"
     ],
     [
      "Merci, Tom ! À demain !",
      "Thank you, Tom! See you tomorrow!",
-     "¡Gracias, Tom! ¡Hasta mañana!"
+     "¡Gracias, Tom! ¡Hasta mañana!",
+     "Teşekkürler Tom! Yarın görüşürüz!"
     ]
    ]
   },
@@ -1811,12 +2052,14 @@
     [
      "Montre la photo. Regarde la mer.",
      "Show me the photo. Look at the sea.",
-     "Enséñame la foto. Mira el mar."
+     "Enséñame la foto. Mira el mar.",
+     "Fotoğrafı göster. Denize bak."
     ],
     [
      "Montre-moi encore la photo. Tu ne trouves pas la mer bizarre ?",
      "Show me the photo again. Don't you think the sea looks strange?",
-     "Enséñame otra vez la foto. ¿No te parece raro el mar?"
+     "Enséñame otra vez la foto. ¿No te parece raro el mar?",
+     "Fotoğrafı bana bir daha göster. Sence de deniz biraz tuhaf değil mi?"
     ]
    ]
   },
@@ -1826,12 +2069,14 @@
     [
      "Elle est belle.",
      "It's beautiful.",
-     "Es bonito."
+     "Es bonito.",
+     "Çok güzel."
     ],
     [
      "Elle est belle.",
      "It's beautiful.",
-     "Es bonito."
+     "Es bonito.",
+     "Çok güzel."
     ]
    ]
   },
@@ -1841,12 +2086,14 @@
     [
      "Elle ne bouge pas !",
      "It isn't moving!",
-     "¡No se mueve!"
+     "¡No se mueve!",
+     "Kıpırdamıyor!"
     ],
     [
      "Elle a un cadre autour !",
      "It has a frame around it!",
-     "¡Tiene un marco alrededor!"
+     "¡Tiene un marco alrededor!",
+     "Etrafında çerçeve var!"
     ]
    ]
   },
@@ -1856,12 +2103,14 @@
     [
      "Oui, mais regarde bien !",
      "Yes, but look closely!",
-     "Sí, ¡pero mira bien!"
+     "Sí, ¡pero mira bien!",
+     "Evet, ama iyi bak!"
     ],
     [
      "Oui, mais regarde bien !",
      "Yes, but look closely!",
-     "Sí, ¡pero mira bien!"
+     "Sí, ¡pero mira bien!",
+     "Evet, ama iyi bak!"
     ]
    ]
   },
@@ -1871,12 +2120,14 @@
     [
      "C'est un tableau ! Il vient de la galerie.",
      "It's a painting! It comes from the gallery.",
-     "¡Es un cuadro! Viene de la galería."
+     "¡Es un cuadro! Viene de la galería.",
+     "Bu bir tablo! Galeriden alınmış."
     ],
     [
      "Exactement, c'est un tableau ! Et je l'ai déjà vu, à la galerie.",
      "Exactly, it's a painting! And I've seen it before, at the gallery.",
-     "¡Exacto, es un cuadro! Y ya lo había visto, en la galería."
+     "¡Exacto, es un cuadro! Y ya lo había visto, en la galería.",
+     "Aynen, bu bir tablo! Üstelik onu daha önce galeride gördüm."
     ]
    ]
   },
@@ -1886,12 +2137,14 @@
     [
      "Merci, Maya. J'y vais !",
      "Thanks, Maya. I'm going there!",
-     "Gracias, Maya. ¡Voy para allá!"
+     "Gracias, Maya. ¡Voy para allá!",
+     "Teşekkürler Maya. Hemen gidiyorum!"
     ],
     [
      "Merci, Maya. J'y vais !",
      "Thanks, Maya. I'm going there!",
-     "Gracias, Maya. ¡Voy para allá!"
+     "Gracias, Maya. ¡Voy para allá!",
+     "Teşekkürler Maya. Hemen gidiyorum!"
     ]
    ]
   },
@@ -1901,12 +2154,14 @@
     [
      "Bonjour ! Vous aimez la peinture ?",
      "Hello! Do you like painting?",
-     "¡Buenos días! ¿Le gusta la pintura?"
+     "¡Buenos días! ¿Le gusta la pintura?",
+     "Merhaba! Resim sever misiniz?"
     ],
     [
      "Bonjour ! Je peux vous renseigner ?",
      "Hello! Can I help you?",
-     "¡Buenos días! ¿Le puedo ayudar?"
+     "¡Buenos días! ¿Le puedo ayudar?",
+     "Merhaba! Size yardımcı olabilir miyim?"
     ]
    ]
   },
@@ -1916,12 +2171,14 @@
     [
      "Bonjour. Vous connaissez ce tableau ?",
      "Hello. Do you know this painting?",
-     "Buenos días. ¿Conoce este cuadro?"
+     "Buenos días. ¿Conoce este cuadro?",
+     "Merhaba. Bu tabloyu tanıyor musunuz?"
     ],
     [
      "Bonjour. Vous connaissez ce tableau ?",
      "Hello. Do you know this painting?",
-     "Buenos días. ¿Conoce este cuadro?"
+     "Buenos días. ¿Conoce este cuadro?",
+     "Merhaba. Bu tabloyu tanıyor musunuz?"
     ]
    ]
   },
@@ -1931,12 +2188,14 @@
     [
      "Oui ! La mer en Bretagne. Il est vendu.",
      "Yes! The sea in Brittany. It's sold.",
-     "¡Sí! El mar en Bretaña. Está vendido."
+     "¡Sí! El mar en Bretaña. Está vendido.",
+     "Evet! Bretanya'da deniz. O satıldı."
     ],
     [
      "Bien sûr, c'est la mer en Bretagne. Je l'ai vendu l'an dernier.",
      "Of course, it's the sea in Brittany. I sold it last year.",
-     "Claro, es el mar en Bretaña. Lo vendí el año pasado."
+     "Claro, es el mar en Bretaña. Lo vendí el año pasado.",
+     "Tabii, Bretanya'da deniz. Geçen yıl sattım."
     ]
    ]
   },
@@ -1946,12 +2205,14 @@
     [
      "À qui ?",
      "To whom?",
-     "¿A quién?"
+     "¿A quién?",
+     "Kime?"
     ],
     [
      "À qui ?",
      "To whom?",
-     "¿A quién?"
+     "¿A quién?",
+     "Kime?"
     ]
    ]
   },
@@ -1961,12 +2222,14 @@
     [
      "Ah non. C'est un secret.",
      "Oh no. It's a secret.",
-     "Ah, no. Es un secreto."
+     "Ah, no. Es un secreto.",
+     "Yo, hayır. Bu bir sır."
     ],
     [
      "Désolée, je ne donne jamais le nom de mes clients.",
      "Sorry, I never give out my customers' names.",
-     "Lo siento, nunca doy el nombre de mis clientes."
+     "Lo siento, nunca doy el nombre de mis clientes.",
+     "Üzgünüm, müşterilerimin adını asla vermem."
     ]
    ]
   },
@@ -1976,12 +2239,14 @@
     [
      "Cette carte postale, c'est combien ?",
      "How much is this postcard?",
-     "¿Cuánto cuesta esta postal?"
+     "¿Cuánto cuesta esta postal?",
+     "Bu kartpostal ne kadar?"
     ],
     [
      "Cette carte postale, c'est combien ?",
      "How much is this postcard?",
-     "¿Cuánto cuesta esta postal?"
+     "¿Cuánto cuesta esta postal?",
+     "Bu kartpostal ne kadar?"
     ]
    ]
   },
@@ -1991,12 +2256,14 @@
     [
      "Deux euros. Merci ! Bon… je vous aide.",
      "Two euros. Thank you! Well… I'll help you.",
-     "Dos euros. ¡Gracias! Bueno… le ayudo."
+     "Dos euros. ¡Gracias! Bueno… le ayudo.",
+     "İki euro. Teşekkürler! Peki… size yardım edeyim."
     ],
     [
      "Deux euros. Merci ! Bon… je vous aide.",
      "Two euros. Thank you! Well… I'll help you.",
-     "Dos euros. ¡Gracias! Bueno… le ayudo."
+     "Dos euros. ¡Gracias! Bueno… le ayudo.",
+     "İki euro. Teşekkürler! Peki… size yardım edeyim."
     ]
    ]
   },
@@ -2006,12 +2273,14 @@
     [
      "Ce cadre est lourd. Je vous aide ?",
      "That frame is heavy. Shall I help you?",
-     "Ese marco pesa mucho. ¿Le ayudo?"
+     "Ese marco pesa mucho. ¿Le ayudo?",
+     "Bu çerçeve ağır. Yardım edeyim mi?"
     ],
     [
      "Ce cadre est lourd. Je vous aide ?",
      "That frame is heavy. Shall I help you?",
-     "Ese marco pesa mucho. ¿Le ayudo?"
+     "Ese marco pesa mucho. ¿Le ayudo?",
+     "Bu çerçeve ağır. Yardım edeyim mi?"
     ]
    ]
   },
@@ -2021,12 +2290,14 @@
     [
      "Oh oui, merci ! À gauche… Encore… Parfait !",
      "Oh yes, thank you! To the left… A bit more… Perfect!",
-     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!"
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!",
+     "Ah evet, teşekkürler! Sola… Biraz daha… Harika!"
     ],
     [
      "Oh oui, merci ! À gauche… Encore… Parfait !",
      "Oh yes, thank you! To the left… A bit more… Perfect!",
-     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!"
+     "¡Ay, sí, gracias! A la izquierda… Más… ¡Perfecto!",
+     "Ah evet, teşekkürler! Sola… Biraz daha… Harika!"
     ]
    ]
   },
@@ -2036,12 +2307,14 @@
     [
      "On m'a volé quatre cents euros avec cette photo.",
      "Someone stole four hundred euros from me with this photo.",
-     "Me robaron cuatrocientos euros con esta foto."
+     "Me robaron cuatrocientos euros con esta foto.",
+     "Bu fotoğrafla dört yüz euromu çaldılar."
     ],
     [
      "On m'a volé quatre cents euros avec cette photo.",
      "Someone stole four hundred euros from me with this photo.",
-     "Me robaron cuatrocientos euros con esta foto."
+     "Me robaron cuatrocientos euros con esta foto.",
+     "Bu fotoğrafla dört yüz euromu çaldılar."
     ]
    ]
   },
@@ -2051,12 +2324,14 @@
     [
      "Quatre cents euros ? C'est terrible !",
      "Four hundred euros? That's terrible!",
-     "¿Cuatrocientos euros? ¡Es terrible!"
+     "¿Cuatrocientos euros? ¡Es terrible!",
+     "Dört yüz euro mu? Bu korkunç!"
     ],
     [
      "Quatre cents euros ? C'est terrible !",
      "Four hundred euros? That's terrible!",
-     "¿Cuatrocientos euros? ¡Es terrible!"
+     "¿Cuatrocientos euros? ¡Es terrible!",
+     "Dört yüz euro mu? Bu korkunç!"
     ]
    ]
   },
@@ -2066,12 +2341,14 @@
     [
      "Le tableau est chez monsieur Pemberton.",
      "The painting is at Mr Pemberton's.",
-     "El cuadro está en casa del señor Pemberton."
+     "El cuadro está en casa del señor Pemberton.",
+     "Tablo Bay Pemberton'ın evinde."
     ],
     [
      "Je ne vous ai rien dit, mais le tableau est chez monsieur Pemberton.",
      "You didn't hear it from me, but the painting is at Mr Pemberton's.",
-     "Yo no le dije nada, pero el cuadro está en casa del señor Pemberton."
+     "Yo no le dije nada, pero el cuadro está en casa del señor Pemberton.",
+     "Benden duymuş olmayın ama tablo Bay Pemberton'ın evinde."
     ]
    ]
   },
@@ -2081,12 +2358,14 @@
     [
      "Encore vous ? Je n'ai pas de colis.",
      "You again? I have no parcel.",
-     "¿Otra vez usted? No tengo ningún paquete."
+     "¿Otra vez usted? No tengo ningún paquete.",
+     "Yine mi siz? Paket beklemiyorum."
     ],
     [
      "Encore vous ? Je n'attends aucun colis aujourd'hui.",
      "You again? I'm not expecting any parcel today.",
-     "¿Otra vez usted? Hoy no espero ningún paquete."
+     "¿Otra vez usted? Hoy no espero ningún paquete.",
+     "Yine mi siz? Bugün hiç paket beklemiyorum."
     ]
    ]
   },
@@ -2096,12 +2375,14 @@
     [
      "Cette photo, c'est votre salon ?",
      "This photo, is it your living room?",
-     "Esta foto, ¿es su sala?"
+     "Esta foto, ¿es su sala?",
+     "Bu fotoğraftaki sizin salonunuz mu?"
     ],
     [
      "Cette photo, c'est votre salon ?",
      "This photo, is it your living room?",
-     "Esta foto, ¿es su sala?"
+     "Esta foto, ¿es su sala?",
+     "Bu fotoğraftaki sizin salonunuz mu?"
     ]
    ]
   },
@@ -2111,12 +2392,14 @@
     [
      "Mon salon ? Non ! Pas du tout !",
      "My living room? No! Not at all!",
-     "¿Mi sala? ¡No! ¡Para nada!"
+     "¿Mi sala? ¡No! ¡Para nada!",
+     "Benim salonum mu? Hayır! Hiç de değil!"
     ],
     [
      "Mon salon ? Certainement pas ! Quelle idée !",
      "My living room? Certainly not! What an idea!",
-     "¿Mi sala? ¡Desde luego que no! ¡Qué idea!"
+     "¿Mi sala? ¡Desde luego que no! ¡Qué idea!",
+     "Benim salonum mu? Kesinlikle hayır! Nereden çıkardınız?"
     ]
    ]
   },
@@ -2126,12 +2409,14 @@
     [
      "Regardez le tableau. Il est à vous.",
      "Look at the painting. It's yours.",
-     "Mire el cuadro. Es suyo."
+     "Mire el cuadro. Es suyo.",
+     "Tabloya bakın. O sizin."
     ],
     [
      "Pourtant, ce tableau est à vous. La galerie s'en souvient.",
      "And yet this painting is yours. The gallery remembers it.",
-     "Sin embargo, este cuadro es suyo. La galería se acuerda."
+     "Sin embargo, este cuadro es suyo. La galería se acuerda.",
+     "Oysa bu tablo sizin. Galeri bunu hatırlıyor."
     ]
    ]
   },
@@ -2141,12 +2426,14 @@
     [
      "Pardon, monsieur. Au revoir.",
      "Sorry, sir. Goodbye.",
-     "Perdón, señor. Adiós."
+     "Perdón, señor. Adiós.",
+     "Özür dilerim, efendim. Hoşça kalın."
     ],
     [
      "Pardon, monsieur. Au revoir.",
      "Sorry, sir. Goodbye.",
-     "Perdón, señor. Adiós."
+     "Perdón, señor. Adiós.",
+     "Özür dilerim, efendim. Hoşça kalın."
     ]
    ]
   },
@@ -2156,12 +2443,14 @@
     [
      "C'est ça. Au revoir !",
      "That's right. Goodbye!",
-     "Eso es. ¡Adiós!"
+     "Eso es. ¡Adiós!",
+     "Hah, öyle. Güle güle!"
     ],
     [
      "C'est ça. Au revoir !",
      "That's right. Goodbye!",
-     "Eso es. ¡Adiós!"
+     "Eso es. ¡Adiós!",
+     "Hah, öyle. Güle güle!"
     ]
    ]
   },
@@ -2171,12 +2460,14 @@
     [
      "Bon… Oui. C'est mon salon.",
      "Well… Yes. It's my living room.",
-     "Bueno… Sí. Es mi sala."
+     "Bueno… Sí. Es mi sala.",
+     "Peki… Evet. Bu benim salonum."
     ],
     [
      "Bon… D'accord. C'est bien mon salon. J'ai honte.",
      "Well… All right. It is my living room. I'm ashamed.",
-     "Bueno… Está bien. Sí es mi sala. Me da vergüenza."
+     "Bueno… Está bien. Sí es mi sala. Me da vergüenza.",
+     "Peki… Tamam. Evet, benim salonum. Utanıyorum."
     ]
    ]
   },
@@ -2186,12 +2477,14 @@
     [
      "Qui a pris la photo ?",
      "Who took the photo?",
-     "¿Quién tomó la foto?"
+     "¿Quién tomó la foto?",
+     "Fotoğrafı kim çekti?"
     ],
     [
      "Qui a pris la photo ?",
      "Who took the photo?",
-     "¿Quién tomó la foto?"
+     "¿Quién tomó la foto?",
+     "Fotoğrafı kim çekti?"
     ]
    ]
   },
@@ -2201,12 +2494,14 @@
     [
      "Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. »",
      "A man in a yellow raincoat. He said: \"It's for the heating.\"",
-     "Un hombre de impermeable amarillo. Dijo: «Es para la calefacción»."
+     "Un hombre de impermeable amarillo. Dijo: «Es para la calefacción».",
+     "Sarı yağmurluklu bir adam. \"Kalorifer için geldim.\" dedi."
     ],
     [
      "Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge.",
      "A man in a yellow raincoat. He came about the heating, supposedly. He asked a lot of questions about the caretaker's room.",
-     "Un hombre de impermeable amarillo. Venía por la calefacción, supuestamente. Hacía muchas preguntas sobre la portería."
+     "Un hombre de impermeable amarillo. Venía por la calefacción, supuestamente. Hacía muchas preguntas sobre la portería.",
+     "Sarı yağmurluklu bir adam. Sözde kalorifer için gelmişti. Kapıcı dairesi hakkında çok soru soruyordu."
     ]
    ]
   },
@@ -2216,12 +2511,14 @@
     [
      "Un ciré jaune ? Comme lui ?",
      "A yellow raincoat? Like him?",
-     "¿Un impermeable amarillo? ¿Como él?"
+     "¿Un impermeable amarillo? ¿Como él?",
+     "Sarı yağmurluk mu? Onunki gibi mi?"
     ],
     [
      "Un ciré jaune ? Comme lui ?",
      "A yellow raincoat? Like him?",
-     "¿Un impermeable amarillo? ¿Como él?"
+     "¿Un impermeable amarillo? ¿Como él?",
+     "Sarı yağmurluk mu? Onunki gibi mi?"
     ]
    ]
   },
@@ -2231,12 +2528,14 @@
     [
      "C'est lui ! C'est l'homme du chauffage !",
      "It's him! It's the heating man!",
-     "¡Es él! ¡Es el hombre de la calefacción!"
+     "¡Es él! ¡Es el hombre de la calefacción!",
+     "Bu o! Kaloriferci adam!"
     ],
     [
      "C'est lui ! C'est l'homme du chauffage !",
      "It's him! It's the heating man!",
-     "¡Es él! ¡Es el hombre de la calefacción!"
+     "¡Es él! ¡Es el hombre de la calefacción!",
+     "Bu o! Kaloriferci adam!"
     ]
    ]
   },
@@ -2246,12 +2545,14 @@
     [
      "Bonjour ! C'est pour quel pays ?",
      "Hello! Which country is it for?",
-     "¡Buenos días! ¿Para qué país es?"
+     "¡Buenos días! ¿Para qué país es?",
+     "Merhaba! Hangi ülkeye gidecek?"
     ],
     [
      "Bonjour ! Quelle jolie carte ! Elle part dans quel pays ?",
      "Hello! What a pretty card! Which country is it going to?",
-     "¡Buenos días! ¡Qué bonita postal! ¿A qué país va?"
+     "¡Buenos días! ¡Qué bonita postal! ¿A qué país va?",
+     "Merhaba! Ne güzel bir kart! Hangi ülkeye gidiyor?"
     ]
    ]
   },
@@ -2261,12 +2562,14 @@
     [
      "Je viens de {pays}. C'est pour ma famille.",
      "I'm from {country}. It's for my family.",
-     "Vengo de {país}. Es para mi familia."
+     "Vengo de {país}. Es para mi familia.",
+     "{ülke} geliyorum. Ailem için."
     ],
     [
      "Je viens de {pays}. C'est pour ma famille.",
      "I'm from {country}. It's for my family.",
-     "Vengo de {país}. Es para mi familia."
+     "Vengo de {país}. Es para mi familia.",
+     "{ülke} geliyorum. Ailem için."
     ]
    ]
   },
@@ -2276,12 +2579,14 @@
     [
      "Un timbre : deux euros, s'il vous plaît.",
      "One stamp: two euros, please.",
-     "Un timbre: dos euros, por favor."
+     "Un timbre: dos euros, por favor.",
+     "Bir pul: iki euro, lütfen."
     ],
     [
      "Un timbre : deux euros, s'il vous plaît.",
      "One stamp: two euros, please.",
-     "Un timbre: dos euros, por favor."
+     "Un timbre: dos euros, por favor.",
+     "Bir pul: iki euro, lütfen."
     ]
    ]
   },
@@ -2291,12 +2596,14 @@
     [
      "Voilà.",
      "Here you are.",
-     "Aquí tiene."
+     "Aquí tiene.",
+     "Buyurun."
     ],
     [
      "Voilà.",
      "Here you are.",
-     "Aquí tiene."
+     "Aquí tiene.",
+     "Buyurun."
     ]
    ]
   },
@@ -2306,12 +2613,14 @@
     [
      "Merci ! Écrivez votre carte ici.",
      "Thank you! Write your card here.",
-     "¡Gracias! Escriba su postal aquí."
+     "¡Gracias! Escriba su postal aquí.",
+     "Teşekkürler! Kartınızı buraya yazın."
     ],
     [
      "Merci ! Écrivez votre carte ici.",
      "Thank you! Write your card here.",
-     "¡Gracias! Escriba su postal aquí."
+     "¡Gracias! Escriba su postal aquí.",
+     "Teşekkürler! Kartınızı buraya yazın."
     ]
    ]
   },
@@ -2321,12 +2630,14 @@
     [
      "Je vais bien.",
      "I'm fine.",
-     "Estoy bien."
+     "Estoy bien.",
+     "İyiyim."
     ],
     [
      "Je vais bien.",
      "I'm fine.",
-     "Estoy bien."
+     "Estoy bien.",
+     "İyiyim."
     ]
    ]
   },
@@ -2336,12 +2647,14 @@
     [
      "Vous me manquez.",
      "I miss you.",
-     "Los extraño."
+     "Los extraño.",
+     "Sizi özledim."
     ],
     [
      "Vous me manquez.",
      "I miss you.",
-     "Los extraño."
+     "Los extraño.",
+     "Sizi özledim."
     ]
    ]
   },
@@ -2351,12 +2664,14 @@
     [
      "J'ai un peu froid.",
      "I'm a bit cold.",
-     "Tengo un poco de frío."
+     "Tengo un poco de frío.",
+     "Biraz üşüyorum."
     ],
     [
      "J'ai un peu froid.",
      "I'm a bit cold.",
-     "Tengo un poco de frío."
+     "Tengo un poco de frío.",
+     "Biraz üşüyorum."
     ]
    ]
   },
@@ -2366,12 +2681,14 @@
     [
      "Paris est magnifique.",
      "Paris is beautiful.",
-     "París es preciosa."
+     "París es preciosa.",
+     "Paris muhteşem."
     ],
     [
      "Paris est magnifique.",
      "Paris is beautiful.",
-     "París es preciosa."
+     "París es preciosa.",
+     "Paris muhteşem."
     ]
    ]
   },
@@ -2381,12 +2698,14 @@
     [
      "Il y a beaucoup d'escaliers !",
      "There are a lot of stairs!",
-     "¡Hay muchas escaleras!"
+     "¡Hay muchas escaleras!",
+     "Çok merdiven var!"
     ],
     [
      "Il y a beaucoup d'escaliers !",
      "There are a lot of stairs!",
-     "¡Hay muchas escaleras!"
+     "¡Hay muchas escaleras!",
+     "Çok merdiven var!"
     ]
    ]
   },
@@ -2396,12 +2715,14 @@
     [
      "Le pain est très bon.",
      "The bread is very good.",
-     "El pan es muy bueno."
+     "El pan es muy bueno.",
+     "Ekmek çok güzel."
     ],
     [
      "Le pain est très bon.",
      "The bread is very good.",
-     "El pan es muy bueno."
+     "El pan es muy bueno.",
+     "Ekmek çok güzel."
     ]
    ]
   },
@@ -2411,12 +2732,14 @@
     [
      "J'habite dans une loge.",
      "I live in a caretaker's room.",
-     "Vivo en una portería."
+     "Vivo en una portería.",
+     "Bir kapıcı dairesinde oturuyorum."
     ],
     [
      "J'habite dans une loge.",
      "I live in a caretaker's room.",
-     "Vivo en una portería."
+     "Vivo en una portería.",
+     "Bir kapıcı dairesinde oturuyorum."
     ]
    ]
   },
@@ -2426,12 +2749,14 @@
     [
      "J'ai une nouvelle amie, Maya.",
      "I have a new friend, Maya.",
-     "Tengo una nueva amiga, Maya."
+     "Tengo una nueva amiga, Maya.",
+     "Yeni bir arkadaşım var, Maya."
     ],
     [
      "J'ai une nouvelle amie, Maya.",
      "I have a new friend, Maya.",
-     "Tengo una nueva amiga, Maya."
+     "Tengo una nueva amiga, Maya.",
+     "Yeni bir arkadaşım var, Maya."
     ]
    ]
   },
@@ -2441,12 +2766,14 @@
     [
      "Très joli. Bonne journée !",
      "Very nice. Have a good day!",
-     "Muy bonito. ¡Que tenga buen día!"
+     "Muy bonito. ¡Que tenga buen día!",
+     "Çok güzel olmuş. İyi günler!"
     ],
     [
      "Très joli. Bonne journée !",
      "Very nice. Have a good day!",
-     "Muy bonito. ¡Que tenga buen día!"
+     "Muy bonito. ¡Que tenga buen día!",
+     "Çok güzel olmuş. İyi günler!"
     ]
    ]
   }
@@ -2457,36 +2784,42 @@
     [
      "Ça va ?",
      "How are you?",
-     "¿Todo bien?"
+     "¿Todo bien?",
+     "Nasılsınız?"
     ],
     [
      "Alors, cette loge ? Vous avez réussi à dormir ?",
      "So, how's the room? Did you manage to sleep?",
-     "¿Y la portería? ¿Pudo dormir?"
+     "¿Y la portería? ¿Pudo dormir?",
+     "Ee, kapıcı dairesi nasıl? Uyuyabildiniz mi?"
     ]
    ],
    [
     [
      "Salut ! Tu vas bien ?",
      "Hi! Are you well?",
-     "¡Hola! ¿Estás bien?"
+     "¡Hola! ¿Estás bien?",
+     "Selam! İyi misin?"
     ],
     [
      "Salut ! Tu as mis la bouteille dans la bonne poubelle, j'espère.",
      "Hi! I hope you put the bottle in the right bin.",
-     "¡Hola! Espero que hayas puesto la botella en el bote correcto."
+     "¡Hola! Espero que hayas puesto la botella en el bote correcto.",
+     "Selam! Umarım şişeyi doğru çöp kutusuna atmışsındır."
     ]
    ],
    [
     [
      "Bonne soirée ! À demain !",
      "Have a good evening! See you tomorrow!",
-     "¡Buenas noches! ¡Hasta mañana!"
+     "¡Buenas noches! ¡Hasta mañana!",
+     "İyi akşamlar! Yarın görüşürüz!"
     ],
     [
      "Je monte mes cinq étages. Si je ne reviens pas, prends mon courrier.",
      "I'm climbing my five floors. If I don't come back, take my post.",
-     "Voy a subir mis cinco pisos. Si no vuelvo, recoge mi correo."
+     "Voy a subir mis cinco pisos. Si no vuelvo, recoge mi correo.",
+     "Beş katımı çıkıyorum. Geri dönmezsem postamı al."
     ]
    ]
   ],
@@ -2495,36 +2828,42 @@
     [
      "Bonjour ! Le pain est chaud.",
      "Hello! The bread is hot.",
-     "¡Buenos días! El pan está caliente."
+     "¡Buenos días! El pan está caliente.",
+     "Merhaba! Ekmek sıcak."
     ],
     [
      "Vous tombez bien, le pain sort du four.",
      "Good timing, the bread's just out of the oven.",
-     "Llega en buen momento, el pan acaba de salir del horno."
+     "Llega en buen momento, el pan acaba de salir del horno.",
+     "Tam zamanında geldiniz, ekmek fırından yeni çıkıyor."
     ]
    ],
    [
     [
      "Un croissant, comme hier ?",
      "A croissant, like yesterday?",
-     "¿Un cruasán, como ayer?"
+     "¿Un cruasán, como ayer?",
+     "Bir kruvasan, dünkü gibi?"
     ],
     [
      "Ah, vous avez dit bonjour en entrant ! Vous êtes presque d'ici.",
      "Ah, you said hello when you came in! You're almost a local.",
-     "¡Ah, saludó al entrar! Ya casi es de aquí."
+     "¡Ah, saludó al entrar! Ya casi es de aquí.",
+     "Aa, girerken merhaba dediniz! Neredeyse buralı oldunuz."
     ]
    ],
    [
     [
      "Il n'y a plus de pain. Désolé !",
      "There's no bread left. Sorry!",
-     "Ya no hay pan. ¡Lo siento!"
+     "Ya no hay pan. ¡Lo siento!",
+     "Ekmek kalmadı. Üzgünüm!"
     ],
     [
      "Il ne me reste qu'une baguette. Pemberton la prend toujours à dix-neuf heures.",
      "I've only got one baguette left. Pemberton always buys it at seven.",
-     "Solo me queda una baguette. Pemberton siempre la compra a las siete."
+     "Solo me queda una baguette. Pemberton siempre la compra a las siete.",
+     "Sadece bir bagetim kaldı. Pemberton onu her akşam saat yedide alır."
     ]
    ]
   ],
@@ -2533,36 +2872,42 @@
     [
      "Vous avez la clé ?",
      "Do you have the key?",
-     "¿Tiene la llave?"
+     "¿Tiene la llave?",
+     "Anahtar sizde mi?"
     ],
     [
      "La clé, vous l'avez toujours ? Je demande, c'est tout.",
      "You've still got the key? Just asking.",
-     "¿Todavía tiene la llave? Solo pregunto."
+     "¿Todavía tiene la llave? Solo pregunto.",
+     "Anahtar hâlâ sizde, değil mi? Sadece soruyorum."
     ]
    ],
    [
     [
      "Et les radis ?",
      "And the radishes?",
-     "¿Y los rábanos?"
+     "¿Y los rábanos?",
+     "Ya turplar?"
     ],
     [
      "N'arrosez pas trop les radis. Ils savent nager, mais pas longtemps.",
      "Don't overwater the radishes. They can swim, but not for long.",
-     "No riegue demasiado los rábanos. Saben nadar, pero no mucho tiempo."
+     "No riegue demasiado los rábanos. Saben nadar, pero no mucho tiempo.",
+     "Turpları fazla sulamayın. Yüzme bilirler, ama uzun süre değil."
     ]
    ],
    [
     [
      "Bonne nuit. Fermez la porte !",
      "Good night. Close the door!",
-     "Buenas noches. ¡Cierre la puerta!"
+     "Buenas noches. ¡Cierre la puerta!",
+     "İyi geceler. Kapıyı kapatın!"
     ],
     [
      "Fermez bien la porte de la cour, il y a du vent ce soir.",
      "Close the courtyard door properly, it's windy tonight.",
-     "Cierre bien la puerta del patio, hay viento esta noche."
+     "Cierre bien la puerta del patio, hay viento esta noche.",
+     "Avlu kapısını iyi kapatın, bu akşam rüzgâr var."
     ]
    ]
   ],
@@ -2571,36 +2916,42 @@
     [
      "Bonjour ! Un café ?",
      "Hello! A coffee?",
-     "¡Hola! ¿Un café?"
+     "¡Hola! ¿Un café?",
+     "Merhaba! Bir kahve?"
     ],
     [
      "Vous avez cinq minutes ? Avec moi, ça veut dire une heure.",
      "Have you got five minutes? With me, that means an hour.",
-     "¿Tiene cinco minutos? Conmigo, eso quiere decir una hora."
+     "¿Tiene cinco minutos? Conmigo, eso quiere decir una hora.",
+     "Beş dakikanız var mı? Bende bu, bir saat demektir."
     ]
    ],
    [
     [
      "Vous dormez bien ?",
      "Are you sleeping well?",
-     "¿Duerme bien?"
+     "¿Duerme bien?",
+     "İyi uyuyor musunuz?"
     ],
     [
      "Alors, le matelas ? On entend presque la trompette, non ?",
      "So, the mattress? You can almost hear the trumpet, can't you?",
-     "¿Y el colchón? Casi se oye la trompeta, ¿no?"
+     "¿Y el colchón? Casi se oye la trompeta, ¿no?",
+     "Ee, şilte nasıl? Trompet neredeyse duyuluyor, değil mi?"
     ]
    ],
    [
     [
      "Chut… Écoutez. C'est joli !",
      "Shh… Listen. It's pretty!",
-     "Shh… Escuche. ¡Qué bonito!"
+     "Shh… Escuche. ¡Qué bonito!",
+     "Şşş… Dinleyin. Ne güzel!"
     ],
     [
      "Je joue doucement ce soir. Enfin, doucement pour moi.",
      "I'm playing softly tonight. Well, softly for me.",
-     "Hoy toco bajito. Bueno, bajito para mí."
+     "Hoy toco bajito. Bueno, bajito para mí.",
+     "Bu akşam hafif çalıyorum. Yani, bana göre hafif."
     ]
    ]
   ],
@@ -2609,36 +2960,42 @@
     [
      "Bonjour… Il est tôt.",
      "Hello… It's early.",
-     "Buenos días… Es temprano."
+     "Buenos días… Es temprano.",
+     "Merhaba… Saat erken."
     ],
     [
      "Je travaille la nuit. Pour moi, huit heures, c'est minuit.",
      "I work nights. For me, eight o'clock is midnight.",
-     "Trabajo de noche. Para mí, las ocho son la medianoche."
+     "Trabajo de noche. Para mí, las ocho son la medianoche.",
+     "Geceleri çalışıyorum. Benim için saat sekiz, gece yarısı demek."
     ]
    ],
    [
     [
      "Bonjour ! Belle journée !",
      "Hello! Lovely day!",
-     "¡Buenos días! ¡Qué bonito día!"
+     "¡Buenos días! ¡Qué bonito día!",
+     "Merhaba! Ne güzel bir gün!"
     ],
     [
      "J'ai dormi sept heures d'affilée. Je ne savais plus que c'était possible.",
      "I slept seven hours straight. I'd forgotten it was possible.",
-     "Dormí siete horas seguidas. Ya no recordaba que fuera posible."
+     "Dormí siete horas seguidas. Ya no recordaba que fuera posible.",
+     "Aralıksız yedi saat uyudum. Bunun mümkün olduğunu unutmuştum."
     ]
    ],
    [
     [
      "Bonsoir. Je vais au travail.",
      "Good evening. I'm going to work.",
-     "Buenas noches. Voy al trabajo."
+     "Buenas noches. Voy al trabajo.",
+     "İyi akşamlar. İşe gidiyorum."
     ],
     [
      "Je pars au travail. Gardez bien l'immeuble, il est à vous jusqu'à demain.",
      "I'm off to work. Look after the building, it's yours until tomorrow.",
-     "Me voy a trabajar. Cuide bien el edificio, es suyo hasta mañana."
+     "Me voy a trabajar. Cuide bien el edificio, es suyo hasta mañana.",
+     "İşe gidiyorum. Binaya iyi bakın, yarına kadar size emanet."
     ]
    ]
   ],
@@ -2647,36 +3004,42 @@
     [
      "Oui ? Je lis.",
      "Yes? I'm reading.",
-     "¿Sí? Estoy leyendo."
+     "¿Sí? Estoy leyendo.",
+     "Evet? Kitap okuyorum."
     ],
     [
      "Si c'est pour parler de la pluie, je suis au courant.",
      "If it's to talk about the rain, I'm aware of it.",
-     "Si es para hablar de la lluvia, ya estoy enterado."
+     "Si es para hablar de la lluvia, ya estoy enterado.",
+     "Yağmurdan söz edecekseniz, haberim var."
     ]
    ],
    [
     [
      "Le colis ? Bien. Merci.",
      "The parcel? Good. Thank you.",
-     "¿El paquete? Bien. Gracias."
+     "¿El paquete? Bien. Gracias.",
+     "Paket mi? İyi. Teşekkürler."
     ],
     [
      "Mon colis est arrivé entier. C'est suspect.",
      "My parcel arrived in one piece. That's suspicious.",
-     "Mi paquete llegó entero. Es sospechoso."
+     "Mi paquete llegó entero. Es sospechoso.",
+     "Paketim sapasağlam geldi. Bu şüpheli."
     ]
    ],
    [
     [
      "Il est tard. Bonne nuit.",
      "It's late. Good night.",
-     "Es tarde. Buenas noches."
+     "Es tarde. Buenas noches.",
+     "Saat geç oldu. İyi geceler."
     ],
     [
      "Bonne nuit. Et si vous croisez Leo, dites-lui que j'entends tout.",
      "Good night. And if you see Leo, tell him I can hear everything.",
-     "Buenas noches. Y si ve a Leo, dígale que lo oigo todo."
+     "Buenas noches. Y si ve a Leo, dígale que lo oigo todo.",
+     "İyi geceler. Leo'yu görürseniz, her şeyi duyduğumu söyleyin."
     ]
    ]
   ]

@@ -128,7 +128,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #carte div button[aria-pressed=true]{background:var(--encre);color:var(--papier);box-shadow:0 .22rem 0 #0006}
 /* « Je parle » : le bonjour de chaque langue ; « Je veux apprendre » : la ville où l'on part */
 #r1 button{font-size:.85rem!important;font-weight:700!important}#r1 button:before{font-size:1.3rem;font-weight:800}
-#r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}
+#r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}#r1 [lang=tr]:before{content:"Merhaba!"}
 #r2 button:after{font-size:.82rem;font-weight:700;opacity:.75}
 #r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r3 .seul{font-weight:700}
 #r2 button{position:relative}#r2 [data-encours]:before{content:"";position:absolute;right:.6rem;top:.6rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 .15rem var(--papier)}
@@ -153,7 +153,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
   #plaque{display:none}#mission{max-width:calc(100vw - 14.2rem);padding:.5rem 1rem .55rem .55rem;gap:.6rem}#mission svg{width:2.1rem;height:2.1rem;padding:.4rem}#mission span{font-size:1rem}
   .rond{width:2.75rem;height:2.75rem}#coin{gap:.45rem}#aide{display:none}
   #bulle{padding:1.3rem 1.2rem 1rem}#dit{font-size:1.3rem}.rep{font-size:1.1rem}
-  #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}
+  #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}#r1 button{padding-inline:.15rem!important;white-space:nowrap}#r1 button:before{font-size:1.05rem}
 }
 @media(max-height:560px){#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}

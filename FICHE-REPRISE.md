@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : le français pour un joueur turc
+
+- **Demande de l'utilisateur** : « fais aussi une version pour un turc qui veut apprendre le français ». Lu comme : Montmartre avec l'aide et l'interface en turc.
+- À l'accueil, « Merhaba! Türkçe » ne propose que le français. Traduits : les 163 répliques aux deux niveaux, les bavardages, les objectifs et récits, la loge et son potager, les menus et le micro. Les voix françaises déjà enregistrées servent telles quelles, sans dépense.
+- Traduction écrite par Claude, pas relue par une personne turque. Mode d'emploi : `nouveau/LISEZMOI.md`, « Une langue du joueur de plus ».
+- Corrigé au passage : changer « Je parle » à l'accueil charge maintenant la bonne ville quand la langue à apprendre change aussi.
+
 ## 24/12 : Istanbul, une version turque de niveau intermédiaire
 
 - **Demande de l'utilisateur** : « une version turque, je sais déjà avoir une conversation intermédiaire ». Pour lui, à essayer. La ville, le quartier et l'histoire sont des choix de Claude, à juger par lui.

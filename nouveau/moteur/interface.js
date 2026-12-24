@@ -53,7 +53,7 @@ inv.onclick = () => agir && agir();
 
 /* ---------- les textes de l'interface, dans la langue du joueur ---------- */
 let T = null; const textes = () => (T && T[$('#mission').lang] || {}).iu || {};
-function traduire() { const u = textes(); tous('[data-t]').forEach(e => { let v = u[e.dataset.t]; if (v == null) return; if (e.id === 'son') v = muet ? u.son_non : u.son_oui; if (e.dataset.ta) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); $('#accueil').dataset.pret = 1; }
+function traduire() { const u = textes(); tous('[data-t]').forEach(e => { let v = u[e.dataset.t]; if (v == null) return; e.lang = $('#mission').lang; if (e.id === 'son') v = muet ? u.son_non : u.son_oui; if (e.dataset.ta) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); $('#accueil').dataset.pret = 1; }
 fetch('langues/interface.json').then(r => r.json()).then(j => { T = j; traduire(); });
 const suivre = (el, f, o) => new MutationObserver(f).observe(el, o);
 suivre($('#mission'), traduire, { attributes: true, attributeFilter: ['lang'] });
