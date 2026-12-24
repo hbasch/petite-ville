@@ -49,12 +49,35 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 `style.css` mesure tout en `rem` ; la taille de base suit l'écran (`html{font-size}`). Trois habillages, un par style de ville (`:root[data-dir]`). Le jeu garde `bulle()`, `reponses()`, `objectif()` ; `interface.js` fait le reste. Textes : clé `iu` de `langues/interface.json`. Garder les classes `.rep` et `#micro` (l'essai du micro s'en sert).
 
+## Une langue du joueur de plus (le turc, pour Montmartre)
+
+- `AIDES` dans `jeu.js` : les langues proposées à « Je parle ». `POUR` : celles qui ne sont traduites que pour certaines langues à apprendre (`tr: ['fr']`) ; l'accueil ne propose alors que celles-là, et le bouton des réglages n'apparaît que là.
+- Pour ouvrir une autre ville aux joueurs turcs : une colonne « Aide en turc » dans ses `histoires/*.md` et `'tr'` dans sa ligne de `VILLES` (`atelier/chapitres.py`), les clés `tr` de `histoires/<ville>-1.json`, la traduction dans `langues/maison/<ville>.json` (et `aides`), puis la langue dans `POUR`. Un texte absent s'affiche en anglais.
+- Tout nouveau texte des trois `interface.json` doit avoir sa clé `tr`.
+- Les pays (`langues/chapitres/interface.json`) sont écrits en turc avec leur terminaison (« Türkiye'den ») ; dans les répliques, `{ülke} geliyorum`. `dabord` place un pays en tête de liste pour les joueurs de cette langue.
+- « vous » est rendu par « siz », « tu » par « sen ».
+
+## Istanbul (turc, un seul niveau)
+
+- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-1.md` et `istanbul-1-bavardages.md`. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
+- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent.
+- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse du chapitre.
+- Ni voix ni maison pour l'instant : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
+
 ## Limites connues
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
 - Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur est toujours muet). Au niveau « Je débute », tous les habitants parlent à Montmartre (`../audio/fr/`) et à Édimbourg sauf Mrs Patel ; à Coyoacán (`../audio/es/`), seulement Lupita, Maya et Meche, les autres après le 29/12. Niveau « Je me débrouille » : après le 29/12. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
+- Stockholm (suédois) : seuls les habitants ont une voix (`../audio/sv/`). Les phrases du joueur restent écrites, avec leur prononciation (décision de l'utilisateur, 24/12) ; quand un habitant dit la même phrase, son enregistrement sert aussi à l'oreille du joueur. Pas de maison à meubler.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
+
+## Une langue pour grand débutant (Stockholm)
+
+- **« Se lit »** : une sixième colonne dans `../histoires/stockholm-1*.md` donne la prononciation écrite pour un francophone. `SELIT` dans `atelier/chapitres.py` dit pour quelle langue d'aide elle vaut ; le jeu ne l'affiche que dans cette langue. Même méthode pour une autre ville : ajouter la colonne et une ligne à `SELIT`.
+- **Réécouter** : `#redire` sur la bulle, et une oreille sur les réponses qui ont un enregistrement. Le deuxième appui de suite est ralenti (`voix(fichier, lent)` dans `jeu.js`).
+- **Un seul niveau** : `SEUL` dans `jeu.js` donne le niveau d'une ville qui n'en a qu'un (0 pour le suédois) ; l'accueil affiche alors une phrase à la place du choix.
+- **La neige** : `"air": "neige"` dans `ville.json`.
 
 ## Le micro
 

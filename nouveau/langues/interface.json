@@ -1,5 +1,7 @@
 {
  "en": {
+  "ecouter": "Listen",
+  "lentement": "Listen slowly",
   "langue": "English",
   "etapes": [
    "Say hello to Maya",
@@ -49,6 +51,8 @@
   }
  },
  "fr": {
+  "ecouter": "Écouter",
+  "lentement": "Écouter plus lentement",
   "langue": "Français",
   "etapes": [
    "Va dire bonjour à Maya",
@@ -98,6 +102,8 @@
   }
  },
  "es": {
+  "ecouter": "Escuchar",
+  "lentement": "Escuchar más despacio",
   "langue": "Español",
   "etapes": [
    "Saluda a Maya",
@@ -144,6 +150,57 @@
    "toucher": "Toca el suelo para caminar, a un vecino para hablarle",
    "parler_a": "Hablar con {x}",
    "menu": "Menú"
+  }
+ },
+ "tr": {
+  "ecouter": "Dinle",
+  "lentement": "Daha yavaş dinle",
+  "langue": "Türkçe",
+  "etapes": [
+   "Maya'ya selam ver",
+   "Tom'un fırınından ekmek al",
+   "Ekmeği Maya'ya götür"
+  ],
+  "libre": "Meydanda dolaş",
+  "signe": "sana el sallıyor.",
+  "repondre": "El salla",
+  "mots": "Bugünkü kelimelerin",
+  "suite": "Gezmeye devam et",
+  "micro": {
+   "dire": "Yüksek sesle söyle",
+   "ouvre": "Mikrofon açılıyor…",
+   "ecoute": "Konuş, seni dinliyorum…",
+   "envoie": "Düşünüyorum…",
+   "info": "Cümlen, tanınması için ElevenLabs'e gönderilir.",
+   "pas_compris": "“{x}” duydum. Tekrar dene ya da bir cevaba dokun.",
+   "rien": "Hiçbir şey duymadım. Tekrar dene ya da bir cevaba dokun.",
+   "refus": "Mikrofon engellenmiş. Tarayıcında izin ver ya da bir cevaba dokun.",
+   "micro": "Mikrofon yanıt vermiyor. Devam etmek için bir cevaba dokun.",
+   "quota": "Bugün çok konuştun! Devam etmek için bir cevaba dokun.",
+   "reseau": "Dinleme servisine ulaşamıyorum. Devam etmek için bir cevaba dokun."
+  },
+  "iu": {
+   "objectif": "Yapılacak",
+   "devise": "Bir dili, içinde yaşayarak öğren.",
+   "reglages": "Ayarlar",
+   "japprends": "Öğrendiğim dil",
+   "jeparle": "Konuştuğum dil",
+   "style": "Stil",
+   "maquette": "Maket",
+   "affiche": "Afiş",
+   "gouache": "Guaş",
+   "son": "Sesler",
+   "son_oui": "Açık",
+   "son_non": "Kapalı",
+   "moment": "Gündüz ya da akşam",
+   "large": "Bütün meydanı gör",
+   "marcher": "Yürü",
+   "parler": "Konuş",
+   "molette": "Tekerlek",
+   "zoom": "Yakınlaştır",
+   "toucher": "Yürümek için yere, konuşmak için birine dokun",
+   "parler_a": "{x} ile konuş",
+   "menu": "Menü"
   }
  }
 }

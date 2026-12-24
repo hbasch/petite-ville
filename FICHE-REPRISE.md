@@ -1,10 +1,32 @@
-# Chatterville : fiche de reprise (à jour au 22 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 24 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 24/12 : une version suédoise pour grand débutant (`nouveau/`)
+
+- Demande de l'utilisateur : « ajoute aussi une version suédoise, je veux tester pour moi pour voir si je peux apprendre, j'ai aucune connaissance ». Fait : **Stockholm**, place Stortorget sous la neige, chapitre 1 « Vem tog bullen? » (11 scènes, 109 répliques, 12 mots au carnet). Lien direct : `nouveau/#stockholm-maquette-jour`. **À juger par lui.**
+- Pour un débutant complet : prononciation écrite sous chaque phrase (aide en français seulement), bouton pour réécouter, ralenti au deuxième appui, un seul niveau, dernière scène sans traduction.
+- **Voix** : seulement les habitants (sa décision du 24/12), 79 répliques, environ 906 crédits. Les phrases du joueur restent écrites. Voix et méthode : `outils/voix/CASTING.md`.
+- Textes : `histoires/stockholm-1.md` et `stockholm-1-bavardages.md`, écrits par Claude, sans relecture par un Suédois.
+- Pas fait : maison à meubler à Stockholm, chapitre 2, essai sur un vrai iPhone.
+
+## 24/12 : le français pour un joueur turc
+
+- **Demande de l'utilisateur** : « fais aussi une version pour un turc qui veut apprendre le français ». Lu comme : Montmartre avec l'aide et l'interface en turc.
+- À l'accueil, « Merhaba! Türkçe » ne propose que le français. Traduits : les 163 répliques aux deux niveaux, les bavardages, les objectifs et récits, la loge et son potager, les menus et le micro. Les voix françaises déjà enregistrées servent telles quelles, sans dépense.
+- Traduction écrite par Claude, pas relue par une personne turque. Mode d'emploi : `nouveau/LISEZMOI.md`, « Une langue du joueur de plus ».
+- Corrigé au passage : changer « Je parle » à l'accueil charge maintenant la bonne ville quand la langue à apprendre change aussi.
+
+## 24/12 : Istanbul, une version turque de niveau intermédiaire
+
+- **Demande de l'utilisateur** : « une version turque, je sais déjà avoir une conversation intermédiaire ». Pour lui, à essayer. La ville, le quartier et l'histoire sont des choix de Claude, à juger par lui.
+- **Dans `nouveau/`** : Kuzguncuk, maisons de bois, platane, Bosphore et pont (`atelier/istanbul.py`). Chapitre 1, « Le secret du samovar », 14 étapes : `histoires/istanbul-1.md` (texte), `nouveau/histoires/istanbul-1.json` (déroulé). Fil : ce qu'on a vu (-di) et ce qu'on a entendu dire (-miş).
+- Un seul niveau. Aide en anglais et en français (en anglais si l'aide est réglée sur l'espagnol). Micro prêt pour le turc.
+- **Pas encore de voix** (dépense à valider), ni de maison à meubler.
 
 ## 24/12 : deux vidéos TikTok du nouveau jeu
 
