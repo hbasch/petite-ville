@@ -45,6 +45,13 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 `style.css` mesure tout en `rem` ; la taille de base suit l'écran (`html{font-size}`). Trois habillages, un par style de ville (`:root[data-dir]`). Le jeu garde `bulle()`, `reponses()`, `objectif()` ; `interface.js` fait le reste. Textes : clé `iu` de `langues/interface.json`. Garder les classes `.rep` et `#micro` (l'essai du micro s'en sert).
 
+## Istanbul (turc, un seul niveau)
+
+- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-1.md` et `istanbul-1-bavardages.md`. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
+- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent.
+- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse du chapitre.
+- Ni voix ni maison pour l'instant : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
+
 ## Limites connues
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
