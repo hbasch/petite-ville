@@ -95,7 +95,7 @@ Ton grand-père écossais t’a légué sa maison, mais ta valise et tes papiers
 | --- | --- | --- | --- |
 | 1. Sans rien | Le vol, un lit chez Tom contre du travail au comptoir, la police, la pharmacie, l’appel à maman | Se présenter, épeler son nom, compter, acheter, décrire un objet | Jouable, avec voix |
 | 2. Le double des clés | Le chien perdu, les affiches, la chasse aux clés, le voleur retrouvé, l’entrée dans la maison d’Arthur | Demander son chemin, rendre service, poser une question, parler de ses habitudes | Jouable dans `nouveau/` (24/12), une partie des voix |
-| 3. La fête d’Arthur | Le promoteur Crane et son faux papier, le jardin et le journal d’Arthur, la fête, la preuve | Dates et heures, inviter, raconter au passé, contredire poliment | Jouable en texte ; ajouter le jardin, la preuve et la vraie fin |
+| 3. La fête d’Arthur | Le promoteur Crane et son faux papier, la fête et ses souvenirs, le journal d’Arthur sous les roses, la cassette enfin comprise, Finn à la boulangerie | Dates et heures, inviter, raconter au passé, contredire poliment | Jouable dans `nouveau/` (24/12), sans voix |
 
 La cassette d’Arthur, incompréhensible au début, est réécoutée à chaque chapitre. À la fin, le joueur comprend tout. C’est la meilleure preuve de progrès du jeu.
 
