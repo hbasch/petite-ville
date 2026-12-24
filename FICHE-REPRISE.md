@@ -6,6 +6,17 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : chapitre 2 d'Édimbourg « Le double des clés » et maison d'Arthur (`nouveau/`)
+
+- Demande de l'utilisateur (24/12, 17 h 34) : « améliore et prolonge chatterville ». Il a choisi de mettre les chapitres 2 **en ligne sur le site** : « on fait pas payant pour l'instant ».
+- **Chapitre 2** : 16 étapes (service chez Tom, chien perdu, trois affiches, chasse au double des clés, le voleur Finn et son choix, la clé de Leo, l'entrée dans la maison, le bilan sans aide). Histoire reprise du jeu d'origine et resserrée, deux niveaux, aide en français et en espagnol. Textes : `histoires/edimbourg-2*.md`. Déroulé : `nouveau/histoires/edimbourg-2.json`. À juger par lui.
+- **Voix** : 52 répliques resservent (texte repris mot pour mot) ; le reste est muet. **Aucune voix nouvelle sans son accord.**
+- **Plusieurs chapitres par ville** : choix sur l'accueil, bouton à la fin d'un chapitre. Lien direct : `nouveau/#edimbourg-maquette-jour-ch2`. Voir `nouveau/LISEZMOI.md`, « Les chapitres ».
+- **La maison d'Arthur** remplace le grenier de Tom à la fin du chapitre 2 (`atelier/arthur.py`, `maisons/arthur/`) : on y entre par l'escalier de la place, les meubles suivent. Six nouveaux meubles, Marmalade y habite. Rien n'a coûté de crédit.
+- Nouveaux personnages sans crédit : Mr Fraser, Mrs MacLeod, Marmalade (modèles recolorés) et le chien Biscuit (`atelier/chien.py`).
+- Suite : chapitres 2 de Coyoacán et de Montmartre (avec l'aide en turc pour Montmartre). Le ciré jaune commun aux trois villes reste une idée de Claude, à confirmer avant de s'en servir ailleurs qu'à Édimbourg.
+- Vérifié par script et en images, ordinateur et téléphone simulé ; pas sur un vrai iPhone.
+
 ## 24/12 : les graphismes du nouveau jeu, deuxième passage (`nouveau/`)
 
 - **Demande de l'utilisateur** : « améliore aussi le style graphique ». Il n'a pas dit ce qui le gênait : les choix sont de Claude, relus par Fable 5.2 (son accord), à juger par lui.

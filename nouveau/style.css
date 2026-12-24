@@ -131,6 +131,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}#r1 [lang=tr]:before{content:"Merhaba!"}
 #r2 button:after{font-size:.82rem;font-weight:700;opacity:.75}
 #r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r3 .seul{font-weight:700}
+#q4[hidden],#r4[hidden]{display:none!important}#carte #r4 button{flex:0 1 5rem;min-height:2.8rem}
 #r2 button{position:relative}#r2 [data-encours]:before{content:"";position:absolute;right:.6rem;top:.6rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 .15rem var(--papier)}
 .debut #recit,.debut #parole,.debut #fin{display:none}
 #partir{margin-top:1.2rem;min-width:60%;font-size:1.3rem;min-height:3.5rem;animation:bat 2s ease-in-out infinite}@keyframes bat{50%{box-shadow:0 .3rem 0 var(--accent-bas),0 0 0 .55rem color-mix(in srgb,var(--accent) 35%,transparent)}}
@@ -155,5 +156,9 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
   #bulle{padding:1.3rem 1.2rem 1rem}#dit{font-size:1.3rem}.rep{font-size:1.1rem}
   #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}#r1 button{padding-inline:.15rem!important;white-space:nowrap}#r1 button:before{font-size:1.05rem}
 }
-@media(max-height:560px){#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
+#carte{max-height:calc(100dvh - 2rem);overflow:auto}
+@media(max-height:760px) and (min-width:761px){.debut #accueil{gap:.6rem;padding-block:1rem}}
+@media(min-width:761px) and (max-width:1080px){#menu,#chezmoi{padding:0 .8rem}#menu span,#chezmoi span{display:none}#mission{max-width:min(calc(100vw - 27rem),24rem)}}
+@media(max-height:760px){#carte{padding-block:.6rem 1rem}#carte p{margin:.35rem 0 .3rem}#carte div button{min-height:2.9rem;font-size:1.05rem}#carte #r4 button{min-height:2.3rem}#partir{margin-top:.8rem;min-height:3rem}}
+@media(max-height:560px){#logo h1{font-size:2.6rem}#carte div button{min-height:2.5rem}#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}

@@ -1,0 +1,13 @@
+{
+ "_": "La pièce vue de l'atelier (atelier/arthur.py), en mètres. Rectangles : [x0, x1, y0, y1]. « mur » : le mur du fond, où l'on accroche. « pris » : endroits à laisser libres. « ideal » : où chaque objet se pose tout seul, [x, y, quart de tour] ou [x, hauteur] au mur.",
+ "hote": "tom", "chat": [0.2, 1.0, 0.4], "places": {"hote": [-0.05, 4.2, 0.1], "maya": [7.2, 2.75, -0.2]},
+ "piece": [-5.95, 1.55, 0.02, 4.97], "terrasse": [1.98, 7.75, 0.02, 4.97], "mur": {"y": 4.97, "x": [-5, 1.5]},
+ "plafond": [[-6, 2.66], [1.6, 2.66]], "fenetres": [[-4.45, -2.45, 0.86, 2.36], [-1.8, 0.2, 0.86, 2.36]],
+ "bacs": [[3.35, 3.75], [5.75, 3.75], [3.35, 1.75], [5.75, 1.75]], "camera": [-6.75, 8.5], "depart": [-1.3, 2.9],
+ "pris": [[-1.2, -0.6, 2.95, 3.55], [-5.95, -4.75, 3.7, 4.97], [0.4, 1.55, 2.95, 4.97], [0.95, 2.5, 1.45, 2.75], [6.45, 7.75, 0.02, 0.95], [1.8, 2.95, 4.45, 5]],
+ "ideal": {
+  "lit": [-0.6, 1.1, 1], "coffre": [-2.4, 0.5, 0], "armoire": [-5.6, 1.9, 3], "bibliotheque": [-2.1, 4.72, 0], "fauteuil": [-3.6, 2.9, 3], "lampe": [-3.1, 4.6, 0], "tapis": [-4.6, 2.5, 0], "table": [-2.6, 1.75, 0], "chaise": [-3.6, 1.7, 3],
+  "tabouret": [-1.6, 2.1, 0], "plante": [-3.7, 4.65, 0], "sac": [-5.6, 0.5, 0], "tableau": [-4.9, 2.0], "horloge": [-2.12, 2.05], "miroir": [0.3, 1.2],
+  "portemanteau": [1.2, 0.6, 0], "rosier": [2.5, 3.6, 0], "couchette": [-4.6, 3.0, 0], "echiquier": [-2.4, 3.1, 0], "magnetophone": [-2.1, 4.7, 0], "cadre": [-2.12, 1.9]
+ }
+}

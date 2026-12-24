@@ -93,7 +93,7 @@ Ton grand-père écossais t’a légué sa maison, mais ta valise et tes papiers
 | Chapitre | Ce qu’on vit | Ce qu’on sait dire à la fin | État |
 | --- | --- | --- | --- |
 | 1. Sans rien | Le vol, un lit chez Tom contre du travail au comptoir, la police, la pharmacie, l’appel à maman | Se présenter, épeler son nom, compter, acheter, décrire un objet | Jouable, avec voix |
-| 2. Le double des clés | Le chien perdu, la poste, la chasse aux clés, l’entrée dans la maison | Demander son chemin, rendre service, poser une question, parler de ses habitudes | Jouable, avec voix |
+| 2. Le double des clés | Le chien perdu, les affiches, la chasse aux clés, le voleur retrouvé, l’entrée dans la maison d’Arthur | Demander son chemin, rendre service, poser une question, parler de ses habitudes | Jouable dans `nouveau/` (24/12), une partie des voix |
 | 3. La fête d’Arthur | Le promoteur Crane et son faux papier, le jardin et le journal d’Arthur, la fête, la preuve | Dates et heures, inviter, raconter au passé, contredire poliment | Jouable en texte ; ajouter le jardin, la preuve et la vraie fin |
 
 La cassette d’Arthur, incompréhensible au début, est réécoutée à chaque chapitre. À la fin, le joueur comprend tout. C’est la meilleure preuve de progrès du jeu.
@@ -151,6 +151,7 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 - **On gagne chaque meuble en parlant.** On le demande, on en discute le prix, on se le fait livrer.
 - **Les meubles arrivent au fil des missions** (demande de l’utilisateur, 22/12). Presque chaque mission du chapitre en donne un, offert par la personne aidée. Quelques objets viennent des récoltes et du jeu de Maya.
 - **La maison s’ouvre quand l’histoire loge le joueur** : étape 2 à Édimbourg, 3 à Montmartre, 4 à Coyoacán.
+- **On déménage avec l’histoire.** À Édimbourg, la fin du chapitre 2 ouvre la maison d’Arthur ; les meubles déjà posés suivent.
 - **On place librement** sur une grille : déplacer, tourner, changer la couleur.
 - **Chaque objet parle.** Le toucher redit son nom et la phrase qui l’a fait gagner. La maison devient un carnet de vocabulaire en trois dimensions.
 - **Les voisins réagissent.** Ils viennent dîner et commentent ce qu’ils voient, ce qui crée une conversation différente chez chaque joueur.
@@ -226,6 +227,8 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 | Achètent-ils ? | Joueurs du chapitre 1 qui achètent | 3 % |
 
 ## Modèle économique
+
+**Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 sont en ligne sur le site et dans ce dépôt. Ce qui suit est le plan pour le jour de la vente.
 
 - Chapitre 1 gratuit dans chaque ville, puis achat unique : 12,99 € la ville, 24,99 € les trois. Ni publicité ni abonnement.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.
