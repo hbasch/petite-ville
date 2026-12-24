@@ -403,6 +403,120 @@
      "Las rosas amarillas se abrieron, como las de mi abuelo."
     ]
    ]
+  },
+  "portemanteau": {
+   "mot": [
+    "the coat stand",
+    "le portemanteau",
+    "el perchero"
+   ],
+   "phrases": [
+    [
+     "I hang my coat here.",
+     "J'accroche mon manteau ici.",
+     "Cuelgo mi abrigo aquí."
+    ],
+    [
+     "I always hang my coat up when I get home.",
+     "J'accroche toujours mon manteau en rentrant.",
+     "Siempre cuelgo mi abrigo cuando llego a casa."
+    ]
+   ]
+  },
+  "rosier": {
+   "mot": [
+    "the yellow rose",
+    "le rosier jaune",
+    "el rosal amarillo"
+   ],
+   "phrases": [
+    [
+     "This rose is from Arthur's garden.",
+     "Cette rose vient du jardin d'Arthur.",
+     "Esta rosa es del jardín de Arthur."
+    ],
+    [
+     "My grandfather used to grow roses like this one.",
+     "Mon grand-père faisait pousser des roses comme celle-ci.",
+     "Mi abuelo cultivaba rosas como esta."
+    ]
+   ]
+  },
+  "couchette": {
+   "mot": [
+    "the pet basket",
+    "le panier",
+    "la canasta"
+   ],
+   "phrases": [
+    [
+     "The cat sleeps in the basket.",
+     "Le chat dort dans le panier.",
+     "El gato duerme en la canasta."
+    ],
+    [
+     "He's supposed to sleep here, but he prefers my bed.",
+     "Il est censé dormir ici, mais il préfère mon lit.",
+     "Debería dormir aquí, pero prefiere mi cama."
+    ]
+   ]
+  },
+  "echiquier": {
+   "mot": [
+    "the chess table",
+    "la table d'échecs",
+    "la mesa de ajedrez"
+   ],
+   "phrases": [
+    [
+     "Do you play chess?",
+     "Tu joues aux échecs ?",
+     "¿Juegas ajedrez?"
+    ],
+    [
+     "Fancy a game? You can have the white pieces.",
+     "Une partie ? Tu peux prendre les blancs.",
+     "¿Jugamos una partida? Puedes llevar las blancas."
+    ]
+   ]
+  },
+  "magnetophone": {
+   "mot": [
+    "the tape recorder",
+    "le magnétophone",
+    "la grabadora"
+   ],
+   "phrases": [
+    [
+     "I listen to my grandfather's voice.",
+     "J'écoute la voix de mon grand-père.",
+     "Escucho la voz de mi abuelo."
+    ],
+    [
+     "I play the tape again and I understand a little more.",
+     "Je repasse la cassette et je comprends un peu plus.",
+     "Vuelvo a poner la cinta y entiendo un poco más."
+    ]
+   ]
+  },
+  "cadre": {
+   "mot": [
+    "the photo of Arthur",
+    "la photo d'Arthur",
+    "la foto de Arthur"
+   ],
+   "phrases": [
+    [
+     "This is my grandfather, Arthur.",
+     "C'est mon grand-père, Arthur.",
+     "Este es mi abuelo, Arthur."
+    ],
+    [
+     "That's Arthur, wearing his favourite hat.",
+     "C'est Arthur, avec son chapeau préféré.",
+     "Ese es Arthur, con su sombrero favorito."
+    ]
+   ]
   }
  },
  "couleurs": {
@@ -675,5 +789,12 @@
   "Tom's attic",
   "Le grenier de Tom",
   "El ático de Tom"
- ]
+ ],
+ "arthur": {
+  "lieu": [
+   "Arthur's house",
+   "La maison d'Arthur",
+   "La casa de Arthur"
+  ]
+ }
 }

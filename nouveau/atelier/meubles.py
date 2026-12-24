@@ -147,16 +147,43 @@ def toile(B, quoi):
     else:
         B.prisme('mat', [(-.37, .06), (.37, .06), (.37, .22), (.0, .3), (-.37, .2)], -.03, -.026, '#8fae72'); [(B.box('mat', x, -.034, .2, e, .008, q, '#fbf5ea', 0), B.boule('mat', x, -.034, .2 + q, e * .52, '#fbf5ea', (1, .1, 1.5))) for x, e, q in ((.0, .15, .15), (-.12, .07, .1), (.12, .07, .1))]
         for x, q, c in ((-.3, .14, '#e6d9bd'), (-.2, .1, '#d9c6a4'), (.22, .12, '#e6d9bd'), (.32, .16, '#d9c6a4')): B.box('mat', x, -.04, .06, .1, .008, q, c, 0); B.prisme('mat', [(x - .055, .06 + q), (x + .055, .06 + q), (x + .035, .1 + q), (x - .035, .1 + q)], -.045, -.038, '#5f7184')
+def portemanteau(B):
+    B.tour('bois', 0, 0, .1, [(.035, 0), (.03, .5), (.045, .55), (.03, .6), (.028, 1.5), (.05, 1.56), (.02, 1.62), (0, 1.63)], BOIS, 14); [B.tube('bois', [(0, 0, .16), (.16 * math.cos(q), .16 * math.sin(q), .1), (.24 * math.cos(q), .24 * math.sin(q), .02)], .022, BOIS, 8) for q in np.arange(4) * 1.571 + .78]
+    for i, q in enumerate(np.arange(6) * 1.047): z = 1.5 if i % 2 else 1.3; B.tube('bois', [(0, 0, z), (.13 * math.cos(q), .13 * math.sin(q), z + .01), (.18 * math.cos(q), .18 * math.sin(q), z + .09)], .014, CLAIR, 7); B.boule('bois', .18 * math.cos(q), .18 * math.sin(q), z + .1, .024, CLAIR, n=1)
+    B.tour('tissu', -.13, -.1, .62, [(.13, 0), (.125, .3), (.1, .62), (.045, .76), (0, .78)], TEINT, 18); [B.boule('metal', -.2 - k * .004, -.215 + k * .012, .78 + k * .15, .014, OR, n=1) for k in range(3)]; B.tube('tissu', [(-.24, -.1, 1.27), (-.29, -.13, 1.), (-.27, -.15, .8)], .045, TEINT, 10); B.tour('mat', .15, -.08, 1.42, [(.16, 0), (.165, .015), (.09, .02), (.085, .1), (.03, .12), (0, .12)], '#6a5a48', 20); B.tour('tissu', .15, -.08, 1.435, [(.096, 0), (.092, .03)], '#b5322c', 20)
+def rosier_pot(B):
+    B.tour('mat', 0, 0, 0, [(.13, 0), (.19, .28), (.215, .28), (.215, .35), (.17, .35), (.17, .3)], '#c26f45', 22); B.tour('mat', 0, 0, .29, [(.17, 0), (.16, .01)], '#5a3d2a', 16)
+    for q in (0, 2.1, 4.2): B.tube('bois', [(0, 0, .28), (.06 * math.cos(q), .06 * math.sin(q), .55), (.13 * math.cos(q), .13 * math.sin(q), .8)], .012, '#6a7a3a', 6)
+    B.feuilles(0, 0, .74, .27, ('#3f7535', '#5c8c45', '#4f7d3a'), 170, .06); [rose(B, r * math.cos(q * 2.4), r * math.sin(q * 2.4), z, .058) for q in range(11) for z in [.6 + .034 * q] for r in [.26 * math.sqrt(max(.03, 1 - ((z - .74) / .27) ** 2))]]
+def couchette(B):
+    t = np.linspace(0, 2 * math.pi + .25, 28); [B.tube('bois', [(.31 * (1 + k * .035) * math.cos(q), .24 * (1 + k * .035) * math.sin(q), .04 + k * .045) for q in t], .03, nuance('#c99a5c', .08), 7) for k in range(5 - 1)]
+    B.pousse(Matrix.Diagonal((1.25, .95, 1, 1))); B.tour('bois', 0, 0, .0, [(.24, 0), (.25, .05)], '#a87a40', 24); B.tour('tissu', 0, 0, .05, [(.235, 0), (.25, .05), (.22, .1), (.1, .085), (0, .08)], TEINT, 26); B.tire(); B.boule('mat', .15, -.1, .165, .035, '#e2553f'); B.tube('mat', [(-.16, -.06, .15), (-.06, -.11, .155)], .014, '#f6ead0', 6); [B.boule('mat', x, y, .152, .02, '#f6ead0', n=1) for x, y in ((-.17, -.045), (-.165, -.075), (-.05, -.1), (-.055, -.125))]
+def echiquier(B):
+    B.tour('bois', 0, 0, 0, [(.2, 0), (.2, .03), (.06, .08), (.035, .2), (.06, .35), (.04, .5), (.1, .6)], BOIS, 20); B.box('bois', 0, 0, .6, .66, .66, .05, BOIS, .015); c = .066
+    for i in range(8):
+        for j in range(8): B.box('bois', (i - 3.5) * c, (j - 3.5) * c, .65, c, c, .008, '#f0dcb4' if (i + j) % 2 else '#5a3826', 0)
+    def pion(x, y, h, t, tete): r = .02 + h * .06; x, y = (x - 3.5) * c, (y - 3.5) * c; B.tour('bois', x, y, .658, [(r, 0), (r, .008), (r * .45, .02), (r * .4, h * .7), (r * .7, h * .78)], t, 10); B.boule('bois', x, y, .658 + h * .85, r * .62, t, (1, 1, tete), 1)
+    for t, l in (('#fdf3dc', [(0, 0, .08, 1.3), (4, 0, .11, 1.8), (3, 1, .1, 1.5), (6, 0, .08, 1.3), (1, 1, .055, 1), (2, 2, .055, 1), (4, 3, .055, 1), (5, 1, .055, 1), (6, 1, .055, 1)]), ('#3a241a', [(0, 7, .08, 1.3), (4, 7, .11, 1.8), (5, 5, .1, 1.5), (7, 7, .08, 1.3), (1, 6, .055, 1), (3, 4, .055, 1), (4, 5, .055, 1), (6, 6, .055, 1), (7, 6, .055, 1)])): [pion(*q[:3], t, q[3]) for q in l]
+def magnetophone(B):
+    B.box('peinture', 0, 0, 0, .44, .32, .15, TEINT, .025, 2); B.box('metal', 0, .0, .148, .4, .28, .012, '#e8e2d2', .004); [B.box('mat', s * .222, 0, .05, .01, .3, .05, '#5a3826', 0) for s in (-1, 1)]
+    for s in (-1, 1): B.tour('mat', s * .1, .05, .16, [(.085, 0), (.085, .012), (.03, .014), (.03, .02), (0, .021)], '#3a2a22', 24); B.tour('metal', s * .1, .05, .172, [(.045, 0), (.04, .008)], '#d8dcde', 18); [B.box('metal', s * .1 + .06 * math.cos(q), .05 + .06 * math.sin(q), .172, .018, .018, .004, '#f6ead0', 0) for q in np.arange(3) * 2.094]
+    B.box('metal', 0, -.055, .158, .09, .045, .02, '#8a8f94', .004); [B.box('mat', -.12 + k * .06, -.115, .158, .045, .035, .018, '#d23a2e' if k == 0 else '#fdf6e6', .004) for k in range(5)]; B.box('tissu', 0, -.161, .03, .3, .006, .085, '#6a5a48', .002); B.tube('metal', [(-.19, .1, .1), (-.19, .17, .16), (.19, .17, .16), (.19, .1, .1)], .01, OR, 6)
+def cadre(B):
+    w, h = .46, .58; B.box('bois', 0, -.018, 0, w, .036, h, OR, .014); B.box('mat', 0, -.036, .035, w - .07, .012, h - .07, '#f6ecd6', 0); B.box('mat', 0, -.043, .075, w - .15, .008, h - .15, '#a9bfa4', 0)
+    B.prisme('mat', [(-.14, .076), (.14, .076), (.125, .2), (.06, .245), (-.06, .245), (-.125, .2)], -.056, -.047, '#4f6b52'); B.prisme('mat', [(-.035, .245), (.035, .245), (0, .17)], -.06, -.055, '#fdf8ea'); B.boule('mat', 0, -.05, .32, .072, '#e8b792', (.95, .22, 1.1)); [B.boule('mat', s * .072, -.05, .32, .02, '#e8b792', (1, .3, 1), 1) for s in (-1, 1)]
+    B.boule('mat', 0, -.057, .29, .058, '#f4f0e6', (1, .22, .8)); [B.boule('mat', s * .027, -.067, .335, .008, '#2a2233', (1, .4, 1), 1) for s in (-1, 1)]; B.boule('mat', 0, -.068, .315, .014, '#dd9f7c', (1, .5, 1), 1); B.box('mat', 0, -.062, .366, .2, .018, .016, '#5a4a3a', .004); B.prisme('mat', [(-.075, .376), (.075, .376), (.06, .44), (-.055, .45)], -.066, -.05, '#6a5a48'); B.box('mat', 0, -.068, .38, .152, .004, .018, '#b5322c', 0)
+    B.boule('mat', .08, -.062, .14, .045, '#5c8c45', (1.1, .25, .9), 1); [B.boule('mat', .08 + x, -.07, .16 + z, .021, '#f6c52e', (1, .4, 1), 1) for x, z in ((-.035, .0), (.0, .025), (.035, .0), (-.015, -.02), (.02, -.018))]
 PIECES = dict(lit=lit, table=table, chaise=chaise, fauteuil=fauteuil, tabouret=tabouret, lampe=lampe, tapis=tapis, bibliotheque=bibliotheque, coffre=coffre, armoire=armoire, plante=plante, sac=sac, brosse=brosse, theiere=theiere_, radio=radio, horloge=horloge, tableau=tableau_, miroir=miroir, marmite=marmite, panier=panier, vase=vase, semis=semis,
     cobija=cobija, catre=catre, matelas=matelas, cle=cle, panier_mx=lambda B: panier_de(B, 'mx'), panier_fr=lambda B: panier_de(B, 'fr'), tableau_mx=lambda B: toile(B, 'mx'), tableau_fr=lambda B: toile(B, 'fr'))
 for n_, f_ in (('carrots', carotte), ('leeks', poireau), ('roses', rosier), ('tomates', tomate), ('chiles', piment), ('cempasuchil', cempasuchil), ('radis', radis), ('haricots', haricot), ('vigne', vigne)):
     for k_ in range(3): PIECES[f'{n_}{k_ + 1}'] = lambda B, f=f_, k=k_: f(B, k)
+PIECES.update(portemanteau=portemanteau, rosier=rosier_pot, couchette=couchette, echiquier=echiquier, magnetophone=magnetophone, cadre=cadre)
 CASES = [[n, (i % 8 - 3.5) * 4., (i // 8 - 3.5) * 4.] for i, n in enumerate(PIECES)]
 def construire(B):
     B.fumees = []
     for n, x, y in CASES:
         z = .0
         B.pousse(Matrix.Translation((x, y, z))); PIECES[n](B); B.tire()
-        if n not in ('horloge', 'tableau', 'miroir', 'cle', 'tableau_mx', 'tableau_fr'): B.dalle('terre', [(x - 1.6, y - 1.6), (x + 1.6, y - 1.6), (x + 1.6, y + 1.6), (x - 1.6, y + 1.6)], -.2, -.06 if n[-1] in '123' or n == 'semis' else -.002, '#9a8468')
+        if n not in ('horloge', 'tableau', 'miroir', 'cle', 'tableau_mx', 'tableau_fr', 'cadre'): B.dalle('terre', [(x - 1.6, y - 1.6), (x + 1.6, y - 1.6), (x + 1.6, y + 1.6), (x - 1.6, y + 1.6)], -.2, -.06 if n[-1] in '123' or n == 'semis' else -.002, '#9a8468')
 INFOS = dict(cle='meubles', jour=dict(az=0, el=60, force=0, sol='#ffffff', ciel=('#ffffff', '#ffffff'), amb='#ffffff', brume='#ffffff'), soir=dict(ciel=('#ffffff', '#ffffff'), brume='#ffffff'), marche=[[0, 1], [0, 1]])
 OBJETS = True   # vus de tous les côtés : on garde toutes les faces, et le jour suffit
