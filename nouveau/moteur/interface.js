@@ -32,7 +32,7 @@ let ecrit = null;
 export function ecrire(el, qui) {
   if (ecrit) ecrit.fin(); const P = $('#parole'), texte = el.textContent, a = document.createElement('span'), b = document.createElement('span'); b.className = 'reste'; el.replaceChildren(a, b);
   $('#bulle').style.setProperty('--perso', COULEURS[code(qui) % COULEURS.length]); const ton = 340 + (code(qui) % 7) * 55, t0 = performance.now(); let n = 0;
-  const e = ecrit = { fin() { clearInterval(e.h); if (ecrit === e) ecrit = null; a.textContent = texte; b.textContent = ''; P.classList.remove('ecrit'); tous('#reponses button').forEach(x => { x.disabled = false; }); } };
+  const e = ecrit = { fin() { clearInterval(e.h); if (ecrit === e) ecrit = null; a.textContent = texte; b.textContent = ''; P.classList.remove('ecrit'); tous('#reponses button').forEach(x => { x.disabled = x.classList.contains('place'); }); } };
   if (!texte || matchMedia('(prefers-reduced-motion:reduce)').matches) return e.fin();
   P.classList.add('ecrit'); b.textContent = texte; sons.ouvre();
   e.h = setInterval(() => { const m = Math.min(texte.length, Math.floor((performance.now() - t0) / 1000 * VITESSE)); if (m > n) { const parle = voixEnCours && !voixEnCours.paused && !voixEnCours.ended; for (let k = n; k < m; k++) if (k % 3 === 0 && /\p{L}/u.test(texte[k]) && !parle) { sons.lettre(ton); break; } n = m; a.textContent = texte.slice(0, n); b.textContent = texte.slice(n); } if (n >= texte.length) e.fin(); }, 30);

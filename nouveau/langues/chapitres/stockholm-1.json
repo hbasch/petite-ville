@@ -1,0 +1,1576 @@
+{
+ "langue": "sv",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Hej!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!",
+     "HÈY"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hej!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!",
+     "HÈY"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Välkommen till Stockholm!",
+     "Bienvenue à Stockholm !",
+     "Welcome to Stockholm!",
+     "¡Te doy la bienvenida a Estocolmo!",
+     "VÈL-ko-menn till STOK-holm"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack!",
+     "Merci !",
+     "Thank you!",
+     "¡Gracias!",
+     "TAK"
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ingen engelska i dag. Bara svenska!",
+     "Pas d'anglais aujourd'hui. Seulement du suédois !",
+     "No English today. Only Swedish!",
+     "Hoy nada de inglés. ¡Solo sueco!",
+     "ING-enn ÈNG-èl-ska i DA. BA-ra SVÈNN-ska"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bara svenska?",
+     "Seulement du suédois ?",
+     "Only Swedish?",
+     "¿Solo sueco?",
+     "BA-ra SVÈNN-ska"
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ja! Bara svenska.",
+     "Oui ! Seulement du suédois.",
+     "Yes! Only Swedish.",
+     "¡Sí! Solo sueco.",
+     "YA. BA-ra SVÈNN-ska"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Säg: Jag lär mig svenska.",
+     "Dis : J'apprends le suédois.",
+     "Say: I'm learning Swedish.",
+     "Di: Estoy aprendiendo sueco.",
+     "SÈY : ya LÈR mèy SVÈNN-ska"
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag lär mig svenska.",
+     "J'apprends le suédois.",
+     "I'm learning Swedish.",
+     "Estoy aprendiendo sueco.",
+     "ya LÈR mèy SVÈNN-ska"
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Bra! Hej då!",
+     "Bien ! Au revoir !",
+     "Good! Bye!",
+     "¡Bien! ¡Adiós!",
+     "BRA. hèy DÔ"
+    ]
+   ]
+  },
+  "1.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hej då!",
+     "Au revoir !",
+     "Bye!",
+     "¡Adiós!",
+     "hèy DÔ"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Hej hej! Kaffe eller te?",
+     "Salut ! Café ou thé ?",
+     "Hello! Coffee or tea?",
+     "¡Hola! ¿Café o té?",
+     "hèy HÈY. KA-fé èl-èr TÉ"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaffe, tack.",
+     "Un café, s'il te plaît.",
+     "Coffee, please.",
+     "Un café, por favor.",
+     "KA-fé, TAK"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Te, tack.",
+     "Un thé, s'il te plaît.",
+     "Tea, please.",
+     "Un té, por favor.",
+     "TÉ, TAK"
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "En kaffe. Varsågod!",
+     "Un café. Voilà !",
+     "One coffee. Here you are!",
+     "Un café. ¡Aquí tienes!",
+     "enn KA-fé. VA-cho-GOU"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "En te. Varsågod!",
+     "Un thé. Voilà !",
+     "One tea. Here you are!",
+     "Un té. ¡Aquí tienes!",
+     "enn TÉ. VA-cho-GOU"
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Och en bulle?",
+     "Et une brioche ?",
+     "And a bun?",
+     "¿Y un bollo?",
+     "ok enn BUL-lé"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ja, tack!",
+     "Oui, merci !",
+     "Yes, please!",
+     "¡Sí, gracias!",
+     "YA, TAK"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nej, tack.",
+     "Non, merci.",
+     "No, thank you.",
+     "No, gracias.",
+     "NÈY, TAK"
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "En bulle. Varsågod!",
+     "Une brioche. Voilà !",
+     "One bun. Here you are!",
+     "Un bollo. ¡Aquí tienes!",
+     "enn BUL-lé. VA-cho-GOU"
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Nej? Men det är fika!",
+     "Non ? Mais c'est la fika !",
+     "No? But it's fika!",
+     "¿No? ¡Pero es la fika!",
+     "NÈY ? menn dé è FI-ka"
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack så mycket!",
+     "Merci beaucoup !",
+     "Thank you very much!",
+     "¡Muchas gracias!",
+     "TAK so MUK-é"
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Jag heter Tom. Vad heter du?",
+     "Je m'appelle Tom. Comment tu t'appelles ?",
+     "My name is Tom. What's your name?",
+     "Me llamo Tom. ¿Cómo te llamas?",
+     "ya HÉ-tèr Tom. va HÉ-tèr DU"
+    ]
+   ]
+  },
+  "2.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag heter {n}.",
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}.",
+     "ya HÉ-tèr {n}"
+    ]
+   ]
+  },
+  "2.14": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Trevligt att träffas!",
+     "Content de te rencontrer !",
+     "Nice to meet you!",
+     "¡Mucho gusto!",
+     "TRÉV-lit at TRÈ-fass"
+    ]
+   ]
+  },
+  "2.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Detsamma!",
+     "Moi aussi !",
+     "You too!",
+     "¡Igualmente!",
+     "dé-SAM-ma"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Var bor du?",
+     "Où habites-tu ?",
+     "Where do you live?",
+     "¿Dónde vives?",
+     "VAR BOUR du"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag vet inte.",
+     "Je ne sais pas.",
+     "I don't know.",
+     "No sé.",
+     "ya VÉT INN-té"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Oj! Kan du jobba?",
+     "Oh ! Tu peux travailler ?",
+     "Oh! Can you work?",
+     "¡Uy! ¿Puedes trabajar?",
+     "OY ! kann du YOB-ba"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ja, jag kan jobba!",
+     "Oui, je peux travailler !",
+     "Yes, I can work!",
+     "¡Sí, puedo trabajar!",
+     "YA, ya kann YOB-ba"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bra! Du jobbar här. Du bor här.",
+     "Bien ! Tu travailles ici. Tu habites ici.",
+     "Good! You work here. You live here.",
+     "¡Bien! Trabajas aquí. Vives aquí.",
+     "BRA. du YOB-bar HÈR. du BOUR HÈR"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack så mycket, Tom!",
+     "Merci beaucoup, Tom !",
+     "Thank you very much, Tom!",
+     "¡Muchas gracias, Tom!",
+     "TAK so MUK-é, Tom"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Kan du räkna? En, två, tre!",
+     "Tu sais compter ? Un, deux, trois !",
+     "Can you count? One, two, three!",
+     "¿Sabes contar? ¡Uno, dos, tres!",
+     "kann du RÈK-na ? ENN, TVÔ, TRÉ"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "En, två, tre.",
+     "Un, deux, trois.",
+     "One, two, three.",
+     "Uno, dos, tres.",
+     "ENN, TVÔ, TRÉ"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Fyra, fem!",
+     "Quatre, cinq !",
+     "Four, five!",
+     "¡Cuatro, cinco!",
+     "FU-ra, FÈMM"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Fyra, fem!",
+     "Quatre, cinq !",
+     "Four, five!",
+     "¡Cuatro, cinco!",
+     "FU-ra, FÈMM"
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Hej! Två kaffe, tack.",
+     "Bonjour ! Deux cafés, s'il te plaît.",
+     "Hello! Two coffees, please.",
+     "¡Hola! Dos cafés, por favor.",
+     "HÈY. TVÔ KA-fé, TAK"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Nej, nej. Två kaffe!",
+     "Non, non. Deux cafés !",
+     "No, no. Two coffees!",
+     "No, no. ¡Dos cafés!",
+     "NÈY, NÈY. TVÔ KA-fé"
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Varsågod!",
+     "Voilà !",
+     "Here you are!",
+     "¡Aquí tiene!",
+     "VA-cho-GOU"
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Och tre bullar, tack.",
+     "Et trois brioches, s'il te plaît.",
+     "And three buns, please.",
+     "Y tres bollos, por favor.",
+     "ok TRÉ BUL-lar, TAK"
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Nej, nej. Tre bullar!",
+     "Non, non. Trois brioches !",
+     "No, no. Three buns!",
+     "No, no. ¡Tres bollos!",
+     "NÈY, NÈY. TRÉ BUL-lar"
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Tack! Vad kostar det?",
+     "Merci ! Ça coûte combien ?",
+     "Thank you! How much is it?",
+     "¡Gracias! ¿Cuánto cuesta?",
+     "TAK. va KOS-tar dé"
+    ]
+   ]
+  },
+  "4.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Det kostar hundra kronor.",
+     "Ça coûte cent couronnes.",
+     "It's a hundred kronor.",
+     "Cuesta cien coronas.",
+     "dé KOS-tar HUNN-dra KROU-nor"
+    ]
+   ]
+  },
+  "4.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag heter hundra kronor.",
+     "Je m'appelle cent couronnes.",
+     "My name is a hundred kronor.",
+     "Me llamo cien coronas.",
+     "ya HÉ-tèr HUNN-dra KROU-nor"
+    ]
+   ]
+  },
+  "4.13": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Va? Heter du hundra kronor?",
+     "Hein ? Tu t'appelles cent couronnes ?",
+     "What? Your name is a hundred kronor?",
+     "¿Qué? ¿Te llamas cien coronas?",
+     "VA ? HÉ-tèr du HUNN-dra KROU-nor"
+    ]
+   ]
+  },
+  "4.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Hundra kronor. Varsågod!",
+     "Cent couronnes. Voilà !",
+     "A hundred kronor. Here you are!",
+     "Cien coronas. ¡Aquí tienes!",
+     "HUNN-dra KROU-nor. VA-cho-GOU"
+    ]
+   ]
+  },
+  "4.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack så mycket! Hej då!",
+     "Merci beaucoup ! Au revoir !",
+     "Thank you very much! Bye!",
+     "¡Muchas gracias! ¡Adiós!",
+     "TAK so MUK-é. hèy DÔ"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Åh nej! Var är min bulle?",
+     "Oh non ! Où est ma brioche ?",
+     "Oh no! Where is my bun?",
+     "¡Ay, no! ¿Dónde está mi bollo?",
+     "ô NÈY ! VAR è minn BUL-lé"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Din bulle?",
+     "Ta brioche ?",
+     "Your bun?",
+     "¿Tu bollo?",
+     "dinn BUL-lé"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Ja, min bulle! En stor bulle!",
+     "Oui, ma brioche ! Une grande brioche !",
+     "Yes, my bun! A big bun!",
+     "¡Sí, mi bollo! ¡Un bollo grande!",
+     "YA, minn BUL-lé ! enn STOUR BUL-lé"
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag vet inte.",
+     "Je ne sais pas.",
+     "I don't know.",
+     "No sé.",
+     "ya VÉT INN-té"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Kan du fråga Sam?",
+     "Tu peux demander à Sam ?",
+     "Can you ask Sam?",
+     "¿Puedes preguntarle a Sam?",
+     "kann du FRÔ-ga Sam"
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ja! Var är Sam?",
+     "Oui ! Où est Sam ?",
+     "Yes! Where is Sam?",
+     "¡Sí! ¿Dónde está Sam?",
+     "YA ! VAR è Sam"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Sam är på torget.",
+     "Sam est sur la place.",
+     "Sam is on the square.",
+     "Sam está en la plaza.",
+     "Sam è pô TOR-yètt"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ursäkta! Är du Sam?",
+     "Excuse-moi ! Tu es Sam ?",
+     "Excuse me! Are you Sam?",
+     "¡Disculpa! ¿Eres Sam?",
+     "U-chèk-ta ! è DU Sam"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Ja, jag heter Sam. Hej!",
+     "Oui, je m'appelle Sam. Salut !",
+     "Yes, my name is Sam. Hi!",
+     "Sí, me llamo Sam. ¡Hola!",
+     "YA, ya HÉ-tèr Sam. HÈY"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Var är bullen?",
+     "Où est la brioche ?",
+     "Where is the bun?",
+     "¿Dónde está el bollo?",
+     "VAR è BUL-lenn"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Jag vet inte. Jag har inte bullen.",
+     "Je ne sais pas. Je n'ai pas la brioche.",
+     "I don't know. I haven't got the bun.",
+     "No sé. No tengo el bollo.",
+     "ya VÉT INN-té. ya HAR INN-té BUL-lenn"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Okej. Tack, Sam.",
+     "D'accord. Merci, Sam.",
+     "OK. Thanks, Sam.",
+     "Bien. Gracias, Sam.",
+     "o-KÈY. TAK, Sam"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Är det socker?",
+     "C'est du sucre ?",
+     "Is that sugar?",
+     "¿Eso es azúcar?",
+     "è dé SOK-kèr"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Nej! Det är snö!",
+     "Non ! C'est de la neige !",
+     "No! It's snow!",
+     "¡No! ¡Es nieve!",
+     "NÈY ! dé è SNEU"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Fråga Rosa! Hon ser allt.",
+     "Demande à Rosa ! Elle voit tout.",
+     "Ask Rosa! She sees everything.",
+     "¡Pregúntale a Rosa! Ella lo ve todo.",
+     "FRÔ-ga Rosa ! hounn SÉR ALT"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack! Hej då!",
+     "Merci ! Au revoir !",
+     "Thanks! Bye!",
+     "¡Gracias! ¡Adiós!",
+     "TAK. hèy DÔ"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Hej! Vill du ha ett ljus?",
+     "Bonjour ! Tu veux une bougie ?",
+     "Hello! Would you like a candle?",
+     "¡Hola! ¿Quieres una vela?",
+     "HÈY. vill du HA ètt YUSS"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hej! Var är bullen?",
+     "Bonjour ! Où est la brioche ?",
+     "Hello! Where is the bun?",
+     "¡Hola! ¿Dónde está el bollo?",
+     "HÈY. VAR è BUL-lenn"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Bullen? Först ett ljus!",
+     "La brioche ? D'abord une bougie !",
+     "The bun? First a candle!",
+     "¿El bollo? ¡Primero una vela!",
+     "BUL-lenn ? FEUCHT ètt YUSS"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vad kostar det?",
+     "Ça coûte combien ?",
+     "How much is it?",
+     "¿Cuánto cuesta?",
+     "va KOS-tar dé"
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Tjugo kronor, tack.",
+     "Vingt couronnes, s'il te plaît.",
+     "Twenty kronor, please.",
+     "Veinte coronas, por favor.",
+     "CHU-gou KROU-nor, TAK"
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Varsågod!",
+     "Voilà !",
+     "Here you are!",
+     "¡Aquí tiene!",
+     "VA-cho-GOU"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kan jag hjälpa dig?",
+     "Je peux t'aider ?",
+     "Can I help you?",
+     "¿Puedo ayudarte?",
+     "kann ya YÈL-pa dèy"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ja! Tre röda ljus, tack.",
+     "Oui ! Trois bougies rouges, s'il te plaît.",
+     "Yes! Three red candles, please.",
+     "¡Sí! Tres velas rojas, por favor.",
+     "YA ! TRÉ REU-da YUSS, TAK"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Nej, nej. Tre röda ljus!",
+     "Non, non. Trois bougies rouges !",
+     "No, no. Three red candles!",
+     "No, no. ¡Tres velas rojas!",
+     "NÈY, NÈY. TRÉ REU-da YUSS"
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Tack! Vad snäll du är!",
+     "Merci ! Que tu es gentil !",
+     "Thank you! How kind you are!",
+     "¡Gracias! ¡Qué amable eres!",
+     "TAK ! va SNÈLL du È"
+    ]
+   ]
+  },
+  "7.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Snälla Rosa!",
+     "S'il te plaît, Rosa !",
+     "Please, Rosa!",
+     "¡Por favor, Rosa!",
+     "SNÈL-la Rosa"
+    ]
+   ]
+  },
+  "7.12": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ha ha! Okej, okej.",
+     "Ha ha ! D'accord, d'accord.",
+     "Ha ha! OK, OK.",
+     "¡Ja, ja! Bueno, bueno.",
+     "ha HA ! o-KÈY, o-KÈY"
+    ]
+   ]
+  },
+  "7.13": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Jag såg en svans.",
+     "J'ai vu une queue.",
+     "I saw a tail.",
+     "Vi una cola.",
+     "ya SÔG enn SVANNS"
+    ]
+   ]
+  },
+  "7.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "En svans?",
+     "Une queue ?",
+     "A tail?",
+     "¿Una cola?",
+     "enn SVANNS"
+    ]
+   ]
+  },
+  "7.15": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ja! En katt! Fråga Birgitta.",
+     "Oui ! Un chat ! Demande à Birgitta.",
+     "Yes! A cat! Ask Birgitta.",
+     "¡Sí! ¡Un gato! Pregúntale a Birgitta.",
+     "YA ! enn KATT ! FRÔ-ga bir-GUIT-ta"
+    ]
+   ]
+  },
+  "7.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack så mycket!",
+     "Merci beaucoup !",
+     "Thank you very much!",
+     "¡Muchas gracias!",
+     "TAK so MUK-é"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ursäkta! Var är katten?",
+     "Excusez-moi ! Où est le chat ?",
+     "Excuse me! Where is the cat?",
+     "¡Disculpe! ¿Dónde está el gato?",
+     "U-chèk-ta ! VAR è KAT-tenn"
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Katten? Rakt fram, till vänster, till höger.",
+     "Le chat ? Tout droit, à gauche, à droite.",
+     "The cat? Straight ahead, left, right.",
+     "¿El gato? Todo recto, a la izquierda, a la derecha.",
+     "KAT-tenn ? RAKT FRAMM, till VÈNN-stèr, till HEU-guèr"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Rakt fram, vänster, höger?",
+     "Tout droit, gauche, droite ?",
+     "Straight ahead, left, right?",
+     "¿Recto, izquierda, derecha?",
+     "RAKT FRAMM, VÈNN-stèr, HEU-guèr"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Ja, bra! Katten heter Misse.",
+     "Oui, bien ! Le chat s'appelle Misse.",
+     "Yes, good! The cat's name is Misse.",
+     "¡Sí, bien! El gato se llama Misse.",
+     "YA, BRA ! KAT-tenn HÉ-tèr MIS-sé"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tack så mycket! Hej då!",
+     "Merci beaucoup ! Au revoir !",
+     "Thank you very much! Bye!",
+     "¡Muchas gracias! ¡Adiós!",
+     "TAK so MUK-é. hèy DÔ"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Hej! Titta, en katt!",
+     "Salut ! Regarde, un chat !",
+     "Hi! Look, a cat!",
+     "¡Hola! ¡Mira, un gato!",
+     "HÈY ! TIT-ta, enn KATT"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Katten heter Misse.",
+     "Le chat s'appelle Misse.",
+     "The cat's name is Misse.",
+     "El gato se llama Misse.",
+     "KAT-tenn HÉ-tèr MIS-sé"
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Och vad är det?",
+     "Et c'est quoi, ça ?",
+     "And what's that?",
+     "¿Y qué es eso?",
+     "ok VA è dé"
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Det är bullen!",
+     "C'est la brioche !",
+     "It's the bun!",
+     "¡Es el bollo!",
+     "dé è BUL-lenn"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Det är snö!",
+     "C'est de la neige !",
+     "It's snow!",
+     "¡Es nieve!",
+     "dé è SNEU"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Nej, det är inte snö. Titta!",
+     "Non, ce n'est pas de la neige. Regarde !",
+     "No, it isn't snow. Look!",
+     "No, no es nieve. ¡Mira!",
+     "NÈY, dé è INN-té SNEU. TIT-ta"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ja! Misse har bullen!",
+     "Oui ! Misse a la brioche !",
+     "Yes! Misse has got the bun!",
+     "¡Sí! ¡Misse tiene el bollo!",
+     "YA ! MIS-sé har BUL-lenn"
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bra! Var är Tom?",
+     "Bien ! Où est Tom ?",
+     "Good! Where is Tom?",
+     "¡Bien! ¿Dónde está Tom?",
+     "BRA ! VAR è Tom"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Hej! Var är min bulle?",
+     "Salut ! Où est ma brioche ?",
+     "Hi! Where is my bun?",
+     "¡Hola! ¿Dónde está mi bollo?",
+     "HÈY ! VAR è minn BUL-lé"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Katten har bullen.",
+     "Le chat a la brioche.",
+     "The cat has got the bun.",
+     "El gato tiene el bollo.",
+     "KAT-tenn har BUL-lenn"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Misse? Åh nej!",
+     "Misse ? Oh non !",
+     "Misse? Oh no!",
+     "¿Misse? ¡Ay, no!",
+     "MIS-sé ? ô NÈY"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jag vet inte.",
+     "Je ne sais pas.",
+     "I don't know.",
+     "No sé.",
+     "ya VÉT INN-té"
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Nej? Titta, där är Misse!",
+     "Non ? Regarde, voilà Misse !",
+     "No? Look, there's Misse!",
+     "¿No? ¡Mira, ahí está Misse!",
+     "NÈY ? TIT-ta, DÈR è MIS-sé"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Okej. Vi bakar bullar! Kan du hjälpa mig?",
+     "D'accord. On fait des brioches ! Tu peux m'aider ?",
+     "OK. Let's bake buns! Can you help me?",
+     "Bueno. ¡Hagamos bollos! ¿Puedes ayudarme?",
+     "o-KÈY. vi BA-kar BUL-lar ! kann du YÈL-pa mèy"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ja, jag kan hjälpa dig!",
+     "Oui, je peux t'aider !",
+     "Yes, I can help you!",
+     "¡Sí, puedo ayudarte!",
+     "YA, ya kann YÈL-pa dèy"
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Mjöl, socker, kanel!",
+     "Farine, sucre, cannelle !",
+     "Flour, sugar, cinnamon!",
+     "¡Harina, azúcar, canela!",
+     "MYEUL, SOK-kèr, ka-NÉL"
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Mjöl, socker, kanel.",
+     "Farine, sucre, cannelle.",
+     "Flour, sugar, cinnamon.",
+     "Harina, azúcar, canela.",
+     "MYEUL, SOK-kèr, ka-NÉL"
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bra! Här är din nyckel.",
+     "Bien ! Voici ta clé.",
+     "Good! Here is your key.",
+     "¡Bien! Aquí está tu llave.",
+     "BRA ! HÈR è dinn NUK-kèl"
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Min nyckel?",
+     "Ma clé ?",
+     "My key?",
+     "¿Mi llave?",
+     "minn NUK-kèl"
+    ]
+   ]
+  },
+  "10.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Ja! Välkommen hem!",
+     "Oui ! Bienvenue chez toi !",
+     "Yes! Welcome home!",
+     "¡Sí! ¡Te doy la bienvenida a casa!",
+     "YA ! VÈL-ko-menn HÈMM"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Hej! En te och fyra bullar, tack.",
+     "Bonjour ! Un thé et quatre brioches, s'il te plaît.",
+     "Hello! One tea and four buns, please.",
+     "¡Hola! Un té y cuatro bollos, por favor.",
+     "HÈY. enn TÉ ok FU-ra BUL-lar, TAK"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Nej, nej. En te och fyra bullar!",
+     "Non, non. Un thé et quatre brioches !",
+     "No, no. One tea and four buns!",
+     "No, no. ¡Un té y cuatro bollos!",
+     "NÈY, NÈY. enn TÉ ok FU-ra BUL-lar"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Tack! Vad kostar det?",
+     "Merci ! Ça coûte combien ?",
+     "Thank you! How much is it?",
+     "¡Gracias! ¿Cuánto cuesta?",
+     "TAK ! va KOS-tar dé"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Varsågod! Och vad heter du?",
+     "Voilà ! Et comment tu t'appelles ?",
+     "Here you are! And what's your name?",
+     "¡Aquí tienes! ¿Y cómo te llamas?",
+     "VA-cho-GOU ! ok va HÉ-tèr DU"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "birgitta",
+   "niveaux": [
+    [
+     "Vad bra! Du kan svenska!",
+     "Très bien ! Tu sais parler suédois !",
+     "Very good! You can speak Swedish!",
+     "¡Muy bien! ¡Sabes sueco!",
+     "va BRA ! du kann SVÈNN-ska"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Hej! Allt bra?",
+     "Salut ! Ça va ?",
+     "Hi! All good?",
+     "¡Hola! ¿Todo bien?",
+     "HÈY ! ALT BRA"
+    ]
+   ],
+   [
+    [
+     "Bra jobbat!",
+     "Bon travail !",
+     "Good job!",
+     "¡Buen trabajo!",
+     "BRA YOB-bat"
+    ]
+   ],
+   [
+    [
+     "God natt! Hej då!",
+     "Bonne nuit ! Au revoir !",
+     "Good night! Bye!",
+     "¡Buenas noches! ¡Adiós!",
+     "gou NATT. hèy DÔ"
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "Hej hej! Fika?",
+     "Salut ! Une fika ?",
+     "Hello! Fika?",
+     "¡Hola! ¿Una fika?",
+     "hèy HÈY ! FI-ka"
+    ]
+   ],
+   [
+    [
+     "Titta! Bullar!",
+     "Regarde ! Des brioches !",
+     "Look! Buns!",
+     "¡Mira! ¡Bollos!",
+     "TIT-ta ! BUL-lar"
+    ]
+   ],
+   [
+    [
+     "Jag är trött. God natt!",
+     "Je suis fatigué. Bonne nuit !",
+     "I'm tired. Good night!",
+     "Tengo sueño. ¡Buenas noches!",
+     "ya è TREUTT. gou NATT"
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "God jul!",
+     "Joyeux Noël !",
+     "Merry Christmas!",
+     "¡Feliz Navidad!",
+     "gou YUL"
+    ]
+   ],
+   [
+    [
+     "Det är kallt i dag!",
+     "Il fait froid aujourd'hui !",
+     "It's cold today!",
+     "¡Hoy hace frío!",
+     "dé è KALLT i DA"
+    ]
+   ],
+   [
+    [
+     "God kväll!",
+     "Bonsoir !",
+     "Good evening!",
+     "¡Buenas noches!",
+     "gou KVÈLL"
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Hej! Ett ljus?",
+     "Bonjour ! Une bougie ?",
+     "Hello! A candle?",
+     "¡Hola! ¿Una vela?",
+     "HÈY ! ètt YUSS"
+    ]
+   ],
+   [
+    [
+     "Titta! Det snöar!",
+     "Regarde ! Il neige !",
+     "Look! It's snowing!",
+     "¡Mira! ¡Está nevando!",
+     "TIT-ta ! dé SNEU-ar"
+    ]
+   ],
+   [
+    [
+     "God kväll! Vill du ha ett ljus?",
+     "Bonsoir ! Tu veux une bougie ?",
+     "Good evening! Would you like a candle?",
+     "¡Buenas noches! ¿Quieres una vela?",
+     "gou KVÈLL ! vill du HA ètt YUSS"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Hej! Det är kallt!",
+     "Bonjour ! Il fait froid !",
+     "Hello! It's cold!",
+     "¡Hola! ¡Hace frío!",
+     "HÈY ! dé è KALLT"
+    ]
+   ],
+   [
+    [
+     "Kaffe och bullar! Tack!",
+     "Café et brioches ! Merci !",
+     "Coffee and buns! Thanks!",
+     "¡Café y bollos! ¡Gracias!",
+     "KA-fé ok BUL-lar ! TAK"
+    ]
+   ],
+   [
+    [
+     "God natt!",
+     "Bonne nuit !",
+     "Good night!",
+     "¡Buenas noches!",
+     "gou NATT"
+    ]
+   ]
+  ],
+  "birgitta": [
+   [
+    [
+     "God dag! Välkommen!",
+     "Bonjour ! Bienvenue !",
+     "Good day! Welcome!",
+     "¡Buenos días! ¡Pase, pase!",
+     "gou DA ! VÈL-ko-menn"
+    ]
+   ],
+   [
+    [
+     "Var är Misse?",
+     "Où est Misse ?",
+     "Where is Misse?",
+     "¿Dónde está Misse?",
+     "VAR è MIS-sé"
+    ]
+   ],
+   [
+    [
+     "Kom, Misse! God natt!",
+     "Viens, Misse ! Bonne nuit !",
+     "Come, Misse! Good night!",
+     "¡Ven, Misse! ¡Buenas noches!",
+     "KOMM, MIS-sé ! gou NATT"
+    ]
+   ]
+  ]
+ },
+ "selit": "fr",
+ "voix": {
+  "maya|Hej!": "sv/maya-h01.mp3",
+  "maya|Välkommen till Stockholm!": "sv/maya-h02.mp3",
+  "maya|Ingen engelska i dag. Bara svenska!": "sv/maya-h03.mp3",
+  "maya|Ja! Bara svenska.": "sv/maya-h04.mp3",
+  "maya|Säg: Jag lär mig svenska.": "sv/maya-h05.mp3",
+  "maya|Bra! Hej då!": "sv/maya-h06.mp3",
+  "tom|Hej hej! Kaffe eller te?": "sv/tom-h01.mp3",
+  "tom|En kaffe. Varsågod!": "sv/tom-h02.mp3",
+  "tom|En te. Varsågod!": "sv/tom-h03.mp3",
+  "tom|Och en bulle?": "sv/tom-h04.mp3",
+  "tom|En bulle. Varsågod!": "sv/tom-h05.mp3",
+  "tom|Nej? Men det är fika!": "sv/tom-h06.mp3",
+  "tom|Jag heter Tom. Vad heter du?": "sv/tom-h07.mp3",
+  "tom|Trevligt att träffas!": "sv/tom-h08.mp3",
+  "tom|Var bor du?": "sv/tom-h09.mp3",
+  "tom|Oj! Kan du jobba?": "sv/tom-h10.mp3",
+  "tom|Bra! Du jobbar här. Du bor här.": "sv/tom-h11.mp3",
+  "tom|Kan du räkna? En, två, tre!": "sv/tom-h12.mp3",
+  "tom|Fyra, fem!": "sv/tom-h13.mp3",
+  "leo|Hej! Två kaffe, tack.": "sv/leo-h01.mp3",
+  "leo|Nej, nej. Två kaffe!": "sv/leo-h02.mp3",
+  "leo|Och tre bullar, tack.": "sv/leo-h03.mp3",
+  "leo|Nej, nej. Tre bullar!": "sv/leo-h04.mp3",
+  "leo|Tack! Vad kostar det?": "sv/leo-h05.mp3",
+  "leo|Va? Heter du hundra kronor?": "sv/leo-h06.mp3",
+  "leo|Hundra kronor. Varsågod!": "sv/leo-h07.mp3",
+  "tom|Åh nej! Var är min bulle?": "sv/tom-h14.mp3",
+  "tom|Ja, min bulle! En stor bulle!": "sv/tom-h15.mp3",
+  "tom|Kan du fråga Sam?": "sv/tom-h16.mp3",
+  "tom|Sam är på torget.": "sv/tom-h17.mp3",
+  "sam|Ja, jag heter Sam. Hej!": "sv/sam-h01.mp3",
+  "sam|Jag vet inte. Jag har inte bullen.": "sv/sam-h02.mp3",
+  "sam|Nej! Det är snö!": "sv/sam-h03.mp3",
+  "sam|Fråga Rosa! Hon ser allt.": "sv/sam-h04.mp3",
+  "rosa|Hej! Vill du ha ett ljus?": "sv/rosa-h01.mp3",
+  "rosa|Bullen? Först ett ljus!": "sv/rosa-h02.mp3",
+  "rosa|Tjugo kronor, tack.": "sv/rosa-h03.mp3",
+  "rosa|Ja! Tre röda ljus, tack.": "sv/rosa-h04.mp3",
+  "rosa|Nej, nej. Tre röda ljus!": "sv/rosa-h05.mp3",
+  "rosa|Tack! Vad snäll du är!": "sv/rosa-h06.mp3",
+  "rosa|Ha ha! Okej, okej.": "sv/rosa-h07.mp3",
+  "rosa|Jag såg en svans.": "sv/rosa-h08.mp3",
+  "rosa|Ja! En katt! Fråga Birgitta.": "sv/rosa-h09.mp3",
+  "birgitta|Katten? Rakt fram, till vänster, till höger.": "sv/birgitta-h01.mp3",
+  "birgitta|Ja, bra! Katten heter Misse.": "sv/birgitta-h02.mp3",
+  "maya|Hej! Titta, en katt!": "sv/maya-h07.mp3",
+  "maya|Och vad är det?": "sv/maya-h08.mp3",
+  "maya|Nej, det är inte snö. Titta!": "sv/maya-h09.mp3",
+  "maya|Ja! Misse har bullen!": "sv/maya-h10.mp3",
+  "tom|Hej! Var är min bulle?": "sv/tom-h18.mp3",
+  "tom|Misse? Åh nej!": "sv/tom-h19.mp3",
+  "tom|Nej? Titta, där är Misse!": "sv/tom-h20.mp3",
+  "tom|Okej. Vi bakar bullar! Kan du hjälpa mig?": "sv/tom-h21.mp3",
+  "tom|Mjöl, socker, kanel!": "sv/tom-h22.mp3",
+  "tom|Bra! Här är din nyckel.": "sv/tom-h23.mp3",
+  "tom|Ja! Välkommen hem!": "sv/tom-h24.mp3",
+  "birgitta|Hej! En te och fyra bullar, tack.": "sv/birgitta-h03.mp3",
+  "birgitta|Nej, nej. En te och fyra bullar!": "sv/birgitta-h04.mp3",
+  "birgitta|Tack! Vad kostar det?": "sv/birgitta-h05.mp3",
+  "birgitta|Varsågod! Och vad heter du?": "sv/birgitta-h06.mp3",
+  "birgitta|Vad bra! Du kan svenska!": "sv/birgitta-h07.mp3",
+  "maya|Hej! Allt bra?": "sv/maya-h11.mp3",
+  "maya|Bra jobbat!": "sv/maya-h12.mp3",
+  "maya|God natt! Hej då!": "sv/maya-h13.mp3",
+  "tom|Hej hej! Fika?": "sv/tom-h25.mp3",
+  "tom|Titta! Bullar!": "sv/tom-h26.mp3",
+  "tom|Jag är trött. God natt!": "sv/tom-h27.mp3",
+  "sam|God jul!": "sv/sam-h05.mp3",
+  "sam|Det är kallt i dag!": "sv/sam-h06.mp3",
+  "sam|God kväll!": "sv/sam-h07.mp3",
+  "rosa|Hej! Ett ljus?": "sv/rosa-h10.mp3",
+  "rosa|Titta! Det snöar!": "sv/rosa-h11.mp3",
+  "rosa|God kväll! Vill du ha ett ljus?": "sv/rosa-h12.mp3",
+  "leo|Hej! Det är kallt!": "sv/leo-h08.mp3",
+  "leo|Kaffe och bullar! Tack!": "sv/leo-h09.mp3",
+  "leo|God natt!": "sv/leo-h10.mp3",
+  "birgitta|God dag! Välkommen!": "sv/birgitta-h08.mp3",
+  "birgitta|Var är Misse?": "sv/birgitta-h09.mp3",
+  "birgitta|Kom, Misse! God natt!": "sv/birgitta-h10.mp3"
+ }
+}

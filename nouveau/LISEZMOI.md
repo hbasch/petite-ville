@@ -51,7 +51,15 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
 - Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur est toujours muet). Au niveau « Je débute », tous les habitants parlent à Montmartre (`../audio/fr/`) et à Édimbourg sauf Mrs Patel ; à Coyoacán (`../audio/es/`), seulement Lupita, Maya et Meche, les autres après le 29/12. Niveau « Je me débrouille » : après le 29/12. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
 - Une seule maison à meubler, à Édimbourg (voir « La maison ») ; ailleurs, ces scènes se passent sur la place et se racontent.
+- Stockholm (suédois) : seuls les habitants ont une voix (`../audio/sv/`). Les phrases du joueur restent écrites, avec leur prononciation (décision de l'utilisateur, 24/12) ; quand un habitant dit la même phrase, son enregistrement sert aussi à l'oreille du joueur. Pas de maison à meubler.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
+
+## Une langue pour grand débutant (Stockholm)
+
+- **« Se lit »** : une sixième colonne dans `../histoires/stockholm-1*.md` donne la prononciation écrite pour un francophone. `SELIT` dans `atelier/chapitres.py` dit pour quelle langue d'aide elle vaut ; le jeu ne l'affiche que dans cette langue. Même méthode pour une autre ville : ajouter la colonne et une ligne à `SELIT`.
+- **Réécouter** : `#redire` sur la bulle, et une oreille sur les réponses qui ont un enregistrement. Le deuxième appui de suite est ralenti (`voix(fichier, lent)` dans `jeu.js`).
+- **Un seul niveau** : `SEUL` dans `jeu.js` donne le niveau d'une ville qui n'en a qu'un (0 pour le suédois) ; l'accueil affiche alors une phrase à la place du choix.
+- **La neige** : `"air": "neige"` dans `ville.json`.
 
 ## Le micro
 
