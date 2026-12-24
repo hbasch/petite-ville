@@ -15,3 +15,7 @@
 @media(max-width:760px){.objet{min-width:4.4rem;height:4.6rem}.objet svg{width:3rem;height:3rem}.objet span{font-size:2.6rem}}
 .ardoise{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem;align-items:center;width:max-content;margin:0 0 .4rem;padding:.7rem 1.1rem;border-radius:var(--rayon);border:.35rem solid #a8733f;background:#2f3a36;color:#fdf6e3;font-weight:800;font-size:1.2rem;box-shadow:var(--ombre)}.ardoise dd{margin:0}.ardoise svg{display:block;width:1.8rem;height:1.8rem;stroke:none}.ardoise span{font-size:1.5rem;line-height:1.2}
 #recit .don{font-size:1.1rem;font-weight:500;margin-top:-.7rem}
+/* prononciation écrite et réécoute, pour un grand débutant */
+#selit,.rep em{display:block;margin-top:.25rem;font-style:normal;font-size:1rem;font-weight:700;color:var(--accent)}#selit:empty{display:none}.ecrit #selit{opacity:0}.rep em{font-size:.92rem;margin-top:.05rem}.rep:hover em,.rep.dite em{color:inherit}
+.oreille{display:grid;place-items:center;width:2.9rem;height:2.9rem;flex:none;border-radius:50%;background:var(--soleil);box-shadow:0 .2rem 0 var(--rebord)}.oreille svg{width:1.5rem;height:1.5rem}.oreille.lent:after{content:"½";position:absolute;margin:1.9rem 0 0 1.9rem;font-size:.95rem;font-weight:800}
+#redire{position:absolute;right:1rem;top:-1.45rem}#redire[hidden]{display:none}.avecson{display:flex;gap:.6rem;align-items:center}.avecson .rep{flex:1}

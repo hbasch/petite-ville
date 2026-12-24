@@ -1,7 +1,7 @@
 """Répliques des habitants encore sans voix (chapitres 1, niveau débutant), par ville et par personnage : écrit /tmp/w/prises.json et affiche les totaux."""
 import json,os
 R=os.path.dirname(os.path.abspath(__file__)) + '/../../nouveau/langues/chapitres/'; T={}
-for v in('edimbourg','paris','coyoacan'):
+for v in('edimbourg','paris','coyoacan','stockholm'):
     d=json.load(open(R+v+'-1.json')); t={}
     def add(q,x):
         if q+'|'+x in d['voix'] or '{' in x or x in t.get(q,[]): return

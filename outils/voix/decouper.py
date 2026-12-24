@@ -6,7 +6,7 @@ Le dossier contient <ville>/<qui>.mp3 et <ville>/<qui>.json (mots horodatés) ; 
 import json, os, re, shutil, subprocess, sys, tempfile
 
 ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.join(ICI, '..', '..')
-LANGUES = {'edimbourg': 'en', 'paris': 'fr', 'coyoacan': 'es'}
+LANGUES = {'edimbourg': 'en', 'paris': 'fr', 'coyoacan': 'es', 'stockholm': 'sv'}
 src, choix = sys.argv[1], sys.argv[2:]
 textes = json.load(open('/tmp/w/prises.json', encoding='utf8'))
 for ville, lg in LANGUES.items():
