@@ -10,7 +10,7 @@
    {revoir: 1}                   les sept bougies (apprendre.js) ; « rappels » et « cartes », à côté des étapes, ne servent qu'à une langue qui a un mot à mot
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari. */
-import { dessin } from './objets.js'; import * as AP from './apprendre.js';
+import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js';
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
@@ -31,12 +31,12 @@ export async function histoires(v) { COMBIEN = COMBIEN || await json('histoires/
 export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
 export function demarrer(c, jeu) {
   arreter(); J = jeu; C = c; let s = lire(cle(c.ville, c.n), {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[cle(c.ville, c.n)] || (VUS[cle(c.ville, c.n)] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
-  for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); AP.commencer(C, J, { ARRET, attendre, replique, occupe, sansAide }); const t = tour, go = () => { if (t === tour) ouvrir(); };
+  for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); AP.commencer(C, J, { ARRET, attendre, replique, occupe, sansAide }); reglage(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
 /* coupe la conversation ou la narration en cours (changement de ville, de langue, touche Échap) */
 export function arreter() { tour++; if (rompre) { const r = rompre; rompre = null; r(ARRET); } $('#recit')?.remove(); recit = false; AP.fermer(); }
-export const attendu = AP.attendu, traduire = AP.traduire, actif = () => !!C, occupe = () => recit || AP.ouvert(), fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
+export const attendu = AP.attendu, traduire = () => { AP.traduire(); reglage(); }, actif = () => !!C, occupe = () => recit || AP.ouvert(), fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
 export const but = () => fini() ? UI[J.E.aide].libre.replace('{c}', C.n) : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === etape().qui);
 export const mots = () => C.h.mots.map(m => [m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots.replace('{c}', C.n);
 const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => garder(cle(C.ville, C.n), { version: C.h.version || 1, etape: C.etape, retient: C.retient });
@@ -54,7 +54,7 @@ async function ouvrir() {
   const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
   if (e.avant && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { await narrer(e.avant.recit); } catch (x) { if (x !== ARRET) throw x; } }
 }
-async function suivante() { C.etape++; sauver(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
+async function suivante() { C.etape++; sauver(); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
 /* le joueur aborde un habitant : l'étape si c'est lui qu'on cherche, sinon un bavardage */
 export async function parler(p) {
   tour++; AP.conversation(); if (fini() || etape().qui !== p.id) return bavarder(p); const e = etape();
@@ -147,10 +147,16 @@ export async function accueil(aide, seul) {
   if (seul !== undefined) { $('#r3').replaceChildren(el('span', { className: 'seul', textContent: u.seul[seul] })); return; }
   $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
 }
-export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(); b.textContent = UI[J.E.aide].rejouer; const jouer = () => { $('#fin').classList.remove('la'); J.ville(C.ville, true); };
-  b.onclick = () => { garder(cle(C.ville, C.n), {}); delete VUS[cle(C.ville, C.n)]; jouer(); };
+const relancer = () => { $('#fin').classList.remove('la'); menu(false); J.ville(C.ville, true); }, recommencer = () => { garder(cle(C.ville, C.n), {}); delete VUS[cle(C.ville, C.n)]; relancer(); };
+/* dans les réglages, dès la deuxième étape : repartir du début du chapitre ; un deuxième appui confirme */
+let retour = 0;
+function reglage() {
+  const u = UI[J.E.aide], b = $('#recommencer') || el('button', { id: 'recommencer', type: 'button' }), dire = sur => { clearTimeout(retour); b.classList.toggle('sur', sur); b.textContent = sur ? u.certain : u.rejouer; if (sur) retour = setTimeout(dire, 4000, false); };
+  $('#demain').before(b); b.hidden = !C.etape; b.lang = J.E.aide; dire(false); b.onclick = () => b.classList.contains('sur') ? recommencer() : dire(true);
+}
+export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
   /* le chapitre d'après, s'il existe */
-  let s = $('#chapitresuivant'); if (C.n >= chapitres(C.ville)) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { choisir(C.ville, C.n + 1); jouer(); }; }
+  let s = $('#chapitresuivant'); if (C.n >= chapitres(C.ville)) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { choisir(C.ville, C.n + 1); relancer(); }; }
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
 export function choixChapitre(v, aide, change) {
   if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre;
