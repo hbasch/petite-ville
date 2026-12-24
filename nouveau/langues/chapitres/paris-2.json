@@ -118,10 +118,10 @@
      "Mutfağa bakın, lütfen."
     ],
     [
-     "Regardez dans la cuisine, s'il vous plaît.",
-     "Look in the kitchen, please.",
-     "Mire en la cocina, por favor.",
-     "Mutfağa bakın, lütfen."
+     "Regardez sous l'évier de la cuisine, s'il vous plaît.",
+     "Look under the kitchen sink, please.",
+     "Mire debajo del fregadero, por favor.",
+     "Mutfakta, evyenin altına bakın lütfen."
     ]
    ]
   },
@@ -203,10 +203,10 @@
      "Sıkışmış. Bütün binanın suyunu kesmek lazım."
     ],
     [
-     "C'est bloqué. Il faut couper l'eau de tout l'immeuble.",
-     "It's stuck. We have to cut off the water for the whole building.",
-     "Está atorado. Hay que cortar el agua de todo el edificio.",
-     "Sıkışmış. Bütün binanın suyunu kesmek lazım."
+     "C'est bloqué. On va devoir couper l'eau de tout l'immeuble.",
+     "It's stuck. We're going to have to cut off the water for the whole building.",
+     "Está atorado. Vamos a tener que cortar el agua de todo el edificio.",
+     "Sıkışmış. Bütün binanın suyunu kesmek zorunda kalacağız."
     ]
    ]
   },
@@ -237,10 +237,10 @@
      "Bütün bina susuz… Çok sevinecekler."
     ],
     [
-     "Tout l'immeuble sans eau… Ils vont être ravis.",
-     "The whole building without water… They'll be delighted.",
-     "Todo el edificio sin agua… Van a estar encantados.",
-     "Bütün bina susuz… Çok sevinecekler."
+     "Tout l'immeuble sans eau, jusqu'à demain… Ils vont être ravis.",
+     "The whole building without water, until tomorrow… They'll be delighted.",
+     "Todo el edificio sin agua, hasta mañana… Van a estar encantados.",
+     "Bütün bina yarına kadar susuz… Çok sevinecekler."
     ]
    ]
   },
@@ -322,10 +322,10 @@
      "Evet. Cumartesi günü bir hanım görmeye geliyor."
     ],
     [
-     "Oui, le propriétaire veut vendre. Une dame vient la visiter samedi.",
-     "Yes, the owner wants to sell. A lady is coming to see it on Saturday.",
-     "Sí, el dueño quiere vender. Una señora viene a verla el sábado.",
-     "Evet, sahibi satmak istiyor. Cumartesi günü bir hanım görmeye geliyor."
+     "Oui. Une dame vient la visiter samedi, avec un carnet de chèques.",
+     "Yes. A lady is coming to see it on Saturday, with a chequebook.",
+     "Sí. Una señora viene a verla el sábado, con una chequera.",
+     "Evet. Cumartesi bir hanım bakmaya geliyor, elinde çek defteriyle."
     ]
    ]
   },
@@ -356,10 +356,10 @@
      "Bütün komşular hayır derse, hayır."
     ],
     [
-     "Pas si tous les voisins disent non.",
-     "Not if all the neighbours say no.",
-     "No, si todos los vecinos dicen que no.",
-     "Bütün komşular hayır derse, hayır."
+     "Pas si tous les voisins votent contre la vente.",
+     "Not if all the neighbours vote against the sale.",
+     "No, si todos los vecinos votan en contra de la venta.",
+     "Bütün komşular satışa karşı oy verirse, hayır."
     ]
    ]
   },
@@ -390,10 +390,10 @@
      "Sorun da bu. Artık birbirleriyle konuşmuyorlar."
     ],
     [
-     "C'est le problème. Ils ne se parlent plus.",
-     "That's the problem. They don't talk to each other any more.",
-     "Ese es el problema. Ya no se hablan.",
-     "Sorun da bu. Artık birbirleriyle konuşmuyorlar."
+     "C'est bien le problème. Ils ne se parlent plus depuis des mois.",
+     "That's just the problem. They haven't spoken to each other for months.",
+     "Ese es el problema. Hace meses que no se hablan.",
+     "Asıl sorun da bu. Aylardır birbirleriyle konuşmuyorlar."
     ]
    ]
   },
@@ -475,10 +475,10 @@
      "Evet. Ama şu an moladayım."
     ],
     [
-     "Oui. Mais là, je suis en pause.",
-     "Yes. But right now, I'm on my break.",
-     "Sí. Pero ahora estoy en mi descanso.",
-     "Evet. Ama şu an moladayım."
+     "Oui. Mais là, vous voyez, je suis en pause.",
+     "Yes. But right now, as you can see, I'm on a break.",
+     "Sí. Pero ahorita, como ve, estoy en mi descanso.",
+     "Evet. Ama gördüğünüz gibi şu an moladayım."
     ]
    ]
   },
@@ -679,10 +679,10 @@
      "Harika. Bana kapıyı açacak biri de lazım!"
     ],
     [
-     "Parfait. Et il faut quelqu'un pour m'ouvrir !",
-     "Perfect. And I need someone to let me in!",
-     "Perfecto. ¡Y que alguien me abra!",
-     "Harika. Bana kapıyı açacak biri de lazım!"
+     "Parfait. Et surtout, il faut que quelqu'un m'ouvre la porte !",
+     "Perfect. And most importantly, someone has to let me in!",
+     "Perfecto. Y sobre todo, ¡alguien me tiene que abrir la puerta!",
+     "Harika. En önemlisi, birinin bana kapıyı açması lazım!"
     ]
    ]
   },
@@ -713,10 +713,10 @@
      "Evet ama… kapım kilitli."
     ],
     [
-     "Oui, mais… ma porte est fermée.",
-     "Yes, but… my door is locked.",
-     "Sí, pero… mi puerta está cerrada.",
-     "Evet ama… kapım kilitli."
+     "Oui, mais… la porte s'est refermée derrière moi.",
+     "Yes, but… the door shut behind me.",
+     "Sí, pero… la puerta se cerró detrás de mí.",
+     "Evet ama… kapı arkamdan kapandı."
     ]
    ]
   },
@@ -849,10 +849,10 @@
      "Önce postaneye, sonra pazara."
     ],
     [
-     "À la poste, puis au marché.",
-     "To the post office, then to the market.",
-     "Al correo y luego al mercado.",
-     "Önce postaneye, sonra pazara."
+     "D'abord à la poste, pour un timbre, puis au marché.",
+     "First to the post office, for a stamp, then to the market.",
+     "Primero al correo, por un timbre, y luego al mercado.",
+     "Önce pul almak için postaneye, sonra da pazara."
     ]
    ]
   },
@@ -985,10 +985,10 @@
      "Ha! Bay Pemberton onlarla çıktı. Peşinde de bir kedi vardı."
     ],
     [
-     "Ah ! Monsieur Pemberton est parti avec. Et un chat le suivait.",
-     "Ah! Mr Pemberton left with them. And a cat was following him.",
-     "¡Ah! El señor Pemberton se fue con ellas. Y un gato lo seguía.",
-     "Ha! Bay Pemberton onlarla çıktı. Peşinde de bir kedi vardı."
+     "Ah ! Monsieur Pemberton est reparti avec. Et un chat le suivait de très près.",
+     "Oh! Mr Pemberton left with them. And a cat was following him very closely.",
+     "¡Ah! El señor Pemberton se fue con ellas. Y un gato lo seguía muy de cerca.",
+     "Ah! Bay Pemberton onlarla çıktı. Bir kedi de hemen arkasındaydı."
     ]
    ]
   },
@@ -1087,10 +1087,10 @@
      "Sardalya hırsızı mı? Her sabah!"
     ],
     [
-     "Le voleur de sardines ? Tous les matins !",
-     "The sardine thief? Every morning!",
-     "¿El ladrón de sardinas? ¡Todas las mañanas!",
-     "Sardalya hırsızı mı? Her sabah!"
+     "Le voleur de sardines ? Il passe tous les matins, sans payer !",
+     "The sardine thief? He comes by every morning, without paying!",
+     "¿El ladrón de sardinas? ¡Pasa todas las mañanas, sin pagar!",
+     "Sardalya hırsızı mı? Her sabah uğrar, para da vermez!"
     ]
    ]
   },
@@ -1121,10 +1121,10 @@
      "Ha! Kurdelelere bayılır. Pazarlık etmek lazım."
     ],
     [
-     "Ah ! Il adore les rubans. Il faut négocier.",
-     "Ah! He loves ribbons. You'll have to negotiate.",
-     "¡Ah! Le encantan los listones. Hay que negociar.",
-     "Ha! Kurdelelere bayılır. Pazarlık etmek lazım."
+     "Ah ! Il ramasse tous les rubans qu'il trouve. Il va falloir négocier.",
+     "Oh! He picks up every ribbon he finds. You'll have to negotiate.",
+     "¡Ah! Recoge todos los listones que encuentra. Va a haber que negociar.",
+     "Ha! Bulduğu her kurdeleyi toplar. Pazarlık etmek gerekecek."
     ]
    ]
   },
@@ -1444,10 +1444,10 @@
      "Bakalım… Conta bitmiş."
     ],
     [
-     "Voyons… Le joint est mort.",
-     "Let's see… The seal is dead.",
-     "A ver… El empaque está muerto.",
-     "Bakalım… Conta bitmiş."
+     "Voyons… Le joint est mort. Il avait mon âge.",
+     "Let's see… The seal is dead. It was my age.",
+     "A ver… El empaque está muerto. Tenía mi edad.",
+     "Bir bakalım… Conta ölmüş. Benim yaşımdaydı."
     ]
    ]
   },
@@ -1597,10 +1597,10 @@
      "Aslında… işe yarıyorsunuz."
     ],
     [
-     "Finalement… vous êtes utile.",
-     "Actually… you are useful.",
-     "Al final… usted es útil.",
-     "Aslında… işe yarıyorsunuz."
+     "Finalement… vous êtes plus utile que je ne pensais.",
+     "In the end… you're more useful than I thought.",
+     "Al final… usted es más útil de lo que yo pensaba.",
+     "Sonuçta… düşündüğümden daha işe yarıyorsunuz."
     ]
    ]
   },
@@ -1614,10 +1614,10 @@
      "Su var. Teşekkürler. Ama artık uyuyamıyorum."
     ],
     [
-     "Il y a de l'eau. Merci. Mais je ne dors plus.",
-     "There's water. Thank you. But I can't sleep any more.",
-     "Hay agua. Gracias. Pero ya no duermo.",
-     "Su var. Teşekkürler. Ama artık uyuyamıyorum."
+     "L'eau est revenue. Merci. Mais moi, je ne dors plus depuis une semaine.",
+     "The water is back. Thank you. But I haven't slept for a week.",
+     "Volvió el agua. Gracias. Pero yo llevo una semana sin dormir.",
+     "Su geri geldi. Teşekkürler. Ama ben bir haftadır uyuyamıyorum."
     ]
    ]
   },
@@ -1648,10 +1648,10 @@
      "Gece çalışıyorum. Sabahları da Leo trompet çalıyor!"
     ],
     [
-     "Je travaille la nuit. Et le matin, Leo joue de la trompette !",
-     "I work at night. And in the morning, Leo plays the trumpet!",
-     "Trabajo de noche. ¡Y por la mañana, Leo toca la trompeta!",
-     "Gece çalışıyorum. Sabahları da Leo trompet çalıyor!"
+     "Je travaille de nuit. Et dès que je me couche, Leo sort sa trompette !",
+     "I work nights. And as soon as I go to bed, Leo gets out his trumpet!",
+     "Trabajo de noche. Y en cuanto me acuesto, ¡Leo saca la trompeta!",
+     "Gece çalışıyorum. Yatar yatmaz da Leo trompetini çıkarıyor!"
     ]
    ]
   },
@@ -1750,10 +1750,10 @@
      "Onunla siz konuşun, lütfen. Ben çok bağırıyorum."
     ],
     [
-     "Parlez-lui, s'il vous plaît. Moi, je crie trop fort.",
-     "Talk to him, please. I shout too loudly.",
-     "Hable con él, por favor. Yo grito demasiado.",
-     "Onunla siz konuşun, lütfen. Ben çok bağırıyorum."
+     "Parlez-lui, s'il vous plaît. Moi, je finis toujours par crier.",
+     "Talk to him, please. I always end up shouting.",
+     "Hable con él, por favor. Yo siempre acabo gritando.",
+     "Onunla siz konuşun lütfen. Ben hep sonunda bağırıyorum."
     ]
    ]
   },
@@ -1886,10 +1886,10 @@
      "Ama cumartesi konserim var. Çalmam lazım!"
     ],
     [
-     "Mais j'ai un concert samedi. Je dois jouer !",
-     "But I have a concert on Saturday. I have to play!",
-     "Pero tengo un concierto el sábado. ¡Tengo que tocar!",
-     "Ama cumartesi konserim var. Çalmam lazım!"
+     "Mais j'ai un concert samedi ! Il faut bien que je répète !",
+     "But I've got a concert on Saturday! I do have to practise!",
+     "¡Pero tengo un concierto el sábado! ¡Tengo que ensayar!",
+     "Ama cumartesi konserim var! Prova yapmam gerek!"
     ]
    ]
   },
@@ -1920,10 +1920,10 @@
      "Henüz bilmiyorum. Salon arıyorum."
     ],
     [
-     "Je ne sais pas encore. Je cherche une salle.",
-     "I don't know yet. I'm looking for a venue.",
-     "Todavía no sé. Busco una sala.",
-     "Henüz bilmiyorum. Salon arıyorum."
+     "Je ne sais pas encore. J'ai le public, il me manque la salle.",
+     "I don't know yet. I've got the audience, I just need the venue.",
+     "Todavía no sé. Tengo el público, me falta el lugar.",
+     "Henüz bilmiyorum. Seyircim var, salonum eksik."
     ]
    ]
   },
@@ -2039,10 +2039,10 @@
      "Trompet mi? Tablolarım düşer!"
     ],
     [
-     "De la trompette ? Mes tableaux vont tomber !",
-     "The trumpet? My paintings will fall down!",
-     "¿La trompeta? ¡Se van a caer mis cuadros!",
-     "Trompet mi? Tablolarım düşer!"
+     "De la trompette ? Ici ? Mes tableaux vont se décrocher !",
+     "The trumpet? Here? My paintings will fall off the walls!",
+     "¿La trompeta? ¿Aquí? ¡Se van a caer mis cuadros!",
+     "Trompet mi? Burada mı? Tablolarım duvardan düşer!"
     ]
    ]
   },
@@ -2311,10 +2311,10 @@
      "On beşten önce trompet yok, öyle mi?"
     ],
     [
-     "Plus de trompette avant quinze heures ?",
-     "No more trumpet before three?",
-     "¿No más trompeta antes de las tres?",
-     "On beşten önce trompet yok, öyle mi?"
+     "Plus une seule note avant quinze heures ?",
+     "Not a single note before three o'clock?",
+     "¿Ni una sola nota antes de las tres?",
+     "On beşten önce tek bir nota bile yok mu?"
     ]
    ]
   },
@@ -2345,10 +2345,10 @@
      "Peki… Sandalyeleri ben getiririm."
     ],
     [
-     "Bon… J'apporte les chaises.",
-     "All right… I'll bring the chairs.",
-     "Bueno… Yo llevo las sillas.",
-     "Peki… Sandalyeleri ben getiririm."
+     "Bon… Dans ce cas, j'apporte les chaises.",
+     "All right… In that case, I'll bring the chairs.",
+     "Bueno… En ese caso, yo llevo las sillas.",
+     "Peki… O zaman sandalyeleri ben getiririm."
     ]
    ]
   },
@@ -2498,10 +2498,10 @@
      "Sen alışverişi yap. Ben afişleri yapayım!"
     ],
     [
-     "Toi, tu fais les courses. Moi, je fais les affiches !",
-     "You do the shopping. I'll make the posters!",
-     "Tú haces las compras. ¡Yo hago los carteles!",
-     "Sen alışverişi yap. Ben afişleri yapayım!"
+     "Toi, tu t'occupes des courses. Moi, je colle des affiches partout !",
+     "You take care of the shopping. I'll put up posters everywhere!",
+     "Tú te encargas de las compras. ¡Yo pego carteles por todas partes!",
+     "Alışverişle sen ilgilen. Ben her yere afiş asarım!"
     ]
    ]
   },
@@ -2753,10 +2753,10 @@
      "Küçük. Karanlık. Harika!"
     ],
     [
-     "C'est petit. C'est sombre. C'est parfait !",
-     "It's small. It's dark. It's perfect!",
-     "Es pequeña. Es oscura. ¡Es perfecta!",
-     "Küçük. Karanlık. Harika!"
+     "C'est petit. C'est sombre. Avec une bonne photo, ce sera parfait !",
+     "It's small. It's dark. With a good photo, it will be perfect!",
+     "Es chico. Es oscuro. Con una buena foto, ¡quedará perfecto!",
+     "Küçük. Karanlık. İyi bir fotoğrafla mükemmel olacak!"
     ]
    ]
   },
@@ -2787,10 +2787,10 @@
      "Ben mi? Hayır! Turistler için. Geceliği iki yüz euro."
     ],
     [
-     "Moi ? Non ! C'est pour les touristes. Deux cents euros la nuit.",
-     "Me? No! It's for tourists. Two hundred euros a night.",
-     "¿Yo? ¡No! Es para los turistas. Doscientos euros la noche.",
-     "Ben mi? Hayır! Turistler için. Geceliği iki yüz euro."
+     "Moi ? Quelle idée ! C'est pour les touristes. Deux cents euros la nuit.",
+     "Me? What an idea! It's for tourists. Two hundred euros a night.",
+     "¿Yo? ¡Qué idea! Es para los turistas. Doscientos euros la noche.",
+     "Ben mi? Daha neler! Turistler için. Geceliği iki yüz euro."
     ]
    ]
   },
@@ -2906,10 +2906,10 @@
      "Çok güzel. Özellikle akşamları."
     ],
     [
-     "C'est très beau. Surtout le soir.",
-     "It's very beautiful. Especially in the evening.",
-     "Es muy bonito. Sobre todo por la noche.",
-     "Çok güzel. Özellikle akşamları."
+     "C'est magnifique. Surtout le soir, à une heure raisonnable.",
+     "It's magnificent. Especially in the evening, at a reasonable hour.",
+     "Es magnífico. Sobre todo de noche, a una hora razonable.",
+     "Muhteşem. Hele akşam, makul bir saatte."
     ]
    ]
   },
@@ -2940,10 +2940,10 @@
      "Bütün bunları siz mi düzenlediniz?"
     ],
     [
-     "C'est vous qui avez organisé tout ça ?",
-     "Did you organise all this?",
-     "¿Usted organizó todo esto?",
-     "Bütün bunları siz mi düzenlediniz?"
+     "C'est vous qui avez réuni tout ce monde ?",
+     "Was it you who brought all these people together?",
+     "¿Usted reunió a toda esta gente?",
+     "Bütün bu insanları siz mi bir araya getirdiniz?"
     ]
    ]
   },
@@ -3042,10 +3042,10 @@
      "Biliyor musun, {n}… Bizimle kal."
     ],
     [
-     "Tu sais, {n}… Reste avec nous.",
-     "You know, {n}… Stay with us.",
-     "Sabes, {n}… Quédate con nosotros.",
-     "Biliyor musun, {n}… Bizimle kal."
+     "Tu sais, {n}… Je serais triste si tu partais.",
+     "You know, {n}… I'd be sad if you left.",
+     "¿Sabes, {n}? Me pondría triste si te fueras.",
+     "Biliyor musun {n}… Gidersen üzülürüm."
     ]
    ]
   },
@@ -3195,10 +3195,10 @@
      "Olmaz! Sen artık buralısın. \"Sen\" diyelim mi?"
     ],
     [
-     "Ah non ! Tu es d'ici, maintenant. On se dit « tu » ?",
-     "Oh no! You're one of us now. Shall we say \"tu\"?",
-     "¡Ah, no! Ahora eres de aquí. ¿Nos tuteamos?",
-     "Olmaz! Sen artık buralısın. \"Sen\" diyelim mi?"
+     "Ah non, pas question ! Tu fais partie de la maison. On se dit « tu » ?",
+     "Oh no, no way! You're one of us now. Shall we say “tu”?",
+     "¡Ah, no, ni hablar! Ya eres de la casa. ¿Nos tuteamos?",
+     "Yok artık, asla! Sen artık bu evin bir parçasısın. “Sen” diyelim mi?"
     ]
    ]
   },
@@ -3331,10 +3331,10 @@
      "Aynen. Aynı fotoğraf, demek ki aynı kişi."
     ],
     [
-     "Exactement. La même photo, donc la même personne.",
-     "Exactly. The same photo, so the same person.",
-     "Exacto. La misma foto, o sea, la misma persona.",
-     "Aynen. Aynı fotoğraf, demek ki aynı kişi."
+     "Exactement. La même photo, donc sans doute la même personne.",
+     "Exactly. The same photo, so probably the same person.",
+     "Exacto. La misma foto, así que probablemente la misma persona.",
+     "Aynen öyle. Aynı fotoğraf, demek ki büyük ihtimalle aynı kişi."
     ]
    ]
   },
@@ -3343,15 +3343,15 @@
    "niveaux": [
     [
      "Madame Delage m'a volé quatre cents euros ?",
-     "Madame Delage stole four hundred euros from me?",
-     "¿Madame Delage me robó cuatrocientos euros?",
-     "Dört yüz euromu Madame Delage mı çaldı?"
+     "Mrs Delage stole four hundred euros from me?",
+     "¿La señora Delage me robó cuatrocientos euros?",
+     "Dört yüz euromu Bayan Delage mı çaldı?"
     ],
     [
      "Madame Delage m'a volé quatre cents euros ?",
-     "Madame Delage stole four hundred euros from me?",
-     "¿Madame Delage me robó cuatrocientos euros?",
-     "Dört yüz euromu Madame Delage mı çaldı?"
+     "Mrs Delage stole four hundred euros from me?",
+     "¿La señora Delage me robó cuatrocientos euros?",
+     "Dört yüz euromu Bayan Delage mı çaldı?"
     ]
    ]
   },
@@ -3365,10 +3365,10 @@
      "Belki. Satıştan önce bunu kanıtlamamız lazım."
     ],
     [
-     "Peut-être. Il faut le prouver, avant la vente.",
-     "Maybe. We have to prove it, before the sale.",
-     "Quizá. Hay que probarlo, antes de la venta.",
-     "Belki. Satıştan önce bunu kanıtlamamız lazım."
+     "C'est possible. Mais il nous faut une preuve, avant la vente.",
+     "It's possible. But we need proof, before the sale.",
+     "Es posible. Pero necesitamos una prueba, antes de la venta.",
+     "Olabilir. Ama satıştan önce bir kanıt lazım."
     ]
    ]
   }

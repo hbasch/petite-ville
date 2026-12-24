@@ -119,9 +119,9 @@
      "Merci, mon cœur. Mais trois mille pesos, ça fait beaucoup de tacos !"
     ],
     [
-     "Gracias, mi cielo. ¡Pero tres mil pesos son muchos tacos!",
-     "Thank you, my darling. But three thousand pesos is a lot of tacos!",
-     "Merci, mon cœur. Mais trois mille pesos, ça fait beaucoup de tacos !"
+     "Gracias, mi cielo. ¡Pero para juntar tres mil pesos hay que vender muchos tacos!",
+     "Thank you, my darling. But to get three thousand pesos together, you have to sell a lot of tacos!",
+     "Merci, mon cœur. Mais pour réunir trois mille pesos, il faut en vendre, des tacos !"
     ]
    ]
   },
@@ -134,9 +134,9 @@
      "Par honte. Pardonne-moi, mon cœur."
     ],
     [
-     "Por vergüenza. Perdóname, mi cielo.",
-     "I was ashamed. Forgive me, my darling.",
-     "Par honte. Pardonne-moi, mon cœur."
+     "Por vergüenza. No quería que te preocuparas, mi cielo.",
+     "I was ashamed. I didn't want you to worry, my darling.",
+     "Par honte. Je ne voulais pas que tu t'inquiètes, mon cœur."
     ]
    ]
   },
@@ -224,9 +224,9 @@
      "On n'a pas trois mille aujourd'hui. On peut payer en plusieurs fois ?"
     ],
     [
-     "Hoy no tenemos tres mil. ¿Podemos pagar en partes?",
-     "We don't have three thousand today. Can we pay in instalments?",
-     "On n'a pas trois mille aujourd'hui. On peut payer en plusieurs fois ?"
+     "Hoy no tenemos tres mil. ¿Sería posible pagar en partes?",
+     "We don't have three thousand today. Would it be possible to pay in instalments?",
+     "Aujourd'hui, nous n'avons pas trois mille pesos. Serait-il possible de payer en plusieurs fois ?"
     ]
    ]
   },
@@ -269,9 +269,9 @@
      "En plusieurs fois ? Hmm… La moitié aujourd'hui."
     ],
     [
-     "¿En partes? Mmm… La mitad hoy.",
-     "In instalments? Hmm… Half today.",
-     "En plusieurs fois ? Hmm… La moitié aujourd'hui."
+     "¿En partes? No acostumbro. Mmm… La mitad hoy.",
+     "In instalments? I don't usually do that. Hmm… Half today.",
+     "En plusieurs fois ? Ce n'est pas mon habitude. Hum… La moitié aujourd'hui."
     ]
    ]
   },
@@ -389,9 +389,9 @@
      "À huit heures. Pas à huit heures cinq."
     ],
     [
-     "A las ocho. No a las ocho y cinco.",
-     "At eight. Not at five past eight.",
-     "À huit heures. Pas à huit heures cinq."
+     "A las ocho en punto. No a las ocho y cinco.",
+     "At eight o'clock sharp. Not at five past eight.",
+     "À huit heures pile. Pas à huit heures cinq."
     ]
    ]
   },
@@ -404,9 +404,9 @@
      "Mille pesos aujourd'hui ! Il nous faut une fête."
     ],
     [
-     "¡Mil pesos hoy! Necesitamos una fiesta.",
-     "A thousand pesos today! We need a party.",
-     "Mille pesos aujourd'hui ! Il nous faut une fête."
+     "¡Mil pesos para esta noche! Lo que necesitamos es una fiesta.",
+     "A thousand pesos by tonight! What we need is a party.",
+     "Mille pesos pour ce soir ! Ce qu'il nous faut, c'est une fête."
     ]
    ]
   },
@@ -509,9 +509,9 @@
      "Merci. Mais votre fonda, plus jamais !"
     ],
     [
-     "Gracias. Pero a su fonda, ¡nunca más!",
-     "Thank you. But your fonda? Never again!",
-     "Merci. Mais votre fonda, plus jamais !"
+     "Gracias. Pero en su fonda no vuelvo a comer, ¡nunca más!",
+     "Thank you. But I'm never eating at your fonda again!",
+     "Merci. Mais dans votre fonda, je ne mangerai plus jamais !"
     ]
    ]
   },
@@ -629,9 +629,9 @@
      "Bon… J'accepte les excuses."
     ],
     [
-     "Bueno… Acepto la disculpa.",
-     "Well… I accept the apology.",
-     "Bon… J'accepte les excuses."
+     "Bueno… Acepto la disculpa. Pero no lo vuelvan a hacer.",
+     "All right… I accept the apology. But don't do it again.",
+     "Bon… J'accepte les excuses. Mais ne recommencez pas."
     ]
    ]
   },
@@ -659,9 +659,9 @@
      "On est dix. Et je veux du mole. Le mole de Carmen !"
     ],
     [
-     "Somos diez personas. Y quiero mole. ¡El mole de Carmen!",
-     "There are ten of us. And I want mole. Carmen's mole!",
-     "On est dix. Et je veux du mole. Le mole de Carmen !"
+     "Vamos a ser diez personas. Y quiero mole. ¡El mole que hacía Carmen!",
+     "There will be ten of us. And I want mole. The mole that Carmen used to make!",
+     "Nous serons dix. Et je veux du mole. Le mole que faisait Carmen !"
     ]
    ]
   },
@@ -809,9 +809,9 @@
      "Tom sait pour le chocolat. Et don Leo connaît le secret."
     ],
     [
-     "Tom sabe el chocolate. Y don Leo sabe el secreto.",
-     "Tom knows the chocolate. And don Leo knows the secret.",
-     "Tom sait pour le chocolat. Et don Leo connaît le secret."
+     "Tom sabe qué chocolate llevaba. Y don Leo sabe el secreto.",
+     "Tom knows which chocolate went into it. And Don Leo knows the secret.",
+     "Tom sait quel chocolat elle mettait. Et don Leo connaît le secret."
     ]
    ]
   },
@@ -854,9 +854,9 @@
      "Noir comme la nuit. Quatre piments noirs et deux rouges."
     ],
     [
-     "Negro como la noche. Cuatro chiles negros y dos rojos.",
-     "Black as night. Four black chillies and two red ones.",
-     "Noir comme la nuit. Quatre piments noirs et deux rouges."
+     "Negro como la noche. Llevaba cuatro chiles negros y dos rojos.",
+     "As black as night. It had four black chillies and two red ones.",
+     "Noir comme la nuit. Il y avait quatre piments noirs et deux rouges."
     ]
    ]
   },
@@ -1019,9 +1019,9 @@
      "Celui de doña Carmen ? Une tablette. Amer, pas sucré."
     ],
     [
-     "¿El de doña Carmen? Una tablilla. Amargo, no dulce.",
-     "Doña Carmen's? One bar. Bitter, not sweet.",
-     "Celui de doña Carmen ? Une tablette. Amer, pas sucré."
+     "¿El que usaba doña Carmen? Una tablilla, y del amargo, no del dulce.",
+     "The one Doña Carmen used? One bar, the bitter kind, not the sweet kind.",
+     "Celui que prenait doña Carmen ? Une tablette, de l'amer, pas du sucré."
     ]
    ]
   },
@@ -1139,9 +1139,9 @@
      "D'accord. Et je t'offre le pain pour la fête."
     ],
     [
-     "Está bien. Y te regalo el pan para la fiesta.",
-     "All right. And I'll give you the bread for the party.",
-     "D'accord. Et je t'offre le pain pour la fête."
+     "Está bien, me pagas mañana. Y el pan para la fiesta corre por mi cuenta.",
+     "All right, pay me tomorrow. And the bread for the party is on me.",
+     "D'accord, tu me paies demain. Et le pain de la fête, c'est pour moi."
     ]
    ]
   },
@@ -1184,9 +1184,9 @@
      "Ah non. Un secret est un secret."
     ],
     [
-     "Ah, no. Un secreto es un secreto.",
-     "Oh, no. A secret is a secret.",
-     "Ah non. Un secret est un secret."
+     "Ah, no. Si te lo digo, ya no es un secreto.",
+     "Oh, no. If I tell you, it's not a secret any more.",
+     "Ah, non. Si je te le dis, ce n'est plus un secret."
     ]
    ]
   },
@@ -1289,9 +1289,9 @@
      "Le secret, c'est la cannelle. Et il faut chanter."
     ],
     [
-     "El secreto es la canela. Y hay que cantar.",
-     "The secret is cinnamon. And you have to sing.",
-     "Le secret, c'est la cannelle. Et il faut chanter."
+     "El secreto es la canela. Y mientras se cocina, hay que cantar.",
+     "The secret is cinnamon. And while it's cooking, you have to sing.",
+     "Le secret, c'est la cannelle. Et pendant que ça cuit, il faut chanter."
     ]
    ]
   },
@@ -1319,9 +1319,9 @@
      "Carmen chantait toujours. Le mole écoute."
     ],
     [
-     "Carmen siempre cantaba. El mole escucha.",
-     "Carmen always sang. The mole listens.",
-     "Carmen chantait toujours. Le mole écoute."
+     "Carmen siempre le cantaba. Decía que el mole escucha.",
+     "Carmen always sang to it. She used to say that the mole listens.",
+     "Carmen chantait toujours pour lui. Elle disait que le mole écoute."
     ]
    ]
   },
@@ -1454,9 +1454,9 @@
      "Quatre-vingts ? Aïe ! Cent, et je t'offre un citron vert."
     ],
     [
-     "¿Ochenta? ¡Ay! Cien, y te regalo un limón.",
-     "Eighty? Ouch! A hundred, and I'll throw in a lime.",
-     "Quatre-vingts ? Aïe ! Cent, et je t'offre un citron vert."
+     "¿Ochenta? ¡Me quieres arruinar! Cien, y te regalo un limón.",
+     "Eighty? You want to ruin me! A hundred, and I'll throw in a lime.",
+     "Quatre-vingts ? Tu veux me ruiner ! Cent, et je t'offre un citron."
     ]
    ]
   },
@@ -1484,9 +1484,9 @@
      "Une fête sur la place ? Il te faut une autorisation."
     ],
     [
-     "¿Fiesta en la plaza? Necesitas un permiso.",
-     "A party on the square? You need a permit.",
-     "Une fête sur la place ? Il te faut une autorisation."
+     "¿Una fiesta en la plaza? Para eso necesitas un permiso.",
+     "A party on the square? You need a permit for that.",
+     "Une fête sur la place ? Pour ça, il te faut une autorisation."
     ]
    ]
   },
@@ -1649,9 +1649,9 @@
      "Après la fonda ? Merci ! Tu parles très bien."
     ],
     [
-     "¿Después de la fonda? ¡Gracias! Hablas muy bien.",
-     "Past the fonda? Thanks! You speak very well.",
-     "Après la fonda ? Merci ! Tu parles très bien."
+     "¿Después de la fonda? ¡Mil gracias! Hablas muy bien español.",
+     "Past the fonda? Thanks a million! You speak very good Spanish.",
+     "Après la fonda ? Mille mercis ! Tu parles très bien espagnol."
     ]
    ]
   },
@@ -1784,9 +1784,9 @@
      "Combien de tables et combien de chaises ?"
     ],
     [
-     "¿Cuántas mesas y cuántas sillas?",
-     "How many tables and how many chairs?",
-     "Combien de tables et combien de chaises ?"
+     "¿Cuántas mesas y cuántas sillas van a poner?",
+     "How many tables and how many chairs will you be putting out?",
+     "Combien de tables et combien de chaises allez-vous installer ?"
     ]
    ]
   },
@@ -1934,9 +1934,9 @@
      "Aujourd'hui, c'est toi qui commandes, mon cœur."
     ],
     [
-     "Hoy mandas tú, mi cielo.",
-     "Today you're in charge, my darling.",
-     "Aujourd'hui, c'est toi qui commandes, mon cœur."
+     "Hoy mandas tú, mi cielo. Yo me siento y no digo nada.",
+     "You're in charge today, my darling. I'll sit down and I won't say a word.",
+     "Aujourd'hui, c'est toi qui commandes, mon cœur. Je m'assois et je ne dis rien."
     ]
    ]
   },
@@ -2114,9 +2114,9 @@
      "Hmm… Il manque quelque chose."
     ],
     [
-     "Mmm… Falta algo.",
-     "Hmm… Something's missing.",
-     "Hmm… Il manque quelque chose."
+     "Mmm… Está rico, pero le falta algo.",
+     "Hmm… It's good, but something is missing.",
+     "Hum… C'est bon, mais il manque quelque chose."
     ]
    ]
   },
@@ -2249,9 +2249,9 @@
      "C'est… le mole de Carmen."
     ],
     [
-     "Es… el mole de Carmen.",
-     "It's… Carmen's mole.",
-     "C'est… le mole de Carmen."
+     "Es… igualito al mole de Carmen.",
+     "It's… exactly like Carmen's mole.",
+     "C'est… exactement le mole de Carmen."
     ]
    ]
   },
@@ -2324,9 +2324,9 @@
      "Voilà. Et dimanche, je reviens !"
     ],
     [
-     "Aquí tienes. ¡Y el domingo, vuelvo!",
-     "Here you are. And on Sunday, I'm coming back!",
-     "Voilà. Et dimanche, je reviens !"
+     "Aquí tienes. Y el domingo vuelvo, ¡con toda la familia!",
+     "Here you are. And I'll be back on Sunday, with the whole family!",
+     "Voilà. Et dimanche, je reviens, avec toute la famille !"
     ]
    ]
   },
@@ -2444,9 +2444,9 @@
      "Gratuit ? Personne ne m'invite jamais… Merci."
     ],
     [
-     "¿Gratis? Nadie me invita nunca… Gracias.",
-     "Free? Nobody ever invites me… Thank you.",
-     "Gratuit ? Personne ne m'invite jamais… Merci."
+     "¿Gratis? Hace años que nadie me invita a nada… Gracias.",
+     "Free? Nobody has treated me to anything for years… Thank you.",
+     "Gratuit ? Ça fait des années que personne ne m'invite… Merci."
     ]
    ]
   },
@@ -2594,9 +2594,9 @@
      "Deux mille pour Lupita. Et cent pour demain."
     ],
     [
-     "Dos mil para Lupita. Y cien para mañana.",
-     "Two thousand for Lupita. And a hundred for tomorrow.",
-     "Deux mille pour Lupita. Et cent pour demain."
+     "Dos mil para Lupita, por todo lo que comí. Y cien para mañana.",
+     "Two thousand for Lupita, for everything I've eaten. And a hundred for tomorrow.",
+     "Deux mille pour Lupita, pour tout ce que j'ai mangé. Et cent pour demain."
     ]
    ]
   },
@@ -2684,9 +2684,9 @@
      "On a fait une fête avec les voisins."
     ],
     [
-     "Hicimos una fiesta con los vecinos.",
-     "We had a party with the neighbours.",
-     "On a fait une fête avec les voisins."
+     "Hicimos una fiesta en la plaza, con todos los vecinos.",
+     "We had a party on the square, with all the neighbours.",
+     "On a fait une fête sur la place, avec tous les voisins."
     ]
    ]
   },
@@ -2729,9 +2729,9 @@
      "Oui. Pour quatre personnes. Mes enfants et moi."
     ],
     [
-     "Sí. Para cuatro personas. Mis hijos y yo.",
-     "Yes. For four people. My children and I.",
-     "Oui. Pour quatre personnes. Mes enfants et moi."
+     "Sí, para cuatro. Quiero que mis hijos prueben ese mole.",
+     "Yes, for four. I want my children to taste that mole.",
+     "Oui, pour quatre. Je veux que mes enfants goûtent ce mole."
     ]
    ]
   },
@@ -2789,9 +2789,9 @@
      "Ce n'est pas moi. Ce sont les voisins."
     ],
     [
-     "No fui yo. Fueron los vecinos.",
-     "It wasn't me. It was the neighbours.",
-     "Ce n'est pas moi. Ce sont les voisins."
+     "Yo solo pedí ayuda. La salvaron los vecinos.",
+     "I only asked for help. It was the neighbours who saved it.",
+     "Moi, j'ai seulement demandé de l'aide. Ce sont les voisins qui l'ont sauvée."
     ]
    ]
   },
@@ -2864,9 +2864,9 @@
      "C'est une longue histoire. C'est Carmen qui va te la raconter."
     ],
     [
-     "Es una larga historia. Carmen te la va a contar.",
-     "It's a long story. Carmen will tell you.",
-     "C'est une longue histoire. C'est Carmen qui va te la raconter."
+     "Es una larga historia. Te la va a contar Carmen misma.",
+     "It's a long story. Carmen will tell you herself.",
+     "C'est une longue histoire. Carmen va te la raconter elle-même."
     ]
    ]
   },

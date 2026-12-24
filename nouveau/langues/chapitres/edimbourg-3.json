@@ -14,9 +14,9 @@
      "¡Buenos días! Soy el señor Crane. Arthur me vendió su casa. ¡Mira!"
     ],
     [
-     "Good morning! I'm Mr Crane. Arthur sold me his house. Look!",
-     "Bonjour ! Je suis Mr Crane. Arthur m'a vendu sa maison. Regarde !",
-     "¡Buenos días! Soy el señor Crane. Arthur me vendió su casa. ¡Mira!"
+     "Good morning! My name is Mr Crane. Your grandfather sold me his house before he died. Look!",
+     "Bonjour ! Je suis monsieur Crane. Votre grand-père m'a vendu sa maison avant de mourir. Regardez !",
+     "¡Buenos días! Soy el señor Crane. Su abuelo me vendió su casa antes de morir. ¡Mire!"
     ]
    ]
   },
@@ -134,9 +134,9 @@
      "No hace falta que me creas. ¡Tengo un papel!"
     ],
     [
-     "You don't have to believe me. I have a paper!",
-     "Pas besoin de me croire. J'ai un papier !",
-     "No hace falta que me creas. ¡Tengo un papel!"
+     "You don't have to believe me. The police only believe papers, and I have one!",
+     "Croyez-moi ou non, peu importe. La police ne croit que les papiers, et moi, j'en ai un !",
+     "No tiene que creerme. La policía solo cree en los papeles, ¡y yo tengo uno!"
     ]
    ]
   },
@@ -284,9 +284,9 @@
      "¿Sabes qué? ¡Hagamos una fiesta para Arthur! Cada quien trae un recuerdo."
     ],
     [
-     "You know what? Let's have a party for Arthur! Everyone brings a memory.",
-     "Tu sais quoi ? Faisons une fête pour Arthur ! Chacun apporte un souvenir.",
-     "¿Sabes qué? ¡Hagamos una fiesta para Arthur! Cada quien trae un recuerdo."
+     "You know what? Let's throw a party for Arthur, and ask everyone to bring a memory of him!",
+     "Tu sais quoi ? On va faire une fête pour Arthur, et chacun apportera un souvenir de lui !",
+     "¿Sabes qué? Hagamos una fiesta para Arthur, ¡y que cada quien traiga un recuerdo de él!"
     ]
    ]
   },
@@ -464,9 +464,9 @@
      "El sábado estoy ocupada: ¡una boda! Cualquier otro día está bien."
     ],
     [
-     "I'm busy on Saturday: a wedding! Any other day is fine.",
-     "Je suis prise samedi : un mariage ! N'importe quel autre jour me va.",
-     "El sábado estoy ocupada: ¡una boda! Cualquier otro día está bien."
+     "I can't on Saturday: I'm doing the flowers for a wedding. Any other day is fine.",
+     "Samedi, je ne peux pas : je fais les fleurs d'un mariage. Tous les autres jours, ça va.",
+     "El sábado no puedo: hago las flores de una boda. Cualquier otro día está bien."
     ]
    ]
   },
@@ -509,9 +509,9 @@
      "Rosas amarillas. ¡Por supuesto!"
     ],
     [
-     "Yellow roses. Of course!",
-     "Des roses jaunes. Bien sûr !",
-     "Rosas amarillas. ¡Por supuesto!"
+     "Yellow roses, of course. They were always his favourites.",
+     "Des roses jaunes, bien sûr. C'étaient ses préférées, depuis toujours.",
+     "Rosas amarillas, claro. Siempre fueron sus favoritas."
     ]
    ]
   },
@@ -539,9 +539,9 @@
      "El lunes y el martes juego ajedrez en el club. Después estoy libre."
     ],
     [
-     "On Monday and Tuesday, I play chess at the club. After that, I'm free.",
-     "Lundi et mardi, je joue aux échecs au club. Après, je suis libre.",
-     "El lunes y el martes juego ajedrez en el club. Después estoy libre."
+     "On Monday and Tuesday, I play chess at the club. The rest of the week, I'm all yours.",
+     "Le lundi et le mardi, je joue aux échecs au club. Le reste de la semaine, je suis tout à toi.",
+     "Los lunes y martes juego al ajedrez en el club. El resto de la semana, soy todo tuyo."
     ]
    ]
   },
@@ -614,9 +614,9 @@
      "Entonces me pongo corbata. ¿Habrá pastel?"
     ],
     [
-     "Then I'll wear a tie. Will there be cake?",
-     "Alors, je mettrai une cravate. Il y aura du gâteau ?",
-     "Entonces me pongo corbata. ¿Habrá pastel?"
+     "Then I'll even wear a tie. There will be cake, won't there?",
+     "Alors, je mettrai même une cravate. Il y aura du gâteau, n'est-ce pas ?",
+     "Entonces hasta me pondré corbata. Habrá pastel, ¿verdad?"
     ]
    ]
   },
@@ -689,9 +689,9 @@
      "Trabajo hasta las seis. Después de las seis está bien. Pero el miércoles no: ¡noche de coro!"
     ],
     [
-     "I work until six. After six is fine. But not on Wednesday: choir night!",
-     "Je travaille jusqu'à six heures. Après six heures, ça va. Mais pas mercredi : soir de chorale !",
-     "Trabajo hasta las seis. Después de las seis está bien. Pero el miércoles no: ¡noche de coro!"
+     "I finish work at six, so any time after that is fine. But not on Wednesday: that's choir night!",
+     "Je finis à six heures, donc après, ça me va. Mais pas le mercredi : c'est le soir de la chorale !",
+     "Termino de trabajar a las seis, así que después puedo. Pero el miércoles no: ¡es noche de coro!"
     ]
    ]
   },
@@ -854,9 +854,9 @@
      "El jueves trabajo toda la noche. El viernes es perfecto."
     ],
     [
-     "On Thursday, I work all night. Friday is perfect.",
-     "Jeudi, je travaille toute la nuit. Vendredi, c'est parfait.",
-     "El jueves trabajo toda la noche. El viernes es perfecto."
+     "On Thursday, I'm on duty all night. But Friday would be perfect.",
+     "Jeudi, je suis de garde toute la nuit. Mais vendredi, ce serait parfait.",
+     "El jueves estoy de guardia toda la noche. Pero el viernes sería perfecto."
     ]
    ]
   },
@@ -974,9 +974,9 @@
      "¿El viernes por la noche? ¡Sí! ¿Qué necesitas para el pastel?"
     ],
     [
-     "Friday evening? Yes! What do you need for the cake?",
-     "Vendredi soir ? Oui ! Il te faut quoi, pour le gâteau ?",
-     "¿El viernes por la noche? ¡Sí! ¿Qué necesitas para el pastel?"
+     "Friday evening? I'll be there! What do you need for the cake?",
+     "Vendredi soir ? J'y serai ! Il te faut quoi pour le gâteau ?",
+     "¿El viernes por la noche? ¡Ahí estaré! ¿Qué necesitas para el pastel?"
     ]
    ]
   },
@@ -1124,9 +1124,9 @@
      "¡Las siete! Perfecto. Ahora, a escribir la invitación."
     ],
     [
-     "Seven o'clock! Perfect. Now, let's write the invitation.",
-     "Sept heures ! Parfait. Maintenant, écrivons l'invitation.",
-     "¡Las siete! Perfecto. Ahora, a escribir la invitación."
+     "Seven o'clock, so everyone can come! Perfect. Now, let's write the invitation.",
+     "Sept heures, et tout le monde peut venir ! Parfait. Maintenant, écrivons l'invitation.",
+     "A las siete, ¡y todos pueden venir! Perfecto. Ahora, escribamos la invitación."
     ]
    ]
   },
@@ -1229,9 +1229,9 @@
      "¡Espera, cielo! Un joven dejó esto para ti."
     ],
     [
-     "Wait, love! A young man left this for you.",
-     "Attends, mon chou ! Un jeune homme a laissé ça pour toi.",
-     "¡Espera, cielo! Un joven dejó esto para ti."
+     "Wait, love! A young man came in this morning and left this for you.",
+     "Attends, mon chou ! Un jeune homme est passé ce matin et a laissé ça pour toi.",
+     "¡Espera, cielo! Un joven pasó esta mañana y dejó esto para ti."
     ]
    ]
   },
@@ -1289,9 +1289,9 @@
      "Tenía un impermeable amarillo y los ojos tristes."
     ],
     [
-     "He had a yellow raincoat and sad eyes.",
-     "Il avait un ciré jaune et des yeux tristes.",
-     "Tenía un impermeable amarillo y los ojos tristes."
+     "He was wearing a yellow raincoat, and he had the saddest eyes I've ever seen.",
+     "Il portait un ciré jaune, et il avait les yeux les plus tristes que j'aie jamais vus.",
+     "Llevaba un impermeable amarillo y tenía los ojos más tristes que he visto."
     ]
    ]
   },
@@ -1304,9 +1304,9 @@
      "¡Rosas amarillas! Todos los viernes a las tres, Arthur venía a mi tienda. Durante veinte años."
     ],
     [
-     "Yellow roses! Every Friday at three, Arthur came to my shop. For twenty years.",
-     "Des roses jaunes ! Tous les vendredis à trois heures, Arthur venait à ma boutique. Pendant vingt ans.",
-     "¡Rosas amarillas! Todos los viernes a las tres, Arthur venía a mi tienda. Durante veinte años."
+     "Yellow roses! For twenty years, Arthur came into my shop every Friday, at three o'clock sharp.",
+     "Des roses jaunes ! Pendant vingt ans, Arthur est venu dans ma boutique tous les vendredis, à trois heures pile.",
+     "¡Rosas amarillas! Durante veinte años, Arthur vino a mi tienda todos los viernes, a las tres en punto."
     ]
    ]
   },
@@ -1334,9 +1334,9 @@
      "Nunca. Pero un viernes no vino. Fue en marzo."
     ],
     [
-     "Never. But one Friday, he didn't come. It was in March.",
-     "Jamais. Mais un vendredi, il n'est pas venu. C'était en mars.",
-     "Nunca. Pero un viernes no vino. Fue en marzo."
+     "Never. Except one Friday, in March. I waited until closing time, but he didn't come.",
+     "Jamais. Sauf un vendredi, en mars. J'ai attendu jusqu'à la fermeture, mais il n'est pas venu.",
+     "Nunca. Salvo un viernes, en marzo. Esperé hasta cerrar, pero no vino."
     ]
    ]
   },
@@ -1424,9 +1424,9 @@
      "Sí. Esa semana estaba en el hospital. Le llevé sus medicinas."
     ],
     [
-     "Yes. He was in hospital that week. I took him his medicine.",
-     "Oui. Il était à l'hôpital cette semaine-là. Je lui ai porté ses médicaments.",
-     "Sí. Esa semana estaba en el hospital. Le llevé sus medicinas."
+     "Yes. He spent that week in hospital. I took him his medicine myself.",
+     "Oui. Il a passé cette semaine-là à l'hôpital. Je lui ai apporté ses médicaments moi-même.",
+     "Sí. Pasó esa semana en el hospital. Yo mismo le llevé sus medicinas."
     ]
    ]
   },
@@ -1454,9 +1454,9 @@
      "Arthur dijo: «No le digas a Tom. Se preocupa demasiado.»"
     ],
     [
-     "Arthur said: \"Don't tell Tom. He worries too much.\"",
-     "Arthur a dit : « Ne le dis pas à Tom. Il s'inquiète trop. »",
-     "Arthur dijo: «No le digas a Tom. Se preocupa demasiado.»"
+     "Arthur made me promise: \"Don't tell Tom. He worries too much.\"",
+     "Arthur m'a fait promettre : « Ne le dites pas à Tom. Il s'inquiète trop. »",
+     "Arthur me hizo prometer: «No le diga a Tom. Se preocupa demasiado»."
     ]
    ]
   },
@@ -1559,9 +1559,9 @@
      "¡Sí, el viernes! Jugamos ajedrez en su cuarto. Gané yo."
     ],
     [
-     "Yes, on the Friday! We played chess in his room. I won.",
-     "Oui, le vendredi ! On a joué aux échecs dans sa chambre. J'ai gagné.",
-     "¡Sí, el viernes! Jugamos ajedrez en su cuarto. Gané yo."
+     "Yes, on the Friday! We played chess on his bed. I won, whatever he says.",
+     "Oui, le vendredi ! On a joué aux échecs sur son lit. J'ai gagné, quoi qu'il en dise.",
+     "¡Sí, el viernes! Jugamos al ajedrez en su cama. Gané yo, diga lo que diga."
     ]
    ]
   },
@@ -1589,9 +1589,9 @@
      "¡Claro! Era mi cumpleaños. Comimos gelatina, de las dos a las cuatro."
     ],
     [
-     "Of course! It was my birthday. We ate jelly, from two o'clock to four o'clock.",
-     "Bien sûr ! C'était mon anniversaire. On a mangé de la gelée, de deux heures à quatre heures.",
-     "¡Claro! Era mi cumpleaños. Comimos gelatina, de las dos a las cuatro."
+     "Of course I'm sure! It was my birthday. We ate hospital jelly, from two o'clock to four o'clock.",
+     "Évidemment que c'est sûr ! C'était mon anniversaire. On a mangé de la gelée d'hôpital, de deux heures à quatre heures.",
+     "¡Claro que sí! Era mi cumpleaños. Comimos gelatina de hospital, de las dos a las cuatro."
     ]
    ]
   },
@@ -1709,9 +1709,9 @@
      "¿Qué es este ruido? ¡Mañana esa casa es mía!"
     ],
     [
-     "What is this noise? Tomorrow, that house is mine!",
-     "C'est quoi, ce bruit ? Demain, cette maison est à moi !",
-     "¿Qué es este ruido? ¡Mañana esa casa es mía!"
+     "What is all this noise? Enjoy it while you can. Tomorrow, that house is mine!",
+     "Qu'est-ce que c'est que ce bruit ? Profitez-en. Demain, cette maison est à moi !",
+     "¿Qué es todo este ruido? Disfrútenlo mientras puedan. ¡Mañana esa casa es mía!"
     ]
    ]
   },
@@ -1799,9 +1799,9 @@
      "¡Tres viejos amigos! Enséñame un documento."
     ],
     [
-     "Three old friends! Show me a document.",
-     "Trois vieux amis ! Montre-moi un document.",
-     "¡Tres viejos amigos! Enséñame un documento."
+     "Three old friends and a cake! The police will want a document.",
+     "Trois vieux amis et un gâteau ! La police voudra un document.",
+     "¡Tres viejos amigos y un pastel! La policía va a querer un documento."
     ]
    ]
   },
@@ -1919,9 +1919,9 @@
      "Arthur lo anotaba todo. Tenía un diario."
     ],
     [
-     "Arthur wrote everything down. He had a diary.",
-     "Arthur notait tout. Il avait un journal.",
-     "Arthur lo anotaba todo. Tenía un diario."
+     "Arthur wrote everything down, every single day. He kept a diary.",
+     "Arthur notait tout, tous les jours. Il tenait un journal.",
+     "Arthur lo anotaba todo, todos los días. Llevaba un diario."
     ]
    ]
   },
@@ -1979,9 +1979,9 @@
      "Entonces lo escondió. ¿Te dejó un mensaje?"
     ],
     [
-     "Then he hid it. Did he leave you a message?",
-     "Alors, il l'a caché. Il t'a laissé un message ?",
-     "Entonces lo escondió. ¿Te dejó un mensaje?"
+     "Then he must have hidden it. Did he leave you a message, perhaps?",
+     "Alors, il a dû le cacher. Il t'a peut-être laissé un message ?",
+     "Entonces debió de esconderlo. ¿Quizás te dejó un mensaje?"
     ]
    ]
   },
@@ -2114,9 +2114,9 @@
      "Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos. Cree que ganó."
     ],
     [
-     "Friday 14th March. The soup is terrible. Leo came at two. He thinks he won.",
-     "Vendredi 14 mars. La soupe est infecte. Leo est venu à deux heures. Il croit qu'il a gagné.",
-     "Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos. Cree que ganó."
+     "Friday 14th March. The soup is terrible. Leo came at two, and he still thinks he won.",
+     "Vendredi 14 mars. La soupe est affreuse. Leo est venu à deux heures, et il croit toujours qu'il a gagné.",
+     "Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos, y todavía cree que ganó."
     ]
    ]
   },
@@ -2129,9 +2129,9 @@
      "A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no."
     ],
     [
-     "At three, Mr Crane came with a paper. He wants my house. I said no.",
-     "À trois heures, Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non.",
-     "A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no."
+     "At three, Mr Crane walked in with a paper. He wants to buy my house. I said no, twice.",
+     "À trois heures, monsieur Crane est entré avec un papier. Il veut acheter ma maison. J'ai dit non, deux fois.",
+     "A las tres entró el señor Crane con un papel. Quiere comprar mi casa. Dije que no, dos veces."
     ]
    ]
   },
@@ -2234,9 +2234,9 @@
      "Yo trabajaba para el señor Crane. Ese día lo llevé al hospital."
     ],
     [
-     "I worked for Mr Crane. I drove him to the hospital that day.",
-     "Je travaillais pour Mr Crane. Je l'ai conduit à l'hôpital ce jour-là.",
-     "Yo trabajaba para el señor Crane. Ese día lo llevé al hospital."
+     "I used to work for Mr Crane. I was the one who drove him to the hospital that day.",
+     "Je travaillais pour monsieur Crane. C'est moi qui l'ai conduit à l'hôpital, ce jour-là.",
+     "Yo trabajaba para el señor Crane. Fui yo quien lo llevó al hospital ese día."
     ]
    ]
   },
@@ -2294,9 +2294,9 @@
      "Arthur dijo que no. Entonces el señor Crane escribió él mismo el nombre de Arthur, en el coche."
     ],
     [
-     "Arthur said no. So Mr Crane wrote Arthur's name himself, in the car.",
-     "Arthur a dit non. Alors, Mr Crane a écrit lui-même le nom d'Arthur, dans la voiture.",
-     "Arthur dijo que no. Entonces el señor Crane escribió él mismo el nombre de Arthur, en el coche."
+     "Arthur refused to sign. So Mr Crane signed for him, in the car, on his knee.",
+     "Arthur a refusé de signer. Alors monsieur Crane a signé à sa place, dans la voiture, sur ses genoux.",
+     "Arthur se negó a firmar. Entonces el señor Crane firmó por él, en el coche, sobre las rodillas."
     ]
    ]
   },
@@ -2354,9 +2354,9 @@
      "Sí. Pero ya no más mentiras. Le voy a contar todo a PC Jones."
     ],
     [
-     "Yes. But no more lies. I'll tell PC Jones everything.",
-     "Oui. Mais c'est fini, les mensonges. Je vais tout dire à PC Jones.",
-     "Sí. Pero ya no más mentiras. Le voy a contar todo a PC Jones."
+     "A little. But I'm tired of lying. I'll tell PC Jones everything.",
+     "Un peu. Mais j'en ai assez de mentir. Je dirai tout à PC Jones.",
+     "Un poco. Pero estoy cansado de mentir. Le diré todo a PC Jones."
     ]
    ]
   },
@@ -2579,9 +2579,9 @@
      "Y la casa es tuya. ¡Oficialmente, esta vez!"
     ],
     [
-     "And the house is yours. Officially, this time!",
-     "Et la maison est à toi. Officiellement, cette fois !",
-     "Y la casa es tuya. ¡Oficialmente, esta vez!"
+     "And the house is officially yours. This time, I've checked the paper twice!",
+     "Et la maison est officiellement à toi. Cette fois, j'ai vérifié le papier deux fois !",
+     "Y la casa es oficialmente tuya. ¡Esta vez revisé el papel dos veces!"
     ]
    ]
   },
@@ -2594,9 +2594,9 @@
      "Hola, {n}, mi cielo. Si me entiendes, ya estás en casa."
     ],
     [
-     "Hello, my dear {n}. If you understand me, you are home.",
-     "Bonjour, {n}, mon cœur. Si tu me comprends, c'est que tu es ici chez toi.",
-     "Hola, {n}, mi cielo. Si me entiendes, ya estás en casa."
+     "Hello, my dear {n}. If you can understand every word of this, then you are home.",
+     "Bonjour, {n}, mon trésor. Si tu comprends chaque mot, alors tu es chez toi.",
+     "Hola, {n}, mi tesoro. Si entiendes cada palabra de esto, ya estás en casa."
     ]
    ]
   },
@@ -2619,14 +2619,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "I'm sorry about Tom. I was ill, and I didn't tell him. Tell him for me.",
-     "Je m'en veux, pour Tom. J'étais malade, et je ne lui ai rien dit. Dis-le-lui pour moi.",
-     "Lo siento por Tom. Estaba enfermo y no se lo dije. Díselo por mí."
+     "I'm sorry about Tom. I was in hospital, and I didn't tell him. Tell him for me.",
+     "Je m'en veux, pour Tom. J'étais à l'hôpital, et je ne lui ai rien dit. Dis-le-lui pour moi.",
+     "Lo siento por Tom. Estaba en el hospital y no se lo dije. Díselo por mí."
     ],
     [
-     "I'm sorry about Tom. I was ill, and I didn't tell him. Tell him for me.",
-     "Je m'en veux, pour Tom. J'étais malade, et je ne lui ai rien dit. Dis-le-lui pour moi.",
-     "Lo siento por Tom. Estaba enfermo y no se lo dije. Díselo por mí."
+     "I'm sorry about Tom. I was in hospital, and I was too proud to tell him. Please tell him for me.",
+     "Je regrette, pour Tom. J'étais à l'hôpital, et trop fier pour le lui dire. Dis-le-lui pour moi.",
+     "Lo siento por Tom. Estaba en el hospital y era demasiado orgulloso para decírselo. Díselo por mí."
     ]
    ]
   },
@@ -2634,14 +2634,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "A man wanted my house. I said no. A house is not a hotel.",
-     "Un homme voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
-     "Un hombre quería mi casa. Dije que no. Una casa no es un hotel."
+     "Mr Crane wanted my house. I said no. A house is not a hotel.",
+     "Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
+     "Mr Crane quería mi casa. Dije que no. Una casa no es un hotel."
     ],
     [
-     "A man wanted my house. I said no. A house is not a hotel.",
-     "Un homme voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
-     "Un hombre quería mi casa. Dije que no. Una casa no es un hotel."
+     "Mr Crane wanted my house. I said no. A house is not a hotel.",
+     "Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
+     "Mr Crane quería mi casa. Dije que no. Una casa no es un hotel."
     ]
    ]
   },
@@ -2649,14 +2649,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "The roses were for your grandmother. Every Friday. Now, they are for you.",
-     "Les roses étaient pour ta grand-mère. Tous les vendredis. Maintenant, elles sont pour toi.",
-     "Las rosas eran para tu abuela. Todos los viernes. Ahora son para ti."
+     "The yellow roses were for your grandmother. Now, they are for you. And the box under the roses, too.",
+     "Les roses jaunes étaient pour ta grand-mère. Maintenant, elles sont pour toi. Et la boîte sous les roses aussi.",
+     "Las rosas amarillas eran para tu abuela. Ahora son para ti. Y la caja debajo de las rosas también."
     ],
     [
-     "The roses were for your grandmother. Every Friday. Now, they are for you.",
-     "Les roses étaient pour ta grand-mère. Tous les vendredis. Maintenant, elles sont pour toi.",
-     "Las rosas eran para tu abuela. Todos los viernes. Ahora son para ti."
+     "The yellow roses were for your grandmother, even after she was gone. Now they are yours, and so is the box under the roses.",
+     "Les roses jaunes étaient pour ta grand-mère, même après son départ. Maintenant, elles sont à toi, et la boîte sous les roses aussi.",
+     "Las rosas amarillas eran para tu abuela, incluso cuando ya no estaba. Ahora son tuyas, y la caja debajo de las rosas también."
     ]
    ]
   },
@@ -2664,14 +2664,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "Talk to the carrots. Eat a croissant every morning. And Leo cheats at chess!",
-     "Parle aux carottes. Mange un croissant tous les matins. Et Leo triche aux échecs !",
-     "Habla con las zanahorias. Come un cruasán todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
+     "Talk to the carrots in the garden. Go to the bakery every morning. And Leo cheats at chess!",
+     "Parle aux carottes du jardin. Va à la boulangerie tous les matins. Et Leo triche aux échecs !",
+     "Habla con las zanahorias del jardín. Ve a la panadería todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
     ],
     [
-     "Talk to the carrots. Eat a croissant every morning. And Leo cheats at chess!",
-     "Parle aux carottes. Mange un croissant tous les matins. Et Leo triche aux échecs !",
-     "Habla con las zanahorias. Come un cruasán todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
+     "Talk to the carrots in the garden. Go to the bakery every morning. And Leo cheats at chess!",
+     "Parle aux carottes du jardin. Va à la boulangerie tous les matins. Et Leo triche aux échecs !",
+     "Habla con las zanahorias del jardín. Ve a la panadería todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
     ]
    ]
   },
@@ -2679,14 +2679,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "Good night, my dear. And feed the cat!",
-     "Bonne nuit, mon cœur. Et donne à manger au chat !",
-     "Buenas noches, mi cielo. ¡Y dale de comer al gato!"
+     "Thank you for listening, my dear. Good night. And feed the cat!",
+     "Merci de m'avoir écouté, mon cœur. Bonne nuit. Et donne à manger au chat !",
+     "Gracias por escucharme, mi cielo. Buenas noches. ¡Y dale de comer al gato!"
     ],
     [
-     "Good night, my dear. And feed the cat!",
-     "Bonne nuit, mon cœur. Et donne à manger au chat !",
-     "Buenas noches, mi cielo. ¡Y dale de comer al gato!"
+     "Thank you for listening, my dear. Good night. And feed the cat!",
+     "Merci de m'avoir écouté, mon cœur. Bonne nuit. Et donne à manger au chat !",
+     "Gracias por escucharme, mi cielo. Buenas noches. ¡Y dale de comer al gato!"
     ]
    ]
   },
@@ -2834,9 +2834,9 @@
      "Tom me dio tu antiguo cuarto. ¡Huele a pan!"
     ],
     [
-     "Tom gave me your old room. It smells of bread!",
-     "Tom m'a donné ton ancienne chambre. Ça sent le pain !",
-     "Tom me dio tu antiguo cuarto. ¡Huele a pan!"
+     "Tom gave me your old room. Everything smells of bread, even my socks!",
+     "Tom m'a donné ton ancienne chambre. Tout sent le pain, même mes chaussettes !",
+     "Tom me dio tu antiguo cuarto. Todo huele a pan, ¡hasta mis calcetines!"
     ]
    ]
   },
@@ -2864,9 +2864,9 @@
      "Sí. Me llevé tu maleta y me diste una oportunidad. ¿Por qué?"
     ],
     [
-     "Yes. I took your suitcase, and you gave me a chance. Why?",
-     "Oui. J'ai pris ta valise, et tu m'as donné une chance. Pourquoi ?",
-     "Sí. Me llevé tu maleta y me diste una oportunidad. ¿Por qué?"
+     "Yes. I took your suitcase, and you gave me a second chance. Why did you do that?",
+     "Oui. Je t'ai pris ta valise, et tu m'as donné une seconde chance. Pourquoi tu as fait ça ?",
+     "Sí. Te quité la maleta y tú me diste una segunda oportunidad. ¿Por qué lo hiciste?"
     ]
    ]
   },

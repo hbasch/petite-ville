@@ -211,11 +211,11 @@ La nuit. Des bougies devant chaque porte. Un costume repassé s'approche, un paq
 | Don Beto | Buenas noches. Traje azúcar. Es gratis. No se acostumbre. | Good evening. I've brought sugar. It's free. Don't get used to it. | Bonsoir. J'ai apporté du sucre. C'est gratuit. N'en prenez pas l'habitude. |
 | Toi | Gracias, don Beto. Mire, es mi abuela. | Thank you, Don Beto. Look, this is my grandmother. | Merci, don Beto. Regardez, c'est ma grand-mère. |
 | Don Beto | Espere… Yo conozco a esa señora. | Wait… I know that lady. | Attendez… Je connais cette dame. |
-| Don Beto | Yo tenía ocho años y tenía hambre. Ella me dio un plato de sopa. | I was eight years old and I was hungry. She gave me a bowl of soup. | J'avais huit ans et j'avais faim. Elle m'a donné une assiette de soupe. |
+| Don Beto | Yo tenía ocho años y tenía hambre. Ella me dio un plato de sopa, en el mercado. | I was eight years old and I was hungry. She gave me a bowl of soup, at the market. | J'avais huit ans et j'avais faim. Elle m'a donné une assiette de soupe, au marché. |
 | Toi | ¿Y cuánto le cobró? | And how much did she charge you? | Et elle vous l'a fait payer combien ? |
 | Toi | ¿Y cuánto le cocinó? | And how much did she cook you? | Et elle vous a cuisiné combien ? |
 | Don Beto | ¿Cocinar? Mucho. Pero ¿cobrar? Pregunte bien. | Cook? A lot. But charge? Ask me properly. | Cuisiner ? Beaucoup. Mais faire payer ? Posez bien la question. |
-| Don Beto | Nada. Volví todos los días, un año entero. Nunca supe su nombre. | Nothing. I came back every day, for a whole year. I never knew her name. | Rien. Je suis revenu tous les jours, une année entière. Je n'ai jamais su son nom. |
+| Don Beto | Nada. Y ella volvió todos los días, un año entero. Nunca supe su nombre. | Nothing. And she came back every day, for a whole year. I never knew her name. | Rien. Et elle est revenue tous les jours, une année entière. Je n'ai jamais su son nom. |
 | Toi | Se llamaba Carmen. | Her name was Carmen. | Elle s'appelait Carmen. |
 | Don Beto | Carmen… Y yo le cobré a su hija. Desde mañana, la fonda paga cuando puede. | Carmen… And I made her daughter pay. From tomorrow, the fonda pays when it can. | Carmen… Et moi, j'ai fait payer sa fille. À partir de demain, la fonda paie quand elle peut. |
 

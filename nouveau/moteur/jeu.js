@@ -145,7 +145,7 @@ export function pas(dt, t) {
   moi.vit += ((va ? V : 0) - moi.vit) * Math.min(1, dt * 12);
   for (const q of M.prom) { const p = q.p, pres = dlg ? dlg.p === p : Math.hypot(p.x - moi.x, p.y - moi.y) < 1.5; let m = false; if (!pres) { if (p.trajet && p.trajet.length) m = suivre(p, dt, 1.35); else if ((q.att -= dt) < 0) { q.k = (q.k + 1) % q.pts.length; p.trajet = sol.aller([p.x, p.y], q.pts[q.k]); q.att = 1.5 + (q.k * 1.7) % 3; } } p.vit += ((m ? 1.35 : 0) - p.vit) * Math.min(1, dt * 8); if (m) p.cap0 = p.cap; }
   /* quelqu'un que l'histoire fait partir en courant */
-  for (const p of M.hab) if (p.fuit) { const m = suivre(p, dt, 5); p.vit = m ? 4.1 : 0; if (!m) { p.fuit = 0; p.cache = true; } }
+  for (const p of M.hab) if (p.fuit) { const m = suivre(p, dt, 5); p.vit = m ? 4.1 : 0; if (!m) { p.fuit = 0; p.cache = !p.reste; } }
   for (const p of [moi, ...M.hab]) if (!p.cache) animer(p, dt);
   CT.pas(dt); SA.pas(); cadrer(dt);
   vivre(t, dt); const debut = document.body.classList.contains('debut'), pres = !dlg && !debut && !H_().occupe() && !(moi.trajet && moi.trajet.length) && voisin(), c = !dlg && cible(), b = $('#repere'); IU.invite(pres && D.versEcran(pres.x, pres.y, pres.c.h + .3, W, H), pres && pres.c.nom, () => parler(pres), pres && pres.c.invite); if (c && c !== pres) { const [x, y] = D.versEcran(c.x, c.y, c.c.h + .35, W, H), m = 34, X = Math.max(m, Math.min(W - m, x)), Y = Math.max(X < bord[0] ? bord[1] : m + 60, Math.min(H - m, y)); b.style.transform = `translate(${X}px,${Y}px)`; b.classList.toggle('loin', X !== x || Y !== y); b.classList.add('la'); } else b.classList.remove('la');

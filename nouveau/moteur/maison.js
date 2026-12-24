@@ -124,7 +124,13 @@ function marquer(p) { const ok = tient(p); matPlace.uniforms.c.value.set(ok ? '#
 function lacher(garde) { const { p, avant } = prise, ok = garde && tient(p); if (!ok) { S.poses.forEach((q, i) => Object.assign(q, avant[i])); if (garde) dire(u().interdit); M3.forEach(situer); } prise = null; bouge(); if (choisi) marquer(choisi); }
 function tourner() { const p = choisi; if (!p || genre(p) === 'mur') return; const suit = dessus(p), av = { ...p }; for (let k = 0; k < 4; k++) { p.r = (p.r + 1) % 4; if (tient(p)) { const n = (p.r - av.r + 4) % 4; for (const q of suit) { let dx = q.x - p.x, dy = q.y - p.y; for (let i = 0; i < n; i++) [dx, dy] = [-dy, dx]; q.x = p.x + dx; q.y = p.y + dy; q.r = (q.r + n) % 4; } break; } } if (p.r === av.r) dire(u().interdit); M3.forEach(situer); marquer(p); bouge(); }
 function ranger() { const p = choisi; if (!p) return; const suit = dessus(p); S.poses = S.poses.filter(q => q !== p && !suit.includes(q)); choisir(null); refaire(); bouge(); }
-function poser(o) { const p = placeLibre(o); if (!p) return dire(u().non_place); p.c = S.couleurs[o] || COULEUR[o]; S.poses.push(p); refaire(); bouge(); choisir(p); }
+/* plus de place au mur : l'objet prend sa place prévue, ceux qui s'y trouvaient vont un peu plus loin, ou retournent dans la réserve */
+function pousser(o) {
+  if (F[o].pose !== 'mur' || !PLAN.ideal[o]) return null; const avant = S.poses, [x, z] = PLAN.ideal[o], p = { o, x, y: PLAN.mur.y, z, r: 0 }, gene = q => genre(q) === 'mur' && Math.abs(q.x - x) < (F[q.o].l + F[o].l) / 2 + .03 && q.z < z + F[o].h + .03 && z < q.z + F[q.o].h + .03, l = avant.filter(gene);
+  S.poses = avant.filter(q => !l.includes(q)); if (!tient(p)) { S.poses = avant; return null; }
+  S.poses.push(p); for (const q of l) { const n = placeLibre(q.o); if (n) S.poses.push({ ...q, ...n }); } S.poses = S.poses.filter(q => q !== p); return p;
+}
+function poser(o) { const p = placeLibre(o) || pousser(o); if (!p) return dire(u().non_place); p.c = S.couleurs[o] || COULEUR[o]; S.poses.push(p); refaire(); bouge(); choisir(p); }
 function choisir(p) { choisi = p; if (!p) { G.remove(place); $('#objet').classList.remove('la'); plateau(); return; } marquer(p); fiche(p); plateau(); }
 addEventListener('keydown', e => {
   if (!V || !choisi || J.dlg || $('#recit')) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (e.key === 'Escape') { choisir(null); return e.stopPropagation(); } if (e.key === 'Delete' || e.key === 'Backspace') { ranger(); return e.preventDefault(); } if (e.key.toLowerCase() === 'r') return tourner(); if (!d) return;
