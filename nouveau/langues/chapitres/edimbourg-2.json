@@ -1,0 +1,2861 @@
+{
+ "langue": "en",
+ "aides": [
+  "fr",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Good morning, {n}! Did you sleep well?",
+     "Bonjour, {n} ! Tu as bien dormi ?",
+     "¡Buenos días, {n}! ¿Dormiste bien?"
+    ],
+    [
+     "Morning, {n}! Sleep all right up there?",
+     "Bonjour, {n} ! Bien dormi, là-haut ?",
+     "¡Buenas, {n}! ¿Dormiste bien allá arriba?"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yes, thank you!",
+     "Oui, merci !",
+     "¡Sí, gracias!"
+    ],
+    [
+     "Yes, thanks. It was very quiet.",
+     "Oui, merci. C'était très calme.",
+     "Sí, gracias. Estuvo muy tranquilo."
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Not really. I was cold.",
+     "Pas vraiment. J'avais froid.",
+     "La verdad, no. Tuve frío."
+    ],
+    [
+     "Not really. I was cold.",
+     "Pas vraiment. J'avais froid.",
+     "La verdad, no. Tuve frío."
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Great! New day, new customers. The prices are on the board.",
+     "Super ! Nouveau jour, nouveaux clients. Les prix sont sur l'ardoise.",
+     "¡Qué bien! Nuevo día, nuevos clientes. Los precios están en la pizarra."
+    ],
+    [
+     "Good! Right, the morning rush. Same board, new faces.",
+     "Bien ! Allez, le coup de feu du matin. Même ardoise, nouvelles têtes.",
+     "¡Bien! Vamos, la hora pico de la mañana. La misma pizarra, caras nuevas."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Cold? I'll give you another blanket tonight. Now: new day, new customers. The prices are on the board.",
+     "Froid ? Je te donnerai une autre couverture ce soir. Bon : nouveau jour, nouveaux clients. Les prix sont sur l'ardoise.",
+     "¿Frío? Esta noche te doy otra cobija. Bueno: nuevo día, nuevos clientes. Los precios están en la pizarra."
+    ],
+    [
+     "Cold? I'll give you another blanket tonight. Now: new day, new customers. The prices are on the board.",
+     "Froid ? Je te donnerai une autre couverture ce soir. Bon : nouveau jour, nouveaux clients. Les prix sont sur l'ardoise.",
+     "¿Frío? Esta noche te doy otra cobija. Bueno: nuevo día, nuevos clientes. Los precios están en la pizarra."
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "OK! I'm ready.",
+     "D'accord ! On peut y aller.",
+     "¡Va! Podemos empezar."
+    ],
+    [
+     "I'm ready!",
+     "On peut y aller !",
+     "¡Podemos empezar!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "Morning! Two doughnuts, please.",
+     "Bonjour ! Deux beignets, s'il te plaît.",
+     "¡Buenas! Dos donas, por favor."
+    ],
+    [
+     "Morning! Two doughnuts, please. Long day on the building site!",
+     "Bonjour ! Deux beignets, s'il te plaît. Longue journée sur le chantier !",
+     "¡Buenas! Dos donas, por favor. ¡Hoy es un día largo en la obra!"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "No, doughnuts! The round ones!",
+     "Non, des beignets ! Les ronds !",
+     "¡No, donas! ¡Las redondas!"
+    ],
+    [
+     "No, doughnuts! The round ones!",
+     "Non, des beignets ! Les ronds !",
+     "¡No, donas! ¡Las redondas!"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Two doughnuts. Here you are.",
+     "Deux beignets. Voilà.",
+     "Dos donas. Aquí tiene."
+    ],
+    [
+     "Two doughnuts. Here you are.",
+     "Deux beignets. Voilà.",
+     "Dos donas. Aquí tiene."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "Lovely. How much is that?",
+     "Parfait. Ça fait combien ?",
+     "Perfecto. ¿Cuánto es?"
+    ],
+    [
+     "Lovely. How much is that?",
+     "Parfait. Ça fait combien ?",
+     "Perfecto. ¿Cuánto es?"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Three pounds, please.",
+     "Trois livres, s'il vous plaît.",
+     "Tres libras, por favor."
+    ],
+    [
+     "That's three pounds, please.",
+     "Ça fait trois livres, s'il vous plaît.",
+     "Son tres libras, por favor."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "One pound fifty, please.",
+     "Une livre cinquante, s'il vous plaît.",
+     "Una libra cincuenta, por favor."
+    ],
+    [
+     "One pound fifty, please.",
+     "Une livre cinquante, s'il vous plaît.",
+     "Una libra cincuenta, por favor."
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "For two doughnuts?",
+     "Pour deux beignets ?",
+     "¿Por dos donas?"
+    ],
+    [
+     "For two doughnuts?",
+     "Pour deux beignets ?",
+     "¿Por dos donas?"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "Here you are. Cheers!",
+     "Tiens. Merci !",
+     "Aquí tienes. ¡Gracias!"
+    ],
+    [
+     "Here you are. Cheers!",
+     "Tiens. Merci !",
+     "Aquí tienes. ¡Gracias!"
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Where do you work?",
+     "Vous travaillez où ?",
+     "¿Dónde trabaja?"
+    ],
+    [
+     "Where's your building site?",
+     "Il est où, votre chantier ?",
+     "¿Dónde está su obra?"
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "On the hill. My boss wants to build a big hotel.",
+     "Sur la colline. Mon patron veut construire un grand hôtel.",
+     "En la colina. Mi jefe quiere construir un hotel grande."
+    ],
+    [
+     "Up on the hill. The boss wants a big fancy hotel up there.",
+     "Là-haut, sur la colline. Le patron veut y mettre un grand hôtel chic.",
+     "Allá arriba, en la colina. El jefe quiere poner un hotel elegante."
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Is the hill empty?",
+     "La colline est vide ?",
+     "¿La colina está vacía?"
+    ],
+    [
+     "Isn't there anything up there already?",
+     "Il n'y a rien là-haut, pour l'instant ?",
+     "¿Ahora no hay nada allá arriba?"
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "fraser",
+   "niveaux": [
+    [
+     "No. There's an old house with blue shutters. Nobody lives there now.",
+     "Non. Il y a une vieille maison aux volets bleus. Personne n'y habite maintenant.",
+     "No. Hay una casa vieja con postigos azules. Ahora no vive nadie."
+    ],
+    [
+     "Just an old house with blue shutters. Shame, really. It's a bonny wee place.",
+     "Juste une vieille maison aux volets bleus. C'est dommage, elle est bien jolie.",
+     "Solo una casa vieja con postigos azules. Es una lástima, es muy bonita."
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Hello, dear. A baguette and a cupcake, please.",
+     "Bonjour, mon petit. Une baguette et un cupcake, s'il te plaît.",
+     "Hola, corazón. Una baguette y un cupcake, por favor."
+    ],
+    [
+     "Hello, dear. One baguette and a cupcake, please.",
+     "Bonjour, mon petit. Une baguette et un cupcake, s'il te plaît.",
+     "Hola, corazón. Una baguette y un cupcake, por favor."
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "No, dear: a baguette and a cupcake.",
+     "Non, mon petit : une baguette et un cupcake.",
+     "No, corazón: una baguette y un cupcake."
+    ],
+    [
+     "No, dear: a baguette and a cupcake.",
+     "Non, mon petit : une baguette et un cupcake.",
+     "No, corazón: una baguette y un cupcake."
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A baguette and a cupcake. Here you are.",
+     "Une baguette et un cupcake. Voilà.",
+     "Una baguette y un cupcake. Aquí tiene."
+    ],
+    [
+     "A baguette and a cupcake. Here you are.",
+     "Une baguette et un cupcake. Voilà.",
+     "Una baguette y un cupcake. Aquí tiene."
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Thank you. How much is that?",
+     "Merci. Ça fait combien ?",
+     "Gracias. ¿Cuánto es?"
+    ],
+    [
+     "Thank you. How much is that?",
+     "Merci. Ça fait combien ?",
+     "Gracias. ¿Cuánto es?"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Three pounds ninety, please.",
+     "Trois livres quatre-vingt-dix, s'il vous plaît.",
+     "Tres libras noventa, por favor."
+    ],
+    [
+     "That's three pounds ninety, please.",
+     "Ça fait trois livres quatre-vingt-dix, s'il vous plaît.",
+     "Son tres libras noventa, por favor."
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Two pounds ten, please.",
+     "Deux livres dix, s'il vous plaît.",
+     "Dos libras diez, por favor."
+    ],
+    [
+     "Two pounds ten, please.",
+     "Deux livres dix, s'il vous plaît.",
+     "Dos libras diez, por favor."
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Only for the baguette?",
+     "Seulement pour la baguette ?",
+     "¿Solo por la baguette?"
+    ],
+    [
+     "Only for the baguette?",
+     "Seulement pour la baguette ?",
+     "¿Solo por la baguette?"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Here you are. Oh, I'm sorry, I'm very sad today. My dog, Biscuit, ran away this morning.",
+     "Tiens. Oh, pardon, je suis très triste aujourd'hui. Mon chien, Biscuit, s'est enfui ce matin.",
+     "Aquí tienes. Ay, perdón, hoy estoy muy triste. Mi perro, Biscuit, se escapó esta mañana."
+    ],
+    [
+     "There you are. Oh, forgive me, dear, I'm in such a state. My little dog Biscuit ran off this morning.",
+     "Voilà. Oh, pardonne-moi, je suis toute retournée. Mon petit chien Biscuit s'est sauvé ce matin.",
+     "Toma. Ay, perdóname, estoy muy alterada. Mi perrito Biscuit se escapó esta mañana."
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Oh no! Can I help?",
+     "Oh non ! Je peux aider ?",
+     "¡Ay, no! ¿Puedo ayudar?"
+    ],
+    [
+     "Oh no! Can I help you look for him?",
+     "Oh non ! Je peux vous aider à le chercher ?",
+     "¡Ay, no! ¿Puedo ayudarla a buscarlo?"
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Oh, thank you! I made posters. Can you put them up? At the post office, the café and the fountain.",
+     "Oh, merci ! J'ai fait des affiches. Tu peux les coller ? À la poste, au café et à la fontaine.",
+     "¡Ay, gracias! Hice carteles. ¿Puedes pegarlos? En el correo, en el café y en la fuente."
+    ],
+    [
+     "Bless you! I've made some posters. Could you put them up for me? The post office, the café and the fountain.",
+     "Que tu es gentil ! J'ai fait des affiches. Tu pourrais les coller pour moi ? À la poste, au café et à la fontaine.",
+     "¡Qué amable eres! Hice unos carteles. ¿Podrías pegarlos por mí? En el correo, en el café y en la fuente."
+    ]
+   ]
+  },
+  "3.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Of course! I can do that.",
+     "Bien sûr ! Je peux faire ça.",
+     "¡Claro! Puedo hacerlo."
+    ],
+    [
+     "Of course. Leave it to me!",
+     "Bien sûr. Comptez sur moi !",
+     "Claro. ¡Déjemelo a mí!"
+    ]
+   ]
+  },
+  "3.12": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Thank you, dear! He is small and white, with a red collar.",
+     "Merci, mon petit ! Il est petit et blanc, avec un collier rouge.",
+     "¡Gracias, corazón! Es pequeño y blanco, con un collar rojo."
+    ],
+    [
+     "Thank you, dear. He's a little white thing with a red collar. He can't be far…",
+     "Merci, mon petit. C'est une petite boule blanche avec un collier rouge. Il ne peut pas être loin…",
+     "Gracias, corazón. Es una bolita blanca con un collar rojo. No puede estar lejos…"
+    ]
+   ]
+  },
+  "3.13": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "No, dear. Small and white!",
+     "Non, mon petit. Petit et blanc !",
+     "No, corazón. ¡Pequeño y blanco!"
+    ],
+    [
+     "No, that's not my Biscuit. He's small and white.",
+     "Non, ce n'est pas mon Biscuit. Il est petit et blanc.",
+     "No, ese no es mi Biscuit. Es pequeño y blanco."
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Well done! Here's five pounds. Poor Mrs MacLeod…",
+     "Bravo ! Voilà cinq livres. Pauvre Mrs MacLeod…",
+     "¡Bien hecho! Aquí tienes cinco libras. Pobre señora MacLeod…"
+    ],
+    [
+     "Nicely done! Here's your fiver. Poor Mrs MacLeod: that dog is all she has.",
+     "Bien joué ! Voilà ton billet. Pauvre Mrs MacLeod : ce chien, c'est tout ce qu'elle a.",
+     "¡Muy bien! Aquí está tu billete. Pobre señora MacLeod: ese perro es todo lo que tiene."
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you, Tom!",
+     "Merci, Tom !",
+     "¡Gracias, Tom!"
+    ],
+    [
+     "Cheers, Tom!",
+     "Merci, Tom !",
+     "¡Gracias, Tom!"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Put up her posters. Then go and see Mr Pemberton: he has news about your keys.",
+     "Colle ses affiches. Ensuite, va voir Mr Pemberton : il a des nouvelles de tes clés.",
+     "Pega sus carteles. Luego ve a ver al señor Pemberton: tiene noticias de tus llaves."
+    ],
+    [
+     "Go on, put those posters up. And Mr Pemberton was looking for you: something about your keys.",
+     "Allez, va coller ces affiches. Et Mr Pemberton te cherchait : une histoire de clés.",
+     "Anda, pega esos carteles. Y el señor Pemberton te buscaba: algo de tus llaves."
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "A lost dog? Oh, poor Mrs MacLeod! Put it right here, love.",
+     "Un chien perdu ? Oh, pauvre Mrs MacLeod ! Colle-la juste ici, mon chou.",
+     "¿Un perro perdido? ¡Ay, pobre señora MacLeod! Pégalo justo aquí, cielo."
+    ],
+    [
+     "A lost dog? Oh, poor Mrs MacLeod! Put it right here, love.",
+     "Un chien perdu ? Oh, pauvre Mrs MacLeod ! Colle-la juste ici, mon chou.",
+     "¿Un perro perdido? ¡Ay, pobre señora MacLeod! Pégalo justo aquí, cielo."
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Did you see him this morning?",
+     "Vous l'avez vu ce matin ?",
+     "¿Lo vio esta mañana?"
+    ],
+    [
+     "You didn't see him this morning, did you?",
+     "Vous ne l'auriez pas vu ce matin, par hasard ?",
+     "¿No lo habrá visto esta mañana?"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Yes! A little white dog. He ran to the market.",
+     "Oui ! Un petit chien blanc. Il a couru vers le marché.",
+     "¡Sí! Un perrito blanco. Corrió hacia el mercado."
+    ],
+    [
+     "I did, as it happens! A little white blur, heading for the market.",
+     "Figure-toi que oui ! Un petit éclair blanc, qui filait vers le marché.",
+     "¡Pues sí! Un rayito blanco que iba directo al mercado."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "What time was it?",
+     "Il était quelle heure ?",
+     "¿Qué hora era?"
+    ],
+    [
+     "What time was that?",
+     "C'était à quelle heure ?",
+     "¿A qué hora fue?"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "What colour was it?",
+     "Il était de quelle couleur ?",
+     "¿De qué color era?"
+    ],
+    [
+     "What colour was it?",
+     "Il était de quelle couleur ?",
+     "¿De qué color era?"
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "White, love. Like on your poster!",
+     "Blanc, mon chou. Comme sur ton affiche !",
+     "Blanco, cielo. ¡Como en tu cartel!"
+    ],
+    [
+     "White, love. Like on your poster!",
+     "Blanc, mon chou. Comme sur ton affiche !",
+     "Blanco, cielo. ¡Como en tu cartel!"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Nine o'clock. I was opening the door.",
+     "Neuf heures. J'ouvrais la porte.",
+     "Las nueve. Yo estaba abriendo la puerta."
+    ],
+    [
+     "Nine on the dot. I was just opening up.",
+     "Neuf heures pile. J'étais en train d'ouvrir.",
+     "Las nueve en punto. Justo estaba abriendo."
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nine o'clock, at the market. Thank you!",
+     "Neuf heures, au marché. Merci !",
+     "A las nueve, en el mercado. ¡Gracias!"
+    ],
+    [
+     "Nine o'clock, heading for the market. That's a real clue!",
+     "Neuf heures, vers le marché. Ça, c'est un indice !",
+     "A las nueve, hacia el mercado. ¡Eso sí es una pista!"
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "And there was a sausage in his mouth!",
+     "Et il avait une saucisse dans la gueule !",
+     "¡Y llevaba una salchicha en el hocico!"
+    ],
+    [
+     "Oh, and he had a sausage in his mouth. A big one, mind!",
+     "Ah, et il avait une saucisse dans la gueule. Une grosse, hein !",
+     "Ah, y llevaba una salchicha en el hocico. ¡Y bien grande!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Good morning! I'm so sorry about the keys.",
+     "Bonjour ! Je suis vraiment désolé pour les clés.",
+     "¡Buenos días! Siento mucho lo de las llaves."
+    ],
+    [
+     "Good morning. Dreadful business with those keys, I'm so sorry.",
+     "Bonjour. Quelle histoire, ces clés, je suis navré.",
+     "Buenos días. Qué horror lo de esas llaves, lo siento muchísimo."
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Have you got another key?",
+     "Vous avez une autre clé ?",
+     "¿Tiene otra llave?"
+    ],
+    [
+     "Haven't you got another key?",
+     "Vous n'avez pas une autre clé ?",
+     "¿No tiene otra llave?"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "No, I am sorry. But your grandfather gave a spare key to a friend.",
+     "Non, désolé. Mais votre grand-père a donné un double à un ami.",
+     "No, lo siento. Pero su abuelo le dio una copia a un amigo."
+    ],
+    [
+     "I'm afraid not. But your grandfather left a spare key with a friend, I'm sure of it.",
+     "Hélas non. Mais votre grand-père a laissé un double chez un ami, j'en suis sûr.",
+     "Me temo que no. Pero su abuelo le dejó una copia a un amigo, de eso no hay duda."
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Which friend?",
+     "Quel ami ?",
+     "¿Qué amigo?"
+    ],
+    [
+     "Which friend was it?",
+     "C'était quel ami ?",
+     "¿Qué amigo fue?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "I don't know! Ask Tom, at the bakery. He knew your grandfather well.",
+     "Je ne sais pas ! Demandez à Tom, à la boulangerie. Il connaissait bien votre grand-père.",
+     "¡No sé! Pregúntele a Tom, en la panadería. Conocía bien a su abuelo."
+    ],
+    [
+     "I couldn't say. Ask Tom at the bakery, he knew your grandfather better than anyone.",
+     "Aucune idée. Demandez à Tom, à la boulangerie : il connaissait votre grand-père mieux que personne.",
+     "No sabría decirle. Pregúntele a Tom, en la panadería: conocía a su abuelo mejor que nadie."
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you!",
+     "Merci !",
+     "¡Gracias!"
+    ],
+    [
+     "Thank you!",
+     "Merci !",
+     "¡Gracias!"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Good luck!",
+     "Bonne chance !",
+     "¡Buena suerte!"
+    ],
+    [
+     "Good luck!",
+     "Bonne chance !",
+     "¡Buena suerte!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Hello! The key? Your grandfather Arthur came here every morning…",
+     "Salut ! La clé ? Ton grand-père Arthur venait ici tous les matins…",
+     "¡Hola! ¿La llave? Tu abuelo Arthur venía aquí todas las mañanas…"
+    ],
+    [
+     "Morning! A key? Your grandfather was in here every single morning, you know…",
+     "Bonjour ! Une clé ? Ton grand-père venait ici tous les matins, tu sais…",
+     "¡Buenas! ¿Una llave? Tu abuelo venía aquí todas las mañanas, ¿sabes?…"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Have you got my grandfather's key?",
+     "Tu as la clé de mon grand-père ?",
+     "¿Tienes la llave de mi abuelo?"
+    ],
+    [
+     "Have you got my grandfather's key?",
+     "Tu as la clé de mon grand-père ?",
+     "¿Tienes la llave de mi abuelo?"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "No, sorry. But every morning, he put the exact money for his croissant here. How much is a croissant? Look at the board!",
+     "Non, désolé. Mais tous les matins, il posait ici le compte juste pour son croissant. Combien coûte un croissant ? Regarde l'ardoise !",
+     "No, lo siento. Pero todas las mañanas ponía aquí el dinero exacto de su croissant. ¿Cuánto cuesta un croissant? ¡Mira la pizarra!"
+    ],
+    [
+     "I'm afraid not. But every morning for twenty years, he put the exact money for his croissant on this counter. Go on: how much is a croissant? It's on the board.",
+     "Hélas non. Mais chaque matin pendant vingt ans, il a posé le compte juste pour son croissant sur ce comptoir. Vas-y : combien coûte un croissant ? C'est sur l'ardoise.",
+     "Me temo que no. Pero todas las mañanas, durante veinte años, puso el dinero exacto de su croissant en este mostrador. A ver: ¿cuánto cuesta un croissant? Está en la pizarra."
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "One pound twenty.",
+     "Une livre vingt.",
+     "Una libra veinte."
+    ],
+    [
+     "It's one pound twenty.",
+     "C'est une livre vingt.",
+     "Cuesta una libra veinte."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Twelve pounds.",
+     "Douze livres.",
+     "Doce libras."
+    ],
+    [
+     "Twelve pounds.",
+     "Douze livres.",
+     "Doce libras."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Twelve pounds? Ha ha! Look again.",
+     "Douze livres ? Ha ha ! Regarde encore.",
+     "¿Doce libras? ¡Ja, ja! Mira otra vez."
+    ],
+    [
+     "Twelve pounds? Ha ha! Look again.",
+     "Douze livres ? Ha ha ! Regarde encore.",
+     "¿Doce libras? ¡Ja, ja! Mira otra vez."
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Very good! Just like him. And every Friday, he went to see Rosa, the florist. Ask her!",
+     "Très bien ! Comme lui. Et tous les vendredis, il allait voir Rosa, la fleuriste. Demande-lui !",
+     "¡Muy bien! Igual que él. Y todos los viernes iba a ver a Rosa, la florista. ¡Pregúntale!"
+    ],
+    [
+     "Spot on! Just like him. And every Friday he popped into Rosa's, the florist. Ask her!",
+     "Exactement ! Comme lui. Et chaque vendredi, il passait chez Rosa, la fleuriste. Demande-lui !",
+     "¡Exacto! Igual que él. Y cada viernes pasaba con Rosa, la florista. ¡Pregúntale!"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thanks, Tom!",
+     "Merci, Tom !",
+     "¡Gracias, Tom!"
+    ],
+    [
+     "Thanks, Tom!",
+     "Merci, Tom !",
+     "¡Gracias, Tom!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Hello! Your grandfather Arthur came here every Friday. He bought roses: your grandmother loved them.",
+     "Bonjour ! Votre grand-père Arthur venait ici tous les vendredis. Il achetait des roses : votre grand-mère les adorait.",
+     "¡Hola! Su abuelo Arthur venía aquí todos los viernes. Compraba rosas: a su abuela le encantaban."
+    ],
+    [
+     "Hello! Your grandfather came in every Friday for roses. Your grandmother's favourite, he always said.",
+     "Bonjour ! Votre grand-père venait chaque vendredi chercher des roses. Les préférées de votre grand-mère, disait-il toujours.",
+     "¡Hola! Su abuelo venía todos los viernes por rosas. Las favoritas de su abuela, decía siempre."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Have you got my grandfather's key?",
+     "Vous avez la clé de mon grand-père ?",
+     "¿Tiene la llave de mi abuelo?"
+    ],
+    [
+     "Have you got my grandfather's key?",
+     "Vous avez la clé de mon grand-père ?",
+     "¿Tiene la llave de mi abuelo?"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "No. But tell me: what colour were his roses?",
+     "Non. Mais dites-moi : de quelle couleur étaient ses roses ?",
+     "No. Pero dígame: ¿de qué color eran sus rosas?"
+    ],
+    [
+     "No. But tell me: what colour were his roses?",
+     "Non. Mais dites-moi : de quelle couleur étaient ses roses ?",
+     "No. Pero dígame: ¿de qué color eran sus rosas?"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Red? No, think of the sun!",
+     "Rouges ? Non, pensez au soleil !",
+     "¿Rojas? No, ¡piense en el sol!"
+    ],
+    [
+     "Red? No, think of the sun!",
+     "Rouges ? Non, pensez au soleil !",
+     "¿Rojas? No, ¡piense en el sol!"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yellow!",
+     "Jaunes !",
+     "¡Amarillas!"
+    ],
+    [
+     "They were yellow.",
+     "Elles étaient jaunes.",
+     "Eran amarillas."
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Yes! And one Friday, he gave a key to Leo, on the bench.",
+     "Oui ! Et un vendredi, il a donné une clé à Leo, sur le banc.",
+     "¡Sí! Y un viernes le dio una llave a Leo, en la banca."
+    ],
+    [
+     "Yellow, yes! And one Friday I saw him hand a key to Leo, on the bench.",
+     "Jaunes, oui ! Et un vendredi, je l'ai vu donner une clé à Leo, sur le banc.",
+     "¡Amarillas, sí! Y un viernes lo vi darle una llave a Leo, en la banca."
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you, Rosa!",
+     "Merci, Rosa !",
+     "¡Gracias, Rosa!"
+    ],
+    [
+     "Thank you, Rosa!",
+     "Merci, Rosa !",
+     "¡Gracias, Rosa!"
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "And look at my flowers! A dog ran through them.",
+     "Et regardez mes fleurs ! Un chien a couru dedans.",
+     "¡Y mire mis flores! Un perro pasó corriendo por aquí."
+    ],
+    [
+     "And just look at my flowers! A dog went straight through them this morning.",
+     "Et regardez-moi ces fleurs ! Un chien est passé en plein dedans ce matin.",
+     "¡Y mire nada más mis flores! Esta mañana un perro las atravesó."
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A little white dog? Where did he go?",
+     "Un petit chien blanc ? Il est allé où ?",
+     "¿Un perrito blanco? ¿Adónde fue?"
+    ],
+    [
+     "Little and white? Which way did he go?",
+     "Petit et blanc ? Il est parti par où ?",
+     "¿Pequeño y blanco? ¿Por dónde se fue?"
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "To the market. Ask Sam!",
+     "Au marché. Demandez à Sam !",
+     "Al mercado. ¡Pregúntele a Sam!"
+    ],
+    [
+     "Towards the market. Sam was shouting at him. Ask Sam!",
+     "Vers le marché. Sam lui criait dessus. Demandez à Sam !",
+     "Hacia el mercado. Sam le estaba gritando. ¡Pregúntele a Sam!"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "A white dog? He's a thief! He took three sausages!",
+     "Un chien blanc ? C'est un voleur ! Il a pris trois saucisses !",
+     "¿Un perro blanco? ¡Es un ladrón! ¡Se llevó tres salchichas!"
+    ],
+    [
+     "That white dog? A criminal! Three sausages, gone, just like that!",
+     "Ce chien blanc ? Un criminel ! Trois saucisses, envolées, comme ça !",
+     "¿Ese perro blanco? ¡Un criminal! ¡Tres salchichas, así nada más!"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I'm sorry. How much are three sausages?",
+     "Je suis désolé pour vous. C'est combien, trois saucisses ?",
+     "Lo siento. ¿Cuánto cuestan tres salchichas?"
+    ],
+    [
+     "I'm so sorry. Let me pay for them.",
+     "Je suis désolé pour vous. Laissez-moi les payer.",
+     "Lo siento mucho. Déjeme pagarlas."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Three pounds. Thank you. You're honest!",
+     "Trois livres. Merci. Tu es quelqu'un d'honnête !",
+     "Tres libras. Gracias. ¡Eres buena gente!"
+    ],
+    [
+     "Three pounds, and we'll say no more about it. That's honest of you.",
+     "Trois livres, et on n'en parle plus. C'est honnête de ta part.",
+     "Tres libras, y aquí no pasó nada. Es muy honesto de tu parte."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Can I help you with the apples?",
+     "Je peux vous aider avec les pommes ?",
+     "¿Le ayudo con las manzanas?"
+    ],
+    [
+     "What if I give you a hand with those apples?",
+     "Et si je vous donnais un coup de main avec ces pommes ?",
+     "¿Y si le echo una mano con esas manzanas?"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Yes! Four apples in the basket, please.",
+     "Oui ! Quatre pommes dans le panier, s'il te plaît.",
+     "¡Sí! Cuatro manzanas en la canasta, por favor."
+    ],
+    [
+     "Now you're talking! Four apples in the basket, please.",
+     "Ah, voilà qui me plaît ! Quatre pommes dans le panier, s'il te plaît.",
+     "¡Así me gusta! Cuatro manzanas en la canasta, por favor."
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He's only a little dog. Mrs MacLeod is very sad.",
+     "Ce n'est qu'un petit chien. Mrs MacLeod est très triste.",
+     "Es solo un perrito. La señora MacLeod está muy triste."
+    ],
+    [
+     "He's just a wee dog, Sam. And he's all Mrs MacLeod has.",
+     "Ce n'est qu'un petit chien, Sam. Et Mrs MacLeod n'a que lui.",
+     "Es solo un perrito, Sam. Y la señora MacLeod no tiene a nadie más."
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "It's Mrs MacLeod's dog? Oh… Forget the sausages.",
+     "C'est le chien de Mrs MacLeod ? Oh… Oublie les saucisses.",
+     "¿Es el perro de la señora MacLeod? Ay… Olvida las salchichas."
+    ],
+    [
+     "Mrs MacLeod's Biscuit? Oh, no. What sausages? I never had any sausages.",
+     "Le Biscuit de Mrs MacLeod ? Oh, non. Quelles saucisses ? Je n'ai jamais eu de saucisses.",
+     "¿El Biscuit de la señora MacLeod? Ay, no. ¿Cuáles salchichas? Yo nunca tuve salchichas."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Where is he now?",
+     "Il est où, maintenant ?",
+     "¿Dónde está ahora?"
+    ],
+    [
+     "Did you see where he went?",
+     "Vous avez vu où il est allé ?",
+     "¿Vio adónde se fue?"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "He had a bad paw. Go past the phone box, then past the bakery.",
+     "Il avait mal à la patte. Passe devant la cabine, puis devant la boulangerie.",
+     "Tenía mal una pata. Pasa la cabina y luego la panadería."
+    ],
+    [
+     "He was limping. Go past the phone box, then past the bakery, and look around there.",
+     "Il boitait. Passe devant la cabine, puis devant la boulangerie, et cherche par là.",
+     "Iba cojeando. Pasa la cabina, luego la panadería, y busca por ahí."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "No, no. First the phone box, then the bakery.",
+     "Non, non. D'abord la cabine, puis la boulangerie.",
+     "No, no. Primero la cabina, luego la panadería."
+    ],
+    [
+     "No, no. First the phone box, then the bakery.",
+     "Non, non. D'abord la cabine, puis la boulangerie.",
+     "No, no. Primero la cabina, luego la panadería."
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "The phone box, then the bakery. Thanks, Sam!",
+     "La cabine, puis la boulangerie. Merci, Sam !",
+     "La cabina y luego la panadería. ¡Gracias, Sam!"
+    ],
+    [
+     "Phone box, bakery… That's the pharmacy! Thanks, Sam!",
+     "La cabine, la boulangerie… C'est la pharmacie ! Merci, Sam !",
+     "La cabina, la panadería… ¡Es la farmacia! ¡Gracias, Sam!"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Hello again! Are you feeling well?",
+     "Rebonjour ! Vous vous sentez bien ?",
+     "¡Hola de nuevo! ¿Se siente bien?"
+    ],
+    [
+     "Hello again! Are you feeling well?",
+     "Rebonjour ! Vous vous sentez bien ?",
+     "¡Hola de nuevo! ¿Se siente bien?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I'm fine. I'm looking for a dog.",
+     "Ça va. Je cherche un chien.",
+     "Estoy bien. Busco un perro."
+    ],
+    [
+     "I'm fine, thanks. It's a dog I'm looking for.",
+     "Ça va, merci. C'est un chien que je cherche.",
+     "Estoy bien, gracias. Lo que busco es un perro."
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "There is a dog here. Is he your dog?",
+     "Il y a un chien ici. C'est votre chien ?",
+     "Aquí hay un perro. ¿Es suyo?"
+    ],
+    [
+     "Funny you should say that. I have one here. Is he yours?",
+     "C'est drôle que vous disiez ça. J'en ai un ici. C'est le vôtre ?",
+     "Qué curioso. Aquí tengo uno. ¿Es suyo?"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "No, he's Mrs MacLeod's dog.",
+     "Non, c'est le chien de Mrs MacLeod.",
+     "No, es el perro de la señora MacLeod."
+    ],
+    [
+     "No, he belongs to Mrs MacLeod.",
+     "Non, il est à Mrs MacLeod.",
+     "No, es de la señora MacLeod."
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yes, he's my dog!",
+     "Oui, c'est mon chien !",
+     "¡Sí, es mi perro!"
+    ],
+    [
+     "Yes, he's my dog!",
+     "Oui, c'est mon chien !",
+     "¡Sí, es mi perro!"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Really? He doesn't know you…",
+     "Vraiment ? Il ne vous connaît pas…",
+     "¿De verdad? No lo conoce a usted…"
+    ],
+    [
+     "Is he? He's looking at you like a complete stranger…",
+     "Ah bon ? Il vous regarde comme un parfait inconnu…",
+     "¿Ah, sí? Lo mira como si no se conocieran…"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "I must be sure. What colour is his collar?",
+     "Je dois être sûr. De quelle couleur est son collier ?",
+     "Tengo que verificar. ¿De qué color es su collar?"
+    ],
+    [
+     "I have to be careful. Can you tell me the colour of his collar?",
+     "Je dois faire attention. Vous pouvez me dire la couleur de son collier ?",
+     "Tengo que tener cuidado. ¿Me puede decir de qué color es su collar?"
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's red.",
+     "Il est rouge.",
+     "Es rojo."
+    ],
+    [
+     "Red. And his name is Biscuit.",
+     "Rouge. Et il s'appelle Biscuit.",
+     "Rojo. Y se llama Biscuit."
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's blue.",
+     "Il est bleu.",
+     "Es azul."
+    ],
+    [
+     "It's blue.",
+     "Il est bleu.",
+     "Es azul."
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Blue? Look at your poster.",
+     "Bleu ? Regardez votre affiche.",
+     "¿Azul? Mire su cartel."
+    ],
+    [
+     "Blue? Look at your poster.",
+     "Bleu ? Regardez votre affiche.",
+     "¿Azul? Mire su cartel."
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "That's right! His paw is better now.",
+     "C'est ça ! Sa patte va mieux, maintenant.",
+     "¡Correcto! Su pata ya está mejor."
+    ],
+    [
+     "Then he's the one! I've bandaged his paw. He's a brave patient.",
+     "Alors c'est bien lui ! Je lui ai bandé la patte. C'est un patient courageux.",
+     "¡Entonces es él! Le vendé la pata. Es un paciente valiente."
+    ]
+   ]
+  },
+  "10.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Who found him?",
+     "Qui l'a trouvé ?",
+     "¿Quién lo encontró?"
+    ],
+    [
+     "Who brought him in?",
+     "Qui vous l'a amené ?",
+     "¿Quién lo trajo?"
+    ]
+   ]
+  },
+  "10.13": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "A young man in a yellow raincoat. He paid for everything.",
+     "Un jeune homme en ciré jaune. Il a tout payé.",
+     "Un joven de impermeable amarillo. Pagó todo."
+    ],
+    [
+     "A young man in a yellow raincoat. He insisted on paying, too.",
+     "Un jeune homme en ciré jaune. Il a même tenu à payer.",
+     "Un joven de impermeable amarillo. Hasta insistió en pagar."
+    ]
+   ]
+  },
+  "10.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A yellow raincoat? Where is he now?",
+     "Un ciré jaune ? Il est où, maintenant ?",
+     "¿Un impermeable amarillo? ¿Dónde está ahora?"
+    ],
+    [
+     "A yellow raincoat?! Which way did he go?",
+     "Un ciré jaune ?! Il est parti par où ?",
+     "¡¿Un impermeable amarillo?! ¿Por dónde se fue?"
+    ]
+   ]
+  },
+  "10.15": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Near the phone box. He looked very sad.",
+     "Près de la cabine. Il avait l'air très triste.",
+     "Cerca de la cabina. Se veía muy triste."
+    ],
+    [
+     "He's still by the phone box. He looked like he had nowhere to go.",
+     "Il est encore près de la cabine. On aurait dit qu'il n'avait nulle part où aller.",
+     "Sigue junto a la cabina. Parecía no tener adónde ir."
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "You! Please, don't shout.",
+     "Toi ! S'il te plaît, ne crie pas.",
+     "¡Tú! Por favor, no grites."
+    ],
+    [
+     "Oh no, it's you. Please don't shout.",
+     "Oh non, c'est toi. S'il te plaît, ne crie pas.",
+     "Ay, no, eres tú. Por favor, no grites."
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "You took my suitcase!",
+     "Tu as pris ma valise !",
+     "¡Te llevaste mi maleta!"
+    ],
+    [
+     "You stole my suitcase!",
+     "Tu as volé ma valise !",
+     "¡Me robaste la maleta!"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I know. I'm so sorry.",
+     "Je sais. Je suis vraiment désolé.",
+     "Lo sé. Lo siento mucho."
+    ],
+    [
+     "I did. I've felt awful about it ever since.",
+     "Oui. Je m'en veux depuis ce jour-là.",
+     "Sí. Me siento fatal desde ese día."
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "You helped the dog. Why?",
+     "Tu as aidé le chien. Pourquoi ?",
+     "Ayudaste al perro. ¿Por qué?"
+    ],
+    [
+     "You paid for the dog's bandage. Why?",
+     "Tu as payé le pansement du chien. Pourquoi ?",
+     "Pagaste la venda del perro. ¿Por qué?"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "He was alone, and he was hurt.",
+     "Il était seul, et il était blessé.",
+     "Estaba solo y estaba herido."
+    ],
+    [
+     "He was all alone and he was hurt. I know what that's like.",
+     "Il était tout seul et il était blessé. Je sais ce que c'est.",
+     "Estaba solito y herido. Yo sé lo que se siente."
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Where are my keys?",
+     "Où sont mes clés ?",
+     "¿Dónde están mis llaves?"
+    ],
+    [
+     "What did you do with my keys?",
+     "Qu'est-ce que tu as fait de mes clés ?",
+     "¿Qué hiciste con mis llaves?"
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "My boss has them. He wants your house.",
+     "Mon patron les a. Il veut ta maison.",
+     "Las tiene mi jefe. Quiere tu casa."
+    ],
+    [
+     "I gave them to my boss. It's the house he's after.",
+     "Je les ai données à mon patron. C'est la maison qu'il veut.",
+     "Se las di a mi jefe. Lo que quiere es la casa."
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Who is your boss?",
+     "Qui est ton patron ?",
+     "¿Quién es tu jefe?"
+    ],
+    [
+     "Your boss? What's his name?",
+     "Ton patron ? Il s'appelle comment ?",
+     "¿Tu jefe? ¿Cómo se llama?"
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I can't tell you. But here are your papers.",
+     "Je ne peux pas te le dire. Mais voilà tes papiers.",
+     "No te lo puedo decir. Pero aquí están tus papeles."
+    ],
+    [
+     "I can't say, he'd find out. But I kept your papers safe. Here.",
+     "Je ne peux pas, il le saurait. Mais j'ai gardé tes papiers à l'abri. Tiens.",
+     "No puedo, se enteraría. Pero guardé bien tus papeles. Toma."
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "My papers! What's your name?",
+     "Mes papiers ! Tu t'appelles comment ?",
+     "¡Mis papeles! ¿Cómo te llamas?"
+    ],
+    [
+     "My papers! And who are you, exactly?",
+     "Mes papiers ! Et toi, tu es qui, au juste ?",
+     "¡Mis papeles! ¿Y tú quién eres?"
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Finn. Please, don't tell the police.",
+     "Finn. S'il te plaît, ne le dis pas à la police.",
+     "Finn. Por favor, no le digas a la policía."
+    ],
+    [
+     "I'm Finn. Please don't go to the police. I'm trying to put it right.",
+     "Moi, c'est Finn. S'il te plaît, ne va pas à la police. J'essaie de réparer.",
+     "Soy Finn. Por favor, no vayas a la policía. Estoy tratando de arreglarlo."
+    ]
+   ]
+  },
+  "11.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "OK. I won't tell them.",
+     "D'accord. Je ne leur dirai rien.",
+     "Está bien. No les voy a decir."
+    ],
+    [
+     "All right. Your secret's safe with me.",
+     "D'accord. Je garde ton secret.",
+     "Está bien. Yo te guardo el secreto."
+    ]
+   ]
+  },
+  "11.13": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Thank you. I'll help you. I promise.",
+     "Merci. Je t'aiderai. C'est promis.",
+     "Gracias. Te voy a ayudar. Lo prometo."
+    ],
+    [
+     "Thank you. I owe you one, and I won't forget it.",
+     "Merci. Je te revaudrai ça, et je n'oublierai pas.",
+     "Gracias. Te debo una, y no se me va a olvidar."
+    ]
+   ]
+  },
+  "11.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I don't know, Finn. I need my keys.",
+     "Je ne sais pas, Finn. J'ai besoin de mes clés.",
+     "No sé, Finn. Necesito mis llaves."
+    ],
+    [
+     "I can't promise that, Finn.",
+     "Je ne peux pas te le promettre, Finn.",
+     "Eso no te lo puedo prometer, Finn."
+    ]
+   ]
+  },
+  "11.15": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I understand. I'm sorry.",
+     "Je comprends. Je suis désolé.",
+     "Entiendo. Lo siento."
+    ],
+    [
+     "Fair enough. I'd say the same.",
+     "C'est normal. Je dirais pareil.",
+     "Es justo. Yo diría lo mismo."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Biscuit! My little Biscuit!",
+     "Biscuit ! Mon petit Biscuit !",
+     "¡Biscuit! ¡Mi pequeño Biscuit!"
+    ],
+    [
+     "Biscuit! Oh, come here, you wee rascal!",
+     "Biscuit ! Oh, viens ici, petit coquin !",
+     "¡Biscuit! ¡Ay, ven acá, pequeño travieso!"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He's fine. His paw is better.",
+     "Il va bien. Sa patte va mieux.",
+     "Está bien. Su pata está mejor."
+    ],
+    [
+     "He's fine. He hurt his paw, but it's much better now.",
+     "Il va bien. Il s'est fait mal à la patte, mais ça va beaucoup mieux.",
+     "Está bien. Se lastimó la pata, pero ya está mucho mejor."
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Where was he?",
+     "Il était où ?",
+     "¿Dónde estaba?"
+    ],
+    [
+     "Where on earth was he?",
+     "Mais où était-il passé ?",
+     "¿Pero dónde se había metido?"
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He was at the pharmacy.",
+     "Il était à la pharmacie.",
+     "Estaba en la farmacia."
+    ],
+    [
+     "He was at the pharmacy, with Mr Okafor.",
+     "Il était à la pharmacie, avec Mr Okafor.",
+     "Estaba en la farmacia, con el señor Okafor."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He is at the pharmacy.",
+     "Il est à la pharmacie.",
+     "Está en la farmacia."
+    ],
+    [
+     "He is at the pharmacy.",
+     "Il est à la pharmacie.",
+     "Está en la farmacia."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Now? No, dear, he's here!",
+     "Maintenant ? Non, mon petit, il est ici !",
+     "¿Ahora? No, corazón, ¡está aquí!"
+    ],
+    [
+     "Now? No, dear, he's here!",
+     "Maintenant ? Non, mon petit, il est ici !",
+     "¿Ahora? No, corazón, ¡está aquí!"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Thank you, dear. Who is your family?",
+     "Merci, mon petit. C'est qui, ta famille ?",
+     "Gracias, corazón. ¿Quién es tu familia?"
+    ],
+    [
+     "Bless you, dear. Your face reminds me of someone. Who's your family?",
+     "Merci, mon petit. Ton visage me rappelle quelqu'un. C'est qui, ta famille ?",
+     "Gracias, corazón. Tu cara me recuerda a alguien. ¿Quién es tu familia?"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Arthur was my grandfather.",
+     "Arthur était mon grand-père.",
+     "Arthur era mi abuelo."
+    ],
+    [
+     "Arthur was my grandfather. I never really knew him.",
+     "Arthur était mon grand-père. Je ne l'ai presque pas connu.",
+     "Arthur era mi abuelo. Casi no lo conocí."
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Arthur! I feed his cat every day.",
+     "Arthur ! Je nourris son chat tous les jours.",
+     "¡Arthur! Yo le doy de comer a su gato todos los días."
+    ],
+    [
+     "Arthur! Well, I never. I've been feeding his cat all this time.",
+     "Arthur ! Ça alors. C'est moi qui nourris son chat depuis tout ce temps.",
+     "¡Arthur! No me digas. Yo le he dado de comer a su gato todo este tiempo."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He had a cat?",
+     "Il avait un chat ?",
+     "¿Tenía un gato?"
+    ],
+    [
+     "A cat? Nobody told me about a cat!",
+     "Un chat ? Personne ne m'a parlé d'un chat !",
+     "¿Un gato? ¡Nadie me habló de un gato!"
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "macleod",
+   "niveaux": [
+    [
+     "Yes! Marmalade. He's big and orange. He knows the way to the house.",
+     "Oui ! Marmalade. Il est gros et roux. Il connaît le chemin de la maison.",
+     "¡Sí! Marmalade. Es grande y naranja. Conoce el camino a la casa."
+    ],
+    [
+     "Marmalade. Big, orange and very proud. Follow him, he always goes home at night.",
+     "Marmalade. Gros, roux et très fier. Suis-le, il rentre toujours à la maison le soir.",
+     "Marmalade. Grande, naranja y muy orgulloso. Síguelo, siempre vuelve a casa por la noche."
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Hello again! Any news about your suitcase?",
+     "Rebonjour ! Du nouveau pour votre valise ?",
+     "¡Hola de nuevo! ¿Alguna novedad sobre su maleta?"
+    ],
+    [
+     "Afternoon! Any news about that suitcase of yours?",
+     "Bonjour ! Du nouveau, pour cette fameuse valise ?",
+     "¡Buenas tardes! ¿Hay novedades de esa maleta?"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yes. I met the young man. His name is Finn.",
+     "Oui. J'ai rencontré le jeune homme. Il s'appelle Finn.",
+     "Sí. Conocí al joven. Se llama Finn."
+    ],
+    [
+     "Yes. I found him. His name's Finn, and he works for someone.",
+     "Oui. Je l'ai trouvé. Il s'appelle Finn, et il travaille pour quelqu'un.",
+     "Sí. Lo encontré. Se llama Finn y trabaja para alguien."
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Finn. Thank you. I'll talk to him. Gently.",
+     "Finn. Merci. Je vais lui parler. Gentiment.",
+     "Finn. Gracias. Voy a hablar con él. Con calma."
+    ],
+    [
+     "Finn, eh? I'll have a quiet word. He's young, he can still put this right.",
+     "Finn, hein ? Je lui parlerai tranquillement. Il est jeune, il peut encore réparer.",
+     "Finn, ¿eh? Hablaré con él tranquilamente. Es joven, todavía puede arreglarlo."
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I have my papers. But not my keys.",
+     "J'ai mes papiers. Mais pas mes clés.",
+     "Tengo mis papeles. Pero no mis llaves."
+    ],
+    [
+     "I've got my papers back. Not the keys, though.",
+     "J'ai récupéré mes papiers. Mais pas les clés.",
+     "Recuperé mis papeles. Pero las llaves no."
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Your papers? Good! Who gave them to you? Hmm. You don't want to say.",
+     "Vos papiers ? Bien ! Qui vous les a donnés ? Hmm. Vous ne voulez pas le dire.",
+     "¿Sus papeles? ¡Bien! ¿Quién se los dio? Mmm. No me lo quiere decir."
+    ],
+    [
+     "Your papers just came back by themselves, did they? All right. I won't ask. Not today.",
+     "Vos papiers sont revenus tout seuls, c'est ça ? Bon. Je ne demande rien. Pas aujourd'hui.",
+     "¿Sus papeles volvieron solitos? Está bien. No pregunto. Hoy no."
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Be careful. A man is asking about your grandfather's house.",
+     "Faites attention. Un homme pose des questions sur la maison de votre grand-père.",
+     "Tenga cuidado. Un hombre pregunta por la casa de su abuelo."
+    ],
+    [
+     "And be careful. That man's been asking about your grandfather's house again.",
+     "Et faites attention. Cet homme a encore posé des questions sur la maison de votre grand-père.",
+     "Y tenga cuidado. Ese hombre volvió a preguntar por la casa de su abuelo."
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "What does he look like?",
+     "Il est comment ?",
+     "¿Cómo es?"
+    ],
+    [
+     "What does he look like?",
+     "Il est comment ?",
+     "¿Cómo es?"
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "He's tall. He's got a grey coat and a big black dog.",
+     "Il est grand. Il a un manteau gris et un gros chien noir.",
+     "Es alto. Tiene un abrigo gris y un perro negro grande."
+    ],
+    [
+     "Tall, grey coat, big black dog. Smiles a lot. Too much, if you ask me.",
+     "Grand, manteau gris, gros chien noir. Il sourit beaucoup. Trop, à mon avis.",
+     "Alto, abrigo gris, un perrote negro. Sonríe mucho. Demasiado, para mi gusto."
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A tall man with a grey coat and a black dog.",
+     "Un homme grand, avec un manteau gris et un chien noir.",
+     "Un hombre alto, con un abrigo gris y un perro negro."
+    ],
+    [
+     "Tall, grey coat, black dog. I'll remember.",
+     "Grand, manteau gris, chien noir. Je m'en souviendrai.",
+     "Alto, abrigo gris, perro negro. No se me va a olvidar."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A small man with a white dog.",
+     "Un homme petit, avec un chien blanc.",
+     "Un hombre bajo, con un perro blanco."
+    ],
+    [
+     "A small man with a white dog.",
+     "Un homme petit, avec un chien blanc.",
+     "Un hombre bajo, con un perro blanco."
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "No, that's Biscuit!",
+     "Non, ça, c'est Biscuit !",
+     "¡No, ese es Biscuit!"
+    ],
+    [
+     "No, that's Biscuit!",
+     "Non, ça, c'est Biscuit !",
+     "¡No, ese es Biscuit!"
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Your grandfather Arthur? My old friend! We played chess here every Sunday.",
+     "Ton grand-père Arthur ? Mon vieil ami ! On jouait aux échecs ici tous les dimanches.",
+     "¿Tu abuelo Arthur? ¡Mi viejo amigo! Jugábamos ajedrez aquí todos los domingos."
+    ],
+    [
+     "Your grandfather? Dear old Arthur! We played chess on this bench every Sunday.",
+     "Ton grand-père ? Ce cher Arthur ! On jouait aux échecs sur ce banc tous les dimanches.",
+     "¿Tu abuelo? ¡El querido Arthur! Jugábamos ajedrez en esta banca todos los domingos."
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Have you got my grandfather's key?",
+     "Vous avez la clé de mon grand-père ?",
+     "¿Tiene la llave de mi abuelo?"
+    ],
+    [
+     "Have you got my grandfather's key?",
+     "Vous avez la clé de mon grand-père ?",
+     "¿Tiene la llave de mi abuelo?"
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Yes! It's in my bag. But I can't see without my glasses! They're red. Where are they?",
+     "Oui ! Elle est dans mon sac. Mais je ne vois rien sans mes lunettes ! Elles sont rouges. Où sont-elles ?",
+     "¡Sí! Está en mi bolsa. ¡Pero no veo nada sin mis lentes! Son rojos. ¿Dónde están?"
+    ],
+    [
+     "I have! It's in my bag somewhere. Only I can't see a thing without my glasses. Red ones. Where are they?",
+     "Oui ! Elle est quelque part dans mon sac. Mais je ne vois rien sans mes lunettes. Des rouges. Où sont-elles ?",
+     "¡Sí! Está en mi bolsa, por algún lado. Pero no veo nada sin mis lentes. Unos rojos. ¿Dónde están?"
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "They're under the bench!",
+     "Elles sont sous le banc !",
+     "¡Están debajo de la banca!"
+    ],
+    [
+     "They're under the bench!",
+     "Elles sont sous le banc !",
+     "¡Están debajo de la banca!"
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "They're on your head!",
+     "Elles sont sur votre tête !",
+     "¡Están en su cabeza!"
+    ],
+    [
+     "They're on your head!",
+     "Elles sont sur votre tête !",
+     "¡Están en su cabeza!"
+    ]
+   ]
+  },
+  "14.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "On my head? No, that's my cap!",
+     "Sur ma tête ? Non, ça, c'est ma casquette !",
+     "¿En mi cabeza? ¡No, esa es mi gorra!"
+    ],
+    [
+     "On my head? No, that's my cap!",
+     "Sur ma tête ? Non, ça, c'est ma casquette !",
+     "¿En mi cabeza? ¡No, esa es mi gorra!"
+    ]
+   ]
+  },
+  "14.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Under the bench! Thank you. Here is your grandfather's key.",
+     "Sous le banc ! Merci. Voici la clé de ton grand-père.",
+     "¡Debajo de la banca! Gracias. Aquí está la llave de tu abuelo."
+    ],
+    [
+     "Under the bench! Thank you. Here is your grandfather's key.",
+     "Sous le banc ! Merci. Voici la clé de ton grand-père.",
+     "¡Debajo de la banca! Gracias. Aquí está la llave de tu abuelo."
+    ]
+   ]
+  },
+  "14.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you, Leo!",
+     "Merci, Leo !",
+     "¡Gracias, Leo!"
+    ],
+    [
+     "Thank you, Leo!",
+     "Merci, Leo !",
+     "¡Gracias, Leo!"
+    ]
+   ]
+  },
+  "14.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Welcome home!",
+     "Bienvenue chez toi !",
+     "¡Ya estás en tu casa!"
+    ],
+    [
+     "Welcome home!",
+     "Bienvenue chez toi !",
+     "¡Ya estás en tu casa!"
+    ]
+   ]
+  },
+  "15.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello! Are you Marmalade?",
+     "Bonjour ! C'est toi, Marmalade ?",
+     "¡Hola! ¿Tú eres Marmalade?"
+    ],
+    [
+     "Well, hello. You must be Marmalade.",
+     "Tiens, bonjour. Tu dois être Marmalade.",
+     "Vaya, hola. Tú debes de ser Marmalade."
+    ]
+   ]
+  },
+  "15.2": {
+   "qui": "chat",
+   "niveaux": [
+    [
+     "Miaow!",
+     "Miaou !",
+     "¡Miau!"
+    ],
+    [
+     "Miaow!",
+     "Miaou !",
+     "¡Miau!"
+    ]
+   ]
+  },
+  "15.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I've got the key. Let's go home.",
+     "J'ai la clé. On rentre à la maison.",
+     "Tengo la llave. Vamos a casa."
+    ],
+    [
+     "I've got the key this time. Shall we go home?",
+     "Cette fois, j'ai la clé. On rentre à la maison ?",
+     "Esta vez tengo la llave. ¿Nos vamos a casa?"
+    ]
+   ]
+  },
+  "16.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Good morning! Did you find the key?",
+     "Bonjour ! Tu as trouvé la clé ?",
+     "¡Buenos días! ¿Encontraste la llave?"
+    ],
+    [
+     "Morning! So? Did you find that key?",
+     "Bonjour ! Alors ? Tu l'as trouvée, cette clé ?",
+     "¡Buenas! ¿Y? ¿Encontraste esa llave?"
+    ]
+   ]
+  },
+  "16.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yes! It was in Leo's bag.",
+     "Oui ! Elle était dans le sac de Leo.",
+     "¡Sí! Estaba en la bolsa de Leo."
+    ],
+    [
+     "I did! It was in Leo's bag all along.",
+     "Oui ! Elle était dans le sac de Leo depuis le début.",
+     "¡Sí! Estuvo todo el tiempo en la bolsa de Leo."
+    ]
+   ]
+  },
+  "16.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Ha! Dear old Leo. And Biscuit?",
+     "Ha ! Ce cher Leo. Et Biscuit ?",
+     "¡Ja! El querido Leo. ¿Y Biscuit?"
+    ],
+    [
+     "Ha! Good old Leo. And what about poor Biscuit?",
+     "Ha ! Ce bon vieux Leo. Et ce pauvre Biscuit ?",
+     "¡Ja! El bueno de Leo. ¿Y el pobre Biscuit?"
+    ]
+   ]
+  },
+  "16.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He was at the pharmacy. Now he's at home.",
+     "Il était à la pharmacie. Maintenant, il est chez lui.",
+     "Estaba en la farmacia. Ahora está en su casa."
+    ],
+    [
+     "He was at the pharmacy, but he's back home now.",
+     "Il était à la pharmacie, mais il est rentré chez lui.",
+     "Estaba en la farmacia, pero ya volvió a su casa."
+    ]
+   ]
+  },
+  "16.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Well done! And the house?",
+     "Bravo ! Et la maison ?",
+     "¡Bien hecho! ¿Y la casa?"
+    ],
+    [
+     "Good on you! And the house? What's it like after all this time?",
+     "Bravo ! Et la maison ? Elle est comment, après tout ce temps ?",
+     "¡Muy bien! ¿Y la casa? ¿Cómo está, después de tanto tiempo?"
+    ]
+   ]
+  },
+  "16.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's beautiful. But there was a letter.",
+     "Elle est belle. Mais il y avait une lettre.",
+     "Es hermosa. Pero había una carta."
+    ],
+    [
+     "It's beautiful. But there was a letter under the door.",
+     "Elle est belle. Mais il y avait une lettre sous la porte.",
+     "Es hermosa. Pero había una carta debajo de la puerta."
+    ]
+   ]
+  },
+  "16.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "A letter? Who from?",
+     "Une lettre ? De qui ?",
+     "¿Una carta? ¿De quién?"
+    ],
+    [
+     "A letter? Who's it from?",
+     "Une lettre ? Elle vient de qui ?",
+     "¿Una carta? ¿Quién la manda?"
+    ]
+   ]
+  },
+  "16.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "From Mr Crane. He says it's his house.",
+     "De Mr Crane. Il dit que c'est sa maison.",
+     "Del señor Crane. Dice que la casa es suya."
+    ],
+    [
+     "Someone called Mr Crane. He says Arthur sold him the house.",
+     "Un certain Mr Crane. Il dit qu'Arthur lui a vendu la maison.",
+     "De un tal señor Crane. Dice que Arthur le vendió la casa."
+    ]
+   ]
+  },
+  "16.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Never! Arthur loved that house. What's the date on the letter?",
+     "Jamais ! Arthur adorait cette maison. Quelle est la date sur la lettre ?",
+     "¡Nunca! Arthur adoraba esa casa. ¿Qué fecha tiene la carta?"
+    ],
+    [
+     "Sold it? Never! He loved that house. What date does it say?",
+     "Vendue ? Jamais ! Il adorait cette maison. Il y a quelle date dessus ?",
+     "¿Vendida? ¡Jamás! Adoraba esa casa. ¿Qué fecha dice?"
+    ]
+   ]
+  },
+  "16.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Friday the fourteenth of March.",
+     "Vendredi 14 mars.",
+     "Viernes 14 de marzo."
+    ],
+    [
+     "Friday the fourteenth of March.",
+     "Vendredi 14 mars.",
+     "Viernes 14 de marzo."
+    ]
+   ]
+  },
+  "16.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Friday the fourth of May.",
+     "Vendredi 4 mai.",
+     "Viernes 4 de mayo."
+    ],
+    [
+     "Friday the fourth of May.",
+     "Vendredi 4 mai.",
+     "Viernes 4 de mayo."
+    ]
+   ]
+  },
+  "16.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "May? Read it again. Slowly.",
+     "En mai ? Relis. Lentement.",
+     "¿Mayo? Léela otra vez. Despacio."
+    ],
+    [
+     "May? Read it again. Slowly.",
+     "En mai ? Relis. Lentement.",
+     "¿Mayo? Léela otra vez. Despacio."
+    ]
+   ]
+  },
+  "16.13": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "The fourteenth of March… Wait. Where was Arthur that day?",
+     "Le 14 mars… Attends. Où était Arthur, ce jour-là ?",
+     "El 14 de marzo… Espera. ¿Dónde estaba Arthur ese día?"
+    ],
+    [
+     "The fourteenth of March… Hang on. Arthur wasn't at home that day…",
+     "Le 14 mars… Attends voir. Arthur n'était pas chez lui, ce jour-là…",
+     "El 14 de marzo… Espera tantito. Arthur no estaba en su casa ese día…"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "tom": [
+   [
+    [
+     "Good morning! The bread is hot.",
+     "Bonjour ! Le pain est chaud.",
+     "¡Buenos días! El pan está caliente."
+    ],
+    [
+     "Morning! Take a croissant. Your grandfather always did.",
+     "Bonjour ! Prends un croissant. Ton grand-père en prenait toujours un.",
+     "¡Buenas! Toma un croissant. Tu abuelo siempre se llevaba uno."
+    ]
+   ],
+   [
+    [
+     "You have the key! He would be happy.",
+     "Tu as la clé ! Il serait content.",
+     "¡Tienes la llave! Él estaría contento."
+    ],
+    [
+     "So you've got the key at last. He'd have been so pleased.",
+     "Tu as enfin la clé. Il aurait été si content.",
+     "Por fin tienes la llave. Le habría dado mucho gusto."
+    ]
+   ],
+   [
+    [
+     "Good night! Don't be cold!",
+     "Bonne nuit ! N'aie pas froid !",
+     "¡Buenas noches! ¡No pases frío!"
+    ],
+    [
+     "There's an extra blanket on your bed tonight.",
+     "Il y a une couverture de plus sur ton lit, ce soir.",
+     "Esta noche hay una cobija más en tu cama."
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "My sausages! Where are my sausages?",
+     "Mes saucisses ! Où sont mes saucisses ?",
+     "¡Mis salchichas! ¿Dónde están mis salchichas?"
+    ],
+    [
+     "I had twelve sausages. Now I have nine. You're good with numbers.",
+     "J'avais douze saucisses. Maintenant, j'en ai neuf. Toi qui sais compter…",
+     "Tenía doce salchichas. Ahora tengo nueve. Tú que sabes contar…"
+    ]
+   ],
+   [
+    [
+     "Is Biscuit OK?",
+     "Biscuit va bien ?",
+     "¿Biscuit está bien?"
+    ],
+    [
+     "Give Biscuit this sausage. It's a present, not a habit!",
+     "Donne cette saucisse à Biscuit. C'est un cadeau, pas une habitude !",
+     "Dale esta salchicha a Biscuit. ¡Es un regalo, no una costumbre!"
+    ]
+   ],
+   [
+    [
+     "I'm going home. Good night!",
+     "Je rentre chez moi. Bonne nuit !",
+     "Me voy a casa. ¡Buenas noches!"
+    ],
+    [
+     "The sausages are locked up tonight. You can't be too careful.",
+     "Ce soir, les saucisses sont sous clé. On n'est jamais trop prudent.",
+     "Esta noche las salchichas están bajo llave. Más vale prevenir."
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "My poor flowers!",
+     "Mes pauvres fleurs !",
+     "¡Mis pobres flores!"
+    ],
+    [
+     "There are paw prints all over my tulips!",
+     "Il y a des traces de pattes partout sur mes tulipes !",
+     "¡Hay huellas de patas por todos mis tulipanes!"
+    ]
+   ],
+   [
+    [
+     "Yellow roses like the sun.",
+     "Les roses jaunes aiment le soleil.",
+     "A las rosas amarillas les gusta el sol."
+    ],
+    [
+     "Your grandfather planted yellow roses too. Are they still there?",
+     "Votre grand-père avait planté des roses jaunes, lui aussi. Elles sont toujours là ?",
+     "Su abuelo también plantó rosas amarillas. ¿Siguen ahí?"
+    ]
+   ],
+   [
+    [
+     "Good night! Smell the roses!",
+     "Bonne nuit ! Sentez ces roses !",
+     "¡Buenas noches! ¡Huela las rosas!"
+    ],
+    [
+     "Roses smell stronger in the evening. Did you know that?",
+     "Les roses sentent plus fort le soir. Vous le saviez ?",
+     "Las rosas huelen más fuerte por la noche. ¿Lo sabía?"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Shh! I'm playing chess.",
+     "Chut ! Je joue aux échecs.",
+     "¡Shh! Estoy jugando ajedrez."
+    ],
+    [
+     "I'm playing against myself today. I'm losing.",
+     "Aujourd'hui, je joue contre moi-même. Je perds.",
+     "Hoy juego contra mí. Voy perdiendo."
+    ]
+   ],
+   [
+    [
+     "I can see you! Red glasses, good glasses.",
+     "Je te vois ! Lunettes rouges, bonnes lunettes.",
+     "¡Te veo! Lentes rojos, buenos lentes."
+    ],
+    [
+     "Now that I can see, I notice you've moved my bishop.",
+     "Maintenant que j'y vois, je remarque que tu as bougé mon fou.",
+     "Ahora que veo, noto que moviste mi alfil."
+    ]
+   ],
+   [
+    [
+     "It's late. One more game?",
+     "Il est tard. Encore une partie ?",
+     "Es tarde. ¿Otra partida?"
+    ],
+    [
+     "Arthur and I used to play until we couldn't see the board.",
+     "Arthur et moi, on jouait jusqu'à ne plus voir l'échiquier.",
+     "Arthur y yo jugábamos hasta que ya no se veía el tablero."
+    ]
+   ]
+  ],
+  "maya": [
+   [
+    [
+     "Hi! I like your poster!",
+     "Salut ! J'aime bien ton affiche !",
+     "¡Hola! ¡Me gusta tu cartel!"
+    ],
+    [
+     "A lost dog? I'll check my photos from this morning.",
+     "Un chien perdu ? Je vais regarder mes photos de ce matin.",
+     "¿Un perro perdido? Voy a revisar mis fotos de esta mañana."
+    ]
+   ],
+   [
+    [
+     "Look! A photo of you and Biscuit.",
+     "Regarde ! Une photo de toi et Biscuit.",
+     "¡Mira! Una foto de Biscuit y tú."
+    ],
+    [
+     "You're famous now. Everyone's talking about you and that dog.",
+     "Te voilà célèbre. Tout le monde parle de toi et de ce chien.",
+     "Ya eres una celebridad. Todos hablan de ti y de ese perro."
+    ]
+   ],
+   [
+    [
+     "The light is beautiful tonight.",
+     "La lumière est belle ce soir.",
+     "La luz está hermosa esta noche."
+    ],
+    [
+     "This is my favourite light. Don't move! Perfect.",
+     "C'est ma lumière préférée. Ne bouge pas ! Parfait.",
+     "Esta es mi luz favorita. ¡No te muevas! Perfecto."
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "I'm not talking today.",
+     "Aujourd'hui, je ne parle pas.",
+     "Hoy no hablo."
+    ],
+    [
+     "I've learned my lesson. From now on, I only talk about the weather.",
+     "J'ai compris la leçon. Désormais, je ne parle que de la météo.",
+     "Aprendí la lección. Desde ahora solo hablo del clima."
+    ]
+   ],
+   [
+    [
+     "You found the key! Very good!",
+     "Vous avez trouvé la clé ! Très bien !",
+     "¡Encontró la llave! ¡Muy bien!"
+    ],
+    [
+     "Keep that key safe, and show me any letters you get.",
+     "Gardez bien cette clé, et montrez-moi toute lettre que vous recevez.",
+     "Cuide esa llave y muéstreme cualquier carta que reciba."
+    ]
+   ],
+   [
+    [
+     "Good evening! A cup of tea?",
+     "Bonsoir ! Une tasse de thé ?",
+     "¡Buenas noches! ¿Una taza de té?"
+    ],
+    [
+     "A cup of tea, a good book, and no secrets. A perfect evening.",
+     "Une tasse de thé, un bon livre et aucun secret. Une soirée parfaite.",
+     "Una taza de té, un buen libro y ningún secreto. Una noche perfecta."
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "Hello, love! No letters today.",
+     "Bonjour, mon chou ! Pas de lettre aujourd'hui.",
+     "¡Hola, cielo! Hoy no hay cartas."
+    ],
+    [
+     "Your poster's up, love. Everyone's read it, even the postman.",
+     "Ton affiche est en place, mon chou. Tout le monde l'a lue, même le facteur.",
+     "Tu cartel ya está puesto, cielo. Todos lo leyeron, hasta el cartero."
+    ]
+   ],
+   [
+    [
+     "You found him! Well done, love!",
+     "Tu l'as trouvé ! Bravo, mon chou !",
+     "¡Lo encontraste! ¡Bravo, cielo!"
+    ],
+    [
+     "I'm keeping your poster. As a souvenir.",
+     "Je garde ton affiche. En souvenir.",
+     "Me quedo con tu cartel. De recuerdo."
+    ]
+   ],
+   [
+    [
+     "We're closed. Good night, love!",
+     "C'est fermé. Bonne nuit, mon chou !",
+     "Está cerrado. ¡Buenas noches, cielo!"
+    ],
+    [
+     "It's choir night soon. I sing. The dogs join in.",
+     "C'est bientôt le soir de la chorale. Je chante. Les chiens m'accompagnent.",
+     "Pronto es noche de coro. Yo canto. Los perros me acompañan."
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Good morning. Do you need anything?",
+     "Bonjour. Il vous faut quelque chose ?",
+     "Buenos días. ¿Necesita algo?"
+    ],
+    [
+     "Good morning. It's a quiet day. Or it was, until I heard barking.",
+     "Bonjour. La journée est calme. Enfin, elle l'était, avant ces aboiements.",
+     "Buenos días. Es un día tranquilo. Bueno, lo era, hasta que oí ladridos."
+    ]
+   ],
+   [
+    [
+     "My favourite patient has four legs.",
+     "Mon patient préféré a quatre pattes.",
+     "Mi paciente favorito tiene cuatro patas."
+    ],
+    [
+     "Biscuit sat still the whole time. Most people don't.",
+     "Biscuit n'a pas bougé une seule fois. C'est rare, chez les gens.",
+     "Biscuit no se movió ni una vez. La gente casi nunca lo logra."
+    ]
+   ],
+   [
+    [
+     "Good night. Sleep well!",
+     "Bonne nuit. Dormez bien !",
+     "Buenas noches. ¡Que descanse!"
+    ],
+    [
+     "Get some sleep. That's the best medicine I know.",
+     "Dormez un peu. C'est le meilleur remède que je connaisse.",
+     "Duerma un poco. Es la mejor medicina que conozco."
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "Hello! A hat? A scarf?",
+     "Bonjour ! Un chapeau ? Une écharpe ?",
+     "¡Hola! ¿Un sombrero? ¿Una bufanda?"
+    ],
+    [
+     "I sell dog coats too, you know. Tartan ones.",
+     "Je vends aussi des manteaux pour chien, tu sais. En tartan.",
+     "También vendo abrigos para perro, ¿sabes? De tartán."
+    ]
+   ],
+   [
+    [
+     "Biscuit needs a coat!",
+     "Il faut un manteau à Biscuit !",
+     "¡Biscuit necesita un abrigo!"
+    ],
+    [
+     "I've put a tiny tartan coat aside for Biscuit.",
+     "J'ai mis de côté un tout petit manteau en tartan pour Biscuit.",
+     "Aparté un abriguito de tartán para Biscuit."
+    ]
+   ],
+   [
+    [
+     "It's cold! Buy a scarf!",
+     "Il fait froid ! Achète une écharpe !",
+     "¡Hace frío! ¡Compra una bufanda!"
+    ],
+    [
+     "The wind's getting up. That's good for scarves.",
+     "Le vent se lève. C'est bon pour les écharpes.",
+     "Se está levantando viento. Eso es bueno para las bufandas."
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "Good morning. All quiet today.",
+     "Bonjour. Tout est calme aujourd'hui.",
+     "Buenos días. Hoy todo está tranquilo."
+    ],
+    [
+     "One missing dog, three missing sausages. It's a big day for us.",
+     "Un chien disparu, trois saucisses disparues. C'est une grosse journée pour nous.",
+     "Un perro perdido, tres salchichas perdidas. Es un gran día para nosotros."
+    ]
+   ],
+   [
+    [
+     "Remember: a grey coat, a black dog.",
+     "N'oubliez pas : un manteau gris, un chien noir.",
+     "Recuerde: un abrigo gris, un perro negro."
+    ],
+    [
+     "If you see that grey coat again, come straight to me.",
+     "Si vous revoyez ce manteau gris, venez me voir tout de suite.",
+     "Si vuelve a ver ese abrigo gris, venga a verme de inmediato."
+    ]
+   ],
+   [
+    [
+     "Good night. Lock your door!",
+     "Bonne nuit. Fermez bien la porte !",
+     "Buenas noches. ¡Cierre bien la puerta!"
+    ],
+    [
+     "I'll walk past the house on the hill tonight. Just in case.",
+     "Ce soir, je passerai devant la maison sur la colline. Au cas où.",
+     "Esta noche voy a pasar frente a la casa de la colina. Por si acaso."
+    ]
+   ]
+  ],
+  "macleod": [
+   [
+    [
+     "Biscuit! Biscuit! Where are you?",
+     "Biscuit ! Biscuit ! Où es-tu ?",
+     "¡Biscuit! ¡Biscuit! ¿Dónde estás?"
+    ],
+    [
+     "He's never been away this long. He hates the dark, you know.",
+     "Il n'est jamais parti aussi longtemps. Il déteste le noir, tu sais.",
+     "Nunca había tardado tanto. No le gusta la oscuridad, ¿sabes?"
+    ]
+   ],
+   [
+    [
+     "Look at him! He's so happy.",
+     "Regarde-le ! Il est si content.",
+     "¡Míralo! Está muy contento."
+    ],
+    [
+     "He's had three breakfasts since he came home. I can't say no to him.",
+     "Il a pris trois petits déjeuners depuis son retour. Je ne peux rien lui refuser.",
+     "Ha desayunado tres veces desde que volvió. No le puedo decir que no."
+    ]
+   ],
+   [
+    [
+     "Good night, dear. Biscuit is sleeping.",
+     "Bonne nuit, mon petit. Biscuit dort.",
+     "Buenas noches, corazón. Biscuit está durmiendo."
+    ],
+    [
+     "We're off to bed. He snores, but I wouldn't change a thing.",
+     "Nous allons nous coucher. Il ronfle, mais je ne changerais rien.",
+     "Nos vamos a dormir. Ronca, pero no cambiaría nada."
+    ]
+   ]
+  ],
+  "fraser": [
+   [
+    [
+     "Good doughnuts!",
+     "Bons, ces beignets !",
+     "¡Qué buenas donas!"
+    ],
+    [
+     "Those doughnuts are the best part of my day.",
+     "Ces beignets, c'est le meilleur moment de ma journée.",
+     "Esas donas son lo mejor de mi día."
+    ]
+   ],
+   [
+    [
+     "I'm working on the hill again.",
+     "Je travaille encore sur la colline.",
+     "Otra vez trabajo en la colina."
+    ],
+    [
+     "Between you and me, I don't like this job. That house has a soul.",
+     "Entre nous, je n'aime pas ce travail. Cette maison a une âme.",
+     "Entre nosotros, no me gusta este trabajo. Esa casa tiene alma."
+    ]
+   ],
+   [
+    [
+     "I'm tired. See you tomorrow!",
+     "Je suis fatigué. À demain !",
+     "Estoy cansado. ¡Hasta mañana!"
+    ],
+    [
+     "My boots weigh a ton. Good night!",
+     "Mes bottes pèsent une tonne. Bonne nuit !",
+     "Mis botas pesan una tonelada. ¡Buenas noches!"
+    ]
+   ]
+  ]
+ },
+ "voix": {
+  "tom|Great! New day, new customers. The prices are on the board.": "en/tom-h32.mp3",
+  "tom|Good! Right, the morning rush. Same board, new faces.": "en/tom-h33.mp3",
+  "tom|Cold? I'll give you another blanket tonight. Now: new day, new customers. The prices are on the board.": "en/tom-h35.mp3",
+  "fraser|Morning! Two doughnuts, please.": "en/fraser-h01.mp3",
+  "fraser|Morning! Two doughnuts, please. Long day on the building site!": "en/fraser-h02.mp3",
+  "fraser|No, doughnuts! The round ones!": "en/fraser-h06.mp3",
+  "fraser|Lovely. How much is that?": "en/fraser-h03.mp3",
+  "fraser|For two doughnuts?": "en/fraser-h08.mp3",
+  "fraser|Here you are. Cheers!": "en/fraser-h07.mp3",
+  "macleod|Hello, dear. A baguette and a cupcake, please.": "en/macleod-h01.mp3",
+  "macleod|Hello, dear. One baguette and a cupcake, please.": "en/macleod-h02.mp3",
+  "macleod|No, dear: a baguette and a cupcake.": "en/macleod-h10.mp3",
+  "macleod|Thank you. How much is that?": "en/macleod-h03.mp3",
+  "macleod|Only for the baguette?": "en/macleod-h11.mp3",
+  "macleod|Here you are. Oh, I'm sorry, I'm very sad today. My dog, Biscuit, ran away this morning.": "en/macleod-h04.mp3",
+  "macleod|There you are. Oh, forgive me, dear, I'm in such a state. My little dog Biscuit ran off this morning.": "en/macleod-h05.mp3",
+  "macleod|Oh, thank you! I made posters. Can you put them up? At the post office, the café and the fountain.": "en/macleod-h06.mp3",
+  "macleod|Bless you! I've made some posters. Could you put them up for me? The post office, the café and the fountain.": "en/macleod-h07.mp3",
+  "macleod|Thank you, dear! He is small and white, with a red collar.": "en/macleod-h12.mp3",
+  "macleod|Thank you, dear. He's a little white thing with a red collar. He can't be far…": "en/macleod-h13.mp3",
+  "tom|Well done! Here's five pounds. Poor Mrs MacLeod…": "en/tom-h36.mp3",
+  "tom|Nicely done! Here's your fiver. Poor Mrs MacLeod: that dog is all she has.": "en/tom-h37.mp3",
+  "tom|Put up her posters. Then go and see Mr Pemberton: he has news about your keys.": "en/tom-h39.mp3",
+  "tom|Go on, put those posters up. And Mr Pemberton was looking for you: something about your keys.": "en/tom-h40.mp3",
+  "pemberton|Good morning! I'm so sorry about the keys.": "en/pemberton-h32.mp3",
+  "pemberton|Good morning. Dreadful business with those keys, I'm so sorry.": "en/pemberton-h33.mp3",
+  "pemberton|No, I am sorry. But your grandfather gave a spare key to a friend.": "en/pemberton-h34.mp3",
+  "pemberton|I'm afraid not. But your grandfather left a spare key with a friend, I'm sure of it.": "en/pemberton-h35.mp3",
+  "pemberton|I don't know! Ask Tom, at the bakery. He knew your grandfather well.": "en/pemberton-h36.mp3",
+  "pemberton|I couldn't say. Ask Tom at the bakery, he knew your grandfather better than anyone.": "en/pemberton-h37.mp3",
+  "pemberton|Good luck!": "en/pemberton-h38.mp3",
+  "tom|Hello! The key? Your grandfather Arthur came here every morning…": "en/tom-h41.mp3",
+  "tom|Morning! A key? Your grandfather was in here every single morning, you know…": "en/tom-h42.mp3",
+  "tom|No, sorry. But every morning, he put the exact money for his croissant here. How much is a croissant? Look at the board!": "en/tom-h43.mp3",
+  "tom|I'm afraid not. But every morning for twenty years, he put the exact money for his croissant on this counter. Go on: how much is a croissant? It's on the board.": "en/tom-h44.mp3",
+  "tom|Twelve pounds? Ha ha! Look again.": "en/tom-h47.mp3",
+  "tom|Very good! Just like him. And every Friday, he went to see Rosa, the florist. Ask her!": "en/tom-h45.mp3",
+  "tom|Spot on! Just like him. And every Friday he popped into Rosa's, the florist. Ask her!": "en/tom-h46.mp3",
+  "rosa|Hello! Your grandfather Arthur came here every Friday. He bought roses: your grandmother loved them.": "en/rosa-h02.mp3",
+  "rosa|Hello! Your grandfather came in every Friday for roses. Your grandmother's favourite, he always said.": "en/rosa-h03.mp3",
+  "rosa|No. But tell me: what colour were his roses?": "en/rosa-h04.mp3",
+  "rosa|Red? No, think of the sun!": "en/rosa-h09.mp3",
+  "rosa|Yes! And one Friday, he gave a key to Leo, on the bench.": "en/rosa-h05.mp3",
+  "rosa|Yellow, yes! And one Friday I saw him hand a key to Leo, on the bench.": "en/rosa-h06.mp3",
+  "okafor|Hello again! Are you feeling well?": "en/okafor-h01.mp3",
+  "leo|Your grandfather Arthur? My old friend! We played chess here every Sunday.": "en/leo-h01.mp3",
+  "leo|Your grandfather? Dear old Arthur! We played chess on this bench every Sunday.": "en/leo-h02.mp3",
+  "leo|Yes! It's in my bag. But I can't see without my glasses! They're red. Where are they?": "en/leo-h03.mp3",
+  "leo|I have! It's in my bag somewhere. Only I can't see a thing without my glasses. Red ones. Where are they?": "en/leo-h04.mp3",
+  "leo|On my head? No, that's my cap!": "en/leo-h08.mp3",
+  "leo|Under the bench! Thank you. Here is your grandfather's key.": "en/leo-h05.mp3",
+  "leo|Welcome home!": "en/leo-h06.mp3"
+ }
+}

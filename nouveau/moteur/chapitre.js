@@ -1,4 +1,4 @@
-/* Joue un chapitre : histoires/<ville>-1.json (le déroulé) et langues/chapitres/<ville>-1.json (les répliques, faites par atelier/chapitres.py).
+/* Joue un chapitre : histoires/<ville>-<n>.json (le déroulé) et langues/chapitres/<ville>-<n>.json (les répliques, faites par atelier/chapitres.py).
    Une étape = un habitant à aller voir, puis une suite de pas :
    "5.7"                         réplique ; dite par un habitant, ou à dire par le joueur
    {recit}                       narration dans la langue d'aide
@@ -18,20 +18,27 @@ const ARRET = Symbol('conversation fermée');
 let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, tour = 0, rompre = null, recit = false; const VUS = {}; /* narrations déjà lues : elles ne reviennent pas quand on ressort de la maison */
 
 /* ---------- charger ---------- */
-export async function charger(ville) { UI = UI || await json('langues/chapitres/interface.json'); const [h, t] = await Promise.all([json(`histoires/${ville}-1.json`), json(`langues/chapitres/${ville}-1.json`)]); return { ville, h, t }; }
+/* histoires/chapitres.json : le nombre de chapitres jouables par ville (1 si elle n'y est pas). Le chapitre en cours est dans « chatter_chapitre_<ville> », l'avancée de chacun dans « chatter_ch<n>_<ville> ». */
+let COMBIEN = null; const cle = (v, n) => `chatter_ch${n}_${v}`;
+export const chapitres = v => COMBIEN?.[v] || 1, numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
+export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), json(`langues/chapitres/${ville}-${n}.json`)]);
+  /* qui commence plus loin a déjà les meubles des chapitres d'avant */
+  for (const a of await Promise.all(Array.from({ length: n - 1 }, (_, i) => json(`histoires/${ville}-${i + 1}.json`)))) for (const e of a.etapes) gagner(e.suite, ville); return { ville, n, h, t }; }
+/* tous les chapitres d'une ville : la maison y lit d'où vient chaque meuble */
+export async function histoires(v) { COMBIEN = COMBIEN || await json('histoires/chapitres.json'); return Promise.all(Array.from({ length: chapitres(v) }, async (_, i) => { const [h, t] = await Promise.all([json(`histoires/${v}-${i + 1}.json`), json(`langues/chapitres/${v}-${i + 1}.json`)]); return { h, t }; })); }
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
 export function personnages(c, persos) { const o = { ...persos }; for (const [id, q] of Object.entries(c.h.persos || {})) { const m = persos[q.modele] ? q.modele : 'fiona'; o[id] = { ...persos[m], modele: persos[m].modele || m, nom: q.nom }; for (const k of ['h', 'vari', 'lieu']) if (q[k]) o[id][k] = q[k]; } return o; }
 export function demarrer(c, jeu) {
-  arreter(); J = jeu; C = c; let s = lire('chatter_ch1_' + c.ville, {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[c.ville] || (VUS[c.ville] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
+  arreter(); J = jeu; C = c; let s = lire(cle(c.ville, c.n), {}); if ((s.version || 1) !== (c.h.version || 1)) s = {}; for (const p of J.M.hab) p.cache = false; for (const q of c.h.habitants) { const p = J.M.hab.find(z => z.id === q.id); p.cache = !!q.cache; p.fuit = 0; } C.etape = Math.min(s.etape || 0, c.h.etapes.length); C.vu = VUS[cle(c.ville, c.n)] || (VUS[cle(c.ville, c.n)] = {}); C.retient = s.retient || {}; for (const e of c.h.etapes.slice(0, C.etape)) gagner(e.suite); /* une partie commencée avant l'ajout d'un meuble le reçoit */ C.maisons = Object.fromEntries(J.M.hab.map(p => [p.id, [p.x, p.y, p.cap]])); C.prom = [...J.M.prom];
   for (let i = 0; i <= C.etape && i < c.h.etapes.length; i++) deplacer(c.h.etapes[i].place); J.refaireSol(); const t = tour, go = () => { if (t === tour) ouvrir(); };
   if (document.body.classList.contains('debut')) $('#partir').addEventListener('click', go, { once: true }); else go();
 }
 /* coupe la conversation ou la narration en cours (changement de ville, de langue, touche Échap) */
 export function arreter() { tour++; if (rompre) { const r = rompre; rompre = null; r(ARRET); } $('#recit')?.remove(); recit = false; }
 export const actif = () => !!C, occupe = () => recit, fini = () => C.etape >= C.h.etapes.length, etape = () => C.h.etapes[C.etape];
-export const but = () => fini() ? UI[J.E.aide].libre : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === etape().qui);
-export const mots = () => C.h.mots.map(m => [m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots;
-const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => garder('chatter_ch1_' + C.ville, { version: C.h.version || 1, etape: C.etape, retient: C.retient });
+export const but = () => fini() ? UI[J.E.aide].libre.replace('{c}', C.n) : trad(etape().but), cible = () => fini() || recit ? null : J.M.hab.find(p => p.id === etape().qui);
+export const mots = () => C.h.mots.map(m => [m.mot, C.t.langue === J.E.aide ? '' : trad(m)]), titreMots = () => UI[J.E.aide].mots.replace('{c}', C.n);
+const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => garder(cle(C.ville, C.n), { version: C.h.version || 1, etape: C.etape, retient: C.retient });
 /* attendre un geste du joueur, sauf si la conversation est fermée entre-temps */
 const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rompre === non) rompre = null; oui(v); }); });
 
@@ -68,7 +75,7 @@ const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) =>
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.demande;
 
 /* ce que l'histoire donne pour la maison */
-function gagner(pas) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[C.ville] = [...new Set([...(m[C.ville] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
+function gagner(pas, v = C.ville) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[v] = [...new Set([...(m[v] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
 async function jouer(pas, e, apres) {
   /* « apres » : ce qui suit la branche, pour ne pas demander « Suite » juste avant une réponse du joueur */
   for (let i = 0; i < pas.length; i++) {
@@ -130,4 +137,12 @@ export async function accueil(aide, seul) {
   if (seul !== undefined) { $('#r3').replaceChildren(el('span', { className: 'seul', textContent: u.seul[seul] })); return; }
   $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
 }
-export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; b.onclick = () => { $('#fin').classList.remove('la'); garder('chatter_ch1_' + C.ville, {}); delete VUS[C.ville]; J.ville(C.ville, true); }; }
+export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; const jouer = () => { $('#fin').classList.remove('la'); J.ville(C.ville, true); };
+  b.onclick = () => { garder(cle(C.ville, C.n), {}); delete VUS[cle(C.ville, C.n)]; jouer(); };
+  /* le chapitre d'après, s'il existe */
+  let s = $('#chapitresuivant'); if (C.n >= chapitres(C.ville)) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { choisir(C.ville, C.n + 1); jouer(); }; }
+/* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
+export function choixChapitre(v, aide, change) {
+  if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre;
+  $('#r4').replaceChildren(...Array.from({ length: k }, (_, i) => { const b = el('button', { type: 'button', textContent: i + 1, onclick: () => { if (numero(v) === i + 1) return; choisir(v, i + 1); change(); } }); b.setAttribute('aria-label', `${u.chapitre} ${i + 1}`); b.setAttribute('aria-pressed', numero(v) === i + 1); return b; }));
+}

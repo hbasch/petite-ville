@@ -38,7 +38,8 @@
   "au_potager": "In the garden",
   "chez_maya": "With Maya",
   "reste": "There is more to win in the garden and with Maya",
-  "montre_recolte": "Show your harvest to {x}"
+  "montre_recolte": "Show your harvest to {x}",
+  "chapitre": "Chapter"
  },
  "fr": {
   "maison": "Ma maison",
@@ -79,7 +80,8 @@
   "au_potager": "Au potager",
   "chez_maya": "Avec Maya",
   "reste": "Il en reste à gagner au potager et avec Maya",
-  "montre_recolte": "Montre ta récolte à {x}"
+  "montre_recolte": "Montre ta récolte à {x}",
+  "chapitre": "Chapitre"
  },
  "es": {
   "maison": "Mi casa",
@@ -120,6 +122,7 @@
   "au_potager": "En el huerto",
   "chez_maya": "Con Maya",
   "reste": "Quedan más por ganar en el huerto y con Maya",
-  "montre_recolte": "Enséñale tu cosecha a {x}"
+  "montre_recolte": "Enséñale tu cosecha a {x}",
+  "chapitre": "Capítulo"
  }
 }

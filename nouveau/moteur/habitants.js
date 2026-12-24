@@ -54,11 +54,12 @@ function squelette(mesh, c, matiere) {
 }
 const OEIL = new T.SphereGeometry(1, 20, 14), REGARD = 'uniform float soir, style; varying vec3 vL, vN; void main(){ vec2 q = vL.xy; float a = smoothstep(.30, .22, length(q - vec2(-.30, .42))), b = smoothstep(.15, .09, length(q - vec2(.30, -.38))); vec3 c = mix(vec3(.10,.065,.055), vec3(.25,.15,.11), smoothstep(-.1, -1., q.y)*.8); c = mix(c, vec3(1.)*mix(1., .85, soir), a + b*.55); gl_FragColor = vec4(c, .5); }';
 const GEO_OMBRE = new T.CircleGeometry(1, 28).rotateX(-Math.PI / 2);
-/* une variante d'un modèle : les couleurs d'une plage de teintes passent à une autre (« vari » d'un personnage de chapitre) */
-function reteindre(im, { de: [d0, d1], vers, vif = 0, clair = 1 }) {
+/* une variante d'un modèle : les couleurs d'une plage de teintes passent à une autre, ou tout prend une seule teinte en gardant ses clairs et ses foncés (« vari » d'un personnage de chapitre) */
+function reteindre(im, { de: [d0, d1] = [], vers, vif = 0, clair = 1, teinte, sature = d0 < 0 ? .55 : .18 }) {
   const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const id = g.getImageData(0, 0, cv.width, cv.height), a = id.data;
+  if (teinte) { const t = [1, 3, 5].map(k => parseInt(teinte.slice(k, k + 2), 16)); for (let i = 0; i < a.length; i += 4) { const l = Math.min(1.12, (a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11) / 150); for (let c = 0; c < 3; c++) a[i + c] = Math.min(255, t[c] * l); } g.putImageData(id, 0, 0); return cv; }
   for (let i = 0; i < a.length; i += 4) {
-    const r = a[i] / 255, v = a[i + 1] / 255, b = a[i + 2] / 255, x = Math.max(r, v, b), d = x - Math.min(r, v, b); if (!d || x < .25 || d / x < (d0 < 0 ? .55 : .18)) continue; let h = 60 * (x === r ? (v - b) / d : x === v ? (b - r) / d + 2 : (r - v) / d + 4); if (h < d0 || h > d1) continue;
+    const r = a[i] / 255, v = a[i + 1] / 255, b = a[i + 2] / 255, x = Math.max(r, v, b), d = x - Math.min(r, v, b); if (!d || x < .25 || d / x < sature) continue; let h = 60 * (x === r ? (v - b) / d : x === v ? (b - r) / d + 2 : (r - v) / d + 4); if (h < d0 || h > d1) continue;
     const s = Math.max(d / x, vif), y = Math.min(1, x * clair), c = k => { const q = (k + vers / 60) % 6; return 255 * (y - y * s * Math.max(0, Math.min(q, 4 - q, 1))); }; a[i] = c(5); a[i + 1] = c(3); a[i + 2] = c(1);
   }
   g.putImageData(id, 0, 0); return cv;

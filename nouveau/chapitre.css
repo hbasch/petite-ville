@@ -11,6 +11,7 @@
 .objet[data-nombre]:not([data-nombre=""]):after{content:attr(data-nombre);position:absolute;right:-.5rem;top:-.6rem;min-width:1.9rem;height:1.9rem;padding:0 .4rem;border-radius:1rem;background:var(--accent);color:#fff;font:800 1.1rem/1.9rem Figtree,system-ui,sans-serif}
 .montre{display:grid;place-items:center;width:4.8rem;height:4.8rem;border-radius:50%;background:var(--soleil);box-shadow:var(--ombre)}.montre svg{width:3.2rem;height:3.2rem;stroke:none}.montre span{font-size:2.7rem;line-height:1}
 .secoue{animation:secoue .4s!important}@keyframes secoue{25%{margin-left:-.8rem}50%{margin-left:.7rem}75%{margin-left:-.4rem}}
+#chapitresuivant{display:block;margin:0 auto .8rem;min-height:3.2rem;padding:0 2.2rem;border-radius:99px;background:var(--soleil);color:var(--encre);font-weight:800;font-size:1.2rem;box-shadow:0 .3rem 0 var(--rebord),var(--ombre)}
 #rejouer{display:block;margin:.8rem auto 0;padding:.4rem;text-decoration:underline;font-weight:700}
 @media(max-width:760px){.objet{min-width:4.4rem;height:4.6rem}.objet svg{width:3rem;height:3rem}.objet span{font-size:2.6rem}}
 .ardoise{display:grid;grid-template-columns:auto auto;gap:.2rem .8rem;align-items:center;width:max-content;margin:0 0 .4rem;padding:.7rem 1.1rem;border-radius:var(--rayon);border:.35rem solid #a8733f;background:#2f3a36;color:#fdf6e3;font-weight:800;font-size:1.2rem;box-shadow:var(--ombre)}.ardoise dd{margin:0}.ardoise svg{display:block;width:1.8rem;height:1.8rem;stroke:none}.ardoise span{font-size:1.5rem;line-height:1.2}

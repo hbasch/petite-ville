@@ -4,7 +4,7 @@ import json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__)); TEXTES, SORTIE = ICI + '/../../histoires/', ICI + '/../langues/chapitres/'
 VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es']), 'edimbourg': ('en', ['fr', 'es'])}
 FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1'}
-QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafor', 'Okafor': 'okafor', 'Monsieur Okafor': 'okafor', 'Sam': 'sam', 'Doña Meche': 'meche', 'Cliente': 'meche', 'Rosa': 'rosa', 'Don Leo': 'leo', 'Leo': 'leo', 'Tom': 'tom', 'Pemberton': 'pemberton', 'Monsieur Pemberton': 'pemberton', 'Mrs Patel': 'patel', 'Fiona': 'fiona', 'Jack': 'jack', 'PC Jones': 'jones', 'Mr Okafor': 'okafor', 'Mr Pemberton': 'pemberton', 'Mrs Brodie': 'brodie', 'Opératrice': 'operator', 'Ciré jaune': 'thief', 'Agent Morel': 'jones', 'Madame Brodie': 'brodie', 'Oficial Juárez': 'jones', 'Don Ernesto': 'pemberton'}
+QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafor', 'Okafor': 'okafor', 'Monsieur Okafor': 'okafor', 'Sam': 'sam', 'Doña Meche': 'meche', 'Cliente': 'meche', 'Rosa': 'rosa', 'Don Leo': 'leo', 'Leo': 'leo', 'Tom': 'tom', 'Pemberton': 'pemberton', 'Monsieur Pemberton': 'pemberton', 'Mrs Patel': 'patel', 'Fiona': 'fiona', 'Jack': 'jack', 'PC Jones': 'jones', 'Mr Okafor': 'okafor', 'Mr Pemberton': 'pemberton', 'Mrs Brodie': 'brodie', 'Opératrice': 'operator', 'Ciré jaune': 'thief', 'Agent Morel': 'jones', 'Madame Brodie': 'brodie', 'Oficial Juárez': 'jones', 'Don Ernesto': 'pemberton', 'Mr Fraser': 'fraser', 'Mrs MacLeod': 'macleod', 'Le chat': 'chat'}
 
 def lignes(nom):
     """toutes les lignes de tableau d'un fichier, avec le titre qui les précède"""
@@ -40,8 +40,10 @@ def voix(langue, *textes):
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     for ville, (langue, aides) in VILLES.items():
-        f = FICHIERS[ville]; a, b = repliques(f, aides), repliques(f + '-niveau2', aides); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
-        d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', aides)}
-        d['voix'] = voix(langue, *[(r['qui'], n[0]) for r in d['repliques'].values() for n in r['niveaux']], *[(q, n[0]) for q, l in d['bavardages'].items() for m in l for n in m])
-        with open(SORTIE + ville + '-1.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-        print(ville, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards,', len(d['voix']), 'voix')
+        nom, n = FICHIERS[ville][:-2], 1
+        while os.path.exists(TEXTES + f'{nom}-{n}.md'):
+            f = f'{nom}-{n}'; a, b = repliques(f, aides), repliques(f + '-niveau2', aides); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
+            d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', aides)}
+            d['voix'] = voix(langue, *[(r['qui'], t[0]) for r in d['repliques'].values() for t in r['niveaux']], *[(q, t[0]) for q, l in d['bavardages'].items() for m in l for t in m])
+            with open(SORTIE + f'{ville}-{n}.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
+            print(ville, n, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards,', len(d['voix']), 'voix'); n += 1
