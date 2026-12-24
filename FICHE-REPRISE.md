@@ -6,11 +6,11 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
-## 24/12 : vidéos TikTok refaites
+## 24/12 : deux vidéos TikTok du nouveau jeu
 
-- Deux nouvelles vidéos à la place de principe-a et principe-b (jamais publiées) : « la cliente » (quiz du prix chez Tom) et « la valise » (le vol, avec le replay). Fichiers et légendes : `tiktok/semaine-2026-12-21/` dans les fichiers du projet.
-- Images : l'enregistrement du joueur du 10/12, donc **l'ancien jeu**. Pour montrer le nouveau, il faut un enregistrement du nouveau (Claude ne filme pas).
-- Montage : composition Remotion `Histoire` (`outils/tiktok/remotion/src/Histoire.tsx`) : répliques du jeu dans une feuille noire qui recouvre la bulle coupée, choix A/B avec compte à rebours, replay avec cercle. Scénarios dans `plans-cliente.json` et `plans-valise.json`.
+- « La salsa » (Lupita, Coyoacán) et « Choisis ta ville » (Coyoacán, Montmartre, Édimbourg), montées et vérifiées. Fichiers et légendes : `tiktok/nouveau-jeu/` dans les fichiers du projet. **Pas encore publiées** au moment d'écrire : l'utilisateur choisit le fichier dans TikTok Studio, Claude publie.
+- « La cliente » et « la valise » (ancien jeu) **ne sont pas à publier** : il veut le nouveau jeu dans les vidéos.
+- Tournage par Claude, avec son accord pour ces vidéos : `outils/tiktok/tournage/film.js` (image par image, un fichier `.json` par scène : trajet, dialogue, qui parle quand). Montage : composition Remotion `Histoire`, `plans-salsa.json` et `plans-villes.json`.
 
 ## 22/12 : nouveau départ
 

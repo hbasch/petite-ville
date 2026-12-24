@@ -1,0 +1,1 @@
+{"lieu": "coyoacan-affiche-jour", "zoom": 0.82, "cacher": ["meche", "okafor", "sam", "maya"], "points": [[0.5, -4.6], [-2.8, -4.0], [-5.2, -1.2], [-6.4, 1.8], [-6.6, 3.0]], "actions": [{"f": 150, "parler": "lupita"}], "parle": [["lupita", 240, 384], ["lupita", 840, 990]]}

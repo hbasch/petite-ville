@@ -4,10 +4,10 @@ import {Audio} from '@remotion/media';
 
 // Une petite scène jouée : plans tirés des enregistrements du joueur, répliques du jeu, question au spectateur.
 // Tous les temps sont en secondes depuis le début de la vidéo, sauf « debut » (dans le fichier).
-type Plan = {fichier: string; debut: number; duree: number; gel?: number; zoom?: {x: number; y: number; k: number}};
+type Plan = {fichier: string; debut: number; duree: number; gel?: number; zoom?: {x: number; y: number; k: number; de?: number}};
 type Titre = {t: number; d: number; texte: string; petit?: string; y: number};
-type Feuille = {t: number; d: number; qui: string; texte: string};
-type Choix = {t: number; revele: number; fin: number; a: string; b: string; bon: 'a' | 'b'};
+type Feuille = {t: number; d: number; qui: string; texte: string; aide?: string};
+type Choix = {t: number; revele: number; fin: number; a: string; b: string; bon: 'a' | 'b'; taille?: number; y?: number};
 type Cercle = {t: number; d: number; x: number; y: number; r: number};
 export type PropsHistoire = {
   musique: string; volumeMusique: number;
@@ -34,7 +34,7 @@ const PlanVideo: React.FC<{x: Plan; premier: boolean}> = ({x, premier}) => {
   const {fps} = useVideoConfig();
   const video = <OffthreadVideo src={staticFile(x.fichier)} trimBefore={Math.round(x.debut * fps)} muted />;
   const arret = Math.round(x.duree * fps);
-  const k = x.zoom ? interpolate(f, [0, arret + 20], [1, x.zoom.k], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 1;
+  const k = x.zoom ? interpolate(f, [0, arret + 20], [x.zoom.de ?? 1, x.zoom.k], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)}) : 1;
   return (
     <AbsoluteFill style={{opacity: premier ? 1 : interpolate(f, [0, FONDU * fps], [0, 1], {extrapolateRight: 'clamp'}), transform: `scale(${k})`, transformOrigin: x.zoom ? `${x.zoom.x}px ${x.zoom.y}px` : undefined}}>
       {x.gel && f >= arret ? <Freeze frame={arret}>{video}</Freeze> : video}
@@ -64,6 +64,7 @@ const FeuilleVue: React.FC<{x: Feuille; suite: boolean; reste: boolean}> = ({x, 
       <div style={{position: 'absolute', top: 36, left: 64, right: 140, opacity: e}}>
         <div style={{...police, fontSize: 40, fontWeight: 800, color: AMBRE}}>{x.qui}</div>
         <div style={{...police, fontSize: 66, lineHeight: 1.16, letterSpacing: '-0.015em', marginTop: 12}}>{x.texte}</div>
+        {x.aide ? <div style={{...police, fontSize: 46, fontWeight: 700, lineHeight: 1.2, color: '#d5d5da', marginTop: 16}}>{x.aide}</div> : null}
       </div>
     </div>
   );
@@ -78,13 +79,13 @@ const ChoixVue: React.FC<{x: Choix}> = ({x}) => {
     const bon = f >= r && id === x.bon;
     const faux = f >= r && id !== x.bon;
     return (
-      <div style={{...police, flex: 1, height: 170, borderRadius: 30, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, fontSize: 82, letterSpacing: '-0.02em', background: bon ? '#138a4b' : NOIR, opacity: faux ? 0.45 : 1, transform: `scale(${bon ? 1 + 0.07 * rebond : 1})`}}>
+      <div style={{...police, flex: 1, height: 170, borderRadius: 30, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 26, fontSize: x.taille ?? 82, letterSpacing: '-0.02em', background: bon ? '#138a4b' : NOIR, opacity: faux ? 0.45 : 1, transform: `scale(${bon ? 1 + 0.07 * rebond : 1})`}}>
         <span style={{color: bon ? 'white' : AMBRE, fontSize: 60}}>{bon ? '✓' : id.toUpperCase()}</span>{texte}
       </div>
     );
   };
   return (
-    <div style={{position: 'absolute', top: 1112, left: 56, right: 130, opacity: Math.min(e, s)}}>
+    <div style={{position: 'absolute', top: x.y ?? 1112, left: 56, right: 130, opacity: Math.min(e, s)}}>
       <div style={{display: 'flex', gap: 24, transform: `translateY(${(1 - e) * 60}px)`}}>{carte('a', x.a)}{carte('b', x.b)}</div>
       <div style={{height: 16, borderRadius: 8, marginTop: 24, background: 'rgba(17,17,20,.45)', opacity: f < r ? 1 : 0}}>
         <div style={{height: 16, borderRadius: 8, width: `${reste * 100}%`, background: AMBRE}} />

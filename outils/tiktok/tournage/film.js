@@ -13,7 +13,10 @@ await p.evaluate(s=>{window.ARRET=1;SEME(99);const R=JEU.R,vrai=R.render;window.
  // courbe lisse par les points (Catmull-Rom)
  const P=s.points,C=[];const q=i=>P[Math.max(0,Math.min(P.length-1,i))];for(let i=0;i<P.length-1;i++)for(let k=1;k<=24;k++){const u=k/24,f=j=>{const a=q(i-1)[j],b=q(i)[j],c=q(i+1)[j],d=q(i+2)[j];return .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u)};C.push([f(0),f(1)])}
  window.MAUVAIS=C.filter(c=>!JEU.sol.libre(...c)).length;m.cap=Math.atan2(C[1][0]-C[0][0],-(C[1][1]-C[0][1]));window.T=0;
- for(let i=0;i<120;i++){JEU.pas(1/20,T);T+=1/20}m.trajet=C;for(let i=0;i<(s.avance??20);i++){JEU.pas(1/60,T);T+=1/60}},s);
-await p.evaluate(()=>0);console.log('points bloqués',await p.evaluate(()=>MAUVAIS));if(+A)await p.evaluate(n=>{for(let i=0;i<n;i++){JEU.pas(1/60,T);T+=1/60}},+A);await p.evaluate(()=>DESSINE(1));
-const pas=+process.env.PAS||1;const t0=Date.now();for(let i=+A;i<+Z;i+=pas){const d=await p.evaluate(k=>{for(let i=0;i<k;i++){if(i===k-1)DESSINE(1);else DESSINE(0);JEU.pas(1/60,T);T+=1/60}return document.querySelector('#toile').toDataURL('image/jpeg',.95)},pas);fs.writeFileSync(`${OUT}/${String(i).padStart(5,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}
+ for(let i=0;i<120;i++){JEU.pas(1/20,T);T+=1/20}m.trajet=C;window.F=-(s.avance??20);
+ const hab=id=>JEU.M.hab.find(h=>h.id===id);window.UN=()=>{for(const e of s.actions||[]){if(e.f===F){if(e.parler)JEU.parler(hab(e.parler));if(e.va)JEU.moi.trajet=e.va;if(e.vue!=null)JEU.cam.vue=e.vue}}
+  if(s.parle)for(const id of new Set(s.parle.map(x=>x[0])))hab(id).parle=s.parle.some(([q,a,b])=>q===id&&F>=a&&F<b)?.1:0;JEU.pas(1/60,T);T+=1/60;F++};
+ if(s.vue){JEU.cam.vue=true;for(let i=0;i<80;i++){JEU.pas(1/20,T);T+=1/20}}while(F<0)UN()},s);
+await p.evaluate(()=>0);console.log('points bloqués',await p.evaluate(()=>MAUVAIS+' '+JEU.M.hab.filter(h=>!h.cache).map(h=>h.id+' '+h.x.toFixed(1)+','+h.y.toFixed(1)).join(' | ')));if(+A)await p.evaluate(n=>{for(let i=0;i<n;i++)UN()},+A);await p.evaluate(()=>DESSINE(1));
+const pas=+process.env.PAS||1;const t0=Date.now();for(let i=+A;i<+Z;i+=pas){const d=await p.evaluate(k=>{for(let i=0;i<k;i++){if(i===k-1)DESSINE(1);else DESSINE(0);UN()}return document.querySelector('#toile').toDataURL('image/jpeg',.95)},pas);fs.writeFileSync(`${OUT}/${String(i).padStart(5,'0')}.jpg`,Buffer.from(d.split(',')[1],'base64'))}
 console.log('fini',A,Z,Date.now()-t0);await b.close()})()
