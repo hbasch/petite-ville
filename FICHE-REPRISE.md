@@ -47,10 +47,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 24/12 : une version suédoise pour grand débutant (`nouveau/`)
 
 - Demande de l'utilisateur : « ajoute aussi une version suédoise, je veux tester pour moi pour voir si je peux apprendre, j'ai aucune connaissance ». Fait : **Stockholm**, place Stortorget sous la neige, chapitre 1 « Vem tog bullen? » (11 scènes, 109 répliques, 12 mots au carnet). Lien direct : `nouveau/#stockholm-maquette-jour`. **À juger par lui.**
-- Pour un débutant complet : prononciation écrite sous chaque phrase (aide en français seulement), bouton pour réécouter, ralenti au deuxième appui, un seul niveau, dernière scène sans traduction.
+- Pour un débutant complet : prononciation écrite sous chaque phrase (aide en français seulement), bouton pour réécouter lentement, un seul niveau, dernière scène sans traduction.
+- **Deuxième demande (24/12, 18 h 37) : « améliore encore »**, sans autre précision. Lu comme : Stockholm et l'apprentissage. Fait, sans aucun crédit :
+  - la place : vrais sapins à la place des arbres ronds, étals de Noël, chèvre de paille, luge, neige tassée ; plus rien ne cache un habitant pendant qu'on lui parle ;
+  - le mot à mot (108 mots, 30 remarques : `histoires/stockholm-mots.md`), dix-neuf phrases à retrouver soi-même, la traduction qui s'efface quand on connaît les mots, et les sept bougies, une révision espacée. Mode d'emploi : `nouveau/LISEZMOI.md`, « Retenir ce qu'on entend ».
+  - Sa partie commencée est gardée. « Rejouer le chapitre », sur la carte de fin et maintenant dans les réglages (dans toutes les villes), montre les exercices depuis le début.
 - **Voix** : seulement les habitants (sa décision du 24/12), 79 répliques, environ 906 crédits. Les phrases du joueur restent écrites. Voix et méthode : `outils/voix/CASTING.md`.
 - Textes : `histoires/stockholm-1.md` et `stockholm-1-bavardages.md`, écrits par Claude, sans relecture par un Suédois.
-- Pas fait : maison à meubler à Stockholm, chapitre 2, essai sur un vrai iPhone.
+- Pas fait : maison à meubler à Stockholm, chapitre 2, essai sur un vrai iPhone, micro en suédois avec une vraie voix.
 
 ## 24/12 : le français pour un joueur turc
 

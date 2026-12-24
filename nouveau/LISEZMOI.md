@@ -19,6 +19,8 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Plusieurs chapitres par ville.** `histoires/chapitres.json` dit combien chaque ville en a (1 si elle n'y est pas) ; `histoires/<ville>-<n>.json` et `langues/chapitres/<ville>-<n>.json` pour chacun, `chapitres.py` les fait tous. Le joueur choisit sur l'accueil (ligne « Chapitre », cachée quand il n'y en a qu'un) et un bouton propose le suivant à la fin. En mémoire : `chatter_chapitre_<ville>` (celui en cours) et `chatter_ch<n>_<ville>` (l'avancée de chacun). Lien direct : `#edimbourg-maquette-jour-ch2`. Commencer un chapitre plus loin donne les meubles des précédents.
 
+**Repartir du début** : « Rejouer le chapitre » est sur la carte de fin et, dès la deuxième étape, dans les réglages (un deuxième appui confirme). La maison, le carnet et ce que le joueur a appris restent.
+
 **Écrire un nouveau chapitre** : `atelier/textes.py` fait les trois `.md` à partir de deux fichiers serrés (une ligne par réplique, voir son en-tête ; `textes.py <répliques> <bavardages> <nom> <langue> <aides> <titre>`, avec autant de colonnes d'aide qu'il en faut) ; ensuite on corrige dans les `.md`. Une réplique reprise mot pour mot garde sa voix. Un personnage peut reprendre un modèle sous d'autres couleurs avec `vari` : une règle ou une liste, `{de: [teinte, teinte], vers, vif, clair, sature}` ou `{teinte: '#…'}` (Mr Fraser vient de Sam, Mrs MacLeod de Mrs Brodie, Marmalade du chat gris, M. Garnier de Sam, Mme Delage de Fiona) ; `sombre: 0.4` limite une règle aux tons plus foncés que cette valeur.
 
 **L'histoire jusqu'ici et le journal.** `resume` (une phrase par langue d'aide) dans le déroulé s'affiche au début du chapitre, avant la première mission. Toucher l'objectif ouvre le journal : le résumé, puis les missions faites et celle en cours (`journal()` dans `chapitre.js`).
@@ -81,9 +83,23 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 ## Une langue pour grand débutant (Stockholm)
 
 - **« Se lit »** : une sixième colonne dans `../histoires/stockholm-1*.md` donne la prononciation écrite pour un francophone. `SELIT` dans `atelier/chapitres.py` dit pour quelle langue d'aide elle vaut ; le jeu ne l'affiche que dans cette langue. Même méthode pour une autre ville : ajouter la colonne et une ligne à `SELIT`.
-- **Réécouter** : `#redire` sur la bulle, et une oreille sur les réponses qui ont un enregistrement. Le deuxième appui de suite est ralenti (`voix(fichier, lent)` dans `jeu.js`).
+- **Réécouter** : `#redire` sur la bulle rejoue la réplique lentement, puis normalement au deuxième appui ; l'oreille des réponses fait l'inverse, car on n'a pas encore entendu la phrase (`oreille()` et `voix(fichier, lent)` dans `jeu.js`).
 - **Un seul niveau** : `SEUL` dans `jeu.js` donne le niveau d'une ville qui n'en a qu'un (0 pour le suédois) ; l'accueil affiche alors une phrase à la place du choix.
 - **La neige** : `"air": "neige"` dans `ville.json`.
+
+### Retenir ce qu'on entend (`moteur/apprendre.js`)
+
+Ce module ne s'allume que dans une ville qui a un mot à mot. Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
+
+- **Le mot à mot** : `../histoires/<ville>-mots.md`, un tableau « Mots » (mot, sens en français, anglais, espagnol, prononciation) et un tableau « Remarques » (une règle en une ligne). Un mot survolé ou touché dans la bulle s'ouvre ; dans les réponses, seulement au survol. `atelier/chapitres.py` le range dans `langues/chapitres/<ville>-1.json` et s'arrête si un mot d'une réplique manque. Les prénoms sont dans `NOMS`.
+- **Les phrases à retrouver** : `rappels` dans `histoires/<ville>-1.json`, `{réplique: [mots en trop]}`, ou `[autres répliques]` si la phrase est trop courte pour être démontée. Le joueur touche les mots dans l'ordre, ou dit la phrase au micro ; « Voir la phrase » donne la réponse. Ne demander que des phrases déjà lues une fois.
+- **Le voile** : la traduction d'un habitant se cache quand tous ses mots ont été vus deux fois (`SUS`) ; on la touche pour vérifier.
+- **Les sept bougies** : le pas `{"revoir": 1}` les ouvre dans l'histoire, puis un bouton rond reste en haut à droite. Les phrases viennent de `cartes`, les plus utiles d'abord. Une phrase sue revient après 1, 3, 7, 14 puis 30 jours ; une phrase manquée, le lendemain.
+- **Réglage** : « Phrases à retrouver : oui / non » coupe les rappels et le voile. La scène sans aide n'a rien de tout cela.
+- Textes : `langues/apprendre.json` (français, anglais, espagnol). Habillage : `apprendre.css`. Mémoire du joueur : `chatter_appris_<ville>`.
+- L'essai `atelier/essais/chapitres.js` répond aussi à ces panneaux (`JEU.attendu` donne le bon bouton) et se trompe exprès une fois sur trois.
+
+**Pour une autre ville** : écrire son `<ville>-mots.md`, ajouter `rappels`, `cartes` et un pas `revoir` à son histoire, relancer `chapitres.py`. Les sept bougies sont un décor suédois : dessiner autre chose (`FENETRE`) ailleurs.
 
 ## Le micro
 

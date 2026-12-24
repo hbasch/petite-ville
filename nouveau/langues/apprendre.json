@@ -1,0 +1,83 @@
+{
+ "fr": {
+  "mots": "À toi : touche les mots dans l'ordre",
+  "phrase": "À toi : quelle est la bonne phrase ?",
+  "voir": "Voir la phrase",
+  "voile": "Tu connais ces mots. Touche ici pour vérifier.",
+  "astuces": {
+   "lit": "En rouge, la prononciation. La syllabe forte est en MAJUSCULES.",
+   "mot": "Passe sur un mot, ou touche-le : tu verras son sens.",
+   "oreille": "Le bouton jaune répète la phrase, lentement puis normalement."
+  },
+  "bougies": "Les sept bougies",
+  "but": "En décembre, presque chaque fenêtre suédoise a son chandelier à sept bougies. Retrouve sept phrases pour allumer le tien.",
+  "allumer": "Allumer",
+  "plus_tard": "Plus tard",
+  "entends": "Écoute. Qu'est-ce que ça veut dire ?",
+  "sens": "Qu'est-ce que ça veut dire ?",
+  "suite": "Suite",
+  "fermer": "Fermer",
+  "allumee": "Ta fenêtre est allumée !",
+  "resultat": "{b} phrases sur {n} du premier coup.",
+  "demain": "Les bougies s'éteignent dans la nuit. Reviens demain en rallumer sept.",
+  "exercices": "Phrases à retrouver",
+  "oui": "Oui",
+  "non": "Non",
+  "bilan": "Tu as rencontré {m} mots.",
+  "justes": "Phrases retrouvées du premier coup : {b} sur {n}."
+ },
+ "en": {
+  "mots": "Your turn: tap the words in order",
+  "phrase": "Your turn: which is the right sentence?",
+  "voir": "Show the sentence",
+  "voile": "You know these words. Tap here to check.",
+  "astuces": {
+   "lit": "In red, how to say it. The stressed syllable is in CAPITALS.",
+   "mot": "Point at a word, or tap it, to see what it means.",
+   "oreille": "The yellow button repeats the sentence, slowly, then at normal speed."
+  },
+  "bougies": "The seven candles",
+  "but": "In December, almost every Swedish window has a candlestick with seven candles. Find seven sentences to light yours.",
+  "allumer": "Light it",
+  "plus_tard": "Later",
+  "entends": "Listen. What does it mean?",
+  "sens": "What does it mean?",
+  "suite": "Next",
+  "fermer": "Close",
+  "allumee": "Your window is lit!",
+  "resultat": "{b} sentences out of {n} at the first try.",
+  "demain": "The candles go out overnight. Come back tomorrow to light seven more.",
+  "exercices": "Sentences to find",
+  "oui": "Yes",
+  "non": "No",
+  "bilan": "You have met {m} words.",
+  "justes": "Sentences found at the first try: {b} out of {n}."
+ },
+ "es": {
+  "mots": "Te toca: pulsa las palabras en orden",
+  "phrase": "Te toca: ¿cuál es la frase correcta?",
+  "voir": "Ver la frase",
+  "voile": "Conoces estas palabras. Toca aquí para comprobar.",
+  "astuces": {
+   "lit": "En rojo, cómo se pronuncia. La sílaba fuerte va en MAYÚSCULAS.",
+   "mot": "Pasa por una palabra, o tócala, para ver qué significa.",
+   "oreille": "El botón amarillo repite la frase, primero despacio y luego normal."
+  },
+  "bougies": "Las siete velas",
+  "but": "En diciembre, casi todas las ventanas suecas tienen un candelabro de siete velas. Encuentra siete frases para encender el tuyo.",
+  "allumer": "Encender",
+  "plus_tard": "Más tarde",
+  "entends": "Escucha. ¿Qué quiere decir?",
+  "sens": "¿Qué quiere decir?",
+  "suite": "Seguir",
+  "fermer": "Cerrar",
+  "allumee": "¡Tu ventana está encendida!",
+  "resultat": "{b} frases de {n} a la primera.",
+  "demain": "Las velas se apagan durante la noche. Vuelve mañana para encender siete más.",
+  "exercices": "Frases por encontrar",
+  "oui": "Sí",
+  "non": "No",
+  "bilan": "Has conocido {m} palabras.",
+  "justes": "Frases encontradas a la primera: {b} de {n}."
+ }
+}
