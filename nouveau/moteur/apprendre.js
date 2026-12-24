@@ -1,0 +1,134 @@
+/* Apprendre : ce qui aide un grand débutant à retenir. Ne sert que dans une ville qui a un mot à mot (histoires/<ville>-mots.md, rangé par atelier/chapitres.py).
+   - le mot à mot : un mot suédois, survolé ou touché, donne son sens, sa prononciation et parfois une remarque ;
+   - les rappels : le joueur retrouve lui-même une phrase, mot par mot, au lieu de la lire. « rappels » dans l'histoire : {réplique: [mots intrus]}, ou [autres répliques] quand la phrase se choisit d'un bloc ;
+   - le voile : la traduction d'un habitant se cache quand tous ses mots ont déjà été vus deux fois ; on la touche pour vérifier ;
+   - les sept bougies : sept phrases à retrouver, prises dans « cartes » (dans l'histoire, les plus utiles d'abord). Une phrase sue revient après 1, 3, 7, 14 puis 30 jours.
+   La mémoire du joueur est dans « chatter_appris_<ville> ». */
+import { sons, silence } from './interface.js';
+const $ = s => document.querySelector(s), el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants.filter(x => x !== '' && x != null)); return e; };
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
+const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
+const SUS = 2, BOUGIES = 7, JOURS = [0, 1, 3, 7, 14, 30], QUITTER = Symbol('plus tard');
+/* A : ce que le joueur a appris ici, null dans une ville sans mot à mot ; O : ce que chapitre.js prête ; bonne : le bouton attendu (pour l'essai automatique) */
+let J = null, C = null, O = null, T = null, A = null, bonne = null, ouverte = false;
+const t = () => T[J.E.aide] || T.en, cle = () => 'chatter_appris_' + C.ville, sauver = () => garder(cle(), A), langueAide = () => Math.max(0, C.t.aides.indexOf(J.E.aide));
+export const preparer = async () => { T = T || await fetch('langues/apprendre.json').then(r => r.json()); }, attendu = () => bonne?.(), ouvert = () => ouverte;
+
+/* ---------- la mémoire ---------- */
+export function commencer(c, jeu, outils) {
+  fermer(); J = jeu; C = c; O = outils; A = c.t.mots ? { mots: {}, vues: {}, cartes: {}, astuces: {}, essais: 0, justes: 0, jour: 0, oui: true, ...lire(cle(), {}) } : null;
+  $('#trad').classList.remove('voile'); reglage();
+  if (A) {
+    const passees = C.h.etapes.slice(0, C.etape), parcourir = l => { for (const s of l || []) if (typeof s === 'string') vue(s, O.replique(s).textes[0]); else { (s.choix || []).forEach(parcourir); if (s.dis) vue(s.dis, O.replique(s.dis).textes[0]); parcourir(s.alors); } };
+    if (!Object.keys(A.vues).length) passees.forEach(e => parcourir(e.suite)); /* une partie commencée avant l'arrivée de ce module */
+    if (passees.some(e => e.suite.some(s => s.revoir))) A.lieu = 1; sauver();
+  } bouton();
+}
+/* une phrase en morceaux : t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då ») reste d'un bloc */
+function morceaux(phrase) {
+  const l = [...phrase.matchAll(/[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
+  for (let i = 0; i < l.length; i++) {
+    let j = Math.min(l.length - 1, i + 2); while (j > i && !C.t.mots[phrase.slice(l[i].index, fin(l[j])).toLowerCase()]) j--;
+    const x = phrase.slice(l[i].index, fin(l[j])), m = x.toLowerCase(); out.push({ t: x, m: C.t.mots[m] ? m : null, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
+  } return out;
+}
+/* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
+export function vue(k, texte) { if (!A) return; for (const { m } of morceaux(texte)) if (m) A.mots[m] = (A.mots[m] || 0) + 1; if (k) A.vues[k] = 1; sauver(); }
+const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.length > 0 && l.every(q => A.mots[q.m] >= SUS); };
+
+/* ---------- la bulle : mot à mot, voile et premières astuces ---------- */
+/* chapitre.js l'appelle juste après avoir montré la réplique d'un habitant */
+export function entendre(k, textes) {
+  cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
+  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && !O.sansAide()) { A.astuces[i] = 1; $('#bulle').append(el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] })); } vue(k, textes[0]);
+}
+function mot(texte, m, touche) {
+  const b = el('span', { className: 'mot', textContent: texte }), souris = e => e.pointerType === 'mouse'; b.onpointerenter = e => souris(e) && gloser(b, m); b.onpointerleave = e => souris(e) && cacher(); if (!touche) return b;
+  b.tabIndex = 0; b.setAttribute('role', 'button'); b.onclick = () => gloser(b, m); b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); gloser(b, m); } }; return b;
+}
+const habille = (texte, touche) => morceaux(texte).flatMap(({ t: x, m, s }) => [m ? mot(x, m, touche) : x, s]);
+/* la phrase est écrite : chaque mot s'ouvre au toucher. Dans les réponses, seulement au survol : les toucher, c'est répondre */
+document.addEventListener('ecrit', () => { const d = $('#dit'); if (A && d.lang === C.t.langue && !O.sansAide()) d.replaceChildren(...habille(d.textContent, true)); });
+export function reponses() { if (A && !O.sansAide()) for (const b of document.querySelectorAll('#reponses .rep')) if (b.firstChild?.nodeType === 3) b.firstChild.replaceWith(...habille(b.firstChild.data, false)); }
+function gloser(b, m) {
+  const i = langueAide(), q = C.t.mots[m], note = C.t.remarques[m]?.[i], g = $('#glose') || document.body.appendChild(el('div', { id: 'glose' })); g.setAttribute('role', 'tooltip'); g.lang = J.E.aide;
+  g.replaceChildren(el('b', { textContent: m, lang: C.t.langue }), ...(C.t.selit === J.E.aide ? [el('em', { textContent: q[C.t.aides.length] })] : []), el('span', { textContent: q[i] }), ...(note ? [el('small', { textContent: note })] : [])); g.classList.add('la');
+  const r = b.getBoundingClientRect(), x = r.left + r.width / 2, w = g.offsetWidth / 2 + 8, X = Math.max(w, Math.min(innerWidth - w, x)), haut = r.top - g.offsetHeight - 14; g.classList.toggle('dessous', haut < 6); g.style.left = X + 'px'; g.style.top = (haut < 6 ? r.bottom + 12 : haut) + 'px'; g.style.setProperty('--x', x - X + 'px');
+}
+function cacher() { $('#glose')?.classList.remove('la'); }
+addEventListener('pointerdown', e => { if (!e.target.closest?.('.mot')) cacher(); }, true); addEventListener('resize', cacher);
+
+/* ---------- retrouver une phrase ---------- */
+const faits = new Set(); /* une phrase n'est demandée qu'une fois par conversation */
+export const conversation = () => faits.clear(), rappel = k => !!(A?.oui && C.h.rappels?.[k] && !O.sansAide() && !faits.has(k));
+/* les intrus d'une phrase : des mots, ou d'autres phrases entières si elle est trop courte pour être démontée */
+function intrus(k, texte) {
+  const l = C.h.rappels?.[k]; if (l) return l.map(x => C.t.repliques[x] ? { phrase: O.replique(x).textes[0] } : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
+  if (m.length < 2) return melange(C.h.cartes.filter(x => x !== k && C.t.repliques[x].qui === 'joueur')).slice(0, 2).map(x => ({ phrase: O.replique(x).textes[0] })); return melange(Object.keys(A.mots).filter(x => !connus.has(x) && !x.includes(' '))).slice(0, m.length > 3 ? 1 : 2);
+}
+/* le panneau : le sens, la phrase à trous, les mots mélangés. On ne pose que le bon mot, au bon endroit ; après deux erreurs, il brille.
+   fini('juste') du premier coup, fini('faute') sinon, fini('voir') si le joueur demande la phrase */
+function panneau(k, textes, fini) {
+  const m = morceaux(textes[0]), faux = intrus(k, textes[0]), bloc = !!faux[0]?.phrase, d = el('div', { className: 'composer' }), trous = el('p', { className: 'trous', lang: C.t.langue }), pieces = el('div', { className: bloc ? 'phrases' : 'tuiles', lang: C.t.langue }); let rang = 0, rates = 0, fautes = 0, dit = null;
+  const nom = q => q.m || q.t, montrer = () => trous.replaceChildren(...m.flatMap((q, i) => [i < rang ? q.t : el('i', { className: i === rang ? 'trou ici' : 'trou' }), q.s])), juste = b => bloc ? b.textContent === textes[0] : b.textContent === nom(m[rang]);
+  const reussi = () => { if (d.classList.contains('trouvee')) return; bonne = null; rang = m.length; J.taire(); dit?.remove(); d.classList.add('trouvee'); pieces.replaceChildren(...(textes[2] ? [el('em', { textContent: textes[2] })] : [])); montrer(); d.append(trous, pieces); sons.trouve(); J.moi.parle = .8; J.voix(textes[3]); setTimeout(() => fini(fautes ? 'faute' : 'juste'), textes[3] ? 1900 : 1300); };
+  const essayer = b => {
+    if (!juste(b)) { fautes++; secouer(b); sons.rate(); if (bloc) { b.disabled = true; b.classList.add('place'); } if (++rates > 1) [...pieces.children].find(x => !x.disabled && juste(x))?.classList.add('brille'); return; }
+    if (bloc) return reussi(); b.disabled = true; b.classList.add('place'); b.classList.remove('brille'); rang++; rates = 0; sons.pose(rang); montrer(); if (rang === m.length) reussi();
+  };
+  let noms = melange(bloc ? [textes[0], ...faux.map(q => q.phrase)] : [...m.map(nom), ...faux]); while (!bloc && m.length > 1 && noms[0] === nom(m[0])) noms = melange(noms);
+  pieces.append(...noms.map((x, i) => { const b = el('button', { type: 'button', className: bloc ? 'rep' : 'tuile', textContent: x }); b.style.setProperty('--i', i); b.onclick = () => essayer(b); return b; }));
+  montrer(); d.append(el('p', { className: 'consigne', lang: J.E.aide }, el('small', { textContent: bloc ? t().phrase : t().mots }), el('span', { textContent: textes[1] })), ...(bloc ? [] : [trous]), pieces);
+  bonne = () => [...pieces.children].find(x => !x.disabled && juste(x)); const bas = el('div', { className: 'bas' }); dit = bas; const mic = J.micro([[textes, reussi]]); if (mic) bas.append(mic); bas.append(el('button', { type: 'button', className: 'voir', lang: J.E.aide, textContent: t().voir, onclick: () => { bonne = null; J.taire(); fini('voir'); } })); d.append(bas); return d;
+}
+/* dans un dialogue : à la place des réponses */
+export function composer(k, textes, fini) { faits.add(k); $('#reponses').replaceChildren(panneau(k, textes, r => { A.essais++; if (r === 'juste') A.justes++; sauver(); fini(r); })); J.attendre(); }
+
+/* ---------- les sept bougies ---------- */
+const FENETRE = () => { const x = i => 108 + i * 34, y = i => 150 - (3 - Math.abs(i - 3)) * 22; return `<svg viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="nuit" x2="0" y2="1"><stop stop-color="#141c3d"/><stop offset="1" stop-color="#3d4f86"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb648" stop-opacity=".38"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></radialGradient></defs>
+<rect width="420" height="200" rx="16" fill="#fffaf0"/><rect x="12" y="12" width="396" height="162" rx="8" fill="url(#nuit)"/>${[[40, 34], [92, 58], [126, 28], [172, 34], [190, 62], [272, 46], [318, 34], [362, 24], [390, 62]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.700" fill="#fff" opacity=".8"/>`).join('')}
+<path d="M12 174V112L38 92 64 112V98L86 80l22 18v16l30-24 30 24v10l24-18 24 18v6l22-14 22 14v4h30V84l9-46 9 46v50h4v-28l24-18 24 18v14h4l22-17 22 17v54z" fill="#28315c"/><circle cx="299" cy="37" r="2.600" fill="#e3b04b"/><path d="M14 111l24-18 24 18M66 97l20-16 20 16M110 113l28-22 28 22M170 123l22-17 22 17M218 129l20-13 20 13M314 105l22-17 22 17M366 119l20-15 20 15" stroke="#e8eefb" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g fill="#ffd27a">${[[32, 124], [44, 124], [80, 112], [92, 112], [132, 126], [146, 126], [299, 100], [299, 118], [330, 118], [342, 118], [380, 134], [392, 134]].map(([a, b]) => `<rect x="${a - 4}" y="${b}" width="7" height="10" rx="1.500"/>`).join('')}</g><path d="M138 12h6v162h-6zM276 12h6v162h-6z" fill="#fffaf0"/><rect y="172" width="420" height="28" rx="10" fill="#fffaf0"/><path d="M0 178h420" stroke="#e0d0b4" stroke-width="3"/>
+<path d="M104 160L210 90l106 70" fill="none" stroke="#a52f25" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 164h228" stroke="#8a231b" stroke-width="13" stroke-linecap="round"/>${Array.from({ length: BOUGIES }, (_, i) => `<g class="bougie" transform="translate(${x(i)} ${y(i)})"><circle class="halo" cy="-38" r="34" fill="url(#halo)"/><rect x="-4.500" y="-27" width="9" height="27" rx="2" fill="#fffdf6" stroke="#dccba8"/><path d="M-9 0h18l-2 6H-7z" fill="#e3b04b"/><path class="flamme" d="M0-46c5 7 6.500 10 6.500 13.500a6.500 6.500 0 0 1-13 0C-6.500-36-5-39 0-46z" fill="#ffb326"/><path class="flamme" d="M0-39c2.500 4 3 5.500 3 7a3 3 0 0 1-6 0c0-1.500.5-3 3-7z" fill="#fff3c4"/></g>`).join('')}</svg>`; };
+const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), vues = () => C.h.cartes.filter(k => A.vues[k]);
+/* cinq phrases à revoir au plus, puis des nouvelles : on avance un peu chaque jour */
+function choisir() { const j = jour(), l = vues(), quand = k => A.cartes[k][1], tri = (a, b) => quand(a) - quand(b), connues = l.filter(k => A.cartes[k]).sort(tri), dues = connues.filter(k => quand(k) <= j); return [...new Set([...dues.slice(0, 5), ...l.filter(k => !A.cartes[k]), ...connues])].slice(0, BOUGIES); }
+function noter(k, juste) { const n = juste ? Math.min((A.cartes[k]?.[0] || 0) + 1, JOURS.length - 1) : 0; A.cartes[k] = [n, jour() + (juste ? JOURS[n] : 1)]; A.essais++; if (juste) A.justes++; sauver(); }
+/* le bouton en haut à droite, une fois le premier chandelier allumé dans l'histoire ; la pastille dit qu'on ne l'a pas encore fait aujourd'hui */
+function bouton() {
+  let b = $('#bougie'); const la = !!(A?.lieu); if (!la) return b?.remove(); if (!b) { b = el('button', { id: 'bougie', className: 'rond', type: 'button', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-7h4v7z" fill="currentColor"/><path d="M5.500 20.500h13"/><path d="M12 .8c2.700 2.900 3.700 4.400 3.700 6a3.700 3.700 0 0 1-7.400 0c0-1.600 1-3.100 3.700-6z" fill="var(--accent)" stroke="none"/></svg>' }); $('#plaque').after(b); }
+  b.title = t().bougies; b.setAttribute('aria-label', t().bougies); if (A.jour !== jour()) b.dataset.n = BOUGIES; else delete b.dataset.n; b.onclick = () => { if (!O.occupe()) reviser().catch(e => { if (e !== O.ARRET) throw e; }); };
+}
+export async function reviser(histoire) {
+  if (!A || ouverte) return; if (histoire) { A.lieu = 1; sauver(); } const l = choisir(); if (l.length < 3) return bouton(); ouverte = true; let bons = 0, finir = null; J.voix(null); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren();
+  const corps = el('div', { className: 'corps' }), croix = el('button', { type: 'button', className: 'croix', title: t().plus_tard, innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', onclick: () => finir?.(QUITTER) }), f = el('div', { className: 'fenetre', innerHTML: FENETRE() }), d = el('section', { id: 'bougies', lang: J.E.aide }, el('div', {}, croix, f, corps)); croix.setAttribute('aria-label', t().plus_tard); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', t().bougies); document.body.append(d);
+  /* Échap ferme les bougies, pas la conversation ; 1, 2, 3 choisissent */
+  const touche = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); finir?.(QUITTER); } else if (/^[1-3]$/.test(e.key)) corps.querySelectorAll('.sens button,.phrases button')[e.key - 1]?.click(); }; addEventListener('keydown', touche, true);
+  const attendre = async g => { const v = await O.attendre(ok => { finir = ok; g(ok); }); if (v === QUITTER) throw QUITTER; return v; }, bougies = f.querySelectorAll('.bougie'), suite = (texte, ...contenu) => attendre(ok => { const b = el('button', { type: 'button', className: 'suite', textContent: texte, onclick: () => ok() }); corps.replaceChildren(...contenu, b); b.focus({ preventScroll: true }); bonne = () => b; });
+  try {
+    await suite(t().allumer, el('h2', { textContent: t().bougies }), el('p', { textContent: t().but }));
+    for (const [i, k] of l.entries()) {
+      const { qui, textes } = O.replique(k, true); let r = await attendre(ok => corps.replaceChildren(qui === 'joueur' ? panneau(k, textes, ok) : ecouter(k, textes, ok))); if (r === 'voir') r = 'faute'; J.taire(); noter(k, r === 'juste'); if (r === 'juste') bons++; bougies[i].classList.add('allumee'); sons.flamme(i);
+      await suite(t().suite, el('p', { className: 'trouvee', lang: C.t.langue }, ...habille(textes[0], true)), ...(textes[2] ? [el('em', { textContent: textes[2] })] : []), el('p', { textContent: textes[1] }), ...(textes[3] ? [oreille(textes[3])] : [])); cacher();
+    }
+    A.jour = jour(); sauver(); f.classList.add('pleine'); sons.bravo(); await suite(t().fermer, el('h2', { textContent: t().allumee }), el('p', { textContent: t().resultat.replace('{b}', bons).replace('{n}', l.length) }), el('p', { textContent: t().demain }));
+  } catch (e) { if (e !== QUITTER) throw e; } finally { removeEventListener('keydown', touche, true); fermer(); J.voix(null); bouton(); }
+}
+const oreille = (f, grande) => J.oreille(el('button', { type: 'button', className: grande ? 'oreille grande' : 'oreille' }), f, false);
+/* entendre un habitant, choisir ce qu'il a dit ; sans le son, la phrase est écrite */
+function ecouter(k, textes, fini) {
+  const son = textes[3] && !silence(), autres = melange(C.h.cartes.filter(x => x !== k && C.t.repliques[x].qui !== 'joueur').map(x => O.replique(x, true).textes[1]).filter(x => x !== textes[1])).slice(0, 2), ecrit = el('p', { className: 'trouvee', lang: C.t.langue }); let fautes = 0; const reveler = () => { ecrit.replaceChildren(...habille(textes[0], true)); };
+  const choix = el('div', { className: 'sens' }, ...melange([textes[1], ...autres]).map(x => { const b = el('button', { type: 'button', textContent: x }); b.onclick = () => { if (x === textes[1]) { bonne = null; return fini(fautes ? 'faute' : 'juste'); } fautes++; b.disabled = true; secouer(b); sons.rate(); reveler(); if (son) J.voix(textes[3], true); }; return b; }));
+  bonne = () => [...choix.children].find(b => b.textContent === textes[1]); if (son) J.voix(textes[3]); else reveler(); return el('div', { className: 'ecouter' }, el('p', { className: 'consigne' }, el('small', { textContent: son ? t().entends : t().sens })), ...(son ? [oreille(textes[3], true)] : []), ecrit, choix);
+}
+export function fermer() { bonne = null; ouverte = false; cacher(); $('#bougies')?.remove(); $('#astuce')?.remove(); }
+
+/* ---------- le réglage et le bilan ---------- */
+function reglage() {
+  $('#exercices')?.remove(); if (!A) return; const b = el('button', { type: 'button' }), s = el('span'), dire = () => { s.textContent = t().exercices; b.textContent = A.oui ? t().oui : t().non; b.setAttribute('aria-pressed', !!A.oui); }; b.onclick = () => { A.oui = !A.oui; sauver(); dire(); }; dire(); const d = el('div', { id: 'exercices', className: 'choix' }, s, b); d.setAttribute('role', 'group'); $('#demain').before(d);
+}
+/* la langue d'aide a changé */
+export function traduire() { if (!A) return; reglage(); bouton(); }
+/* sur la carte de fin : ce que le joueur a vraiment appris */
+export function bilan() { $('#bilan')?.remove(); if (!A) return; const n = Object.values(A.mots).length; $('#mots').after(el('p', { id: 'bilan', textContent: t().bilan.replace('{m}', n) + (A.essais ? ' ' + t().justes.replace('{b}', A.justes).replace('{n}', A.essais) : '') })); }

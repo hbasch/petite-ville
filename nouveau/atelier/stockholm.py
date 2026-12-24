@@ -143,10 +143,12 @@ def bonhomme(B, x, y):
 def manteau(B, traces=()):
     """la neige au sol : épaisse contre les trottoirs, les étals et les sapins, un voile entre les pavés là où l'on marche (2 cm au plus : les ombres des habitants sont dessinées à cette hauteur)"""
     from scipy.ndimage import gaussian_filter
-    pas = .16; X, Y = np.arange(-24.6, 24.7, pas), np.arange(-9.4, 6.4, pas); x, y = np.meshgrid(X, Y); g = np.random.default_rng(24); flou = lambda s: (lambda a: a / a.std())(gaussian_filter(g.normal(size=x.shape), s)); n = .62 * flou(6) + .24 * flou(2) - .62
+    pas = .16; X, Y = np.arange(-24.6, 24.7, pas), np.arange(-9.4 - 30 * pas, 6.4, pas); x, y = np.meshgrid(X, Y); g, h = np.random.default_rng(24), np.random.default_rng(7)
+    flou = lambda s: (lambda a: a / a.std())(gaussian_filter(np.vstack([h.normal(size=(30, len(X))), g.normal(size=(len(Y) - 30, len(X)))]), s))   # les 30 premières rangées : le bas de l'écran d'un téléphone tenu debout
+    n = .62 * flou(6) + .24 * flou(2) - .62
     P = [*SOL[0], *SOL[1]]; bord = np.full(x.shape, 9.)
     for (ax, ay), (bx, by) in zip(P, P[1:]): c = math.cos(math.atan2(by - ay, bx - ax)); k = (x >= ax) & (x < bx); bord[k] = ((ay + (x - ax) * (by - ay) / (bx - ax) - y) * c - 1.66)[k]
-    n += 1.9 * np.exp(-(np.maximum(bord, 0) / .42) ** 2) + 2.4 * np.clip((-6.9 - y) / 1.2, 0, 1) + 1.3 * np.clip((abs(x) - 18.8) / 2.5, 0, 1) - .75 * np.exp(-((y + 4.2) / 1.5) ** 2) - 1.6 * np.exp(-((x + .4) / 1.6) ** 2) * (y > 3)
+    n += 1.9 * np.exp(-(np.maximum(bord, 0) / .42) ** 2) + 2.4 * np.clip((-6.9 - y) / 1.2, 0, 1) - 1.7 * np.clip((-9.3 - y) / 1.4, 0, 1) + 1.3 * np.clip((abs(x) - 18.8) / 2.5, 0, 1) - .75 * np.exp(-((y + 4.2) / 1.5) ** 2) - 1.6 * np.exp(-((x + .4) / 1.6) ** 2) * (y > 3)
     for a, b, q in B.col: d = np.hypot(x - a, y - b) - q; n += (1.5 if q > .6 else .8) * np.exp(-(np.maximum(d - .15, 0) / .5) ** 2) * (np.hypot(a - .2, b - .8) > 1.5)
     for a, b in traces: n += 1.5 * np.exp(-((x - a) ** 2 + (y - b) ** 2) / .35 ** 2) * .5
     f = lambda a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((n - a) / (b - a), 0, 1)); z = np.where(n > 0, .001 + .017 * f(0, .7) + .13 * f(1.5, 2.8) * np.clip(1 - np.exp(-((y + 4.2) / 1.5) ** 2) * 1.2, 0, 1), -.03); vu = (n > -.12) & (bord > -.05)
