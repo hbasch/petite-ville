@@ -41,7 +41,7 @@ const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.leng
 /* chapitre.js l'appelle juste après avoir montré la réplique d'un habitant */
 export function entendre(k, textes) {
   cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
-  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && !O.sansAide()) { A.astuces[i] = 1; $('#bulle').append(el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] })); } vue(k, textes[0]);
+  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && !O.sansAide()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
 }
 function mot(texte, m, touche) {
   const b = el('span', { className: 'mot', textContent: texte }), souris = e => e.pointerType === 'mouse'; b.onpointerenter = e => souris(e) && gloser(b, m); b.onpointerleave = e => souris(e) && cacher(); if (!touche) return b;
@@ -61,7 +61,7 @@ addEventListener('pointerdown', e => { if (!e.target.closest?.('.mot')) cacher()
 
 /* ---------- retrouver une phrase ---------- */
 const faits = new Set(); /* une phrase n'est demandée qu'une fois par conversation */
-export const conversation = () => faits.clear(), rappel = k => !!(A?.oui && C.h.rappels?.[k] && !O.sansAide() && !faits.has(k));
+export const conversation = () => { faits.clear(); bouton(); }, rappel = k => !!(A?.oui && C.h.rappels?.[k] && !O.sansAide() && !faits.has(k));
 /* les intrus d'une phrase : des mots, ou d'autres phrases entières si elle est trop courte pour être démontée */
 function intrus(k, texte) {
   const l = C.h.rappels?.[k]; if (l) return l.map(x => C.t.repliques[x] ? { phrase: O.replique(x).textes[0] } : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
@@ -82,8 +82,8 @@ function panneau(k, textes, fini) {
   montrer(); d.append(el('p', { className: 'consigne', lang: J.E.aide }, el('small', { textContent: bloc ? t().phrase : t().mots }), el('span', { textContent: textes[1] })), ...(bloc ? [] : [trous]), pieces);
   bonne = () => [...pieces.children].find(x => !x.disabled && juste(x)); const bas = el('div', { className: 'bas' }); dit = bas; const mic = J.micro([[textes, reussi]]); if (mic) bas.append(mic); bas.append(el('button', { type: 'button', className: 'voir', lang: J.E.aide, textContent: t().voir, onclick: () => { bonne = null; J.taire(); fini('voir'); } })); d.append(bas); return d;
 }
-/* dans un dialogue : à la place des réponses */
-export function composer(k, textes, fini) { faits.add(k); $('#reponses').replaceChildren(panneau(k, textes, r => { A.essais++; if (r === 'juste') A.justes++; sauver(); fini(r); })); J.attendre(); }
+/* dans un dialogue : à la place des réponses. Une seule nouveauté à la fois : une astuce à l'écran attend la réplique d'après */
+export function composer(k, textes, fini) { faits.add(k); const a = $('#astuce'); if (a) { delete A.astuces[a.dataset.nom]; a.remove(); } $('#reponses').replaceChildren(panneau(k, textes, r => { A.essais++; if (r === 'juste') A.justes++; sauver(); fini(r); })); J.attendre(); }
 
 /* ---------- les sept bougies ---------- */
 const FENETRE = () => { const x = i => 108 + i * 34, y = i => 150 - (3 - Math.abs(i - 3)) * 22; return `<svg viewBox="0 0 420 200" aria-hidden="true"><defs><linearGradient id="nuit" x2="0" y2="1"><stop stop-color="#141c3d"/><stop offset="1" stop-color="#3d4f86"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb648" stop-opacity=".38"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></radialGradient></defs>
@@ -94,10 +94,11 @@ const FENETRE = () => { const x = i => 108 + i * 34, y = i => 150 - (3 - Math.ab
 const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), vues = () => C.h.cartes.filter(k => A.vues[k]);
 /* cinq phrases à revoir au plus, puis des nouvelles : on avance un peu chaque jour */
 function choisir() { const j = jour(), l = vues(), quand = k => A.cartes[k][1], tri = (a, b) => quand(a) - quand(b), connues = l.filter(k => A.cartes[k]).sort(tri), dues = connues.filter(k => quand(k) <= j); return [...new Set([...dues.slice(0, 5), ...l.filter(k => !A.cartes[k]), ...connues])].slice(0, BOUGIES); }
-function noter(k, juste) { const n = juste ? Math.min((A.cartes[k]?.[0] || 0) + 1, JOURS.length - 1) : 0; A.cartes[k] = [n, jour() + (juste ? JOURS[n] : 1)]; A.essais++; if (juste) A.justes++; sauver(); }
+/* une phrase sue, mais redemandée avant sa date, garde sa date : refaire les bougies dix fois le même jour n'éloigne rien */
+function noter(k, juste) { const c = A.cartes[k]; if (!juste || !(c?.[1] > jour())) { const n = juste ? Math.min((c?.[0] || 0) + 1, JOURS.length - 1) : 0; A.cartes[k] = [n, jour() + (juste ? JOURS[n] : 1)]; } A.essais++; if (juste) A.justes++; sauver(); }
 /* le bouton en haut à droite, une fois le premier chandelier allumé dans l'histoire ; la pastille dit qu'on ne l'a pas encore fait aujourd'hui */
 function bouton() {
-  let b = $('#bougie'); const la = !!(A?.lieu); if (!la) return b?.remove(); if (!b) { b = el('button', { id: 'bougie', className: 'rond', type: 'button', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-7h4v7z" fill="currentColor"/><path d="M5.500 20.500h13"/><path d="M12 .8c2.700 2.900 3.700 4.400 3.700 6a3.700 3.700 0 0 1-7.400 0c0-1.600 1-3.100 3.700-6z" fill="var(--accent)" stroke="none"/></svg>' }); $('#plaque').after(b); }
+  let b = $('#bougie'); const la = !!(A?.lieu); if (!la) return b?.remove(); if (!b) { b = el('button', { id: 'bougie', className: 'rond', type: 'button', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-7h4v7z" fill="currentColor"/><path d="M5.500 20.500h13"/><path d="M12 .8c2.700 2.900 3.700 4.400 3.700 6a3.700 3.700 0 0 1-7.400 0c0-1.600 1-3.100 3.700-6z" fill="var(--soleil)" stroke-width="1.600"/></svg>' }); $('#plaque').after(b); }
   b.title = t().bougies; b.setAttribute('aria-label', t().bougies); if (A.jour !== jour()) b.dataset.n = BOUGIES; else delete b.dataset.n; b.onclick = () => { if (!O.occupe()) reviser().catch(e => { if (e !== O.ARRET) throw e; }); };
 }
 export async function reviser(histoire) {
@@ -129,6 +130,6 @@ function reglage() {
   $('#exercices')?.remove(); if (!A) return; const b = el('button', { type: 'button' }), s = el('span'), dire = () => { s.textContent = t().exercices; b.textContent = A.oui ? t().oui : t().non; b.setAttribute('aria-pressed', !!A.oui); }; b.onclick = () => { A.oui = !A.oui; sauver(); dire(); }; dire(); const d = el('div', { id: 'exercices', className: 'choix' }, s, b); d.setAttribute('role', 'group'); $('#demain').before(d);
 }
 /* la langue d'aide a changé */
-export function traduire() { if (!A) return; reglage(); bouton(); }
+export function traduire() { if (!A) return; $('#bougies .croix')?.click(); reglage(); bouton(); }
 /* sur la carte de fin : ce que le joueur a vraiment appris */
 export function bilan() { $('#bilan')?.remove(); if (!A) return; const n = Object.values(A.mots).length; $('#mots').after(el('p', { id: 'bilan', textContent: t().bilan.replace('{m}', n) + (A.essais ? ' ' + t().justes.replace('{b}', A.justes).replace('{n}', A.essais) : '') })); }

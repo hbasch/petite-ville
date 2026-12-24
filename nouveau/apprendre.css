@@ -36,7 +36,7 @@
 /* le bouton du chandelier, en haut à droite */
 #bougie{position:relative}#bougie[data-n]:after{content:attr(data-n);position:absolute;top:-.4rem;right:-.4rem;min-width:1.35rem;height:1.35rem;padding:0 .25rem;border-radius:99px;background:var(--accent);color:#fff;font:800 .82rem/1.35rem Figtree,system-ui,sans-serif;text-align:center}
 .maison #bougie,.debut #bougie{display:none}
-#exercices button{flex:0 1 6rem}#bilan{margin:-.4rem 0 1.1rem;font-weight:700;color:var(--doux);text-wrap:balance}
+#bilan{margin:-.4rem 0 1.1rem;font-weight:700;color:var(--doux);text-wrap:balance}
 
 @media(min-width:761px) and (max-width:1080px){body:has(#bougie) #mission{max-width:min(calc(100vw - 31rem),24rem)}}
 @media(max-width:760px){
@@ -50,7 +50,7 @@
   #astuce{margin-top:.45rem;padding-block:.3rem .35rem;font-size:.85rem}#bougies{padding:.4rem}#bougies>div{max-height:calc(100dvh - .8rem);padding:.6rem .9rem .8rem}.fenetre svg{max-height:22vh}.corps{gap:.45rem;margin-top:.5rem}.corps h2{font-size:1.5rem}.ecouter{gap:.45rem}.oreille.grande{width:3.4rem;height:3.4rem}.sens{gap:.35rem}.sens button{min-height:2.4rem;padding-block:.25rem .35rem;font-size:1rem}.corps .suite{min-height:2.6rem}
 }
 @media(max-height:600px) and (orientation:landscape){
-  #bougies>div{width:min(96vw,46rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:center}.fenetre svg{max-height:none}.corps{margin-top:0}.ecouter{grid-template-columns:auto 1fr}.ecouter>:not(.oreille):not(.consigne){grid-column:1/-1}.ecouter .consigne{order:2}
+  #bougies>div{width:min(96vw,46rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:center}.fenetre svg{max-height:none}.corps{margin-top:0}.ecouter{grid-template-columns:auto 1fr;align-items:center}.ecouter>:not(.oreille):not(.consigne){grid-column:1/-1;order:2}.ecouter .consigne{order:1;justify-self:start}
   #bilan{grid-column:2;grid-row:2;align-self:center;max-width:16rem;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.brille{outline:.2rem solid var(--accent)}}
