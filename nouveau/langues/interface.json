@@ -47,6 +47,7 @@
    "zoom": "Zoom",
    "toucher": "Tap the ground to walk, tap someone to talk",
    "parler_a": "Talk to {x}",
+   "quitter": "Leave the conversation",
    "menu": "Menu"
   }
  },
@@ -98,6 +99,7 @@
    "zoom": "Zoomer",
    "toucher": "Touche le sol pour marcher, un habitant pour lui parler",
    "parler_a": "Parler à {x}",
+   "quitter": "Quitter la conversation",
    "menu": "Menu"
   }
  },
@@ -149,6 +151,7 @@
    "zoom": "Zoom",
    "toucher": "Toca el suelo para caminar, a un vecino para hablarle",
    "parler_a": "Hablar con {x}",
+   "quitter": "Salir de la conversación",
    "menu": "Menú"
   }
  },
@@ -200,6 +203,7 @@
    "zoom": "Yakınlaştır",
    "toucher": "Yürümek için yere, konuşmak için birine dokun",
    "parler_a": "{x} ile konuş",
+   "quitter": "Konuşmadan çık",
    "menu": "Menü"
   }
  }

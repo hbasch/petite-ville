@@ -51,6 +51,8 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 `style.css` mesure tout en `rem` ; la taille de base suit l'écran (`html{font-size}`). Trois habillages, un par style de ville (`:root[data-dir]`). Le jeu garde `bulle()`, `reponses()`, `objectif()` ; `interface.js` fait le reste. Textes : clé `iu` de `langues/interface.json`. Garder les classes `.rep` et `#micro` (l'essai du micro s'en sert).
 
+**Petit écran.** `telephone.css`, chargé en dernier, règle le téléphone (debout, petit, couché) : dialogue qui ne sort jamais de l'écran (les réponses défilent), carte de fin avec ses boutons toujours en vue, accueil sur deux colonnes. À vérifier à 390 × 664, 375 × 553 et 750 × 342 après tout ajout dans `#reponses`, `#fin` ou `#carte`. `#quitter` (la croix) ferme un dialogue comme la touche Échap : au téléphone, c'est la seule sortie.
+
 ## Une langue du joueur de plus (le turc, pour Montmartre)
 
 - `AIDES` dans `jeu.js` : les langues proposées à « Je parle ». `POUR` : celles qui ne sont traduites que pour certaines langues à apprendre (`tr: ['fr']`) ; l'accueil ne propose alors que celles-là, et le bouton des réglages n'apparaît que là.
