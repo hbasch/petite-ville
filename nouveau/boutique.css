@@ -1,5 +1,5 @@
 /* Les magasins, le sac et les chats (moteur/boutique.js, sac.js, chats.js). Couleurs, formes et tailles viennent de style.css ; la rangée d'objets reprend #reserve de maison.css. */
-.magasin :is(#plaque,#aide){display:none}
+.magasin :is(#plaque,#aide,#bougie){display:none}
 #sac{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:.5rem;width:auto;min-height:3rem;padding:0 1.15rem 0 .8rem;border-radius:99px;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;transition:opacity .25s}
 #sac[hidden],.debut #sac{display:none}.parle #sac{opacity:0;pointer-events:none}#aide{bottom:calc(5rem + env(safe-area-inset-bottom))}
 #reserve .eu{opacity:.55}#reserve .eu:after{content:"✓";display:block;font-size:.8rem;color:var(--menthe)}
@@ -20,3 +20,4 @@
 @media(max-width:760px){#sac{min-height:2.75rem;font-size:.98rem}.maison #sac,.magasin #sac{display:none}.sac .collection{grid-template-columns:repeat(2,1fr)}.piece{width:3.7rem;height:3.7rem;font-size:.95rem}.piece[data-k="1"],.piece[data-k="2"]{width:3.3rem;height:3.3rem;font-size:.88rem}#reponses .objet img{width:3.9rem;height:3.9rem}.magasin #menu span{display:none}.magasin #menu{padding:0;width:2.75rem;justify-content:center}}
 @media(max-height:500px) and (orientation:landscape){.piece,.piece[data-k]{width:3rem;height:3rem;font-size:.8rem}.caisse{padding:.5rem .7rem .6rem}.poses .pret{min-height:2.6rem;padding:0 1.3rem}#reponses .objet img{width:3.3rem;height:3.3rem}.magasin #reserve img{width:2.6rem;height:2.6rem}.magasin #reserve button{width:4.6rem;font-size:.75rem}}
 .gain.achat{height:8rem}.gain.achat img{height:8.5rem;margin:-.4rem 0 0}
+.magasin #reserve{width:max-content;max-width:94vw}

@@ -176,6 +176,23 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 
 **Pas au lancement :** construire des murs, gérer les besoins d’un personnage, visiter la maison d’un autre joueur.
 
+### Acheter
+
+*Demande de l’utilisateur (24/12) : des magasins avec des objets à acheter, et des chats à adopter et à nourrir. Sans voix pour l’instant. En place dans les cinq villes.*
+
+- **Deux magasins par ville**, ouverts dès le début : les affaires de chat, et le bazar (habits à porter, objets pour la maison une fois logé).
+- **On achète en parlant.** On demande le prix, on l’entend en toutes lettres, on choisit la couleur, on compte les pièces.
+- **On arrive sans argent.** Chaque mission en rapporte. On peut aussi servir au magasin : quatre clients demandent un objet, il faut donner le bon.
+- **Rejouer un chapitre n’enlève rien** : ni argent, ni achats, ni chats.
+- **Les prix ne bloquent jamais l’histoire.** Aucune mission ne demande un achat.
+
+### Adopter un chat
+
+- **Trois ou quatre chats errants par place.** On leur parle dans la langue apprise, on les nourrit, on joue avec eux. À trois cœurs, on peut leur demander de vivre avec soi, et on leur choisit un nom.
+- **Un chat adopté suit le joueur** sur la place et vit dans sa maison. On peut en adopter plusieurs.
+- **Il a faim chaque jour, mais rien de triste n’arrive.** Il attend, il ne part pas, il ne tombe pas malade.
+- **Les chats de l’histoire** (Marmalade, le chat de la loge) ne s’adoptent pas ici.
+
 ## Images, voix et technique
 
 ### Graphismes et fluidité

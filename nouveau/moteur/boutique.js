@@ -1,7 +1,7 @@
 /* Les deux magasins de chaque ville : on y entre par la porte d'une façade, on touche un objet, on demande le prix, on choisit la couleur et on compte la monnaie, tout dans la langue apprise.
    On peut aussi y travailler : quatre clients demandent un objet, il faut leur donner le bon.
    Ce module a la même forme que maison.js (actif, charger, installer, parler, pas, cadrer…) : jeu.js s'adresse à l'un ou à l'autre. Décors : maisons/epicerie et maisons/bazar (atelier/magasin.py). Textes : langues/boutique.json. */
-import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import * as AC from './achats.js';
+import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import * as AC from './achats.js'; import { ouverte } from './maison.js';
 const { $, el, json, CATALOGUE, phrase, u } = AC;
 /* dans chaque ville : [les affaires de chat, le bazar]. « ou » : l'enseigne de la façade et l'endroit de la porte ; « qui » : un habitant de l'histoire, ou un modèle à rhabiller */
 const HOTES = {
@@ -11,7 +11,7 @@ const HOTES = {
   istanbul: [{ ou: ['Manav', 0, -1.1], nom: 'Kemal Bey', modele: 'tom', vari: { de: [180, 260], vers: 15, vif: .5 } }, { ou: ['Antika', -1.7, -1.6], qui: 'pertev' }],
   stockholm: [{ ou: ['MARKNAD', 1.9, -1.1], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }]
 };
-const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4, LOGEES = ['edimbourg', 'coyoacan', 'paris'];
+const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4;
 /* les objets sur les étagères et par terre : [x, y, hauteur, échelle] ; les planches sont à .52, 1.16 et 1.8 (atelier/magasin.py) */
 const ETALAGE = {
   panier_chat: [[-2.35, 3.68, .52, .9]], gamelle: [[-1.35, 3.68, .52, 1], [-.85, 3.68, .52, 1]], pelote: [[-.15, 3.65, .52, 1], [.4, 3.65, .52, 1]], croquettes: [[-2.5, 3.7, 1.16, 1], [-1.95, 3.7, 1.16, 1], [-1.4, 3.7, 1.16, 1]], collier: [[-.6, 3.65, 1.16, 1.2], [0, 3.65, 1.16, 1.2], [.55, 3.65, 1.16, 1.2]], poisson: [[-2.2, 3.65, 1.8, 1], [-1.4, 3.65, 1.8, 1], [-.6, 3.65, 1.8, 1], [.2, 3.65, 1.8, 1]], arbre: [[-4, 1.5, 0, 1]],
@@ -19,7 +19,8 @@ const ETALAGE = {
 };
 let J = null, V = null, N = 0, G = null, M3 = [], rompre = null, travail = null, demande = null; const ARRET = Symbol('fermé');
 export const actif = () => V != null, occupe = () => !!$('#recit'), magasins = v => HOTES[v] || [];
-const vend = (v, n) => Object.keys(CATALOGUE).filter(o => CATALOGUE[o].ou === n && (CATALOGUE[o].va !== 'maison' || LOGEES.includes(v)));
+/* les objets de maison ne se vendent qu'une fois le joueur logé */
+const vend = (v, n) => Object.keys(CATALOGUE).filter(o => CATALOGUE[o].ou === n && (CATALOGUE[o].va !== 'maison' || ouverte(v)));
 /* ce qu'on vend ailleurs que dans ce magasin : où trouver à manger pour un chat */
 export const enseigne = n => magasins(AC.ville())[n].ou[0], place = (v, reperes, n) => { const [r, dx, dy] = HOTES[v][n].ou; return [reperes[r][0] + dx, reperes[r][1] + dy]; };
 export const portes = (v, reperes) => magasins(v).map((_, n) => ['boutique' + n, ...place(v, reperes, n)]);
