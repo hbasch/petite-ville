@@ -108,7 +108,9 @@ async function carte(...contenu) {
   $('#recit')?.remove(); recit = true; $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); const b = el('button', { textContent: UI[J.E.aide].suite, type: 'button' }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, ...contenu, b)); d.setAttribute('role', 'dialog'); document.body.append(d); b.focus({ preventScroll: true });
   try { return await attendre(ok => { b.onclick = () => ok(); d.valider = ok; }); } finally { d.remove(); recit = false; }
 }
-const narrer = (r, d) => { if (J.dlg) J.voix(null); return carte(...(d ? [el('div', { className: 'gain', innerHTML: dessin(d) })] : []), el('p', { textContent: trad(r) })); };
+let lue = null; /* la narration à l'écran, pour la traduire si le joueur change de langue */
+export function traduireRecit() { const p = $('#recit .lue'); if (!p) return; p.textContent = trad(lue); $('#recit').lang = J.E.aide; $('#recit > div > button').textContent = UI[J.E.aide].suite; }
+const narrer = (r, d) => { lue = r; if (J.dlg) J.voix(null); return carte(...(d ? [el('div', { className: 'gain', innerHTML: dessin(d) })] : []), el('p', { className: 'lue', textContent: trad(r) })); };
 const ardoise = l => el('dl', { className: 'ardoise' }, ...l.flatMap(([o, prix]) => [el('dt', { innerHTML: dessin(o) }), el('dd', { textContent: prix })]));
 async function fuir({ fuit, de, vers }) {
   J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], vers); p.fuit = 1; recit = true;

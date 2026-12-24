@@ -44,4 +44,13 @@
   .composer{padding:.8rem 1rem .9rem;gap:.55rem}.consigne{font-size:1.12rem}.trous{font-size:1.12rem;min-height:2.2rem;padding:.25rem .7rem .35rem}.trou{width:2.1rem}.tuile{min-height:2.6rem;padding:.25rem .8rem .35rem;font-size:1.08rem}
   #bougies>div{padding:.8rem 1rem 1.1rem}.fenetre svg{max-height:26vh}.corps h2{font-size:1.7rem}p.trouvee{font-size:1.25rem!important}
 }
+/* petit téléphone, téléphone couché : le panneau se serre */
+@media(max-height:600px){
+  .composer{padding:.6rem .9rem .65rem;gap:.4rem}.consigne{font-size:1.05rem}.consigne small{margin-bottom:.1rem;font-size:.76rem}.trous{padding:.15rem .7rem .25rem;min-height:2rem;font-size:1.05rem}.tuiles{gap:.4rem}.tuile{min-height:2.3rem;padding:.1rem .75rem .2rem;font-size:1.02rem}.phrases{gap:.35rem}.phrases .rep{padding-block:.35rem .4rem;font-size:1.05rem}
+  #astuce{margin-top:.45rem;padding-block:.3rem .35rem;font-size:.85rem}#bougies{padding:.4rem}#bougies>div{max-height:calc(100dvh - .8rem);padding:.6rem .9rem .8rem}.fenetre svg{max-height:22vh}.corps{gap:.45rem;margin-top:.5rem}.corps h2{font-size:1.5rem}.ecouter{gap:.45rem}.oreille.grande{width:3.4rem;height:3.4rem}.sens{gap:.35rem}.sens button{min-height:2.4rem;padding-block:.25rem .35rem;font-size:1rem}.corps .suite{min-height:2.6rem}
+}
+@media(max-height:600px) and (orientation:landscape){
+  #bougies>div{width:min(96vw,46rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:center}.fenetre svg{max-height:none}.corps{margin-top:0}.ecouter{grid-template-columns:auto 1fr}.ecouter>:not(.oreille):not(.consigne){grid-column:1/-1}.ecouter .consigne{order:2}
+  #bilan{grid-column:2;grid-row:2;align-self:center;max-width:16rem;margin:0}
+}
 @media(prefers-reduced-motion:reduce){.brille{outline:.2rem solid var(--accent)}}
