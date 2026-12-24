@@ -67,3 +67,36 @@
 | Après le premier service | Je me débrouille | Come fruta, bebe agua y no le creas a Lupita cuando dice que no pica. | Eat fruit, drink water, and don't believe Lupita when she says it isn't hot. | Mange des fruits, bois de l'eau et ne crois pas Lupita quand elle dit que ça ne pique pas. |
 | Le soir | Je débute | Su pie está mejor. | Her foot is better. | Son pied va mieux. |
 | Le soir | Je me débrouille | El pie va mejor. El carácter sigue igual. | The foot is getting better. The temper hasn't changed. | Le pied va mieux. Le caractère n'a pas changé. |
+
+## Lupita
+
+| Moment | Niveau | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | ¿Ya comiste, mi cielo? | Have you eaten, my darling? | Tu as mangé, mon cœur ? |
+| Au début | Je me débrouille | Come algo antes de trabajar. Es una orden. | Eat something before you work. That's an order. | Mange quelque chose avant de travailler. C'est un ordre. |
+| Après le recetario | Je débute | ¡Mi recetario está en casa! | My recipe book is home! | Mon cahier de recettes est à la maison ! |
+| Après le recetario | Je me débrouille | Ahora duermo con el recetario debajo de la almohada. | Now I sleep with the recipe book under my pillow. | Maintenant, je dors avec le cahier sous l'oreiller. |
+| Le soir | Je débute | Descansa, mi cielo. | Get some rest, my darling. | Repose-toi, mon cœur. |
+| Le soir | Je me débrouille | La fonda cierra, pero la cocina siempre está abierta para ti. | The fonda is closed, but the kitchen is always open for you. | La fonda ferme, mais la cuisine est toujours ouverte pour toi. |
+
+## Tom, le boulanger
+
+| Moment | Niveau | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | ¡Pan caliente! | Hot bread! | Pain chaud ! |
+| Au début | Je me débrouille | Huele rico, ¿verdad? Es pan de vainilla. | It smells good, doesn't it? It's vanilla bread. | Ça sent bon, non ? C'est du pain à la vanille. |
+| Après le premier service | Je débute | ¿Trabajas en la fonda? ¡Qué bien! | You work at the fonda? Great! | Tu travailles à la fonda ? Super ! |
+| Après le premier service | Je me débrouille | Dicen que atiendes muy bien en la fonda. ¡Felicidades! | They say you serve people very well at the fonda. Congratulations! | On dit que tu sers très bien à la fonda. Félicitations ! |
+| Le soir | Je débute | Ya no hay pan. ¡Hasta mañana! | No more bread. See you tomorrow! | Il n'y a plus de pain. À demain ! |
+| Le soir | Je me débrouille | Me levanto a las cuatro. ¡Buenas noches! | I get up at four. Good night! | Je me lève à quatre heures. Bonne nuit ! |
+
+## Don Ernesto
+
+| Moment | Niveau | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Buenos días. ¿Tiene una carta? | Good morning. Do you have a letter? | Bonjour. Vous avez une lettre ? |
+| Au début | Je me débrouille | Buenos días. Hay fila. Bueno… usted es la fila. | Good morning. There's a queue. Well… you are the queue. | Bonjour. Il y a la queue. Enfin… la queue, c'est vous. |
+| Après la carte postale | Je débute | Su postal ya viaja. | Your postcard is on its way. | Votre carte voyage déjà. |
+| Après la carte postale | Je me débrouille | Su postal llega en diez días. O en veinte. Con calma. | Your postcard will arrive in ten days. Or twenty. No rush. | Votre carte arrivera dans dix jours. Ou vingt. Du calme. |
+| Le soir | Je débute | El correo está cerrado. | The post office is closed. | La poste est fermée. |
+| Le soir | Je me débrouille | Está cerrado. Las cartas también duermen. | It's closed. Letters need sleep too. | C'est fermé. Les lettres dorment aussi. |

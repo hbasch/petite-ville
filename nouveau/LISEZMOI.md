@@ -21,7 +21,9 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Repartir du début** : « Rejouer le chapitre » est sur la carte de fin et, dès la deuxième étape, dans les réglages (un deuxième appui confirme). La maison, le carnet et ce que le joueur a appris restent.
 
-**Écrire un nouveau chapitre** : `atelier/textes.py` fait les trois `.md` à partir de deux fichiers serrés (une ligne par réplique, voir son en-tête) ; ensuite on corrige dans les `.md`. Une réplique reprise mot pour mot garde sa voix. Un personnage peut reprendre un modèle sous d'autres couleurs avec `vari` : une règle ou une liste, `{de: [teinte, teinte], vers, vif, clair, sature}` ou `{teinte: '#…'}` (Mr Fraser vient de Sam, Mrs MacLeod de Mrs Brodie, Marmalade du chat gris).
+**Écrire un nouveau chapitre** : `atelier/textes.py` fait les trois `.md` à partir de deux fichiers serrés (une ligne par réplique, voir son en-tête ; `textes.py <répliques> <bavardages> <nom> <langue> <aides> <titre>`, avec autant de colonnes d'aide qu'il en faut) ; ensuite on corrige dans les `.md`. Une réplique reprise mot pour mot garde sa voix. Un personnage peut reprendre un modèle sous d'autres couleurs avec `vari` : une règle ou une liste, `{de: [teinte, teinte], vers, vif, clair, sature}` ou `{teinte: '#…'}` (Mr Fraser vient de Sam, Mrs MacLeod de Mrs Brodie, Marmalade du chat gris, M. Garnier de Sam, Mme Delage de Fiona) ; `sombre: 0.4` limite une règle aux tons plus foncés que cette valeur.
+
+**L'histoire jusqu'ici et le journal.** `resume` (une phrase par langue d'aide) dans le déroulé s'affiche au début du chapitre, avant la première mission. Toucher l'objectif ouvre le journal : le résumé, puis les missions faites et celle en cours (`journal()` dans `chapitre.js`).
 
 Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville ou `ville-chapitre`, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).
 
