@@ -42,7 +42,7 @@
   -5.6
  ],
  "police": "Rye",
- "air": "jacaranda",
+ "air": "jacaranda", "ambiance": {"mousse": 0.25, "humide": 0.35, "herbe": 300, "fleurs": ["#ff9d2e", "#ffc93c", "#f06aa8"]},
  "habitants": [
   {
    "id": "maya",

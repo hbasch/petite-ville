@@ -50,7 +50,7 @@
   -5.2
  ],
  "police": "AbrilFatface",
- "air": "feuilles",
+ "air": "feuilles", "ambiance": {"mousse": 1, "humide": 1, "fleurs": ["#ffffff", "#c9a0e0", "#f6d860"]},
  "habitants": [
   {
    "id": "maya",

@@ -35,6 +35,8 @@ v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
 v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /tmp/sol edimbourg jour    # idem avec soir
 ```
 
+Ajouté au chargement par `decor.js`, sans cuisson : la lumière des réverbères (`allumer`, d'après `lampes` de `decor.json`), les herbes et la mousse (`verdir`). `ambiance` dans `ville.json` les règle : `mousse` et `humide` (reflets du soir) de 0 à 1, `herbe` (nombre de touffes), `fleurs` (couleurs). Sans ce réglage, des valeurs moyennes ; avec `"air": "neige"`, ni herbe ni mousse. Le vent, l'eau et l'ombre des nuages suivent `commun.temps` et s'arrêtent dans les maisons (`commun.dehors`).
+
 Pour une nouvelle boutique : `etal=` choisit ce qu'on voit derrière la vitrine (`pain`, `patisserie`, `fromage`, `livres`, `poste`, `fleurs`, `pharmacie`, `cafe`, `the`, `epicerie`, `cadeaux`, `poterie`, `tailleur`, `galerie`). `trottoir` dans `ville.json` est la largeur donnée à `trottoir()` dans le fichier de la ville : les habitants montent dessus.
 
 ## Les personnages
