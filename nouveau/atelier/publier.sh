@@ -4,7 +4,7 @@
 set -e
 S="$1"; [ -n "$S" ] && [ ! -e "$S" ] || { echo "donner un dossier de sortie qui n'existe pas encore"; exit 1; }
 mkdir -p "$S"; S="$(cd "$S" && pwd)"; cd "$(dirname "$0")/.."
-cp -r chapitre.css histoires index.html langues moteur personnages polices style.css villes "$S/"
+cp -r chapitre.css histoires index.html langues moteur personnages polices style.css telephone.css villes "$S/"
 rm -rf "$S/personnages/modeles" "$S"/polices/Lobster* "$S"/polices/OldStandard* "$S/langues/voix/en/maya-10.mp3" "$S/moteur/lib/LICENSE"
 python3 - "$S" <<'E'
 import base64, glob, json, os, sys

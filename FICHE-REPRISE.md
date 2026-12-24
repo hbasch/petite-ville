@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : test complet du nouveau jeu et corrections, surtout au téléphone (`nouveau/`)
+
+- Demandes de l'utilisateur (24/12) : « teste tout le site et repère ce qui ne fonctionne pas », puis « teste l'opti et le fonctionnement sur mobile ».
+- Testé : 11 parties entières (5 villes, chapitre 2 d'Édimbourg), sans blocage ; maisons, potager, micro avec un faux service.
+- Corrigé : dialogue hors de l'écran au téléphone couché, croix pour quitter un dialogue (`#quitter`), boutons de fin de chapitre toujours en vue, réglages utilisables pendant une narration (elle change de langue tout de suite), accueil au téléphone couché. Mise en page dans `telephone.css`.
+- L'espagnol n'est plus proposé pour apprendre le turc : Istanbul n'a que l'aide en anglais et en français (`POUR` dans `jeu.js`).
+- Poids réel à la première ouverture : 10 à 12 Mo selon la ville. Pas fait : vrai iPhone, Safari, images par seconde.
+
 ## 24/12 : chapitre 2 d'Édimbourg « Le double des clés » et maison d'Arthur (`nouveau/`)
 
 - Demande de l'utilisateur (24/12, 17 h 34) : « améliore et prolonge chatterville ». Il a choisi de mettre les chapitres 2 **en ligne sur le site** : « on fait pas payant pour l'instant ».

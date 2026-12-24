@@ -21,7 +21,7 @@
 
 L’accueil pose deux questions, dans cet ordre. Les réponses se changent à tout moment dans les réglages.
 
-1. **« Je parle quelle langue ? »** Anglais, français, espagnol, ou turc (pour apprendre le français seulement, ajouté le 24 décembre). C’est la langue d’aide : traductions, menus et objectifs. Celle du navigateur est déjà sélectionnée.
+1. **« Je parle quelle langue ? »** Anglais, français, espagnol, ou turc (pour apprendre le français seulement, ajouté le 24 décembre). L’espagnol n’est pas proposé pour apprendre le turc, faute de traduction. C’est la langue d’aide : traductions, menus et objectifs. Celle du navigateur est déjà sélectionnée.
 2. **« Je veux apprendre quelle langue ? »** Espagnol, français ou anglais, sans celle que l’on parle déjà. Ce choix détermine la ville.
 
 Les habitants parlent toujours la langue apprise. La langue d’aide est écrite, jamais parlée.
