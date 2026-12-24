@@ -333,6 +333,50 @@
      "Bu fotoğrafta bütün bina gülümsüyor. Edmond bile."
     ]
    ]
+  },
+  "tonneau": {
+   "mot": [
+    "le tonneau",
+    "the barrel",
+    "el barril",
+    "fıçı"
+   ],
+   "phrases": [
+    [
+     "C'est ma nouvelle table !",
+     "This is my new table!",
+     "¡Es mi nueva mesa!",
+     "Bu benim yeni masam!"
+    ],
+    [
+     "Ce tonneau est trop vieux pour le vin, mais parfait pour un café.",
+     "This barrel is too old for wine, but perfect for a coffee.",
+     "Este barril ya es viejo para el vino, pero perfecto para un café.",
+     "Bu fıçı şarap için çok eski ama kahve içmek için harika."
+    ]
+   ]
+  },
+  "mer": {
+   "mot": [
+    "le tableau de la mer",
+    "the painting of the sea",
+    "el cuadro del mar",
+    "deniz tablosu"
+   ],
+   "phrases": [
+    [
+     "Voilà ma vue sur la mer !",
+     "Here's my sea view!",
+     "¡Esta es mi vista al mar!",
+     "İşte deniz manzaram!"
+    ],
+    [
+     "Edmond vient regarder la mer tous les dimanches.",
+     "Edmond comes to look at the sea every Sunday.",
+     "Edmond viene a mirar el mar todos los domingos.",
+     "Edmond her pazar denize bakmaya geliyor."
+    ]
+   ]
   }
  },
  "couleurs": {

@@ -31,7 +31,19 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Pour suivre l'histoire** : « L'histoire jusqu'ici » au début de chaque chapitre, et un journal des missions en touchant l'objectif.
 - Bavardages ajoutés aux chapitres 1 (six habitants qui n'avaient rien à dire). Onze meubles gagnés dans ces chapitres ; sept autres sont prêts pour les chapitres 3.
 - Liens : `nouveau/#coyoacan-affiche-jour-ch2`, `nouveau/#paris-gouache-jour-ch2`. Joués par script du début à la fin aux deux niveaux ; muets ; pas sur un vrai iPhone. À juger par lui.
-- Suite : chapitres 3 (Édimbourg « La fête d'Arthur », Coyoacán « L'ofrenda », Montmartre « Les vendanges »).
+- Suite faite le même soir : les chapitres 3, ci-dessous.
+
+### Les trois chapitres 3 : chaque histoire a sa fin
+
+- **Édimbourg 3 « La fête d'Arthur »**, 19 missions : le calendrier à barrer pour trouver le soir libre, les souvenirs qui prouvent qu'Arthur était à l'hôpital, son journal sous les roses, Finn qui témoigne contre Mr Crane, la cassette enfin comprise. Fin : Finn tient la place du joueur chez Tom et lui pose la première question du jeu.
+- **Coyoacán 3 « L'ofrenda »**, 16 missions : le Jour des morts, les souvenirs sur Carmen, Diego (l'homme en jaune) et sa bande de radio, la lettre de Carmen perdue par Don Ernesto depuis cinquante ans. Tout se tient : « lo de siempre », la page arrachée, la demi-chanson, la dureté de Don Beto. Fin : le tablier pour de bon, « Mañana… tú ».
+- **Montmartre 3 « Les vendanges »**, 17 missions, avec l'aide en turc : Basile (l'homme en ciré jaune) est un vrai chauffagiste, toujours en retard ; son bon de commande est signé C. Delage. L'ascenseur promis fait hésiter les voisins. Fin : « Toujours. Pas moins. », le tableau de la mer sur le mur de la loge, et le joueur accueille un nouveau venu avec les mots de Maya.
+- **Les trois hommes en jaune sont trois personnes différentes** (Finn, Diego, Basile), sans lien entre les villes : le ciré commun reste un clin d'œil.
+- Huit objets de plus pour les maisons. Le niveau « Je me débrouille » a retrouvé des phrases plus riches dans les chapitres 2 (Coyoacán, Montmartre) et 3 : environ 160 répliques.
+- Liens : `nouveau/#edimbourg-maquette-jour-ch3`, `nouveau/#coyoacan-affiche-jour-ch3`, `nouveau/#paris-gouache-jour-ch3`. Joués par script du début à la fin aux deux niveaux ; muets (sa décision) ; pas sur un vrai iPhone. **À juger par lui.**
+- **Relecture des neuf chapitres à la suite (24/12 au soir)**, trous bouchés : Tom donne la cassette d'Arthur dès le premier soir, et tous les mots reconnus en route se retrouvent dans l'écoute de la fin ; la salsa qui fâche doña Meche vient d'une erreur de pot de Lupita ; Carmen nourrissait don Beto au marché (sinon il aurait reconnu la fonda) ; l'eau descend du troisième par le vieux tuyau ; l'agent Morel emmène Mme Delage.
+- Maison : quand le mur est plein, un tableau gagné prend sa place prévue et les autres se décalent (`pousser` dans `moteur/maison.js`).
+- Suite possible : écouter ses retours, puis Stockholm et Istanbul (chapitre 1 seulement).
 
 ## 24/12 : chapitre 2 d'Édimbourg « Le double des clés » et maison d'Arthur (`nouveau/`)
 

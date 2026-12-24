@@ -16,7 +16,7 @@ Le premier soir, après la proposition de Tom (« You can sleep above my bakery 
 | Toi | Six? In the morning? | Six heures ? Du matin ? | ¿A las seis? ¿De la mañana? |
 | Tom | Bread doesn't sleep! | Le pain ne dort pas ! | ¡El pan no duerme! |
 
-Premier objet de la maison : le sac de farine. La lumière s'éteint sur la cassette d'Arthur.
+Premier objet de la maison : le sac de farine. Avant de descendre, Tom donne au joueur la cassette d'Arthur : une voix douce, beaucoup de bruit, pas un mot compris. La lumière s'éteint.
 
 ## Nouvelle scène B. A lamp
 

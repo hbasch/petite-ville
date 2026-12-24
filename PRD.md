@@ -76,7 +76,7 @@ Il n’y a ni violence ni échec définitif. Une erreur fait réagir le personna
 
 - **Comprendre avant de parler.** On répond d’abord par un geste ou un objet, puis par une phrase, puis au micro.
 - **Chaque mot revient.** Il est entendu au moins trois fois dans son chapitre, réutilisé au suivant et révisé au potager.
-- **Deux niveaux pour une même histoire.** « Je débute » utilise des phrases courtes, « Je me débrouille » des phrases naturelles.
+- **Deux niveaux pour une même histoire.** « Je débute » utilise des phrases courtes, « Je me débrouille » des phrases naturelles. Dans un même chapitre, les répliques importantes ont deux versions ; les plus simples sont communes.
 - **On suit toujours l’histoire.** Chaque chapitre s’ouvre sur « L’histoire jusqu’ici » en quelques phrases, et toucher l’objectif ouvre le journal : ce qui est fait, ce qui reste.
 - **Un bilan utile.** Chaque chapitre se termine par une conversation sans aide. Le jeu affiche ce que le joueur sait maintenant faire, par exemple « commander à manger ».
 - **Pas de punition.** Ni vies, ni série perdue, ni relance culpabilisante.
@@ -97,7 +97,7 @@ Ton grand-père écossais t’a légué sa maison, mais ta valise et tes papiers
 | 2. Le double des clés | Le chien perdu, les affiches, la chasse aux clés, le voleur retrouvé, l’entrée dans la maison d’Arthur | Demander son chemin, rendre service, poser une question, parler de ses habitudes | Jouable dans `nouveau/` (24/12), une partie des voix |
 | 3. La fête d’Arthur | Le promoteur Crane et son faux papier, la fête et ses souvenirs, le journal d’Arthur sous les roses, la cassette enfin comprise, Finn à la boulangerie | Dates et heures, inviter, raconter au passé, contredire poliment | Jouable dans `nouveau/` (24/12), sans voix |
 
-La cassette d’Arthur, incompréhensible au début, est réécoutée à chaque chapitre. À la fin, le joueur comprend tout. C’est la meilleure preuve de progrès du jeu.
+La cassette d’Arthur, que Tom donne au joueur le premier soir, est incompréhensible au début et réécoutée à chaque chapitre. Tous les mots reconnus en route (« garden », « bakery », « in hospital », « the box under the roses »…) se retrouvent dans l’écoute complète de la fin. À la fin, le joueur comprend tout. C’est la meilleure preuve de progrès du jeu.
 
 ### Coyoacán, Mexico · « La fonda de tía Lupita » · espagnol
 
@@ -121,7 +121,7 @@ Tu arrives de l’étranger avec les clés d’un appartement qui n’existe pas
 | --- | --- | --- |
 | 1. Rien à louer | La fausse annonce, le premier café, la loge, les colis à distribuer au bon étage | Bonjour et politesse, étages et nombres, se présenter, acheter du pain |
 | 2. Les gens de l’escalier | La fuite d’eau du troisième, le bruit du quatrième, les clés perdues, le marché | Expliquer un problème, « tu » ou « vous », prendre rendez-vous, calmer une dispute |
-| 3. Les vendanges | La loge va devenir une location touristique ; repas dans la cour, vote des habitants | Inviter, donner son avis, convaincre, raconter ce qu’on a fait |
+| 3. Les vendanges | L’homme en ciré jaune retrouvé et innocenté, la preuve contre Mme Delage, l’ascenseur promis et les voisins à convaincre, les vendanges, le dîner et le vote, un nouveau venu à accueillir | Inviter, donner son avis, convaincre, raconter ce qu’on a fait |
 
 **Autres quartiers envisagés.** Belleville est plus populaire et plus mélangé, mais moins reconnaissable pour un étranger. Le canal Saint-Martin est très beau, mais a moins l’esprit village.
 

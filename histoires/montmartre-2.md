@@ -321,5 +321,5 @@ Maya arrive en courant, son téléphone à la main.
 | Toi | C'est une très belle photo ! | It's a very nice photo! | ¡Es una foto muy bonita! | Çok güzel bir fotoğraf! |
 | Maya | Regarde bien ! C'est le tableau de Pemberton ! | Look closely! It's Pemberton's painting! | ¡Mira bien! ¡Es el cuadro de Pemberton! | İyi bak! Bu Pemberton'ın tablosu! |
 | Maya | Exactement. La même photo, donc la même personne. | Exactly. The same photo, so the same person. | Exacto. La misma foto, o sea, la misma persona. | Aynen. Aynı fotoğraf, demek ki aynı kişi. |
-| Toi | Madame Delage m'a volé quatre cents euros ? | Madame Delage stole four hundred euros from me? | ¿Madame Delage me robó cuatrocientos euros? | Dört yüz euromu Madame Delage mı çaldı? |
+| Toi | Madame Delage m'a volé quatre cents euros ? | Mrs Delage stole four hundred euros from me? | ¿La señora Delage me robó cuatrocientos euros? | Dört yüz euromu Bayan Delage mı çaldı? |
 | Maya | Peut-être. Il faut le prouver, avant la vente. | Maybe. We have to prove it, before the sale. | Quizá. Hay que probarlo, antes de la venta. | Belki. Satıştan önce bunu kanıtlamamız lazım. |

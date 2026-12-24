@@ -299,11 +299,11 @@ Le soir, dans la maison. Le magnétophone, la cassette, et Marmalade sur tes gen
 | --- | --- | --- | --- |
 | Arthur | Hello, my dear {n}. If you understand me, you are home. | Bonjour, {n}, mon cœur. Si tu me comprends, c'est que tu es ici chez toi. | Hola, {n}, mi cielo. Si me entiendes, ya estás en casa. |
 | Toi | I understand you, Grandad. | Je te comprends, grand-père. | Te entiendo, abuelo. |
-| Arthur | I'm sorry about Tom. I was ill, and I didn't tell him. Tell him for me. | Je m'en veux, pour Tom. J'étais malade, et je ne lui ai rien dit. Dis-le-lui pour moi. | Lo siento por Tom. Estaba enfermo y no se lo dije. Díselo por mí. |
-| Arthur | A man wanted my house. I said no. A house is not a hotel. | Un homme voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel. | Un hombre quería mi casa. Dije que no. Una casa no es un hotel. |
-| Arthur | The roses were for your grandmother. Every Friday. Now, they are for you. | Les roses étaient pour ta grand-mère. Tous les vendredis. Maintenant, elles sont pour toi. | Las rosas eran para tu abuela. Todos los viernes. Ahora son para ti. |
-| Arthur | Talk to the carrots. Eat a croissant every morning. And Leo cheats at chess! | Parle aux carottes. Mange un croissant tous les matins. Et Leo triche aux échecs ! | Habla con las zanahorias. Come un cruasán todas las mañanas. ¡Y Leo hace trampa en el ajedrez! |
-| Arthur | Good night, my dear. And feed the cat! | Bonne nuit, mon cœur. Et donne à manger au chat ! | Buenas noches, mi cielo. ¡Y dale de comer al gato! |
+| Arthur | I'm sorry about Tom. I was in hospital, and I didn't tell him. Tell him for me. | Je m'en veux, pour Tom. J'étais à l'hôpital, et je ne lui ai rien dit. Dis-le-lui pour moi. | Lo siento por Tom. Estaba en el hospital y no se lo dije. Díselo por mí. |
+| Arthur | Mr Crane wanted my house. I said no. A house is not a hotel. | Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel. | Mr Crane quería mi casa. Dije que no. Una casa no es un hotel. |
+| Arthur | The yellow roses were for your grandmother. Now, they are for you. And the box under the roses, too. | Les roses jaunes étaient pour ta grand-mère. Maintenant, elles sont pour toi. Et la boîte sous les roses aussi. | Las rosas amarillas eran para tu abuela. Ahora son para ti. Y la caja debajo de las rosas también. |
+| Arthur | Talk to the carrots in the garden. Go to the bakery every morning. And Leo cheats at chess! | Parle aux carottes du jardin. Va à la boulangerie tous les matins. Et Leo triche aux échecs ! | Habla con las zanahorias del jardín. Ve a la panadería todas las mañanas. ¡Y Leo hace trampa en el ajedrez! |
+| Arthur | Thank you for listening, my dear. Good night. And feed the cat! | Merci de m'avoir écouté, mon cœur. Bonne nuit. Et donne à manger au chat ! | Gracias por escucharme, mi cielo. Buenas noches. ¡Y dale de comer al gato! |
 | Toi | Good night, Grandad. | Bonne nuit, grand-père. | Buenas noches, abuelo. |
 
 ## 19. What time is it?

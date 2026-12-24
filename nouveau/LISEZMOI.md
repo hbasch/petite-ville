@@ -27,6 +27,8 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Le calendrier.** `{barre: [5], faux}` fait barrer des jours (0 = lundi), qui restent barrés d'une étape à l'autre ; `{reste: 4}` fait toucher le seul jour libre. Les noms des jours viennent du navigateur, dans la langue apprise.
 
+**Arriver en courant.** `{fuit: id, de, vers}` fait partir un habitant en courant ; avec `reste: 1`, il arrive au contraire et reste là, sans fermer la conversation. `de` et `vers` acceptent `[x, y]` ou `[repère, dx, dy]`. Au soir d'un dîner, laisser un passage d'environ 1 m entre les invités : l'essai dit « INACCESSIBLE » sinon.
+
 **L'histoire jusqu'ici et le journal.** `resume` (une phrase par langue d'aide) dans le déroulé s'affiche au début du chapitre, avant la première mission. Toucher l'objectif ouvre le journal : le résumé, puis les missions faites et celle en cours (`journal()` dans `chapitre.js`).
 
 Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville ou `ville-chapitre`, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).

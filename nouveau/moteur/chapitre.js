@@ -8,6 +8,7 @@
    {barre: [5], faux}            le calendrier de la semaine : barrer les jours impossibles (0 = lundi) ; ils restent barrés ; {reste: 4} toucher le seul jour libre
    {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient
    {fuit, de, vers}              un habitant s'en va en courant et disparaît
+   {fuit, de, vers, reste: 1}    un habitant arrive en courant et reste là
    {revoir: 1}                   les sept bougies (apprendre.js) ; « rappels » et « cartes », à côté des étapes, ne servent qu'à une langue qui a un mot à mot
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari. */
@@ -45,9 +46,10 @@ const trad = o => o[J.E.aide] ?? o.en ?? Object.values(o)[0], sauver = () => gar
 const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rompre === non) rompre = null; oui(v); }); });
 
 /* ---------- les étapes ---------- */
+const endroit = l => { if (typeof l[0] !== 'string') return l; const r = J.M.decor.reperes[l[0]]; return [r[0] + l[1], r[1] + l[2], 0]; }; /* [x, y, cap] ou [repère, dx, dy] */
 function deplacer(place) {
   for (const [id, l] of Object.entries(place || {})) {
-    const p = J.M.hab.find(q => q.id === id); if (!p) continue; if (l === false) { if (!p.fuit) p.cache = true; continue; } p.fuit = 0; p.cache = false; const m = C.prom.find(q => q.p === p); let [x, y, cap] = l || C.maisons[id]; if (l && typeof l[0] === 'string') { const r = J.M.decor.reperes[l[0]]; x = r[0] + l[1]; y = r[1] + l[2]; cap = 0; }
+    const p = J.M.hab.find(q => q.id === id); if (!p) continue; if (l === false) { if (!p.fuit) p.cache = true; continue; } p.fuit = 0; p.cache = false; const m = C.prom.find(q => q.p === p); let [x, y, cap] = l ? endroit(l) : C.maisons[id];
     if (!J.sol.libre(x, y)) [x, y] = J.sol.proche(x, y); Object.assign(p, { x, y, cap: cap || 0, cap0: cap || 0, trajet: null, vit: 0 }); if (m) J.M.prom = l ? J.M.prom.filter(q => q !== m) : J.M.prom.includes(m) ? J.M.prom : [...J.M.prom, m];
   }
 }
@@ -120,9 +122,10 @@ export async function journal() {
   try { await carte(el('h2', { textContent: trad(C.h.titre) }), ...(C.h.resume ? [titreResume(), resume()] : []), l); } catch (x) { if (x !== ARRET) throw x; }
 }
 const ardoise = l => el('dl', { className: 'ardoise' }, ...l.flatMap(([o, prix]) => [el('dt', { innerHTML: dessin(o) }), el('dd', { textContent: prix })]));
-async function fuir({ fuit, de, vers }) {
-  J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], vers); p.fuit = 1; recit = true;
+async function fuir({ fuit, de, vers, reste }) {
+  if (reste) { $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); } else J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], endroit(vers)); p.fuit = 1; p.reste = reste; recit = true;
   try { await attendre(ok => setTimeout(ok, 2200)); } finally { recit = false; }
+  if (reste) J.refaireSol();
 }
 async function demander(quoi) {
   const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(/^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
