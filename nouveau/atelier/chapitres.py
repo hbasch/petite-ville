@@ -9,25 +9,26 @@ QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafo
 def lignes(nom):
     """toutes les lignes de tableau d'un fichier, avec le titre qui les précède"""
     titre, scene = '', 0
+    if not os.path.exists(TEXTES + nom + '.md'): return   # le niveau 2 et les bavardages sont facultatifs
     for l in open(TEXTES + nom + '.md', encoding='utf-8'):
         if l.startswith('## '): titre = l[3:].strip(); scene += 1
         elif l.startswith('| ') and not re.match(r'\| (Qui|Moment|---)', l): yield scene, titre, [c.strip() for c in l.strip().strip('|').split('|')]
 
-def repliques(nom):
+def repliques(nom, aides):
     out, rang = {}, {}
     for s, _, (qui, *textes) in lignes(nom):
-        assert len(textes) == 3 and all(textes), (nom, s, textes)
+        assert len(textes) == 1 + len(aides) and all(textes), (nom, s, textes)
         rang[s] = rang.get(s, 0) + 1; out[f'{s}.{rang[s]}'] = (QUI[qui.split(' (')[0]], textes)
     return out
 
-def bavardages(nom):
+def bavardages(nom, aides):
     out = {}
     for _, titre, (_, niveau, *textes) in lignes(nom):
-        assert len(textes) == 3 and all(textes), (nom, titre, textes)
+        assert len(textes) == 1 + len(aides) and all(textes), (nom, titre, textes)
         l = out.setdefault(QUI[titre.split(',')[0]], [])
         if niveau == 'Je débute': l.append([textes])
         else: l[-1].append(textes)
-    assert all(len(m) == 2 for l in out.values() for m in l), nom
+    assert len({len(m) for l in out.values() for m in l}) <= 1, nom   # tous à un niveau, ou tous à deux
     return out
 
 def voix(langue, *textes):
@@ -39,8 +40,8 @@ def voix(langue, *textes):
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     for ville, (langue, aides) in VILLES.items():
-        f = FICHIERS[ville]; a, b = repliques(f), repliques(f + '-niveau2'); assert {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
-        d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1], b[k][1]]} for k in a}, 'bavardages': bavardages(f + '-bavardages')}
+        f = FICHIERS[ville]; a, b = repliques(f, aides), repliques(f + '-niveau2', aides); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
+        d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', aides)}
         d['voix'] = voix(langue, *[(r['qui'], n[0]) for r in d['repliques'].values() for n in r['niveaux']], *[(q, n[0]) for q, l in d['bavardages'].items() for m in l for n in m])
         with open(SORTIE + ville + '-1.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
         print(ville, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards,', len(d['voix']), 'voix')
