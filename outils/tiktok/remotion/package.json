@@ -1,0 +1,19 @@
+{
+  "name": "chatterville-shorts",
+  "private": true,
+  "scripts": {
+    "rendu": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

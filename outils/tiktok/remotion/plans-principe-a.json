@@ -1,0 +1,45 @@
+{
+ "fps": 60,
+ "fondu": 0.4,
+ "musique": "musique/village.mp3",
+ "volumeMusique": 0.18,
+ "plans": [
+  {
+   "fichier": "marche-joueur.mp4",
+   "debut": 0.5,
+   "duree": 6.0,
+   "y": 110,
+   "carton": "How it works:\n1. Explore a\ntiny town.",
+   "voix": [],
+   "h": 400
+  },
+  {
+   "fichier": "place-joueur.mp4",
+   "debut": 0.3,
+   "duree": 6.2,
+   "y": 110,
+   "carton": "2. Find places\nlike the bakery.",
+   "voix": [],
+   "h": 400
+  },
+  {
+   "fichier": "s2hd.mp4",
+   "debut": 1.55,
+   "duree": 6.4,
+   "y": 880,
+   "carton": "3. Talk with locals.\nIn English.",
+   "voix": [
+    {
+     "src": "audio/en/tom-h72.mp3",
+     "t": 1.55,
+     "d": 2.96
+    },
+    {
+     "src": "audio/en/tom-h34.mp3",
+     "t": 4.9167,
+     "d": 1.34
+    }
+   ]
+  }
+ ]
+}

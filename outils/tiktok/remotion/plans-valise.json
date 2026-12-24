@@ -1,0 +1,121 @@
+{
+ "musique": "audio/dialogue.mp3",
+ "volumeMusique": 0.2,
+ "plans": [
+  {
+   "fichier": "vol.mp4",
+   "debut": 2.0,
+   "duree": 3.4
+  },
+  {
+   "fichier": "vol.mp4",
+   "debut": 5.6,
+   "duree": 3.0
+  },
+  {
+   "fichier": "vol.mp4",
+   "debut": 10.0,
+   "duree": 3.6
+  },
+  {
+   "fichier": "vol.mp4",
+   "debut": 12.0,
+   "duree": 0.5,
+   "gel": 2.0,
+   "zoom": {
+    "x": 1080,
+    "y": 1760,
+    "k": 1.5
+   }
+  },
+  {
+   "fichier": "vol.mp4",
+   "debut": 25.05,
+   "duree": 3.6
+  },
+  {
+   "fichier": "nuit.mp4",
+   "debut": 4.5,
+   "duree": 3.4
+  }
+ ],
+ "titres": [
+  {
+   "t": 0,
+   "d": 3.9,
+   "y": 150,
+   "texte": "Watch the red suitcase."
+  },
+  {
+   "t": 9.0,
+   "d": 1.0,
+   "y": 150,
+   "texte": "Wait…"
+  },
+  {
+   "t": 10.2,
+   "d": 2.2,
+   "y": 150,
+   "texte": "He took your suitcase!"
+  },
+  {
+   "t": 16.2,
+   "d": 3.3,
+   "y": 150,
+   "texte": "Now get it back.\nIn English.",
+   "petit": "Chatterville"
+  }
+ ],
+ "feuilles": [
+  {
+   "t": 3.4,
+   "d": 3.0,
+   "qui": "Stranger",
+   "texte": "Excuse me!\nWhat time is it?"
+  },
+  {
+   "t": 6.4,
+   "d": 2.25,
+   "qui": "Stranger",
+   "texte": "Never mind. Thanks!"
+  },
+  {
+   "t": 12.5,
+   "d": 4.0,
+   "qui": "Tom, the baker",
+   "texte": "Oh no! Are you OK?\nI'm Tom, the baker."
+  }
+ ],
+ "choix": [],
+ "cercles": [
+  {
+   "t": 10.6,
+   "d": 1.8,
+   "x": 896,
+   "y": 1530,
+   "r": 120
+  }
+ ],
+ "sons": [
+  {
+   "src": "audio/thief-h01.mp3",
+   "t": 3.6
+  },
+  {
+   "src": "audio/thief-h03.mp3",
+   "t": 6.6
+  },
+  {
+   "src": "audio/boum.wav",
+   "t": 9.0
+  },
+  {
+   "src": "audio/boum.wav",
+   "t": 10.55
+  },
+  {
+   "src": "audio/tom-h56.mp3",
+   "t": 12.55
+  }
+ ]
+}

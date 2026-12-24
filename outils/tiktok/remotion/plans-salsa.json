@@ -1,0 +1,118 @@
+{
+ "musique": "audio/dialogue.mp3",
+ "volumeMusique": 0.2,
+ "plans": [
+  {
+   "fichier": "salsa.mp4",
+   "debut": 0,
+   "duree": 6.4
+  },
+  {
+   "fichier": "salsa.mp4",
+   "debut": 6.68,
+   "duree": 6.38,
+   "zoom": {
+    "x": 560,
+    "y": 560,
+    "k": 1.12
+   }
+  },
+  {
+   "fichier": "salsa.mp4",
+   "debut": 13.34,
+   "duree": 6.4,
+   "zoom": {
+    "x": 560,
+    "y": 560,
+    "de": 1.12,
+    "k": 1.12
+   }
+  }
+ ],
+ "titres": [
+  {
+   "t": 0,
+   "d": 3.75,
+   "y": 1290,
+   "texte": "She warned you\nabout the salsa."
+  },
+  {
+   "t": 7.5,
+   "d": 2.2,
+   "y": 1200,
+   "texte": "You tried it anyway."
+  },
+  {
+   "t": 9.8,
+   "d": 3.4,
+   "y": 1110,
+   "texte": "Quick!\nAsk her for water."
+  },
+  {
+   "t": 16.4,
+   "d": 2.78,
+   "y": 1130,
+   "texte": "Learn Spanish\nby living in Mexico.",
+   "petit": "Chatterville"
+  }
+ ],
+ "feuilles": [
+  {
+   "t": 3.8,
+   "d": 3.6,
+   "qui": "Lupita",
+   "texte": "¿Salsa? Pica…\n¡Pica mucho!",
+   "aide": "Salsa? It's hot… very hot!"
+  },
+  {
+   "t": 13.35,
+   "d": 3.0,
+   "qui": "Lupita",
+   "texte": "¡Ja, ja! Toma. Agua.",
+   "aide": "Ha ha! Here. Water."
+  }
+ ],
+ "choix": [
+  {
+   "t": 10.0,
+   "revele": 12.2,
+   "fin": 13.3,
+   "a": "¡Salsa!",
+   "b": "¡Agua!",
+   "bon": "b",
+   "taille": 76,
+   "y": 1390
+  }
+ ],
+ "cercles": [],
+ "sons": [
+  {
+   "src": "audio/lupita-h04.mp3",
+   "t": 4.0
+  },
+  {
+   "src": "audio/boum.wav",
+   "t": 7.55
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 10.4
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 11.0
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 11.6
+  },
+  {
+   "src": "audio/ding.wav",
+   "t": 12.2
+  },
+  {
+   "src": "audio/lupita-h05.mp3",
+   "t": 13.5
+  }
+ ]
+}

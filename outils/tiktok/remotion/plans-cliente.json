@@ -1,0 +1,108 @@
+{
+ "musique": "audio/village.mp3",
+ "volumeMusique": 0.22,
+ "plans": [
+  {
+   "fichier": "patel.mp4",
+   "debut": 2.9,
+   "duree": 6.45
+  },
+  {
+   "fichier": "patel.mp4",
+   "debut": 11.0,
+   "duree": 3.6
+  },
+  {
+   "fichier": "patel.mp4",
+   "debut": 6.0,
+   "duree": 2.2
+  },
+  {
+   "fichier": "patel.mp4",
+   "debut": 16.3,
+   "duree": 4.5
+  },
+  {
+   "fichier": "large.mp4",
+   "debut": 0,
+   "duree": 2.5
+  }
+ ],
+ "titres": [
+  {
+   "t": 0,
+   "d": 3.6,
+   "y": 150,
+   "texte": "Your first customer.\nCan you serve her?"
+  },
+  {
+   "t": 15.0,
+   "d": 4.25,
+   "y": 150,
+   "texte": "Learn English by\nliving in a tiny town.",
+   "petit": "Chatterville"
+  }
+ ],
+ "feuilles": [
+  {
+   "t": 1.9,
+   "d": 4.85,
+   "qui": "Mrs Patel",
+   "texte": "Morning, dear. Two loaves,\nplease. Not white bread!"
+  },
+  {
+   "t": 6.75,
+   "d": 6.0,
+   "qui": "Mrs Patel",
+   "texte": "Lovely. How much is that?"
+  },
+  {
+   "t": 12.75,
+   "d": 2.35,
+   "qui": "Mrs Patel",
+   "texte": "Here you are.\nThank you, dear!"
+  }
+ ],
+ "choix": [
+  {
+   "t": 8.0,
+   "revele": 12.1,
+   "fin": 14.9,
+   "a": "£2.80",
+   "b": "£5.60",
+   "bon": "b"
+  }
+ ],
+ "cercles": [],
+ "sons": [
+  {
+   "src": "audio/patel-h01.mp3",
+   "t": 2.3
+  },
+  {
+   "src": "audio/patel-h03.mp3",
+   "t": 6.9
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 9.1
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 10.1
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 11.1
+  },
+  {
+   "src": "audio/ding.wav",
+   "t": 12.1,
+   "v": 0.6
+  },
+  {
+   "src": "audio/patel-h07.mp3",
+   "t": 12.85
+  }
+ ]
+}

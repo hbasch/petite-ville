@@ -1,0 +1,1 @@
+{"fps": 60, "fondu": 0.4, "musique": "musique/village.mp3", "volumeMusique": 0.18, "plans": [{"fichier": "s2hd.mp4", "debut": 1.4, "duree": 6, "carton": "Work at the bakery.\nServe customers\nin English.", "voix": [{"src": "audio/en/tom-h72.mp3", "t": 1.55, "d": 2.96}, {"src": "audio/en/tom-h34.mp3", "t": 4.9167, "d": 1.34}], "y": 880}]}

@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : deux vidéos TikTok du nouveau jeu
+
+- « La salsa » (Lupita, Coyoacán) et « Choisis ta ville » (Coyoacán, Montmartre, Édimbourg), montées et vérifiées. Fichiers et légendes : `tiktok/nouveau-jeu/` dans les fichiers du projet. Publiées sur @chatterville.game le 24/12 vers 16 h 40, examen passé, visibles par tout le monde.
+- « La cliente » et « la valise » (ancien jeu) **ne sont pas à publier** : il veut le nouveau jeu dans les vidéos.
+- Tournage par Claude, avec son accord pour ces vidéos : `outils/tiktok/tournage/film.js` (image par image, un fichier `.json` par scène : trajet, dialogue, qui parle quand). Montage : composition Remotion `Histoire`, `plans-salsa.json` et `plans-villes.json`.
+
 ## 22/12 : nouveau départ
 
 - **Nouveau PRD validé par l'utilisateur** : une ville par langue (Édimbourg, Coyoacán, Montmartre), trois chapitres chacune, maison et potager, aide en anglais, français ou espagnol, chapitre 1 gratuit puis achat unique. Voir `PRD.md` ; l'ancien est dans `docs/PRD-ancien-jeu.md`.

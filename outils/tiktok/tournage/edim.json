@@ -1,0 +1,1 @@
+{"lieu": "edimbourg-maquette-jour", "zoom": 0.82, "cacher": ["sam", "thief", "brodie", "patel"], "points": [[3, -3.6], [7, -4.2], [10.5, -3], [12.6, -1.6]], "actions": [{"f": 140, "parler": "leo"}], "parle": [["leo", 205, 330]]}

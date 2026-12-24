@@ -1,0 +1,93 @@
+{
+ "musique": "audio/village.mp3",
+ "volumeMusique": 0.25,
+ "plans": [
+  {
+   "fichier": "mex.mp4",
+   "debut": 0,
+   "duree": 6.5
+  },
+  {
+   "fichier": "paris.mp4",
+   "debut": 0,
+   "duree": 4.7
+  },
+  {
+   "fichier": "edim.mp4",
+   "debut": 0,
+   "duree": 1.95
+  },
+  {
+   "fichier": "edim3.mp4",
+   "debut": 0,
+   "duree": 6.1
+  }
+ ],
+ "titres": [
+  {
+   "t": 0,
+   "d": 3.2,
+   "y": 1290,
+   "texte": "Pick a city.\nLearn its language."
+  },
+  {
+   "t": 6.6,
+   "d": 2.3,
+   "y": 150,
+   "texte": "Paris",
+   "petit": "French"
+  },
+  {
+   "t": 11.4,
+   "d": 1.95,
+   "y": 150,
+   "texte": "Edinburgh",
+   "petit": "English"
+  },
+  {
+   "t": 16.35,
+   "d": 2.85,
+   "y": 1130,
+   "texte": "Where do you\nwant to live?",
+   "petit": "Chatterville"
+  }
+ ],
+ "feuilles": [
+  {
+   "t": 3.25,
+   "d": 3.25,
+   "qui": "Maya · Mexico City · Spanish",
+   "texte": "¡Hola! Soy Maya. Tu tía\nestá en la fonda.",
+   "aide": "Hi! I'm Maya. Your aunt is at the café."
+  },
+  {
+   "t": 8.95,
+   "d": 2.250000000000001,
+   "qui": "Tom · Paris · French",
+   "texte": "Bonjour !\nLe pain est chaud.",
+   "aide": "Hello! The bread is warm."
+  },
+  {
+   "t": 13.2,
+   "d": 3.1,
+   "qui": "Leo · Edinburgh · English",
+   "texte": "Hello!\nIt's raining again."
+  }
+ ],
+ "choix": [],
+ "cercles": [],
+ "sons": [
+  {
+   "src": "audio/es-maya-h02.mp3",
+   "t": 3.4166666666666665
+  },
+  {
+   "src": "audio/fr-tom-h10.mp3",
+   "t": 9.25
+  },
+  {
+   "src": "audio/en-leo-h09.mp3",
+   "t": 13.4
+  }
+ ]
+}
