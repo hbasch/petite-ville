@@ -8,7 +8,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 ## 24/12 : deux vidéos TikTok du nouveau jeu
 
-- « La salsa » (Lupita, Coyoacán) et « Choisis ta ville » (Coyoacán, Montmartre, Édimbourg), montées et vérifiées. Fichiers et légendes : `tiktok/nouveau-jeu/` dans les fichiers du projet. **Pas encore publiées** au moment d'écrire : l'utilisateur choisit le fichier dans TikTok Studio, Claude publie.
+- « La salsa » (Lupita, Coyoacán) et « Choisis ta ville » (Coyoacán, Montmartre, Édimbourg), montées et vérifiées. Fichiers et légendes : `tiktok/nouveau-jeu/` dans les fichiers du projet. Publiées sur @chatterville.game le 24/12 vers 16 h 40 (examen de TikTok en cours à ce moment).
 - « La cliente » et « la valise » (ancien jeu) **ne sont pas à publier** : il veut le nouveau jeu dans les vidéos.
 - Tournage par Claude, avec son accord pour ces vidéos : `outils/tiktok/tournage/film.js` (image par image, un fichier `.json` par scène : trajet, dialogue, qui parle quand). Montage : composition Remotion `Histoire`, `plans-salsa.json` et `plans-villes.json`.
 
