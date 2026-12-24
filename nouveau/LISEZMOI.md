@@ -45,6 +45,14 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 `style.css` mesure tout en `rem` ; la taille de base suit l'écran (`html{font-size}`). Trois habillages, un par style de ville (`:root[data-dir]`). Le jeu garde `bulle()`, `reponses()`, `objectif()` ; `interface.js` fait le reste. Textes : clé `iu` de `langues/interface.json`. Garder les classes `.rep` et `#micro` (l'essai du micro s'en sert).
 
+## Une langue du joueur de plus (le turc, pour Montmartre)
+
+- `AIDES` dans `jeu.js` : les langues proposées à « Je parle ». `POUR` : celles qui ne sont traduites que pour certaines langues à apprendre (`tr: ['fr']`) ; l'accueil ne propose alors que celles-là, et le bouton des réglages n'apparaît que là.
+- Pour ouvrir une autre ville aux joueurs turcs : une colonne « Aide en turc » dans ses `histoires/*.md` et `'tr'` dans sa ligne de `VILLES` (`atelier/chapitres.py`), les clés `tr` de `histoires/<ville>-1.json`, la traduction dans `langues/maison/<ville>.json` (et `aides`), puis la langue dans `POUR`. Un texte absent s'affiche en anglais.
+- Tout nouveau texte des trois `interface.json` doit avoir sa clé `tr`.
+- Les pays (`langues/chapitres/interface.json`) sont écrits en turc avec leur terminaison (« Türkiye'den ») ; dans les répliques, `{ülke} geliyorum`. `dabord` place un pays en tête de liste pour les joueurs de cette langue.
+- « vous » est rendu par « siz », « tu » par « sen ».
+
 ## Istanbul (turc, un seul niveau)
 
 - Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-1.md` et `istanbul-1-bavardages.md`. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.

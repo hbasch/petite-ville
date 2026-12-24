@@ -58,7 +58,7 @@ function bavarder(p) {
 }
 
 /* ---------- les répliques ---------- */
-const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => s.replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país)\}/, () => PAYS()[l]);
+const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => s.replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke)\}/, () => PAYS()[l]);
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
 const ligne = q => { const a = C.t.aides, i = a.indexOf(J.E.aide); return [jokers(q[0], C.t.langue), C.etape < C.h.etapes.length && etape().sansAide ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide)]; };
@@ -100,7 +100,7 @@ async function fuir({ fuit, de, vers }) {
   try { await attendre(ok => setTimeout(ok, 2200)); } finally { recit = false; }
 }
 async function demander(quoi) {
-  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => el('button', { type: 'button', textContent: p[C.t.langue].replace(/^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
+  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(/^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
   const c = el('input', { type: 'text', maxLength: 16, value: lire('chatter_nom', ''), autocomplete: 'off' }); c.setAttribute('aria-label', u.nom); c.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#recit').valider(); }; const fin = carte(el('p', { textContent: u.nom }), c); $('#recit > div > button').textContent = u.valider; c.focus({ preventScroll: true }); await fin; const n = c.value.trim(); garder('chatter_nom', n || 'Alex');
 }
 const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
