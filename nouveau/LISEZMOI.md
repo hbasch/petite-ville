@@ -122,3 +122,24 @@ Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https:/
 - Les zones interdites aux meubles (poêle, trappe, porte, bacs) sont dans `pris` de `plan.json`, à changer si le décor bouge.
 - **Déménager** : `suite` dans `MAISONS` (chapitre, étape, dossier, porte). À Édimbourg, la fin du chapitre 2 ouvre la maison d'Arthur (`atelier/arthur.py`, `maisons/arthur/`, mêmes mesures que le grenier) : les meubles posés suivent, ceux qui ne tiennent plus sont replacés ou reviennent dans la réserve. Cuisson : `python cuire.py arthur <dossier> 24`, puis `ranger.py`.
 - Mémoire du joueur : `chatter_maison` (objets gagnés par ville, écrit aussi par les chapitres) et `chatter_chezmoi_<ville>` (places, couleurs, potager).
+
+## Les magasins, l'argent et les chats
+
+Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons/epicerie/`) et le bazar, habits et objets de maison (`maisons/bazar/`). On entre par la façade, à côté du petit panneau. Liens directs : `#edimbourg-maquette-jour-magasin1` et `-magasin2`.
+
+| Ville | Affaires de chat | Bazar |
+| --- | --- | --- |
+| Édimbourg | MARKET, Mrs Baird | Fiona Gifts, Fiona |
+| Coyoacán | Mercado, Don Chucho | Artesanías, Doña Pilar |
+| Montmartre | FROMAGERIE, M. Fournier | LIBRAIRIE, Mme Vidal |
+| Istanbul | Manav, Kemal Bey | Antika, Pertev Bey |
+| Stockholm | MARKNAD, Gunnar | Presenter, Astrid |
+
+- **Modules** : `achats.js` (catalogue, prix, argent, sac, phrases), `boutique.js` (les magasins ; même forme que `maison.js`, `jeu.js` choisit l'un ou l'autre par `MA`), `chats.js` (nourrir, adopter, suivre), `minou.js` (squelette et attitudes), `sac.js` (panneau et habits portés). Mise en page : `boutique.css`.
+- **Textes** : tout est dans `langues/boutique.json`, une seule table pour les cinq langues ; elle sert à la fois de langue apprise et de traduction. `{le}`, `{un}`, `{prix}`, `{c}` se remplacent, avec une majuscule si le nom entre accolades en a une. `lit` : la prononciation du suédois.
+- **Argent** : 5 unités par mission atteinte, dans tous les chapitres ; rejouer un chapitre n'en enlève pas. Une unité vaut £1, 1 €, ou 10 pesos, lira, couronnes (`monnaies`). On en gagne aussi en aidant au magasin (4 clients, 4 à 8 unités) et parfois grâce à un chat.
+- **Acheter** : demander le prix, l'entendre en toutes lettres, choisir la couleur, donner la somme exacte en pièces. Un objet de maison arrive dans la réserve de la maison ; un habit se porte tout de suite ; le reste va dans le sac.
+- **Chats errants** : 3 par place, 4 à Istanbul (`ERRANTS` dans `chats.js`). Trois cœurs, puis on demande au chat de vivre avec soi et on lui choisit un nom. Il suit le joueur et vit dans la maison. Il a faim chaque jour, sans jamais tomber malade ni partir. Les chats de l'histoire sont à part.
+- **Mémoire** : `chatter_sac_<ville>`. Istanbul et Stockholm n'ont pas de maison : on n'y vend pas de meubles.
+- **Fabrication** : `atelier/chats.py` (modèle et six robes), `atelier/achats.py` (objets, puis `cuire.py` et `ranger.py`), `atelier/magasin.py`, `epicerie.py`, `bazar.py` (intérieurs). Aucune voix, aucun crédit dépensé.
+- **Essai** : `node nouveau/atelier/essais/magasins.js [ville] [niveau] [aide]`, environ 1 min 20 par ville ; `TOUT=1` achète tout.

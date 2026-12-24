@@ -14,6 +14,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - L'espagnol n'est plus proposé pour apprendre le turc : Istanbul n'a que l'aide en anglais et en français (`POUR` dans `jeu.js`).
 - Poids réel à la première ouverture : 10 à 12 Mo selon la ville. Pas fait : vrai iPhone, Safari, images par seconde.
 
+## 24/12, soir : magasins, argent et chats à adopter (`nouveau/`)
+
+- Demande de l'utilisateur (19 h 30) : « qu'il y ait des magasins avec des objets à acheter et des chats qu'on peut adopter et nourrir, non pas eleven labs ». Fait sans voix et sans crédit.
+- **Deux magasins par ville**, dans les cinq villes : affaires de chat, et bazar (habits qu'on porte, objets pour la maison). Demander le prix, choisir la couleur, compter les pièces, tout dans la langue apprise.
+- **Argent** : on arrive sans rien ; 5 par mission, et on peut aider au magasin (servir quatre clients).
+- **Chats errants** à nourrir et à adopter : on leur donne un nom, ils suivent le joueur et vivent dans la maison.
+- Détail, noms des vendeurs et fichiers : `nouveau/LISEZMOI.md`, « Les magasins, l'argent et les chats ». Joué par script dans les cinq villes ; pas sur un vrai iPhone. À juger par lui (prix, textes, chats).
+- Textes écrits par Claude, sans relecture par un natif (sa décision du 22/12).
+
 ## 24/12, soir : chapitres 2 de Coyoacán et de Montmartre, résumé et journal (`nouveau/`)
 
 - Demandes de l'utilisateur : « continue à faire des nouveaux chapitres », avec une histoire qui se suit (19 h 03) ; « sois sûr que l'histoire est bonne et cohérente », et **pas de nouvelles voix ElevenLabs** (19 h 30).
