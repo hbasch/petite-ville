@@ -52,7 +52,7 @@ function deplacer(place) {
 }
 async function ouvrir() {
   const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
-  if (e.avant && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { await narrer(e.avant.recit); } catch (x) { if (x !== ARRET) throw x; } }
+  if ((e.avant || !C.etape && C.h.resume) && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { if (!C.etape && C.h.resume) await carte(titreResume(), resume()); if (e.avant) await narrer(e.avant.recit, e.avant.dessin); } catch (x) { if (x !== ARRET) throw x; } }
 }
 async function suivante() { C.etape++; sauver(); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
 /* le joueur aborde un habitant : l'étape si c'est lui qu'on cherche, sinon un bavardage */
@@ -111,6 +111,12 @@ async function carte(...contenu) {
 let lue = null; /* la narration à l'écran, pour la traduire si le joueur change de langue */
 export function traduireRecit() { const p = $('#recit .lue'); if (!p) return; p.textContent = trad(lue); $('#recit').lang = J.E.aide; $('#recit > div > button').textContent = UI[J.E.aide].suite; }
 const narrer = (r, d) => { lue = r; if (J.dlg) J.voix(null); return carte(...(d ? [el('div', { className: 'gain', innerHTML: dessin(d) })] : []), el('p', { className: 'lue', textContent: trad(r) })); };
+/* « resume » du déroulé : l'histoire des chapitres d'avant, montrée au début du chapitre puis dans le journal, qui s'ouvre en touchant l'objectif et redit les missions déjà faites */
+const titreResume = () => el('small', { textContent: UI[J.E.aide].jusquici }), resume = () => { lue = C.h.resume; return el('p', { className: 'lue resume', textContent: trad(lue) }); };
+export async function journal() {
+  if (!C || recit || J.dlg || document.body.classList.contains('debut')) return; const l = el('ol', { className: 'journal' }, ...C.h.etapes.slice(0, C.etape + 1).map((e, i) => el('li', { className: i < C.etape ? 'fait' : 'encours', textContent: trad(e.but) })));
+  try { await carte(el('h2', { textContent: trad(C.h.titre) }), ...(C.h.resume ? [titreResume(), resume()] : []), l); } catch (x) { if (x !== ARRET) throw x; }
+}
 const ardoise = l => el('dl', { className: 'ardoise' }, ...l.flatMap(([o, prix]) => [el('dt', { innerHTML: dessin(o) }), el('dd', { textContent: prix })]));
 async function fuir({ fuit, de, vers }) {
   J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], vers); p.fuit = 1; recit = true;

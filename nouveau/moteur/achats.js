@@ -14,12 +14,12 @@ export const CATALOGUE = {
   croquettes: { ou: 0, prix: 2, va: 'sac', coeurs: 1 }, poisson: { ou: 0, prix: 4, va: 'sac', coeurs: 2 }, pelote: { ou: 0, prix: 3, va: 'garde', teint: 'red' }, collier: { ou: 0, prix: 6, va: 'sac', teint: 'red' },
   gamelle: { ou: 0, prix: 5, va: 'maison', teint: 'blue', f: { l: .4, p: .4, h: .1 } }, panier_chat: { ou: 0, prix: 12, va: 'maison', teint: 'red', f: { l: .76, p: .76, h: .22 } }, arbre: { ou: 0, prix: 25, va: 'maison', teint: 'green', f: { dos: 1, l: .95, p: .6, h: 1.5 } },
   bonnet: { ou: 1, prix: 8, va: 'corps', sur: 'tete', teint: 'red' }, chapeau: { ou: 1, prix: 12, va: 'corps', sur: 'tete', teint: 'blue' }, lunettes: { ou: 1, prix: 9, va: 'corps', sur: 'yeux', teint: 'red' }, echarpe: { ou: 1, prix: 10, va: 'corps', sur: 'cou', teint: 'yellow' }, sac_a_dos: { ou: 1, prix: 15, va: 'corps', sur: 'dos', teint: 'green' },
-  bougies: { ou: 1, prix: 4, va: 'maison', f: { l: .36, p: .36, h: .37, pose: 'dessus', eclaire: .3 } }, coussin: { ou: 1, prix: 7, va: 'maison', teint: 'yellow', f: { l: .7, p: .7, h: .19 } }, guirlande: { ou: 1, prix: 10, va: 'maison', f: { l: 1.64, p: .1, h: .4, pose: 'mur' } }, globe: { ou: 1, prix: 14, va: 'maison', f: { l: .42, p: .4, h: .58, pose: 'dessus' } }, aquarium: { ou: 1, prix: 18, va: 'maison', f: { l: .42, p: .38, h: .37, pose: 'dessus' } }, gramophone: { ou: 1, prix: 30, va: 'maison', f: { l: .56, p: .54, h: .89, pose: 'dessus' } }
+  bougies: { ou: 1, prix: 4, va: 'maison', f: { l: .36, p: .36, h: .37, pose: 'dessus', eclaire: .3 } }, coussin: { ou: 1, prix: 7, va: 'maison', teint: 'yellow', f: { l: .7, p: .7, h: .19 } }, lumieres: { ou: 1, prix: 10, va: 'maison', f: { l: 1.64, p: .1, h: .4, pose: 'mur' } }, globe: { ou: 1, prix: 14, va: 'maison', f: { l: .42, p: .4, h: .58, pose: 'dessus' } }, aquarium: { ou: 1, prix: 18, va: 'maison', f: { l: .42, p: .38, h: .37, pose: 'dessus' } }, tourne_disque: { ou: 1, prix: 30, va: 'maison', f: { l: .56, p: .54, h: .89, pose: 'dessus' } }
 };
 const SORTIE = 10, MISSION = 5; /* l'argent du départ, et celui de chaque mission */
 let X = null, OBJ = null, V = null, S = null, E = null, paquet = null, change = () => {};
 export const textes = async () => X = X || await json('langues/boutique.json');
-export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => OBJ = OBJ || D.objets(l)));
+export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => { const { gramophone: tourne_disque, guirlande: lumieres, ...o } = D.objets(l); return OBJ = { ...o, tourne_disque, lumieres }; }));
 export const pieces = () => OBJ, sac = () => S, ville = () => V, suivreArgent = f => { change = f; };
 /* changer de ville : on relit ce qu'on y a acheté */
 export function ouvrir(v, etat) { V = v; E = etat; S = { depense: 0, gagne: 0, missions: 0, sac: {}, porte: {}, couleurs: {}, chats: [], ...lire('chatter_sac_' + v, {}) }; compter(); }

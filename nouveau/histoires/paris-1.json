@@ -18,7 +18,7 @@
   {"id": "sam", "points": [[-12, -3.6], [-3.5, -5.2], [8, -4.6], [13, -3], [4.5, -3.2], [-6, -2.4]]},
   {"id": "okafor", "points": [[17, -4.6], [7, -6.4], [-8, -6.4], [-17, -5], [-5, -4], [9, -2.4]]}
  ],
- "bavarde": {"maya": 10, "tom": 6, "rosa": 16, "leo": 11, "okafor": 8, "pemberton": 8},
+ "bavarde": {"maya": 10, "tom": 6, "rosa": 16, "leo": 11, "okafor": 8, "pemberton": 8, "brodie": 16},
  "mots": [
   {"mot": "Bonjour !", "en": "Hello!", "es": "¡Buenos días!", "tr": "Merhaba!"},
   {"mot": "s'il vous plaît", "en": "please", "es": "por favor", "tr": "lütfen"},

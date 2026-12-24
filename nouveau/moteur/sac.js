@@ -1,14 +1,14 @@
 /* Le sac du joueur : son argent, ses habits, ce qu'il a pour ses chats ; et les habits portés, accrochés à son squelette. */
 import * as AC from './achats.js'; import * as CT from './chats.js';
 const { $, el, CATALOGUE, u } = AC; let J = null, P = null, portes = {};
-/* où s'accroche chaque habit : os, place (mètres, joueur de 1,55 m), inclinaison, échelle */
-const PLACES = { tete: { os: 'tete', p: [0, .4, 0], r: [-.08, 0, 0] }, yeux: { os: 'tete', p: [0, .2, .24], r: [0, 0, 0] }, cou: { os: 'buste', p: [0, 0, 0], r: [0, 0, 0] }, dos: { os: 'buste', p: [0, 0, 0], r: [0, 0, 0] } };
+/* où s'accroche chaque habit : os (« cou » : mesuré depuis la base du cou), place en mètres, inclinaison, échelle */
+const PLACES = { tete: { os: 'tete', p: [0, .4, 0], r: [-.08, 0, 0] }, yeux: { os: 'tete', p: [0, .2, .24], r: [0, 0, 0] }, cou: { os: 'buste', cou: 1, p: [0, -.01, .01], r: [0, 0, 0] }, dos: { os: 'buste', cou: 1, p: [0, -.02, -.03], r: [0, 0, 0] } };
 export function installer(jeu) { J = jeu; AC.suivreArgent(bourse); $('#sac').onclick = ouvrir; bourse(); habiller(); }
 export function bourse() { if (!AC.sac()) return; const b = $('#sac'), t = AC.signe(AC.argent()); if (b.lastElementChild.textContent !== t) b.lastElementChild.textContent = t; b.title = u('sac'); b.setAttribute('aria-label', `${u('sac')}, ${t}`); b.hidden = false; }
 /* ---------- les habits ---------- */
 export function habiller() {
   const m = J?.moi, S = AC.sac(); if (!m?.R.O || !S) return; if (P !== m) { for (const k in portes) portes[k].removeFromParent(); portes = {}; P = m; }
-  for (const k in PLACES) { const o = S.porte[k], c = S.couleurs[o] || CATALOGUE[o]?.teint, a = portes[k]; if (a && a.o === o && a.couleur === c) continue; if (a) { a.removeFromParent(); a.material.dispose(); delete portes[k]; } if (!o || !AC.pieces()) continue; const q = AC.accroche(J.D, o, c), l = PLACES[k], e = m.R.H / m.c.h; q.o = o; q.couleur = c; q.position.fromArray(l.p).multiplyScalar(e); q.rotation.fromArray(l.r); q.scale.setScalar(e * (l.e || 1)); m.R.O[l.os].add(q); portes[k] = q; }
+  for (const k in PLACES) { const o = S.porte[k], c = S.couleurs[o] || CATALOGUE[o]?.teint, a = portes[k]; if (a && a.o === o && a.couleur === c) continue; if (a) { a.removeFromParent(); a.material.dispose(); delete portes[k]; } if (!o || !AC.pieces()) continue; const q = AC.accroche(J.D, o, c), l = PLACES[k], e = m.R.H / m.c.h; q.o = o; q.couleur = c; q.position.fromArray(l.p).multiplyScalar(e); if (l.cou) q.position.y += m.R.O.tete.position.y; q.rotation.fromArray(l.r); q.scale.setScalar(e * (l.e || 1)); m.R.O[l.os].add(q); portes[k] = q; }
 }
 export function pas() { for (const k in portes) { const { u: v } = portes[k]; v.ambJ.value.copy(P.ici.value).multiplyScalar(.8); v.ambS.value.copy(P.ici.value); } }
 /* ---------- le panneau ---------- */

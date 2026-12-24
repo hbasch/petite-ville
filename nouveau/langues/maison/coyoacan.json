@@ -167,6 +167,102 @@
      "J'ai cueilli ces fleurs pour la photo de grand-mère."
     ]
    ]
+  },
+  "portemanteau": {
+   "mot": [
+    "el perchero",
+    "the coat stand",
+    "le portemanteau"
+   ],
+   "phrases": [
+    [
+     "Es el perchero del correo.",
+     "It's the coat stand from the post office.",
+     "C'est le portemanteau de la poste."
+    ],
+    [
+     "Don Ernesto me regaló el perchero viejo del correo.",
+     "Don Ernesto gave me the old coat stand from the post office.",
+     "Don Ernesto m'a donné le vieux portemanteau de la poste."
+    ]
+   ]
+  },
+  "molcajete": {
+   "mot": [
+    "el molcajete",
+    "the stone mortar",
+    "le mortier"
+   ],
+   "phrases": [
+    [
+     "Era de mi abuela Carmen.",
+     "It was my grandmother Carmen's.",
+     "Il était à ma grand-mère Carmen."
+    ],
+    [
+     "Con este molcajete, mi abuela hacía la salsa.",
+     "My grandmother used to make her salsa with this mortar.",
+     "Avec ce mortier, ma grand-mère faisait la salsa."
+    ]
+   ]
+  },
+  "coffre": {
+   "mot": [
+    "el baúl",
+    "the chest",
+    "le coffre"
+   ],
+   "phrases": [
+    [
+     "El baúl es de doña Meche.",
+     "The chest is from doña Meche.",
+     "Le coffre vient de doña Meche."
+    ],
+    [
+     "Doña Meche recibió este baúl el día de su boda.",
+     "Doña Meche got this chest on her wedding day.",
+     "Doña Meche a reçu ce coffre le jour de son mariage."
+    ]
+   ]
+  },
+  "guitare": {
+   "mot": [
+    "la guitarra",
+    "the guitar",
+    "la guitare"
+   ],
+   "phrases": [
+    [
+     "Quiero tocar la guitarra.",
+     "I want to play the guitar.",
+     "Je veux jouer de la guitare."
+    ],
+    [
+     "Don Leo me enseña una canción cada semana.",
+     "Don Leo teaches me one song a week.",
+     "Don Leo m'apprend une chanson par semaine."
+    ]
+   ]
+  },
+  "cadre": {
+   "modele": "cadre_mx",
+   "mot": [
+    "la foto de Carmen",
+    "the photo of Carmen",
+    "la photo de Carmen"
+   ],
+   "phrases": [
+    [
+     "Ella es mi abuela. Él es don Leo.",
+     "She's my grandmother. He's don Leo.",
+     "Elle, c'est ma grand-mère. Lui, c'est don Leo."
+    ],
+    [
+     "Mi abuela y don Leo cantaban juntos, hace cincuenta años.",
+     "My grandmother and don Leo used to sing together, fifty years ago.",
+     "Ma grand-mère et don Leo chantaient ensemble, il y a cinquante ans."
+    ]
+   ]
   }
  },
  "couleurs": {

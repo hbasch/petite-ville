@@ -77,6 +77,7 @@ Il n’y a ni violence ni échec définitif. Une erreur fait réagir le personna
 - **Comprendre avant de parler.** On répond d’abord par un geste ou un objet, puis par une phrase, puis au micro.
 - **Chaque mot revient.** Il est entendu au moins trois fois dans son chapitre, réutilisé au suivant et révisé au potager.
 - **Deux niveaux pour une même histoire.** « Je débute » utilise des phrases courtes, « Je me débrouille » des phrases naturelles.
+- **On suit toujours l’histoire.** Chaque chapitre s’ouvre sur « L’histoire jusqu’ici » en quelques phrases, et toucher l’objectif ouvre le journal : ce qui est fait, ce qui reste.
 - **Un bilan utile.** Chaque chapitre se termine par une conversation sans aide. Le jeu affiche ce que le joueur sait maintenant faire, par exemple « commander à manger ».
 - **Pas de punition.** Ni vies, ni série perdue, ni relance culpabilisante.
 
@@ -237,7 +238,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 ## Modèle économique
 
-**Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 sont en ligne sur le site et dans ce dépôt. Ce qui suit est le plan pour le jour de la vente.
+**Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 et 3 sont en ligne sur le site et dans ce dépôt, au fur et à mesure. Ce qui suit est le plan pour le jour de la vente.
 
 - Chapitre 1 gratuit dans chaque ville, puis achat unique : 12,99 € la ville, 24,99 € les trois. Ni publicité ni abonnement.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.

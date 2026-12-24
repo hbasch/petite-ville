@@ -5,17 +5,17 @@ import * as T from './lib/three.module.min.js'; import { lireImage } from './dec
 const { $, el, json, CATALOGUE, phrase, u } = AC;
 /* dans chaque ville : [les affaires de chat, le bazar]. « ou » : l'enseigne de la façade et l'endroit de la porte ; « qui » : un habitant de l'histoire, ou un modèle à rhabiller */
 const HOTES = {
-  edimbourg: [{ ou: ['MARKET', 1.1, -1.15], nom: 'Mrs Baird', modele: 'brodie', vari: { de: [-30, 14], vers: 205, vif: .5, clair: .95, sature: .5 } }, { ou: ['Fiona Gifts', -.9, -1.1], qui: 'fiona' }],
-  coyoacan: [{ ou: ['Mercado', 0, -1.1], nom: 'Don Chucho', modele: 'tom', vari: { de: [180, 260], vers: 130, vif: .5 } }, { ou: ['Artesanías', -.6, -1.15], nom: 'Doña Pilar', modele: 'rosa', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }],
+  edimbourg: [{ ou: ['MARKET', 1.9, -1.1], nom: 'Mrs Baird', modele: 'brodie', vari: { de: [-30, 14], vers: 205, vif: .5, clair: .95, sature: .5 } }, { ou: ['Fiona Gifts', -.9, -1.1], qui: 'fiona' }],
+  coyoacan: [{ ou: ['Mercado', 0, -1.1], nom: 'Don Chucho', modele: 'tom', vari: { de: [180, 260], vers: 130, vif: .5 } }, { ou: ['Artesanías', -1.9, -1.2], nom: 'Doña Pilar', modele: 'rosa', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }],
   paris: [{ ou: ['FROMAGERIE', 0, -1.1], nom: 'M. Fournier', modele: 'leo', vari: { de: [180, 260], vers: 20, vif: .5 } }, { ou: ['LIBRAIRIE', 0, -1.1], nom: 'Mme Vidal', modele: 'fiona', vari: { de: [-30, 14], vers: 190, vif: .5, clair: 1, sature: .5 } }],
-  istanbul: [{ ou: ['Manav', 0, -1.1], nom: 'Kemal Bey', modele: 'tom', vari: { de: [180, 260], vers: 15, vif: .5 } }, { ou: ['Antika', -.4, -1.2], qui: 'pertev' }],
-  stockholm: [{ ou: ['MARKNAD', 1.1, -1.15], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }]
+  istanbul: [{ ou: ['Manav', 0, -1.1], nom: 'Kemal Bey', modele: 'tom', vari: { de: [180, 260], vers: 15, vif: .5 } }, { ou: ['Antika', -1.7, -1.6], qui: 'pertev' }],
+  stockholm: [{ ou: ['MARKNAD', 1.9, -1.1], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }]
 };
 const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4, LOGEES = ['edimbourg', 'coyoacan', 'paris'];
 /* les objets sur les étagères et par terre : [x, y, hauteur, échelle] ; les planches sont à .52, 1.16 et 1.8 (atelier/magasin.py) */
 const ETALAGE = {
   panier_chat: [[-2.35, 3.68, .52, .9]], gamelle: [[-1.35, 3.68, .52, 1], [-.85, 3.68, .52, 1]], pelote: [[-.15, 3.65, .52, 1], [.4, 3.65, .52, 1]], croquettes: [[-2.5, 3.7, 1.16, 1], [-1.95, 3.7, 1.16, 1], [-1.4, 3.7, 1.16, 1]], collier: [[-.6, 3.65, 1.16, 1.2], [0, 3.65, 1.16, 1.2], [.55, 3.65, 1.16, 1.2]], poisson: [[-2.2, 3.65, 1.8, 1], [-1.4, 3.65, 1.8, 1], [-.6, 3.65, 1.8, 1], [.2, 3.65, 1.8, 1]], arbre: [[-4, 1.5, 0, 1]],
-  sac_a_dos: [[-2.5, 3.6, .97, 1]], coussin: [[-1.75, 3.68, .52, 1]], bougies: [[-1.05, 3.65, .52, 1]], aquarium: [[-.4, 3.68, .52, 1]], gramophone: [[.45, 3.62, .52, .64]], echarpe: [[-2.5, 3.65, 1.54, 1]], bonnet: [[-1.7, 3.66, 1.19, 1]], chapeau: [[-.7, 3.66, 1.18, .95]], globe: [[.35, 3.66, 1.16, .95]], lunettes: [[-1.9, 3.6, 1.92, 1.2], [-1, 3.6, 1.92, 1.2]], guirlande: [[-.95, 3.92, 2.36, 1.3]]
+  sac_a_dos: [[-2.5, 3.6, .97, 1]], coussin: [[-1.75, 3.68, .52, 1]], bougies: [[-1.05, 3.65, .52, 1]], aquarium: [[-.4, 3.68, .52, 1]], tourne_disque: [[.45, 3.62, .52, .64]], echarpe: [[-2.5, 3.65, 1.54, 1]], bonnet: [[-1.7, 3.66, 1.19, 1]], chapeau: [[-.7, 3.66, 1.18, .95]], globe: [[.35, 3.66, 1.16, .95]], lunettes: [[-1.9, 3.6, 1.92, 1.2], [-1, 3.6, 1.92, 1.2]], lumieres: [[-.95, 3.92, 2.36, 1.3]]
 };
 let J = null, V = null, N = 0, G = null, M3 = [], rompre = null, travail = null, demande = null; const ARRET = Symbol('fermé');
 export const actif = () => V != null, occupe = () => !!$('#recit'), magasins = v => HOTES[v] || [];
@@ -25,7 +25,7 @@ export const enseigne = n => magasins(AC.ville())[n].ou[0], place = (v, reperes,
 export const portes = (v, reperes) => magasins(v).map((_, n) => ['boutique' + n, ...place(v, reperes, n)]);
 
 export async function charger(v, D, n) { const d = DOSSIERS[n], [dec, lieu, lo, ls] = await Promise.all([json(`maisons/${d}/decor.json`), D.charger(`maisons/${d}/`), lireImage(`maisons/${d}/ombre-lumiere.png`), lireImage(`maisons/${d}/soir-lumiere.png`), AC.textes(), AC.objets(D)]); return { v, n, dossier: d, dec, lieu, lo, ls }; }
-export function gens(persos, c) { const h = HOTES[c.v][c.n], lieu = { ...persos.fiona, modele: 'fiona', nom: '', lieu: 1, h: .8 }, [x, y] = c.dec.reperes.sortie; return { ['vendeur' + c.n + c.v]: [h.qui ? persos[h.qui] : { ...persos[h.modele], modele: persos[h.modele].modele || h.modele, nom: h.nom, vari: h.vari }, ...VENDEUR, 0], sortie: [lieu, x, y + .4, 0] }; }
+export function gens(persos, c) { const h = HOTES[c.v][c.n], lieu = { ...persos.fiona, modele: 'fiona', nom: '', lieu: 1, h: .8 }, [x, y] = c.dec.reperes.sortie; return { ['vendeur' + c.n + c.v]: [h.qui ? { modele: h.qui, ...persos[h.qui] } : { ...persos[h.modele], modele: persos[h.modele].modele || h.modele, nom: h.nom, vari: h.vari }, ...VENDEUR, 0], sortie: [lieu, x, y + .4, 0] }; }
 export const depart = c => [c.dec.reperes.sortie[0] + .3, 2], logement = () => ({ porte: HOTES[V][N].ou });
 export function installer(c, jeu) {
   J = jeu; V = c.v; N = c.n; travail = demande = null; const d = c.dec, Lj = lireLumiere(c.lo, d.feuille, d.lumiere.ombre), Ls = lireLumiere(c.ls, d.feuille, d.lumiere.soir); G = new T.Group(); J.scene.add(G); document.body.classList.add('magasin'); document.body.append(el('div', { id: 'reserve' }));
@@ -83,7 +83,7 @@ function payer(n) {
   });
 }
 /* l'objet acheté : son image, son nom, et où le retrouver */
-function carte(o, c) { const va = CATALOGUE[o].va, t = AC.mot(o), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('div', { className: 'gain' }, AC.image(J.D, o, c)), el('small', { textContent: t[1] }), el('p', { textContent: t[0], lang: AC.langue() }), el('p', { className: 'don', textContent: u(va === 'maison' ? 'chezmoi' : va === 'corps' ? 'porte' : 'danssac') }), b)); d.setAttribute('role', 'dialog'); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true }); return attendre(ok => { b.onclick = () => ok(); }).finally(() => d.remove()); }
+function carte(o, c) { const va = CATALOGUE[o].va, t = AC.mot(o), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('div', { className: 'gain achat' }, AC.image(J.D, o, c)), el('small', { textContent: t[1] }), el('p', { textContent: t[0], lang: AC.langue() }), el('p', { className: 'don', textContent: u(va === 'maison' ? 'chezmoi' : va === 'corps' ? 'porte' : 'danssac') }), b)); d.setAttribute('role', 'dialog'); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true }); return attendre(ok => { b.onclick = () => ok(); }).finally(() => d.remove()); }
 /* aider au magasin : un client demande un objet, on touche la bonne image ; la traduction ne vient qu'après une erreur */
 async function travailler() {
   dit(phrase('boulot')); await proposer([phrase('daccord')]); travail = 1; J.objectif(); const tous = Object.keys(CATALOGUE).filter(o => CATALOGUE[o].ou === N); let gain = 0, avant = [];

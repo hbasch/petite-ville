@@ -15,7 +15,7 @@ export function squelette(mesh, matiere) {
   return { sk, H: bb.max.y - bb.min.y, bb, minou: { O, v: [0, 0, 0, 0, 0, 0, 0] } };
 }
 /* [descente, corps, pattes avant, pattes arrière, tête, queue, bout] ; angle positif : vers l'avant et le bas */
-const POSES = { debout: [0, 0, 0, 0, 0, 0, 0], assis: [-.17, -.55, .55, -1.3, .42, -.95, -.5], dort: [-.225, .04, -1.45, -1.45, .5, -1.5, -.6], mange: [-.02, .3, -.3, 0, .75, .1, 0], joue: [-.1, .35, -1, .1, -.2, .2, .3] };
+const POSES = { debout: [0, 0, 0, 0, 0, 0, 0], assis: [-.17, -.55, .55, -1.3, .42, -.95, -.5], dort: [-.225, .04, -1.45, -1.45, .5, -1.5, -.6], mange: [-.03, .3, -.3, .1, .3, -.1, 0], joue: [-.1, .35, -1, .1, -.2, .2, .3] };
 export function pose(p, dt) {
   const { O, v } = p.R.minou, t = p.t, w = Math.min(1, p.vit / 1.2), V = POSES[w > .06 ? 'debout' : p.pose || 'debout'], e = 1 - Math.exp(-dt * 7); for (let i = 0; i < 7; i++) v[i] += (V[i] - v[i]) * e;
   p.ph += dt * (3 + p.vit * 4.2) * (w > .02 ? 1 : 0); const a = Math.sin(p.ph) * .55 * w, r = 1 - w, dort = p.pose === 'dort' && r, mange = p.pose === 'mange' && r; O.racine.position.y = v[0] + Math.abs(Math.sin(p.ph)) * .02 * w; O.corps.rotation.x = v[1]; O.corps.scale.setScalar(1 + Math.sin(t * (dort ? 1.3 : 2.2)) * (dort ? .022 : .01));

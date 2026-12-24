@@ -100,3 +100,25 @@
 | Après la carte | Je me débrouille | Bye! | Au revoir ! | ¡Adiós! |
 | Le soir | Je débute | Bye! | Au revoir ! | ¡Adiós! |
 | Le soir | Je me débrouille | Bye! | Au revoir ! | ¡Adiós! |
+
+## Fiona
+
+| Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Hello! Lovely day! | Bonjour ! Belle journée ! | ¡Hola! ¡Qué bonito día! |
+| Au début | Je me débrouille | Four seasons in one day. Welcome to Edinburgh! | Quatre saisons en une journée. Bienvenue à Édimbourg ! | Cuatro estaciones en un día. ¡Así es Edimburgo! |
+| Après la lampe | Je débute | Do you like Edinburgh? | Tu aimes Édimbourg ? | ¿Te gusta Edimburgo? |
+| Après la lampe | Je me débrouille | Have you seen the castle at sunset? You must. | Tu as vu le château au coucher du soleil ? Il le faut. | ¿Ya viste el castillo al atardecer? Tienes que verlo. |
+| Le soir | Je débute | Good night! Take care! | Bonne nuit ! Fais attention à toi ! | ¡Buenas noches! ¡Cuídate! |
+| Le soir | Je me débrouille | I love the city when the lamps come on. | J'adore la ville quand les réverbères s'allument. | Me encanta la ciudad cuando se encienden los faroles. |
+
+## Mr Okafor, le pharmacien
+
+| Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
+| --- | --- | --- | --- | --- |
+| Au début | Je débute | Hello. Are you well? | Bonjour. Vous allez bien ? | Buenos días. ¿Está bien? |
+| Au début | Je me débrouille | Drink some water and wear a scarf. That's free advice. | Buvez de l'eau et mettez une écharpe. C'est un conseil gratuit. | Beba agua y póngase una bufanda. Es un consejo gratis. |
+| Après la lampe | Je débute | Do you sleep well at Tom's? | Vous dormez bien chez Tom ? | ¿Duerme bien en casa de Tom? |
+| Après la lampe | Je me débrouille | You look better today. Is it the sleep or the croissants? | Vous avez meilleure mine. C'est le sommeil ou les croissants ? | Hoy tiene mejor cara. ¿Es el sueño o son los croissants? |
+| Le soir | Je débute | The pharmacy is closed. Good night! | La pharmacie est fermée. Bonne nuit ! | La farmacia está cerrada. ¡Buenas noches! |
+| Le soir | Je me débrouille | I'm closing now. For a headache, try going to bed. | Je ferme. Contre le mal de tête, essayez votre lit. | Ya cierro. Para el dolor de cabeza, pruebe la cama. |

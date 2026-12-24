@@ -52,7 +52,7 @@ const proposer = l => attendre(ok => J.reponses(l.map((t, i) => [t, () => { J.mo
 const raconte = (t, cri = 'miaou') => { const m = phrase(cri); J.dlg.libre = 0; J.dlg.p.parle = .8; J.bulle([m[0], t, m[2]]); }, coeurs = c => '♥'.repeat(Math.min(COEURS, c.coeurs)) + '♡'.repeat(Math.max(0, COEURS - c.coeurs));
 export async function parler(p) { try { await causer(p); } catch (e) { if (e !== ARRET) throw e; return; } finally { p.pose = 'assis'; } if (J.dlg) J.fermer(); }
 async function causer(p) {
-  const c = etat(p.n), auj = AC.jour(); let dit = c.adopte ? repu(c) ? u('repu') : u('afaim').replace('{x}', c.nom) : c.coeurs >= COEURS ? u('pret') : c.coeurs ? repu(c) ? u('repu') : u('frotte') : u('peur'), cri = c.adopte && repu(c) ? 'ronron' : 'miaou'; p.pose = 'assis';
+  const c = etat(p.n), auj = AC.jour(); let dit = c.adopte ? repu(c) ? u('repu') : u('afaim').replace('{x}', c.nom) : c.coeurs >= COEURS ? u('pret') : c.coeurs ? u('frotte') : u('peur'), cri = c.adopte && repu(c) ? 'ronron' : 'miaou'; p.pose = 'assis';
   for (;;) {
     raconte(c.adopte ? dit : `${dit} ${coeurs(c)}`, cri); const l = [], faim = c.adopte ? !repu(c) : c.coeurs < COEURS, a = (t, f) => l.push([t, f]);
     if (c.coeurs >= COEURS && !c.adopte) a(phrase('adopter'), () => adopter(p, c));

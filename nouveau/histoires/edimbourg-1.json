@@ -20,7 +20,7 @@
  "promeneurs": [
   {"id": "patel", "points": [[-12, -3.6], [-3.5, -5.2], [8, -4.6], [11, -3], [4.5, -3.2], [-6, -2.4]]}
  ],
- "bavarde": {"tom": 10, "sam": 10, "rosa": 11, "leo": 11, "patel": 3, "maya": 8, "jones": 4, "pemberton": 8, "brodie": 12, "okafor": 99, "fiona": 99},
+ "bavarde": {"tom": 10, "sam": 10, "rosa": 11, "leo": 11, "patel": 3, "maya": 8, "jones": 4, "pemberton": 8, "brodie": 12, "okafor": 10, "fiona": 10},
  "mots": [
   {"mot": "my suitcase", "fr": "ma valise", "es": "mi maleta"},
   {"mot": "my grandfather", "fr": "mon grand-père", "es": "mi abuelo"},

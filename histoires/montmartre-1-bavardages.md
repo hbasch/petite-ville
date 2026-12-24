@@ -67,3 +67,14 @@
 | Après son colis | Je me débrouille | Mon colis est arrivé entier. C'est suspect. | My parcel arrived in one piece. That's suspicious. | Mi paquete llegó entero. Es sospechoso. | Paketim sapasağlam geldi. Bu şüpheli. |
 | Le soir | Je débute | Il est tard. Bonne nuit. | It's late. Good night. | Es tarde. Buenas noches. | Saat geç oldu. İyi geceler. |
 | Le soir | Je me débrouille | Bonne nuit. Et si vous croisez Leo, dites-lui que j'entends tout. | Good night. And if you see Leo, tell him I can hear everything. | Buenas noches. Y si ve a Leo, dígale que lo oigo todo. | İyi geceler. Leo'yu görürseniz, her şeyi duyduğumu söyleyin. |
+
+## Madame Brodie, à la poste
+
+| Moment | Niveau | Français | Aide en anglais | Aide en espagnol | Aide en turc |
+| --- | --- | --- | --- | --- | --- |
+| Au début | Je débute | Bonjour ! Une lettre ? | Hello! A letter? | ¡Buenos días! ¿Una carta? | Merhaba! Bir mektup mu? |
+| Au début | Je me débrouille | Bonjour ! Prenez un ticket. Il n'y a personne, mais prenez un ticket. | Hello! Take a ticket. There's nobody here, but take a ticket. | ¡Buenos días! Tome un número. No hay nadie, pero tome un número. | Merhaba! Bir numara alın. Kimse yok ama siz yine de alın. |
+| Après la carte postale | Je débute | Votre carte est partie ! | Your card has gone! | ¡Su postal ya salió! | Kartınız yola çıktı! |
+| Après la carte postale | Je me débrouille | Votre carte est partie ce matin. J'ai choisi un joli timbre. | Your card left this morning. I chose a pretty stamp. | Su postal salió esta mañana. Elegí un timbre bonito. | Kartınız bu sabah yola çıktı. Güzel bir pul seçtim. |
+| Le soir | Je débute | La poste est fermée. Bonsoir ! | The post office is closed. Good evening! | El correo está cerrado. ¡Buenas noches! | Postane kapalı. İyi akşamlar! |
+| Le soir | Je me débrouille | C'est fermé. Même les lettres d'amour attendent demain. | It's closed. Even love letters wait until tomorrow. | Está cerrado. Hasta las cartas de amor esperan a mañana. | Kapalı. Aşk mektupları bile yarını bekler. |
