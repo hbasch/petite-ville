@@ -200,6 +200,139 @@
      "Rosa, işte ilk turplarım. Sizin için."
     ]
    ]
+  },
+  "portemanteau": {
+   "mot": [
+    "le portemanteau",
+    "the coat stand",
+    "el perchero",
+    "askı"
+   ],
+   "phrases": [
+    [
+     "Je mets mon manteau ici.",
+     "I put my coat here.",
+     "Pongo mi abrigo aquí.",
+     "Paltomu buraya asıyorum."
+    ],
+    [
+     "Edmond m'a donné son portemanteau. Il ne l'avouera jamais.",
+     "Edmond gave me his coat stand. He'll never admit it.",
+     "Edmond me dio su perchero. Nunca lo admitirá.",
+     "Edmond bana askısını verdi. Bunu asla itiraf etmez."
+    ]
+   ]
+  },
+  "chevalet": {
+   "mot": [
+    "le chevalet",
+    "the easel",
+    "el caballete",
+    "şövale"
+   ],
+   "phrases": [
+    [
+     "Le tableau n'est pas fini.",
+     "The picture isn't finished.",
+     "El cuadro no está terminado.",
+     "Resim bitmedi."
+    ],
+    [
+     "Un jour, je finirai ce tableau. Ou pas.",
+     "One day, I'll finish this picture. Or not.",
+     "Un día terminaré este cuadro. O no.",
+     "Bir gün bu resmi bitireceğim. Belki de bitirmem."
+    ]
+   ]
+  },
+  "guirlande": {
+   "mot": [
+    "la guirlande",
+    "the string of lights",
+    "la guirnalda de luces",
+    "ışık zinciri"
+   ],
+   "phrases": [
+    [
+     "Le soir, la guirlande est allumée.",
+     "In the evening, the lights are on.",
+     "Por la noche, la guirnalda está encendida.",
+     "Akşamları ışıklar yanıyor."
+    ],
+    [
+     "Avec cette guirlande, c'est la fête tous les soirs.",
+     "With these lights, every evening is a party.",
+     "Con esta guirnalda, todas las noches son una fiesta.",
+     "Bu ışıklarla her akşam bayram gibi."
+    ]
+   ]
+  },
+  "gramophone": {
+   "mot": [
+    "le gramophone",
+    "the gramophone",
+    "el gramófono",
+    "gramofon"
+   ],
+   "phrases": [
+    [
+     "J'écoute de la musique.",
+     "I listen to music.",
+     "Escucho música.",
+     "Müzik dinliyorum."
+    ],
+    [
+     "Le gramophone de Leo ne joue que du jazz. Évidemment.",
+     "Leo's gramophone only plays jazz. Of course.",
+     "El gramófono de Leo solo toca jazz. Por supuesto.",
+     "Leo'nun gramofonu sadece caz çalıyor. Tabii ki."
+    ]
+   ]
+  },
+  "couchette": {
+   "mot": [
+    "le panier du chat",
+    "the cat basket",
+    "la canasta del gato",
+    "kedi sepeti"
+   ],
+   "phrases": [
+    [
+     "Le chat dort ici.",
+     "The cat sleeps here.",
+     "El gato duerme aquí.",
+     "Kedi burada uyuyor."
+    ],
+    [
+     "Le chat a son panier, mais il préfère mon lit.",
+     "The cat has his basket, but he prefers my bed.",
+     "El gato tiene su canasta, pero prefiere mi cama.",
+     "Kedinin sepeti var ama yatağımı tercih ediyor."
+    ]
+   ]
+  },
+  "cadre": {
+   "modele": "cadre_fr",
+   "mot": [
+    "la photo des voisins",
+    "the photo of the neighbours",
+    "la foto de los vecinos",
+    "komşuların fotoğrafı"
+   ],
+   "phrases": [
+    [
+     "Ce sont mes voisins.",
+     "These are my neighbours.",
+     "Son mis vecinos.",
+     "Bunlar benim komşularım."
+    ],
+    [
+     "Sur cette photo, tout l'immeuble sourit. Même Edmond.",
+     "In this photo, the whole building is smiling. Even Edmond.",
+     "En esta foto, todo el edificio sonríe. Hasta Edmond.",
+     "Bu fotoğrafta bütün bina gülümsüyor. Edmond bile."
+    ]
+   ]
   }
  },
  "couleurs": {

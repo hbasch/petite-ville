@@ -22,3 +22,7 @@
 #redire{position:absolute;right:1rem;top:-1.45rem}#redire[hidden]{display:none}.avecson{display:flex;gap:.6rem;align-items:center}.avecson .rep{flex:1}
 /* la carte de fin : les mots sur deux colonnes, pour que le bouton du chapitre suivant se voie sans défiler */
 #fin{z-index:7}@media(min-width:720px){#fin{width:min(94vw,48rem)}#fin #mots{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .7rem}#fin #mots div{margin:0}}
+/* l'histoire jusqu'ici, et le journal des missions */
+#mission{cursor:pointer}#mission:focus-visible{outline:.2rem solid var(--accent);outline-offset:.2rem}
+#recit h2{margin:0 0 1rem;font-size:1.5rem;line-height:1.2}#recit .resume{font-size:1.1rem;font-weight:500;line-height:1.5;text-align:left;margin-top:.5rem}
+.journal{margin:0 0 1.4rem;padding:0;list-style:none;text-align:left;font-size:1.05rem;line-height:1.35}.journal li{position:relative;padding:.35rem 0 .35rem 2rem}.journal li::before{position:absolute;left:.2rem;content:'✓';font-weight:900;color:var(--accent)}.journal .fait{opacity:.72}.journal .encours{font-weight:800}.journal .encours::before{content:'➜'}

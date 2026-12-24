@@ -14,6 +14,16 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - L'espagnol n'est plus proposé pour apprendre le turc : Istanbul n'a que l'aide en anglais et en français (`POUR` dans `jeu.js`).
 - Poids réel à la première ouverture : 10 à 12 Mo selon la ville. Pas fait : vrai iPhone, Safari, images par seconde.
 
+## 24/12, soir : chapitres 2 de Coyoacán et de Montmartre, résumé et journal (`nouveau/`)
+
+- Demandes de l'utilisateur : « continue à faire des nouveaux chapitres », avec une histoire qui se suit (19 h 03) ; « sois sûr que l'histoire est bonne et cohérente », et **pas de nouvelles voix ElevenLabs** (19 h 30).
+- **Coyoacán 2 « Los vecinos del mercado »**, 17 missions : la dette de Don Beto, les excuses à Doña Meche, la recette du mole de Carmen déchirée en trois, la fête, le chapeau de Leo qui paie ses quarante repas. La photo de Carmen porte la moitié d'une chanson : c'est le fil du chapitre 3.
+- **Montmartre 2 « Les gens de l'escalier »**, 18 missions, avec l'aide en turc : la loge est à vendre, tous les voisins doivent dire non à Mme Delage ; fuite, clés perdues, bruit du quatrième. L'annonce de la loge utilise la même photo de mer que la fausse annonce du chapitre 1 : c'est le fil du chapitre 3.
+- **Pour suivre l'histoire** : « L'histoire jusqu'ici » au début de chaque chapitre, et un journal des missions en touchant l'objectif.
+- Bavardages ajoutés aux chapitres 1 (six habitants qui n'avaient rien à dire). Onze meubles gagnés dans ces chapitres ; sept autres sont prêts pour les chapitres 3.
+- Liens : `nouveau/#coyoacan-affiche-jour-ch2`, `nouveau/#paris-gouache-jour-ch2`. Joués par script du début à la fin aux deux niveaux ; muets ; pas sur un vrai iPhone. À juger par lui.
+- Suite : chapitres 3 (Édimbourg « La fête d'Arthur », Coyoacán « L'ofrenda », Montmartre « Les vendanges »).
+
 ## 24/12 : chapitre 2 d'Édimbourg « Le double des clés » et maison d'Arthur (`nouveau/`)
 
 - Demande de l'utilisateur (24/12, 17 h 34) : « améliore et prolonge chatterville ». Il a choisi de mettre les chapitres 2 **en ligne sur le site** : « on fait pas payant pour l'instant ».
