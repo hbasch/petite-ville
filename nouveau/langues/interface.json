@@ -1,5 +1,7 @@
 {
  "en": {
+  "ecouter": "Listen",
+  "lentement": "Listen slowly",
   "langue": "English",
   "etapes": [
    "Say hello to Maya",
@@ -49,6 +51,8 @@
   }
  },
  "fr": {
+  "ecouter": "Écouter",
+  "lentement": "Écouter plus lentement",
   "langue": "Français",
   "etapes": [
    "Va dire bonjour à Maya",
@@ -98,6 +102,8 @@
   }
  },
  "es": {
+  "ecouter": "Escuchar",
+  "lentement": "Escuchar más despacio",
   "langue": "Español",
   "etapes": [
    "Saluda a Maya",
@@ -147,6 +153,8 @@
   }
  },
  "tr": {
+  "ecouter": "Dinle",
+  "lentement": "Daha yavaş dinle",
   "langue": "Türkçe",
   "etapes": [
    "Maya'ya selam ver",

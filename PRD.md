@@ -124,6 +124,16 @@ Tu arrives de l’étranger avec les clés d’un appartement qui n’existe pas
 
 **Autres quartiers envisagés.** Belleville est plus populaire et plus mélangé, mais moins reconnaissable pour un étranger. Le canal Saint-Martin est très beau, mais a moins l’esprit village.
 
+### Stockholm · « Vem tog bullen? » (Qui a pris la brioche ?) · suédois
+
+Ville ajoutée le 24 décembre à la demande de l'utilisateur, **pour lui-même** : il ne connaît aucun mot de suédois et veut voir si le jeu suffit pour apprendre. Elle ne remplace rien dans le plan des trois villes et n'est pas dans l'offre de vente.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. La brioche disparue | Un pari avec Maya : une journée entière en suédois. La fika chez Tom, le premier client, les bougies de Sam, la pâte avec Rosa, l'enquête chez Birgitta | Saluer, remercier, se présenter, commander, compter jusqu'à cinq, trois couleurs, le chemin, « où est… ? », « je ne comprends pas » | Jouable, voix des habitants |
+
+**Ce qui change pour un débutant complet :** un seul niveau, des phrases de deux à cinq mots, chaque mot repris au moins trois fois, la prononciation écrite sous chaque phrase, un bouton pour réécouter puis ralentir, et une dernière scène sans traduction pour mesurer ce qui est resté.
+
 Un relecteur mexicain et un relecteur français vérifieront la langue et les détails culturels avant toute voix.
 
 ## La maison et le potager

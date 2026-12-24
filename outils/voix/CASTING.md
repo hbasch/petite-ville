@@ -73,3 +73,16 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 | Don Leo | Aurelio, vieux monsieur | PHNjiQZ95SnMQ7rDQsXz |
 | Oficial Juárez | Carlos Corella, grave | LnGOA2SxH2fX1e1iNzEp |
 | Don Ernesto | Francisco, mûr | tI1Rufka5gOIKze9KhpE |
+
+## 24/12 : Stockholm, chapitre 1 (accord de l'utilisateur, 24/12 : seulement les habitants)
+- eleven_v4, une prise par habitant, environ 906 crédits pour 79 répliques. Flow 1gu637m19x1W3D1zgGBQ. Les phrases du joueur ne sont pas enregistrées (sa décision).
+- `creative_generate_speech` a rendu l'heure de début et de fin de chaque réplique, sans le détail des mots : répartir les mots d'une réplique entre les deux suffit à `decouper.py`.
+
+| Stockholm | Voix | voice_id |
+|---|---|---|
+| Maya | Saga | tPrL2xYfkQnwJhHMMdRM |
+| Tom | Johnny | 7gRDYTFXA6VOkqGHQyNC |
+| Leo | Bertil | 1YQIr4lPAfxMwOCTwqAb |
+| Sam | Sam | hEY7iwvy8xiSt9L5crUT |
+| Rosa | Stella | 9fK0keAumlIiFbAVbyo9 |
+| Birgitta | Karin | 2z4pujvcLHrr5ilDhLnD |
