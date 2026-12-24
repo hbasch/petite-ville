@@ -10,6 +10,8 @@ QUI |= {'Belkıs Teyze': 'belkis', 'Tahsin Usta': 'tahsin', 'Memur Cihan': 'ciha
 QUI |= {'Birgitta': 'birgitta'}   # Stockholm
 QUI |= {'Don Beto': 'beto', 'Turista': 'turista'}   # Coyoacán, chapitre 2
 QUI |= {'M. Garnier': 'garnier', 'Madame Delage': 'delage', 'Le chat': 'chat'}   # Montmartre, chapitre 2
+QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 'duke', 'Arthur': 'arthur'}   # Édimbourg, chapitre 3
+MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
 NOMS = ['Misse', 'Stockholm']   # des noms propres qui ne parlent pas : le mot à mot les laisse tels quels
 
 def lignes(nom):
@@ -54,7 +56,7 @@ def voix(langue, *textes):
     """les enregistrements déjà faits (audio/<langue>/index.json, clé « qui|texte ») des répliques dont le texte n'a pas changé ; seuls les fichiers « -h » viennent d'une offre qui permet la vente"""
     p = ICI + f'/../../audio/{langue}/index.json'
     if not os.path.exists(p): return {}
-    index = json.load(open(p, encoding='utf-8')); return {c: f'{langue}/{index[c]}' for c in dict.fromkeys(q + '|' + t for q, t in textes) if '-h' in index.get(c, '')}
+    index = json.load(open(p, encoding='utf-8')); return {q + '|' + t: f'{langue}/{index[c]}' for q, t in dict.fromkeys(textes) for c in [MEME_VOIX.get(q, q) + '|' + t] if '-h' in index.get(c, '')}
 
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)

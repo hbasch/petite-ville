@@ -14,7 +14,7 @@ export const MAISONS = {
   coyoacan: { porte: ['Fonda Lupita', .9, -1], ouvre: 4, debut: [] }, paris: { porte: ['GALERIE', -2, -1], ouvre: 3, debut: [] }
 };
 const etape = v => CH.etapeDe(v, CH.numero(v));
-export const logement = v => { const m = MAISONS[v], s = m?.suite; return m && { dossier: v, ...m, ...(s && CH.etapeDe(v, s.ch) >= s.etape ? s : {}) }; };
+export const logement = v => { const m = MAISONS[v], s = m?.suite; return m && { dossier: v, ...m, ...(s && (CH.etapeDe(v, s.ch) >= s.etape || CH.numero(v) > s.ch) ? s : {}) }; };
 export const ouverte = v => !!MAISONS[v] && (CH.numero(v) > 1 || etape(v) >= MAISONS[v].ouvre || !!lire('chatter_chezmoi_' + v, null));
 /* combien d'objets gagnés attendent d'être placés */
 export const enAttente = v => { const s = lire('chatter_chezmoi_' + v, null), l = (s?.poses || MAISONS[v].debut).map(p => p.o); return (lire('chatter_maison', {})[v] || []).filter(o => F[o] && !l.includes(o)).length; };

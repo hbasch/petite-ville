@@ -5,6 +5,7 @@
    {choix: [[pas…], …]}          la première réplique de chaque branche est proposée au joueur ; {aide: {…}} pour un geste
    {dis, pieges}                 la bonne réplique à retrouver parmi d'autres (bilan)
    {touche, parmi, montre, faux} le bon objet ; {panier} les bonnes quantités ; {ordre} dans le bon ordre
+   {barre: [5], faux}            le calendrier de la semaine : barrer les jours impossibles (0 = lundi) ; ils restent barrés ; {reste: 4} toucher le seul jour libre
    {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient
    {fuit, de, vers}              un habitant s'en va en courant et disparaît
    {revoir: 1}                   les sept bougies (apprendre.js) ; « rappels » et « cartes », à côté des étapes, ne servent qu'à une langue qui a un mot à mot
@@ -79,7 +80,7 @@ function dire(qui, textes, voix, k) { dite = textes; const p = J.M.hab.find(q =>
 const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee); if (parlee) AP.reponses(); });
 /* une réplique du joueur : à lire et à toucher, ou à retrouver lui-même ; « Voir la phrase » la redonne comme d'habitude */
 const repondre = async r => { if (!AP.rappel(r.k) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
-const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.demande;
+const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.barre || s?.reste !== undefined || s?.demande;
 
 /* ce que l'histoire donne pour la maison */
 function gagner(pas, v = C.ville) { if (!pas.some(s => s.maison)) return; const m = lire('chatter_maison', {}); m[v] = [...new Set([...(m[v] || []), ...pas.filter(s => s.maison).map(s => s.maison)])]; garder('chatter_maison', m); }
@@ -94,6 +95,7 @@ async function jouer(pas, e, apres) {
     else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); if (typeof s.choix[k][0] === 'string') AP.vue(s.choix[k][0], o[k][0]); await jouer(s.choix[k].slice(1), e, puis); }
     else if (s.dis) { let l = melange([s.dis, ...s.pieges]); for (;;) { const choix = proposer(l.map(q => replique(q).textes)); if (s.ardoise) $('#reponses').prepend(ardoise(s.ardoise)); const k = await choix; if (l[k] === s.dis) { AP.vue(s.dis, replique(s.dis).textes[0]); break; } const faux = l[k], r = s.repond?.[faux]; l = l.filter(q => q !== faux); if (r) { const v = replique(r); dire(v.qui, v.textes, v.voix, r); } secouer($('#bulle')); } }
     else if (s.touche || s.panier || s.ordre) await toucher(s);
+    else if (s.barre || s.reste !== undefined) await calendrier(s);
     else if (s.demande) await demander(s.demande);
     else if (s.maison) { gagner([s]); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
     else if (s.met) C.retient[s.met] = 1;
@@ -127,12 +129,29 @@ async function demander(quoi) {
   const c = el('input', { type: 'text', maxLength: 16, value: lire('chatter_nom', ''), autocomplete: 'off' }); c.setAttribute('aria-label', u.nom); c.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#recit').valider(); }; const fin = carte(el('p', { textContent: u.nom }), c); $('#recit > div > button').textContent = u.valider; c.focus({ preventScroll: true }); await fin; const n = c.value.trim(); garder('chatter_nom', n || 'Alex');
 }
 const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
-function toucher(s) {
-  const boite = el('div', { className: 'plateau' }), voulu = s.panier || {}, mis = {}, demande = [J.dlg.p, dite]; let rang = 0, retour = 0;
-  /* on se trompe : quelqu'un corrige, puis la demande revient à l'écran */
-  const rate = b => { secouer(b); if (!s.faux) return; const r = replique(s.faux); dire(r.qui, r.textes, r.voix, s.faux); clearTimeout(retour); retour = setTimeout(() => { if (boite.isConnected) dire(demande[0].id, demande[1]); }, 2600); }; if (s.montre) boite.append(el('div', { className: 'montre', innerHTML: dessin(s.montre) }));
+/* on se trompe : quelqu'un corrige, puis la demande revient à l'écran */
+function corriger(s, boite) {
+  const demande = [J.dlg.p, dite]; let retour = 0;
+  return b => { secouer(b); if (!s.faux) return; const r = replique(s.faux); dire(r.qui, r.textes, r.voix, s.faux); clearTimeout(retour); retour = setTimeout(() => { if (boite.isConnected) dire(demande[0].id, demande[1]); }, 2600); };
+}
+/* la semaine, dans la langue apprise ; les jours barrés restent dans ce que l'histoire retient */
+function calendrier(s) {
+  const boite = el('div', { className: 'plateau' }), g = el('div', { className: 'semaine' }), rate = corriger(s, boite), deja = C.retient.barres || [], choisis = new Set(), nom = (i, l) => new Date(2024, 0, 1 + i).toLocaleDateString(l, { weekday: 'long' });
   return attendre(ok => {
-    const fin = () => { clearTimeout(retour); $('#reponses').replaceChildren(); ok(); }, l = el('div', { className: 'objets' }), objets = s.ordre ? melange(s.ordre) : s.parmi;
+    const fin = () => { $('#reponses').replaceChildren(); ok(); };
+    for (let i = 0; i < 7; i++) {
+      const b = el('button', { type: 'button', className: 'jour' }, el('b', { textContent: nom(i, C.t.langue), lang: C.t.langue }), ...(sansAide() || niveau || J.E.aide === C.t.langue ? [] : [el('small', { textContent: nom(i, J.E.aide), lang: J.E.aide })])); b.dataset.jour = i; if (deja.includes(i)) { b.disabled = true; b.classList.add('place'); } g.append(b);
+      b.onclick = () => { if (s.reste !== undefined) return i === s.reste ? fin() : rate(b); choisis.has(i) ? choisis.delete(i) : choisis.add(i); b.setAttribute('aria-pressed', choisis.has(i)); };
+    }
+    boite.append(g); if (s.barre) boite.append(el('button', { type: 'button', className: 'pret', lang: J.E.aide, textContent: UI[J.E.aide].pret, onclick: () => { const bon = s.barre.filter(i => !deja.includes(i)); if (choisis.size === bon.length && bon.every(i => choisis.has(i))) { C.retient.barres = [...deja, ...bon]; return fin(); } choisis.clear(); for (const b of g.children) b.removeAttribute('aria-pressed'); rate(g); } }));
+    $('#reponses').replaceChildren(boite); J.attendre();
+  });
+}
+function toucher(s) {
+  const boite = el('div', { className: 'plateau' }), voulu = s.panier || {}, mis = {}, rate = corriger(s, boite); let rang = 0;
+  if (s.montre) boite.append(el('div', { className: 'montre', innerHTML: dessin(s.montre) }));
+  return attendre(ok => {
+    const fin = () => { $('#reponses').replaceChildren(); ok(); }, l = el('div', { className: 'objets' }), objets = s.ordre ? melange(s.ordre) : s.parmi;
     for (const o of objets) {
       const d = dessin(o), b = el('button', { type: 'button', className: 'objet' }); if (d) b.innerHTML = d; else b.textContent = o; b.dataset.objet = o; b.setAttribute('aria-label', o.replace('_', ' ')); l.append(b);
       b.onclick = () => {
