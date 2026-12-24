@@ -4,7 +4,7 @@ import './reseau.js'; import * as T from './lib/three.module.min.js'; import { D
 const H_ = () => MA.actif() ? MA : CH;
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 export const DIRECTIONS = { maquette: 'a', affiche: 'b', gouache: 'c' }, /* une langue à apprendre = une ville ; une langue inscrite ici apparaît à l'accueil. « SEUL » : les langues écrites à un seul niveau (0 débutant, 1 intermédiaire) */
-  VDE = { en: 'edimbourg', es: 'coyoacan', fr: 'paris' }, SEUL = { sv: 0, tr: 1 }, VILLES = Object.values(VDE);
+  VDE = { en: 'edimbourg', es: 'coyoacan', fr: 'paris', tr: 'istanbul' }, SEUL = { sv: 0, tr: 1 }, VILLES = Object.values(VDE);
 const toile = $('#toile'), R = new T.WebGLRenderer({ canvas: toile, antialias: true, stencil: true, powerPreference: 'high-performance' }); R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.sortObjects = true;
 const scene = new T.Scene(), E = { ville: null, dir: 'maquette', soir: false, aide: 'en' }, M = { hab: [], prom: [], cache: {} }; let W = 1, H = 1, cadre = null, persos = null, dpr = 1;
 const taille = () => { W = toile.clientWidth; H = toile.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt((commun.style.value < .5 ? 3.4e6 : 2.4e6) / Math.max(1, W * H))) * M_Q; R.setPixelRatio(dpr); R.setSize(W, H, false); }; let M_Q = 1; addEventListener('resize', taille);

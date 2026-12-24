@@ -256,3 +256,4 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Aucune clé secrète dans le dépôt ni dans la page ; ne jamais en taper une à la place de l'utilisateur.
 - Rien n'est publié sur les réseaux sans son accord.
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
+- **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, « Le secret du samovar », un chapitre. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

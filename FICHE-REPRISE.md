@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : Istanbul, une version turque de niveau intermédiaire
+
+- **Demande de l'utilisateur** : « une version turque, je sais déjà avoir une conversation intermédiaire ». Pour lui, à essayer. La ville, le quartier et l'histoire sont des choix de Claude, à juger par lui.
+- **Dans `nouveau/`** : Kuzguncuk, maisons de bois, platane, Bosphore et pont (`atelier/istanbul.py`). Chapitre 1, « Le secret du samovar », 14 étapes : `histoires/istanbul-1.md` (texte), `nouveau/histoires/istanbul-1.json` (déroulé). Fil : ce qu'on a vu (-di) et ce qu'on a entendu dire (-miş).
+- Un seul niveau. Aide en anglais et en français (en anglais si l'aide est réglée sur l'espagnol). Micro prêt pour le turc.
+- **Pas encore de voix** (dépense à valider), ni de maison à meubler.
+
 ## 24/12 : deux vidéos TikTok du nouveau jeu
 
 - « La salsa » (Lupita, Coyoacán) et « Choisis ta ville » (Coyoacán, Montmartre, Édimbourg), montées et vérifiées. Fichiers et légendes : `tiktok/nouveau-jeu/` dans les fichiers du projet. Publiées sur @chatterville.game le 24/12 vers 16 h 40, examen passé, visibles par tout le monde.
