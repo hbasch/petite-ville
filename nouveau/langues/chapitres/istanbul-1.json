@@ -1,0 +1,1912 @@
+{
+ "langue": "tr",
+ "aides": [
+  "en",
+  "fr"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Hoş geldin! Yolculuk nasıl geçti, yoruldun mu?",
+     "Welcome! How was the trip, are you tired?",
+     "Bienvenue ! Le voyage s'est bien passé, pas trop de fatigue ?"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hoş bulduk! Biraz yoruldum ama vapur çok güzeldi.",
+     "Thanks! I'm a bit tired, but the ferry was beautiful.",
+     "Merci ! Un peu de fatigue, mais le vapur était magnifique."
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hoş bulduk! Hiç yorulmadım, hemen gezmek istiyorum.",
+     "Thanks! I'm not tired at all, I want to look around right away.",
+     "Merci ! Pas du tout, je veux tout de suite me promener."
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Önce odana bakalım. Belkıs Teyze seni bekliyor ama bugün biraz üzgün.",
+     "Let's see your room first. Aunt Belkıs is expecting you, but she's a bit sad today.",
+     "Voyons d'abord ta chambre. Tante Belkıs t'attend, mais elle est un peu triste aujourd'hui."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Neden? Kötü bir şey mi oldu?",
+     "Why? Did something bad happen?",
+     "Pourquoi ? Il s'est passé quelque chose de grave ?"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Dün gece semaveri çalınmış. Ben görmedim, sabah komşulardan duydum.",
+     "Her samovar was stolen last night, apparently. I didn't see it, I heard it from the neighbours this morning.",
+     "On lui aurait volé son samovar cette nuit. Je n'ai rien vu, les voisins me l'ont dit ce matin."
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Semaver mi? Şu büyük çay makinesi mi?",
+     "A samovar? That big tea machine?",
+     "Un samovar ? Cette grosse machine à thé ?"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Sakın ona \"makine\" deme! Seksen yıllık o. Hadi, çay bahçesine git.",
+     "Don't you dare call it a \"machine\"! It's eighty years old. Go on, go to the tea garden.",
+     "Surtout, ne l'appelle pas « machine » ! Il a quatre-vingts ans. Allez, va au jardin de thé."
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Demek Maya'nın arkadaşı sensin. Adın ne evladım?",
+     "So you're Maya's friend. What's your name, my child?",
+     "Alors, c'est toi que Maya m'envoie. Comment t'appelles-tu, mon enfant ?"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Adım {n}. Tanıştığımıza memnun oldum.",
+     "My name is {n}. Pleased to meet you.",
+     "Je m'appelle {n}. C'est un plaisir de vous rencontrer."
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Ben de memnun oldum. Kusura bakma, bugün sana doğru düzgün çay bile veremiyorum.",
+     "Pleased to meet you too. Forgive me, today I can't even offer you a proper tea.",
+     "Moi de même. Excuse-moi, aujourd'hui je ne peux même pas t'offrir un vrai thé."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Önemli değil. Maya semaveri anlattı, çok üzüldüm.",
+     "It doesn't matter. Maya told me about the samovar, I'm so sorry.",
+     "Ce n'est pas grave. Maya m'a raconté pour le samovar, ça me fait de la peine."
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "O semaver bu bahçeyle yaşıt. Cumartesi günü sekseninci yılımızı kutlayacaktık.",
+     "That samovar is as old as this garden. On Saturday we were going to celebrate our eightieth year.",
+     "Ce samovar a le même âge que ce jardin. Samedi, nous allions fêter nos quatre-vingts ans."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Belki bulabiliriz. Size yardım etmek isterim.",
+     "Maybe we can find it. I'd like to help you.",
+     "On peut peut-être le retrouver. J'aimerais vous aider."
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kim almış olabilir? Birinden şüpheleniyor musunuz?",
+     "Who could have taken it? Do you suspect anyone?",
+     "Qui a bien pu le prendre ? Vous soupçonnez quelqu'un ?"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Sağ ol evladım. İçim biraz rahatladı.",
+     "Thank you, my child. That makes me feel a little better.",
+     "Merci, mon enfant. Ça me soulage un peu."
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Kimseden şüphelenmek istemem. Burada herkes birbirini tanır.",
+     "I don't want to suspect anyone. Everybody knows everybody here.",
+     "Je ne veux soupçonner personne. Ici, tout le monde se connaît."
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Üst kattaki oda boş. Sabahları bana yardım et, orada kal. Anlaştık mı?",
+     "The room upstairs is empty. Help me in the mornings and stay there. Do we have a deal?",
+     "La chambre du haut est vide. Aide-moi le matin et restes-y. Marché conclu ?"
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Anlaştık!",
+     "Deal!",
+     "Marché conclu !"
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Önce karnını doyur. Tahsin Usta'dan iki simit al, biri bol susamlı olsun.",
+     "First, get some food in you. Buy two simits from Tahsin Usta, one with lots of sesame.",
+     "D'abord, mange un peu. Achète deux simits chez Tahsin Usta, dont un avec beaucoup de sésame."
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Buyurun, hoş geldiniz! Ne vereyim?",
+     "Hello, welcome! What can I get you?",
+     "Bonjour, bienvenue ! Qu'est-ce que je vous donne ?"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "İki simit alabilir miyim? Biri bol susamlı olsun.",
+     "Can I have two simits? One with lots of sesame, please.",
+     "Je peux avoir deux simits ? Dont un avec beaucoup de sésame."
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Simitler yeni çıktı, hâlâ sıcak. Başka bir arzunuz var mı?",
+     "The simits just came out, they're still warm. Would you like anything else?",
+     "Les simits viennent de sortir, ils sont encore chauds. Vous désirez autre chose ?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yok, teşekkürler. Borcum ne kadar?",
+     "No, thanks. How much do I owe you?",
+     "Non, merci. Combien je vous dois ?"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Kırk lira. Siz Belkıs Hanım'ın yeni misafirisiniz, değil mi?",
+     "Forty lira. You're Belkıs Hanım's new guest, aren't you?",
+     "Quarante livres. C'est vous que Belkıs Hanım héberge, n'est-ce pas ?"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Evet. Semaveri duydunuz mu?",
+     "Yes. Did you hear about the samovar?",
+     "Oui. Vous êtes au courant, pour le samovar ?"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Duydum tabii. Gece üçte fırını yakıyordum, sokaktan bir ses geldi.",
+     "Of course I did. At three in the morning I was lighting the oven, and a noise came from the street.",
+     "Bien sûr. À trois heures du matin, j'allumais le four, et un bruit est venu de la rue."
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nasıl bir ses?",
+     "What kind of noise?",
+     "Quel genre de bruit ?"
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Sanki metal bir şey yere düştü. Dışarı çıktığımda kimse yoktu.",
+     "As if something metal fell on the ground. When I went out, there was nobody.",
+     "Comme si un objet en métal tombait par terre. Quand je suis sorti, il n'y avait personne."
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "tahsin",
+   "niveaux": [
+    [
+     "Bunu polise de söyleyin. Memur Cihan bugün meydanda.",
+     "Tell the police too. Officer Cihan is on the square today.",
+     "Dites-le aussi à la police. L'agent Cihan est sur la place aujourd'hui."
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Semaver için mi geldiniz? Buyurun, ifadenizi alayım.",
+     "Are you here about the samovar? Go ahead, I'll take your statement.",
+     "Vous venez pour le samovar ? Je vous écoute, je prends votre déposition."
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Önce şunu ayıralım: Kendiniz ne gördünüz, başkasından ne duydunuz?",
+     "First, let's separate two things: what did you see yourself, and what did you hear from others?",
+     "D'abord, séparons deux choses : qu'avez-vous vu vous-même, et que vous a-t-on raconté ?"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Semaverin çalındığını gözünüzle gördünüz mü?",
+     "Did you see the samovar being stolen with your own eyes?",
+     "Avez-vous vu de vos yeux le vol du samovar ?"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hayır, görmedim. Dün gece çalınmış.",
+     "No, I didn't see it. I'm told it was stolen last night.",
+     "Non, je n'ai rien vu. Il paraît qu'on l'a volé cette nuit."
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Evet, dün gece çalındı, ben gördüm.",
+     "Yes, it was stolen last night, I saw it.",
+     "Oui, on l'a volé cette nuit, je l'ai vu."
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Dün gece daha İstanbul'da bile değildiniz! Bir daha düşünün.",
+     "Last night you weren't even in Istanbul yet! Think again.",
+     "Cette nuit, vous n'étiez même pas encore à Istanbul ! Réfléchissez encore."
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Güzel. \"Çalınmış\" dediniz, yani başkasından duydunuz. Peki ses meselesi ne?",
+     "Good. You said \"çalınmış\", so you heard it from someone else. And what about this noise?",
+     "Bien. Vous avez dit « çalınmış », donc on vous l'a raconté. Et cette histoire de bruit ?"
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tahsin Usta gece üçte bir ses duymuş.",
+     "Tahsin Usta says he heard a noise at three in the morning.",
+     "Tahsin Usta dit avoir entendu un bruit à trois heures du matin."
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gece üçte bir ses duydum.",
+     "I heard a noise at three in the morning.",
+     "J'ai entendu un bruit à trois heures du matin."
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Siz mi duydunuz, Tahsin Usta mı?",
+     "Who heard it, you or Tahsin Usta?",
+     "Qui l'a entendu, vous ou Tahsin Usta ?"
+    ]
+   ]
+  },
+  "4.11": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Anladım. Dışarı çıkınca birini görmüş mü?",
+     "I see. Did he see anyone when he went outside?",
+     "Je vois. Est-ce qu'il a vu quelqu'un en sortant ?"
+    ]
+   ]
+  },
+  "4.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hayır, çıktığında sokakta kimse yokmuş.",
+     "No, he says there was nobody in the street when he went out.",
+     "Non, il dit qu'il n'y avait personne dans la rue quand il est sorti."
+    ]
+   ]
+  },
+  "4.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Evet, sokakta bir adam varmış.",
+     "Yes, he says there was a man in the street.",
+     "Oui, il dit qu'il y avait un homme dans la rue."
+    ]
+   ]
+  },
+  "4.14": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Tahsin Usta bana öyle anlatmadı. Emin misiniz?",
+     "That's not what Tahsin Usta told me. Are you sure?",
+     "Ce n'est pas ce que Tahsin Usta m'a raconté. C'est bien sûr ?"
+    ]
+   ]
+  },
+  "4.15": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Teşekkür ederim. Kapıda zorlama izi yok. Demek ki hırsızın anahtarı varmış.",
+     "Thank you. There's no sign of a forced door. So the thief must have had a key.",
+     "Merci. La porte n'a pas été forcée. Le voleur devait donc avoir une clé."
+    ]
+   ]
+  },
+  "4.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yani onu tanıdık biri almış olabilir.",
+     "So it could have been someone she knows.",
+     "C'est donc peut-être quelqu'un qu'elle connaît."
+    ]
+   ]
+  },
+  "4.17": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Ben bir şey demedim. Ama kulağınız açık olsun.",
+     "I didn't say anything. But keep your ears open.",
+     "Je n'ai rien dit. Mais gardez l'oreille ouverte."
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Günaydın! Önlüğünü tak, bahçe dolmadan başlayalım.",
+     "Good morning! Put your apron on, let's start before the garden fills up.",
+     "Bonjour ! Mets ton tablier, commençons avant que le jardin se remplisse."
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Şunu unutma: Açık çay hafif olur, demli çay koyu olur. Göster bakalım, hangisi demli?",
+     "Remember this: \"açık\" tea is light, \"demli\" tea is dark. Show me, which one is demli?",
+     "Retiens bien : le thé « açık » est léger, le thé « demli » est foncé. Montre-moi, lequel est demli ?"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Yok yok, daha koyu olan.",
+     "No, no, the darker one.",
+     "Non, non, le plus foncé."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "nermin",
+   "niveaux": [
+    [
+     "Bakar mısınız? Bize iki açık çay, bir de sade kahve lütfen.",
+     "Excuse me? Two light teas for us, and a coffee without sugar, please.",
+     "S'il vous plaît ? Deux thés légers pour nous, et un café sans sucre."
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "nermin",
+   "niveaux": [
+    [
+     "Yok canım, iki açık çay, bir sade kahve demiştim.",
+     "No, dear, I said two light teas and one coffee without sugar.",
+     "Mais non, j'avais dit deux thés légers et un café sans sucre."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "nermin",
+   "niveaux": [
+    [
+     "Ellerinize sağlık. Hesabı alabilir miyim?",
+     "That was lovely, thank you. Could I have the bill?",
+     "C'était très bon, merci. Je peux avoir l'addition ?"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hepsi yüz kırk lira.",
+     "That's a hundred and forty lira in all.",
+     "Ça fait cent quarante livres en tout."
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hepsi yüz on beş lira.",
+     "That's a hundred and fifteen lira in all.",
+     "Ça fait cent quinze livres en tout."
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "nermin",
+   "niveaux": [
+    [
+     "Bir çayı unuttunuz galiba. İki çay içtik.",
+     "I think you forgot one tea. We had two teas.",
+     "Vous avez oublié un thé, je crois. Nous avons bu deux thés."
+    ]
+   ]
+  },
+  "5.10": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Evladım, bana bir çay. Demli olsun ama şekersiz.",
+     "A tea for me, my child. Make it strong, but no sugar.",
+     "Un thé pour moi, mon enfant. Fort, mais sans sucre."
+    ]
+   ]
+  },
+  "5.11": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Demli dedim evladım, demli!",
+     "Strong, I said, my child, strong!",
+     "Fort, j'ai dit, mon enfant, fort !"
+    ]
+   ]
+  },
+  "5.12": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Eyvallah. Semaverin çayı başkaydı tabii…",
+     "Thanks. Of course, tea from the samovar was something else…",
+     "Merci bien. Évidemment, le thé du samovar, c'était autre chose…"
+    ]
+   ]
+  },
+  "5.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Siz de mi bu mahallede oturuyorsunuz?",
+     "Do you live in this neighbourhood too?",
+     "Vous habitez aussi dans ce quartier ?"
+    ]
+   ]
+  },
+  "5.14": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Doğma büyüme buralıyım. Otuz yıl vapur kullandım, şimdi sadece balık tutuyorum.",
+     "Born and bred here. I sailed ferries for thirty years, now I just fish.",
+     "Je suis né et j'ai grandi ici. J'ai conduit des vapurs pendant trente ans, maintenant je pêche, c'est tout."
+    ]
+   ]
+  },
+  "5.15": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Aferin sana! İlk gün için hiç fena değil.",
+     "Well done! Not bad at all for a first day.",
+     "Bravo ! Pas mal du tout pour un premier jour."
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "Gelin gelin, domatesler bal gibi! Kilosu altmış lira.",
+     "Come, come, tomatoes as sweet as honey! Sixty lira a kilo.",
+     "Approchez, approchez, des tomates douces comme le miel ! Soixante livres le kilo."
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Biraz pahalı değil mi? İki kilo alsam yüz lira olur mu?",
+     "Isn't that a bit expensive? If I took two kilos, would a hundred lira do?",
+     "C'est un peu cher, non ? Si j'en prenais deux kilos, cent livres, ça irait ?"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Belkıs Teyze için alıyorum. Ona da mı altmış?",
+     "I'm buying them for Aunt Belkıs. Sixty for her too?",
+     "C'est pour tante Belkıs. Soixante pour elle aussi ?"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "Sizi mi kıracağım? Hadi, yüz lira olsun.",
+     "How could I say no to you? Go on, a hundred lira.",
+     "Je ne vais pas vous dire non. Allez, cent livres."
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "Belkıs Teyze'ye mi? O zaman elli. Semaver gidince kadının keyfi kaçtı.",
+     "For Aunt Belkıs? Then fifty. The poor woman's been down since the samovar went.",
+     "Pour tante Belkıs ? Alors cinquante. Depuis que le samovar a disparu, elle n'a plus le moral."
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O gece buralarda birini gördünüz mü?",
+     "Did you see anyone around here that night?",
+     "Vous avez vu quelqu'un par ici, cette nuit-là ?"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "Ben görmedim ama bizim çırak Levent Kaptan'ı görmüş.",
+     "I didn't, but our apprentice says he saw Captain Levent.",
+     "Moi non, mais notre apprenti dit avoir vu le capitaine Levent."
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "Battaniyeye sarılı, kocaman bir şey taşıyormuş.",
+     "Apparently he was carrying something huge, wrapped in a blanket.",
+     "Il portait, paraît-il, une chose énorme enveloppée dans une couverture."
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nereye gidiyormuş?",
+     "Where was he going?",
+     "Et il allait où ?"
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "selim",
+   "niveaux": [
+    [
+     "İskeleye doğru. Ama bunu benden duymuş olmayın!",
+     "Towards the jetty. But you didn't hear it from me!",
+     "Vers l'embarcadère. Mais ce n'est pas moi qui vous l'ai dit !"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaptan, o gece sizi görmüşler. Elinizde büyük bir şey varmış.",
+     "Captain, someone saw you that night. They say you were carrying something big.",
+     "Capitaine, on vous a vu cette nuit-là. Vous portiez quelque chose de gros, paraît-il."
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Kim görmüş? Ha, o mu… Balıktı o. Büyük bir balık.",
+     "Who saw me? Oh, that… That was a fish. A big fish.",
+     "Qui m'a vu ? Ah, ça… C'était un poisson. Un gros poisson."
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gece üçte, battaniyeye sarılı bir balık mı?",
+     "A fish wrapped in a blanket, at three in the morning?",
+     "Un poisson enveloppé dans une couverture, à trois heures du matin ?"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kızmadım Kaptan. Ama Belkıs Teyze çok üzülüyor.",
+     "I'm not angry, Captain. But Aunt Belkıs is very upset.",
+     "Je ne suis pas en colère, capitaine. Mais tante Belkıs a beaucoup de peine."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Üşümesin diye sardım! Yani… taze kalsın diye.",
+     "I wrapped it so it wouldn't catch cold! I mean… so it would stay fresh.",
+     "Je l'ai enveloppé pour qu'il ne prenne pas froid ! Enfin… pour qu'il reste frais."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Biliyorum… Belkıs'ı üzmek isteyeceğim en son şey.",
+     "I know… Upsetting Belkıs is the last thing I'd want.",
+     "Je sais… Faire de la peine à Belkıs, c'est la dernière chose que je voudrais."
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Bana iki gün ver, olur mu? Cumartesiye kadar kimseye bir şey söyleme.",
+     "Give me two days, all right? Don't say anything to anyone until Saturday.",
+     "Laisse-moi deux jours, d'accord ? Ne dis rien à personne avant samedi."
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tamam, söz veriyorum.",
+     "All right, I promise.",
+     "D'accord, c'est promis."
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Söz veremem. Belkıs Teyze'nin bilmeye hakkı var.",
+     "I can't promise. Aunt Belkıs has a right to know.",
+     "Je ne peux pas promettre. Tante Belkıs a le droit de savoir."
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Eyvallah evladım. Bu iyiliğini unutmam.",
+     "Thank you, my child. I won't forget your kindness.",
+     "Merci, mon enfant. Je n'oublierai pas ta gentillesse."
+    ]
+   ]
+  },
+  "7.11": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Haklısın. Ama lütfen acele etme.",
+     "You're right. But please don't rush.",
+     "Tu as raison. Mais s'il te plaît, ne te précipite pas."
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Merhaba. Geceleri Boğaz'ın fotoğrafını çekiyormuşsunuz, doğru mu?",
+     "Hello. I hear you take photos of the Bosphorus at night, is that right?",
+     "Bonjour. On m'a dit que vous photographiez le Bosphore la nuit, c'est vrai ?"
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Doğru. Her gece aynı pencereden, tam on iki yıldır. Neden sordunuz?",
+     "That's right. Every night, from the same window, for twelve years now. Why do you ask?",
+     "C'est vrai. Chaque nuit, de la même fenêtre, depuis douze ans. Pourquoi cette question ?"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hırsızlık gecesi çektiğiniz fotoğraflara bakabilir miyim?",
+     "Could I look at the photos you took on the night of the theft?",
+     "Je pourrais regarder les photos que vous avez prises la nuit du vol ?"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Olmaz. Sergi açılmadan önce kimseye göstermem.",
+     "No way. I don't show them to anyone before the exhibition opens.",
+     "Impossible. Je ne les montre à personne avant l'ouverture de l'exposition."
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Peki bir tanesini satın alsam?",
+     "What if I bought one?",
+     "Et si j'en achetais une ?"
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Üç yüz liraya bu küçüğü veririm. Ötekilere de bakarsınız.",
+     "I'll give you this small one for three hundred lira. And you can look at the others.",
+     "Je vous laisse cette petite pour trois cents livres. Et vous regarderez les autres."
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sergiyi hazırlarken size yardım edebilirim.",
+     "I can help you get the exhibition ready.",
+     "Je peux vous aider à préparer l'exposition."
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Tam zamanında geldiniz! Şu çerçeveleri birlikte asalım.",
+     "You've come just in time! Let's hang these frames together.",
+     "Vous tombez à pic ! Accrochons ces cadres ensemble."
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Belkıs Teyze sizi çocukken çok severmiş. Şimdi onun size ihtiyacı var.",
+     "Aunt Belkıs was very fond of you as a child. Now she needs you.",
+     "Tante Belkıs vous aimait beaucoup quand vous étiez petite. Aujourd'hui, elle a besoin de vous."
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Bana her sabah bir bardak süt verirdi… Tamam, gelin, bakın.",
+     "She used to give me a glass of milk every morning… All right, come and look.",
+     "Elle me donnait un verre de lait tous les matins… D'accord, venez voir."
+    ]
+   ]
+  },
+  "8.11": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "İşte o gece, saat üçü on geçe. Şu köşeye dikkat edin.",
+     "Here's that night, at ten past three. Look carefully at this corner.",
+     "Voilà cette nuit-là, à trois heures dix. Regardez bien ce coin."
+    ]
+   ]
+  },
+  "8.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaptan iskeleye değil, antikacıya girmiş!",
+     "The captain didn't go to the jetty, he went into the antique shop!",
+     "Le capitaine n'est pas allé à l'embarcadère, il est entré chez l'antiquaire !"
+    ]
+   ]
+  },
+  "8.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaptan semaveri denize atmış!",
+     "The captain threw the samovar into the sea!",
+     "Le capitaine a jeté le samovar à la mer !"
+    ]
+   ]
+  },
+  "8.14": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Denize mi? Daha dikkatli bakın, kapı nerede?",
+     "Into the sea? Look more carefully, where's the door?",
+     "À la mer ? Regardez mieux, où est la porte ?"
+    ]
+   ]
+  },
+  "8.15": {
+   "qui": "figen",
+   "niveaux": [
+    [
+     "Pertev Bey'in dükkânı bu. O saatte ışığı niye açıktı acaba?",
+     "That's Pertev Bey's shop. I wonder why his light was on at that hour.",
+     "C'est la boutique de Pertev Bey. Je me demande pourquoi c'était allumé à cette heure-là."
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Kapalıyız efendim. Yarın gelin.",
+     "We're closed. Come back tomorrow.",
+     "C'est fermé. Revenez demain."
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Işığınız yanıyor ama. İçeriden de çekiç sesi geliyor.",
+     "But your light is on. And I can hear hammering inside.",
+     "Mais c'est allumé. Et on entend un marteau à l'intérieur."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Eski bir ev burası, efendim… Kendi kendine ses çıkarır.",
+     "It's an old house… It makes noises all by itself.",
+     "C'est une vieille maison… Elle fait du bruit toute seule."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bu fotoğraf o gece çekilmiş. Kaptan sizin kapınızda.",
+     "This photo was taken that night. The captain is at your door.",
+     "Cette photo a été prise cette nuit-là. Le capitaine est devant votre porte."
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Semaveri sizin çaldığınızı biliyorum!",
+     "I know you stole the samovar!",
+     "Je sais que c'est vous qui avez volé le samovar !"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Çalmak mı? Ben kırk yıldır tek bir çivi bile çalmadım!",
+     "Stole it? In forty years I haven't stolen a single nail!",
+     "Volé ? En quarante ans, je n'ai pas volé un seul clou !"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Peki, peki… İçeri gelin ama kapıyı kapatın.",
+     "All right, all right… Come in, but close the door.",
+     "Bon, bon… Entrez, mais fermez la porte."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Semaver çalınmadı. Kaptan onu parlatıp sürpriz yapmak istemiş.",
+     "The samovar wasn't stolen. The captain wanted to polish it as a surprise.",
+     "Le samovar n'a pas été volé. Le capitaine voulait le faire briller, pour une surprise."
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Ama taşırken elinden düşürmüş. Korkudan doğru bana getirdi.",
+     "But he dropped it on the way. He was so scared he brought it straight to me.",
+     "Mais il l'a laissé tomber en chemin. Il a eu si peur qu'il me l'a apporté tout de suite."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Demek Tahsin Usta'nın duyduğu ses buymuş!",
+     "So that's the noise Tahsin Usta heard!",
+     "C'était donc ça, le bruit que Tahsin Usta a entendu !"
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Cumartesiye yetiştireceğim. Ama bakın, kalayın altından ne çıktı.",
+     "I'll have it ready by Saturday. But look what was under the tin lining.",
+     "Il sera prêt pour samedi. Mais regardez ce qu'il y avait sous l'étamage."
+    ]
+   ]
+  },
+  "9.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eleni kim?",
+     "Who is Eleni?",
+     "Qui est Eleni ?"
+    ]
+   ]
+  },
+  "9.13": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Bahçeyi kuran Rum ailenin kızı. Altmış dörtte gitmek zorunda kaldılar.",
+     "The daughter of the Greek family who opened the garden. In sixty-four they were forced to leave.",
+     "La fille de la famille grecque qui a ouvert le jardin. En soixante-quatre, ils ont été forcés de partir."
+    ]
+   ]
+  },
+  "9.14": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Belkıs Hanım bu yazıyı hiç görmemiş. Ona söyleyecek misiniz?",
+     "Belkıs Hanım has never seen these words. Are you going to tell her?",
+     "Belkıs Hanım n'a jamais vu cette phrase. Vous allez le lui dire ?"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Bir haber var mı evladım? Yüzün bir tuhaf.",
+     "Any news, my child? You have a funny look on your face.",
+     "Il y a du nouveau, mon enfant ? Tu fais une drôle de tête."
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Semaver çalınmamış. Kaptan düşürmüş, Pertev Bey tamir ediyor.",
+     "The samovar wasn't stolen. The captain dropped it, and Pertev Bey is repairing it.",
+     "Le samovar n'a pas été volé. Le capitaine l'a fait tomber, et Pertev Bey le répare."
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Ah o deli kaptan! Bana söyleseydi kızar mıydım hiç?",
+     "Oh, that crazy captain! If he'd told me, would I ever have been angry?",
+     "Ah, ce fou de capitaine ! S'il me l'avait dit, est-ce que je me serais fâchée ?"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Henüz bir şey öğrenemedim.",
+     "I haven't been able to find anything out yet.",
+     "Je n'ai encore rien pu apprendre."
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Öyle mi? Yalan söylerken sen de Kaptan gibi yere bakıyorsun.",
+     "Is that so? When you lie, you look at the ground, just like the captain.",
+     "Ah bon ? Quand tu mens, tu regardes par terre, comme le capitaine."
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bunu size ben değil, Kaptan anlatmalı.",
+     "I'm not the one who should tell you this. The captain should.",
+     "Ce n'est pas à moi de vous le raconter, c'est au capitaine."
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Levent mi? Anlaşıldı. Demek yine bir şey kırmış.",
+     "Levent? I see. So he's broken something again.",
+     "Levent ? J'ai compris. Il a encore cassé quelque chose."
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bir şey daha soracağım. Eleni kimdi?",
+     "There's something else I'd like to ask. Who was Eleni?",
+     "J'ai encore une question. Qui était Eleni ?"
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Bu ismi altmış yıldır kimse söylemedi…",
+     "Nobody has said that name for sixty years…",
+     "Personne n'a prononcé ce prénom depuis soixante ans…"
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "En yakın arkadaşımdı. Bir sabah uyandım, evleri bomboştu.",
+     "She was my closest friend. One morning I woke up and their house was completely empty.",
+     "C'était ma meilleure amie. Un matin, je me suis réveillée, et leur maison était vide."
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Semaveri kapımıza bırakmış. Tek bir not bile yok sanıyordum.",
+     "She had left the samovar at our door. I thought there wasn't even a note.",
+     "Elle avait laissé le samovar devant notre porte. Je croyais qu'il n'y avait même pas un mot."
+    ]
+   ]
+  },
+  "10.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Not varmış, kalayın altındaymış: \"Çayın hiç bitmesin.\"",
+     "There was a note, under the tin lining: \"May your tea never run out.\"",
+     "Il y avait un mot, sous l'étamage : « Que ton thé ne finisse jamais. »"
+    ]
+   ]
+  },
+  "10.13": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Keşke ona bir kere olsun yazabilseydim.",
+     "I wish I could have written to her, even just once.",
+     "Si seulement j'avais pu lui écrire, ne serait-ce qu'une fois."
+    ]
+   ]
+  },
+  "10.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hâlâ geç değil. Adresini bulursak birlikte yazarız.",
+     "It's still not too late. If we find her address, we'll write together.",
+     "Il n'est pas trop tard. Si on trouve son adresse, on écrira ensemble."
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "İyi ki geldin! Pertev semaveri tamir etti ama yakmayı ne o biliyor ne ben.",
+     "I'm so glad you're here! Pertev has repaired the samovar, but neither of us knows how to light it.",
+     "Te voilà, tant mieux ! Pertev a réparé le samovar, mais ni lui ni moi ne savons l'allumer."
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Belkıs Hanım hep şöyle derdi: Önce su, sonra kömür, en son çay.",
+     "Belkıs Hanım always used to say: first water, then charcoal, and tea last.",
+     "Belkıs Hanım disait toujours : d'abord l'eau, ensuite le charbon, et le thé en dernier."
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Durun, durun! Önce su, sonra kömür, en son çay!",
+     "Wait, wait! First water, then charcoal, and tea last!",
+     "Attendez, attendez ! D'abord l'eau, ensuite le charbon, et le thé en dernier !"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Susuz yakarsak bozulur, değil mi?",
+     "If we light it without water, it'll be ruined, won't it?",
+     "Si on l'allume sans eau, il s'abîme, non ?"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "pertev",
+   "niveaux": [
+    [
+     "Aynen öyle. Lehimi erir, ben de baştan başlarım.",
+     "Exactly. The solder melts, and I have to start all over again.",
+     "Exactement. La soudure fond, et moi je recommence tout."
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Belkıs'a söylemişsin. İnan, rahatladım.",
+     "I hear you told Belkıs. Believe me, I'm relieved.",
+     "Tu l'as dit à Belkıs, il paraît. Crois-moi, je suis soulagé."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Cumartesi günü ona her şeyi kendim anlatacağım.",
+     "On Saturday, I'll tell her everything myself.",
+     "Samedi, je lui raconterai tout moi-même."
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Bir de şu var: Eleni'nin kuzeni Atina'da lokanta işletiyormuş. Adresi bende.",
+     "And another thing: Eleni's cousin runs a restaurant in Athens, I'm told. I have the address.",
+     "Autre chose : le cousin d'Eleni tient un restaurant à Athènes, paraît-il. J'ai l'adresse."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nereden buldunuz?",
+     "Where did you find it?",
+     "Où l'avez-vous trouvée ?"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Kaptan dediğin herkesi tanır evladım.",
+     "A captain knows everybody, my child.",
+     "Un capitaine, ça connaît tout le monde, mon enfant."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "okan",
+   "niveaux": [
+    [
+     "Buyurun, sıradaki! Kargo mu, mektup mu?",
+     "Next, please! A parcel or a letter?",
+     "Au suivant ! Un colis ou une lettre ?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yurt dışına bir mektup göndermek istiyorum. Atina'ya.",
+     "I'd like to send a letter abroad. To Athens.",
+     "Je voudrais envoyer une lettre à l'étranger. À Athènes."
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "okan",
+   "niveaux": [
+    [
+     "Normal mi olsun, taahhütlü mü? Taahhütlü daha pahalı ama takip edebilirsiniz.",
+     "Standard or registered? Registered is more expensive, but you can track it.",
+     "Normale ou recommandée ? La recommandée est plus chère, mais vous pouvez la suivre."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Taahhütlü olsun, kaybolmasından korkuyorum.",
+     "Registered, please, I'm afraid it might get lost.",
+     "Recommandée, j'ai peur qu'elle se perde."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Normal olsun. Altmış yıl beklemiş, bir hafta daha bekler.",
+     "Standard. It's waited sixty years, it can wait another week.",
+     "Normale. Elle a attendu soixante ans, elle attendra bien une semaine de plus."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "okan",
+   "niveaux": [
+    [
+     "Nasıl isterseniz. Zarfı kapatmadan önce son bir kez okuyun.",
+     "As you wish. Read it one last time before you seal the envelope.",
+     "Comme vous voulez. Relisez-la une dernière fois avant de fermer l'enveloppe."
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sevgili Eleni, beni hatırlıyor musun?",
+     "Dear Eleni, do you remember me?",
+     "Chère Eleni, te souviens-tu de moi ?"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sevgili Eleni, notunu altmış iki yıl sonra buldum.",
+     "Dear Eleni, I found your note after sixty-two years.",
+     "Chère Eleni, j'ai trouvé ton mot au bout de soixante-deux ans."
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Semaver hâlâ çalışıyor, çayımız hiç bitmedi.",
+     "The samovar still works, our tea has never run out.",
+     "Le samovar marche encore, notre thé n'a jamais fini."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Her sabah çay demlerken seni düşündüm.",
+     "Every morning, while brewing the tea, I thought of you.",
+     "Chaque matin, en préparant le thé, j'ai pensé à toi."
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gelirsen çınarın altında yerin hazır.",
+     "If you come, your place under the plane tree is ready.",
+     "Si tu viens, ta place sous le platane est prête."
+    ]
+   ]
+  },
+  "12.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gelemezsen ben gelirim. Söz veriyorum.",
+     "If you can't come, I will. I promise.",
+     "Si tu ne peux pas venir, c'est moi qui viendrai. Promis."
+    ]
+   ]
+  },
+  "12.13": {
+   "qui": "okan",
+   "niveaux": [
+    [
+     "Şey… Gözüme toz kaçtı. Pul benden olsun.",
+     "Um… I've got something in my eye. The stamp is on me.",
+     "Euh… J'ai une poussière dans l'œil. Le timbre, c'est moi qui l'offre."
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Herkes burada. Hadi {n}, ne olduğunu sen anlat!",
+     "Everyone's here. Come on, {n}, you tell them what happened!",
+     "Tout le monde est là. Allez, {n}, raconte-leur ce qui s'est passé !"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaptan semaveri parlatmak için almış ama yolda düşürmüş.",
+     "The captain took the samovar to polish it, but he dropped it on the way.",
+     "Le capitaine a pris le samovar pour le faire briller, mais il l'a fait tomber en route."
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kaptan semaveri satmak için çalmış.",
+     "The captain stole the samovar to sell it.",
+     "Le capitaine a volé le samovar pour le vendre."
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Satmak mı? Aşk olsun evladım!",
+     "Sell it? How could you say that, my child!",
+     "Le vendre ? Tu n'as pas honte, mon enfant !"
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Yani ortada hırsızlık yokmuş. Kapı neden zorlanmamış, biliyor musunuz?",
+     "So there was no theft. Do you know why the door wasn't forced?",
+     "Il n'y a donc pas eu de vol. Vous savez pourquoi la porte n'était pas forcée ?"
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Çünkü Kaptan'da anahtar varmış.",
+     "Because the captain had a key.",
+     "Parce que le capitaine avait une clé."
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Çünkü kapı açık kalmış.",
+     "Because the door had been left open.",
+     "Parce que la porte était restée ouverte."
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "cihan",
+   "niveaux": [
+    [
+     "Belkıs Hanım kapıyı kilitlediğini söylüyor. Bir daha düşünün.",
+     "Belkıs Hanım says she locked the door. Think again.",
+     "Belkıs Hanım dit qu'elle avait fermé la porte à clé. Réfléchissez encore."
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "levent",
+   "niveaux": [
+    [
+     "Belkıs, kırk yıldır sana bir şey söyleyecektim. Önce semaveri parlatayım dedim.",
+     "Belkıs, I've been meaning to tell you something for forty years. I thought I'd polish the samovar first.",
+     "Belkıs, ça fait quarante ans que je veux te dire quelque chose. Je me suis dit que j'allais d'abord faire briller le samovar."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Çayın soğuyor Levent. Önce iç, sonra söylersin.",
+     "Your tea's getting cold, Levent. Drink first, then tell me.",
+     "Ton thé refroidit, Levent. Bois d'abord, tu me le diras après."
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nice seksen yıllara!",
+     "Here's to eighty more years!",
+     "À quatre-vingts ans de plus !"
+    ]
+   ]
+  },
+  "13.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Çayınız hiç bitmesin!",
+     "May your tea never run out!",
+     "Que votre thé ne finisse jamais !"
+    ]
+   ]
+  },
+  "13.13": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Bak, sen de artık buralı oldun.",
+     "Look at you, you're one of us now.",
+     "Tu vois, tu es d'ici maintenant."
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Alo? Kim? Bir dakika… Eleni'nin torunu mu?",
+     "Hello? Who? Just a minute… Eleni's grandson?",
+     "Allô ? Qui ? Une minute… Le petit-fils d'Eleni ?"
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Mektubu ona yüksek sesle okumuş. Eleni önce hiç konuşmamış, sonra gülmüş.",
+     "He read her the letter out loud. At first Eleni didn't say a word, then she laughed.",
+     "Il lui a lu la lettre à voix haute. D'abord, Eleni n'a rien dit, puis elle a ri."
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Haftaya geliyormuş, {n}! Hem de vapurla!",
+     "She's coming next week, {n}! And by ferry!",
+     "Elle arrive la semaine prochaine, {n} ! Et en vapur !"
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O zaman iki çay hazırlayalım. İkisi de demli mi olsun?",
+     "Then let's get two teas ready. Should they both be strong?",
+     "Alors, préparons deux thés. Forts, tous les deux ?"
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "belkis",
+   "niveaux": [
+    [
+     "Biri açık olsun. O hep açık içerdi.",
+     "Make one of them light. She always drank it light.",
+     "Un léger. Elle l'a toujours bu léger."
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Alışabildin mi buraya? Kayboldukça yeni bir sokak bulursun.",
+     "Are you settling in? Every time you get lost, you find a new street.",
+     "Tu t'habitues ? Chaque fois qu'on se perd, on découvre une nouvelle rue."
+    ]
+   ],
+   [
+    [
+     "Kaptan'ı gördüm, yüzüme bakmadan geçti. Bir şey saklıyor bence.",
+     "I saw the captain, he walked past without looking at me. I think he's hiding something.",
+     "J'ai vu le capitaine, il est passé sans me regarder. À mon avis, il cache quelque chose."
+    ]
+   ],
+   [
+    [
+     "Akşamları köprünün ışıklarına bakmadan uyuyamıyorum.",
+     "In the evening I can't fall asleep without looking at the lights on the bridge.",
+     "Le soir, je ne peux pas m'endormir sans regarder les lumières du pont."
+    ]
+   ]
+  ],
+  "belkis": [
+   [
+    [
+     "Otur biraz evladım, ayakta çay içilmez.",
+     "Sit down a while, my child, you don't drink tea standing up.",
+     "Assieds-toi un peu, mon enfant, le thé ne se boit pas debout."
+    ]
+   ],
+   [
+    [
+     "Eskiden bu masalarda dört dil konuşulurdu, herkes birbirini anlardı.",
+     "In the old days, four languages were spoken at these tables, and everyone understood each other.",
+     "Autrefois, on parlait quatre langues à ces tables, et tout le monde se comprenait."
+    ]
+   ],
+   [
+    [
+     "Geç oldu. Odanın penceresini açık bırakma, sabaha karşı serin olur.",
+     "It's late. Don't leave your window open, it gets chilly before dawn.",
+     "Il est tard. Ne laisse pas ta fenêtre ouverte, il fait frais avant l'aube."
+    ]
+   ]
+  ],
+  "tahsin": [
+   [
+    [
+     "Simidin iyisi sabah yedide yenir. Dokuzda gelirsen geç kalmışsın demektir.",
+     "The best simit is eaten at seven in the morning. If you come at nine, you're already late.",
+     "Le bon simit se mange à sept heures. Si tu arrives à neuf heures, c'est déjà trop tard."
+    ]
+   ],
+   [
+    [
+     "O sesi düşündükçe uykum kaçıyor. Neydi acaba?",
+     "The more I think about that noise, the less I sleep. What could it have been?",
+     "Plus je pense à ce bruit, moins je dors. Qu'est-ce que ça pouvait être ?"
+    ]
+   ],
+   [
+    [
+     "Ben bu saatte yatarım. Hamur beni üçte uyandırır.",
+     "This is when I go to bed. The dough wakes me up at three.",
+     "Moi, à cette heure-ci, je me couche. La pâte me réveille à trois heures."
+    ]
+   ]
+  ],
+  "selim": [
+   [
+    [
+     "Seçmece bunlar! Ezik çıkarsa geri getirin.",
+     "Pick any you like! If one's bruised, bring it back.",
+     "Choisissez vous-même ! S'il y en a une abîmée, rapportez-la."
+    ]
+   ],
+   [
+    [
+     "Ben size bir şey söylemedim, tamam mı? Domates konuştuk.",
+     "I didn't tell you anything, all right? We talked about tomatoes.",
+     "Je ne vous ai rien dit, d'accord ? On a parlé de tomates."
+    ]
+   ],
+   [
+    [
+     "Kapatıyorum ama size bir kilo daha tartarım.",
+     "I'm closing, but I'll weigh you one more kilo.",
+     "Je ferme, mais je vous pèse encore un kilo."
+    ]
+   ]
+  ],
+  "levent": [
+   [
+    [
+     "Rüzgâr lodosa döndü. Yarın vapurlar çalışmayabilir.",
+     "The wind has turned south. The ferries might not run tomorrow.",
+     "Le vent a tourné au sud. Demain, les vapurs ne circuleront peut-être pas."
+    ]
+   ],
+   [
+    [
+     "Bir şeyi düşürmek kolay, söylemek zor evladım.",
+     "Dropping something is easy, my child. Owning up to it is hard.",
+     "Faire tomber quelque chose, c'est facile, mon enfant. Le dire, c'est difficile."
+    ]
+   ],
+   [
+    [
+     "Gece deniz konuşur. Dinlemesini bilirsen tabii.",
+     "At night the sea talks. If you know how to listen, of course.",
+     "La nuit, la mer parle. Si on sait l'écouter, bien sûr."
+    ]
+   ]
+  ],
+  "figen": [
+   [
+    [
+     "Kıpırdamayın! Işık yüzünüze ne güzel vuruyor.",
+     "Don't move! The light is falling beautifully on your face.",
+     "Ne bougez pas ! La lumière tombe si bien sur votre visage."
+    ]
+   ],
+   [
+    [
+     "O fotoğraf serginin en güzeli oldu, haberiniz olsun.",
+     "That photo turned out to be the best in the exhibition, just so you know.",
+     "Cette photo est devenue la plus belle de l'exposition, je vous le dis."
+    ]
+   ],
+   [
+    [
+     "Köprü bu gece mor. Gidip makinemi alayım.",
+     "The bridge is purple tonight. Let me go and get my camera.",
+     "Le pont est violet ce soir. Je vais chercher mon appareil."
+    ]
+   ]
+  ],
+  "pertev": [
+   [
+    [
+     "Dokunmadan önce sorun lütfen. Buradaki her şey benden yaşlı.",
+     "Please ask before touching. Everything here is older than I am.",
+     "Demandez avant de toucher, s'il vous plaît. Ici, tout est plus vieux que moi."
+    ]
+   ],
+   [
+    [
+     "İnsan tamir ettikçe eşyanın hikâyesini öğreniyor.",
+     "The more you repair things, the more you learn their stories.",
+     "Plus on répare les objets, plus on apprend leur histoire."
+    ]
+   ],
+   [
+    [
+     "Dükkân kapalı, efendim. Bu sefer gerçekten kapalı.",
+     "The shop is closed. Really closed, this time.",
+     "La boutique est fermée. Cette fois, vraiment fermée."
+    ]
+   ]
+  ],
+  "okan": [
+   [
+    [
+     "Numara aldınız mı? Kimse yok ama kural kuraldır.",
+     "Did you take a number? There's nobody here, but rules are rules.",
+     "Vous avez pris un numéro ? Il n'y a personne, mais le règlement, c'est le règlement."
+    ]
+   ],
+   [
+    [
+     "Mektubunuz yola çıktı. Ben de bekliyorum, merak ettim doğrusu.",
+     "Your letter is on its way. I'm waiting too, I'm curious, to be honest.",
+     "Votre lettre est partie. J'attends aussi, ça m'intrigue, à vrai dire."
+    ]
+   ],
+   [
+    [
+     "Mesai bitti, ama iyi akşamlar demek bedava.",
+     "Office hours are over, but saying good evening is free.",
+     "Le bureau est fermé, mais dire bonsoir, c'est gratuit."
+    ]
+   ]
+  ],
+  "nermin": [
+   [
+    [
+     "Bu kedi kimin, biliyor musunuz? Mahallenin! Yani hepimizin.",
+     "Do you know whose cat this is? The neighbourhood's! So it belongs to all of us.",
+     "Vous savez à qui est ce chat ? Au quartier ! Donc à nous tous."
+    ]
+   ],
+   [
+    [
+     "Duydunuz mu? Kaptan her sabah Belkıs'a çiçek bırakıyormuş.",
+     "Have you heard? They say the captain leaves flowers for Belkıs every morning.",
+     "Vous êtes au courant ? Il paraît que le capitaine dépose des fleurs pour Belkıs chaque matin."
+    ]
+   ],
+   [
+    [
+     "Akşam yürüyüşü yapmazsam uyuyamam. Siz de gelin!",
+     "If I don't take my evening walk, I can't sleep. Come along!",
+     "Si je ne fais pas ma promenade du soir, je ne dors pas. Venez aussi !"
+    ]
+   ]
+  ],
+  "cihan": [
+   [
+    [
+     "Bir şey hatırlarsanız bana söyleyin. Duyduysanız \"duydum\" deyin, yeter.",
+     "If you remember anything, tell me. If you only heard it, just say \"I heard\".",
+     "Si un détail vous revient, dites-le-moi. Si on vous l'a raconté, dites-le aussi, ça suffit."
+    ]
+   ],
+   [
+    [
+     "Bu mahallede herkes bir şey duymuş ama kimse bir şey görmemiş.",
+     "In this neighbourhood everyone has heard something, but nobody has seen anything.",
+     "Dans ce quartier, tout le monde a entendu quelque chose, mais personne n'a rien vu."
+    ]
+   ],
+   [
+    [
+     "Sakin bir gece. Kedilerden başka şüpheli yok.",
+     "A quiet night. No suspects except the cats.",
+     "Une nuit calme. À part les chats, aucun suspect."
+    ]
+   ]
+  ]
+ },
+ "voix": {}
+}

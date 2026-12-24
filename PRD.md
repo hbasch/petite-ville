@@ -21,7 +21,7 @@
 
 L’accueil pose deux questions, dans cet ordre. Les réponses se changent à tout moment dans les réglages.
 
-1. **« Je parle quelle langue ? »** Anglais, français ou espagnol. C’est la langue d’aide : traductions, menus et objectifs. Celle du navigateur est déjà sélectionnée.
+1. **« Je parle quelle langue ? »** Anglais, français, espagnol, ou turc (pour apprendre le français seulement, ajouté le 24 décembre). C’est la langue d’aide : traductions, menus et objectifs. Celle du navigateur est déjà sélectionnée.
 2. **« Je veux apprendre quelle langue ? »** Espagnol, français ou anglais, sans celle que l’on parle déjà. Ce choix détermine la ville.
 
 Les habitants parlent toujours la langue apprise. La langue d’aide est écrite, jamais parlée.
@@ -43,6 +43,7 @@ Un joueur qui parle déjà anglais n’a rien à apprendre à Édimbourg. Cette 
 | Anglais | Coyoacán, puis Montmartre | Anglais |
 | Français | Édimbourg, puis Coyoacán | Français |
 | Espagnol | Édimbourg, puis Montmartre | Espagnol |
+| Turc | Montmartre seulement | Turc |
 | Autre | Les trois villes | Anglais |
 
 ### Pendant un dialogue
@@ -266,3 +267,4 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Aucune clé secrète dans le dépôt ni dans la page ; ne jamais en taper une à la place de l'utilisateur.
 - Rien n'est publié sur les réseaux sans son accord.
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
+- **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, « Le secret du samovar », un chapitre. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.
