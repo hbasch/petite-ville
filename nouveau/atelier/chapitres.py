@@ -11,6 +11,7 @@ QUI |= {'Birgitta': 'birgitta'}   # Stockholm
 QUI |= {'Don Beto': 'beto', 'Turista': 'turista'}   # Coyoacán, chapitre 2
 QUI |= {'M. Garnier': 'garnier', 'Madame Delage': 'delage', 'Le chat': 'chat'}   # Montmartre, chapitre 2
 QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 'duke', 'Arthur': 'arthur'}   # Édimbourg, chapitre 3
+QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
 NOMS = ['Misse', 'Stockholm']   # des noms propres qui ne parlent pas : le mot à mot les laisse tels quels
 

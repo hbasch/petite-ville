@@ -1,0 +1,291 @@
+# Coyoacán, chapitre 3 : L'ofrenda
+
+## 1. El primero de noviembre
+
+Le matin. Sur la place, tout est orange : des fleurs, partout. Lupita sort la nappe des grands jours.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Lupita | Hoy es primero de noviembre. Esta noche viene mi mamá. | Today is the first of November. My mum is coming tonight. | Aujourd'hui, c'est le premier novembre. Ce soir, ma maman vient. |
+| Toi | ¿La abuela Carmen? Pero ya murió, tía. | Grandma Carmen? But she has died, Auntie. | Mamie Carmen ? Mais elle est morte, tía. |
+| Lupita | Hace diez años. Pero esta noche, los muertos vuelven a casa. | Ten years ago. But tonight, the dead come home. | Il y a dix ans. Mais ce soir, les morts reviennent à la maison. |
+| Toi | Entonces, viene la mamá de mi mamá. | So my mum's mum is coming. | Alors, c'est la maman de ma maman qui vient. |
+| Toi | Entonces, viene la hermana de mi mamá. | So my mum's sister is coming. | Alors, c'est la sœur de ma maman qui vient. |
+| Lupita | ¿La hermana de tu mamá? ¡Esa soy yo! | Your mum's sister? That's me! | La sœur de ta maman ? C'est moi ! |
+| Lupita | ¡Eso! Tu abuela. Vamos a hacerle una ofrenda. | That's it! Your grandmother. We're going to make her an ofrenda. | C'est ça ! Ta grand-mère. On va lui faire une ofrenda. |
+| Toi | ¿Qué es una ofrenda? | What's an ofrenda? | C'est quoi, une ofrenda ? |
+| Lupita | Una mesa con su foto, flores, pan, velas… y su canción. | A table with her photo, flowers, bread, candles… and her song. | Une table avec sa photo, des fleurs, du pain, des bougies… et sa chanson. |
+| Toi | Pero falta la mitad de la canción. | But half of the song is missing. | Mais il manque la moitié de la chanson. |
+| Lupita | Pregunta a los vecinos, mi cielo. Alguien la conocía bien. | Ask the neighbours, my darling. Someone knew her well. | Demande aux voisins, mon cœur. Quelqu'un la connaissait bien. |
+
+## 2. El camino de flores
+
+Chez Rosa. On ne voit plus le sol : il n'y a que des pétales.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Rosa | ¡Hola! ¿Flores para Carmen? | Hi! Flowers for Carmen? | Salut ! Des fleurs pour Carmen ? |
+| Toi | Sí. ¿Qué flores necesito? | Yes. What flowers do I need? | Oui. Il me faut quelles fleurs ? |
+| Rosa | Cempasúchil. Es anaranjada y huele muy fuerte. | Marigolds. They're orange, and they smell very strong. | Des œillets d'Inde. Ils sont orange et ils sentent très fort. |
+| Rosa | No, esa no. ¡La anaranjada! | No, not that one. The orange one! | Non, pas celle-là. L'orange ! |
+| Rosa | Haz un camino de pétalos, de la puerta a la mesa. | Make a path of petals, from the door to the table. | Fais un chemin de pétales, de la porte à la table. |
+| Toi | ¿Para qué? | What for? | Pour quoi faire ? |
+| Rosa | Los muertos no ven bien. Pero siguen el olor. | The dead can't see very well. But they follow the smell. | Les morts ne voient pas bien. Mais ils suivent l'odeur. |
+| Toi | ¿Cómo era mi abuela? | What was my grandmother like? | Elle était comment, ma grand-mère ? |
+| Toi | ¿Cómo está mi abuela? | How is my grandmother? | Comment va ma grand-mère ? |
+| Rosa | ¿Cómo está? Pues… descansando. ¿Quieres decir: cómo era? | How is she? Well… resting. Do you mean: what was she like? | Comment elle va ? Eh bien… elle se repose. Tu veux dire : comment elle était ? |
+| Rosa | Era muy alegre. Cantaba en la cocina, con la ventana abierta. | She was very cheerful. She sang in the kitchen, with the window open. | Elle était très gaie. Elle chantait dans la cuisine, la fenêtre ouverte. |
+
+## 3. El pan de muerto
+
+La panadería de Tom. Il y a du sucre jusque sur le chat.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Tom | ¡Llegas a tiempo! Necesito dos manos. | You're just in time! I need two hands. | Tu tombes bien ! J'ai besoin de deux mains. |
+| Toi | ¿Qué estás haciendo? | What are you making? | Qu'est-ce que tu fais ? |
+| Tom | Pan de muerto. Primero la bola, luego los huesos, al final el azúcar. | Bread of the dead. First the ball, then the bones, and the sugar at the end. | Du pain des morts. D'abord la boule, puis les os, et le sucre à la fin. |
+| Tom | No, no. ¡Bola, huesos, azúcar! | No, no. Ball, bones, sugar! | Non, non. Boule, os, sucre ! |
+| Toi | ¿Huesos? ¿De verdad? | Bones? Really? | Des os ? Pour de vrai ? |
+| Tom | ¡Huesos de pan! No te asustes. | Bones made of bread! Don't be scared. | Des os en pain ! N'aie pas peur. |
+| Toi | ¿Tú conocías a mi abuela? | Did you know my grandmother? | Tu connaissais ma grand-mère ? |
+| Toi | ¿Tú comías a mi abuela? | Did you eat my grandmother? | Tu mangeais ma grand-mère ? |
+| Tom | ¿Comer a tu abuela? ¡No! ¡Yo como pan! | Eat your grandmother? No! I eat bread! | Manger ta grand-mère ? Non ! Je mange du pain ! |
+| Tom | Sí. Yo era niño. Le llevaba pan y ella me daba chocolate. | Yes. I was a child. I used to bring her bread and she gave me chocolate. | Oui. J'étais petit. Je lui apportais du pain et elle me donnait du chocolat. |
+| Tom | Toma dos panes: uno para Carmen y uno para ti. | Take two loaves: one for Carmen and one for you. | Prends deux pains : un pour Carmen et un pour toi. |
+
+## 4. ¿Cómo era?
+
+Doña Meche a sorti une boîte de vieilles photos. Elle souffle sur la poussière.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Toi | Doña Meche, ¿cómo era mi abuela de joven? | Doña Meche, what was my grandmother like when she was young? | Doña Meche, comment était ma grand-mère quand elle était jeune ? |
+| Doña Meche | Era alta. Tenía el pelo largo y negro. Y siempre llevaba flores. | She was tall. She had long black hair. And she always wore flowers. | Elle était grande. Elle avait les cheveux longs et noirs. Et elle portait toujours des fleurs. |
+| Doña Meche | No, esa es mi prima. ¡Pelo largo, negro y con flores! | No, that's my cousin. Long hair, black, with flowers! | Non, ça, c'est ma cousine. Des cheveux longs, noirs, avec des fleurs ! |
+| Doña Meche | ¡Esa es! La mujer más terca de Coyoacán. Como tú. | That's her! The most stubborn woman in Coyoacán. Like you. | C'est elle ! La femme la plus têtue de Coyoacán. Comme toi. |
+| Toi | ¿Terca, mi abuela? ¡No! | My grandmother, stubborn? No! | Têtue, ma grand-mère ? Non ! |
+| Doña Meche | ¿Ves? Igual que ella. | You see? Just like her. | Tu vois ? Tout comme elle. |
+| Toi | Gracias. Es un honor. | Thank you. It's an honour. | Merci. C'est un honneur. |
+| Doña Meche | ¡Ja! Hasta hablas como ella. | Ha! You even talk like her. | Ha ! Tu parles même comme elle. |
+| Toi | ¿Y cantaba sola? | And did she sing alone? | Et elle chantait seule ? |
+| Doña Meche | No. Cantaba en la plaza, con don Leo. Un día él se fue, y ella no cantó más aquí. | No. She sang on the square, with Don Leo. One day he left, and she never sang here again. | Non. Elle chantait sur la place, avec don Leo. Un jour, il est parti, et elle n'a plus chanté ici. |
+
+## 5. El papel picado
+
+Maya est perchée sur une chaise, des guirlandes de papier plein les bras.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Maya | ¡Ayúdame! ¿Cuántos papeles quieres para la ofrenda? | Help me! How many papers do you want for the ofrenda? | Aide-moi ! Tu veux combien de papiers pour l'ofrenda ? |
+| Toi | Dos morados y tres anaranjados. | Two purple ones and three orange ones. | Deux violets et trois orange. |
+| Maya | A ver: dos morados y tres anaranjados. | Let's see: two purple and three orange. | Voyons : deux violets et trois orange. |
+| Maya | Oye, hay un hombre que pregunta por tu abuela. | Hey, there's a man asking about your grandmother. | Dis, il y a un homme qui pose des questions sur ta grand-mère. |
+| Toi | ¿Un hombre? ¿Cómo es? | A man? What does he look like? | Un homme ? Il est comment ? |
+| Maya | Joven, delgado, con un impermeable amarillo. | Young, thin, in a yellow raincoat. | Jeune, mince, avec un ciré jaune. |
+| Toi | ¡Es el hombre del recetario! | It's the man who wanted the recipe book! | C'est l'homme du cahier de recettes ! |
+| Toi | ¡Es el hombre de los tacos! | It's the taco man! | C'est l'homme des tacos ! |
+| Maya | ¿De los tacos? No. Piensa: ¡el recetario! | The taco man? No. Think: the recipe book! | Des tacos ? Non. Réfléchis : le cahier de recettes ! |
+| Maya | Está cerca de la fuente. Y no tiene cara de ladrón. | He's near the fountain. And he doesn't look like a thief. | Il est près de la fontaine. Et il n'a pas une tête de voleur. |
+
+## 6. El hombre de amarillo
+
+Près de la fontaine. Il te voit et lève les deux mains.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Diego | ¡No corro! ¡No corro! Me llamo Diego. Trabajo en la radio. | I'm not running! I'm not running! My name's Diego. I work for the radio. | Je ne cours pas ! Je ne cours pas ! Je m'appelle Diego. Je travaille à la radio. |
+| Toi | ¿Y por qué corrió la otra vez? | And why did you run last time? | Et pourquoi vous avez couru, l'autre fois ? |
+| Toi | ¿Y por qué corre ahora? | And why are you running now? | Et pourquoi vous courez, maintenant ? |
+| Diego | ¿Ahora? ¡Pero si no me muevo! | Now? But I'm not moving! | Maintenant ? Mais je ne bouge pas ! |
+| Diego | Don Leo gritó y todos me miraron. ¡Me asusté! | Don Leo shouted and everybody looked at me. I got scared! | Don Leo a crié et tout le monde m'a regardé. J'ai eu peur ! |
+| Toi | ¿Qué busca usted? | What are you looking for? | Qu'est-ce que vous cherchez ? |
+| Diego | La canción de Carmen. Ella cantó en la radio hace cincuenta años. | Carmen's song. She sang on the radio fifty years ago. | La chanson de Carmen. Elle a chanté à la radio il y a cinquante ans. |
+| Diego | Tengo la cinta. Pero se corta a la mitad. | I've got the tape. But it stops halfway. | J'ai la bande. Mais elle s'arrête au milieu. |
+| Diego | Pensé: la otra mitad está en su recetario. | I thought: the other half is in her recipe book. | J'ai pensé : l'autre moitié est dans son cahier de recettes. |
+| Toi | No está. Pero falta una página. | It isn't. But there's a page missing. | Elle n'y est pas. Mais il manque une page. |
+| Diego | Al final de la cinta, Carmen dice: «La otra mitad es para Leo». | At the end of the tape, Carmen says: “The other half is for Leo.” | À la fin de la bande, Carmen dit : « L'autre moitié est pour Leo. » |
+| Toi | ¡Para don Leo! Venga esta noche a la fonda, con la cinta. | For Don Leo! Come to the fonda tonight, with the tape. | Pour don Leo ! Venez ce soir à la fonda, avec la bande. |
+
+## 7. Lo que pasó
+
+Don Leo accorde sa guitare. Toujours la même corde.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Toi | Don Leo, ¿usted cantaba con mi abuela? | Don Leo, did you use to sing with my grandmother? | Don Leo, vous chantiez avec ma grand-mère ? |
+| Don Leo | Todas las noches. Ella escribía y yo tocaba la guitarra. | Every night. She wrote the songs and I played the guitar. | Tous les soirs. Elle écrivait et moi, je jouais de la guitare. |
+| Toi | ¿Y qué pasó? | And what happened? | Et qu'est-ce qui s'est passé ? |
+| Don Leo | Me fui a Veracruz, a buscar trabajo. No le dije adiós. | I went to Veracruz, to look for work. I didn't say goodbye to her. | Je suis parti à Veracruz, chercher du travail. Je ne lui ai pas dit au revoir. |
+| Toi | ¿Le escribió una carta? | Did you write her a letter? | Vous lui avez écrit une lettre ? |
+| Toi | ¿Le escribe una carta? | Are you writing her a letter? | Vous lui écrivez une lettre ? |
+| Don Leo | ¿Ahora? ¿Al cielo? No hay correo, creo. | Now? To heaven? There's no post there, I think. | Maintenant ? Au ciel ? Il n'y a pas de poste, je crois. |
+| Don Leo | Una. Ella nunca contestó. Pensé que estaba enojada. | One. She never answered. I thought she was angry. | Une. Elle n'a jamais répondu. J'ai cru qu'elle était fâchée. |
+| Don Leo | Cinco años después, volví. Ella me sirvió tres tacos. Nunca hablamos de eso. | Five years later, I came back. She served me three tacos. We never talked about it. | Cinq ans après, je suis revenu. Elle m'a servi trois tacos. On n'en a jamais parlé. |
+| Toi | Lo de siempre… | The usual… | Comme d'habitude… |
+| Toi | En la cinta, ella dice: «La otra mitad es para Leo». | On the tape, she says: “The other half is for Leo.” | Sur la bande, elle dit : « L'autre moitié est pour Leo. » |
+| Don Leo | ¿Para mí? Pero yo nunca recibí nada. | For me? But I never got anything. | Pour moi ? Mais je n'ai jamais rien reçu. |
+| Toi | Una carta que nunca llegó… ¡El correo! | A letter that never arrived… The post office! | Une lettre jamais arrivée… La poste ! |
+
+## 8. La carta perdida
+
+La poste. Don Ernesto ferme les tiroirs un par un.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Toi | Don Ernesto, busco una carta muy vieja. | Don Ernesto, I'm looking for a very old letter. | Don Ernesto, je cherche une très vieille lettre. |
+| Don Ernesto | ¿Muy vieja? ¿De cuándo? | Very old? From when? | Très vieille ? De quand ? |
+| Toi | De hace cincuenta años. | From fifty years ago. | D'il y a cinquante ans. |
+| Toi | De hace cinco minutos. | From five minutes ago. | D'il y a cinq minutes. |
+| Don Ernesto | ¿Cinco minutos? ¡Esa todavía está caliente! | Five minutes? That one is still warm! | Cinq minutes ? Celle-là est encore chaude ! |
+| Don Ernesto | Mmm… Hay una caja de cartas perdidas. ¿Para quién es? | Hmm… There's a box of lost letters. Who is it for? | Hum… Il y a une boîte de lettres perdues. Elle est pour qui ? |
+| Toi | Para Leo, músico, en Veracruz. | For Leo, a musician, in Veracruz. | Pour Leo, musicien, à Veracruz. |
+| Don Ernesto | Búsquela usted. No veo bien… y me da vergüenza. | You look for it. I can't see well… and I'm ashamed. | Cherchez vous-même. Je vois mal… et j'ai honte. |
+| Don Ernesto | Esa no. Lea bien: Leo, músico, Veracruz. | Not that one. Read carefully: Leo, musician, Veracruz. | Pas celle-là. Lisez bien : Leo, musicien, Veracruz. |
+| Don Ernesto | Era mi primer día de trabajo. No había número en el sobre. No encontré la casa. | It was my first day at work. There was no number on the envelope. I couldn't find the house. | C'était mon premier jour de travail. Il n'y avait pas de numéro sur l'enveloppe. Je n'ai pas trouvé la maison. |
+| Toi | Todos cometemos errores, don Ernesto. | We all make mistakes, Don Ernesto. | On fait tous des erreurs, don Ernesto. |
+| Don Ernesto | Gracias. Cincuenta años es mucho tiempo para una vergüenza. | Thank you. Fifty years is a long time to be ashamed. | Merci. Cinquante ans, c'est long, pour une honte. |
+| Toi | ¡Don Leo esperó cincuenta años! | Don Leo waited for fifty years! | Don Leo a attendu cinquante ans ! |
+| Don Ernesto | Lo sé. Dígale que lo siento, por favor. | I know. Please tell him I'm sorry. | Je sais. Dites-lui que je regrette, s'il vous plaît. |
+| Don Ernesto | Llévesela. Hoy, por fin, llega el correo. | Take it to him. Today, at last, the post arrives. | Portez-la-lui. Aujourd'hui, enfin, le courrier arrive. |
+
+## 9. Querido Leo
+
+Sur le banc. Don Leo tient l'enveloppe à deux mains, comme un oiseau.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Toi | Don Leo, tiene correo. | Don Leo, you've got post. | Don Leo, vous avez du courrier. |
+| Don Leo | Es su letra… No puedo leer. Tengo algo en el ojo. Léemela tú. | It's her handwriting… I can't read it. I've got something in my eye. You read it to me. | C'est son écriture… Je ne peux pas lire. J'ai quelque chose dans l'œil. Lis-la-moi, toi. |
+| Carmen | Querido Leo: no estoy enojada. En la fonda hay una silla para ti. | Dear Leo: I'm not angry. There's a chair for you at the fonda. | Cher Leo : je ne suis pas fâchée. À la fonda, il y a une chaise pour toi. |
+| Carmen | Vuelve cuando quieras. Y trae tu guitarra. Carmen. | Come back whenever you like. And bring your guitar. Carmen. | Reviens quand tu veux. Et apporte ta guitare. Carmen. |
+| Don Leo | ¿Qué dice? Dímelo otra vez, despacio. | What does she say? Tell me again, slowly. | Qu'est-ce qu'elle dit ? Redis-le-moi, lentement. |
+| Toi | Dice que no está enojada y que hay una silla para usted. | She says she isn't angry and there's a chair for you. | Elle dit qu'elle n'est pas fâchée et qu'il y a une chaise pour vous. |
+| Toi | Dice que está enojada y que no hay silla para usted. | She says she's angry and there's no chair for you. | Elle dit qu'elle est fâchée et qu'il n'y a pas de chaise pour vous. |
+| Don Leo | ¿No hay silla? Ay… ¿Estás leyendo bien? | No chair? Oh… Are you reading it right? | Pas de chaise ? Oh… Tu lis bien ? |
+| Don Leo | Una silla para mí. Cincuenta años, y era para mí. | A chair for me. Fifty years, and it was for me. | Une chaise pour moi. Cinquante ans, et elle était pour moi. |
+| Toi | ¡Mire! Del otro lado hay una receta. ¡Es la página que falta! | Look! There's a recipe on the other side. It's the missing page! | Regardez ! De l'autre côté, il y a une recette. C'est la page qui manque ! |
+| Don Leo | ¿Me escribió en su receta? ¡Ja, ja! Esa es Carmen. | She wrote to me on her recipe? Ha ha! That's Carmen. | Elle m'a écrit sur sa recette ? Ha ha ! C'est bien Carmen. |
+| Don Leo | Y aquí está… la otra mitad de la canción. | And here it is… the other half of the song. | Et la voilà… l'autre moitié de la chanson. |
+
+## 10. Cuatro velas
+
+L'étal de Sam. Ce matin, il ne vend que des bougies et des crânes en sucre.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Sam | ¿Velas para la ofrenda? ¿Cuántas? | Candles for the ofrenda? How many? | Des bougies pour l'ofrenda ? Combien ? |
+| Toi | Cuatro velas y un poco de sal, por favor. | Four candles and a bit of salt, please. | Quatre bougies et un peu de sel, s'il te plaît. |
+| Sam | Cuatro velas y sal. ¡Nada más! | Four candles and salt. Nothing else! | Quatre bougies et du sel. Rien d'autre ! |
+| Sam | La sal es para el viaje. Es largo. Son ochenta pesos. | The salt is for the journey. It's a long one. That's eighty pesos. | Le sel, c'est pour le voyage. Il est long. Ça fait quatre-vingts pesos. |
+| Toi (payer) | Ochenta. Aquí tienes. | Eighty. Here you are. | Quatre-vingts. Voilà. |
+| Sam (payer) | ¡Gracias! Y salúdame a doña Carmen. | Thanks! And say hello to Doña Carmen for me. | Merci ! Et salue doña Carmen pour moi. |
+| Toi (aider) | ¿Te ayudo con las cajas de flores? | Can I help you with the boxes of flowers? | Je t'aide avec les caisses de fleurs ? |
+| Sam (aider) | ¡Por favor! Pesan más que mi abuelo. | Yes, please! They weigh more than my grandfather. | Oh oui ! Elles pèsent plus lourd que mon grand-père. |
+| Toi (convaincre) | ¿Quieres poner una foto de tu abuela en la ofrenda? | Would you like to put a photo of your grandmother on the ofrenda? | Tu veux mettre une photo de ta grand-mère sur l'ofrenda ? |
+| Sam (convaincre) | ¿De verdad? Entonces… las velas son un regalo. | Really? Then… the candles are a present. | C'est vrai ? Alors… les bougies sont un cadeau. |
+
+## 11. La ofrenda
+
+Devant la fonda. La table est nue, avec sa nappe blanche. Lupita te regarde faire.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Lupita | ¡Muy bien! Arriba, la foto. En medio, el pan. | Very good! The photo at the top. The bread in the middle. | Très bien ! En haut, la photo. Au milieu, le pain. |
+| Lupita | Abajo, las velas. Y en el piso, las flores. | The candles at the bottom. And the flowers on the floor. | En bas, les bougies. Et par terre, les fleurs. |
+| Lupita | No, mi cielo. Foto, pan, velas, flores. De arriba abajo. | No, my darling. Photo, bread, candles, flowers. From top to bottom. | Non, mon cœur. Photo, pain, bougies, fleurs. De haut en bas. |
+| Toi | Tía, encontramos la página del mole. | Auntie, we've found the mole page. | Tía, on a retrouvé la page du mole. |
+| Lupita | ¡La letra de mi mamá! ¿Quién la tenía? | My mum's handwriting! Who had it? | L'écriture de ma maman ! Qui l'avait ? |
+| Toi | La tenía don Ernesto. Era una carta para don Leo. | Don Ernesto had it. It was a letter for Don Leo. | C'est don Ernesto qui l'avait. C'était une lettre pour don Leo. |
+| Toi | La tenía don Leo. Era una carta para don Ernesto. | Don Leo had it. It was a letter for Don Ernesto. | C'est don Leo qui l'avait. C'était une lettre pour don Ernesto. |
+| Lupita | ¿Mi mamá y don Ernesto? ¡No! ¿Al revés, no? | My mum and Don Ernesto? No! The other way round, right? | Ma maman et don Ernesto ? Non ! C'est l'inverse, non ? |
+| Lupita | Una carta para Leo… Entonces, esta noche, Leo canta. | A letter for Leo… Then Leo is singing tonight. | Une lettre pour Leo… Alors, ce soir, Leo chante. |
+| Lupita | Siéntate, mi cielo. Ya es de noche. Ya vienen. | Sit down, my darling. It's dark. They're coming now. | Assieds-toi, mon cœur. Il fait nuit. Ils arrivent. |
+
+## 12. Un plato de sopa
+
+La nuit. Des bougies devant chaque porte. Un costume repassé s'approche, un paquet sous le bras.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Don Beto | Buenas noches. Traje azúcar. Es gratis. No se acostumbre. | Good evening. I've brought sugar. It's free. Don't get used to it. | Bonsoir. J'ai apporté du sucre. C'est gratuit. N'en prenez pas l'habitude. |
+| Toi | Gracias, don Beto. Mire, es mi abuela. | Thank you, Don Beto. Look, this is my grandmother. | Merci, don Beto. Regardez, c'est ma grand-mère. |
+| Don Beto | Espere… Yo conozco a esa señora. | Wait… I know that lady. | Attendez… Je connais cette dame. |
+| Don Beto | Yo tenía ocho años y tenía hambre. Ella me dio un plato de sopa. | I was eight years old and I was hungry. She gave me a bowl of soup. | J'avais huit ans et j'avais faim. Elle m'a donné une assiette de soupe. |
+| Toi | ¿Y cuánto le cobró? | And how much did she charge you? | Et elle vous l'a fait payer combien ? |
+| Toi | ¿Y cuánto le cocinó? | And how much did she cook you? | Et elle vous a cuisiné combien ? |
+| Don Beto | ¿Cocinar? Mucho. Pero ¿cobrar? Pregunte bien. | Cook? A lot. But charge? Ask me properly. | Cuisiner ? Beaucoup. Mais faire payer ? Posez bien la question. |
+| Don Beto | Nada. Volví todos los días, un año entero. Nunca supe su nombre. | Nothing. I came back every day, for a whole year. I never knew her name. | Rien. Je suis revenu tous les jours, une année entière. Je n'ai jamais su son nom. |
+| Toi | Se llamaba Carmen. | Her name was Carmen. | Elle s'appelait Carmen. |
+| Don Beto | Carmen… Y yo le cobré a su hija. Desde mañana, la fonda paga cuando puede. | Carmen… And I made her daughter pay. From tomorrow, the fonda pays when it can. | Carmen… Et moi, j'ai fait payer sa fille. À partir de demain, la fonda paie quand elle peut. |
+
+## 13. La voz
+
+Diego pose un vieil appareil sur la table. Tout le monde s'approche. Personne ne tousse.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Diego | ¿Listos? La cinta tiene cincuenta años. Silencio, por favor. | Ready? The tape is fifty years old. Silence, please. | On est prêts ? La bande a cinquante ans. Silence, s'il vous plaît. |
+| Carmen | Buenas noches, Coyoacán. Me llamo Carmen. Tengo una fonda y dos hijas. | Good evening, Coyoacán. My name is Carmen. I have a fonda and two daughters. | Bonsoir, Coyoacán. Je m'appelle Carmen. J'ai une fonda et deux filles. |
+| Carmen | Lupita tiene seis años. Baila en la cocina y rompe los platos. | Lupita is six. She dances in the kitchen and breaks the plates. | Lupita a six ans. Elle danse dans la cuisine et casse les assiettes. |
+| Lupita | ¡Yo no rompía platos! … Bueno, tres. | I didn't break plates! … Well, three. | Je ne cassais pas d'assiettes ! … Bon, trois. |
+| Carmen | Esta canción es para mis hijas. Y para sus hijos, cuando lleguen. | This song is for my daughters. And for their children, when they come. | Cette chanson est pour mes filles. Et pour leurs enfants, quand ils arriveront. |
+| Toi | ¿Para sus hijos? ¡Es para mí! | For their children? It's for me! | Pour leurs enfants ? C'est pour moi ! |
+| Toi | ¿Para sus hijos? ¡Es para don Beto! | For their children? It's for Don Beto! | Pour leurs enfants ? C'est pour don Beto ! |
+| Lupita | ¿Para don Beto? ¡Para ti, mi cielo! | For Don Beto? For you, my darling! | Pour don Beto ? Pour toi, mon cœur ! |
+| Carmen | Si me buscas en la plaza, búscame en la cocina: | If you look for me on the square, look for me in the kitchen: | Si tu me cherches sur la place, cherche-moi dans la cuisine : |
+| Carmen | donde huele a chocolate, ahí está la voz mía. | where it smells of chocolate, that's where my voice is. | là où ça sent le chocolat, c'est là qu'est ma voix. |
+| Carmen | La otra mitad es para Leo. | The other half is for Leo. | L'autre moitié est pour Leo. |
+
+## 14. La otra mitad
+
+Don Leo se lève. Il a remis son nœud papillon.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Don Leo | Me toca a mí. Pero estoy nervioso. ¿Cómo empieza? | It's my turn. But I'm nervous. How does it start? | C'est à moi. Mais j'ai le trac. Ça commence comment ? |
+| Don Leo | No, así no suena bien. Primero te vas, después vuelves. | No, that doesn't sound right. First you leave, then you come back. | Non, ça ne sonne pas bien. D'abord tu pars, après tu reviens. |
+| Don Leo | Si te vas, deja una silla. Si vuelves, trae tu canción. | If you go, leave a chair. If you come back, bring your song. | Si tu pars, laisse une chaise. Si tu reviens, apporte ta chanson. |
+| Don Leo | Que la muerte solo es lejos, y lejos no es un adiós. | For death is only far away, and far away is not goodbye. | Car la mort, c'est seulement loin, et loin, ce n'est pas un adieu. |
+| Lupita | ¿Oliste eso, mi cielo? | Did you smell that, my darling? | Tu as senti, mon cœur ? |
+| Toi | Sí. Huele a chocolate. | Yes. It smells of chocolate. | Oui. Ça sent le chocolat. |
+| Toi | Sí. Huele a pescado. | Yes. It smells of fish. | Oui. Ça sent le poisson. |
+| Lupita | ¿A pescado? Eso es el gato. ¡Huele otra vez! | Of fish? That's the cat. Smell again! | Le poisson ? Ça, c'est le chat. Sens encore ! |
+| Lupita | Buenas noches, mamá. | Good night, Mum. | Bonne nuit, maman. |
+
+## 15. En la radio
+
+Le lendemain. Diego a installé son micro devant la fonda. L'aide disparaît.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Diego | ¡Buenos días, Coyoacán! Estamos en la Fonda Lupita. ¿Quién era Carmen? | Good morning, Coyoacán! We're at the Fonda Lupita. Who was Carmen? | Bonjour, Coyoacán ! Nous sommes à la Fonda Lupita. Qui était Carmen ? |
+| Toi | Era mi abuela. Cocinaba y cantaba. | She was my grandmother. She cooked and she sang. | C'était ma grand-mère. Elle cuisinait et elle chantait. |
+| Diego | ¿Y cómo era? | And what was she like? | Et elle était comment ? |
+| Toi | Era alegre y terca, y llevaba flores en el pelo. | She was cheerful and stubborn, and she wore flowers in her hair. | Elle était gaie et têtue, et elle portait des fleurs dans les cheveux. |
+| Diego | ¿Quién tenía la otra mitad de la canción? | Who had the other half of the song? | Qui avait l'autre moitié de la chanson ? |
+| Toi | Estaba en una carta. La carta nunca llegó. | It was in a letter. The letter never arrived. | Elle était dans une lettre. La lettre n'est jamais arrivée. |
+| Diego | ¿Y qué hay de comer hoy? | And what's there to eat today? | Et qu'est-ce qu'il y a à manger, aujourd'hui ? |
+| Toi | Hay tacos, sopa y mole negro. ¡Abrimos a la una! | There are tacos, soup and black mole. We open at one! | Il y a des tacos, de la soupe et du mole noir. On ouvre à une heure ! |
+| Diego | ¡Ya lo oyeron! Fonda Lupita, a la una. | You heard it! Fonda Lupita, at one o'clock. | Vous avez entendu ! Fonda Lupita, à une heure. |
+
+## 16. Mañana… tú
+
+Midi et demi. La file va de la porte de la fonda jusqu'à la fontaine.
+
+| Qui | Espagnol | Aide en anglais | Aide en français |
+| --- | --- | --- | --- |
+| Lupita | ¡Mira cuánta gente! Hace un mes, no sabías decir «cebolla». | Look at all these people! A month ago, you couldn't say “cebolla”. | Regarde tout ce monde ! Il y a un mois, tu ne savais pas dire « cebolla ». |
+| Toi | ¡Y ahora sé hacer mole! | And now I can make mole! | Et maintenant, je sais faire le mole ! |
+| Lupita | Ven. Tengo algo que decirte. | Come here. I have something to tell you. | Viens. J'ai quelque chose à te dire. |
+| Lupita | Mañana… tú. | Tomorrow… you. | Demain… toi. |
+| Toi | ¿Yo? | Me? | Moi ? |
+| Lupita | Tú, mi cielo. | You, my darling. | Toi, mon trésor. |
+| Lupita | Yo me siento una semana en la silla. ¡O un mes! | I'm going to sit in my chair for a week. Or a month! | Moi, je m'assois une semaine sur ma chaise. Ou un mois ! |
+| Toi | ¿Y si me equivoco? | And if I make a mistake? | Et si je me trompe ? |
+| Toi | ¿Y si me duermo? | And if I fall asleep? | Et si je m'endors ? |
+| Lupita | ¿Dormir? ¿Con esta fila? ¡No, no! ¿Qué te preocupa? | Sleep? With this queue? No, no! What are you worried about? | Dormir ? Avec cette file ? Non, non ! Qu'est-ce qui t'inquiète ? |
+| Lupita | Entonces, canta. El mole escucha. | Then sing. The mole listens. | Alors, chante. Le mole écoute. |
+| Don Leo | Lo de siempre, por favor. Pero hoy, para dos. | The usual, please. But for two today. | Comme d'habitude, s'il te plaît. Mais pour deux, aujourd'hui. |
+| Toi | ¿Para dos? ¿Quién viene? | For two? Who's coming? | Pour deux ? Qui vient ? |
+| Don Leo | Nadie. Pero en esta fonda siempre hay una silla. | Nobody. But in this fonda, there's always a chair. | Personne. Mais dans cette fonda, il y a toujours une chaise. |
