@@ -54,7 +54,7 @@ export async function parler(p) {
 }
 function bavarder(p) {
   const l = C.t.bavardages[p.id], u = J.UI[J.E.aide]; J.dlg.libre = 1; const signe = [[u.repondre, ''], () => { J.saluer(J.moi); J.fermer(); }]; if (!l) { J.bulle([p.c.nom + ' ' + u.signe, '']); return J.reponses([signe]); }
-  const i = J.E.soir ? 2 : C.etape >= (C.h.bavarde[p.id] ?? 99) ? 1 : 0, r = ligne(l[i][niveau]); J.dlg.libre = 0; J.dlg.p.parle = .6 + r[0].length * .05; J.voix(C.t.voix[p.id + '|' + l[i][niveau][0]]); J.bulle(r); J.reponses([signe]);
+  const i = J.E.soir ? 2 : C.etape >= (C.h.bavarde[p.id] ?? 99) ? 1 : 0, q = l[i][niveau] ?? l[i][0], r = ligne(q); J.dlg.libre = 0; J.dlg.p.parle = .6 + r[0].length * .05; J.voix(C.t.voix[p.id + '|' + q[0]]); J.bulle(r); J.reponses([signe]);
 }
 
 /* ---------- les répliques ---------- */
@@ -62,7 +62,7 @@ const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, 
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
 const ligne = q => { const a = C.t.aides, i = a.indexOf(J.E.aide); return [jokers(q[0], C.t.langue), C.etape < C.h.etapes.length && etape().sansAide ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide)]; };
-const replique = k => { const r = C.t.repliques[k]; if (!r) throw new Error('réplique ' + k); const q = r.niveaux[niveau]; return { qui: r.qui, textes: ligne(q), voix: C.t.voix[r.qui + '|' + q[0]] }; };
+const replique = k => { const r = C.t.repliques[k]; if (!r) throw new Error('réplique ' + k); const q = r.niveaux[niveau] ?? r.niveaux[0]; return { qui: r.qui, textes: ligne(q), voix: C.t.voix[r.qui + '|' + q[0]] }; };
 function dire(qui, textes, voix) { const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.voix(voix); J.bulle(textes); }
 const proposer = (l, parlee = true) => attendre(ok => J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee));
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.demande;
@@ -124,9 +124,10 @@ function toucher(s) {
 }
 
 /* ---------- accueil et fin ---------- */
-/* « Mon niveau » sous les deux questions de l'accueil */
-export async function accueil(aide) {
+/* « Mon niveau » sous les deux questions de l'accueil ; « seul » : la langue n'a qu'un niveau, on l'annonce sans le demander */
+export async function accueil(aide, seul) {
   UI = UI || await json('langues/chapitres/interface.json'); const u = UI[aide]; if (!$('#r3')) $('#partir').before(el('p', { id: 'q3' }), el('div', { id: 'r3' })); $('#q3').textContent = u.niveau;
+  if (seul !== undefined) { $('#r3').replaceChildren(el('span', { className: 'seul', textContent: u.seul[seul] })); return; }
   $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
 }
 export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } b.textContent = UI[J.E.aide].rejouer; b.onclick = () => { $('#fin').classList.remove('la'); garder('chatter_ch1_' + C.ville, {}); delete VUS[C.ville]; J.ville(C.ville, true); }; }
