@@ -1,0 +1,60 @@
+/* Ce qui tient l'écran quand la place manque (petit téléphone, téléphone couché), et la sortie des dialogues. Chargé en dernier. */
+
+/* quitter une conversation : la même place que les boutons du haut, qui s'effacent pendant qu'on parle */
+#quitter{position:fixed;right:1rem;top:calc(1rem + env(safe-area-inset-top));z-index:7;visibility:hidden;opacity:0;transition:opacity .25s}
+.parle #quitter{visibility:visible;opacity:1}.debut #quitter{display:none}
+/* les réglages passent devant la narration et la carte de fin */
+#barre{z-index:8}
+
+/* le dialogue ne dépasse jamais de l'écran : les réponses défilent si besoin */
+@media(max-width:760px),(max-height:600px){
+  #parole{max-height:calc(100dvh - 3.2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #bulle{flex:none}
+  #reponses{min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin:-.6rem -.6rem -.5rem;padding:.6rem .6rem .5rem}
+}
+@media(max-width:760px) and (max-height:600px) and (orientation:portrait){
+  #parole{gap:.5rem;bottom:calc(.7rem + env(safe-area-inset-bottom))}#bulle{padding:1.1rem 1.1rem .8rem}#dit{font-size:1.2rem}#trad{margin-top:.2rem;font-size:.95rem}
+  #reponses{gap:.45rem}.rep{padding:.5rem 1rem .55rem;font-size:1.05rem}#micro p{font-size:.78rem;padding:.2rem .7rem}
+}
+
+/* téléphone couché : la bulle à gauche, les réponses à droite */
+@media(max-height:500px) and (orientation:landscape){
+  #parole{left:calc(1rem + env(safe-area-inset-left));right:calc(1rem + env(safe-area-inset-right));transform:none;width:auto;bottom:calc(.7rem + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;justify-content:center;gap:.9rem;max-height:calc(100dvh - 1.4rem - env(safe-area-inset-bottom))}
+  #bulle{flex:1 1 46%;max-width:30rem;min-height:0;max-height:calc(100dvh - 3rem);padding:1.1rem 1.1rem .8rem}#dit{font-size:1.2rem}#trad{font-size:.95rem}
+  #reponses{flex:1 1 54%;max-width:28rem;max-height:100%;align-self:flex-end;gap:.45rem}.parle #reponses{padding-right:.6rem}
+  .rep{padding-block:.45rem .5rem;font-size:1.05rem}
+  #micro{grid-template-columns:auto 1fr;align-items:center;justify-items:start}#micro button{padding:.45rem 1.1rem .5rem .9rem;font-size:1rem}#micro p{font-size:.75rem;padding:.2rem .6rem;text-align:left}
+  .ardoise{grid-template-columns:repeat(2,auto auto);margin:0;padding:.35rem .8rem;gap:.1rem .7rem;font-size:1.05rem}.ardoise svg{width:1.5rem;height:1.5rem}
+  .montre{width:3.6rem;height:3.6rem}.objet{height:4rem;min-width:4rem}.plateau{gap:.5rem}
+  .parle #quitter{top:calc(.7rem + env(safe-area-inset-top));right:calc(1rem + env(safe-area-inset-right))}
+  /* la croix occupe le coin : les réponses s'arrêtent dessous */
+  .parle #reponses{max-height:calc(100dvh - 5.2rem)}
+  #recit{padding:.5rem}#recit>div{max-height:94dvh;padding:1.1rem 1.4rem}#recit p{font-size:1.15rem;margin-bottom:.8rem}.gain,.gain svg{height:4rem}.gain span{font-size:3.4rem;line-height:4rem}
+}
+
+/* la carte de fin : les mots défilent, les boutons restent en vue */
+@media(max-width:719px),(max-height:600px){
+  #fin{max-height:calc(100dvh - 1.6rem);overflow:hidden;padding:0 1.1rem .9rem}
+  .ruban{margin:0 -1.1rem .8rem;padding:.9rem 1rem .8rem}#fin h2{font-size:1.6rem}
+  #mots{min-height:0;overflow:hidden auto;overscroll-behavior:contain;gap:.4rem;margin:0 0 .8rem;padding-bottom:1rem;-webkit-mask:linear-gradient(#000 calc(100% - 1.6rem),#0000);mask:linear-gradient(#000 calc(100% - 1.6rem),#0000)}
+  #mots div{padding:.45rem .8rem}#mots dt{font-size:1.05rem}
+  #fin.la{visibility:visible}#chapitresuivant{margin-bottom:.6rem}#rejouer{margin-top:.3rem}
+  body:has(#fin.la) #coin{opacity:0;pointer-events:none}.debut #coin{opacity:1!important;pointer-events:auto!important}
+}
+@media(max-width:719px) and (orientation:portrait){body:not(.debut) #fin{display:flex;flex-direction:column}#fin>:not(#mots){flex:none}#mots{flex:0 1 auto}#encore,#chapitresuivant{align-self:center}}
+@media(max-height:600px) and (orientation:landscape){
+  body:not(.debut) #fin{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:1rem;width:min(94vw,48rem);justify-items:center}
+  .ruban{grid-column:1/-1;justify-self:stretch;padding:.5rem 1rem}#fin h2{font-size:1.35rem}#fin #mots{grid-column:1;grid-row:2/-1;justify-self:stretch;grid-template-columns:1fr;margin:0}
+  #chapitresuivant{grid-column:2;grid-row:3}#encore{grid-column:2;grid-row:4;margin:0}#rejouer{grid-column:2;grid-row:5}
+}
+
+/* la pastille « partie commencée » se met sur le coin du bouton, pas sur le nom de la langue */
+@media(max-width:760px){#r2 [data-encours]:before{right:-.15rem;top:-.15rem}}
+
+/* l'accueil, téléphone couché : les langues à gauche, le niveau et le chapitre à droite, « Commencer » toujours en vue */
+@media(max-height:500px) and (orientation:landscape){
+  .debut #accueil{padding:.6rem 1rem;justify-content:flex-end;gap:.4rem}#logo h1{font-size:2rem}
+  #carte{display:grid;grid-template-columns:1.45fr 1fr;gap:0 1.2rem;width:min(100%,46rem);max-height:calc(100dvh - 3.6rem);padding:.4rem 1rem .8rem}#carte p{margin:.35rem 0 .25rem}
+  #q1,#r1,#q2,#r2{grid-column:1}#q1,#q3{grid-row:1}#r1,#r3{grid-row:2}#q2,#q4{grid-row:3}#r2,#r4{grid-row:4}#q3,#r3,#q4,#r4{grid-column:2}
+  #partir{grid-column:1/-1;justify-self:center;min-width:40%;margin-top:.6rem;min-height:2.9rem}
+}
