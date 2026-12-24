@@ -46,7 +46,7 @@
   -5.4
  ],
  "police": "Limelight",
- "air": "petales",
+ "air": "petales", "ambiance": {"mousse": 0.7, "humide": 0.8, "fleurs": ["#ffffff", "#f7b9cf", "#f6d860"]},
  "habitants": [
   {
    "id": "maya",
