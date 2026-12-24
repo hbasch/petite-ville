@@ -4,7 +4,7 @@ import bpy, math, os, random, numpy as np
 from mathutils import Vector, noise
 ICI = os.path.dirname(os.path.abspath(__file__)); random.seed(3)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-PALETTE = ['#f6f0e4', '#e6d6bd', '#c4453a', '#d9a441', '#241c20', '#e79a92', '#fffdf6', '#cdb894']
+PALETTE = ['#e4dccd', '#cbb797', '#c4453a', '#d9a441', '#241c20', '#e79a92', '#fffdf6', '#b9a17c']
 def image():
     im = bpy.data.images.new('palette', 64, 8); px = np.ones((8, 64, 4), np.float32)
     for i, c in enumerate(PALETTE): px[:, i * 8:i * 8 + 8, :3] = [int(c[k:k + 2], 16) / 255 for k in (1, 3, 5)]

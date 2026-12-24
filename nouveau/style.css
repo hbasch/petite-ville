@@ -156,5 +156,9 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
   #bulle{padding:1.3rem 1.2rem 1rem}#dit{font-size:1.3rem}.rep{font-size:1.1rem}
   #carte{padding:.8rem 1rem 1.2rem}#carte div{gap:.4rem}#carte div button{font-size:1rem}#r2 button:after{font-size:.72rem}
 }
-@media(max-height:560px){#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
+#carte{max-height:calc(100dvh - 2rem);overflow:auto}
+@media(max-height:760px) and (min-width:761px){.debut #accueil{gap:.6rem;padding-block:1rem}}
+@media(min-width:761px) and (max-width:1080px){#menu,#chezmoi{padding:0 .8rem}#menu span,#chezmoi span{display:none}#mission{max-width:min(calc(100vw - 27rem),24rem)}}
+@media(max-height:760px){#carte{padding-block:.6rem 1rem}#carte p{margin:.35rem 0 .3rem}#carte div button{min-height:2.9rem;font-size:1.05rem}#carte #r4 button{min-height:2.3rem}#partir{margin-top:.8rem;min-height:3rem}}
+@media(max-height:560px){#logo h1{font-size:2.6rem}#carte div button{min-height:2.5rem}#logo p{display:none}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
