@@ -517,6 +517,63 @@
      "Ese es Arthur, con su sombrero favorito."
     ]
    ]
+  },
+  "fanions": {
+   "mot": [
+    "the bunting",
+    "les fanions",
+    "los banderines"
+   ],
+   "phrases": [
+    [
+     "The party is over, but the bunting stays.",
+     "La fête est finie, mais les fanions restent.",
+     "La fiesta terminó, pero los banderines se quedan."
+    ],
+    [
+     "I can't bring myself to take the bunting down.",
+     "Je n'arrive pas à décrocher les fanions.",
+     "No me animo a quitar los banderines."
+    ]
+   ]
+  },
+  "cornemuse": {
+   "mot": [
+    "the bagpipes",
+    "la cornemuse",
+    "la gaita"
+   ],
+   "phrases": [
+    [
+     "Don't play the bagpipes at night!",
+     "Ne joue pas de la cornemuse la nuit !",
+     "¡No toques la gaita de noche!"
+    ],
+    [
+     "The neighbours asked me not to practise after six.",
+     "Les voisins m'ont demandé de ne pas m'entraîner après six heures.",
+     "Los vecinos me pidieron que no ensayara después de las seis."
+    ]
+   ]
+  },
+  "piano": {
+   "mot": [
+    "the piano",
+    "le piano",
+    "el piano"
+   ],
+   "phrases": [
+    [
+     "Can you play the piano?",
+     "Tu sais jouer du piano ?",
+     "¿Sabes tocar el piano?"
+    ],
+    [
+     "Arthur's piano is home again, and slightly out of tune.",
+     "Le piano d'Arthur est revenu à la maison, un peu désaccordé.",
+     "El piano de Arthur volvió a casa, un poco desafinado."
+    ]
+   ]
   }
  },
  "couleurs": {

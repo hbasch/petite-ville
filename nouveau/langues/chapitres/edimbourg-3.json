@@ -1,0 +1,3471 @@
+{
+ "langue": "en",
+ "aides": [
+  "fr",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Good morning! I'm Mr Crane. Arthur sold me his house. Look!",
+     "Bonjour ! Je suis Mr Crane. Arthur m'a vendu sa maison. Regarde !",
+     "¡Buenos días! Soy el señor Crane. Arthur me vendió su casa. ¡Mira!"
+    ],
+    [
+     "Good morning! I'm Mr Crane. Arthur sold me his house. Look!",
+     "Bonjour ! Je suis Mr Crane. Arthur m'a vendu sa maison. Regarde !",
+     "¡Buenos días! Soy el señor Crane. Arthur me vendió su casa. ¡Mira!"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Show me the paper, please.",
+     "Montrez-moi le papier, s'il vous plaît.",
+     "Enséñeme el papel, por favor."
+    ],
+    [
+     "Can I see the paper, please?",
+     "Je peux voir le papier, s'il vous plaît ?",
+     "¿Puedo ver el papel, por favor?"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "\"Friday 14th March, 3 pm.\" I was there, in his kitchen. So, when did he sign?",
+     "« Vendredi 14 mars, 15 h. » J'y étais, dans sa cuisine. Alors, quand a-t-il signé ?",
+     "«Viernes 14 de marzo, 3 de la tarde.» Yo estaba ahí, en su cocina. Entonces, ¿cuándo firmó?"
+    ],
+    [
+     "\"Friday 14th March, 3 pm.\" He signed it in front of me, in his own kitchen. So, when did he sign?",
+     "« Vendredi 14 mars, 15 h. » Il l'a signé devant moi, dans sa propre cuisine. Alors, quand a-t-il signé ?",
+     "«Viernes 14 de marzo, 3 de la tarde.» Lo firmó delante de mí, en su propia cocina. Entonces, ¿cuándo firmó?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Friday the fourteenth of March, at three o'clock.",
+     "Le vendredi 14 mars, à trois heures.",
+     "El viernes 14 de marzo, a las tres."
+    ],
+    [
+     "On Friday the fourteenth of March, at three o'clock.",
+     "Le vendredi 14 mars, à trois heures.",
+     "El viernes 14 de marzo, a las tres."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Sunday the fourteenth of May, at three o'clock.",
+     "Le dimanche 14 mai, à trois heures.",
+     "El domingo 14 de mayo, a las tres."
+    ],
+    [
+     "On Sunday the fourteenth of May, at three o'clock.",
+     "Le dimanche 14 mai, à trois heures.",
+     "El domingo 14 de mayo, a las tres."
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "No, no. Read the paper again. Friday! March!",
+     "Non, non. Relis le papier. Vendredi ! Mars !",
+     "No, no. Lee otra vez el papel. ¡Viernes! ¡Marzo!"
+    ],
+    [
+     "No, no. Read the paper again. Friday! March!",
+     "Non, non. Relis le papier. Vendredi ! Mars !",
+     "No, no. Lee otra vez el papel. ¡Viernes! ¡Marzo!"
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Exactly. So the house is mine.",
+     "Exactement. Donc la maison est à moi.",
+     "Exacto. Entonces la casa es mía."
+    ],
+    [
+     "Exactly. So the house is mine.",
+     "Exactement. Donc la maison est à moi.",
+     "Exacto. Entonces la casa es mía."
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I'm sorry, but I don't believe you.",
+     "Je regrette, mais je ne vous crois pas.",
+     "Lo siento, pero no le creo."
+    ],
+    [
+     "I'm afraid I don't believe you.",
+     "Je regrette, je ne vous crois pas.",
+     "Me temo que no le creo."
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "You don't have to believe me. I have a paper!",
+     "Pas besoin de me croire. J'ai un papier !",
+     "No hace falta que me creas. ¡Tengo un papel!"
+    ],
+    [
+     "You don't have to believe me. I have a paper!",
+     "Pas besoin de me croire. J'ai un papier !",
+     "No hace falta que me creas. ¡Tengo un papel!"
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "There is a mistake. Arthur loved that house.",
+     "Il y a une erreur. Arthur adorait cette maison.",
+     "Hay un error. Arthur adoraba esa casa."
+    ],
+    [
+     "There must be a mistake. Arthur loved that house.",
+     "Il doit y avoir une erreur. Arthur adorait cette maison.",
+     "Debe de haber un error. Arthur adoraba esa casa."
+    ]
+   ]
+  },
+  "1.11": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "A mistake? I never make mistakes.",
+     "Une erreur ? Je ne fais jamais d'erreur.",
+     "¿Un error? Yo nunca me equivoco."
+    ],
+    [
+     "A mistake? I never make mistakes.",
+     "Une erreur ? Je ne fais jamais d'erreur.",
+     "¿Un error? Yo nunca me equivoco."
+    ]
+   ]
+  },
+  "1.12": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "I want the keys on Saturday, at ten o'clock.",
+     "Je veux les clés samedi, à dix heures.",
+     "Quiero las llaves el sábado, a las diez."
+    ],
+    [
+     "You've got until Saturday, ten o'clock. Then I want the keys.",
+     "Tu as jusqu'à samedi, dix heures. Ensuite, je veux les clés.",
+     "Tienes hasta el sábado a las diez. Después quiero las llaves."
+    ]
+   ]
+  },
+  "1.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "We'll see, Mr Crane.",
+     "On verra, Mr Crane.",
+     "Ya veremos, señor Crane."
+    ],
+    [
+     "We'll see, Mr Crane.",
+     "On verra, Mr Crane.",
+     "Ya veremos, señor Crane."
+    ]
+   ]
+  },
+  "1.14": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Come, Duke! … Duke!",
+     "Viens, Duke ! … Duke !",
+     "¡Ven, Duke! … ¡Duke!"
+    ],
+    [
+     "Come, Duke! … Duke!",
+     "Viens, Duke ! … Duke !",
+     "¡Ven, Duke! … ¡Duke!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Don't listen to him. Arthur loved that house.",
+     "Ne l'écoute pas. Arthur adorait cette maison.",
+     "No le hagas caso. Arthur adoraba esa casa."
+    ],
+    [
+     "Don't listen to him. Arthur loved that house.",
+     "Ne l'écoute pas. Arthur adorait cette maison.",
+     "No le hagas caso. Arthur adoraba esa casa."
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "But where was he on that Friday?",
+     "Mais où était-il, ce vendredi-là ?",
+     "Pero ¿dónde estaba ese viernes?"
+    ],
+    [
+     "But where was he on that Friday?",
+     "Mais où était-il, ce vendredi-là ?",
+     "Pero ¿dónde estaba ese viernes?"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "I don't know. That week, he didn't come for his croissant. Not once!",
+     "Je ne sais pas. Cette semaine-là, il n'est pas venu prendre son croissant. Pas une fois !",
+     "No sé. Esa semana no vino por su cruasán. ¡Ni una vez!"
+    ],
+    [
+     "I wish I knew. That week, he didn't come for his croissant. Not once! And he never told me why.",
+     "J'aimerais bien le savoir. Cette semaine-là, il n'est pas venu prendre son croissant. Pas une fois ! Et il ne m'a jamais dit pourquoi.",
+     "Ojalá lo supiera. Esa semana no vino por su cruasán. ¡Ni una vez! Y nunca me dijo por qué."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Someone on the square knows.",
+     "Quelqu'un, sur la place, le sait.",
+     "Alguien de la plaza lo sabe."
+    ],
+    [
+     "Somebody on this square must know.",
+     "Quelqu'un, sur cette place, doit le savoir.",
+     "Alguien en esta plaza tiene que saberlo."
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "You know what? Let's have a party for Arthur! Everyone brings a memory.",
+     "Tu sais quoi ? Faisons une fête pour Arthur ! Chacun apporte un souvenir.",
+     "¿Sabes qué? ¡Hagamos una fiesta para Arthur! Cada quien trae un recuerdo."
+    ],
+    [
+     "You know what? Let's have a party for Arthur! Everyone brings a memory.",
+     "Tu sais quoi ? Faisons une fête pour Arthur ! Chacun apporte un souvenir.",
+     "¿Sabes qué? ¡Hagamos una fiesta para Arthur! Cada quien trae un recuerdo."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A party? Great idea! When?",
+     "Une fête ? Super idée ! Quand ?",
+     "¿Una fiesta? ¡Gran idea! ¿Cuándo?"
+    ],
+    [
+     "A party? Great idea! When?",
+     "Une fête ? Super idée ! Quand ?",
+     "¿Una fiesta? ¡Gran idea! ¿Cuándo?"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Before Saturday! Ask everyone: Rosa, Leo, Mrs Brodie, Mr Okafor and Sam.",
+     "Avant samedi ! Demande à tout le monde : Rosa, Leo, Mrs Brodie, Mr Okafor et Sam.",
+     "¡Antes del sábado! Pregúntales a todos: Rosa, Leo, la señora Brodie, el señor Okafor y Sam."
+    ],
+    [
+     "Before Saturday! Ask everyone: Rosa, Leo, Mrs Brodie, Mr Okafor and Sam.",
+     "Avant samedi ! Demande à tout le monde : Rosa, Leo, Mrs Brodie, Mr Okafor et Sam.",
+     "¡Antes del sábado! Pregúntales a todos: Rosa, Leo, la señora Brodie, el señor Okafor y Sam."
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "And you, Tom? When are you free?",
+     "Et toi, Tom ? Tu es libre quand ?",
+     "¿Y tú, Tom? ¿Cuándo estás libre?"
+    ],
+    [
+     "And you, Tom? When are you free?",
+     "Et toi, Tom ? Tu es libre quand ?",
+     "¿Y tú, Tom? ¿Cuándo estás libre?"
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "I go to bed at nine, so not too late! And not on Sunday: I bake for Monday.",
+     "Je me couche à neuf heures, donc pas trop tard ! Et pas dimanche : je cuis pour lundi.",
+     "Me acuesto a las nueve, ¡así que no muy tarde! Y el domingo no: horneo para el lunes."
+    ],
+    [
+     "I get up at four, so I'm in bed by nine! And I can't do Sunday: I bake for Monday.",
+     "Je me lève à quatre heures, donc à neuf heures je suis au lit ! Et dimanche, je ne peux pas : je cuis pour lundi.",
+     "Me levanto a las cuatro, ¡así que a las nueve ya estoy en la cama! Y el domingo no puedo: horneo para el lunes."
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "No, no. Only Sunday is a problem!",
+     "Non, non. Seul dimanche pose problème !",
+     "No, no. ¡Solo el domingo es un problema!"
+    ],
+    [
+     "No, no. Only Sunday is a problem!",
+     "Non, non. Seul dimanche pose problème !",
+     "No, no. ¡Solo el domingo es un problema!"
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Not on Sunday. Got it!",
+     "Pas dimanche. C'est noté !",
+     "El domingo no. ¡Anotado!"
+    ],
+    [
+     "Not on Sunday. Got it!",
+     "Pas dimanche. C'est noté !",
+     "El domingo no. ¡Anotado!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello, Rosa! We want to have a party for Arthur.",
+     "Bonjour, Rosa ! On veut faire une fête pour Arthur.",
+     "¡Hola, Rosa! Queremos hacer una fiesta para Arthur."
+    ],
+    [
+     "Hello, Rosa! We're having a party for Arthur this week.",
+     "Bonjour, Rosa ! On fait une fête pour Arthur cette semaine.",
+     "¡Hola, Rosa! Esta semana hacemos una fiesta para Arthur."
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "For Arthur? Lovely!",
+     "Pour Arthur ? Quelle bonne idée !",
+     "¿Para Arthur? ¡Qué linda idea!"
+    ],
+    [
+     "For Arthur? Lovely!",
+     "Pour Arthur ? Quelle bonne idée !",
+     "¿Para Arthur? ¡Qué linda idea!"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "When are you free?",
+     "Vous êtes libre quand ?",
+     "¿Cuándo está libre?"
+    ],
+    [
+     "When are you free?",
+     "Vous êtes libre quand ?",
+     "¿Cuándo está libre?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Where are you free?",
+     "Vous êtes libre où ?",
+     "¿Dónde está libre?"
+    ],
+    [
+     "Where are you free?",
+     "Vous êtes libre où ?",
+     "¿Dónde está libre?"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Where? Here! Do you mean: when?",
+     "Où ? Ici ! Vous voulez dire : quand ?",
+     "¿Dónde? ¡Aquí! ¿Quiere decir: cuándo?"
+    ],
+    [
+     "Where? Here! Do you mean: when?",
+     "Où ? Ici ! Vous voulez dire : quand ?",
+     "¿Dónde? ¡Aquí! ¿Quiere decir: cuándo?"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "I'm busy on Saturday: a wedding! Any other day is fine.",
+     "Je suis prise samedi : un mariage ! N'importe quel autre jour me va.",
+     "El sábado estoy ocupada: ¡una boda! Cualquier otro día está bien."
+    ],
+    [
+     "I'm busy on Saturday: a wedding! Any other day is fine.",
+     "Je suis prise samedi : un mariage ! N'importe quel autre jour me va.",
+     "El sábado estoy ocupada: ¡una boda! Cualquier otro día está bien."
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "No, no. Only Saturday is bad. The wedding!",
+     "Non, non. Seul samedi ne va pas. Le mariage !",
+     "No, no. Solo el sábado no puedo. ¡La boda!"
+    ],
+    [
+     "No, no. Only Saturday is bad. The wedding!",
+     "Non, non. Seul samedi ne va pas. Le mariage !",
+     "No, no. Solo el sábado no puedo. ¡La boda!"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you, Rosa. Can you bring some flowers?",
+     "Merci, Rosa. Vous pouvez apporter des fleurs ?",
+     "Gracias, Rosa. ¿Puede traer flores?"
+    ],
+    [
+     "Thank you, Rosa. Can you bring some flowers?",
+     "Merci, Rosa. Vous pouvez apporter des fleurs ?",
+     "Gracias, Rosa. ¿Puede traer flores?"
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Yellow roses. Of course!",
+     "Des roses jaunes. Bien sûr !",
+     "Rosas amarillas. ¡Por supuesto!"
+    ],
+    [
+     "Yellow roses. Of course!",
+     "Des roses jaunes. Bien sûr !",
+     "Rosas amarillas. ¡Por supuesto!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello, Leo! When are you free this week?",
+     "Bonjour, Leo ! Tu es libre quand, cette semaine ?",
+     "¡Hola, Leo! ¿Cuándo estás libre esta semana?"
+    ],
+    [
+     "Hello, Leo! When are you free this week?",
+     "Bonjour, Leo ! Tu es libre quand, cette semaine ?",
+     "¡Hola, Leo! ¿Cuándo estás libre esta semana?"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "On Monday and Tuesday, I play chess at the club. After that, I'm free.",
+     "Lundi et mardi, je joue aux échecs au club. Après, je suis libre.",
+     "El lunes y el martes juego ajedrez en el club. Después estoy libre."
+    ],
+    [
+     "On Monday and Tuesday, I play chess at the club. After that, I'm free.",
+     "Lundi et mardi, je joue aux échecs au club. Après, je suis libre.",
+     "El lunes y el martes juego ajedrez en el club. Después estoy libre."
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sorry? Can you say that again?",
+     "Pardon ? Tu peux répéter ?",
+     "¿Perdón? ¿Puedes repetir?"
+    ],
+    [
+     "Sorry? Can you say that again?",
+     "Pardon ? Tu peux répéter ?",
+     "¿Perdón? ¿Puedes repetir?"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Monday: chess. Tuesday: chess. The other days: no chess. Sad days!",
+     "Lundi : échecs. Mardi : échecs. Les autres jours : pas d'échecs. Tristes jours !",
+     "Lunes: ajedrez. Martes: ajedrez. Los otros días: nada. ¡Días tristes!"
+    ],
+    [
+     "Monday: chess. Tuesday: chess. The other days: no chess. Sad days!",
+     "Lundi : échecs. Mardi : échecs. Les autres jours : pas d'échecs. Tristes jours !",
+     "Lunes: ajedrez. Martes: ajedrez. Los otros días: nada. ¡Días tristes!"
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "No, no. Monday and Tuesday. Chess!",
+     "Non, non. Lundi et mardi. Échecs !",
+     "No, no. Lunes y martes. ¡Ajedrez!"
+    ],
+    [
+     "No, no. Monday and Tuesday. Chess!",
+     "Non, non. Lundi et mardi. Échecs !",
+     "No, no. Lunes y martes. ¡Ajedrez!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's a party for Arthur.",
+     "C'est une fête pour Arthur.",
+     "Es una fiesta para Arthur."
+    ],
+    [
+     "It's a party for Arthur.",
+     "C'est une fête pour Arthur.",
+     "Es una fiesta para Arthur."
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Then I'll wear a tie. Will there be cake?",
+     "Alors, je mettrai une cravate. Il y aura du gâteau ?",
+     "Entonces me pongo corbata. ¿Habrá pastel?"
+    ],
+    [
+     "Then I'll wear a tie. Will there be cake?",
+     "Alors, je mettrai une cravate. Il y aura du gâteau ?",
+     "Entonces me pongo corbata. ¿Habrá pastel?"
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Of course!",
+     "Bien sûr !",
+     "¡Claro!"
+    ],
+    [
+     "Of course!",
+     "Bien sûr !",
+     "¡Claro!"
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "No, only soup.",
+     "Non, seulement de la soupe.",
+     "No, solo sopa."
+    ],
+    [
+     "No, only soup.",
+     "Non, seulement de la soupe.",
+     "No, solo sopa."
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Soup? At a party? Think again.",
+     "De la soupe ? À une fête ? Réfléchis.",
+     "¿Sopa? ¿En una fiesta? Piénsalo bien."
+    ],
+    [
+     "Soup? At a party? Think again.",
+     "De la soupe ? À une fête ? Réfléchis.",
+     "¿Sopa? ¿En una fiesta? Piénsalo bien."
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello, Mrs Brodie. Are you free this week?",
+     "Bonjour, Mrs Brodie. Vous êtes libre cette semaine ?",
+     "Hola, señora Brodie. ¿Está libre esta semana?"
+    ],
+    [
+     "Hello, Mrs Brodie. Are you free this week?",
+     "Bonjour, Mrs Brodie. Vous êtes libre cette semaine ?",
+     "Hola, señora Brodie. ¿Está libre esta semana?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "I work until six. After six is fine. But not on Wednesday: choir night!",
+     "Je travaille jusqu'à six heures. Après six heures, ça va. Mais pas mercredi : soir de chorale !",
+     "Trabajo hasta las seis. Después de las seis está bien. Pero el miércoles no: ¡noche de coro!"
+    ],
+    [
+     "I work until six. After six is fine. But not on Wednesday: choir night!",
+     "Je travaille jusqu'à six heures. Après six heures, ça va. Mais pas mercredi : soir de chorale !",
+     "Trabajo hasta las seis. Después de las seis está bien. Pero el miércoles no: ¡noche de coro!"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "No, love. On Wednesday, I sing!",
+     "Non, mon chou. Mercredi, je chante !",
+     "No, cielo. ¡El miércoles canto!"
+    ],
+    [
+     "No, love. On Wednesday, I sing!",
+     "Non, mon chou. Mercredi, je chante !",
+     "No, cielo. ¡El miércoles canto!"
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "After six, but not on Wednesday.",
+     "Après six heures, mais pas mercredi.",
+     "Después de las seis, pero no el miércoles."
+    ],
+    [
+     "After six, but not on Wednesday.",
+     "Après six heures, mais pas mercredi.",
+     "Después de las seis, pero no el miércoles."
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Before six, but not on Wednesday.",
+     "Avant six heures, mais pas mercredi.",
+     "Antes de las seis, pero no el miércoles."
+    ],
+    [
+     "Before six, but not on Wednesday.",
+     "Avant six heures, mais pas mercredi.",
+     "Antes de las seis, pero no el miércoles."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Before six, I'm here, love. After six!",
+     "Avant six heures, je suis ici, mon chou. Après !",
+     "Antes de las seis estoy aquí, cielo. ¡Después!"
+    ],
+    [
+     "Before six, I'm here, love. After six!",
+     "Avant six heures, je suis ici, mon chou. Après !",
+     "Antes de las seis estoy aquí, cielo. ¡Después!"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "That's it. And I can bring a song!",
+     "C'est ça. Et je peux apporter une chanson !",
+     "Eso es. ¡Y puedo traer una canción!"
+    ],
+    [
+     "That's it. And I can bring a song!",
+     "C'est ça. Et je peux apporter une chanson !",
+     "Eso es. ¡Y puedo traer una canción!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello, Mr Okafor. We're having a party for Arthur.",
+     "Bonjour, Mr Okafor. On fait une fête pour Arthur.",
+     "Hola, señor Okafor. Hacemos una fiesta para Arthur."
+    ],
+    [
+     "Hello, Mr Okafor. We're having a party for Arthur.",
+     "Bonjour, Mr Okafor. On fait une fête pour Arthur.",
+     "Hola, señor Okafor. Hacemos una fiesta para Arthur."
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Arthur! A good man, and a terrible patient.",
+     "Arthur ! Un homme bon, et un très mauvais patient.",
+     "¡Arthur! Un buen hombre, y un pésimo paciente."
+    ],
+    [
+     "Arthur! A lovely man, and the worst patient in Scotland.",
+     "Arthur ! Un homme adorable, et le pire patient d'Écosse.",
+     "¡Arthur! Un hombre encantador, y el peor paciente de Escocia."
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Which day is good for you?",
+     "Quel jour vous convient ?",
+     "¿Qué día le conviene?"
+    ],
+    [
+     "Which day is good for you?",
+     "Quel jour vous convient ?",
+     "¿Qué día le conviene?"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Which day are you good?",
+     "Quel jour êtes-vous sage ?",
+     "¿Qué día es usted bueno?"
+    ],
+    [
+     "Which day are you good?",
+     "Quel jour êtes-vous sage ?",
+     "¿Qué día es usted bueno?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Me? I'm good every day! But I'm not free every day.",
+     "Moi ? Je suis sage tous les jours ! Mais je ne suis pas libre tous les jours.",
+     "¿Yo? ¡Soy bueno todos los días! Pero no estoy libre todos los días."
+    ],
+    [
+     "Me? I'm good every day! But I'm not free every day.",
+     "Moi ? Je suis sage tous les jours ! Mais je ne suis pas libre tous les jours.",
+     "¿Yo? ¡Soy bueno todos los días! Pero no estoy libre todos los días."
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "On Thursday, I work all night. Friday is perfect.",
+     "Jeudi, je travaille toute la nuit. Vendredi, c'est parfait.",
+     "El jueves trabajo toda la noche. El viernes es perfecto."
+    ],
+    [
+     "On Thursday, I work all night. Friday is perfect.",
+     "Jeudi, je travaille toute la nuit. Vendredi, c'est parfait.",
+     "El jueves trabajo toda la noche. El viernes es perfecto."
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "No, not that day. On Thursday, I'm at work.",
+     "Non, pas ce jour-là. Jeudi, je suis au travail.",
+     "No, ese día no. El jueves estoy en el trabajo."
+    ],
+    [
+     "No, not that day. On Thursday, I'm at work.",
+     "Non, pas ce jour-là. Jeudi, je suis au travail.",
+     "No, ese día no. El jueves estoy en el trabajo."
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you. See you soon!",
+     "Merci. À bientôt !",
+     "Gracias. ¡Hasta pronto!"
+    ],
+    [
+     "Thank you. See you soon!",
+     "Merci. À bientôt !",
+     "Gracias. ¡Hasta pronto!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello, Sam! Are you free this week?",
+     "Bonjour, Sam ! Tu es libre cette semaine ?",
+     "¡Hola, Sam! ¿Estás libre esta semana?"
+    ],
+    [
+     "Hello, Sam! Are you free this week?",
+     "Bonjour, Sam ! Tu es libre cette semaine ?",
+     "¡Hola, Sam! ¿Estás libre esta semana?"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Saturday is market day. What's left?",
+     "Samedi, c'est jour de marché. Qu'est-ce qui reste ?",
+     "El sábado es día de mercado. ¿Qué queda?"
+    ],
+    [
+     "Saturday's market day, sorry. So, what have you got left?",
+     "Samedi, c'est jour de marché, désolé. Alors, qu'est-ce qu'il te reste ?",
+     "El sábado es día de mercado, qué pena. Entonces, ¿qué te queda?"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Only one day: Friday!",
+     "Un seul jour : vendredi !",
+     "Un solo día: ¡el viernes!"
+    ],
+    [
+     "Only one day: Friday!",
+     "Un seul jour : vendredi !",
+     "Un solo día: ¡el viernes!"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Only one day: Thursday!",
+     "Un seul jour : jeudi !",
+     "Un solo día: ¡el jueves!"
+    ],
+    [
+     "Only one day: Thursday!",
+     "Un seul jour : jeudi !",
+     "Un solo día: ¡el jueves!"
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "On Thursday, Mr Okafor works all night. Look at your calendar!",
+     "Jeudi, Mr Okafor travaille toute la nuit. Regarde ton calendrier !",
+     "El jueves el señor Okafor trabaja toda la noche. ¡Mira tu calendario!"
+    ],
+    [
+     "On Thursday, Mr Okafor works all night. Look at your calendar!",
+     "Jeudi, Mr Okafor travaille toute la nuit. Regarde ton calendrier !",
+     "El jueves el señor Okafor trabaja toda la noche. ¡Mira tu calendario!"
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Friday evening? Yes! What do you need for the cake?",
+     "Vendredi soir ? Oui ! Il te faut quoi, pour le gâteau ?",
+     "¿El viernes por la noche? ¡Sí! ¿Qué necesitas para el pastel?"
+    ],
+    [
+     "Friday evening? Yes! What do you need for the cake?",
+     "Vendredi soir ? Oui ! Il te faut quoi, pour le gâteau ?",
+     "¿El viernes por la noche? ¡Sí! ¿Qué necesitas para el pastel?"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Four apples and two lemons, please.",
+     "Quatre pommes et deux citrons, s'il te plaît.",
+     "Cuatro manzanas y dos limones, por favor."
+    ],
+    [
+     "Four apples and two lemons, please.",
+     "Quatre pommes et deux citrons, s'il te plaît.",
+     "Cuatro manzanas y dos limones, por favor."
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Count with me: four apples, two lemons.",
+     "Compte avec moi : quatre pommes, deux citrons.",
+     "Cuenta conmigo: cuatro manzanas, dos limones."
+    ],
+    [
+     "Count with me: four apples, two lemons.",
+     "Compte avec moi : quatre pommes, deux citrons.",
+     "Cuenta conmigo: cuatro manzanas, dos limones."
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "It's a present. For Arthur.",
+     "C'est cadeau. Pour Arthur.",
+     "Es un regalo. Para Arthur."
+    ],
+    [
+     "Put your money away. He always overpaid me anyway.",
+     "Range ton argent. De toute façon, il me payait toujours trop.",
+     "Guarda tu dinero. De todos modos, siempre me pagaba de más."
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "So, when is the party?",
+     "Alors, c'est quand, la fête ?",
+     "Entonces, ¿cuándo es la fiesta?"
+    ],
+    [
+     "So, when is the party?",
+     "Alors, c'est quand, la fête ?",
+     "Entonces, ¿cuándo es la fiesta?"
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Friday, at seven o'clock.",
+     "Vendredi, à sept heures.",
+     "El viernes, a las siete."
+    ],
+    [
+     "On Friday, at seven o'clock.",
+     "Vendredi, à sept heures.",
+     "El viernes, a las siete."
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Saturday, at seven o'clock.",
+     "Samedi, à sept heures.",
+     "El sábado, a las siete."
+    ],
+    [
+     "On Saturday, at seven o'clock.",
+     "Samedi, à sept heures.",
+     "El sábado, a las siete."
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Rosa has a wedding, and Sam has the market!",
+     "Rosa a un mariage, et Sam a le marché !",
+     "¡Rosa tiene una boda y Sam tiene el mercado!"
+    ],
+    [
+     "Rosa has a wedding, and Sam has the market!",
+     "Rosa a un mariage, et Sam a le marché !",
+     "¡Rosa tiene una boda y Sam tiene el mercado!"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Friday, at five o'clock.",
+     "Vendredi, à cinq heures.",
+     "El viernes, a las cinco."
+    ],
+    [
+     "On Friday, at five o'clock.",
+     "Vendredi, à cinq heures.",
+     "El viernes, a las cinco."
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Mrs Brodie works until six!",
+     "Mrs Brodie travaille jusqu'à six heures !",
+     "¡La señora Brodie trabaja hasta las seis!"
+    ],
+    [
+     "Mrs Brodie works until six!",
+     "Mrs Brodie travaille jusqu'à six heures !",
+     "¡La señora Brodie trabaja hasta las seis!"
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Seven o'clock! Perfect. Now, let's write the invitation.",
+     "Sept heures ! Parfait. Maintenant, écrivons l'invitation.",
+     "¡Las siete! Perfecto. Ahora, a escribir la invitación."
+    ],
+    [
+     "Seven o'clock! Perfect. Now, let's write the invitation.",
+     "Sept heures ! Parfait. Maintenant, écrivons l'invitation.",
+     "¡Las siete! Perfecto. Ahora, a escribir la invitación."
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Hmm. First what, then when, then where!",
+     "Hmm. D'abord quoi, puis quand, puis où !",
+     "Mmm. Primero qué, luego cuándo, ¡luego dónde!"
+    ],
+    [
+     "Hmm. First what, then when, then where!",
+     "Hmm. D'abord quoi, puis quand, puis où !",
+     "Mmm. Primero qué, luego cuándo, ¡luego dónde!"
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "\"Please come, and bring a memory.\" I like it!",
+     "« Venez, et apportez un souvenir. » Ça me plaît !",
+     "«Vengan, y traigan un recuerdo.» ¡Me gusta!"
+    ],
+    [
+     "\"Please come, and bring a memory.\" I like it!",
+     "« Venez, et apportez un souvenir. » Ça me plaît !",
+     "«Vengan, y traigan un recuerdo.» ¡Me gusta!"
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I'll take them to Mrs Brodie.",
+     "Je les apporte à Mrs Brodie.",
+     "Se las llevo a la señora Brodie."
+    ],
+    [
+     "I'll take them to Mrs Brodie.",
+     "Je les apporte à Mrs Brodie.",
+     "Se las llevo a la señora Brodie."
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hello again! I've got ten invitations.",
+     "Rebonjour ! J'ai dix invitations.",
+     "¡Hola otra vez! Tengo diez invitaciones."
+    ],
+    [
+     "Hello again! I've got ten invitations.",
+     "Rebonjour ! J'ai dix invitations.",
+     "¡Hola otra vez! Tengo diez invitaciones."
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "An invitation? Let me read… Lovely! I'll take one to everyone.",
+     "Une invitation ? Voyons… Parfait ! J'en porte une à tout le monde.",
+     "¿Una invitación? A ver… ¡Qué linda! Le llevo una a cada quien."
+    ],
+    [
+     "An invitation? Let me read… Lovely! I'll take one to everyone.",
+     "Une invitation ? Voyons… Parfait ! J'en porte une à tout le monde.",
+     "¿Una invitación? A ver… ¡Qué linda! Le llevo una a cada quien."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you! See you on Friday.",
+     "Merci ! À vendredi.",
+     "¡Gracias! Hasta el viernes."
+    ],
+    [
+     "Thank you! See you on Friday.",
+     "Merci ! À vendredi.",
+     "¡Gracias! Hasta el viernes."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Wait, love! A young man left this for you.",
+     "Attends, mon chou ! Un jeune homme a laissé ça pour toi.",
+     "¡Espera, cielo! Un joven dejó esto para ti."
+    ],
+    [
+     "Wait, love! A young man left this for you.",
+     "Attends, mon chou ! Un jeune homme a laissé ça pour toi.",
+     "¡Espera, cielo! Un joven dejó esto para ti."
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A young man? What did he look like?",
+     "Un jeune homme ? Il était comment ?",
+     "¿Un joven? ¿Cómo era?"
+    ],
+    [
+     "A young man? What did he look like?",
+     "Un jeune homme ? Il était comment ?",
+     "¿Un joven? ¿Cómo era?"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A young man? What does he like?",
+     "Un jeune homme ? Il aime quoi ?",
+     "¿Un joven? ¿Qué le gusta?"
+    ],
+    [
+     "A young man? What does he like?",
+     "Un jeune homme ? Il aime quoi ?",
+     "¿Un joven? ¿Qué le gusta?"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "What he likes? I don't know, love! But I can describe him.",
+     "Ce qu'il aime ? Je ne sais pas, mon chou ! Mais je peux le décrire.",
+     "¿Qué le gusta? ¡No sé, cielo! Pero puedo describirlo."
+    ],
+    [
+     "What he likes? I don't know, love! But I can describe him.",
+     "Ce qu'il aime ? Je ne sais pas, mon chou ! Mais je peux le décrire.",
+     "¿Qué le gusta? ¡No sé, cielo! Pero puedo describirlo."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "He had a yellow raincoat and sad eyes.",
+     "Il avait un ciré jaune et des yeux tristes.",
+     "Tenía un impermeable amarillo y los ojos tristes."
+    ],
+    [
+     "He had a yellow raincoat and sad eyes.",
+     "Il avait un ciré jaune et des yeux tristes.",
+     "Tenía un impermeable amarillo y los ojos tristes."
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Yellow roses! Every Friday at three, Arthur came to my shop. For twenty years.",
+     "Des roses jaunes ! Tous les vendredis à trois heures, Arthur venait à ma boutique. Pendant vingt ans.",
+     "¡Rosas amarillas! Todos los viernes a las tres, Arthur venía a mi tienda. Durante veinte años."
+    ],
+    [
+     "Yellow roses! Every Friday at three, Arthur came to my shop. For twenty years.",
+     "Des roses jaunes ! Tous les vendredis à trois heures, Arthur venait à ma boutique. Pendant vingt ans.",
+     "¡Rosas amarillas! Todos los viernes a las tres, Arthur venía a mi tienda. Durante veinte años."
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Every Friday? Never late?",
+     "Tous les vendredis ? Jamais en retard ?",
+     "¿Todos los viernes? ¿Nunca tarde?"
+    ],
+    [
+     "Every single Friday?",
+     "Tous les vendredis, sans exception ?",
+     "¿Todos y cada uno de los viernes?"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Never. But one Friday, he didn't come. It was in March.",
+     "Jamais. Mais un vendredi, il n'est pas venu. C'était en mars.",
+     "Nunca. Pero un viernes no vino. Fue en marzo."
+    ],
+    [
+     "Never. But one Friday, he didn't come. It was in March.",
+     "Jamais. Mais un vendredi, il n'est pas venu. C'était en mars.",
+     "Nunca. Pero un viernes no vino. Fue en marzo."
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "In March? Why didn't he come?",
+     "En mars ? Pourquoi il n'est pas venu ?",
+     "¿En marzo? ¿Por qué no vino?"
+    ],
+    [
+     "In March? Why didn't he come?",
+     "En mars ? Pourquoi il n'est pas venu ?",
+     "¿En marzo? ¿Por qué no vino?"
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "In March? Why doesn't he come?",
+     "En mars ? Pourquoi il ne vient pas ?",
+     "¿En marzo? ¿Por qué no viene?"
+    ],
+    [
+     "In March? Why doesn't he come?",
+     "En mars ? Pourquoi il ne vient pas ?",
+     "¿En marzo? ¿Por qué no viene?"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "It was last spring, dear. Why DIDN'T he come?",
+     "C'était au printemps dernier ! Pourquoi il n'est PAS VENU ?",
+     "Fue la primavera pasada, cielo. ¿Por qué no VINO?"
+    ],
+    [
+     "It was last spring, dear. Why DIDN'T he come?",
+     "C'était au printemps dernier ! Pourquoi il n'est PAS VENU ?",
+     "Fue la primavera pasada, cielo. ¿Por qué no VINO?"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "I don't know. I kept his roses for a week. Ask Mr Okafor.",
+     "Je ne sais pas. J'ai gardé ses roses une semaine. Demandez à Mr Okafor.",
+     "No sé. Le guardé sus rosas una semana. Pregúntele al señor Okafor."
+    ],
+    [
+     "I don't know. I kept his roses for a week. Ask Mr Okafor.",
+     "Je ne sais pas. J'ai gardé ses roses une semaine. Demandez à Mr Okafor.",
+     "No sé. Le guardé sus rosas una semana. Pregúntele al señor Okafor."
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Mr Okafor, did you see Arthur in March?",
+     "Mr Okafor, vous avez vu Arthur en mars ?",
+     "Señor Okafor, ¿vio a Arthur en marzo?"
+    ],
+    [
+     "Mr Okafor, did you see Arthur in March?",
+     "Mr Okafor, vous avez vu Arthur en mars ?",
+     "Señor Okafor, ¿vio a Arthur en marzo?"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Yes. He was in hospital that week. I took him his medicine.",
+     "Oui. Il était à l'hôpital cette semaine-là. Je lui ai porté ses médicaments.",
+     "Sí. Esa semana estaba en el hospital. Le llevé sus medicinas."
+    ],
+    [
+     "Yes. He was in hospital that week. I took him his medicine.",
+     "Oui. Il était à l'hôpital cette semaine-là. Je lui ai porté ses médicaments.",
+     "Sí. Esa semana estaba en el hospital. Le llevé sus medicinas."
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "In hospital? Tom didn't know!",
+     "À l'hôpital ? Tom ne le savait pas !",
+     "¿En el hospital? ¡Tom no lo sabía!"
+    ],
+    [
+     "In hospital? Tom didn't know!",
+     "À l'hôpital ? Tom ne le savait pas !",
+     "¿En el hospital? ¡Tom no lo sabía!"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Arthur said: \"Don't tell Tom. He worries too much.\"",
+     "Arthur a dit : « Ne le dis pas à Tom. Il s'inquiète trop. »",
+     "Arthur dijo: «No le digas a Tom. Se preocupa demasiado.»"
+    ],
+    [
+     "Arthur said: \"Don't tell Tom. He worries too much.\"",
+     "Arthur a dit : « Ne le dis pas à Tom. Il s'inquiète trop. »",
+     "Arthur dijo: «No le digas a Tom. Se preocupa demasiado.»"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Was he there on the Friday?",
+     "Il y était, le vendredi ?",
+     "¿Estaba ahí el viernes?"
+    ],
+    [
+     "Was he there on the Friday?",
+     "Il y était, le vendredi ?",
+     "¿Estaba ahí el viernes?"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "I think so. I went on the Wednesday. Leo went on the Friday.",
+     "Je crois. Moi, j'y suis allé le mercredi. Leo, le vendredi.",
+     "Creo que sí. Yo fui el miércoles. Leo fue el viernes."
+    ],
+    [
+     "I think so. I went on the Wednesday. Leo went on the Friday.",
+     "Je crois. Moi, j'y suis allé le mercredi. Leo, le vendredi.",
+     "Creo que sí. Yo fui el miércoles. Leo fue el viernes."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Friday? I must ask Leo!",
+     "Le vendredi ? Je dois demander à Leo !",
+     "¿El viernes? ¡Tengo que preguntarle a Leo!"
+    ],
+    [
+     "On Friday? I must ask Leo!",
+     "Le vendredi ? Je dois demander à Leo !",
+     "¿El viernes? ¡Tengo que preguntarle a Leo!"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Wednesday? I must ask Leo!",
+     "Le mercredi ? Je dois demander à Leo !",
+     "¿El miércoles? ¡Tengo que preguntarle a Leo!"
+    ],
+    [
+     "On Wednesday? I must ask Leo!",
+     "Le mercredi ? Je dois demander à Leo !",
+     "¿El miércoles? ¡Tengo que preguntarle a Leo!"
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "No, I went on the Wednesday. Leo went on the Friday.",
+     "Non, moi, c'était le mercredi. Leo, le vendredi.",
+     "No, yo fui el miércoles. Leo fue el viernes."
+    ],
+    [
+     "No, I went on the Wednesday. Leo went on the Friday.",
+     "Non, moi, c'était le mercredi. Leo, le vendredi.",
+     "No, yo fui el miércoles. Leo fue el viernes."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Leo! Did you see Arthur in hospital?",
+     "Leo ! Tu as vu Arthur à l'hôpital ?",
+     "¡Leo! ¿Viste a Arthur en el hospital?"
+    ],
+    [
+     "Leo! Did you see Arthur in hospital?",
+     "Leo ! Tu as vu Arthur à l'hôpital ?",
+     "¡Leo! ¿Viste a Arthur en el hospital?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Yes, on the Friday! We played chess in his room. I won.",
+     "Oui, le vendredi ! On a joué aux échecs dans sa chambre. J'ai gagné.",
+     "¡Sí, el viernes! Jugamos ajedrez en su cuarto. Gané yo."
+    ],
+    [
+     "Yes, on the Friday! We played chess in his room. I won.",
+     "Oui, le vendredi ! On a joué aux échecs dans sa chambre. J'ai gagné.",
+     "¡Sí, el viernes! Jugamos ajedrez en su cuarto. Gané yo."
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On Friday the fourteenth? Are you sure?",
+     "Le vendredi 14 ? C'est sûr ?",
+     "¿El viernes 14? ¿Seguro?"
+    ],
+    [
+     "On Friday the fourteenth? Are you sure?",
+     "Le vendredi 14 ? C'est sûr ?",
+     "¿El viernes 14? ¿Seguro?"
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Of course! It was my birthday. We ate jelly, from two o'clock to four o'clock.",
+     "Bien sûr ! C'était mon anniversaire. On a mangé de la gelée, de deux heures à quatre heures.",
+     "¡Claro! Era mi cumpleaños. Comimos gelatina, de las dos a las cuatro."
+    ],
+    [
+     "Of course! It was my birthday. We ate jelly, from two o'clock to four o'clock.",
+     "Bien sûr ! C'était mon anniversaire. On a mangé de la gelée, de deux heures à quatre heures.",
+     "¡Claro! Era mi cumpleaños. Comimos gelatina, de las dos a las cuatro."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "So, Friday the fourteenth of March, three o'clock. Where was Arthur?",
+     "Donc, vendredi 14 mars, trois heures. Où était Arthur ?",
+     "Entonces, viernes 14 de marzo, a las tres. ¿Dónde estaba Arthur?"
+    ],
+    [
+     "So, Friday the fourteenth of March, three o'clock. Where was Arthur?",
+     "Donc, vendredi 14 mars, trois heures. Où était Arthur ?",
+     "Entonces, viernes 14 de marzo, a las tres. ¿Dónde estaba Arthur?"
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He was in hospital, with you.",
+     "Il était à l'hôpital, avec toi.",
+     "Estaba en el hospital, contigo."
+    ],
+    [
+     "He was in hospital, with you.",
+     "Il était à l'hôpital, avec toi.",
+     "Estaba en el hospital, contigo."
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He was at home, in his kitchen.",
+     "Il était chez lui, dans sa cuisine.",
+     "Estaba en su casa, en su cocina."
+    ],
+    [
+     "He was at home, in his kitchen.",
+     "Il était chez lui, dans sa cuisine.",
+     "Estaba en su casa, en su cocina."
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "No! That's Mr Crane's story.",
+     "Non ! Ça, c'est l'histoire de Mr Crane.",
+     "¡No! Ese es el cuento del señor Crane."
+    ],
+    [
+     "No! That's Mr Crane's story.",
+     "Non ! Ça, c'est l'histoire de Mr Crane.",
+     "¡No! Ese es el cuento del señor Crane."
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He was at Rosa's shop.",
+     "Il était chez Rosa.",
+     "Estaba en la tienda de Rosa."
+    ],
+    [
+     "He was at Rosa's shop.",
+     "Il était chez Rosa.",
+     "Estaba en la tienda de Rosa."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "No! Rosa waited for him. Remember?",
+     "Non ! Rosa l'a attendu. Tu te souviens ?",
+     "¡No! Rosa lo esperó. ¿Te acuerdas?"
+    ],
+    [
+     "No! Rosa waited for him. Remember?",
+     "Non ! Rosa l'a attendu. Tu te souviens ?",
+     "¡No! Rosa lo esperó. ¿Te acuerdas?"
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Yes! So the paper is a fake. Checkmate!",
+     "Oui ! Donc le papier est un faux. Échec et mat !",
+     "¡Sí! Entonces el papel es falso. ¡Jaque mate!"
+    ],
+    [
+     "Yes! So the paper is a fake. Checkmate!",
+     "Oui ! Donc le papier est un faux. Échec et mat !",
+     "¡Sí! Entonces el papel es falso. ¡Jaque mate!"
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "What is this noise? Tomorrow, that house is mine!",
+     "C'est quoi, ce bruit ? Demain, cette maison est à moi !",
+     "¿Qué es este ruido? ¡Mañana esa casa es mía!"
+    ],
+    [
+     "What is this noise? Tomorrow, that house is mine!",
+     "C'est quoi, ce bruit ? Demain, cette maison est à moi !",
+     "¿Qué es este ruido? ¡Mañana esa casa es mía!"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On the fourteenth of March, Arthur was in hospital.",
+     "Le 14 mars, Arthur était à l'hôpital.",
+     "El 14 de marzo, Arthur estaba en el hospital."
+    ],
+    [
+     "On the fourteenth of March, Arthur was in hospital.",
+     "Le 14 mars, Arthur était à l'hôpital.",
+     "El 14 de marzo, Arthur estaba en el hospital."
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "On the fourteenth of March, Arthur is in hospital.",
+     "Le 14 mars, Arthur est à l'hôpital.",
+     "El 14 de marzo, Arthur está en el hospital."
+    ],
+    [
+     "On the fourteenth of March, Arthur is in hospital.",
+     "Le 14 mars, Arthur est à l'hôpital.",
+     "El 14 de marzo, Arthur está en el hospital."
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Is? In March? Speak properly, please!",
+     "Est ? En mars ? Parle correctement, je te prie !",
+     "¿Está? ¿En marzo? ¡Habla bien, por favor!"
+    ],
+    [
+     "Is? In March? Speak properly, please!",
+     "Est ? En mars ? Parle correctement, je te prie !",
+     "¿Está? ¿En marzo? ¡Habla bien, por favor!"
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Nonsense! Who says that?",
+     "Sottises ! Qui dit ça ?",
+     "¡Tonterías! ¿Quién dice eso?"
+    ],
+    [
+     "Nonsense! Who says that?",
+     "Sottises ! Qui dit ça ?",
+     "¡Tonterías! ¿Quién dice eso?"
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Rosa, Mr Okafor and Leo.",
+     "Rosa, Mr Okafor et Leo.",
+     "Rosa, el señor Okafor y Leo."
+    ],
+    [
+     "Rosa, Mr Okafor and Leo.",
+     "Rosa, Mr Okafor et Leo.",
+     "Rosa, el señor Okafor y Leo."
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Three old friends! Show me a document.",
+     "Trois vieux amis ! Montre-moi un document.",
+     "¡Tres viejos amigos! Enséñame un documento."
+    ],
+    [
+     "Three old friends! Show me a document.",
+     "Trois vieux amis ! Montre-moi un document.",
+     "¡Tres viejos amigos! Enséñame un documento."
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "You're wrong, Mr Crane.",
+     "Vous avez tort, Mr Crane.",
+     "Está equivocado, señor Crane."
+    ],
+    [
+     "I'm afraid you're wrong, Mr Crane.",
+     "Je crains que vous n'ayez tort, Mr Crane.",
+     "Me temo que está equivocado, señor Crane."
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Prove it.",
+     "Prouve-le.",
+     "Pruébalo."
+    ],
+    [
+     "Prove it.",
+     "Prouve-le.",
+     "Pruébalo."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Would you like some cake?",
+     "Vous voulez du gâteau ?",
+     "¿Quiere un poco de pastel?"
+    ],
+    [
+     "Would you like some cake?",
+     "Vous voulez du gâteau ?",
+     "¿Quiere un poco de pastel?"
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Cake? No! I hate cake.",
+     "Du gâteau ? Non ! Je déteste les gâteaux.",
+     "¿Pastel? ¡No! Odio el pastel."
+    ],
+    [
+     "Cake? No! I hate cake.",
+     "Du gâteau ? Non ! Je déteste les gâteaux.",
+     "¿Pastel? ¡No! Odio el pastel."
+    ]
+   ]
+  },
+  "13.12": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Tomorrow, ten o'clock. The keys!",
+     "Demain, dix heures. Les clés !",
+     "Mañana, a las diez. ¡Las llaves!"
+    ],
+    [
+     "Tomorrow, ten o'clock. The keys!",
+     "Demain, dix heures. Les clés !",
+     "Mañana, a las diez. ¡Las llaves!"
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Three friends are good. A document is better.",
+     "Trois amis, c'est bien. Un document, c'est mieux.",
+     "Tres amigos están bien. Un documento es mejor."
+    ],
+    [
+     "Three witnesses are good. A document is better.",
+     "Trois témoins, c'est bien. Un document, c'est mieux.",
+     "Tres testigos están bien. Un documento es mejor."
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A document? Where can I find one?",
+     "Un document ? Où est-ce que je peux en trouver un ?",
+     "¿Un documento? ¿Dónde puedo encontrar uno?"
+    ],
+    [
+     "A document? Where can I find one?",
+     "Un document ? Où est-ce que je peux en trouver un ?",
+     "¿Un documento? ¿Dónde puedo encontrar uno?"
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Arthur wrote everything down. He had a diary.",
+     "Arthur notait tout. Il avait un journal.",
+     "Arthur lo anotaba todo. Tenía un diario."
+    ],
+    [
+     "Arthur wrote everything down. He had a diary.",
+     "Arthur notait tout. Il avait un journal.",
+     "Arthur lo anotaba todo. Tenía un diario."
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A diary? I didn't see it in the house.",
+     "Un journal ? Je ne l'ai pas vu dans la maison.",
+     "¿Un diario? No lo vi en la casa."
+    ],
+    [
+     "A diary? I didn't see it in the house.",
+     "Un journal ? Je ne l'ai pas vu dans la maison.",
+     "¿Un diario? No lo vi en la casa."
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A dog? I didn't see it in the house.",
+     "Un chien ? Je ne l'ai pas vu dans la maison.",
+     "¿Un perro? No lo vi en la casa."
+    ],
+    [
+     "A dog? I didn't see it in the house.",
+     "Un chien ? Je ne l'ai pas vu dans la maison.",
+     "¿Un perro? No lo vi en la casa."
+    ]
+   ]
+  },
+  "14.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "A dog? No! A diary: a book for every day.",
+     "Un chien ? Non ! Un journal : un cahier pour chaque jour.",
+     "¿Un perro? ¡No! Un diario: un cuaderno para cada día."
+    ],
+    [
+     "A dog? No! A diary: a book for every day.",
+     "Un chien ? Non ! Un journal : un cahier pour chaque jour.",
+     "¿Un perro? ¡No! Un diario: un cuaderno para cada día."
+    ]
+   ]
+  },
+  "14.7": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Then he hid it. Did he leave you a message?",
+     "Alors, il l'a caché. Il t'a laissé un message ?",
+     "Entonces lo escondió. ¿Te dejó un mensaje?"
+    ],
+    [
+     "Then he hid it. Did he leave you a message?",
+     "Alors, il l'a caché. Il t'a laissé un message ?",
+     "Entonces lo escondió. ¿Te dejó un mensaje?"
+    ]
+   ]
+  },
+  "14.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "The cassette!",
+     "La cassette !",
+     "¡El casete!"
+    ],
+    [
+     "The cassette!",
+     "La cassette !",
+     "¡El casete!"
+    ]
+   ]
+  },
+  "15.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Under the roses? Let me help. What do we need?",
+     "Sous les roses ? Je vous aide. Il nous faut quoi ?",
+     "¿Debajo de las rosas? Le ayudo. ¿Qué necesitamos?"
+    ],
+    [
+     "Under the roses? Let me help. What do we need?",
+     "Sous les roses ? Je vous aide. Il nous faut quoi ?",
+     "¿Debajo de las rosas? Le ayudo. ¿Qué necesitamos?"
+    ]
+   ]
+  },
+  "15.2": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Not that, dear. We must dig!",
+     "Pas ça ! Il faut creuser !",
+     "Eso no, cielo. ¡Hay que cavar!"
+    ],
+    [
+     "Not that, dear. We must dig!",
+     "Pas ça ! Il faut creuser !",
+     "Eso no, cielo. ¡Hay que cavar!"
+    ]
+   ]
+  },
+  "15.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Slowly… Not too deep!",
+     "Doucement… Pas trop profond !",
+     "Despacio… ¡No tan hondo!"
+    ],
+    [
+     "Slowly… Not too deep!",
+     "Doucement… Pas trop profond !",
+     "Despacio… ¡No tan hondo!"
+    ]
+   ]
+  },
+  "15.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "There's something! It's a box!",
+     "Il y a quelque chose ! C'est une boîte !",
+     "¡Hay algo! ¡Es una caja!"
+    ],
+    [
+     "There's something! It's a box!",
+     "Il y a quelque chose ! C'est une boîte !",
+     "¡Hay algo! ¡Es una caja!"
+    ]
+   ]
+  },
+  "15.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Open it! Is it the diary?",
+     "Ouvrez ! C'est le journal ?",
+     "¡Ábrala! ¿Es el diario?"
+    ],
+    [
+     "Open it! Is it the diary?",
+     "Ouvrez ! C'est le journal ?",
+     "¡Ábrala! ¿Es el diario?"
+    ]
+   ]
+  },
+  "15.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Yes. I'm looking for the right page.",
+     "Oui. Je cherche la bonne page.",
+     "Sí. Busco la página correcta."
+    ],
+    [
+     "Yes. I'm looking for the right page.",
+     "Oui. Je cherche la bonne page.",
+     "Sí. Busco la página correcta."
+    ]
+   ]
+  },
+  "15.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Not that page. Friday the fourteenth!",
+     "Pas cette page. Vendredi 14 !",
+     "Esa página no. ¡Viernes 14!"
+    ],
+    [
+     "Not that page. Friday the fourteenth!",
+     "Pas cette page. Vendredi 14 !",
+     "Esa página no. ¡Viernes 14!"
+    ]
+   ]
+  },
+  "15.8": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "Friday 14th March. The soup is terrible. Leo came at two. He thinks he won.",
+     "Vendredi 14 mars. La soupe est infecte. Leo est venu à deux heures. Il croit qu'il a gagné.",
+     "Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos. Cree que ganó."
+    ],
+    [
+     "Friday 14th March. The soup is terrible. Leo came at two. He thinks he won.",
+     "Vendredi 14 mars. La soupe est infecte. Leo est venu à deux heures. Il croit qu'il a gagné.",
+     "Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos. Cree que ganó."
+    ]
+   ]
+  },
+  "15.9": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "At three, Mr Crane came with a paper. He wants my house. I said no.",
+     "À trois heures, Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non.",
+     "A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no."
+    ],
+    [
+     "At three, Mr Crane came with a paper. He wants my house. I said no.",
+     "À trois heures, Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non.",
+     "A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no."
+    ]
+   ]
+  },
+  "15.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "So Mr Crane was at the hospital too! What did Arthur say?",
+     "Donc Mr Crane était aussi à l'hôpital ! Qu'est-ce qu'Arthur a dit ?",
+     "¡Entonces el señor Crane también estaba en el hospital! ¿Qué dijo Arthur?"
+    ],
+    [
+     "So Mr Crane was at the hospital too! What did Arthur say?",
+     "Donc Mr Crane était aussi à l'hôpital ! Qu'est-ce qu'Arthur a dit ?",
+     "¡Entonces el señor Crane también estaba en el hospital! ¿Qué dijo Arthur?"
+    ]
+   ]
+  },
+  "15.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He said no.",
+     "Il a dit non.",
+     "Dijo que no."
+    ],
+    [
+     "He said no.",
+     "Il a dit non.",
+     "Dijo que no."
+    ]
+   ]
+  },
+  "15.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "He said yes.",
+     "Il a dit oui.",
+     "Dijo que sí."
+    ],
+    [
+     "He said yes.",
+     "Il a dit oui.",
+     "Dijo que sí."
+    ]
+   ]
+  },
+  "15.13": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Yes? No! Read it again: \"I said no.\"",
+     "Oui ? Non ! Relisez : « J'ai dit non. »",
+     "¿Que sí? ¡No! Léalo otra vez: «Dije que no»."
+    ],
+    [
+     "Yes? No! Read it again: \"I said no.\"",
+     "Oui ? Non ! Relisez : « J'ai dit non. »",
+     "¿Que sí? ¡No! Léalo otra vez: «Dije que no»."
+    ]
+   ]
+  },
+  "16.1": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I've got something for you.",
+     "J'ai quelque chose pour toi.",
+     "Tengo algo para ti."
+    ],
+    [
+     "I've got something for you.",
+     "J'ai quelque chose pour toi.",
+     "Tengo algo para ti."
+    ]
+   ]
+  },
+  "16.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "My suitcase! And my keys!",
+     "Ma valise ! Et mes clés !",
+     "¡Mi maleta! ¡Y mis llaves!"
+    ],
+    [
+     "My suitcase! And my keys!",
+     "Ma valise ! Et mes clés !",
+     "¡Mi maleta! ¡Y mis llaves!"
+    ]
+   ]
+  },
+  "16.3": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I worked for Mr Crane. I drove him to the hospital that day.",
+     "Je travaillais pour Mr Crane. Je l'ai conduit à l'hôpital ce jour-là.",
+     "Yo trabajaba para el señor Crane. Ese día lo llevé al hospital."
+    ],
+    [
+     "I worked for Mr Crane. I drove him to the hospital that day.",
+     "Je travaillais pour Mr Crane. Je l'ai conduit à l'hôpital ce jour-là.",
+     "Yo trabajaba para el señor Crane. Ese día lo llevé al hospital."
+    ]
+   ]
+  },
+  "16.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "What did you see?",
+     "Qu'est-ce que tu as vu ?",
+     "¿Qué viste?"
+    ],
+    [
+     "What did you see?",
+     "Qu'est-ce que tu as vu ?",
+     "¿Qué viste?"
+    ]
+   ]
+  },
+  "16.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "What do you see?",
+     "Qu'est-ce que tu vois ?",
+     "¿Qué ves?"
+    ],
+    [
+     "What do you see?",
+     "Qu'est-ce que tu vois ?",
+     "¿Qué ves?"
+    ]
+   ]
+  },
+  "16.6": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Now? I see you. But that day, I saw everything.",
+     "Maintenant ? Je te vois. Mais ce jour-là, j'ai tout vu.",
+     "¿Ahora? Te veo a ti. Pero ese día lo vi todo."
+    ],
+    [
+     "Now? I see you. But that day, I saw everything.",
+     "Maintenant ? Je te vois. Mais ce jour-là, j'ai tout vu.",
+     "¿Ahora? Te veo a ti. Pero ese día lo vi todo."
+    ]
+   ]
+  },
+  "16.7": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Arthur said no. So Mr Crane wrote Arthur's name himself, in the car.",
+     "Arthur a dit non. Alors, Mr Crane a écrit lui-même le nom d'Arthur, dans la voiture.",
+     "Arthur dijo que no. Entonces el señor Crane escribió él mismo el nombre de Arthur, en el coche."
+    ],
+    [
+     "Arthur said no. So Mr Crane wrote Arthur's name himself, in the car.",
+     "Arthur a dit non. Alors, Mr Crane a écrit lui-même le nom d'Arthur, dans la voiture.",
+     "Arthur dijo que no. Entonces el señor Crane escribió él mismo el nombre de Arthur, en el coche."
+    ]
+   ]
+  },
+  "16.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Can you say that to PC Jones?",
+     "Tu peux dire ça à PC Jones ?",
+     "¿Puedes decirle eso a PC Jones?"
+    ],
+    [
+     "Would you say that to PC Jones?",
+     "Tu dirais ça à PC Jones ?",
+     "¿Le dirías eso a PC Jones?"
+    ]
+   ]
+  },
+  "16.9": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Yes. I promised to help you.",
+     "Oui. J'ai promis de t'aider.",
+     "Sí. Prometí ayudarte."
+    ],
+    [
+     "Yes. I promised to help you.",
+     "Oui. J'ai promis de t'aider.",
+     "Sí. Prometí ayudarte."
+    ]
+   ]
+  },
+  "16.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Are you scared?",
+     "Tu as peur ?",
+     "¿Tienes miedo?"
+    ],
+    [
+     "Are you scared?",
+     "Tu as peur ?",
+     "¿Tienes miedo?"
+    ]
+   ]
+  },
+  "16.11": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Yes. But no more lies. I'll tell PC Jones everything.",
+     "Oui. Mais c'est fini, les mensonges. Je vais tout dire à PC Jones.",
+     "Sí. Pero ya no más mentiras. Le voy a contar todo a PC Jones."
+    ],
+    [
+     "Yes. But no more lies. I'll tell PC Jones everything.",
+     "Oui. Mais c'est fini, les mensonges. Je vais tout dire à PC Jones.",
+     "Sí. Pero ya no más mentiras. Le voy a contar todo a PC Jones."
+    ]
+   ]
+  },
+  "16.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Thank you, Finn.",
+     "Merci, Finn.",
+     "Gracias, Finn."
+    ],
+    [
+     "Thank you, Finn.",
+     "Merci, Finn.",
+     "Gracias, Finn."
+    ]
+   ]
+  },
+  "17.1": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Ten o'clock. The keys, please.",
+     "Dix heures. Les clés, s'il te plaît.",
+     "Las diez. Las llaves, por favor."
+    ],
+    [
+     "Ten o'clock. The keys, please.",
+     "Dix heures. Les clés, s'il te plaît.",
+     "Las diez. Las llaves, por favor."
+    ]
+   ]
+  },
+  "17.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Good morning, Mr Crane. I've got a document.",
+     "Bonjour, Mr Crane. J'ai un document.",
+     "Buenos días, señor Crane. Tengo un documento."
+    ],
+    [
+     "Good morning, Mr Crane. I've got a document.",
+     "Bonjour, Mr Crane. J'ai un document.",
+     "Buenos días, señor Crane. Tengo un documento."
+    ]
+   ]
+  },
+  "17.3": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Impossible! What does it say?",
+     "Impossible ! Il dit quoi ?",
+     "¡Imposible! ¿Qué dice?"
+    ],
+    [
+     "Impossible! What does it say?",
+     "Impossible ! Il dit quoi ?",
+     "¡Imposible! ¿Qué dice?"
+    ]
+   ]
+  },
+  "17.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "At three o'clock, you came to the hospital.",
+     "À trois heures, vous êtes venu à l'hôpital.",
+     "A las tres, usted fue al hospital."
+    ],
+    [
+     "At three o'clock, you came to the hospital.",
+     "À trois heures, vous êtes venu à l'hôpital.",
+     "A las tres, usted fue al hospital."
+    ]
+   ]
+  },
+  "17.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "At three o'clock, you went to his kitchen.",
+     "À trois heures, vous êtes allé dans sa cuisine.",
+     "A las tres, usted fue a su cocina."
+    ],
+    [
+     "At three o'clock, you went to his kitchen.",
+     "À trois heures, vous êtes allé dans sa cuisine.",
+     "A las tres, usted fue a su cocina."
+    ]
+   ]
+  },
+  "17.6": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Yes! Exactly! His kitchen! That's what I said!",
+     "Oui ! Exactement ! Sa cuisine ! C'est ce que j'ai dit !",
+     "¡Sí! ¡Exacto! ¡Su cocina! ¡Eso dije!"
+    ],
+    [
+     "Yes! Exactly! His kitchen! That's what I said!",
+     "Oui ! Exactement ! Sa cuisine ! C'est ce que j'ai dit !",
+     "¡Sí! ¡Exacto! ¡Su cocina! ¡Eso dije!"
+    ]
+   ]
+  },
+  "17.7": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Who can prove it?",
+     "Qui peut le prouver ?",
+     "¿Quién puede probarlo?"
+    ],
+    [
+     "Who can prove it?",
+     "Qui peut le prouver ?",
+     "¿Quién puede probarlo?"
+    ]
+   ]
+  },
+  "17.8": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "I can. I was there.",
+     "Moi. J'y étais.",
+     "Yo. Yo estaba ahí."
+    ],
+    [
+     "I can. I was there.",
+     "Moi. J'y étais.",
+     "Yo. Yo estaba ahí."
+    ]
+   ]
+  },
+  "17.9": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "Finn! You work for me!",
+     "Finn ! Tu travailles pour moi !",
+     "¡Finn! ¡Tú trabajas para mí!"
+    ],
+    [
+     "Finn! You work for me!",
+     "Finn ! Tu travailles pour moi !",
+     "¡Finn! ¡Tú trabajas para mí!"
+    ]
+   ]
+  },
+  "17.10": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Not any more.",
+     "Plus maintenant.",
+     "Ya no."
+    ],
+    [
+     "Not any more.",
+     "Plus maintenant.",
+     "Ya no."
+    ]
+   ]
+  },
+  "17.11": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Mr Crane? What's your name? Can you spell it, please?",
+     "Mr Crane ? Votre nom ? Vous pouvez l'épeler, s'il vous plaît ?",
+     "¿Señor Crane? ¿Su nombre? ¿Puede deletrearlo, por favor?"
+    ],
+    [
+     "Mr Crane? What's your name? Can you spell it, please?",
+     "Mr Crane ? Votre nom ? Vous pouvez l'épeler, s'il vous plaît ?",
+     "¿Señor Crane? ¿Su nombre? ¿Puede deletrearlo, por favor?"
+    ]
+   ]
+  },
+  "17.12": {
+   "qui": "crane",
+   "niveaux": [
+    [
+     "C, R, A… This is ridiculous!",
+     "C, R, A… C'est ridicule !",
+     "C, R, A… ¡Esto es ridículo!"
+    ],
+    [
+     "C, R, A… This is ridiculous!",
+     "C, R, A… C'est ridicule !",
+     "C, R, A… ¡Esto es ridículo!"
+    ]
+   ]
+  },
+  "17.13": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Thank you. Your number is two, four, eight.",
+     "Merci. Votre numéro est le 248.",
+     "Gracias. Su número es dos, cuatro, ocho."
+    ],
+    [
+     "Thank you. Your number is two, four, eight.",
+     "Merci. Votre numéro est le 248.",
+     "Gracias. Su número es dos, cuatro, ocho."
+    ]
+   ]
+  },
+  "17.14": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "And the house is yours. Officially, this time!",
+     "Et la maison est à toi. Officiellement, cette fois !",
+     "Y la casa es tuya. ¡Oficialmente, esta vez!"
+    ],
+    [
+     "And the house is yours. Officially, this time!",
+     "Et la maison est à toi. Officiellement, cette fois !",
+     "Y la casa es tuya. ¡Oficialmente, esta vez!"
+    ]
+   ]
+  },
+  "18.1": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "Hello, my dear {n}. If you understand me, you are home.",
+     "Bonjour, {n}, mon cœur. Si tu me comprends, c'est que tu es ici chez toi.",
+     "Hola, {n}, mi cielo. Si me entiendes, ya estás en casa."
+    ],
+    [
+     "Hello, my dear {n}. If you understand me, you are home.",
+     "Bonjour, {n}, mon cœur. Si tu me comprends, c'est que tu es ici chez toi.",
+     "Hola, {n}, mi cielo. Si me entiendes, ya estás en casa."
+    ]
+   ]
+  },
+  "18.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I understand you, Grandad.",
+     "Je te comprends, grand-père.",
+     "Te entiendo, abuelo."
+    ],
+    [
+     "I understand you, Grandad.",
+     "Je te comprends, grand-père.",
+     "Te entiendo, abuelo."
+    ]
+   ]
+  },
+  "18.3": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "I'm sorry about Tom. I was ill, and I didn't tell him. Tell him for me.",
+     "Je m'en veux, pour Tom. J'étais malade, et je ne lui ai rien dit. Dis-le-lui pour moi.",
+     "Lo siento por Tom. Estaba enfermo y no se lo dije. Díselo por mí."
+    ],
+    [
+     "I'm sorry about Tom. I was ill, and I didn't tell him. Tell him for me.",
+     "Je m'en veux, pour Tom. J'étais malade, et je ne lui ai rien dit. Dis-le-lui pour moi.",
+     "Lo siento por Tom. Estaba enfermo y no se lo dije. Díselo por mí."
+    ]
+   ]
+  },
+  "18.4": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "A man wanted my house. I said no. A house is not a hotel.",
+     "Un homme voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
+     "Un hombre quería mi casa. Dije que no. Una casa no es un hotel."
+    ],
+    [
+     "A man wanted my house. I said no. A house is not a hotel.",
+     "Un homme voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
+     "Un hombre quería mi casa. Dije que no. Una casa no es un hotel."
+    ]
+   ]
+  },
+  "18.5": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "The roses were for your grandmother. Every Friday. Now, they are for you.",
+     "Les roses étaient pour ta grand-mère. Tous les vendredis. Maintenant, elles sont pour toi.",
+     "Las rosas eran para tu abuela. Todos los viernes. Ahora son para ti."
+    ],
+    [
+     "The roses were for your grandmother. Every Friday. Now, they are for you.",
+     "Les roses étaient pour ta grand-mère. Tous les vendredis. Maintenant, elles sont pour toi.",
+     "Las rosas eran para tu abuela. Todos los viernes. Ahora son para ti."
+    ]
+   ]
+  },
+  "18.6": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "Talk to the carrots. Eat a croissant every morning. And Leo cheats at chess!",
+     "Parle aux carottes. Mange un croissant tous les matins. Et Leo triche aux échecs !",
+     "Habla con las zanahorias. Come un cruasán todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
+    ],
+    [
+     "Talk to the carrots. Eat a croissant every morning. And Leo cheats at chess!",
+     "Parle aux carottes. Mange un croissant tous les matins. Et Leo triche aux échecs !",
+     "Habla con las zanahorias. Come un cruasán todas las mañanas. ¡Y Leo hace trampa en el ajedrez!"
+    ]
+   ]
+  },
+  "18.7": {
+   "qui": "arthur",
+   "niveaux": [
+    [
+     "Good night, my dear. And feed the cat!",
+     "Bonne nuit, mon cœur. Et donne à manger au chat !",
+     "Buenas noches, mi cielo. ¡Y dale de comer al gato!"
+    ],
+    [
+     "Good night, my dear. And feed the cat!",
+     "Bonne nuit, mon cœur. Et donne à manger au chat !",
+     "Buenas noches, mi cielo. ¡Y dale de comer al gato!"
+    ]
+   ]
+  },
+  "18.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Good night, Grandad.",
+     "Bonne nuit, grand-père.",
+     "Buenas noches, abuelo."
+    ],
+    [
+     "Good night, Grandad.",
+     "Bonne nuit, grand-père.",
+     "Buenas noches, abuelo."
+    ]
+   ]
+  },
+  "19.1": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Excuse me! What time is it?",
+     "Pardon ! Quelle heure est-il ?",
+     "¡Disculpa! ¿Qué hora es?"
+    ],
+    [
+     "Excuse me! What time is it?",
+     "Pardon ! Quelle heure est-il ?",
+     "¡Disculpa! ¿Qué hora es?"
+    ]
+   ]
+  },
+  "19.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's six o'clock.",
+     "Il est six heures.",
+     "Son las seis."
+    ],
+    [
+     "It's six o'clock.",
+     "Il est six heures.",
+     "Son las seis."
+    ]
+   ]
+  },
+  "19.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "It's twelve o'clock.",
+     "Il est midi.",
+     "Son las doce."
+    ],
+    [
+     "It's twelve o'clock.",
+     "Il est midi.",
+     "Son las doce."
+    ]
+   ]
+  },
+  "19.4": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Twelve? Ha ha! Look at the sky!",
+     "Midi ? Ha ha ! Regarde le ciel !",
+     "¿Las doce? ¡Ja, ja! ¡Mira el cielo!"
+    ],
+    [
+     "Twelve? Ha ha! Look at the sky!",
+     "Midi ? Ha ha ! Regarde le ciel !",
+     "¿Las doce? ¡Ja, ja! ¡Mira el cielo!"
+    ]
+   ]
+  },
+  "19.5": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Six? In the morning?",
+     "Six heures ? Du matin ?",
+     "¿Las seis? ¿De la mañana?"
+    ],
+    [
+     "Six? In the morning?",
+     "Six heures ? Du matin ?",
+     "¿Las seis? ¿De la mañana?"
+    ]
+   ]
+  },
+  "19.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bread doesn't sleep!",
+     "Le pain ne dort pas !",
+     "¡El pan no duerme!"
+    ],
+    [
+     "Bread doesn't sleep!",
+     "Le pain ne dort pas !",
+     "¡El pan no duerme!"
+    ]
+   ]
+  },
+  "19.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bread doesn't work!",
+     "Le pain ne travaille pas !",
+     "¡El pan no trabaja!"
+    ],
+    [
+     "Bread doesn't work!",
+     "Le pain ne travaille pas !",
+     "¡El pan no trabaja!"
+    ]
+   ]
+  },
+  "19.8": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "It works more than me! What does Tom always say?",
+     "Il travaille plus que moi ! Qu'est-ce que Tom dit toujours ?",
+     "¡Trabaja más que yo! ¿Qué dice siempre Tom?"
+    ],
+    [
+     "It works more than me! What does Tom always say?",
+     "Il travaille plus que moi ! Qu'est-ce que Tom dit toujours ?",
+     "¡Trabaja más que yo! ¿Qué dice siempre Tom?"
+    ]
+   ]
+  },
+  "19.9": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Tom gave me your old room. It smells of bread!",
+     "Tom m'a donné ton ancienne chambre. Ça sent le pain !",
+     "Tom me dio tu antiguo cuarto. ¡Huele a pan!"
+    ],
+    [
+     "Tom gave me your old room. It smells of bread!",
+     "Tom m'a donné ton ancienne chambre. Ça sent le pain !",
+     "Tom me dio tu antiguo cuarto. ¡Huele a pan!"
+    ]
+   ]
+  },
+  "19.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Are you happy here?",
+     "Tu es bien, ici ?",
+     "¿Te gusta estar aquí?"
+    ],
+    [
+     "Are you happy here?",
+     "Tu es bien, ici ?",
+     "¿Te gusta estar aquí?"
+    ]
+   ]
+  },
+  "19.11": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Yes. I took your suitcase, and you gave me a chance. Why?",
+     "Oui. J'ai pris ta valise, et tu m'as donné une chance. Pourquoi ?",
+     "Sí. Me llevé tu maleta y me diste una oportunidad. ¿Por qué?"
+    ],
+    [
+     "Yes. I took your suitcase, and you gave me a chance. Why?",
+     "Oui. J'ai pris ta valise, et tu m'as donné une chance. Pourquoi ?",
+     "Sí. Me llevé tu maleta y me diste una oportunidad. ¿Por qué?"
+    ]
+   ]
+  },
+  "19.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tom helped me. Now I help you.",
+     "Tom m'a aidé. Maintenant, je t'aide.",
+     "Tom me ayudó. Ahora te ayudo yo."
+    ],
+    [
+     "Tom helped me when I had nothing. Now it's my turn.",
+     "Tom m'a aidé quand je n'avais rien. Maintenant, c'est mon tour.",
+     "Tom me ayudó cuando no tenía nada. Ahora me toca a mí."
+    ]
+   ]
+  },
+  "19.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "You helped a little dog.",
+     "Tu as aidé un petit chien.",
+     "Ayudaste a un perrito."
+    ],
+    [
+     "You helped a little dog.",
+     "Tu as aidé un petit chien.",
+     "Ayudaste a un perrito."
+    ]
+   ]
+  },
+  "19.14": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "Thank you. Really.",
+     "Merci. Vraiment.",
+     "Gracias. De verdad."
+    ],
+    [
+     "Thank you. Really.",
+     "Merci. Vraiment.",
+     "Gracias. De verdad."
+    ]
+   ]
+  },
+  "19.15": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Good morning, you two! The first customer is here!",
+     "Bonjour, vous deux ! Le premier client est là !",
+     "¡Buenos días a los dos! ¡Ya llegó el primer cliente!"
+    ],
+    [
+     "Good morning, you two! The first customer is here!",
+     "Bonjour, vous deux ! Le premier client est là !",
+     "¡Buenos días a los dos! ¡Ya llegó el primer cliente!"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "tom": [
+   [
+    [
+     "A party! I love parties.",
+     "Une fête ! J'adore les fêtes.",
+     "¡Una fiesta! Me encantan las fiestas."
+    ],
+    [
+     "I'm thinking about the cake. Apples, lemon, and a lot of butter.",
+     "Je pense au gâteau. Des pommes, du citron, et beaucoup de beurre.",
+     "Estoy pensando en el pastel. Manzanas, limón y mucha mantequilla."
+    ]
+   ],
+   [
+    [
+     "Arthur was ill, and he didn't tell me.",
+     "Arthur était malade, et il ne me l'a pas dit.",
+     "Arthur estaba enfermo y no me lo dijo."
+    ],
+    [
+     "He told everyone not to worry me. That's so like him.",
+     "Il a demandé à tout le monde de ne pas m'inquiéter. C'est tout lui.",
+     "Les pidió a todos que no me preocuparan. Así era él."
+    ]
+   ],
+   [
+    [
+     "It's almost nine. Good night!",
+     "Il est presque neuf heures. Bonne nuit !",
+     "Ya casi son las nueve. ¡Buenas noches!"
+    ],
+    [
+     "If I yawn, it's not you. It's the ovens.",
+     "Si je bâille, ce n'est pas à cause de toi. C'est à cause des fours.",
+     "Si bostezo, no es por ti. Es por los hornos."
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "Apples for the cake!",
+     "Des pommes pour le gâteau !",
+     "¡Manzanas para el pastel!"
+    ],
+    [
+     "No sausages today. Biscuit walked past twice. I'm being careful.",
+     "Pas de saucisses aujourd'hui. Biscuit est passé deux fois. Je me méfie.",
+     "Hoy no hay salchichas. Biscuit pasó dos veces. Tengo cuidado."
+    ]
+   ],
+   [
+    [
+     "What a party!",
+     "Quelle fête !",
+     "¡Qué fiesta!"
+    ],
+    [
+     "That big dog ate half the cake, and nobody dared to say a word.",
+     "Ce gros chien a mangé la moitié du gâteau, et personne n'a osé dire un mot.",
+     "Ese perro grande se comió la mitad del pastel y nadie se atrevió a decir nada."
+    ]
+   ],
+   [
+    [
+     "See you on Saturday!",
+     "À samedi !",
+     "¡Hasta el sábado!"
+    ],
+    [
+     "Market day tomorrow, or the day after. I never know any more.",
+     "Jour de marché demain, ou après-demain. Je ne sais plus.",
+     "Día de mercado mañana, o pasado. Ya ni sé."
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Yellow roses for Friday!",
+     "Des roses jaunes pour vendredi !",
+     "¡Rosas amarillas para el viernes!"
+    ],
+    [
+     "I'm keeping the best yellow roses for Arthur's party.",
+     "Je garde les plus belles roses jaunes pour la fête d'Arthur.",
+     "Guardo las mejores rosas amarillas para la fiesta de Arthur."
+    ]
+   ],
+   [
+    [
+     "Your garden is beautiful now.",
+     "Votre jardin est beau, maintenant.",
+     "Su jardín está hermoso ahora."
+    ],
+    [
+     "Come on Friday, at three. I'll keep a bunch for you.",
+     "Venez vendredi, à trois heures. Je vous garde un bouquet.",
+     "Venga el viernes, a las tres. Le guardo un ramo."
+    ]
+   ],
+   [
+    [
+     "Good night! Smell the roses!",
+     "Bonne nuit ! Sentez ces roses !",
+     "¡Buenas noches! ¡Huela las rosas!"
+    ],
+    [
+     "Flowers never hurry. We should learn from them.",
+     "Les fleurs ne se pressent jamais. On devrait prendre exemple.",
+     "Las flores nunca tienen prisa. Deberíamos aprender de ellas."
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Chess on Monday, chess on Tuesday. A good week!",
+     "Échecs lundi, échecs mardi. Bonne semaine !",
+     "Ajedrez el lunes, ajedrez el martes. ¡Buena semana!"
+    ],
+    [
+     "I'm looking for my tie. I last wore it in 1987.",
+     "Je cherche ma cravate. Je l'ai mise pour la dernière fois en 1987.",
+     "Busco mi corbata. La última vez que me la puse fue en 1987."
+    ]
+   ],
+   [
+    [
+     "Arthur says I cheat? Never!",
+     "Arthur dit que je triche ? Jamais !",
+     "¿Arthur dice que hago trampa? ¡Nunca!"
+    ],
+    [
+     "I won that game fairly. Almost fairly.",
+     "J'ai gagné cette partie honnêtement. Presque honnêtement.",
+     "Gané esa partida limpiamente. Casi limpiamente."
+    ]
+   ],
+   [
+    [
+     "One last game?",
+     "Une dernière partie ?",
+     "¿Una última partida?"
+    ],
+    [
+     "The king goes to bed last. That's the rule.",
+     "Le roi se couche en dernier. C'est la règle.",
+     "El rey se acuesta al último. Es la regla."
+    ]
+   ]
+  ],
+  "maya": [
+   [
+    [
+     "Can I take photos at the party?",
+     "Je peux prendre des photos à la fête ?",
+     "¿Puedo tomar fotos en la fiesta?"
+    ],
+    [
+     "I photographed that man in grey. He doesn't smile, not even by accident.",
+     "J'ai photographié cet homme en gris. Il ne sourit pas, même par accident.",
+     "Fotografié a ese hombre de gris. No sonríe ni por accidente."
+    ]
+   ],
+   [
+    [
+     "Look! Everybody is smiling.",
+     "Regarde ! Tout le monde sourit.",
+     "¡Mira! Todos sonríen."
+    ],
+    [
+     "I've got forty photos of the party. Duke is eating in thirty of them.",
+     "J'ai quarante photos de la fête. Duke mange sur trente d'entre elles.",
+     "Tengo cuarenta fotos de la fiesta. Duke sale comiendo en treinta."
+    ]
+   ],
+   [
+    [
+     "The light is beautiful tonight.",
+     "La lumière est belle ce soir.",
+     "La luz está hermosa esta noche."
+    ],
+    [
+     "Yellow lamps, blue sky. I'm not going home yet.",
+     "Des lampes jaunes, un ciel bleu. Je ne rentre pas encore.",
+     "Lámparas amarillas, cielo azul. Todavía no me voy a casa."
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "I am very careful now. I don't talk!",
+     "Je fais très attention, maintenant. Je ne parle plus !",
+     "Ahora tengo mucho cuidado. ¡No hablo!"
+    ],
+    [
+     "I never speak about my clients at the café any more. I speak about the weather.",
+     "Je ne parle plus de mes clients au café. Je parle du temps qu'il fait.",
+     "Ya no hablo de mis clientes en el café. Hablo del clima."
+    ]
+   ],
+   [
+    [
+     "A document! Wonderful!",
+     "Un document ! Merveilleux !",
+     "¡Un documento! ¡Maravilloso!"
+    ],
+    [
+     "In thirty years, I've never seen a diary save a house.",
+     "En trente ans, je n'ai jamais vu un journal intime sauver une maison.",
+     "En treinta años nunca había visto que un diario salvara una casa."
+    ]
+   ],
+   [
+    [
+     "Good night!",
+     "Bonne nuit !",
+     "¡Buenas noches!"
+    ],
+    [
+     "I sleep better now. It's nice to have no secrets.",
+     "Je dors mieux, maintenant. C'est agréable de ne plus avoir de secrets.",
+     "Ahora duermo mejor. Es agradable no tener secretos."
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "La la la… Choir on Wednesday!",
+     "La la la… Chorale mercredi !",
+     "La la la… ¡Coro el miércoles!"
+    ],
+    [
+     "We're singing on Wednesday. Bring earplugs: the tenor is my cousin.",
+     "On chante mercredi. Apporte des bouchons d'oreilles : le ténor est mon cousin.",
+     "Cantamos el miércoles. Trae tapones para los oídos: el tenor es mi primo."
+    ]
+   ],
+   [
+    [
+     "I sang at the party!",
+     "J'ai chanté à la fête !",
+     "¡Canté en la fiesta!"
+    ],
+    [
+     "Three songs, love! They asked me to stop, but very politely.",
+     "Trois chansons, mon chou ! On m'a demandé d'arrêter, mais très poliment.",
+     "¡Tres canciones, cielo! Me pidieron que parara, pero con mucha educación."
+    ]
+   ],
+   [
+    [
+     "The post office is closed, love.",
+     "La poste est fermée, mon chou.",
+     "El correo está cerrado, cielo."
+    ],
+    [
+     "No more letters tonight. Only stars.",
+     "Plus de lettres ce soir. Seulement des étoiles.",
+     "Esta noche ya no hay cartas. Solo estrellas."
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "On Thursday, I work all night.",
+     "Jeudi, je travaille toute la nuit.",
+     "El jueves trabajo toda la noche."
+    ],
+    [
+     "Someone has to be awake on Thursdays. It's usually me and the owls.",
+     "Il faut bien que quelqu'un veille le jeudi. En général, c'est moi et les hiboux.",
+     "Alguien tiene que estar despierto los jueves. Casi siempre somos los búhos y yo."
+    ]
+   ],
+   [
+    [
+     "I'm happy that Tom knows.",
+     "Je suis content que Tom soit au courant.",
+     "Me alegra que Tom ya lo sepa."
+    ],
+    [
+     "It's hard to keep a secret for a friend. I'm glad it's over.",
+     "C'est difficile de garder le secret d'un ami. Je suis soulagé.",
+     "Es difícil guardar el secreto de un amigo. Qué alivio que terminó."
+    ]
+   ],
+   [
+    [
+     "Sleep well!",
+     "Dormez bien !",
+     "¡Que duerma bien!"
+    ],
+    [
+     "My advice for a good night: no cake after nine.",
+     "Mon conseil pour une bonne nuit : pas de gâteau après neuf heures.",
+     "Mi consejo para dormir bien: nada de pastel después de las nueve."
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "A party? You need a tartan scarf!",
+     "Une fête ? Il te faut une écharpe en tartan !",
+     "¿Una fiesta? ¡Necesitas una bufanda de tartán!"
+    ],
+    [
+     "I'm lending you my lanterns for Friday. Bring them back dry!",
+     "Je te prête mes lanternes pour vendredi. Rends-les-moi sèches !",
+     "Te presto mis farolitos para el viernes. ¡Devuélvemelos secos!"
+    ]
+   ],
+   [
+    [
+     "Duke needs a coat too. A big one!",
+     "Il faut aussi un manteau à Duke. Un grand !",
+     "Duke también necesita un abrigo. ¡Uno grande!"
+    ],
+    [
+     "I'm knitting something for Duke. I've used all my wool.",
+     "Je tricote quelque chose pour Duke. J'ai utilisé toute ma laine.",
+     "Le estoy tejiendo algo a Duke. Ya usé toda mi lana."
+    ]
+   ],
+   [
+    [
+     "It's cold! Buy a scarf!",
+     "Il fait froid ! Achète une écharpe !",
+     "¡Hace frío! ¡Compra una bufanda!"
+    ],
+    [
+     "Scottish summer: three days, if you're lucky.",
+     "L'été écossais : trois jours, avec de la chance.",
+     "El verano escocés: tres días, con suerte."
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "The man in the grey coat is back. Be careful.",
+     "L'homme au manteau gris est revenu. Fais attention.",
+     "El hombre del abrigo gris volvió. Ten cuidado."
+    ],
+    [
+     "He's polite, he's smart, and I don't trust him at all.",
+     "Il est poli, il est élégant, et je n'ai aucune confiance en lui.",
+     "Es educado, es elegante, y no le tengo ninguna confianza."
+    ]
+   ],
+   [
+    [
+     "All quiet today.",
+     "Tout est calme aujourd'hui.",
+     "Hoy todo está tranquilo."
+    ],
+    [
+     "Case two, four, seven is closed. I'm keeping the file. It's a good story.",
+     "Le dossier 247 est clos. Je garde le dossier. C'est une bonne histoire.",
+     "El caso 247 está cerrado. Voy a guardar el expediente. Es una buena historia."
+    ]
+   ],
+   [
+    [
+     "Good night. Lock your door!",
+     "Bonne nuit. Ferme bien la porte !",
+     "Buenas noches. ¡Cierra bien la puerta!"
+    ],
+    [
+     "I'm walking past your house tonight. The roses smell wonderful.",
+     "Je passe devant ta maison ce soir. Les roses sentent merveilleusement bon.",
+     "Esta noche paso frente a tu casa. Las rosas huelen de maravilla."
+    ]
+   ]
+  ],
+  "macleod": [
+   [
+    [
+     "Biscuit wants to come to the party.",
+     "Biscuit veut venir à la fête.",
+     "Biscuit quiere ir a la fiesta."
+    ],
+    [
+     "Biscuit has had a bath for the party. He won't look at me now.",
+     "Biscuit a pris un bain pour la fête. Il ne me regarde plus.",
+     "Bañé a Biscuit para la fiesta. Ahora ni me mira."
+    ]
+   ],
+   [
+    [
+     "Biscuit has a big friend now!",
+     "Biscuit a un grand copain, maintenant !",
+     "¡Ahora Biscuit tiene un amigo grande!"
+    ],
+    [
+     "Duke is three times his size, and he's afraid of Biscuit. Isn't that sweet?",
+     "Duke fait trois fois sa taille, et il a peur de Biscuit. C'est mignon, non ?",
+     "Duke es tres veces más grande y le tiene miedo a Biscuit. ¿No es tierno?"
+    ]
+   ],
+   [
+    [
+     "Good night, dear.",
+     "Bonne nuit, mon petit.",
+     "Buenas noches, corazón."
+    ],
+    [
+     "Arthur always waved from his window in the evening. Will you?",
+     "Le soir, Arthur me faisait toujours signe de sa fenêtre. Tu le feras ?",
+     "Por la noche, Arthur siempre me saludaba desde su ventana. ¿Lo harás tú?"
+    ]
+   ]
+  ],
+  "fraser": [
+   [
+    [
+     "My boss is Mr Crane. I'm sorry.",
+     "Mon patron, c'est Mr Crane. Désolé.",
+     "Mi jefe es el señor Crane. Lo siento."
+    ],
+    [
+     "He wants us to start on Monday. I told him my back hurts. It doesn't.",
+     "Il veut qu'on commence lundi. Je lui ai dit que j'avais mal au dos. C'est faux.",
+     "Quiere que empecemos el lunes. Le dije que me duele la espalda. No es cierto."
+    ]
+   ],
+   [
+    [
+     "No hotel! Good.",
+     "Pas d'hôtel ! Tant mieux.",
+     "¡No habrá hotel! Qué bueno."
+    ],
+    [
+     "No more hotel, so I've got time. I'll look at your roof on Tuesday.",
+     "Plus d'hôtel, alors j'ai du temps. Je regarderai ton toit mardi.",
+     "Ya no habrá hotel, así que tengo tiempo. El martes reviso tu techo."
+    ]
+   ],
+   [
+    [
+     "See you tomorrow!",
+     "À demain !",
+     "¡Hasta mañana!"
+    ],
+    [
+     "Doughnuts at six. Don't be late!",
+     "Beignets à six heures. Ne sois pas en retard !",
+     "Donas a las seis. ¡No llegues tarde!"
+    ]
+   ]
+  ],
+  "duke": [
+   [
+    [
+     "Woof.",
+     "Ouaf.",
+     "Guau."
+    ],
+    [
+     "Woof.",
+     "Ouaf.",
+     "Guau."
+    ]
+   ],
+   [
+    [
+     "Woof!",
+     "Ouaf !",
+     "¡Guau!"
+    ],
+    [
+     "Woof!",
+     "Ouaf !",
+     "¡Guau!"
+    ]
+   ],
+   [
+    [
+     "Zzz…",
+     "Zzz…",
+     "Zzz…"
+    ],
+    [
+     "Zzz…",
+     "Zzz…",
+     "Zzz…"
+    ]
+   ]
+  ],
+  "finn": [
+   [
+    [
+     "Good morning!",
+     "Bonjour !",
+     "¡Buenos días!"
+    ],
+    [
+     "Good morning!",
+     "Bonjour !",
+     "¡Buenos días!"
+    ]
+   ],
+   [
+    [
+     "Croissants, one pound twenty!",
+     "Croissants, une livre vingt !",
+     "¡Cruasanes, una libra veinte!"
+    ],
+    [
+     "I burnt three croissants today. Yesterday it was twelve. I'm improving!",
+     "J'ai brûlé trois croissants aujourd'hui. Hier, c'était douze. Je progresse !",
+     "Hoy quemé tres cruasanes. Ayer fueron doce. ¡Voy mejorando!"
+    ]
+   ],
+   [
+    [
+     "Good night! We start at six.",
+     "Bonne nuit ! On commence à six heures.",
+     "¡Buenas noches! Empezamos a las seis."
+    ],
+    [
+     "Duke sleeps on the flour sacks. I sleep next to Duke.",
+     "Duke dort sur les sacs de farine. Moi, je dors à côté de Duke.",
+     "Duke duerme en los sacos de harina. Yo duermo junto a Duke."
+    ]
+   ]
+  ]
+ },
+ "voix": {
+  "thief|Excuse me! What time is it?": "en/thief-h01.mp3"
+ }
+}
