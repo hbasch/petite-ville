@@ -71,7 +71,7 @@ suivre($('#mots'), () => [...$('#mots').children].forEach((d, i) => d.style.setP
 suivre($('#fin'), () => { if ($('#fin').classList.contains('la')) sons.bravo(); }, { attributes: true, attributeFilter: ['class'] });
 
 /* ---------- les réglages ---------- */
-const menu = o => { document.body.classList.toggle('menu', o); $('#reglage').setAttribute('aria-expanded', o); };
+export const menu = o => { document.body.classList.toggle('menu', o); $('#reglage').setAttribute('aria-expanded', o); };
 $('#reglage').onclick = () => menu(!document.body.classList.contains('menu'));
 addEventListener('pointerdown', e => { if (document.body.classList.contains('menu') && !e.target.closest('#barre,#reglage')) menu(false); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });

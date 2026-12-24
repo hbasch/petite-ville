@@ -19,6 +19,8 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Plusieurs chapitres par ville.** `histoires/chapitres.json` dit combien chaque ville en a (1 si elle n'y est pas) ; `histoires/<ville>-<n>.json` et `langues/chapitres/<ville>-<n>.json` pour chacun, `chapitres.py` les fait tous. Le joueur choisit sur l'accueil (ligne « Chapitre », cachée quand il n'y en a qu'un) et un bouton propose le suivant à la fin. En mémoire : `chatter_chapitre_<ville>` (celui en cours) et `chatter_ch<n>_<ville>` (l'avancée de chacun). Lien direct : `#edimbourg-maquette-jour-ch2`. Commencer un chapitre plus loin donne les meubles des précédents.
 
+**Repartir du début** : « Rejouer le chapitre » est sur la carte de fin et, dès la deuxième étape, dans les réglages (un deuxième appui confirme). La maison, le carnet et ce que le joueur a appris restent.
+
 **Écrire un nouveau chapitre** : `atelier/textes.py` fait les trois `.md` à partir de deux fichiers serrés (une ligne par réplique, voir son en-tête) ; ensuite on corrige dans les `.md`. Une réplique reprise mot pour mot garde sa voix. Un personnage peut reprendre un modèle sous d'autres couleurs avec `vari` : une règle ou une liste, `{de: [teinte, teinte], vers, vif, clair, sature}` ou `{teinte: '#…'}` (Mr Fraser vient de Sam, Mrs MacLeod de Mrs Brodie, Marmalade du chat gris).
 
 Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville ou `ville-chapitre`, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).

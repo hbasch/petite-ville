@@ -22,3 +22,5 @@
 #redire{position:absolute;right:1rem;top:-1.45rem}#redire[hidden]{display:none}.avecson{display:flex;gap:.6rem;align-items:center}.avecson .rep{flex:1}
 /* la carte de fin : les mots sur deux colonnes, pour que le bouton du chapitre suivant se voie sans défiler */
 #fin{z-index:7}@media(min-width:720px){#fin{width:min(94vw,48rem)}#fin #mots{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .7rem}#fin #mots div{margin:0}}
+/* dans les réglages : repartir du début du chapitre */
+#recommencer{min-height:2.6rem;padding:.3rem .8rem;border-radius:.8rem;background:var(--creux);font-weight:700;font-size:.92rem}#recommencer:hover{background:color-mix(in srgb,var(--soleil) 55%,var(--creux))}#recommencer.sur{background:var(--accent);color:#fff}.maison #recommencer,#recommencer[hidden]{display:none}
