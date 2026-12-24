@@ -11,6 +11,7 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|
+| 0 quinquies | **Magasins et chats à adopter (24/12)** | Deux magasins par ville, de l'argent, des chats errants à nourrir et à adopter | Il achète un objet et adopte un chat en ligne | Jouable dans les cinq villes, sans voix ; à juger par lui |
 | 0 quater | **Stockholm, suédois pour grand débutant (24/12)** | Une ville pour l'utilisateur, qui ne connaît aucun mot | Il joue « Vem tog bullen? » en ligne | Chapitre 1 jouable, voix des habitants, prononciation écrite. **24/12, soir (« améliore encore »)** : place refaite (sapins, étals de Noël, chèvre de paille), mot à mot, phrases à retrouver soi-même, sept bougies ; à juger par lui. Reste : maison à meubler, suite |
 | 0 ter | **Le français pour un joueur turc (24/12)** | Jouer Montmartre avec l'aide et l'interface en turc | Un joueur turc joue « Rien à louer » en ligne | Chapitre 1 aux deux niveaux, maison et menus traduits ; à essayer. Les prochains chapitres de Montmartre devront avoir leur colonne turque |
 | 0 bis | **Istanbul, turc intermédiaire (24/12)** | Une ville pour l'utilisateur, qui tient déjà une conversation | Il joue « Le secret du samovar » en ligne | Chapitre 1 jouable sans voix ; à juger par lui. Reste : voix (accord avant dépense), maison à meubler |
