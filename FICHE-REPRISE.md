@@ -6,6 +6,15 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 24/12 : les graphismes du nouveau jeu, deuxième passage (`nouveau/`)
+
+- **Demande de l'utilisateur** : « améliore aussi le style graphique ». Il n'a pas dit ce qui le gênait : les choix sont de Claude, relus par Fable 5.2 (son accord), à juger par lui.
+- Rien n'a été recuit : tout se passe au chargement et dans les shaders, donc les cinq villes en profitent et une nouvelle ville aussi.
+- **Sol** : pavés plus calmes au loin, nappes claires et sombres, mousse dans les joints ; touffes d'herbe fleuries au pied des murs, arbres et bancs (pas sous la neige). **Vie** : vent dans les feuilles et les fanions, eau qui bouge, ombres de nuages, nuages qui dérivent. **Soir** : flaques de lumière sous les réverbères, vitrines ambrées qui se reflètent sur les pavés, lune et étoiles. **Coyoacán** : ciel d'affiche en anneaux. **Montmartre** : un peu moins de flou.
+- Corrigé : l'ombre des habitants disparaissait sous les dalles des fontaines et sur les trottoirs ; la page transparaissait derrière la maquette ; deux réverbères de Montmartre éclairaient au milieu de l'escalier.
+- Coût mesuré en rendu logiciel : 4 à 20 % de calcul en plus par image selon la ville. **À lire sur un vrai téléphone.**
+- Réglages par ville : `ambiance` dans `ville.json` (voir `nouveau/LISEZMOI.md`).
+
 ## 24/12 : une version suédoise pour grand débutant (`nouveau/`)
 
 - Demande de l'utilisateur : « ajoute aussi une version suédoise, je veux tester pour moi pour voir si je peux apprendre, j'ai aucune connaissance ». Fait : **Stockholm**, place Stortorget sous la neige, chapitre 1 « Vem tog bullen? » (11 scènes, 109 répliques, 12 mots au carnet). Lien direct : `nouveau/#stockholm-maquette-jour`. **À juger par lui.**
