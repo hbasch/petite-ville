@@ -15,6 +15,7 @@ Compte : TikTok **@chatterville.game** (connecté dans le Chrome de l'utilisateu
 
 ## Montage (Claude, dès que les enregistrements arrivent) — méthode validée le 18/12 (v13/v14)
 - **Remotion** : projet `outils/tiktok/remotion/` (branche `claude/project-thread-s99wzh`), `plans.json` → Short 1080×1920. Plans = **ses enregistrements** recadrés en vertical sur le personnage. **Claude ne filme jamais le jeu lui-même** (décision du 18/12).
+- **Petite scène jouée** (24/12) : composition `Histoire`, un `plans-*.json` par vidéo (plans, répliques, choix A/B, cercle, sons). Une accroche, une réplique du jeu, une question au spectateur, la réponse. Les vidéos découpées vont dans `public/` (recette : `crop=788:1400:X:0,scale=1080:1920`), les voix et la musique dans `public/audio/` ; éviter les moments où « Super ! » ou « Bien dit ! » s'affiche. Rendu : `npx remotion render src/index.ts Histoire sortie.mp4 --props=plans-X.json --pixel-format=yuv420p --color-space=bt709`.
 - Cartons blancs contour noir (style TikTok, distincts de l'interface du jeu), jamais sur les têtes ; vidéos très claires pour quelqu'un qui ne connaît pas le jeu (le texte dit ce qu'on voit).
 - Une seule piste son : musique + voix du jeu, jamais l'audio de l'enregistrement ; finir par `loudnorm=I=-14:TP=-1.5:LRA=9` et vérifier le niveau.
 - Moins de 20 s, accroche dès la 1re seconde, une seule idée. Un échantillon court avant tout montage complet.
