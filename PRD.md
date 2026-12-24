@@ -101,13 +101,13 @@ La cassette d’Arthur, incompréhensible au début, est réécoutée à chaque 
 
 ### Coyoacán, Mexico · « La fonda de tía Lupita » · espagnol
 
-Tu viens aider ta grand-tante, qui tient une petite cantine au marché. Elle se blesse le premier jour et te tend son tablier. On garde l’essai existant, dont les deux premiers jours sont écrits.
+Tu viens aider ta tante, qui tient une petite cantine au marché. Elle se blesse le premier jour et te tend son tablier. On garde l’essai existant, dont les deux premiers jours sont écrits.
 
 | Chapitre | Ce qu’on vit | Ce qu’on sait dire à la fin |
 | --- | --- | --- |
 | 1. La fonda | La première salsa, le marché avec Maya, le premier service seul | Saluer, commander, nombres, couleurs, tailles, remercier |
 | 2. Les voisins du marché | Le fournisseur à payer, un client fâché à reconquérir, une recette à retrouver chez trois voisins | Négocier un prix, donner un ordre de cuisine, s’excuser, s’orienter |
-| 3. L’ofrenda | La vieille photo de ta grand-mère, les souvenirs à recueillir, l’autel du Día de Muertos garni des fleurs de ton patio | Parler de sa famille, décrire quelqu’un, raconter un souvenir simple |
+| 3. L’ofrenda | Les souvenirs sur Carmen à recueillir chez les voisins, l’homme en jaune et sa bande de radio, la lettre perdue depuis cinquante ans, l’autel du Jour des morts, la chanson entière, le tablier pour de bon | Parler de sa famille, décrire quelqu’un, raconter au passé, rapporter ce que dit une lettre |
 
 ### Montmartre, Paris · « La loge » · français
 

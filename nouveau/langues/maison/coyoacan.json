@@ -263,6 +263,63 @@
      "Ma grand-mère et don Leo chantaient ensemble, il y a cinquante ans."
     ]
    ]
+  },
+  "papel": {
+   "mot": [
+    "el papel picado",
+    "the paper garland",
+    "la guirlande de papier"
+   ],
+   "phrases": [
+    [
+     "Maya cortó este papel para mí.",
+     "Maya cut this paper for me.",
+     "Maya a découpé cette guirlande pour moi."
+    ],
+    [
+     "Con el viento, el papel picado baila.",
+     "When the wind blows, the paper garland dances.",
+     "Quand il y a du vent, la guirlande danse."
+    ]
+   ]
+  },
+  "ofrenda": {
+   "mot": [
+    "la ofrenda",
+    "the altar for the dead",
+    "l'autel des morts"
+   ],
+   "phrases": [
+    [
+     "Es la ofrenda de mi abuela Carmen.",
+     "This is the ofrenda for my grandmother Carmen.",
+     "C'est l'ofrenda de ma grand-mère Carmen."
+    ],
+    [
+     "Cada noviembre, mi abuela sigue las flores hasta aquí.",
+     "Every November, my grandmother follows the flowers here.",
+     "Tous les ans, en novembre, ma grand-mère suit les fleurs jusqu'ici."
+    ]
+   ]
+  },
+  "gramophone": {
+   "mot": [
+    "el gramófono",
+    "the gramophone",
+    "le gramophone"
+   ],
+   "phrases": [
+    [
+     "Escucho la canción de Carmen.",
+     "I'm listening to Carmen's song.",
+     "J'écoute la chanson de Carmen."
+    ],
+    [
+     "Diego puso las dos mitades de la canción en un disco.",
+     "Diego put the two halves of the song on one record.",
+     "Diego a mis les deux moitiés de la chanson sur un disque."
+    ]
+   ]
   }
  },
  "couleurs": {
