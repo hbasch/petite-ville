@@ -1,5 +1,6 @@
 /* Les habitants : les modèles du jeu actuel, avec leur squelette fabriqué au chargement (repris de town.js), éclairés par la lumière calculée du décor. */
 import * as T from './lib/three.module.min.js'; import { GLTFLoader } from './lib/GLTFLoader.js';
+import * as MI from './minou.js';
 const ld = new GLTFLoader(); ld.register(p => { p.textureLoader = new T.TextureLoader(p.options.manager); return { name: 'images' }; });
 /* en ligne, certains hébergeurs refusent les .glb : atelier/publier.sh les range alors en base64 dans personnages/modeles.json */
 const paquets = {}, paquet = url => paquets[url] || (paquets[url] = fetch(url).then(r => r.json()));
@@ -67,11 +68,11 @@ function reteindre(im, { de: [d0, d1] = [], vers, vif = 0, clair = 1, teinte, sa
   g.putImageData(id, 0, 0); return cv;
 }
 export async function habitant(id, c, base) {
-  const gl = await brut(base + (c.modele || id) + '.glb'); let mesh = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; }); const carte = mesh.material.map.clone(); if (c.vari) carte.source = new T.Source([c.vari].flat().reduce(reteindre, carte.image)); carte.colorSpace = T.NoColorSpace; carte.anisotropy = 4; carte.needsUpdate = true;
+  const gl = await brut(base + (c.modele || id) + '.glb'); let mesh = null; gl.scene.updateMatrixWorld(true); gl.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; }); const carte = mesh.material.map.clone(); if (c.vari) carte.source = new T.Source([c.vari].flat().reduce(reteindre, carte.image)); if (c.robe) carte.source = new T.Source(await new T.ImageLoader().loadAsync(`personnages/robes/${c.robe}.jpg`)); carte.colorSpace = T.NoColorSpace; carte.anisotropy = 4; carte.needsUpdate = true;
   const ici = { value: new T.Vector3(.8, .8, .8) }, vif = { value: 0 }, amb = { value: new T.Vector3(.4, .4, .4) }, lampe = { value: new T.Vector3(0, .5, .5) }, u = { carte: { value: carte }, temps: commun.temps, dehors: commun.dehors, ici, amb, lampe, solC: commun.solC, ombres: commun.ombres, vif, expo: commun.expo, style: commun.style, soir: commun.soir }, m = mat(COULEUR, u), G = new T.Group(), M = new T.Group(); G.add(M);
   /* le chat n'a pas de squelette de marche : il reste entier */
   let R = null, corps; if (c.fixe) { const g = mesh.geometry.clone(); flottants(g); g.applyMatrix4(mesh.matrixWorld); if (!g.attributes.normal) g.computeVertexNormals(); g.computeBoundingBox(); corps = new T.Mesh(g, m); corps.frustumCulled = false; R = { sk: corps, bb: g.boundingBox, H: g.boundingBox.max.y - g.boundingBox.min.y }; }
-  else { const g = mesh.geometry; mesh.geometry = g.clone(); flottants(mesh.geometry); mesh.geometry.applyMatrix4(mesh.matrixWorld); R = squelette(mesh, c, m); mesh.geometry = g; corps = R.sk; }
+  else { const g = mesh.geometry; mesh.geometry = g.clone(); flottants(mesh.geometry); mesh.geometry.applyMatrix4(mesh.matrixWorld); R = c.minou ? MI.squelette(mesh, m) : squelette(mesh, c, m); mesh.geometry = g; corps = R.sk; }
   const k = c.h / R.H; M.scale.setScalar(k); M.add(corps); corps.position.set(-(R.bb.min.x + R.bb.max.x) / 2, -R.bb.min.y, -(R.bb.min.z + R.bb.max.z) / 2);
   const jumeau = (mm, ordre) => { const o = corps.isSkinnedMesh ? new T.SkinnedMesh(corps.geometry, mm) : new T.Mesh(corps.geometry, mm); if (o.isSkinnedMesh) o.bind(corps.skeleton, corps.bindMatrix); o.position.copy(corps.position); o.frustumCulled = false; o.renderOrder = ordre; M.add(o); return o; };
   const op = { value: .4 }, teinte = { value: new T.Color(.16, .13, .26) };
@@ -96,11 +97,12 @@ function bras(p, b, a, s, pas, t, w) {
   b.rotation.set(avant, 0, s * (angle - o.angle)); a.quaternion.setFromAxisAngle(PLI.set(-Math.cos(o.angle), -s * Math.sin(o.angle), 0), pli).premultiply(Qz.setFromAxisAngle(HAUT, s * dehors));
 }
 export function animer(p, dt) {
-  p.t += dt; const t = p.t, w = Math.min(1, p.vit / 2.2), O = p.R.O, G = p.G; p.sol = p.sol ?? 0; p.sol += ((commun.sol ? commun.sol.hauteur(p.x, p.y) : 0) - p.sol) * Math.min(1, dt * 14); G.position.set(p.x, p.sol, -p.y); p.om.material.uniforms.pied.value = p.sol; G.rotation.y += tour(p.cap - G.rotation.y) * Math.min(1, dt * 10);
+  p.t += dt; const t = p.t, w = Math.min(1, p.vit / 2.2), O = p.R.O, G = p.G; p.sol = p.sol ?? 0; p.sol += ((commun.sol ? commun.sol.hauteur(p.x, p.y) : 0) - p.sol) * Math.min(1, dt * 14); G.position.set(p.x, p.sol + (p.haut || 0), -p.y); p.om.material.uniforms.pied.value = p.sol; G.rotation.y += tour(p.cap - G.rotation.y) * Math.min(1, dt * 10);
   const l = lumiere(p.x, p.y); if (commun.soir.value) for (const [x, y, z, f] of commun.posees) { const q = f * .6 / (.35 + (x - p.x) ** 2 + (y - p.y) ** 2 + (z - .8) ** 2); l[0] += q; l[1] += q * .62; l[2] += q * .3; } const s = Math.min(1, dt * 7); ['x', 'y', 'z'].forEach((q, i) => { p.ici.value[q] += (l[i] - p.ici.value[q]) * s; }); const sun = Math.max(0, Math.min(1, (p.ici.value.y - L.sombre) / Math.max(.05, L.clair - L.sombre))), so = commun.soir.value;
   { const c = commun.solC.value, h = commun.soleil.value.y, k = so ? 0 : sun; ['x', 'y', 'z'].forEach(q => { p.amb.value[q] = Math.max(.16, p.ici.value[q] - c[q] * h * k); }); } if (p.yeux.length) { p.cil -= dt; if (p.cil < -.16) p.cil = Math.random() < .2 ? .12 : 1.6 + Math.random() * 3.6; const o = p.cil > 0 ? 1 : Math.max(.09, Math.abs(p.cil + .08) / .08); p.yeux.forEach(y => { y.scale.y = y.ry * o; }); }
   if (so) { let X = 0, Y = .25, Z = .25; for (const [x, y, z] of [...commun.lampes, ...commun.posees]) { const a = x - p.x, b = p.y - y, h = z - .8, q = a * a + b * b + h * h, f = 6 / (q * Math.sqrt(q) + 4); X += a * f; Y += h * f; Z += b * f; } p.lampe.value.set(X, Y, Z).normalize(); }
   p.op.value = (so ? .12 : .46) * sun; p.om.visible = p.op.value > .03; p.rond.material.uniforms.op.value = commun.style.value === 1 ? .35 : so ? .9 : .62; p.tr.visible = commun.style.value === 1; p.vif.value += ((p.surligne ? 1 : 0) - p.vif.value) * Math.min(1, dt * 8);
+  if (p.R.minou) return MI.pose(p, dt);
   if (!O) { p.M.scale.y = p.M.scale.x * (1 + Math.sin(t * 2) * .012); return; }
   p.ph += dt * (2.4 + p.vit * 2.9) * (w > .02 ? 1 : 0); const ph = p.ph, br = Math.sin(t * 2.1) * .014, r = 1 - w; O.buste.scale.set(1 + br * .35, 1 + br * .8, 1 + br * .5); O.buste.rotation.set(w * .07, Math.sin(ph) * w * .09, Math.sin(t * .7) * .015 * r);
   let ry = Math.sin(t * .4) * .12 * r, rx = 0; if (p.regarde) { ry = borne(tour(Math.atan2(p.regarde.x - p.x, -(p.regarde.y - p.y)) - G.rotation.y), .7); } if (p.parle > 0) { p.parle -= dt; rx = Math.sin(t * 9) * .06; }
