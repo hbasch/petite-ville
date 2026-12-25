@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+
+## 25/12 : accueil, toutes les langues visibles d'un coup
+
+- Capture de l'utilisateur (25/12, 20 h 51) : avec sept langues à apprendre, la rangée débordait du panneau (noms coupés, pastilles sur les mots, barre de défilement).
+- **Fait** (`nouveau/style.css`, `nouveau/telephone.css`) : les langues se rangent sur autant de lignes qu'il faut (quatre par ligne sur ordinateur, trois sur téléphone debout), la pastille « partie commencée » est sur le coin du bouton, plus de défilement de côté. Sur un très petit écran, la carte défile de haut en bas et « Commencer » reste en vue. Vérifié sans écran à six tailles, avec sept puis douze langues.
+
 ## 25/12, soir : Suzhou, le chinois avec pinyin en trois chapitres (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 19 h 43) : « et le chinois avec une transcription lettres européennes ».
