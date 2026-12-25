@@ -310,7 +310,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 **Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 et 3 sont dans ce dépôt, mais le site public ne propose plus que le chapitre 1 depuis le 25/12. Ce qui suit est le plan pour le jour de la vente.
 
-- Chapitre 1 gratuit dans chaque ville, puis achat unique : 12,99 € la ville, 24,99 € les trois. Ni publicité ni abonnement.
+- Chapitre 1 gratuit dans chaque ville, puis achat unique : 7,99 € la ville sur sa page (décision du 25/12, à la place de 12,99 €) ; 9,99 $ sur itch.io et 19,99 € toutes les villes sont proposés, pas confirmés. Finir les voix avant de vendre. Ni publicité ni abonnement.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.
 - Paiement : Stripe Managed Payments conseillé, Paddle en repli.
 - GitHub Pages interdit les sites de vente : changer d'hébergeur avant de vendre.
@@ -330,7 +330,7 @@ Il demande aussi une vente sur une page internet, et à plusieurs endroits à la
 - **Hébergement** : Cloudflare, gratuit à cette taille, car GitHub Pages interdit les sites de vente. Dépôt privé pour les chapitres payants, servis seulement après vérification de l'achat (Supabase).
 - **Acheteurs d'itch.io** : leur achat peut être vérifié par le service d'itch.io, donc la même ville peut aussi s'ouvrir sur la page.
 - **Décidé par lui (25/12, 20 h 41)** : itch.io d'abord ; prix plus bas sur sa page que sur itch.io, et le dire ; seul le chapitre 1 reste proposé sur le site public (fait) ; il a une micro-entreprise.
-- **À décider ou à faire par lui** : les deux prix, compte Stripe, paiement itch.io, licences Suno et Meshy.
+- **À décider ou à faire par lui** : le prix sur itch.io et le prix de toutes les villes, compte Stripe, paiement itch.io, licences Suno et Meshy.
 
 ## Étapes de fabrication
 
