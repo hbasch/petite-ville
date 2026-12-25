@@ -312,9 +312,9 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 ## Modèle économique
 
-**Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 et 3 sont en ligne sur le site et dans ce dépôt, au fur et à mesure. Ce qui suit est le plan pour le jour de la vente.
+**Rien n’est encore en vente.** Le site ne propose que les chapitres 1 (décision de l’utilisateur, 25/12) ; les chapitres 2 et 3 doivent aussi quitter ce dépôt public avant la vente.
 
-- Chapitre 1 gratuit dans chaque ville, puis achat unique : 12,99 € la ville, 24,99 € les trois. Ni publicité ni abonnement.
+- Chapitre 1 gratuit dans chaque ville, puis achat unique : **7,99 € la ville sur sa page** (utilisateur, 25/12), 9,99 $ sur itch.io. Ni publicité ni abonnement. Prix pour toutes les villes ensemble : pas décidé.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.
 - Paiement : Stripe Managed Payments conseillé, Paddle en repli.
 - GitHub Pages interdit les sites de vente : changer d'hébergeur avant de vendre.
@@ -325,7 +325,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Prix et date de mise en vente : à confirmer par lui. Mode d'emploi : `outils/itch/LISEZMOI.md`.
 
-### Vente sur une page internet, en plus d'itch.io (recherche du 25/12, à valider par l'utilisateur)
+### Vente sur une page internet, en plus d'itch.io (25/12)
 
 Il demande aussi une vente sur une page internet, et à plusieurs endroits à la fois. Rien ne l'interdit dans les conditions d'itch.io.
 
@@ -334,6 +334,11 @@ Il demande aussi une vente sur une page internet, et à plusieurs endroits à la
 - **Hébergement** : Cloudflare, gratuit à cette taille, car GitHub Pages interdit les sites de vente. Dépôt privé pour les chapitres payants, servis seulement après vérification de l'achat (Supabase).
 - **Acheteurs d'itch.io** : leur achat peut être vérifié par le service d'itch.io, donc la même ville peut aussi s'ouvrir sur la page.
 - **À décider ou à faire par lui** : retirer du site public les chapitres 2 et 3, micro-entreprise, compte Stripe, licences Suno et Meshy, prix.
+
+**Boutique construite en mode test le 25/12**, à la demande de l'utilisateur : « construis la boutique sur un autre site comme on avait fait pour dumbphones ». Dossier `boutique/`, indépendant du jeu, à déplacer chez un hébergeur qui permet la vente.
+
+- Parcours : fin du chapitre 1, « Continuer l'histoire · 7,99 € », paiement, retour au chapitre 2. Ni compte ni mot de passe : l'achat est relié au code de la partie, qui le rouvre sur cinq parties au plus. Un remboursement referme la ville.
+- Aujourd'hui : répétition sans Stripe, bouton d'achat visible seulement avec `?boutique`. Installation et liste avant l'ouverture : `boutique/LISEZMOI.md`.
 
 ## Étapes de fabrication
 
