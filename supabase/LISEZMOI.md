@@ -46,3 +46,25 @@ Une table `parties` et trois fonctions (`partie_lire`, `partie_garder`, `partie_
 **Ce qui est stocké** : l'empreinte du code (pas le code), l'avancée par ville, les mots appris, l'argent, la maison, les chats, la langue d'aide, le niveau, le prénom et le pays donnés dans l'histoire, et deux dates. Ni e-mail, ni compte. Le joueur peut tout effacer dans « Ma partie ». Un code perdu ne se retrouve pas.
 
 **La boutique, plus tard** : une table des achats qui pointe vers `parties.id`. Le code du joueur rouvrira alors aussi ses villes ; l'e-mail reste chez Stripe ou dans cette table d'achats, pour retrouver un code perdu. Avant de vendre, décider ce que devient un achat quand le joueur efface sa partie.
+
+# La boutique : fonction `boutique` et `sql/achats.sql`
+
+La fonction ouvre la page de paiement de Stripe, vérifie qu'une ville est payée et reçoit les messages de Stripe. Pas encore installée : la boutique tourne en répétition (`boutique/LISEZMOI.md`).
+
+**Une clé ne se colle jamais dans une conversation, un fichier du dépôt ou un message.** Elle va de Stripe à Supabase, posée par l'utilisateur.
+
+## Brancher Stripe en test (une seule fois)
+
+1. **La table des achats** : https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/sql/new , coller tout `sql/achats.sql`, « Run ». À faire après `parties.sql`.
+2. **La fonction** : https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/functions , en créer une nommée `boutique`, y coller `functions/boutique/index.ts`, et désactiver la vérification JWT (Stripe et la page n'en envoient pas ; la fonction vérifie elle-même la signature de Stripe).
+3. **La clé de test** : dans Stripe en mode test, https://dashboard.stripe.com/test/apikeys , copier la clé secrète (`sk_test_…`). La poser dans https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/functions/secrets sous le nom `STRIPE_SECRET_KEY`.
+4. **Les messages de Stripe** : https://dashboard.stripe.com/test/webhooks , ajouter l'adresse `https://pafnoukayvgibwixqsgl.supabase.co/functions/v1/boutique` avec les événements `checkout.session.completed`, `checkout.session.async_payment_succeeded` et `charge.refunded`. Copier le secret de signature (`whsec_…`) dans les secrets Supabase, sous le nom `STRIPE_WEBHOOK_SECRET`.
+5. Passer `service` à `true` dans `boutique/config.js` et dans `config.js`.
+
+Essai : carte 4242 4242 4242 4242, une date future, trois chiffres au choix.
+
+## Plus tard
+
+- `BOUTIQUE_URL` : l'adresse de la boutique (avec la barre finale) quand elle change de site.
+- `STRIPE_GERE` à `1` : Stripe Managed Payments, qui s'occupe de la TVA, après activation dans https://dashboard.stripe.com/settings/managed-payments (Stripe accepte ou non chaque compte).
+- Le jour de l'ouverture : la clé réelle et un second message Stripe hors du mode test. Un achat de test n'ouvre rien avec la clé réelle.

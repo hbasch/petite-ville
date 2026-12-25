@@ -312,9 +312,9 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 ## Modèle économique
 
-**Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 et 3 sont dans ce dépôt, mais le site public ne propose plus que le chapitre 1 depuis le 25/12. Ce qui suit est le plan pour le jour de la vente.
+**Rien n’est encore en vente.** Le site ne propose que les chapitres 1 (décision de l’utilisateur, 25/12) ; les chapitres 2 et 3 doivent aussi quitter ce dépôt public avant la vente.
 
-- Chapitre 1 gratuit dans chaque ville, puis achat unique : 7,99 € la ville sur sa page (décision du 25/12, à la place de 12,99 €) ; 9,99 $ la ville sur itch.io (décision du 25/12, 21 h 35) ; 19,99 € toutes les villes est proposé, pas confirmé. Finir les voix avant de vendre. Ni publicité ni abonnement.
+- Chapitre 1 gratuit dans chaque ville, puis achat unique : **7,99 € la ville sur sa page** (utilisateur, 25/12), 9,99 $ sur itch.io (utilisateur, 25/12, 21 h 35). Finir les voix avant de vendre. Ni publicité ni abonnement. Prix pour toutes les villes ensemble : 19,99 € proposé, pas décidé.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.
 - Paiement : Stripe Managed Payments conseillé, Paddle en repli.
 - GitHub Pages interdit les sites de vente : changer d'hébergeur avant de vendre.
@@ -335,6 +335,11 @@ Il demande aussi une vente sur une page internet, et à plusieurs endroits à la
 - **Acheteurs d'itch.io** : leur achat peut être vérifié par le service d'itch.io, donc la même ville peut aussi s'ouvrir sur la page.
 - **Décidé par lui (25/12, 20 h 41)** : itch.io d'abord ; prix plus bas sur sa page que sur itch.io, et le dire ; seul le chapitre 1 reste proposé sur le site public (fait) ; il a une micro-entreprise.
 - **À décider ou à faire par lui** : le prix de toutes les villes, compte Stripe, paiement itch.io, licences Suno et Meshy.
+
+**Boutique construite en mode test le 25/12**, à la demande de l'utilisateur : « construis la boutique sur un autre site comme on avait fait pour dumbphones ». Dossier `boutique/`, indépendant du jeu, à déplacer chez un hébergeur qui permet la vente.
+
+- Parcours : fin du chapitre 1, « Continuer l'histoire · 7,99 € », paiement, retour au chapitre 2. Ni compte ni mot de passe : l'achat est relié au code de la partie, qui le rouvre sur cinq parties au plus. Un remboursement referme la ville.
+- Aujourd'hui : répétition sans Stripe, bouton d'achat visible seulement avec `?boutique`. Installation et liste avant l'ouverture : `boutique/LISEZMOI.md`.
 
 ## Étapes de fabrication
 

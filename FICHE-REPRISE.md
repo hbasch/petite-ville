@@ -6,6 +6,15 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, nuit : la boutique, sur son propre site, en mode test (`boutique/`)
+
+- Demande de l'utilisateur (23 h 05) : « oui construis la boutique sur un autre site comme on avait fait pour dumbphones.Fr ». Prix décidé par lui : 7,99 € la ville.
+- **Fait** : une page en trois langues avec les huit villes, le bouton d'achat à la fin du chapitre 1, le retour au chapitre 2, l'achat relié au code de la partie. Adresse d'essai : https://hadrienbasch.com/petite-ville/boutique/ ; jeu avec le bouton : https://hadrienbasch.com/chatterville/play/?boutique . Un joueur ordinaire ne voit rien.
+- **Essayé** avec un faux Stripe et un PostgreSQL d'essai (33 contrôles) et dans un navigateur (17). Pas essayé : le vrai Stripe, la fonction dans Supabase, un vrai iPhone.
+- **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), choisir le nom de domaine. Puis Claude passe `service` à `true` dans les deux `config.js`.
+- **Avant de vendre** : liste dans `boutique/LISEZMOI.md` (hébergeur, chapitres 2 et 3 hors du dépôt public, mentions légales, voix, licences).
+- Le tableau blanc n'est pas à jour : pas accessible depuis ce compte.
+
 ## 25/12, soir : la partie sauvegardée en ligne (`nouveau/`)
 
 - Demande de l'utilisateur (21 h 35) : « oui sauvegarde », avant la vente. Safari peut effacer la partie après sept jours sans visite.

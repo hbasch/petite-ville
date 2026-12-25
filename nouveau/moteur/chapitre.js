@@ -17,7 +17,7 @@
    noir: 0 à 1                  dans l'étape ou parmi les pas : le soir, les lumières de la ville s'éteignent (les lettres sur le toit de l'hôtel, seulement à 1). Dure le temps de l'étape.
    signal: n                    dans l'étape : le soir, la lampe « signal » de decor.json s'allume n fois, puis attend ; vaut aussi pour les étapes suivantes.
    dresse: "nom" | null         de même, dans l'étape ou parmi les pas : une table de fête, rangée dans « tables » (moteur/tablee.js). */
-import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait } from './comprendre.js';
+import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait } from './comprendre.js'; import * as ACH from './acheter.js';
 const $ = s => document.querySelector(s);
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
@@ -28,10 +28,10 @@ let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, t
 /* ---------- charger ---------- */
 /* histoires/chapitres.json : le nombre de chapitres jouables par ville (1 si elle n'y est pas). Le chapitre en cours est dans « chatter_chapitre_<ville> », l'avancée de chacun dans « chatter_ch<n>_<ville> ». */
 let COMBIEN = null; const cle = (v, n) => `chatter_ch${n}_${v}`;
-/* avant la vente (25/12) : le site public ne propose que le premier chapitre. Ouvrir une fois l'adresse avec « ?complet » rend les autres, pour essayer. */
+/* avant la vente (25/12) : le site public ne propose que le premier chapitre, sauf d'une ville achetée (acheter.js). Ouvrir une fois l'adresse avec « ?complet » rend les autres, pour essayer. */
 if (/[?&]complet\b/.test(location.search)) garder('chatter_complet', 1);
 const PREMIER = location.hostname === 'hadrienbasch.com' && !lire('chatter_complet', 0);
-export const chapitres = v => (PREMIER ? 1 : COMBIEN?.[v] || 1), numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
+export const chapitres = v => (PREMIER && !ACH.possede(v) ? 1 : COMBIEN?.[v] || 1), numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
 export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => json(`langues/chapitres/${ville}-${i}.json`), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), textes(n)]); if (t.mots) await AP.preparer(); if (t.langue === 'zh' && !sait()) syllabaire(await json('langues/syllabes-zh.json'));
   /* les chapitres d'avant : qui commence plus loin a déjà leurs meubles ; là où il y a un mot à mot, leurs mots, leurs voix et leurs phrases à revoir servent encore */
   const avant = await Promise.all(Array.from({ length: n - 1 }, async (_, i) => { const [a, b] = await Promise.all([json(`histoires/${ville}-${i + 1}.json`), t.mots && textes(i + 1)]); for (const e of a.etapes) gagner(e.suite, ville); return { n: i + 1, etape: etapeDe(ville, i + 1), h: a, t: b }; }));
@@ -202,7 +202,7 @@ function reglage() {
 }
 export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(C, J.E.aide); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
   /* le chapitre d'après, s'il existe */
-  let s = $('#chapitresuivant'); if (C.n >= chapitres(C.ville)) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { choisir(C.ville, C.n + 1); relancer(); }; }
+  let s = $('#chapitresuivant'); garder('chatter_fini_' + C.ville, 1); const vendu = C.n >= chapitres(C.ville) && C.n < (COMBIEN?.[C.ville] || 1) && ACH.enVente(); if (C.n >= chapitres(C.ville) && !vendu) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = vendu ? UI[J.E.aide].acheter.replace('{p}', ACH.prix(J.E.aide)) : UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { if (vendu) { location.href = ACH.lien(C.ville, J.E.aide); return; } choisir(C.ville, C.n + 1); relancer(); }; }
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
 export function choixChapitre(v, aide, change) {
   if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre;

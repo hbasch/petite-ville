@@ -199,6 +199,11 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 - **Limite** : ouvrir un code sur un appareil qui avait déjà le sien laisse l'ancienne copie en ligne ; elle n'est pas effacée, un autre appareil peut s'en servir.
 - **Essai** : `node nouveau/atelier/essais/sauvegarde.js` (deux navigateurs et un PostgreSQL d'essai, environ 1 min, mode d'emploi en tête du fichier).
 
+## Les villes achetées
+
+- `moteur/acheter.js` sait quelles villes sont ouvertes (`chatter_achats`), affiche le bouton d'achat à la fin du chapitre 1 et reçoit le retour de la boutique (`#achat=…`). Il s'appelle après `sauvegarde.js`, dont il utilise le code de partie. Réglages : clé `boutique` de `config.js` ; mode d'emploi : `boutique/LISEZMOI.md`.
+- **Une ville nouvelle à vendre** : l'ajouter à `boutique/textes.js`, à `VILLES` de `supabase/functions/boutique/index.ts` et aux images de `boutique/img/`.
+
 ## Mettre en ligne
 
 - Le site laisse le navigateur garder un fichier dix minutes. `index.html` fait donc vérifier les modules et les textes à chaque chargement : une correction arrive dès le premier rechargement, jamais à moitié. **Nouveau module dans `moteur/` : l'ajouter à la liste de `index.html`** (`node nouveau/atelier/essais/fraicheur.mjs` le vérifie).
