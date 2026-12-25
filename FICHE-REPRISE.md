@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, matin : apprendre, premiers pas, rythme et musique dans les trois villes (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 8 h 26) : « Continue à améliorer globalement ». Choix de Claude, après avoir joué comme un nouveau joueur : ce qui était le plus faible, c'est qu'on finissait un chapitre d'Édimbourg, de Coyoacán ou de Montmartre en touchant presque toujours la seule réponse proposée, avec la traduction toujours sous les yeux.
+- **Les aides de Stockholm servent aux trois villes** : toucher un mot pour son sens (3 000 mots, `histoires/<ville>-mots.md`), 123 phrases à remettre dans l'ordre, traduction qui s'efface, réécoute lente. La carte de fin dit d'abord « Tu sais maintenant… ». Réglage pour couper les phrases à retrouver.
+- **Premiers pas** : au téléphone, le jeu dit enfin comment marcher ; toucher le « ! » jaune emmène le joueur à la bonne personne ; toucher la bulle fait avancer le dialogue.
+- **La musique et les bruits du jeu d'origine reviennent** (`moteur/ambiance.js`), avec un réglage « Musique ». Rien de nouveau n'a été généré. Avant une vente : bruits de l'offre gratuite à refaire, licence Suno à vérifier.
+- L'image ne devient plus floue pour rien sur un appareil limité à 30 images par seconde.
+- Aucune histoire ni aucune réplique n'a changé. Les neuf chapitres rejoués par script ; ni vrai iPhone, ni écoute du son. À juger par lui.
+- Règle pour la suite : toute réplique nouvelle de ces villes doit avoir ses mots dans `<ville>-mots.md` (avec le turc pour Montmartre), sinon `chapitres.py` s'arrête.
+
 ## 25/12 : une adresse propre, hadrienbasch.com/chatterville/play/
 
 - Demande de l'utilisateur : « met tout le projet sur un lien plus clean ».
@@ -19,6 +29,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - 17 missions, 185 répliques, 12 habitants bavards, même niveau intermédiaire, sans voix (sa décision du 24/12). Eleni arrive avec son petit-fils Niko, mais lui reproche ses lettres sans réponse ; le père de Belkıs, Hikmet, les avait cachées et gardait la moitié du jardin pour la famille d'Eleni. La clé de sa boîte est le robinet du samovar.
 - Ce qu'on apprend : rapporter les paroles d'un autre au mot près (-diğini söylüyor, -mesini istiyor, -diğini sanmak). Une réplique mal transmise relance le malentendu.
 - **Fil du chapitre 3** : une lettre de Levent à Belkıs, de 1986, jamais ouverte, que le joueur garde. À expliquer alors : pourquoi Hikmet l'a gardée aussi.
+- Le même jour, les deux chapitres ont reçu les aides pour retenir : un sens et parfois une remarque pour chaque mot (`histoires/istanbul-mots.md`, 1 400 formes environ), 25 phrases à retrouver, la traduction qui s'efface et un bilan de fin de chapitre. Sens écrits par Claude, **à juger par lui**.
 - Lien : `nouveau/#istanbul-gouache-jour-ch2`. Joué par script avec les deux aides ; pas sur un vrai iPhone.
 
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)

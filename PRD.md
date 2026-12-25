@@ -75,6 +75,10 @@ Il n’y a ni violence ni échec définitif. Une erreur fait réagir le personna
 ### Comment on apprend
 
 - **Comprendre avant de parler.** On répond d’abord par un geste ou un objet, puis par une phrase, puis au micro.
+- **On touche un mot, on a son sens** (fait le 25 décembre dans les trois villes : environ 3 000 mots, avec une règle en une ligne quand elle aide).
+- **On reconstruit la phrase.** Plusieurs fois par chapitre, le joueur remet lui-même dans l’ordre une phrase déjà vue, ou la dit au micro, au lieu de la lire (123 phrases sur les neuf chapitres). Se tromper ne coûte rien. Un réglage permet de s’en passer.
+- **La traduction s’efface** quand tous les mots d’une réplique ont déjà été vus ; on la touche pour vérifier.
+- **La fin d’un chapitre dit ce qu’on sait faire**, en quatre points, avant la liste des mots.
 - **Chaque mot revient.** Il est entendu au moins trois fois dans son chapitre, réutilisé au suivant et révisé au potager.
 - **Deux niveaux pour une même histoire.** « Je débute » utilise des phrases courtes, « Je me débrouille » des phrases naturelles. Dans un même chapitre, les répliques importantes ont deux versions ; les plus simples sont communes.
 - **On suit toujours l’histoire.** Chaque chapitre s’ouvre sur « L’histoire jusqu’ici » en quelques phrases, et toucher l’objectif ouvre le journal : ce qui est fait, ce qui reste.
@@ -142,7 +146,7 @@ Ville ajoutée le 24 décembre à la demande de l'utilisateur, **pour lui-même*
 - **La traduction qui s'efface.** Quand tous les mots d'une réplique ont déjà été vus, la traduction se cache ; on la touche pour vérifier.
 - **Les sept bougies.** Une révision d'une à deux minutes, tirée du chandelier que les Suédois mettent à leur fenêtre en décembre : sept phrases, une bougie chacune. Une phrase sue revient de plus en plus tard. Un jour manqué n'enlève rien.
 
-Si l'essai lui plaît, ces quatre aides peuvent servir aux autres villes.
+Les trois premières servent aussi à Édimbourg, Coyoacán, Montmartre et Istanbul depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
 
 Un relecteur mexicain et un relecteur français vérifieront la langue et les détails culturels avant toute voix.
 
@@ -211,6 +215,10 @@ La ville est entièrement refaite et les personnages sont gardés. Le style sera
 - **Une seule prise, une fois les textes validés et joués sans voix.** Une réplique changée est une réplique à refaire.
 - **Jamais de voix robot.** Une réplique non enregistrée reste muette.
 - **À refaire avant la vente :** les anciennes voix anglaises créées avec l’offre gratuite d’ElevenLabs, [interdites d’usage commercial](https://elevenlabs.io/docs/overview/administration/billing). Celles de l’histoire d’Édimbourg, chapitres 1 et 2, viennent de l’offre payante et sont utilisables.
+
+### Musique et bruits de la ville
+
+Le nouveau jeu reprend la musique et les bruits du jeu d’origine : un air en ville, un autre pendant une conversation, la fontaine quand on s’en approche, le chat, la clochette et la caisse des boutiques. Ils s’effacent sous une voix et se taisent quand on parle au micro. La musique se coupe dans les réglages.
 
 ### Micro
 
@@ -289,7 +297,7 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 | Beau mais lent sur téléphone | Mesure sur l’iPhone 13 mini à chaque étape |
 | Langue fausse ou clichés | Relecture attentive par Claude, puis correction selon les retours des joueurs (22/12 : pas de relecteur natif) |
 | Peu de joueurs | Chapitres gratuits publics avant de finir le contenu payant |
-| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; refaire les voix gratuites |
+| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; refaire les voix et les bruits générés avec l’offre gratuite |
 
 ## Règles qui restent vraies
 

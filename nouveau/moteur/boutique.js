@@ -1,7 +1,7 @@
 /* Les deux magasins de chaque ville : on y entre par la porte d'une façade, on touche un objet, on demande le prix, on choisit la couleur et on compte la monnaie, tout dans la langue apprise.
    On peut aussi y travailler : quatre clients demandent un objet, il faut leur donner le bon.
    Ce module a la même forme que maison.js (actif, charger, installer, parler, pas, cadrer…) : jeu.js s'adresse à l'un ou à l'autre. Décors : maisons/epicerie et maisons/bazar (atelier/magasin.py). Textes : langues/boutique.json. */
-import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import * as AC from './achats.js'; import { ouverte } from './maison.js';
+import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import { bruit } from './ambiance.js'; import * as AC from './achats.js'; import { ouverte } from './maison.js';
 const { $, el, json, CATALOGUE, phrase, u } = AC;
 /* dans chaque ville : [les affaires de chat, le bazar]. « ou » : l'enseigne de la façade et l'endroit de la porte ; « qui » : un habitant de l'histoire, ou un modèle à rhabiller */
 const HOTES = {
@@ -71,7 +71,7 @@ async function acheter(o) {
   if (await proposer([phrase('prends'), phrase('cher')])) { dit(phrase('plustard')); await proposer([phrase('revoir')]); return; }
   if (AC.argent() < c.prix) { dit(phrase('pauvre')); if (await proposer([phrase('aider'), phrase('revoir')]) === 0) await travailler(); return; }
   let t = null; if (c.teint) { dit(phrase('couleur')); const l = AC.melange(Object.keys(AC.couleurs())).slice(0, 4); t = l[await proposer(l.map(c => phrase('encoul', { c })))]; }
-  await payer(c.prix); AC.depenser(c.prix); AC.recevoir(o, t); IU.sons.bravo(); dit(phrase('voila')); etal(); await proposer([phrase('merci')]); await carte(o, t);
+  await payer(c.prix); AC.depenser(c.prix); AC.recevoir(o, t); bruit('caisse'); dit(phrase('voila')); etal(); await proposer([phrase('merci')]); await carte(o, t);
 }
 /* compter la monnaie : le montant est dit en toutes lettres, on donne les pièces */
 function payer(n) {
