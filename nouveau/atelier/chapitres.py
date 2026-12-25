@@ -2,9 +2,9 @@
 Les répliques ne se corrigent que dans histoires/ : relancer ensuite ce script. Clé d'une réplique : scène.rang (« 5.7 »)."""
 import json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__)); TEXTES, SORTIE = ICI + '/../../histoires/', ICI + '/../langues/chapitres/'
-VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es', 'tr']), 'edimbourg': ('en', ['fr', 'es']), 'istanbul': ('tr', ['en', 'fr']), 'stockholm': ('sv', ['fr', 'en', 'es']), 'perouse': ('it', ['fr', 'en', 'es'])}
-FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1', 'istanbul': 'istanbul-1', 'stockholm': 'stockholm-1', 'perouse': 'perouse-1'}
-SELIT = {'stockholm': 'fr'}   # une colonne de plus, « Se lit » : la prononciation écrite pour cette langue d'aide
+VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es', 'tr']), 'edimbourg': ('en', ['fr', 'es']), 'istanbul': ('tr', ['en', 'fr']), 'stockholm': ('sv', ['fr', 'en', 'es']), 'perouse': ('it', ['fr', 'en', 'es']), 'suzhou': ('zh', ['fr', 'en', 'es'])}
+FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1', 'istanbul': 'istanbul-1', 'stockholm': 'stockholm-1', 'perouse': 'perouse-1', 'suzhou': 'suzhou-1'}
+SELIT = {'stockholm': 'fr', 'suzhou': '*'}   # une colonne de plus, « Se lit » : la prononciation écrite pour cette langue d'aide ; « * » : pour toutes, et composée ici avec le lexique (le pinyin)
 QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafor', 'Okafor': 'okafor', 'Monsieur Okafor': 'okafor', 'Sam': 'sam', 'Doña Meche': 'meche', 'Cliente': 'meche', 'Rosa': 'rosa', 'Don Leo': 'leo', 'Leo': 'leo', 'Tom': 'tom', 'Pemberton': 'pemberton', 'Monsieur Pemberton': 'pemberton', 'Mrs Patel': 'patel', 'Fiona': 'fiona', 'Jack': 'jack', 'PC Jones': 'jones', 'Mr Okafor': 'okafor', 'Mr Pemberton': 'pemberton', 'Mrs Brodie': 'brodie', 'Opératrice': 'operator', 'Ciré jaune': 'thief', 'Agent Morel': 'jones', 'Madame Brodie': 'brodie', 'Oficial Juárez': 'jones', 'Don Ernesto': 'pemberton', 'Mr Fraser': 'fraser', 'Mrs MacLeod': 'macleod', 'Le chat': 'chat'}
 QUI |= {'Belkıs Teyze': 'belkis', 'Tahsin Usta': 'tahsin', 'Memur Cihan': 'cihan', 'Selim': 'selim', 'Levent Kaptan': 'levent', 'Figen': 'figen', 'Pertev Bey': 'pertev', 'Okan Bey': 'okan', 'Nermin Hanım': 'nermin'}   # Istanbul
 QUI |= {'Eleni': 'eleni', 'Niko': 'niko'}   # Istanbul, chapitre 2
@@ -15,6 +15,7 @@ QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 
 QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 QUI |= {'Basile': 'basile', 'Sacha': 'sacha'}   # Montmartre, chapitre 3
 QUI |= {'Tommaso': 'tom', 'Samuele': 'sam', 'Fiamma': 'fiona', 'Dottor Okafor': 'okafor', 'Bartoli': 'pemberton', 'Brunella': 'brodie', 'Vigile Gianni': 'jones', 'Gianni': 'jones', 'Cacao': 'chat'}   # Perugia
+QUI |= {'Li nainai': 'brodie', 'Wang shifu': 'tom', 'Xiao Mei': 'fiona', 'Dr Ou': 'okafor', 'Zhao laoshi': 'pemberton', 'Lao Zhou': 'leo', 'Zhang jingguan': 'jones', 'Xiao Long': 'thief', 'Liu ayi': 'rosa', 'Tangyuan': 'chat', 'Xiao Ma': 'sam', 'Xiao Xue': 'xue', 'A Yue': 'ayue', 'La dame en rouge': 'ayue', 'La maman': 'mere'}   # Suzhou
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
 NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo', 'Perugia', 'Adele']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
 # ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc
@@ -56,7 +57,29 @@ def lexique(nom, aides, selit):
         assert m == m.lower() and m not in l and len(textes) == n and all(textes), (nom, titre, m, textes); l[m] = textes
     assert set(notes) | set(selon) <= set(mots), (set(notes) | set(selon)) - set(mots); return mots, notes, selon
 
+LEXIQUE = {}   # les mots du chinois, qui s'écrit sans espaces : rempli avant de découper
+def chinois(texte):
+    """[(début, fin, mot)] : à chaque caractère, le plus long mot du lexique, comme dans moteur/apprendre.js ; {n} et {国} restent entiers, avec None"""
+    out, i = [], 0
+    while i < len(texte):
+        j = texte.index('}', i) + 1 if texte[i] == '{' else next((j for j in range(min(len(texte), i + 6), i, -1) if texte[i:j] in LEXIQUE), i + 1)
+        if texte[i] == '{' or texte[i:j] in LEXIQUE or texte[i].isalnum(): out.append((i, j, None if texte[i] == '{' else texte[i:j]))
+        i = j
+    return out
+
+PONCTUATION = {'，': ', ', '。': '. ', '？': '? ', '！': '! ', '……': '… ', '：': ': ', '、': ', ', '“': ' “', '”': '” '}
+def pinyin(texte, selon):
+    """la ligne de pinyin d'une réplique : les mots du lexique séparés par des espaces, une majuscule en début de phrase"""
+    out, fin, debut = '', 0, True
+    for i, j, m in [*chinois(texte), (len(texte), len(texte), None)]:
+        signes = re.sub('……|.', lambda s: PONCTUATION[s[0]], texte[fin:i]); out = out + (' ' if fin and not signes and i < len(texte) else '') + signes; debut = debut or bool(re.search('[.?!]|: +“', signes)); fin = j
+        if i == len(texte): break
+        lu = texte[i:j] if m is None else next((x[-1] for x in selon.get(m, []) if x[0] in texte and texte.index(x[0]) + x[0].index(m) == i), LEXIQUE[m][-1])
+        out += lu[0].upper() + lu[1:] if debut else lu; debut = False
+    return re.sub(r' +(?=[”,.?!:…])', '', re.sub(' +', ' ', out)).strip()
+
 def decouper(texte, langue):
+    if langue == 'zh': return [m for _, _, m in chinois(texte) if m]
     return re.findall(MOT.get(langue, r"[^\W\d_]+"), minuscules(re.sub(r'\{[^}]+\}', '', texte).replace('’', "'"), langue))
 
 # où l'on cherche un bout de phrase (« Selon la phrase ») : en minuscules, apostrophes droites, « ^ » marque le début ; comme dans moteur/apprendre.js
@@ -64,7 +87,8 @@ cherche = lambda texte, langue: '^' + minuscules(texte, langue).replace('’', "
 
 def mots_du_chapitre(mots, noms, textes, langue):
     """les entrées du lexique qui servent dans ce chapitre ; s'arrête si un mot n'a pas de sens (une expression, « hej då », compte pour ses mots)"""
-    connus = {w for m in mots for w in decouper(m, langue)} | {w for n in noms for w in decouper(n, langue)}
+    if langue == 'zh': connus = set(mots)
+    else: connus = {w for m in mots for w in decouper(m, langue)} | {w for n in noms for w in decouper(n, langue)}
     dits = {w for t in textes for w in decouper(t, langue)}; assert dits <= connus, ('sans sens', sorted(dits - connus))
     return {m: q for m, q in mots.items() if set(decouper(m, langue)) <= dits}
 
@@ -81,12 +105,15 @@ def voix(langue, *textes):
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     for ville, (langue, aides) in VILLES.items():
-        nom, n, colonnes, vus = FICHIERS[ville][:-2], 1, aides + (['selit'] if ville in SELIT else []), set()
+        nom, n, colonnes, vus = FICHIERS[ville][:-2], 1, aides + (['selit'] if ville in SELIT and SELIT[ville] != '*' else []), set()
         while os.path.exists(TEXTES + f'{nom}-{n}.md'):
             f = f'{nom}-{n}'; a, b = repliques(f, colonnes), repliques(f + '-niveau2', colonnes); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
             d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', colonnes)}
             if ville in SELIT: d['selit'] = SELIT[ville]
             mots, notes, selon = lexique(nom, aides, ville in SELIT)
+            if SELIT.get(ville) == '*':
+                LEXIQUE.clear(); LEXIQUE.update(mots)
+                for t in [t for r in d['repliques'].values() for t in r['niveaux']] + [t for l in d['bavardages'].values() for m in l for t in m]: t.append(pinyin(t[0], selon))
             if mots:
                 noms = [q['nom'] for q in json.load(open(ICI + '/../personnages/personnages.json', encoding='utf-8')).values() if q.get('nom')] + list(QUI) + NOMS
                 dits = [t[0] for r in d['repliques'].values() for t in r['niveaux']] + [t[0] for l in d['bavardages'].values() for m in l for t in m]; d['mots'] = mots_du_chapitre(mots, noms, dits, langue)

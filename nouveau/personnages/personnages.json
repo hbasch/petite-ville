@@ -9,6 +9,7 @@
   "okafor": {"nom": "Mr Okafor", "h": 1.64, "bras": {"x": 0.15, "y": 0.56, "ay": 0.47}, "taille": 0.4, "menton": 0.7, "yeux": [], "os": {"epaule": [0.2856, 1.0661, -0.0019], "coude": [0.4545, 0.8404, -0.0137], "angle": 0.643, "repos": 0.26}},
   "chat": {"nom": "", "modele": "cat", "h": 0.55, "fixe": true},
   "misse": {"nom": "Misse", "modele": "minou", "h": 0.66, "robe": "roux", "felin": true, "pose": "assis"},
+  "tangyuan": {"nom": "汤圆 Tāngyuán", "modele": "minou", "h": 0.66, "robe": "blanc", "felin": true, "pose": "assis"},
   "cacao": {"nom": "Cacao", "modele": "minou", "h": 0.66, "robe": "noir", "felin": true, "pose": "assis"},
   "chien": {"nom": "", "modele": "chien", "h": 0.62, "fixe": true},
   "pemberton": {"nom": "Mr Pemberton", "h": 1.6, "bras": {"x": 0.15, "y": 0.54, "ay": 0.47}, "taille": 0.28, "menton": 0.65, "yeux": [], "os": {"epaule": [0.2851, 1.0265, -0.0415], "coude": [0.4885, 0.7898, -0.0448], "angle": 0.71, "repos": 0.36}},
