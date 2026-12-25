@@ -336,9 +336,9 @@ Il demande aussi une vente sur une page internet, et à plusieurs endroits à la
 - **Décidé par lui (25/12, 20 h 41)** : itch.io d'abord ; prix plus bas sur sa page que sur itch.io, et le dire ; seul le chapitre 1 reste proposé sur le site public (fait) ; il a une micro-entreprise.
 - **À décider ou à faire par lui** : le prix de toutes les villes, compte Stripe, paiement itch.io, licences Suno et Meshy.
 
-**Boutique construite en mode test le 25/12**, à la demande de l'utilisateur : « construis la boutique sur un autre site comme on avait fait pour dumbphones ». Dossier `boutique/`, indépendant du jeu, à déplacer chez un hébergeur qui permet la vente.
+**Boutique construite en mode test le 25/12**, à la demande de l'utilisateur : « construis la boutique sur un autre site comme on avait fait pour dumbphones ». Dossier `boutique/`, indépendant du jeu, publié à terme sur **boutique.hadrienbasch.com** (choix de l'utilisateur, 25/12), chez Cloudflare.
 
-- Parcours : fin du chapitre 1, « Continuer l'histoire · 7,99 € », paiement, retour au chapitre 2. Ni compte ni mot de passe : l'achat est relié au code de la partie, qui le rouvre sur cinq parties au plus. Un remboursement referme la ville.
+- Parcours : fin du chapitre 1, « Continuer l'histoire · 7,99 € », paiement, retour au chapitre 2. Ni compte ni mot de passe : l'achat est relié au code de la partie, qui le rouvre sur cinq parties au plus. Pas de remboursement pour un changement d'avis (utilisateur, 26/12) : une case à cocher avant de payer, comme la loi le demande ; une ville qui ne marche pas reste remboursée, et se referme.
 - Aujourd'hui : répétition sans Stripe, bouton d'achat visible seulement avec `?boutique`. Installation et liste avant l'ouverture : `boutique/LISEZMOI.md`.
 
 ## Étapes de fabrication

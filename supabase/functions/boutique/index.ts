@@ -7,7 +7,7 @@
 //   STRIPE_GERE            « 1 » : Stripe Managed Payments (Stripe s'occupe de la TVA dans le monde), une fois activé dans son compte.
 //
 // La page envoie { action } :
-//   payer  { ville, langue }  → { url }           la page de paiement ; le prix est fixé ici, jamais par la page
+//   payer  { ville, langue, accord } → { url }    la page de paiement ; le prix est fixé ici, jamais par la page ; sans l'accord, pas de paiement
 //   ouvrir { achat, code? }   → { ville, etat }   « paye », « rembourse » ou « attente » ; relie l'achat à la partie dont on a le code
 //   villes { code }           → { villes }        les villes payées de cette partie, avec leur numéro d'achat
 //
@@ -15,7 +15,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ORIGINS = ['https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1'];
+const ORIGINS = ['https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://boutique.hadrienbasch.com', 'http://localhost', 'http://127.0.0.1'];
 const PRIX = 799, DEVISE = 'eur'; // en centimes, toutes taxes comprises ; à garder d'accord avec boutique/config.js
 const VILLES: Record<string, string> = { edimbourg: 'Edinburgh', coyoacan: 'Coyoacán', paris: 'Montmartre', perouse: 'Perugia', paraty: 'Paraty', suzhou: 'Suzhou', stockholm: 'Stockholm', istanbul: 'Istanbul' };
 const STRIPE = Deno.env.get('STRIPE_URL') || 'https://api.stripe.com'; // remplaçable pour les essais
@@ -40,6 +40,12 @@ async function stripe(chemin: string, corps?: Record<string, string>) {
   return d;
 }
 
+// Vente sans rétractation (Code de la consommation, L221-28, 13°) : l'acheteur coche l'accord sur la boutique, Stripe en garde la date, et le reçu le lui confirme.
+const CONFIRME: Record<string, string> = {
+  en: 'Access opened right away at your request: you agreed to lose your 14-day right to withdraw from this purchase.',
+  fr: 'Accès ouvert tout de suite à ta demande : tu as accepté de perdre ton droit de rétractation de 14 jours pour cet achat.',
+  es: 'Acceso abierto de inmediato a petición tuya: aceptaste perder tu derecho de desistimiento de 14 días para esta compra.',
+};
 async function payer(ville: string, langue: string) {
   const boutique = secret('BOUTIQUE_URL') || 'https://hadrienbasch.com/petite-ville/boutique/';
   const l = ['en', 'fr', 'es'].includes(langue) ? langue : 'en';
@@ -53,6 +59,8 @@ async function payer(ville: string, langue: string) {
     'line_items[0][price_data][product_data][name]': 'Chatterville · ' + VILLES[ville],
     'line_items[0][price_data][product_data][tax_code]': 'txcd_10201000', // jeu vidéo, accès permanent
     'metadata[ville]': ville,
+    'metadata[accord]': new Date().toISOString() + ' ' + l,
+    'payment_intent_data[description]': 'Chatterville · ' + VILLES[ville] + '. ' + CONFIRME[l],
     success_url: `${boutique}?l=${l}&achat={CHECKOUT_SESSION_ID}`,
     cancel_url: `${boutique}?l=${l}&ville=${ville}&annule=1`,
     ...(secret('STRIPE_GERE') === '1' ? { 'managed_payments[enabled]': 'true' } : {}),
@@ -118,6 +126,7 @@ Deno.serve(async (req) => {
     if (d.action === 'payer') {
       const ville = String(d.ville || '');
       if (!Object.hasOwn(VILLES, ville)) return json(400, { error: 'ville' });
+      if (d.accord !== true) return json(400, { error: 'accord' });
       return json(200, { url: await payer(ville, String(d.langue || 'en')) });
     }
     if (d.action === 'ouvrir') {

@@ -25,6 +25,27 @@ Ouvrir https://hadrienbasch.com/chatterville/play/?boutique : le bouton d'achat 
 
 Textes en anglais, français et espagnol, villes et nombre de missions : `textes.js`. Brancher Stripe : `supabase/LISEZMOI.md`, « La boutique ».
 
+## Pas de remboursement si on change d'avis
+
+Décision de l'utilisateur, 26/12, 0 h 48 : « pas de remboursement ou peut-être 24 h, sinon les gens peuvent jouer et rembourser ». La boutique applique le premier choix.
+
+- **La loi** (Code de la consommation, L221-28, 13°) : pour un contenu numérique ouvert tout de suite, les 14 jours tombent si l'acheteur donne son accord exprès, reconnaît perdre ce droit, et en reçoit la confirmation. D'où la case avant le paiement, jamais cochée d'avance : la retirer rendrait les 14 jours à l'acheteur. La fonction refuse un paiement sans elle, et Stripe garde la date de l'accord (`metadata[accord]`).
+- **La confirmation** est écrite dans la description du paiement. À vérifier avec Stripe : qu'elle apparaît bien dans le reçu envoyé par e-mail (à activer dans ses réglages) ; sinon, envoyer un e-mail.
+- **Une ville qui ne marche pas** se répare ou se rembourse : c'est la garantie légale, aucune case ne l'enlève.
+- **Avec Stripe Managed Payments**, Stripe peut rembourser lui-même, dans les 60 jours, un achat non reçu, défectueux ou non autorisé. Il n'examine pas les simples changements d'avis, sauf droit de rétractation du pays de l'acheteur, et ses règles passent avant celles de la boutique ([règles](https://support.link.com/questions/requesting-a-refund-for-a-sold-through-link-payment), [réglage](https://support.stripe.com/questions/managed-payments-transaction-support-refunds-and-order-management) : choisir « Email me for approval », et répondre sous 48 heures).
+
+## L'adresse de la boutique : boutique.hadrienbasch.com
+
+Choix de l'utilisateur, 25/12, 23 h 24. Pas encore installée. Le dossier `boutique/` est publié tel quel par Cloudflare Pages, qui le remet à jour à chaque changement de `main`. Les serveurs de noms de hadrienbasch.com ne changent pas.
+
+1. https://dash.cloudflare.com , « Workers & Pages », créer une application, puis suivre le lien vers Pages et « Import an existing Git repository ». Choisir `hbasch/petite-ville`, donner accès à ce dépôt seulement.
+2. Réglages : branche `main`, commande de fabrication `exit 0`, dossier publié (« Build output directory ») `boutique`. L'adresse obtenue finit par `.pages.dev`.
+3. Dans le projet, « Custom domains », « Set up a custom domain », `boutique.hadrienbasch.com`. **Avant** l'étape 4, sinon l'adresse répond par une erreur 522.
+4. Là où se gèrent les DNS de hadrienbasch.com : un enregistrement CNAME, nom `boutique`, valeur : l'adresse en `.pages.dev`.
+5. Claude vérifie, puis change `adresse` dans `config.js` ; `BOUTIQUE_URL` = `https://boutique.hadrienbasch.com/` dans les secrets Supabase quand Stripe est branché.
+
+Sources : [HTML simple](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [domaine](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+
 ## Vérifier
 
 - `PG=postgresql://… node outils/tests/boutique.mjs` : la vraie fonction et le vrai SQL, avec un faux Stripe.
@@ -32,8 +53,8 @@ Textes en anglais, français et espagnol, villes et nombre de missions : `textes
 
 ## Avant d'ouvrir pour de vrai
 
-- **Un autre hébergeur** : GitHub Pages interdit les sites de vente. Cloudflare conseillé, avec un nom de domaine. Poser ensuite `BOUTIQUE_URL` et changer `adresse` dans `config.js`.
+- **Un autre hébergeur** : GitHub Pages interdit les sites de vente. Voir « L'adresse de la boutique ».
 - **Sortir les chapitres 2 et 3 du dépôt public** et ne les servir qu'aux acheteurs. Aujourd'hui l'achat ouvre le bouton, il ne protège pas les fichiers, et `?complet` ouvre tout.
-- **Compléter `mentions.html`** (surligné) : SIRET, adresse, e-mail, hébergeur, médiateur. Faire confirmer la règle de remboursement de 14 jours par l'utilisateur.
+- **Compléter `mentions.html`** (surligné) : SIRET, adresse, e-mail, hébergeur, médiateur.
 - Voix finies, licences Suno et Meshy vérifiées, clé Stripe réelle, un vrai achat et un vrai remboursement, essai sur un vrai iPhone.
 - Décider ce que devient un achat quand le joueur efface sa partie (aujourd'hui, le lien reçu sur la page d'achat rouvre la ville).

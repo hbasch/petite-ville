@@ -11,7 +11,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Demande de l'utilisateur (23 h 05) : « oui construis la boutique sur un autre site comme on avait fait pour dumbphones.Fr ». Prix décidé par lui : 7,99 € la ville.
 - **Fait** : une page en trois langues avec les huit villes, le bouton d'achat à la fin du chapitre 1, le retour au chapitre 2, l'achat relié au code de la partie. Adresse d'essai : https://hadrienbasch.com/petite-ville/boutique/ ; jeu avec le bouton : https://hadrienbasch.com/chatterville/play/?boutique . Un joueur ordinaire ne voit rien.
 - **Essayé** avec un faux Stripe et un PostgreSQL d'essai (33 contrôles) et dans un navigateur (17). Pas essayé : le vrai Stripe, la fonction dans Supabase, un vrai iPhone.
-- **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), choisir le nom de domaine. Puis Claude passe `service` à `true` dans les deux `config.js`.
+- **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), installer l'adresse qu'il a choisie à 23 h 24, **boutique.hadrienbasch.com** (Cloudflare Pages, étapes dans `boutique/LISEZMOI.md`). Puis Claude passe `service` à `true` dans les deux `config.js`.
+- **26/12, 0 h 48 (utilisateur)** : pas de remboursement si on change d'avis (24 h en repli). Case à cocher avant le paiement ; règles dans `boutique/LISEZMOI.md`.
 - **Avant de vendre** : liste dans `boutique/LISEZMOI.md` (hébergeur, chapitres 2 et 3 hors du dépôt public, mentions légales, voix, licences).
 - Le tableau blanc n'est pas à jour : pas accessible depuis ce compte.
 
