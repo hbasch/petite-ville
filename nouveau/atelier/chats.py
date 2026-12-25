@@ -59,7 +59,8 @@ def noirblanc(): return mel(fond('#2b2a33'), '#f8f3ea', np.maximum.reduce([ventr
 def calico():
     a = mel(fond('#faf4e8'), '#d9803a', lisse(.02, .08, B1) * lisse(.24, .34, Z)); a = mel(a, '#3a3238', lisse(.08, .14, bruit(3.6, 9.)) * lisse(.26, .36, Z)); g = tete * lisse(.66, .74, Z + B2 * .03); a = mel(a, '#d9803a', g * (X > .02)); a = mel(a, '#3a3238', g * (X < -.02)); a = mel(a, '#d9803a', queue * lisse(.0, .2, np.sin(Z * 22))); return mel(a, '#faf4e8', np.maximum.reduce([museau, liste, bas]))
 def siamois(): masque = lisse(.24, .12, np.hypot(X, Z - .62)) * lisse(-.42, -.49, Y); return mel(fond('#efe2cb'), '#6b4c3d', np.maximum.reduce([masque, queue, lisse(.2, .08, Z), tete * lisse(.88, .93, Z)]) * .92)
-ROBES = {'tigre': (lambda: tigre('#b08a62', '#5f4631', '#f1e3cb'), '#a8c84e', '#d98a80'), 'gris': (lambda: tigre('#98a0aa', '#5c636f', '#eef0f0'), '#e0b83c', '#c98a8a'), 'noirblanc': (noirblanc, '#8fd06a', '#e79a9a'), 'calico': (calico, '#d9b23a', '#e79a9a'), 'siamois': (siamois, '#6fb4e6', '#5c4238'), 'noir': (lambda: mel(fond('#34323c'), '#4b4856', lisse(.1, .4, B1)), '#f2c43c', '#4a3f48')}
+ROBES = {'tigre': (lambda: tigre('#b08a62', '#5f4631', '#f1e3cb'), '#a8c84e', '#d98a80'), 'gris': (lambda: tigre('#98a0aa', '#5c636f', '#eef0f0'), '#e0b83c', '#c98a8a'), 'noirblanc': (noirblanc, '#8fd06a', '#e79a9a'), 'calico': (calico, '#d9b23a', '#e79a9a'), 'siamois': (siamois, '#6fb4e6', '#5c4238'), 'noir': (lambda: mel(fond('#34323c'), '#4b4856', lisse(.1, .4, B1)), '#f2c43c', '#4a3f48'),
+    'roux': (lambda: tigre('#dd8a3e', '#a5541f', '#fbeed8'), '#7fbf5a', '#e08d84')}   # Misse, le chat de l'histoire de Stockholm
 from PIL import Image
 os.makedirs(ICI + '/../personnages/robes', exist_ok=True)
 for nom, (f, oeil, nez) in ROBES.items():
@@ -73,5 +74,5 @@ import sys
 if len(sys.argv) > 1:
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.render.resolution_x, sc.render.resolution_y = 1200, 620; w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.8, .85, .95, 1)
     for i, nom in enumerate(ROBES):
-        q = o.copy(); q.data = me.copy(); sc.collection.objects.link(q); k = mat.copy(); k.node_tree.nodes['Image Texture'].image = bpy.data.images.load(f'{os.path.abspath(ICI)}/../personnages/robes/{nom}.jpg'); q.data.materials[0] = k; q.location = ((i % 3 - 1) * 1.25, 0, -(i // 3) * 1.25); q.rotation_euler = (0, 0, (.0, .6, -.8, .45, -.5, 1.2)[i])
+        q = o.copy(); q.data = me.copy(); sc.collection.objects.link(q); k = mat.copy(); k.node_tree.nodes['Image Texture'].image = bpy.data.images.load(f'{os.path.abspath(ICI)}/../personnages/robes/{nom}.jpg'); q.data.materials[0] = k; q.location = ((i % 3 - 1) * 1.25, 0, -(i // 3) * 1.25); q.rotation_euler = (0, 0, (.0, .6, -.8, .45, -.5, 1.2)[i % 6])
     bpy.data.objects.remove(o); l = bpy.data.lights.new('s', 'SUN'); l.energy = 3; ls = bpy.data.objects.new('s', l); ls.rotation_euler = (.7, .3, 0); sc.collection.objects.link(ls); c = bpy.data.cameras.new('c'); c.lens = 60; co = bpy.data.objects.new('c', c); co.location = (0, -7.2, .9); co.rotation_euler = (1.47, 0, 0); sc.collection.objects.link(co); sc.camera = co; sc.render.filepath = sys.argv[1]; bpy.ops.render.render(write_still=True)

@@ -1489,6 +1489,35 @@
      "KOMM, MIS-sé ! gou NATT"
     ]
    ]
+  ],
+  "chat": [
+   [
+    [
+     "Mjau!",
+     "Miaou !",
+     "Meow!",
+     "¡Miau!",
+     "MYAOU"
+    ]
+   ],
+   [
+    [
+     "Mjau! Mjau!",
+     "Miaou ! Miaou !",
+     "Meow! Meow!",
+     "¡Miau! ¡Miau!",
+     "MYAOU ! MYAOU"
+    ]
+   ],
+   [
+    [
+     "Mjau…",
+     "Miaou…",
+     "Meow…",
+     "Miau…",
+     "MYAOU"
+    ]
+   ]
   ]
  },
  "selit": "fr",
@@ -1865,6 +1894,12 @@
    "mi",
    "minn"
   ],
+  "mjau": [
+   "miaou",
+   "meow",
+   "miau",
+   "MYAOU"
+  ],
   "mjöl": [
    "farine",
    "flour",
@@ -1991,12 +2026,6 @@
    "sueco",
    "SVÈNN-ska"
   ],
-  "säg": [
-   "dis",
-   "say",
-   "di",
-   "SÈY"
-  ],
   "så": [
    "si, tellement",
    "so",
@@ -2008,6 +2037,12 @@
    "saw",
    "vi",
    "SÔG"
+  ],
+  "säg": [
+   "dis",
+   "say",
+   "di",
+   "SÈY"
   ],
   "tack": [
    "merci, s'il te plaît",
@@ -2022,9 +2057,9 @@
    "TÉ"
   ],
   "till": [
-   "à, vers",
-   "to",
-   "a",
+   "pour, vers, à, jusqu'à",
+   "for, to",
+   "para, a, hasta",
    "till"
   ],
   "titta": [
@@ -2129,17 +2164,17 @@
    "izquierda",
    "VÈNN-stèr"
   ],
-  "är": [
-   "suis, es, est",
-   "am, are, is",
-   "soy, eres, es, está",
-   "è"
-  ],
   "åh": [
    "oh",
    "oh",
    "ay",
    "ô"
+  ],
+  "är": [
+   "suis, es, est, sommes",
+   "am, are, is",
+   "soy, eres, es, está, somos",
+   "è"
   ]
  },
  "remarques": {
@@ -2284,14 +2319,19 @@
    "Viene de «snäll», amable."
   ],
   "fika": [
-   "Un café, quelque chose de sucré, et du temps pour parler.",
-   "Coffee, something sweet, and time to talk.",
-   "Un café, algo dulce y tiempo para hablar."
+   "Un café, quelque chose de sucré, et du temps pour parler. Aussi un verbe : vill du fika?",
+   "Coffee, something sweet, and time to talk. Also a verb: vill du fika?",
+   "Un café, algo dulce y tiempo para hablar. También es un verbo: vill du fika?"
   ],
   "varsågod": [
    "Se dit quand on donne quelque chose.",
    "Said when you hand something over.",
    "Se dice al dar algo."
+  ],
+  "till": [
+   "Pour quelqu'un (till dig), vers un lieu (till kaféet), jusqu'à un nombre (till tio).",
+   "For someone (till dig), to a place (till kaféet), up to a number (till tio).",
+   "Para alguien (till dig), hacia un lugar (till kaféet), hasta un número (till tio)."
   ]
  },
  "voix": {

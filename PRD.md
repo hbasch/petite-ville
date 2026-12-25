@@ -136,17 +136,20 @@ Ville ajoutée le 24 décembre à la demande de l'utilisateur, **pour lui-même*
 | Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
 | --- | --- | --- | --- |
 | 1. La brioche disparue | Un pari avec Maya : une journée entière en suédois. La fika chez Tom, le premier client, les bougies de Sam, la pâte avec Rosa, l'enquête chez Birgitta | Saluer, remercier, se présenter, commander, compter jusqu'à cinq, trois couleurs, le chemin, « où est… ? », « je ne comprends pas » | Jouable, voix des habitants |
+| 2. Le paquet sans nom | Le matin de Noël, le dernier paquet de Birgitta n'a plus de nom : l'encre a coulé. On demande à toute la place « C'est pour toi ? ». Chacun dit non, chacun parle de trois heures, Misse vole le paquet, et Leo passe Noël tout seul. À trois heures, la table de six devient une table de sept, et le paquet a un destinataire : toi | Demander à qui est quelque chose et de la part de qui, compter jusqu'à dix, dire l'heure, dire où on habite, inviter quelqu'un, le froid et le chaud | Jouable le 25 décembre, à juger par l'utilisateur ; 28 phrases ont une voix |
 
 **Ce qui change pour un débutant complet :** un seul niveau, des phrases de deux à cinq mots, chaque mot repris au moins trois fois, la prononciation écrite sous chaque phrase, un bouton pour réécouter lentement, et une dernière scène sans traduction pour mesurer ce qui est resté.
 
 **Ce qui aide à retenir** (ajouté le 24 décembre au soir, quand l'utilisateur a demandé d'améliorer encore ; choix de Claude, à juger par lui) :
 
-- **Le mot à mot.** On touche un mot suédois : son sens, sa prononciation, parfois une règle en une ligne. Les 108 mots du chapitre y sont.
-- **La phrase à retrouver.** Dix-neuf fois dans le chapitre, le joueur reconstruit lui-même une phrase déjà vue, avec les mots mélangés ou au micro, au lieu de la lire. Se tromper ne coûte rien, et la réponse est toujours à portée.
+- **Le mot à mot.** On touche un mot suédois : son sens, sa prononciation, parfois une règle en une ligne. Les 138 mots des deux chapitres y sont.
+- **La phrase à retrouver.** Dix-neuf fois dans le chapitre 1, dix fois dans le chapitre 2, le joueur reconstruit lui-même une phrase déjà vue, avec les mots mélangés ou au micro, au lieu de la lire. Se tromper ne coûte rien, et la réponse est toujours à portée.
 - **La traduction qui s'efface.** Quand tous les mots d'une réplique ont déjà été vus, la traduction se cache ; on la touche pour vérifier.
 - **Les sept bougies.** Une révision d'une à deux minutes, tirée du chandelier que les Suédois mettent à leur fenêtre en décembre : sept phrases, une bougie chacune. Une phrase sue revient de plus en plus tard. Un jour manqué n'enlève rien.
 
-Les trois premières servent aussi à Édimbourg, Coyoacán, Montmartre et Istanbul depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
+**Règle d'écriture des chapitres suivants :** l'histoire repart de la dernière scène du chapitre d'avant, et rappelle en une carte ce qui s'est passé. Une trentaine de mots nouveaux au plus, chacun repris au moins trois fois ; tout le reste vient des chapitres d'avant. Une seule phrase clé porte l'intrigue (« Är det till dig? » au chapitre 2). La dernière scène se joue sans aide.
+
+Les trois premières aides servent aussi à Édimbourg, Coyoacán, Montmartre et Istanbul depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
 
 Un relecteur mexicain et un relecteur français vérifieront la langue et les détails culturels avant toute voix.
 
