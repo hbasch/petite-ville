@@ -1,4 +1,5 @@
-/* Les chats errants de la place : on leur parle, on les nourrit, et quand ils ont trois cœurs on peut leur demander de vivre avec soi. Un chat adopté suit le joueur sur la place et vit dans sa maison.
+/* Les chats errants de la place : on leur parle, on les nourrit, et quand ils ont trois cœurs on peut leur demander de vivre avec soi. Un chat adopté suit le joueur sur la place et dans les magasins, et vit dans sa maison.
+   Au-dessus de chacun, une étiquette : un cœur pour un chat errant, son nom pour un chat adopté.
    Rien ne tourne mal : un chat qui n'a pas mangé attend, il ne s'en va pas. Ce ne sont pas les chats de l'histoire (« chat », Marmalade), que ce module ne touche pas.
    Leur état est dans « chatter_sac_<ville> » (moteur/achats.js) ; le squelette et les attitudes dans moteur/minou.js. */
 import * as IU from './interface.js'; import { bruit } from './ambiance.js'; import * as AC from './achats.js'; import * as BO from './boutique.js';
@@ -19,6 +20,8 @@ const perso = (v, i, h = .66) => ({ minou: 1, modele: 'minou', robe: ERRANTS[v][
 /* ceux de la place (jeu.js les crée avec les habitants), puis ceux de la maison */
 export const habitants = v => (ERRANTS[v] || []).map(([, [x, y]], i) => [id(v, i), perso(v, i), x, y]);
 export const gens = v => Object.fromEntries(adoptes().map(([, i], n) => [id(v, i), [perso(v, i), -1 + n, 1.2, 0]]));
+/* dans un magasin : seulement ceux qui suivent le joueur */
+export const suite = (v, [x, y]) => Object.fromEntries(adoptes().map(([, i], n) => [id(v, i), [perso(v, i), x - .9 - n * .5, y - .3, 0]]));
 export function installer(v, jeu, chezSoi) {
   J = jeu; maison = !!chezSoi; L = J.M.hab.filter(p => p.c.minou); const lits = maison ? (lire('chatter_chezmoi_' + v, {}).poses || []).filter(q => ['panier_chat', 'couchette', 'coussin'].includes(q.o) && !q.z) : [];
   L.forEach((p, n) => { p.n = +p.id.split('-')[2]; p.haut = 0; p.trajet = null; p.calme = 0; p.pose = 'assis'; p.regarde = null; const c = etat(p.n);
@@ -26,7 +29,7 @@ export function installer(v, jeu, chezSoi) {
     if (!maison && !c.adopte) J.M.prom.push({ p, pts: ERRANTS[v][p.n].slice(1), k: 0, att: 4 + n * 3, minou: 1 }); });
   nommer();
 }
-export function nommer() { for (const p of L) { const c = etat(p.n); p.c.nom = c.nom || u('chat'); p.c.invite = c.adopte && !repu(c) ? u('nourrir').replace('{x}', c.nom) : p.c.nom; } }
+export function nommer() { for (const p of L) { const c = etat(p.n); p.c.nom = c.nom || u('chat'); p.c.invite = c.adopte ? repu(c) ? c.nom : u('nourrir').replace('{x}', c.nom) : u(c.coeurs >= COEURS ? 'adopter' : 'approcher'); } }
 /* pour l'invitation à parler : les gens passent avant ; un chat à soi qui a mangé n'interrompt plus, on le touche pour lui parler */
 export const recul = p => { const c = etat(p.n); return c.adopte && repu(c) && !maison ? 99 : .7; };
 
@@ -41,6 +44,23 @@ export function pas(dt) {
     } else continue;
     const v = maison ? .9 : p.allure, va = !!p.trajet?.length; if (va) marcher(p, dt, v); p.vit += ((va ? Math.min(2.6, v) : 0) - p.vit) * Math.min(1, dt * 8);
   }
+}
+/* ---------- les étiquettes au-dessus des chats, et une seule fois par ville le conseil qui explique l'adoption ---------- */
+const mots = new Map(); let libre = 0;
+function conseiller(dt, oui) {
+  const S = AC.sac(), d = $('#conseil'); if (d) { libre -= dt; if (!oui || libre < 0) { d.remove(); libre = 0; } return; }
+  if (S.conseil || !oui || document.body.classList.contains('premierspas')) { libre = 0; return; } if (adoptes().length) { S.conseil = 1; AC.sauver(); return; } if ((libre += dt) < 4) return;
+  S.conseil = 1; AC.sauver(); libre = 16; document.body.append(el('button', { id: 'conseil', type: 'button', lang: J.E.aide, textContent: u('conseil'), onclick: () => { libre = -1; } }));
+}
+/* « pres » : celui à qui l'invitation propose déjà de parler */
+export function etiquettes(dt, oui, pres) {
+  if (!J) return; oui = oui && !$('#recit'); for (const [p, e] of mots) if (!L.includes(p)) { e.remove(); mots.delete(p); }
+  for (const p of L) {
+    let e = mots.get(p); if (!e) { e = el('div', { className: 'etiquette' }); e.setAttribute('aria-hidden', 'true'); document.body.append(e); mots.set(p, e); }
+    const c = etat(p.n), t = c.adopte ? c.nom : '♥', la = oui && !maison && p !== pres && !p.cache; if (e.textContent !== t) e.textContent = t; e.classList.toggle('errant', !c.adopte); e.classList.toggle('faim', !!c.adopte && !repu(c)); e.classList.toggle('la', la);
+    if (la) { const [x, y] = J.ecran(p.x, p.y, p.c.h + (p.haut || 0) + .12); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
+  }
+  conseiller(dt, oui && !maison && L.some(p => !etat(p.n).adopte));
 }
 /* le collier : le petit modèle du magasin, accroché au cou */
 function collier(p, c) { const m = colliers.get(p); if (m && m.couleur === c.collier) { m.u.ambJ.value.copy(p.ici.value).multiplyScalar(.8); m.u.ambS.value.copy(p.ici.value); return; } if (m) { m.parent.remove(m); m.material.dispose(); colliers.delete(p); } if (!c.collier || !AC.pieces()) return; const q = AC.accroche(J.D, 'collier_nu', c.collier); q.couleur = c.collier; q.position.set(0, .015, .02); q.rotation.x = .5; q.scale.setScalar(1.15); p.R.minou.O.tete.add(q); colliers.set(p, q); }

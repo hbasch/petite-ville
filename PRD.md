@@ -197,7 +197,7 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 
 ### Acheter
 
-*Demande de l’utilisateur (24/12) : des magasins avec des objets à acheter, et des chats à adopter et à nourrir. Sans voix pour l’instant. En place dans les cinq villes.*
+*Demande de l’utilisateur (24/12) : des magasins avec des objets à acheter, et des chats à adopter et à nourrir. Sans voix pour l’instant. En place dans les six villes.*
 
 - **Deux magasins par ville**, ouverts dès le début : les affaires de chat, et le bazar (habits à porter, objets pour la maison une fois logé).
 - **On achète en parlant.** On demande le prix, on l’entend en toutes lettres, on choisit la couleur, on compte les pièces.
@@ -209,7 +209,8 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 ### Adopter un chat
 
 - **Trois ou quatre chats errants par place.** On leur parle dans la langue apprise, on les nourrit, on joue avec eux. À trois cœurs, on peut leur demander de vivre avec soi, et on leur choisit un nom.
-- **Un chat adopté suit le joueur** sur la place et vit dans sa maison. On peut en adopter plusieurs.
+- **Facile à trouver et à faire** (demande du 25/12 : dans toutes les villes, avec la nourriture et le nom, « et après il nous suit »). Un cœur flotte au-dessus des chats errants, un conseil explique l’adoption une fois par ville, et trois paquets de croquettes sont déjà dans le sac.
+- **Un chat adopté suit le joueur** sur la place et dans les magasins, son nom au-dessus de lui, et vit dans la maison du joueur. On peut en adopter plusieurs.
 - **Il a faim chaque jour, mais rien de triste n’arrive.** Il attend, il ne part pas, il ne tombe pas malade.
 - **Les chats de l’histoire** (Marmalade, le chat de la loge) ne s’adoptent pas ici : ils s’installent chez le joueur quand l’histoire le dit.
 

@@ -21,3 +21,9 @@
 @media(max-height:500px) and (orientation:landscape){.piece,.piece[data-k]{width:3rem;height:3rem;font-size:.8rem}.caisse{padding:.5rem .7rem .6rem}.poses .pret{min-height:2.6rem;padding:0 1.3rem}#reponses .objet img{width:3.3rem;height:3.3rem}.magasin #reserve img{width:2.6rem;height:2.6rem}.magasin #reserve button{width:4.6rem;font-size:.75rem}}
 .gain.achat{height:8rem}.gain.achat img{height:8.5rem;margin:-.4rem 0 0}
 .magasin #reserve{width:max-content;max-width:94vw}
+/* au-dessus des chats : un cœur (errant) ou un nom (adopté) ; et le conseil qui explique l'adoption, une fois par ville */
+.etiquette{position:fixed;left:0;top:0;z-index:1;translate:-50% -100%;pointer-events:none;visibility:hidden;padding:.2rem .6rem .25rem;border-radius:99px;background:var(--papier);color:var(--encre);font-weight:800;font-size:.9rem;line-height:1.1;white-space:nowrap;box-shadow:0 .1rem .3rem #0003}.etiquette.la{visibility:visible}
+.etiquette.errant{padding:0;background:none;box-shadow:none;font-size:1.5rem;color:#d8405a;text-shadow:0 0 .15rem #fff,0 0 .15rem #fff,0 0 .2rem #fff;animation:flotte2 1.8s ease-in-out infinite}.etiquette.faim:after{content:"♥";margin-left:.3rem;color:#d8405a}
+@keyframes flotte2{50%{margin-top:-.3rem}}@media(prefers-reduced-motion:reduce){.etiquette.errant{animation:none}}
+#conseil{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom));z-index:4;translate:-50% 0;width:min(34rem,92vw);padding:.9rem 1.2rem 1rem;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre);color:var(--encre);font-weight:700;font-size:1.05rem;line-height:1.4;text-align:left}
+#conseil:before{content:"♥";float:left;margin:.05rem .7rem 0 0;font-size:2rem;line-height:1;color:#d8405a}body:has(#conseil) #aide,:is(.debut,.parle) #conseil{display:none}

@@ -16,6 +16,7 @@ export const CATALOGUE = {
   bonnet: { ou: 1, prix: 8, va: 'corps', sur: 'tete', teint: 'red' }, chapeau: { ou: 1, prix: 12, va: 'corps', sur: 'tete', teint: 'blue' }, lunettes: { ou: 1, prix: 9, va: 'corps', sur: 'yeux', teint: 'red' }, echarpe: { ou: 1, prix: 10, va: 'corps', sur: 'cou', teint: 'yellow' }, sac_a_dos: { ou: 1, prix: 15, va: 'corps', sur: 'dos', teint: 'green' },
   bougies: { ou: 1, prix: 4, va: 'maison', f: { l: .36, p: .36, h: .37, pose: 'dessus', eclaire: .3 } }, coussin: { ou: 1, prix: 7, va: 'maison', teint: 'yellow', f: { l: .7, p: .7, h: .19 } }, lumieres: { ou: 1, prix: 10, va: 'maison', f: { l: 1.64, p: .1, h: .4, pose: 'mur' } }, globe: { ou: 1, prix: 14, va: 'maison', f: { l: .42, p: .4, h: .58, pose: 'dessus' } }, aquarium: { ou: 1, prix: 18, va: 'maison', f: { l: .42, p: .38, h: .37, pose: 'dessus' } }, tourne_disque: { ou: 1, prix: 30, va: 'maison', f: { l: .56, p: .54, h: .89, pose: 'dessus' } }
 };
+const OFFERT = 3; /* les croquettes déjà dans le sac, une fois par ville : de quoi adopter un premier chat sans passer par un magasin */
 const MISSION = 5; /* l'argent de chaque mission ; on arrive sans rien, comme dans l'histoire */
 /* les sommes que l'histoire remet au joueur, en plus des 5 de la mission : « chapitre.étape » (le colis de la mère, la première paie de Lupita, la matinée chez Tom, les 400 € de l'annonce) */
 const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 }, perouse: { '1.9': 20 } };
@@ -24,7 +25,7 @@ export const textes = async () => X = X || await json('langues/boutique.json');
 export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => { const { gramophone: tourne_disque, guirlande: lumieres, ...o } = D.objets(l); return OBJ = { ...o, tourne_disque, lumieres }; }));
 export const pieces = () => OBJ, sac = () => S, ville = () => V, suivreArgent = f => { change = f; };
 /* changer de ville : on relit ce qu'on y a acheté */
-export function ouvrir(v, etat) { V = v; E = etat; S = { depense: 0, gagne: 0, missions: 0, primes: 0, sac: {}, porte: {}, couleurs: {}, chats: [], ...lire('chatter_sac_' + v, {}) }; compter(); }
+export function ouvrir(v, etat) { V = v; E = etat; S = { depense: 0, gagne: 0, missions: 0, primes: 0, sac: {}, porte: {}, couleurs: {}, chats: [], ...lire('chatter_sac_' + v, {}) }; if (!S.offert) { S.offert = 1; S.sac.croquettes = combien('croquettes') + OFFERT; garder('chatter_sac_' + v, S); } compter(); }
 export const sauver = () => { garder('chatter_sac_' + V, S); change(); };
 export function compter() {
   let n = 0, p = 0; for (let i = 1; i <= CH.chapitres(V); i++) n += CH.etapeDe(V, i); for (const [k, v] of Object.entries(PRIMES[V] || {})) { const [c, e] = k.split('.').map(Number); if (CH.etapeDe(V, c) >= e) p += v; }
