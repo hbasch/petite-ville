@@ -12,8 +12,11 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **La cause de la moitié des défauts était dans les outils** : tubes pincés dans les virages, arêtes fondues, feuillages en boules lisses. `kit.py` est réparé, donc tout ce qui l'utilise y gagne.
 - **La rue** : fontaine au chardon, cabine, boîtes aux lettres de chaque pays, kiosque, cactus, fontaine Wallace, colonne Morris, chevalet, fontaine ottomane, comptoir à thé, charrette à simit, puits de Stockholm, bancs, réverbères, vélos, arbres (une silhouette par ville), vraies fleurs, étals avec les produits du pays.
 - **Meubles et achats** : lit, matelas, plante, théière, paniers, tableaux, guitare, cornemuse, gramophone, plantes du potager, écharpe, bonnet, sac à dos, globe, pelote, arbre à chat.
+- **Maisons et magasins** recalculés avec les mêmes outils ; vraies dalles devant les magasins, cactus et citerne sur le toit de Coyoacán.
 - **Trottoirs** : les dalles manquantes devant les boutiques (trous noirs, dont Montmartre) sont revenues ; la cuisson les retirait à tort (`cuire.py`).
 - Aucune règle du jeu, aucune histoire ni aucun crédit n'a changé. Mode d'emploi : `nouveau/LISEZMOI.md`, « Les objets ».
+- Vérifié : onze chapitres rejoués par script dans les cinq villes, clignotement aussi bas qu'avant, 0 à 10 % de calcul en plus par image selon la ville (rendu logiciel). Avant et après en image : `graphismes/objets-3d-avant-apres-25-12.jpg` dans les fichiers du projet.
+- Perugia a été cuite par son propre fil avec le nouveau kit.
 - **Pas essayé** : vrai iPhone, images par seconde. À juger par lui.
 
 ## 25/12, soir : Perugia, l'italien en trois chapitres (`nouveau/`)
