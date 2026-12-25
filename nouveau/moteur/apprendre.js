@@ -3,7 +3,7 @@
    - les rappels : le joueur retrouve lui-même une phrase, mot par mot, au lieu de la lire. « rappels » dans l'histoire : {réplique: [mots intrus]}, ou [autres répliques] quand la phrase se choisit d'un bloc ;
    - le voile : la traduction d'un habitant se cache quand tous ses mots ont déjà été vus deux fois ; on la touche pour vérifier ;
    - les sept bougies : sept phrases à retrouver, prises dans « cartes » (dans l'histoire, les plus utiles d'abord). Une phrase sue revient après 1, 3, 7, 14 puis 30 jours.
-   La mémoire du joueur est dans « chatter_appris_<ville> ». */
+   La mémoire du joueur est dans « chatter_appris_<ville> » ; elle suit la ville d'un chapitre à l'autre. Une réplique y est rangée sous « 2.1 » au chapitre 1, « 2:2.1 » au chapitre 2. */
 import { sons, silence } from './interface.js';
 const $ = s => document.querySelector(s), el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants.filter(x => x !== '' && x != null)); return e; };
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
@@ -16,13 +16,14 @@ const t = () => T[J.E.aide] || T.en, cle = () => 'chatter_appris_' + C.ville, sa
 export const preparer = async () => { T = T || await fetch('langues/apprendre.json').then(r => r.json()); }, attendu = () => bonne?.(), ouvert = () => ouverte;
 
 /* ---------- la mémoire ---------- */
+/* C est le chapitre en cours, C.avant ceux d'avant ; id : une réplique et son chapitre, en un nom ; carte : le contraire */
+const tous = () => [...C.avant, C], id = (k, c = C) => c.n > 1 ? c.n + ':' + k : k, carte = x => { const [k, n = 1] = x.split(':').reverse(); return [k, tous()[n - 1]]; };
 export function commencer(c, jeu, outils) {
   fermer(); J = jeu; C = c; O = outils; A = c.t.mots ? { mots: {}, vues: {}, cartes: {}, astuces: {}, essais: 0, justes: 0, jour: 0, oui: true, ...lire(cle(), {}) } : null;
   $('#trad').classList.remove('voile'); reglage();
   if (A) {
-    const passees = C.h.etapes.slice(0, C.etape), parcourir = l => { for (const s of l || []) if (typeof s === 'string') vue(s, O.replique(s).textes[0]); else { (s.choix || []).forEach(parcourir); if (s.dis) vue(s.dis, O.replique(s.dis).textes[0]); parcourir(s.alors); } };
-    if (!Object.keys(A.vues).length) passees.forEach(e => parcourir(e.suite)); /* une partie commencée avant l'arrivée de ce module */
-    if (passees.some(e => e.suite.some(s => s.revoir))) A.lieu = 1; sauver();
+    const lue = (k, q) => vue(k, O.replique(k, true, q).textes[0], q), parcourir = (l, q) => { for (const s of l || []) if (typeof s === 'string') lue(s, q); else { for (const b of s.choix || []) parcourir(b, q); if (s.dis) lue(s.dis, q); parcourir(s.alors, q); } }, deja = new Set(Object.keys(A.vues).map(x => carte(x)[1]));
+    for (const q of tous()) { const passees = q.h.etapes.slice(0, q.etape); if (!deja.has(q)) passees.forEach(e => parcourir(e.suite, q)); /* un chapitre joué avant l'arrivée de ce module */ if (passees.some(e => e.suite.some(s => s.revoir))) A.lieu = 1; } sauver();
   } bouton();
 }
 /* une phrase en morceaux : t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då ») reste d'un bloc */
@@ -34,7 +35,7 @@ function morceaux(phrase) {
   } return out;
 }
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
-export function vue(k, texte) { if (!A) return; for (const { m } of morceaux(texte)) if (m) A.mots[m] = (A.mots[m] || 0) + 1; if (k) A.vues[k] = 1; sauver(); }
+export function vue(k, texte, c) { if (!A) return; for (const { m } of morceaux(texte)) if (m) A.mots[m] = (A.mots[m] || 0) + 1; if (k) A.vues[id(k, c)] = 1; sauver(); }
 const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.length > 0 && l.every(q => A.mots[q.m] >= SUS); };
 
 /* ---------- la bulle : mot à mot, voile et premières astuces ---------- */
@@ -63,14 +64,14 @@ addEventListener('pointerdown', e => { if (!e.target.closest?.('.mot')) cacher()
 const faits = new Set(); /* une phrase n'est demandée qu'une fois par conversation */
 export const conversation = () => { faits.clear(); bouton(); }, rappel = k => !!(A?.oui && C.h.rappels?.[k] && !O.sansAide() && !faits.has(k));
 /* les intrus d'une phrase : des mots, ou d'autres phrases entières si elle est trop courte pour être démontée */
-function intrus(k, texte) {
-  const l = C.h.rappels?.[k]; if (l) return l.map(x => C.t.repliques[x] ? { phrase: O.replique(x).textes[0] } : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
-  if (m.length < 2) return melange(C.h.cartes.filter(x => x !== k && C.t.repliques[x].qui === 'joueur')).slice(0, 2).map(x => ({ phrase: O.replique(x).textes[0] })); return melange(Object.keys(A.mots).filter(x => !connus.has(x) && !x.includes(' '))).slice(0, m.length > 3 ? 1 : 2);
+function intrus(k, texte, c) {
+  const l = c.h.rappels?.[k], phrase = x => ({ phrase: O.replique(x, true, c).textes[0] }); if (l) return l.map(x => c.t.repliques[x] ? phrase(x) : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
+  if (m.length < 2) return melange(c.h.cartes.filter(x => x !== k && c.t.repliques[x].qui === 'joueur')).slice(0, 2).map(phrase); return melange(Object.keys(A.mots).filter(x => !connus.has(x) && !x.includes(' '))).slice(0, m.length > 3 ? 1 : 2);
 }
 /* le panneau : le sens, la phrase à trous, les mots mélangés. On ne pose que le bon mot, au bon endroit ; après deux erreurs, il brille.
    fini('juste') du premier coup, fini('faute') sinon, fini('voir') si le joueur demande la phrase */
-function panneau(k, textes, fini) {
-  const m = morceaux(textes[0]), faux = intrus(k, textes[0]), bloc = !!faux[0]?.phrase, d = el('div', { className: 'composer' }), trous = el('p', { className: 'trous', lang: C.t.langue }), pieces = el('div', { className: bloc ? 'phrases' : 'tuiles', lang: C.t.langue }); let rang = 0, rates = 0, fautes = 0, dit = null;
+function panneau(k, textes, fini, c = C) {
+  const m = morceaux(textes[0]), faux = intrus(k, textes[0], c), bloc = !!faux[0]?.phrase, d = el('div', { className: 'composer' }), trous = el('p', { className: 'trous', lang: C.t.langue }), pieces = el('div', { className: bloc ? 'phrases' : 'tuiles', lang: C.t.langue }); let rang = 0, rates = 0, fautes = 0, dit = null;
   const nom = q => q.m || q.t, montrer = () => trous.replaceChildren(...m.flatMap((q, i) => [i < rang ? q.t : el('i', { className: i === rang ? 'trou ici' : 'trou' }), q.s])), juste = b => bloc ? b.textContent === textes[0] : b.textContent === nom(m[rang]);
   const reussi = () => { if (d.classList.contains('trouvee')) return; bonne = null; rang = m.length; J.taire(); dit?.remove(); d.classList.add('trouvee'); pieces.replaceChildren(...(textes[2] ? [el('em', { textContent: textes[2] })] : [])); montrer(); d.append(trous, pieces); sons.trouve(); J.moi.parle = .8; J.voix(textes[3]); setTimeout(() => fini(fautes ? 'faute' : 'juste'), textes[3] ? 1900 : 1300); };
   const essayer = b => {
@@ -91,11 +92,11 @@ const FENETRE = () => { const x = i => 108 + i * 34, y = i => 150 - (3 - Math.ab
 <path d="M12 174V112L38 92 64 112V98L86 80l22 18v16l30-24 30 24v10l24-18 24 18v6l22-14 22 14v4h30V84l9-46 9 46v50h4v-28l24-18 24 18v14h4l22-17 22 17v54z" fill="#28315c"/><circle cx="299" cy="37" r="2.600" fill="#e3b04b"/><path d="M14 111l24-18 24 18M66 97l20-16 20 16M110 113l28-22 28 22M170 123l22-17 22 17M218 129l20-13 20 13M314 105l22-17 22 17M366 119l20-15 20 15" stroke="#e8eefb" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <g fill="#ffd27a">${[[32, 124], [44, 124], [80, 112], [92, 112], [132, 126], [146, 126], [299, 100], [299, 118], [330, 118], [342, 118], [380, 134], [392, 134]].map(([a, b]) => `<rect x="${a - 4}" y="${b}" width="7" height="10" rx="1.500"/>`).join('')}</g><path d="M138 12h6v162h-6zM276 12h6v162h-6z" fill="#fffaf0"/><rect y="172" width="420" height="28" rx="10" fill="#fffaf0"/><path d="M0 178h420" stroke="#e0d0b4" stroke-width="3"/>
 <path d="M104 160L210 90l106 70" fill="none" stroke="#a52f25" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 164h228" stroke="#8a231b" stroke-width="13" stroke-linecap="round"/>${Array.from({ length: BOUGIES }, (_, i) => `<g class="bougie" transform="translate(${x(i)} ${y(i)})"><circle class="halo" cy="-38" r="34" fill="url(#halo)"/><rect x="-4.500" y="-27" width="9" height="27" rx="2" fill="#fffdf6" stroke="#dccba8"/><path d="M-9 0h18l-2 6H-7z" fill="#e3b04b"/><path class="flamme" d="M0-46c5 7 6.500 10 6.500 13.500a6.500 6.500 0 0 1-13 0C-6.500-36-5-39 0-46z" fill="#ffb326"/><path class="flamme" d="M0-39c2.500 4 3 5.500 3 7a3 3 0 0 1-6 0c0-1.500.5-3 3-7z" fill="#fff3c4"/></g>`).join('')}</svg>`; };
-const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), vues = () => C.h.cartes.filter(k => A.vues[k]);
-/* cinq phrases à revoir au plus, puis des nouvelles : on avance un peu chaque jour */
-function choisir() { const j = jour(), l = vues(), quand = k => A.cartes[k][1], tri = (a, b) => quand(a) - quand(b), connues = l.filter(k => A.cartes[k]).sort(tri), dues = connues.filter(k => quand(k) <= j); return [...new Set([...dues.slice(0, 5), ...l.filter(k => !A.cartes[k]), ...connues])].slice(0, BOUGIES); }
+const jour = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), vues = () => [C, ...C.avant].flatMap(c => (c.h.cartes || []).map(k => id(k, c))).filter(x => A.vues[x]);
+/* cinq phrases à revoir au plus, de n'importe quel chapitre, puis des nouvelles, celles du chapitre en cours d'abord : on avance un peu chaque jour */
+function choisir() { const j = jour(), l = vues(), quand = x => A.cartes[x][1], tri = (a, b) => quand(a) - quand(b), connues = l.filter(x => A.cartes[x]).sort(tri), dues = connues.filter(x => quand(x) <= j); return [...new Set([...dues.slice(0, 5), ...l.filter(x => !A.cartes[x]), ...connues])].slice(0, BOUGIES); }
 /* une phrase sue, mais redemandée avant sa date, garde sa date : refaire les bougies dix fois le même jour n'éloigne rien */
-function noter(k, juste) { const c = A.cartes[k]; if (!juste || !(c?.[1] > jour())) { const n = juste ? Math.min((c?.[0] || 0) + 1, JOURS.length - 1) : 0; A.cartes[k] = [n, jour() + (juste ? JOURS[n] : 1)]; } A.essais++; if (juste) A.justes++; sauver(); }
+function noter(x, juste) { const c = A.cartes[x]; if (!juste || !(c?.[1] > jour())) { const n = juste ? Math.min((c?.[0] || 0) + 1, JOURS.length - 1) : 0; A.cartes[x] = [n, jour() + (juste ? JOURS[n] : 1)]; } A.essais++; if (juste) A.justes++; sauver(); }
 /* le bouton en haut à droite, une fois le premier chandelier allumé dans l'histoire ; la pastille dit qu'on ne l'a pas encore fait aujourd'hui */
 function bouton() {
   let b = $('#bougie'); const la = !!(A?.lieu); if (!la) return b?.remove(); if (!b) { b = el('button', { id: 'bougie', className: 'rond', type: 'button', innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-7h4v7z" fill="currentColor"/><path d="M5.500 20.500h13"/><path d="M12 .8c2.700 2.900 3.700 4.400 3.700 6a3.700 3.700 0 0 1-7.400 0c0-1.600 1-3.100 3.700-6z" fill="var(--soleil)" stroke-width="1.600"/></svg>' }); $('#plaque').after(b); }
@@ -109,8 +110,8 @@ export async function reviser(histoire) {
   const attendre = async g => { const v = await O.attendre(ok => { finir = ok; g(ok); }); if (v === QUITTER) throw QUITTER; return v; }, bougies = f.querySelectorAll('.bougie'), suite = (texte, ...contenu) => attendre(ok => { const b = el('button', { type: 'button', className: 'suite', textContent: texte, onclick: () => ok() }); corps.replaceChildren(...contenu, b); b.focus({ preventScroll: true }); bonne = () => b; });
   try {
     await suite(t().allumer, el('h2', { textContent: t().bougies }), el('p', { textContent: t().but }));
-    for (const [i, k] of l.entries()) {
-      const { qui, textes } = O.replique(k, true); let r = await attendre(ok => corps.replaceChildren(qui === 'joueur' ? panneau(k, textes, ok) : ecouter(k, textes, ok))); if (r === 'voir') r = 'faute'; J.taire(); noter(k, r === 'juste'); if (r === 'juste') bons++; bougies[i].classList.add('allumee'); sons.flamme(i);
+    for (const [i, x] of l.entries()) {
+      const [k, c] = carte(x), { qui, textes } = O.replique(k, true, c); let r = await attendre(ok => corps.replaceChildren(qui === 'joueur' ? panneau(k, textes, ok, c) : ecouter(k, textes, ok, c))); if (r === 'voir') r = 'faute'; J.taire(); noter(x, r === 'juste'); if (r === 'juste') bons++; bougies[i].classList.add('allumee'); sons.flamme(i);
       await suite(t().suite, el('p', { className: 'trouvee', lang: C.t.langue }, ...habille(textes[0], true)), ...(textes[2] ? [el('em', { textContent: textes[2] })] : []), el('p', { textContent: textes[1] }), ...(textes[3] ? [oreille(textes[3])] : [])); cacher();
     }
     A.jour = jour(); sauver(); f.classList.add('pleine'); sons.bravo(); await suite(t().fermer, el('h2', { textContent: t().allumee }), el('p', { textContent: t().resultat.replace('{b}', bons).replace('{n}', l.length) }), el('p', { textContent: t().demain }));
@@ -118,8 +119,8 @@ export async function reviser(histoire) {
 }
 const oreille = (f, grande) => J.oreille(el('button', { type: 'button', className: grande ? 'oreille grande' : 'oreille' }), f, false);
 /* entendre un habitant, choisir ce qu'il a dit ; sans le son, la phrase est écrite */
-function ecouter(k, textes, fini) {
-  const son = textes[3] && !silence(), autres = melange(C.h.cartes.filter(x => x !== k && C.t.repliques[x].qui !== 'joueur').map(x => O.replique(x, true).textes[1]).filter(x => x !== textes[1])).slice(0, 2), ecrit = el('p', { className: 'trouvee', lang: C.t.langue }); let fautes = 0; const reveler = () => { ecrit.replaceChildren(...habille(textes[0], true)); };
+function ecouter(k, textes, fini, c) {
+  const son = textes[3] && !silence(), autres = melange(c.h.cartes.filter(x => x !== k && c.t.repliques[x].qui !== 'joueur').map(x => O.replique(x, true, c).textes[1]).filter(x => x !== textes[1])).slice(0, 2), ecrit = el('p', { className: 'trouvee', lang: C.t.langue }); let fautes = 0; const reveler = () => { ecrit.replaceChildren(...habille(textes[0], true)); };
   const choix = el('div', { className: 'sens' }, ...melange([textes[1], ...autres]).map(x => { const b = el('button', { type: 'button', textContent: x }); b.onclick = () => { if (x === textes[1]) { bonne = null; return fini(fautes ? 'faute' : 'juste'); } fautes++; b.disabled = true; secouer(b); sons.rate(); reveler(); if (son) J.voix(textes[3], true); }; return b; }));
   bonne = () => [...choix.children].find(b => b.textContent === textes[1]); if (son) J.voix(textes[3]); else reveler(); return el('div', { className: 'ecouter' }, el('p', { className: 'consigne' }, el('small', { textContent: son ? t().entends : t().sens })), ...(son ? [oreille(textes[3], true)] : []), ecrit, choix);
 }
