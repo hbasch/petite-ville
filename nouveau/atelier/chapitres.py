@@ -46,15 +46,20 @@ def bavardages(nom, aides):
     return out
 
 def lexique(nom, aides, selit):
-    """le mot à mot d'une langue (<nom>-mots.md) : {mot ou expression: [un sens par langue d'aide, et « se lit » si la ville l'écrit]} et les remarques, dans les mêmes langues ; rien si le fichier n'existe pas"""
-    mots, notes = {}, {}
+    """le mot à mot d'une langue (<nom>-mots.md) : {mot ou expression: [un sens par langue d'aide, et « se lit » si la ville l'écrit]} les remarques, dans les mêmes langues, et « Selon la phrase » : {mot: [[le bout de phrase où il change de sens, puis ce sens]]} ; rien si le fichier n'existe pas"""
+    mots, notes, selon = {}, {}, {}
     for _, titre, (m, *textes) in lignes(nom + '-mots'):
+        if titre == 'Selon la phrase':
+            dans, *textes = textes; assert m in dans == dans.lower() and len(textes) == len(aides) + selit and all(textes), (nom, titre, m, dans, textes); selon.setdefault(m, []).append([dans, *textes]); continue
         l, n = (mots, len(aides) + selit) if titre == 'Mots' else (notes, len(aides))
         assert m == m.lower() and m not in l and len(textes) == n and all(textes), (nom, titre, m, textes); l[m] = textes
-    assert set(notes) <= set(mots), set(notes) - set(mots); return mots, notes
+    assert set(notes) | set(selon) <= set(mots), (set(notes) | set(selon)) - set(mots); return mots, notes, selon
 
 def decouper(texte, langue):
     return re.findall(MOT.get(langue, r"[^\W\d_]+"), minuscules(re.sub(r'\{[^}]+\}', '', texte).replace('’', "'"), langue))
+
+# où l'on cherche un bout de phrase (« Selon la phrase ») : en minuscules, apostrophes droites, « ^ » marque le début ; comme dans moteur/apprendre.js
+cherche = lambda texte, langue: '^' + minuscules(texte, langue).replace('’', "'")
 
 def mots_du_chapitre(mots, noms, textes, langue):
     """les entrées du lexique qui servent dans ce chapitre ; s'arrête si un mot n'a pas de sens (une expression, « hej då », compte pour ses mots)"""
@@ -75,15 +80,16 @@ def voix(langue, *textes):
 if __name__ == '__main__':
     os.makedirs(SORTIE, exist_ok=True)
     for ville, (langue, aides) in VILLES.items():
-        nom, n, colonnes = FICHIERS[ville][:-2], 1, aides + (['selit'] if ville in SELIT else [])
+        nom, n, colonnes, vus = FICHIERS[ville][:-2], 1, aides + (['selit'] if ville in SELIT else []), set()
         while os.path.exists(TEXTES + f'{nom}-{n}.md'):
             f = f'{nom}-{n}'; a, b = repliques(f, colonnes), repliques(f + '-niveau2', colonnes); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
             d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', colonnes)}
             if ville in SELIT: d['selit'] = SELIT[ville]
-            mots, notes = lexique(nom, aides, ville in SELIT)
+            mots, notes, selon = lexique(nom, aides, ville in SELIT)
             if mots:
                 noms = [q['nom'] for q in json.load(open(ICI + '/../personnages/personnages.json', encoding='utf-8')).values() if q.get('nom')] + list(QUI) + NOMS
-                d['mots'] = mots_du_chapitre(mots, noms, [t[0] for r in d['repliques'].values() for t in r['niveaux']] + [t[0] for l in d['bavardages'].values() for m in l for t in m], langue)
+                dits = [t[0] for r in d['repliques'].values() for t in r['niveaux']] + [t[0] for l in d['bavardages'].values() for m in l for t in m]; d['mots'] = mots_du_chapitre(mots, noms, dits, langue)
+                d['selon'] = {m: l for m, l in selon.items() if m in d['mots']}; vus |= {(m, x[0]) for m, l in selon.items() for x in l if any(x[0] in cherche(t, langue) for t in dits)}
                 d['remarques'] = {m: t for m, t in notes.items() if m in d['mots']}; h = json.load(open(ICI + f'/../histoires/{ville}-{n}.json', encoding='utf-8'))
                 dites = {k for e in h['etapes'] for k in seules(e['suite'])}
                 for k, faux in h.get('rappels', {}).items(): assert k in dites and a[k][0] == 'joueur' and all(x in a if '.' in x else x in mots for x in faux), ('rappel', k, faux)
@@ -91,3 +97,4 @@ if __name__ == '__main__':
             d['voix'] = voix(langue, *[(r['qui'], t[0]) for r in d['repliques'].values() for t in r['niveaux']], *[(q, t[0]) for q, l in d['bavardages'].items() for m in l for t in m])
             with open(SORTIE + f'{ville}-{n}.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
             print(ville, n, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards,', len(d['voix']), 'voix'); n += 1
+        perdus = {(m, x[0]) for m, l in selon.items() for x in l} - vus; assert not perdus, (ville, 'bout de phrase que personne ne dit', perdus)
