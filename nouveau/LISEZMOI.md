@@ -73,10 +73,10 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 ## Istanbul (turc, un seul niveau)
 
-- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-1.md` et `istanbul-1-bavardages.md`. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
-- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent.
-- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse du chapitre.
-- Ni voix ni maison pour l'instant : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
+- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-<n>.md` et `istanbul-<n>-bavardages.md`, deux chapitres. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
+- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent. Le chapitre 2 y ajoute le discours rapporté : « görmediğini » (pas vu) contre « açmadığını » (pas ouvert) change la suite.
+- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse des deux chapitres.
+- Ni voix (décision de l'utilisateur, 24/12) ni maison : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
 
 ## Limites connues
 
