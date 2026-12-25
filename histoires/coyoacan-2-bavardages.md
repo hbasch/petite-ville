@@ -52,8 +52,8 @@
 | --- | --- | --- | --- | --- |
 | Au début | Je débute | ¡Pan caliente! ¡Pan caliente! | Hot bread! Hot bread! | Pain chaud ! Pain chaud ! |
 | Au début | Je me débrouille | Llévate una concha. Con el café, te cambia la vida. | Take a concha. With coffee, it changes your life. | Prends une concha. Avec le café, ça te change la vie. |
-| Après la fête | Je débute | ¿Quedó mole? | Is there any mole left? | Il reste du mole ? |
-| Après la fête | Je me débrouille | Mojé el pan en el mole. No me arrepiento de nada. | I dipped the bread in the mole. I regret nothing. | J'ai trempé le pain dans le mole. Je ne regrette rien. |
+| Après la fête | Je débute | Treinta pesos… ¡Gracias! ¿Y quedó mole? | Thirty pesos… Thank you! And is there any mole left? | Trente pesos… Merci ! Et il reste du mole ? |
+| Après la fête | Je me débrouille | Mis treinta pesos, ¡al día siguiente! Don Leo debería tomar nota. | My thirty pesos, the very next day! Don Leo should take notes. | Mes trente pesos, dès le lendemain ! Don Leo devrait en prendre de la graine. |
 | Le soir | Je débute | Mañana, a las cinco, hago pan. | Tomorrow at five, I'm making bread. | Demain, à cinq heures, je fais le pain. |
 | Le soir | Je me débrouille | Me voy a dormir. El pan no espera. | I'm off to bed. Bread doesn't wait. | Je vais dormir. Le pain n'attend pas. |
 

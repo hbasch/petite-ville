@@ -62,7 +62,7 @@ Doña Meche lève le nez, puis le détourne.
 | Toi | Buenos días, doña Meche. ¡Feliz cumpleaños! | Good morning, doña Meche. Happy birthday! | Bonjour, doña Meche. Joyeux anniversaire ! |
 | Doña Meche | Gracias. Pero en su fonda no vuelvo a comer, ¡nunca más! | Thank you. But I'm never eating at your fonda again! | Merci. Mais dans votre fonda, je ne mangerai plus jamais ! |
 | Toi | ¿Qué pasó? | What happened? | Qu'est-ce qui s'est passé ? |
-| Doña Meche | El domingo pedí salsa verde, ¡y me dieron la roja! | On Sunday I ordered green salsa, and they gave me the red one! | Dimanche, j'ai demandé la salsa verte, et on m'a donné la rouge ! |
+| Doña Meche | Anoche pedí salsa verde, ¡y me mandaron la roja! | Last night I ordered green salsa, and you sent me the red one! | Hier soir, j'ai demandé la salsa verte, et vous m'avez envoyé la rouge ! |
 | Toi | Lo siento mucho, doña Meche. Fue nuestro error, no volverá a pasar. | I'm very sorry, doña Meche. It was our mistake, it won't happen again. | Toutes mes excuses, doña Meche. C'était notre erreur, ça n'arrivera plus. |
 | Toi | La roja es más rica. | The red one is tastier. | La rouge est meilleure. |
 | Doña Meche | ¿Más rica? ¡Lloré una hora! | Tastier? I cried for an hour! | Meilleure ? J'ai pleuré une heure ! |

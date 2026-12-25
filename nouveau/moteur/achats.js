@@ -17,14 +17,19 @@ export const CATALOGUE = {
   bougies: { ou: 1, prix: 4, va: 'maison', f: { l: .36, p: .36, h: .37, pose: 'dessus', eclaire: .3 } }, coussin: { ou: 1, prix: 7, va: 'maison', teint: 'yellow', f: { l: .7, p: .7, h: .19 } }, lumieres: { ou: 1, prix: 10, va: 'maison', f: { l: 1.64, p: .1, h: .4, pose: 'mur' } }, globe: { ou: 1, prix: 14, va: 'maison', f: { l: .42, p: .4, h: .58, pose: 'dessus' } }, aquarium: { ou: 1, prix: 18, va: 'maison', f: { l: .42, p: .38, h: .37, pose: 'dessus' } }, tourne_disque: { ou: 1, prix: 30, va: 'maison', f: { l: .56, p: .54, h: .89, pose: 'dessus' } }
 };
 const MISSION = 5; /* l'argent de chaque mission ; on arrive sans rien, comme dans l'histoire */
+/* les sommes que l'histoire remet au joueur, en plus des 5 de la mission : « chapitre.étape » (le colis de la mère, la première paie de Lupita, la matinée chez Tom, les 400 € de l'annonce) */
+const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 } };
 let X = null, OBJ = null, V = null, S = null, E = null, paquet = null, change = () => {};
 export const textes = async () => X = X || await json('langues/boutique.json');
 export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => { const { gramophone: tourne_disque, guirlande: lumieres, ...o } = D.objets(l); return OBJ = { ...o, tourne_disque, lumieres }; }));
 export const pieces = () => OBJ, sac = () => S, ville = () => V, suivreArgent = f => { change = f; };
 /* changer de ville : on relit ce qu'on y a acheté */
-export function ouvrir(v, etat) { V = v; E = etat; S = { depense: 0, gagne: 0, missions: 0, sac: {}, porte: {}, couleurs: {}, chats: [], ...lire('chatter_sac_' + v, {}) }; compter(); }
+export function ouvrir(v, etat) { V = v; E = etat; S = { depense: 0, gagne: 0, missions: 0, primes: 0, sac: {}, porte: {}, couleurs: {}, chats: [], ...lire('chatter_sac_' + v, {}) }; compter(); }
 export const sauver = () => { garder('chatter_sac_' + V, S); change(); };
-export function compter() { let n = 0; for (let i = 1; i <= CH.chapitres(V); i++) n += CH.etapeDe(V, i); if (n > S.missions) { S.missions = n; garder('chatter_sac_' + V, S); } return MISSION * S.missions + S.gagne - S.depense; }
+export function compter() {
+  let n = 0, p = 0; for (let i = 1; i <= CH.chapitres(V); i++) n += CH.etapeDe(V, i); for (const [k, v] of Object.entries(PRIMES[V] || {})) { const [c, e] = k.split('.').map(Number); if (CH.etapeDe(V, c) >= e) p += v; }
+  if (n > S.missions || p > S.primes) { S.missions = Math.max(n, S.missions); S.primes = Math.max(p, S.primes); garder('chatter_sac_' + V, S); } return MISSION * S.missions + S.primes + S.gagne - S.depense;
+}
 export const argent = compter, gagner = n => { S.gagne += n; sauver(); }, depenser = n => { S.depense += n; sauver(); };
 export const possede = o => { const c = CATALOGUE[o]; return c.va === 'maison' ? (lire('chatter_maison', {})[V] || []).includes(o) : c.va !== 'sac' && !!S.sac[o]; }, combien = o => S.sac[o] || 0;
 export function recevoir(o, c) { if (CATALOGUE[o].va === 'maison') { const m = lire('chatter_maison', {}); m[V] = [...new Set([...(m[V] || []), o])]; garder('chatter_maison', m); } else S.sac[o] = CATALOGUE[o].va === 'sac' ? combien(o) + 1 : 1; if (c) S.couleurs[o] = c; if (CATALOGUE[o].sur) S.porte[CATALOGUE[o].sur] = o; sauver(); }

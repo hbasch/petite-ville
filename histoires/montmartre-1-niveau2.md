@@ -86,7 +86,7 @@
 | Toi | Et cette bouteille, je la mets dans la jaune ? | And this bottle, do I put it in the yellow one? | Y esta botella, ¿la pongo en el amarillo? | Peki bu şişe, onu sarıya mı atıyorum? |
 | Maya | Non, elle est en verre. Regarde la couleur du couvercle ! | No, it's glass. Look at the colour of the lid! | No, es de vidrio. ¡Mira el color de la tapa! | Hayır, o camdan. Kapağın rengine bak! |
 | Toi | Ah oui, je la mets dans la blanche. | Oh yes, I'll put it in the white one. | Ah, sí, la pongo en el blanco. | Ha evet, beyaza atıyorum. |
-| Maya | Parfait ! Au fait, on peut se tutoyer, non ? | Perfect! By the way, we can use "tu", can't we? | ¡Perfecto! Por cierto, podemos tutearnos, ¿no? | Harika! Bu arada, birbirimize "sen" diyebiliriz, değil mi? |
+| Maya | Parfait ! Au fait, on peut se tutoyer, non ? | Perfect! By the way, we can use "tu", can't we? | ¡Perfecto! Por cierto, podemos tutearnos, ¿no? | Harika! Bu arada, birbirimize “sen” diyebiliriz, değil mi? |
 | Toi | Avec plaisir ! Toi, tu habites à quel étage ? | With pleasure! Which floor do you live on? | ¡Con gusto! Y tú, ¿en qué piso vives? | Memnuniyetle! Sen kaçıncı katta oturuyorsun? |
 | Maya | Au cinquième, sans ascenseur. C'est mon sport de la journée ! | On the fifth, with no lift. It's my daily workout! | En el quinto, sin elevador. ¡Es mi ejercicio del día! | Beşinci katta, asansör de yok. Günlük sporum bu! |
 
@@ -128,7 +128,7 @@
 | Leo | Moi, je vote oui. Et je propose un concert ! | I vote yes. And I suggest a concert! | Yo voto que sí. ¡Y propongo un concierto! | Benim oyum evet. Bir de konser öneriyorum! |
 | Maya | Moi aussi, je vote oui. Sans le concert. | I vote yes too. Without the concert. | Yo también voto que sí. Sin el concierto. | Benim oyum da evet. Ama konsersiz. |
 | Rosa | Et vous, monsieur Pemberton ? On n'attend plus que vous. | And you, Mr Pemberton? We're only waiting for you. | ¿Y usted, señor Pemberton? Solo falta usted. | Ya siz, Bay Pemberton? Bir tek sizi bekliyoruz. |
-| Pemberton | Un mois. Et je veux mon courrier avant neuf heures. | One month. And I want my post before nine o'clock. | Un mes. Y quiero mi correo antes de las nueve. | Bir ay. Postamı da saat dokuzdan önce isterim. |
+| Pemberton | Un mois. Pas plus. Et je veux mon courrier avant neuf heures. | One month. No more. And I want my post before nine o'clock. | Un mes. No más. Y quiero mi correo antes de las nueve. | Bir ay. Daha fazla değil. Postamı da saat dokuzdan önce isterim. |
 
 ## 10. La goutte
 

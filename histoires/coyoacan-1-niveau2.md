@@ -148,7 +148,7 @@
 | --- | --- | --- | --- |
 | Lupita | ¡Mi recetario! Lo dejé aquí anoche y ya no está. | My recipe book! I left it here last night and now it's gone. | Mon cahier de recettes ! Je l'ai laissé ici hier soir et il n'est plus là. |
 | Toi | ¿De qué color es? | What colour is it? | Il est de quelle couleur ? |
-| Lupita | Rojo, chiquito y muy viejo. Era de mi hermana. | Red, tiny and very old. It was my sister's. | Rouge, tout petit et très vieux. C'était à ma sœur. |
+| Lupita | Rojo, chiquito y muy viejo. Era de mi mamá. | Red, tiny and very old. It was my mum's. | Rouge, tout petit et très vieux. C'était à ma mère. |
 | Toi | ¿Quién vino ayer? | Who came yesterday? | Qui est venu hier ? |
 | Lupita | Pues… Meche, Rosa y Leo. Los tres son como mi familia. | Well… Meche, Rosa and Leo. All three are like family. | Eh bien… Meche, Rosa et Leo. Tous les trois sont comme ma famille. |
 | Toi | Voy a buscarlo, tía. | I'm going to look for it, auntie. | Je vais le chercher, tata. |

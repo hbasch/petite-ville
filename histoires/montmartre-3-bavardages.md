@@ -33,7 +33,7 @@
 | Après les vendanges | Je débute | Tes radis poussent bien ? | Are your radishes growing well? | ¿Crecen bien tus rábanos? | Turpların iyi büyüyor mu? |
 | Après les vendanges | Je me débrouille | J'ai mis des fleurs devant la loge. Une vraie loge a des fleurs. | I put some flowers in front of your door. A real caretaker's room has flowers. | Puse flores frente a la portería. Una portería de verdad tiene flores. | Kapıcı dairesinin önüne çiçek koydum. Gerçek bir kapıcı dairesinin çiçeği olur. |
 | Le soir | Je débute | Quelle belle table ! | What a lovely table! | ¡Qué mesa tan bonita! | Ne güzel bir sofra! |
-| Le soir | Je me débrouille | La dernière fois que tout l'immeuble a mangé ensemble, j'avais des cheveux longs. | The last time the whole building ate together, I had long hair. | La última vez que todo el edificio comió junto, yo tenía el pelo largo. | Bütün binanın birlikte yemek yediği son sefer saçlarım uzundu. |
+| Le soir | Je me débrouille | Trente ans dans l'immeuble, et c'est notre première grande table. On aurait dû commencer plus tôt. | Thirty years in this building, and it's our first big table. We should have started sooner. | Treinta años en el edificio, y es nuestra primera gran mesa. Debimos empezar antes. | Bu binada otuz yıl, ve bu bizim ilk büyük soframız. Daha önce başlamalıydık. |
 
 ## Leo
 

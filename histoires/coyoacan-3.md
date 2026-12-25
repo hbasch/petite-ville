@@ -142,7 +142,7 @@ La poste. Don Ernesto ferme les tiroirs un par un.
 | Toi | Para Leo, músico, en Veracruz. | For Leo, a musician, in Veracruz. | Pour Leo, musicien, à Veracruz. |
 | Don Ernesto | Búsquela usted. No veo bien… y me da vergüenza. | You look for it. I can't see well… and I'm ashamed. | Cherchez vous-même. Je vois mal… et j'ai honte. |
 | Don Ernesto | Esa no. Lea bien: Leo, músico, Veracruz. | Not that one. Read carefully: Leo, musician, Veracruz. | Pas celle-là. Lisez bien : Leo, musicien, Veracruz. |
-| Don Ernesto | Era mi primer día de trabajo. No había número en el sobre. No encontré la casa. | It was my first day at work. There was no number on the envelope. I couldn't find the house. | C'était mon premier jour de travail. Il n'y avait pas de numéro sur l'enveloppe. Je n'ai pas trouvé la maison. |
+| Don Ernesto | Yo trabajaba en Veracruz. Era mi primer día. No encontré la casa. | I was working in Veracruz. It was my first day. I couldn't find the house. | Je travaillais à Veracruz. C'était mon premier jour. Je n'ai pas trouvé la maison. |
 | Toi | Todos cometemos errores, don Ernesto. | We all make mistakes, Don Ernesto. | On fait tous des erreurs, don Ernesto. |
 | Don Ernesto | Gracias. Cincuenta años es mucho tiempo para una vergüenza. | Thank you. Fifty years is a long time to be ashamed. | Merci. Cinquante ans, c'est long, pour une honte. |
 | Toi | ¡Don Leo esperó cincuenta años! | Don Leo waited for fifty years! | Don Leo a attendu cinquante ans ! |

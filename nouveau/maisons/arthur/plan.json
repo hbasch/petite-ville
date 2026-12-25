@@ -1,6 +1,6 @@
 {
  "_": "La pièce vue de l'atelier (atelier/arthur.py), en mètres. Rectangles : [x0, x1, y0, y1]. « mur » : le mur du fond, où l'on accroche. « pris » : endroits à laisser libres. « ideal » : où chaque objet se pose tout seul, [x, y, quart de tour] ou [x, hauteur] au mur.",
- "hote": "tom", "chat": [0.2, 1.0, 0.4], "places": {"hote": [-0.05, 4.2, 0.1], "maya": [7.2, 2.75, -0.2]},
+ "hote": "tom", "chat": {"ou": [0.2, 1.0, 0.4], "perso": {"nom": "Marmalade", "vari": {"teinte": "#f3a04a"}}}, "places": {"hote": [-0.05, 4.2, 0.1], "maya": [7.2, 2.75, -0.2]},
  "piece": [-5.95, 1.55, 0.02, 4.97], "terrasse": [1.98, 7.75, 0.02, 4.97], "mur": {"y": 4.97, "x": [-5, 1.5]},
  "plafond": [[-6, 2.66], [1.6, 2.66]], "fenetres": [[-4.45, -2.45, 0.86, 2.16], [-1.8, 0.2, 0.86, 2.16]],
  "bacs": [[3.35, 3.75], [5.75, 3.75], [3.35, 1.75], [5.75, 1.75]], "camera": [-6.75, 8.5], "depart": [-1.3, 2.9],

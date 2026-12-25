@@ -53,7 +53,7 @@
 | Au début | Je débute | Bonjour… Il est tôt. | Hello… It's early. | Buenos días… Es temprano. | Merhaba… Saat erken. |
 | Au début | Je me débrouille | Je travaille la nuit. Pour moi, huit heures, c'est minuit. | I work nights. For me, eight o'clock is midnight. | Trabajo de noche. Para mí, las ocho son la medianoche. | Geceleri çalışıyorum. Benim için saat sekiz, gece yarısı demek. |
 | Après les colis | Je débute | Bonjour ! Belle journée ! | Hello! Lovely day! | ¡Buenos días! ¡Qué bonito día! | Merhaba! Ne güzel bir gün! |
-| Après les colis | Je me débrouille | J'ai dormi sept heures d'affilée. Je ne savais plus que c'était possible. | I slept seven hours straight. I'd forgotten it was possible. | Dormí siete horas seguidas. Ya no recordaba que fuera posible. | Aralıksız yedi saat uyudum. Bunun mümkün olduğunu unutmuştum. |
+| Après les colis | Je me débrouille | J'ai bien dormi, aujourd'hui. Leo devait être sorti. | I slept well today. Leo must have been out. | Hoy dormí bien. Leo debía de haber salido. | Bugün iyi uyudum. Leo dışarıda olmalı. |
 | Le soir | Je débute | Bonsoir. Je vais au travail. | Good evening. I'm going to work. | Buenas noches. Voy al trabajo. | İyi akşamlar. İşe gidiyorum. |
 | Le soir | Je me débrouille | Je pars au travail. Gardez bien l'immeuble, il est à vous jusqu'à demain. | I'm off to work. Look after the building, it's yours until tomorrow. | Me voy a trabajar. Cuide bien el edificio, es suyo hasta mañana. | İşe gidiyorum. Binaya iyi bakın, yarına kadar size emanet. |
 

@@ -948,13 +948,13 @@
      "Parfait ! On se dit « tu » ?",
      "Perfect! Shall we use \"tu\"?",
      "¡Perfecto! ¿Nos tuteamos?",
-     "Harika! Birbirimize \"sen\" diyelim mi?"
+     "Harika! Birbirimize “sen” diyelim mi?"
     ],
     [
      "Parfait ! Au fait, on peut se tutoyer, non ?",
      "Perfect! By the way, we can use \"tu\", can't we?",
      "¡Perfecto! Por cierto, podemos tutearnos, ¿no?",
-     "Harika! Bu arada, birbirimize \"sen\" diyebiliriz, değil mi?"
+     "Harika! Bu arada, birbirimize “sen” diyebiliriz, değil mi?"
     ]
    ]
   },
@@ -1410,10 +1410,10 @@
      "Bir ay. Daha fazla değil."
     ],
     [
-     "Un mois. Et je veux mon courrier avant neuf heures.",
-     "One month. And I want my post before nine o'clock.",
-     "Un mes. Y quiero mi correo antes de las nueve.",
-     "Bir ay. Postamı da saat dokuzdan önce isterim."
+     "Un mois. Pas plus. Et je veux mon courrier avant neuf heures.",
+     "One month. No more. And I want my post before nine o'clock.",
+     "Un mes. No más. Y quiero mi correo antes de las nueve.",
+     "Bir ay. Daha fazla değil. Postamı da saat dokuzdan önce isterim."
     ]
    ]
   },
@@ -2495,7 +2495,7 @@
      "Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. »",
      "A man in a yellow raincoat. He said: \"It's for the heating.\"",
      "Un hombre de impermeable amarillo. Dijo: «Es para la calefacción».",
-     "Sarı yağmurluklu bir adam. \"Kalorifer için geldim.\" dedi."
+     "Sarı yağmurluklu bir adam. “Kalorifer için geldim.” dedi."
     ],
     [
      "Un homme en ciré jaune. Il venait pour le chauffage, soi-disant. Il posait beaucoup de questions sur la loge.",
@@ -2978,10 +2978,10 @@
      "Merhaba! Ne güzel bir gün!"
     ],
     [
-     "J'ai dormi sept heures d'affilée. Je ne savais plus que c'était possible.",
-     "I slept seven hours straight. I'd forgotten it was possible.",
-     "Dormí siete horas seguidas. Ya no recordaba que fuera posible.",
-     "Aralıksız yedi saat uyudum. Bunun mümkün olduğunu unutmuştum."
+     "J'ai bien dormi, aujourd'hui. Leo devait être sorti.",
+     "I slept well today. Leo must have been out.",
+     "Hoy dormí bien. Leo debía de haber salido.",
+     "Bugün iyi uyudum. Leo dışarıda olmalı."
     ]
    ],
    [

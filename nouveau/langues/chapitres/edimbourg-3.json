@@ -254,9 +254,9 @@
      "No sé. Esa semana no vino por su cruasán. ¡Ni una vez!"
     ],
     [
-     "I wish I knew. That week, he didn't come for his croissant. Not once! And he never told me why.",
-     "J'aimerais bien le savoir. Cette semaine-là, il n'est pas venu prendre son croissant. Pas une fois ! Et il ne m'a jamais dit pourquoi.",
-     "Ojalá lo supiera. Esa semana no vino por su cruasán. ¡Ni una vez! Y nunca me dijo por qué."
+     "I wish I knew. He didn't come for his croissant all week. I went up to the house, and nobody answered. He never told me why.",
+     "J'aimerais bien le savoir. De toute la semaine, il n'est pas venu prendre son croissant. Je suis monté à la maison, et personne n'a répondu. Il ne m'a jamais dit pourquoi.",
+     "Ojalá lo supiera. En toda la semana no vino por su cruasán. Subí a la casa y nadie contestó. Nunca me dijo por qué."
     ]
    ]
   },
@@ -534,14 +534,14 @@
    "qui": "leo",
    "niveaux": [
     [
-     "On Monday and Tuesday, I play chess at the club. After that, I'm free.",
-     "Lundi et mardi, je joue aux échecs au club. Après, je suis libre.",
-     "El lunes y el martes juego ajedrez en el club. Después estoy libre."
+     "On Monday and Tuesday evenings, I play chess at the club. After that, I'm free.",
+     "Lundi soir et mardi soir, je joue aux échecs au club. Après, je suis libre.",
+     "El lunes y el martes por la noche juego ajedrez en el club. Después estoy libre."
     ],
     [
-     "On Monday and Tuesday, I play chess at the club. The rest of the week, I'm all yours.",
-     "Le lundi et le mardi, je joue aux échecs au club. Le reste de la semaine, je suis tout à toi.",
-     "Los lunes y martes juego al ajedrez en el club. El resto de la semana, soy todo tuyo."
+     "On Monday and Tuesday evenings, I play chess at the club. The rest of the week, I'm all yours.",
+     "Le lundi soir et le mardi soir, je joue aux échecs au club. Le reste de la semaine, je suis tout à toi.",
+     "Los lunes y martes por la noche juego al ajedrez en el club. El resto de la semana, soy todo tuyo."
     ]
    ]
   },
@@ -909,14 +909,14 @@
    "qui": "sam",
    "niveaux": [
     [
-     "Saturday is market day. What's left?",
-     "Samedi, c'est jour de marché. Qu'est-ce qui reste ?",
-     "El sábado es día de mercado. ¿Qué queda?"
+     "Saturday is my big market day. What's left?",
+     "Samedi, c'est mon grand jour de marché. Qu'est-ce qui reste ?",
+     "El sábado es mi gran día de mercado. ¿Qué queda?"
     ],
     [
-     "Saturday's market day, sorry. So, what have you got left?",
-     "Samedi, c'est jour de marché, désolé. Alors, qu'est-ce qu'il te reste ?",
-     "El sábado es día de mercado, qué pena. Entonces, ¿qué te queda?"
+     "Saturday's my big market day, sorry. So, what have you got left?",
+     "Samedi, c'est mon grand jour de marché, désolé. Alors, qu'est-ce qu'il te reste ?",
+     "El sábado es mi gran día de mercado, qué pena. Entonces, ¿qué te queda?"
     ]
    ]
   },
@@ -2124,14 +2124,14 @@
    "qui": "arthur",
    "niveaux": [
     [
-     "At three, Mr Crane came with a paper. He wants my house. I said no.",
-     "À trois heures, Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non.",
-     "A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no."
+     "At three, Leo went to get more jelly, and Mr Crane came with a paper. He wants my house. I said no.",
+     "À trois heures, Leo est allé chercher encore de la gelée, et Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non.",
+     "A las tres, Leo fue por más gelatina, y vino el señor Crane con un papel. Quiere mi casa. Dije que no."
     ],
     [
-     "At three, Mr Crane walked in with a paper. He wants to buy my house. I said no, twice.",
-     "À trois heures, monsieur Crane est entré avec un papier. Il veut acheter ma maison. J'ai dit non, deux fois.",
-     "A las tres entró el señor Crane con un papel. Quiere comprar mi casa. Dije que no, dos veces."
+     "At three, while Leo was hunting for more jelly, Mr Crane walked in with a paper. He wants to buy my house. I said no, twice.",
+     "À trois heures, pendant que Leo cherchait encore de la gelée, monsieur Crane est entré avec un papier. Il veut acheter ma maison. J'ai dit non, deux fois.",
+     "A las tres, mientras Leo buscaba más gelatina, entró el señor Crane con un papel. Quiere comprar mi casa. Dije que no, dos veces."
     ]
    ]
   },

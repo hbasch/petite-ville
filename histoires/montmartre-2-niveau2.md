@@ -30,7 +30,7 @@ Le lendemain matin. Rosa t'attend, une bouilloire vide à la main.
 | Rosa | Bonjour. Il n'y a plus d'eau ! | Good morning. There's no water! | Buenos días. ¡No hay agua! | Günaydın. Sular kesik! |
 | Toi | Je sais. Il y a une fuite chez monsieur Pemberton. | I know. There's a leak at Mr Pemberton's. | Lo sé. Hay una fuga en casa del señor Pemberton. | Biliyorum. Bay Pemberton'ın dairesinde su kaçağı var. |
 | Rosa | Et cette lettre, c'est quoi ? | And this letter, what is it? | Y esta carta, ¿qué es? | Peki bu mektup ne? |
-| Toi | « La loge est à vendre. » | "The caretaker's room is for sale." | «La portería está en venta.» | "Kapıcı dairesi satılıktır." |
+| Toi | « La loge est à vendre. » | "The caretaker's room is for sale." | «La portería está en venta.» | “Kapıcı dairesi satılıktır.” |
 | Rosa | Oui. Une dame vient la visiter samedi, avec un carnet de chèques. | Yes. A lady is coming to see it on Saturday, with a chequebook. | Sí. Una señora viene a verla el sábado, con una chequera. | Evet. Cumartesi bir hanım bakmaya geliyor, elinde çek defteriyle. |
 | Toi | Et moi ? Je dois partir ? | And me? Do I have to leave? | ¿Y yo? ¿Tengo que irme? | Ya ben? Gitmem mi gerekiyor? |
 | Rosa | Pas si tous les voisins votent contre la vente. | Not if all the neighbours vote against the sale. | No, si todos los vecinos votan en contra de la venta. | Bütün komşular satışa karşı oy verirse, hayır. |
@@ -121,7 +121,7 @@ Le chat dort. Sous son ventre, un bout de ruban rouge.
 | Qui | Français | Aide en anglais | Aide en espagnol | Aide en turc |
 | --- | --- | --- | --- | --- |
 | Le chat | Miaou. | Meow. | Miau. | Miyav. |
-| Toi | Bonjour, toi. On se dit « tu » ? | Hello, you. Shall we say "tu"? | Hola, tú. ¿Nos tuteamos? | Merhaba sen. Birbirimize "sen" diyelim mi? |
+| Toi | Bonjour, toi. On se dit « tu » ? | Hello, you. Shall we say "tu"? | Hola, tú. ¿Nos tuteamos? | Merhaba sen. Birbirimize “sen” diyelim mi? |
 | Le chat | Mrrr. | Purr. | Rrrr. | Mırr. |
 | Toi | Je te donne une sardine. Tu me donnes les clés. | I give you a sardine. You give me the keys. | Yo te doy una sardina. Tú me das las llaves. | Ben sana bir sardalya veriyorum. Sen de bana anahtarları veriyorsun. |
 | Le chat | Miaou ? | Meow? | ¿Miau? | Miyav? |
@@ -156,7 +156,7 @@ Monsieur Okafor, au deuxième. Il a des cernes jusqu'au menton.
 
 | Qui | Français | Aide en anglais | Aide en espagnol | Aide en turc |
 | --- | --- | --- | --- | --- |
-| Okafor | L'eau est revenue. Merci. Mais moi, je ne dors plus depuis une semaine. | The water is back. Thank you. But I haven't slept for a week. | Volvió el agua. Gracias. Pero yo llevo una semana sin dormir. | Su geri geldi. Teşekkürler. Ama ben bir haftadır uyuyamıyorum. |
+| Okafor | L'eau est revenue, merci. Vous, on ne vous entend jamais. Mais moi, je ne dors plus depuis une semaine. | The water is back, thank you. You're as quiet as a mouse. But I haven't slept for a week. | Volvió el agua, gracias. A usted nunca se le oye. Pero yo llevo una semana sin dormir. | Su geri geldi, teşekkürler. Sizin hiç sesiniz çıkmıyor. Ama ben bir haftadır uyuyamıyorum. |
 | Toi | Pourquoi ? | Why? | ¿Por qué? | Neden? |
 | Okafor | Je travaille de nuit. Et dès que je me couche, Leo sort sa trompette ! | I work nights. And as soon as I go to bed, Leo gets out his trumpet! | Trabajo de noche. Y en cuanto me acuesto, ¡Leo saca la trompeta! | Gece çalışıyorum. Yatar yatmaz da Leo trompetini çıkarıyor! |
 | Toi | Vous dormez de quelle heure à quelle heure ? | What time do you sleep, from when to when? | ¿De qué hora a qué hora duerme? | Saat kaçtan kaça kadar uyuyorsunuz? |
@@ -213,7 +213,7 @@ Des cris dans l'escalier. Leo et monsieur Okafor, nez à nez. Et un uniforme.
 | Agent Morel | Police. On m'appelle pour du bruit. | Police. Someone called me about a noise. | Policía. Me llamaron por el ruido. | Polis. Gürültü için çağrıldım. |
 | Toi | Bonjour, monsieur l'agent. Vous voulez un café ? | Hello, officer. Would you like a coffee? | Buenos días, agente. ¿Quiere un café? | Merhaba, memur bey. Kahve ister misiniz? |
 | Toi | Salut ! Tu veux un café ? | Hi! Do you want a coffee? | ¡Hola! ¿Quieres un café? | Selam! Kahve ister misin? |
-| Agent Morel | « Tu » ? On se connaît ? | "Tu"? Do we know each other? | ¿«Tú»? ¿Nos conocemos? | "Sen" mi? Tanışıyor muyuz? |
+| Agent Morel | « Tu » ? On se connaît ? | "Tu"? Do we know each other? | ¿«Tú»? ¿Nos conocemos? | “Sen” mi? Tanışıyor muyuz? |
 | Agent Morel | Non, merci. Quel est le problème ? | No, thank you. What's the problem? | No, gracias. ¿Cuál es el problema? | Hayır, teşekkürler. Sorun nedir? |
 | Toi | Leo joue à la galerie le matin. Monsieur Okafor dort tranquille. | Leo plays at the gallery in the morning. Mr Okafor sleeps in peace. | Leo toca en la galería por la mañana. El señor Okafor duerme tranquilo. | Leo sabahları galeride çalar. Bay Okafor rahatça uyur. |
 | Toi | Leo dort à la galerie. Monsieur Okafor joue le matin. | Leo sleeps at the gallery. Mr Okafor plays in the morning. | Leo duerme en la galería. El señor Okafor toca por la mañana. | Leo galeride uyur. Bay Okafor sabahları çalar. |
@@ -233,7 +233,7 @@ Vendredi. Maya descend ses cinq étages quatre à quatre.
 | Maya | Un concert ! Et on mange quoi ? | A concert! And what are we eating? | ¡Un concierto! ¿Y qué comemos? | Konser ha! Peki ne yiyeceğiz? |
 | Toi | On fait un buffet. Tu m'aides ? | We'll make a buffet. Will you help me? | Hacemos un bufé. ¿Me ayudas? | Açık büfe yapalım. Bana yardım eder misin? |
 | Toi | On fait un buffet. Vous m'aidez ? | We'll make a buffet. Will you help me, madam? | Hacemos un bufé. ¿Me ayuda usted? | Açık büfe yapalım. Bana yardım eder misiniz? |
-| Maya | « Vous » ? J'ai vingt ans, pas cent ! | "Vous"? I'm twenty, not a hundred! | ¿«Usted»? ¡Tengo veinte años, no cien! | "Siz" mi? Yirmi yaşındayım, yüz değil! |
+| Maya | « Vous » ? J'ai vingt ans, pas cent ! | "Vous"? I'm twenty, not a hundred! | ¿«Usted»? ¡Tengo veinte años, no cien! | “Siz” mi? Yirmi yaşındayım, yüz değil! |
 | Maya | Bien sûr ! Il faut quatre tomates, deux fromages et du raisin. | Of course! We need four tomatoes, two cheeses and some grapes. | ¡Claro! Necesitamos cuatro tomates, dos quesos y uvas. | Tabii! Dört domates, iki peynir ve üzüm lazım. |
 | Toi | Quatre tomates, deux fromages et du raisin. C'est noté. | Four tomatoes, two cheeses and some grapes. Got it. | Cuatro tomates, dos quesos y uvas. Anotado. | Dört domates, iki peynir ve üzüm. Not aldım. |
 | Maya | Toi, tu t'occupes des courses. Moi, je colle des affiches partout ! | You take care of the shopping. I'll put up posters everywhere! | Tú te encargas de las compras. ¡Yo pego carteles por todas partes! | Alışverişle sen ilgilen. Ben her yere afiş asarım! |
@@ -264,7 +264,7 @@ Samedi matin. Une dame en tailleur mesure ta porte avec son téléphone.
 | Madame Delage | Bonjour. Je viens visiter la loge. | Hello. I've come to see the caretaker's room. | Buenos días. Vengo a ver la portería. | Merhaba. Kapıcı dairesini görmeye geldim. |
 | Toi | Bonjour, madame. Entrez, je vous en prie. | Hello, madam. Please come in. | Buenos días, señora. Pase, por favor. | Merhaba, hanımefendi. Buyurun, girin. |
 | Toi | Salut ! Entre, je t'en prie. | Hi! Come on in. | ¡Hola! Pasa, pasa. | Selam! Gir, buyur. |
-| Madame Delage | Pardon ? Je préfère « vous », merci. | Excuse me? I prefer "vous", thank you. | ¿Perdón? Prefiero el «usted», gracias. | Pardon? "Siz" demenizi tercih ederim, teşekkürler. |
+| Madame Delage | Pardon ? Je préfère « vous », merci. | Excuse me? I prefer "vous", thank you. | ¿Perdón? Prefiero el «usted», gracias. | Pardon? “Siz” demenizi tercih ederim, teşekkürler. |
 | Madame Delage | C'est petit. C'est sombre. Avec une bonne photo, ce sera parfait ! | It's small. It's dark. With a good photo, it will be perfect! | Es chico. Es oscuro. Con una buena foto, ¡quedará perfecto! | Küçük. Karanlık. İyi bir fotoğrafla mükemmel olacak! |
 | Toi | Vous allez habiter ici ? | Are you going to live here? | ¿Va a vivir aquí? | Burada mı oturacaksınız? |
 | Madame Delage | Moi ? Quelle idée ! C'est pour les touristes. Deux cents euros la nuit. | Me? What an idea! It's for tourists. Two hundred euros a night. | ¿Yo? ¡Qué idea! Es para los turistas. Doscientos euros la noche. | Ben mi? Daha neler! Turistler için. Geceliği iki yüz euro. |
@@ -280,15 +280,15 @@ Vingt heures. La galerie est pleine. Douze chaises, treize avec celle du chat.
 
 | Qui | Français | Aide en anglais | Aide en espagnol | Aide en turc |
 | --- | --- | --- | --- | --- |
-| Leo | Bonsoir ! Ce morceau s'appelle « Quatrième étage ». | Good evening! This piece is called "Fourth Floor". | ¡Buenas noches! Esta pieza se llama «Cuarto piso». | İyi akşamlar! Bu parçanın adı "Dördüncü Kat". |
+| Leo | Bonsoir ! Ce morceau s'appelle « Quatrième étage ». | Good evening! This piece is called "Fourth Floor". | ¡Buenas noches! Esta pieza se llama «Cuarto piso». | İyi akşamlar! Bu parçanın adı “Dördüncü Kat”. |
 | Okafor | C'est magnifique. Surtout le soir, à une heure raisonnable. | It's magnificent. Especially in the evening, at a reasonable hour. | Es magnífico. Sobre todo de noche, a una hora razonable. | Muhteşem. Hele akşam, makul bir saatte. |
 | Fiona | J'ai vendu trois tableaux ! | I've sold three paintings! | ¡Vendí tres cuadros! | Üç tablo sattım! |
 | Pemberton | C'est vous qui avez réuni tout ce monde ? | Was it you who brought all these people together? | ¿Usted reunió a toda esta gente? | Bütün bu insanları siz mi bir araya getirdiniz? |
 | Toi | Avec les voisins, oui. | With the neighbours, yes. | Con los vecinos, sí. | Komşularla birlikte, evet. |
-| Pemberton | Moi, c'est Edmond. On se dit « tu » ? | I'm Edmond. Shall we say "tu"? | Yo soy Edmond. ¿Nos tuteamos? | Benim adım Edmond. Birbirimize "sen" diyelim mi? |
+| Pemberton | Moi, c'est Edmond. On se dit « tu » ? | I'm Edmond. Shall we say "tu"? | Yo soy Edmond. ¿Nos tuteamos? | Benim adım Edmond. Birbirimize “sen” diyelim mi? |
 | Toi | Avec plaisir. Tu veux du raisin, Edmond ? | With pleasure. Do you want some grapes, Edmond? | Con gusto. ¿Quieres uvas, Edmond? | Memnuniyetle. Üzüm ister misin, Edmond? |
 | Toi | Avec plaisir. Vous voulez du raisin, monsieur ? | With pleasure. Would you like some grapes, sir? | Con gusto. ¿Quiere uvas, señor? | Memnuniyetle. Üzüm ister misiniz, efendim? |
-| Pemberton | « Monsieur » ? J'ai dit Edmond ! Et « tu » ! | "Sir"? I said Edmond! And "tu"! | ¿«Señor»? ¡Dije Edmond! ¡Y «tú»! | "Efendim" mi? Edmond dedim! Hem de "sen"! |
+| Pemberton | « Monsieur » ? J'ai dit Edmond ! Et « tu » ! | "Sir"? I said Edmond! And "tu"! | ¿«Señor»? ¡Dije Edmond! ¡Y «tú»! | “Efendim” mi? Edmond dedim! Hem de “sen”! |
 | Pemberton | Tu sais, {n}… Je serais triste si tu partais. | You know, {n}… I'd be sad if you left. | ¿Sabes, {n}? Me pondría triste si te fueras. | Biliyor musun {n}… Gidersen üzülürüm. |
 
 ## 17. Le bilan de la semaine
@@ -315,7 +315,7 @@ Maya arrive en courant, son téléphone à la main.
 | Qui | Français | Aide en anglais | Aide en espagnol | Aide en turc |
 | --- | --- | --- | --- | --- |
 | Maya | Regarde ! La loge est déjà sur Internet ! | Look! The room is already on the internet! | ¡Mira! ¡La portería ya está en internet! | Bak! Kapıcı dairesi şimdiden internette! |
-| Toi | « Charmante loge, vue sur la mer » ? | "Charming room, sea view"? | ¿«Encantadora portería, vista al mar»? | "Şirin kapıcı dairesi, deniz manzaralı" mı? |
+| Toi | « Charmante loge, vue sur la mer » ? | "Charming room, sea view"? | ¿«Encantadora portería, vista al mar»? | “Şirin kapıcı dairesi, deniz manzaralı” mı? |
 | Maya | La mer, à Paris. Ça ne te rappelle rien ? | The sea, in Paris. Doesn't that remind you of something? | El mar, en París. ¿No te recuerda algo? | Paris'te deniz. Bu sana bir şey hatırlatmıyor mu? |
 | Toi | C'est la même photo que dans mon annonce ! | It's the same photo as in my ad! | ¡Es la misma foto que en mi anuncio! | Benim ilanımdaki fotoğrafın aynısı! |
 | Toi | C'est une très belle photo ! | It's a very nice photo! | ¡Es una foto muy bonita! | Çok güzel bir fotoğraf! |

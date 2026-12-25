@@ -911,16 +911,16 @@
    "qui": "basile",
    "niveaux": [
     [
-     "Oui. Une dame voulait des photos, « pour le chauffage ».",
-     "Yes. A lady wanted some photos, “for the heating”.",
-     "Sí. Una señora quería unas fotos, «para la calefacción».",
-     "Evet. Bir hanım “kalorifer için” fotoğraf istemişti."
+     "Oui. Une dame voulait des photos, « pour le chauffage ». Et tout savoir sur la loge.",
+     "Yes. A lady wanted some photos, “for the heating”. And to know everything about the caretaker's room.",
+     "Sí. Una señora quería unas fotos, «para la calefacción». Y saberlo todo sobre la portería.",
+     "Evet. Bir hanım “kalorifer için” fotoğraf istemişti. Kapıcı dairesi hakkında da her şeyi bilmek istiyordu."
     ],
     [
-     "Oui. Une dame m'a demandé des photos du salon, soi-disant « pour le chauffage ».",
-     "Yes. A lady asked me for photos of the living room, supposedly “for the heating”.",
-     "Sí. Una señora me pidió fotos de la sala, supuestamente «para la calefacción».",
-     "Evet. Bir hanım benden salonun fotoğraflarını istedi, sözde “kalorifer için”."
+     "Oui. Une dame m'a demandé des photos du salon, soi-disant « pour le chauffage ». Et elle voulait tout savoir sur la loge.",
+     "Yes. A lady asked me for photos of the living room, supposedly “for the heating”. And she wanted to know everything about the caretaker's room.",
+     "Sí. Una señora me pidió fotos de la sala, supuestamente «para la calefacción». Y quería saberlo todo sobre la portería.",
+     "Evet. Bir hanım benden salonun fotoğraflarını istedi, sözde “kalorifer için”. Kapıcı dairesi hakkında da her şeyi bilmek istiyordu."
     ]
    ]
   },
@@ -2770,10 +2770,10 @@
      "İşte öyle. Ona hep tek başıma bakıyordum."
     ],
     [
-     "Justement. Depuis dix ans, je le regardais tout seul.",
-     "Exactly. For ten years, I've been looking at it all on my own.",
-     "Justamente. Llevo diez años mirándolo solo.",
-     "İşte öyle. On yıldır ona tek başıma bakıyordum."
+     "Justement. Depuis un an, je le regardais tout seul.",
+     "Exactly. For a whole year, I've been looking at it all on my own.",
+     "Justamente. Llevo un año mirándolo solo.",
+     "İşte öyle. Bir yıldır ona tek başıma bakıyordum."
     ]
    ]
   },
@@ -2934,16 +2934,16 @@
    "qui": "sacha",
    "niveaux": [
     [
-     "Troisième étage. Avec vue sur la mer.",
-     "Third floor. With a sea view.",
-     "Tercer piso. Con vista al mar.",
-     "Üçüncü kat. Deniz manzaralı."
+     "Troisième étage, avec vue sur la mer. J'ai payé cet été.",
+     "Third floor, with a sea view. I paid this summer.",
+     "Tercer piso, con vista al mar. Pagué este verano.",
+     "Üçüncü kat, deniz manzaralı. Bu yaz ödedim."
     ],
     [
-     "Troisième étage. Avec vue sur la mer.",
-     "Third floor. With a sea view.",
-     "Tercer piso. Con vista al mar.",
-     "Üçüncü kat. Deniz manzaralı."
+     "Au troisième étage, avec vue sur la mer. J'ai tout payé cet été.",
+     "On the third floor, with a sea view. I paid for everything this summer.",
+     "En el tercer piso, con vista al mar. Pagué todo este verano.",
+     "Üçüncü katta, deniz manzaralı. Bu yaz hepsini ödedim."
     ]
    ]
   },
@@ -3159,10 +3159,10 @@
      "Ne güzel bir sofra!"
     ],
     [
-     "La dernière fois que tout l'immeuble a mangé ensemble, j'avais des cheveux longs.",
-     "The last time the whole building ate together, I had long hair.",
-     "La última vez que todo el edificio comió junto, yo tenía el pelo largo.",
-     "Bütün binanın birlikte yemek yediği son sefer saçlarım uzundu."
+     "Trente ans dans l'immeuble, et c'est notre première grande table. On aurait dû commencer plus tôt.",
+     "Thirty years in this building, and it's our first big table. We should have started sooner.",
+     "Treinta años en el edificio, y es nuestra primera gran mesa. Debimos empezar antes.",
+     "Bu binada otuz yıl, ve bu bizim ilk büyük soframız. Daha önce başlamalıydık."
     ]
    ]
   ],
