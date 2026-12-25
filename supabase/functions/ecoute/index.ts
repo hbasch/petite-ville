@@ -2,11 +2,13 @@
 // Reçoit un court enregistrement de la voix du joueur, le fait reconnaître et renvoie le texte.
 // Les clés restent ici, dans les secrets Supabase : jamais dans la page.
 //
-// Deux services, dans cet ordre (demande de l'utilisateur, 25/12 : Google AI Studio à la place d'ElevenLabs) :
-//   1. Google, Gemini Transcribe : secret GEMINI_API_KEY ;
-//   2. ElevenLabs, Scribe v2 : secret ELEVENLABS_API_KEY.
-// Quand le premier refuse (clé, crédits, panne), la même phrase part aussitôt chez le second, et le service refusé est laissé de côté
-// quelques minutes. Une seule des deux clés suffit : sans GEMINI_API_KEY, tout marche comme avant.
+// Trois services, dans cet ordre ; seuls ceux dont la clé est posée servent :
+//   1. Cloudflare Workers AI, Whisper large v3 turbo (choix de l'utilisateur, 25/12) : secrets CLOUDFLARE_ACCOUNT_ID et CLOUDFLARE_API_TOKEN ;
+//      gratuit jusqu'à 10 000 « neurons » par jour, environ 2 500 phrases ; au-delà, l'offre gratuite refuse et la phrase part chez le suivant ;
+//   2. Google, Gemini Transcribe : secret GEMINI_API_KEY ;
+//   3. ElevenLabs, Scribe v2 : secret ELEVENLABS_API_KEY.
+// Quand l'un refuse (clé, crédits, panne), la même phrase part aussitôt chez le suivant, et le service refusé est laissé de côté
+// quelques minutes. Sans les nouvelles clés, tout marche comme avant.
 //
 // Garde-fous : seul le site du jeu peut appeler (origine), le joueur doit avoir une session Supabase (compte ou invité anonyme),
 // 600 Ko au plus par extrait (≈ 15 s), 400 extraits par joueur et par jour (table stt_usage, voir supabase/sql/ecoute.sql).
@@ -21,10 +23,24 @@ const ORIGINS = ['https://hbasch.github.io', 'https://hadrienbasch.com', 'https:
 const MAX_BYTES = 600_000;
 const MAX_PER_DAY = 400;
 const EL_URL = Deno.env.get('ELEVENLABS_URL') || 'https://api.elevenlabs.io'; // remplaçables pour les tests locaux
+const CF_URL = Deno.env.get('CLOUDFLARE_URL') || 'https://api.cloudflare.com';
 const G_URL = Deno.env.get('GEMINI_URL') || 'https://generativelanguage.googleapis.com';
 
 /* une phrase à reconnaître : l'extrait, le code court de la langue (« fr ») et les réponses attendues, qui aident la reconnaissance */
 type Phrase = { file: File; lang: string; terms: string[] };
+
+const base64 = async (file: File) => Buffer.from(await file.arrayBuffer()).toString('base64');
+
+/* ---------- Cloudflare : https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo ---------- */
+async function cloudflare(key: string, { file, lang, terms }: Phrase): Promise<Response> {
+  return await fetch(`${CF_URL}/client/v4/accounts/${(Deno.env.get('CLOUDFLARE_ACCOUNT_ID') || '').trim()}/ai/run/@cf/openai/whisper-large-v3-turbo`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(7000),
+    // les réponses attendues servent de contexte : Whisper en garde l'orthographe et les prénoms. Une seule phrase courte : rien à enchaîner, et une seule piste suivie (beam_size), pour répondre plus vite.
+    body: JSON.stringify({ audio: await base64(file), language: lang, initial_prompt: terms.join('. ').slice(0, 400), condition_on_previous_text: false, beam_size: 1 }),
+  });
+}
 
 /* ---------- Google : https://aistudio.google.com/docs/transcribe ---------- */
 const PAYS: Record<string, string> = { en: 'en-GB', es: 'es-419', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'cmn-Hans-CN' };
@@ -38,7 +54,7 @@ async function google(key: string, { file, lang, terms }: Phrase): Promise<Respo
     body: JSON.stringify({
       model: 'gemini-transcribe-1',
       store: false, // Google ne garde pas l'échange
-      input: [{ type: 'audio', mime_type: type, data: Buffer.from(await file.arrayBuffer()).toString('base64') }],
+      input: [{ type: 'audio', mime_type: type, data: await base64(file) }],
       generation_config: { transcription_config: { language_codes: PAYS[lang] ? [PAYS[lang]] : [], custom_vocabulary: terms } },
     }),
   });
@@ -68,13 +84,15 @@ async function elevenlabs(key: string, { file, lang, terms }: Phrase): Promise<R
 }
 
 const SERVICES = [
+  // deno-lint-ignore no-explicit-any
+  { nom: 'cloudflare', secret: 'CLOUDFLARE_API_TOKEN', envoyer: cloudflare, lire: (d: any) => String(d.result?.text || '') },
   { nom: 'google', secret: 'GEMINI_API_KEY', envoyer: google, lire: texteGoogle },
   // deno-lint-ignore no-explicit-any
   { nom: 'elevenlabs', secret: 'ELEVENLABS_API_KEY', envoyer: elevenlabs, lire: (d: any) => String(d.text || '') },
 ];
 /* jusqu'à quand chaque service est laissé de côté après un refus (en ms) : longtemps si la clé ou les crédits sont en cause, peu si c'est passager */
 const repos = new Map<string, number>();
-const pause = (status: number, corps: string) => [401, 402, 403].includes(status) || /API_KEY/.test(corps) ? 10 * 60_000 : status === 429 ? 60_000 : 0;
+const pause = (status: number, corps: string) => [401, 402, 403].includes(status) || /API_KEY/.test(corps) ? 10 * 60_000 : /\b3036\b/.test(corps) ? 30 * 60_000 : status === 429 ? 60_000 : 0; // 3036 : la part gratuite du jour chez Cloudflare est finie, elle revient à minuit (heure universelle)
 
 function corsFor(origin: string) {
   return {
@@ -131,12 +149,13 @@ Deno.serve(async (req) => {
   const libre = (nom: string) => (repos.get(nom) || 0) <= Date.now();
   const refus: number[] = [];
   for (const s of [...services.filter((s) => libre(s.nom)), ...services.filter((s) => !libre(s.nom))]) {
+    const t0 = Date.now();
     try {
       const r = await s.envoyer(s.key, { file, lang, terms });
       if (r.ok) {
         const text = s.lire(await r.json()).replace(/\s+/g, ' ').trim();
         repos.delete(s.nom);
-        return json(200, { text, par: s.nom, n });
+        return json(200, { text, par: s.nom, ms: Date.now() - t0, n });
       }
       const corps = (await r.text()).slice(0, 300);
       console.error(s.nom, r.status, corps);

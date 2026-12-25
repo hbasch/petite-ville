@@ -1,12 +1,13 @@
-// Essai de la fonction « ecoute » (Google puis ElevenLabs), sans rien dépenser : la vraie fonction, de faux services, un faux Supabase.
+// Essai de la fonction « ecoute » (Cloudflare, Google, puis ElevenLabs), sans rien dépenser : la vraie fonction, de faux services, un faux Supabase.
 // node outils/tests/ecoute_services.mjs   (Node 22.13 ou plus récent)
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { stripTypeScriptTypes } from 'node:module'; import { pathToFileURL } from 'node:url';
 const src = readFileSync(new URL('../../supabase/functions/ecoute/index.ts', import.meta.url), 'utf8').replace(/^import .*supabase-js.*$/m, 'const createClient = globalThis.FAUX_SB;');
-const env = { SUPABASE_URL: 'http://sb', SUPABASE_ANON_KEY: 'pub', ELEVENLABS_URL: 'http://el', GEMINI_URL: 'http://g' }; let servir, appels = [], recu = null, g = 200, el = 200, mal = 0;
+const env = { SUPABASE_URL: 'http://sb', SUPABASE_ANON_KEY: 'pub', ELEVENLABS_URL: 'http://el', GEMINI_URL: 'http://g', CLOUDFLARE_URL: 'http://cf' }; let servir, appels = [], recu = null, cf = 200, g = 200, el = 200, mal = 0;
 globalThis.Deno = { env: { get: k => env[k] }, serve: f => { servir = f; } };
 globalThis.FAUX_SB = () => ({ auth: { getUser: async () => ({ data: { user: { id: 'x' } } }) }, rpc: async () => ({ data: 1 }) });
 const non = (st, m = 'non') => new Response(JSON.stringify({ error: { message: m } }), { status: st });
 globalThis.fetch = async (u, o) => {
+  if (u === 'http://cf/client/v4/accounts/abc/ai/run/@cf/openai/whisper-large-v3-turbo') { appels.push('cloudflare'); recu = { cle: o.headers.Authorization, ...JSON.parse(o.body) }; return cf === 200 ? Response.json({ result: { text: ' Bonjour, madame.' }, success: true, errors: [] }) : cf === 'fini' ? new Response('{"errors":[{"code":3036,"message":"you have used up your daily free allocation of 10,000 neurons"}],"success":false}', { status: 429 }) : non(cf); }
   if (u === 'http://g/v1beta/interactions') { appels.push('google'); recu = { cle: o.headers['x-goog-api-key'], ...JSON.parse(o.body) }; if (g === 'coupé') throw new Error('délai dépassé'); if (g === 'fausse clé') return non(400, 'API_KEY_INVALID'); return g === 200 ? Response.json({ id: 'i', status: 'completed', steps: [{ type: 'model_output', content: [{ type: 'text', text: 'Bonjour,' }, { type: 'text', text: ' madame.' }] }] }) : non(g); }
   if (u === 'http://el/v1/speech-to-text') { const plein = o.body.has('no_verbatim'); appels.push('eleven' + (plein ? '' : '-simple')); return el === 200 || (el === 422 && !plein) ? Response.json({ text: ' bonjour ' }) : non(el); }
   throw new Error('adresse inconnue ' + u);
@@ -26,4 +27,9 @@ el = 200; g = 'coupé'; vrai('Google muet : ElevenLabs prend la phrase', await p
 g = 'fausse clé'; vrai('clé Google refusée', await parler(), /^200 .* google>eleven$/); vrai('puis Google est laissé de côté', await parler(), /^200 .* eleven$/);
 el = 401; vrai('les deux refusent', await parler(), /^502 .* eleven>google$/); plusTard(); g = 429; vrai('un refus passager l’emporte', await parler(), /^502 .*429.* google>eleven$/);
 plusTard(); g = 200; vrai('Google revient', await parler(), /^200 .* google$/); vrai('autre site refusé', await parler('fr', 'audio/webm', 'https://exemple.fr'), /^403/);
+delete env.GEMINI_API_KEY; el = 200; plusTard(); env.CLOUDFLARE_API_TOKEN = 'cle-cf\n'; env.CLOUDFLARE_ACCOUNT_ID = ' abc ';
+vrai('Cloudflare d’abord', await parler('zh', 'audio/mp4'), /^200 .*Bonjour, madame\.".*"par":"cloudflare","ms":\d+.* cloudflare$/);
+vrai('la demande faite à Cloudflare', JSON.stringify({ ...recu, audio: Buffer.from(recu.audio, 'base64').length }), /"cle":"Bearer cle-cf","audio":2000,"language":"zh"/);
+cf = 'fini'; vrai('part gratuite finie : ElevenLabs prend la phrase', await parler(), /^200 .* cloudflare>eleven$/); vrai('puis directement', await parler(), /^200 .* eleven$/); el = 401; vrai('tout est vide : le jeu passe au navigateur', await parler(), /^502 .* eleven>cloudflare$/);
+avance += 31 * 60e3; cf = 200; vrai('Cloudflare revient', await parler(), /^200 .* cloudflare$/); avance += 31 * 60e3; cf = 403; el = 200; vrai('clé Cloudflare refusée', await parler(), /^200 .* cloudflare>eleven$/);
 console.log(mal ? mal + ' raté(s)' : 'tout passe'); process.exit(mal ? 1 : 0);

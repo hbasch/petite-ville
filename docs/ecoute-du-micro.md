@@ -1,6 +1,6 @@
 # Qui écoute le micro ? Comparaison du 25/12/2026
 
-But donné par l'utilisateur : « 1000 crédits ca va mais a long terme faudrait trouver une solution quasi gratuite et locale ». Aucun choix n'est encore fait ; Claude recommande Cloudflare, avec le navigateur en secours.
+But donné par l'utilisateur : « 1000 crédits ca va mais a long terme faudrait trouver une solution quasi gratuite et locale ». **Choix de l'utilisateur (25/12, 20 h 36) : « ok go cloudflare alors »**, avec ElevenLabs puis le navigateur en secours.
 
 | Solution | Coût | À télécharger | iPhone, Brave, Firefox | La voix va |
 |---|---|---|---|---|
@@ -9,6 +9,15 @@ But donné par l'utilisateur : « 1000 crédits ca va mais a long terme faudrait
 | **Navigateur** (déjà en ligne, en secours) | gratuit | rien | Brave et Firefox non ; iPhone sous iOS 27 peu fiable ([défaut ouvert](https://bugs.webkit.org/show_bug.cgi?id=321436)) | chez Google, Microsoft ou Apple, selon le navigateur |
 | **Google**, Gemini Transcribe | environ 0,0032 $ la minute, soit 3 700 phrases pour 1 $ ; 5 $ prépayés ([prix](https://aistudio.google.com/docs/pricing)) | rien | oui | chez Google ; conditions dans `supabase/LISEZMOI.md` |
 | **ElevenLabs** (en place) | crédits partagés avec les autres projets | rien | oui | chez ElevenLabs |
+
+## Après la partie gratuite
+
+Cloudflare : 5 $ par mois au minimum, puis environ 1 $ les 23 000 phrases de cinq secondes ([offre payante](https://developers.cloudflare.com/workers/platform/pricing/)). ElevenLabs : environ 1 $ les 2 900 phrases, avec les mots attendus ([prix](https://elevenlabs.io/pricing/api)).
+
+## La rapidité
+
+- ElevenLabs : 1,0 s aller-retour, mesuré dans le jeu le 28/11.
+- Cloudflare : pas encore mesuré dans le jeu. Un [banc d'essai extérieur](https://opentranscription.io/en/models/cloudflare/whisper-large-v3-turbo) donne 5,3 s en moyenne, 2,9 s au plus vite, sans dire la longueur des extraits. La fonction renvoie le temps de chaque réponse (`ms`) : à lire dès que la clé est posée. Au-delà de 7 s, elle passe au service suivant.
 
 ## La mesure
 
