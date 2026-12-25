@@ -26,6 +26,7 @@
 - Version Windows : essayée sous Linux (page, voix, micro ouvert, service « ecoute » qui accepte l'adresse), pas sur un vrai PC Windows. Elle n'est pas signée : Windows affiche un avertissement au premier lancement.
 
 - Version Mac : pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ». Avec ce compte, il faudrait signer avec un certificat « Developer ID » et faire valider l'application par Apple.
+- Mac à puce Apple de test chez GitHub (macOS 15) : trois chapitres de Montmartre joués jusqu'au bout le 25/12. Micro pas essayé.
 - Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais aucun WebGL (pas de carte graphique), donc ville jamais vue sur un Mac Intel.
 
 ## Droits, avant une vente
