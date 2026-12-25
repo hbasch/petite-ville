@@ -31,5 +31,5 @@ if (require.main === module) (async () => {
     const i = await new Promise(r => { let n = 0; const t = performance.now(), f = () => { n++; performance.now() - t < 3000 ? requestAnimationFrame(f) : r(Math.round(n / 3)); }; requestAnimationFrame(f); });
     return { adresse: location.href, moteur: navigator.userAgent, carte: g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : 'pas de WebGL', imagesParSeconde: i, sur: isSecureContext, micro: !!navigator.mediaDevices?.getUserMedia, enregistreur: typeof MediaRecorder, son: !!s, absent: son, ecran: [innerWidth, innerHeight], texte: document.body.innerText.replace(/\s+/g, ' ').slice(0, 200) };
   });
-  console.log(pret ? 'ville chargée' : 'PAS CHARGÉE', JSON.stringify(v, null, 1), notes.slice(0, 6)); await c.close(); process.exit(pret ? 0 : v.carte === 'pas de WebGL' ? 3 : 1);
+  console.log(pret ? 'ville chargée' : 'PAS CHARGÉE', JSON.stringify(v, null, 1), notes.slice(0, 6)); await c.close(); process.exit(pret ? 0 : !v.carte || v.carte === 'pas de WebGL' ? 3 : 1);
 })().catch(e => { console.log('ÉCHEC', e.message); process.exit(1); });
