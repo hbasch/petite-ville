@@ -187,7 +187,7 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 - **Quand le service refuse** (crédits épuisés, panne, 400 phrases par jour dépassées), le jeu demande au joueur de redire sa phrase et la reconnaissance du navigateur prend la suite aussitôt, sans nouvel appui et sans rien coûter (`moteur/navigateur.js`). Le joueur lit alors que sa phrase passe par Google, Microsoft ou Apple. La panne se retient le temps de l'onglet, une heure au plus, puis le service est réessayé.
 - Brave coupe cette reconnaissance et Firefox téléchargerait 140 Mo : là, le bouton du micro disparaît le temps de la panne et on touche les réponses. Sur certains iPhone sous iOS 27, la reconnaissance de Safari démarre sans jamais rien entendre ([défaut ouvert chez Apple](https://bugs.webkit.org/show_bug.cgi?id=321436)) : après trois essais muets, le micro se met aussi en pause.
 - **Nouvelle langue** : ajouter son code dans `PAYS` (`moteur/navigateur.js`) et ses règles dans `moteur/comprendre.js`.
-- **Google ou ElevenLabs** : la fonction `ecoute` essaie Google (`GEMINI_API_KEY`), puis ElevenLabs (`ELEVENLABS_API_KEY`), selon les clés posées dans les secrets Supabase. Conditions et étapes : `supabase/LISEZMOI.md`. Essai : `node outils/tests/ecoute_services.mjs`.
+- **Quel service** : la fonction `ecoute` essaie Cloudflare, Google, puis ElevenLabs, selon les clés posées dans les secrets Supabase. Conditions et étapes : `supabase/LISEZMOI.md`. Essai : `node outils/tests/ecoute_services.mjs`.
 
 ## Mettre en ligne
 

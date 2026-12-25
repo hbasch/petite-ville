@@ -1,5 +1,5 @@
 /* Le micro du jeu d'origine (app.js), rangé dans un module : la page enregistre la phrase, coupe au silence, puis l'envoie à la
-   fonction Supabase « ecoute », qui garde les clés (Google, ElevenLabs) et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert.
+   fonction Supabase « ecoute », qui garde les clés (Cloudflare, ElevenLabs) et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert.
    Quand ce service refuse, la reconnaissance du navigateur prend la suite (navigateur.js) ; s'il n'en a pas, le bouton du micro disparaît le temps de la panne. */
 import * as NAV from './navigateur.js';
 const CFG = window.PV_CONFIG || {}, SILENCE = 1100; /* ms de silence qui terminent la phrase : un débutant hésite, on ne coupe pas trop tôt */

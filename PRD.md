@@ -266,7 +266,7 @@ Le nouveau jeu reprend la musique et les bruits du jeu d’origine : un air en v
 
 ### Micro
 
-La fonction actuelle est reprise telle quelle : enregistrement court, reconnaissance par ElevenLabs, comparaison indulgente, clé protégée côté serveur. On y ajoute l’espagnol et le français. Le micro reste facultatif et le jeu se termine entièrement sans lui. Quand le service n’a plus de crédits, le navigateur du joueur écoute à sa place s’il sait le faire ; sinon le bouton du micro se cache et on touche les réponses. **But à long terme (utilisateur, 25/12) : une écoute quasi gratuite et locale.**
+La fonction actuelle est reprise telle quelle : enregistrement court, reconnaissance par ElevenLabs, comparaison indulgente, clé protégée côté serveur. On y ajoute l’espagnol et le français. Le micro reste facultatif et le jeu se termine entièrement sans lui. Quand le service n’a plus de crédits, le navigateur du joueur écoute à sa place s’il sait le faire ; sinon le bouton du micro se cache et on touche les réponses. **But à long terme (utilisateur, 25/12) : une écoute quasi gratuite et locale.** Premier pas choisi le même jour : Cloudflare, gratuit jusqu’à environ 2 500 phrases par jour (`docs/ecoute-du-micro.md`).
 
 ### Une structure en briques
 
