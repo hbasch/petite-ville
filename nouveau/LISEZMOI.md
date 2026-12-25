@@ -73,10 +73,10 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 ## Istanbul (turc, un seul niveau)
 
-- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-1.md` et `istanbul-1-bavardages.md`. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
-- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent.
-- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse du chapitre.
-- Ni voix ni maison pour l'instant : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
+- Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-<n>.md` et `istanbul-<n>-bavardages.md`, deux chapitres. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
+- Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent. Le chapitre 2 y ajoute le discours rapporté : « görmediğini » (pas vu) contre « açmadığını » (pas ouvert) change la suite.
+- `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse des deux chapitres.
+- Ni voix (décision de l'utilisateur, 24/12) ni maison : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
 
 ## Limites connues
 
@@ -115,7 +115,13 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 
 - `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas (503 vus deux fois en essayant le site) ; si c'est un module, `index.html` recharge la page, trois fois au plus.
 
-Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
+Sur le site : il suffit que `nouveau/` soit sur `main` ; le jeu s'ouvre à **https://hadrienbasch.com/chatterville/play/** (page de présentation : https://hadrienbasch.com/chatterville/).
+
+- Cette adresse est une petite page du dépôt `hbasch.github.io` (`chatterville/play/index.html`) : elle prend `nouveau/index.html` à chaque visite et l'affiche avec `<base href="/petite-ville/nouveau/">`. Rien à recopier quand le jeu change, mais **`nouveau/` ne doit être ni déplacé ni renommé** sans changer cette page.
+- L'ancien lien `/petite-ville/nouveau/` mène à la nouvelle adresse et garde la ville (`#paris-gouache-soir`).
+- À cause de `<base>`, un lien ou un `replaceState` en `'#…'` seul partirait vers l'ancienne adresse : écrire `location.pathname + location.search + '#…'`.
+
+Pour une page claude.ai :
 
 `sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
 

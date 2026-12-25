@@ -6,6 +6,21 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12 : une adresse propre, hadrienbasch.com/chatterville/play/
+
+- Demande de l'utilisateur : « met tout le projet sur un lien plus clean ».
+- **Présentation : https://hadrienbasch.com/chatterville/ ; jeu : https://hadrienbasch.com/chatterville/play/.** Les boutons « Jouer » du site mènent à la nouvelle adresse, et l'ancien lien `/petite-ville/nouveau/` aussi. Même domaine, donc les parties enregistrées et le micro sont gardés.
+- Les fichiers restent dans `nouveau/` ; l'adresse est une page du dépôt `hbasch.github.io`. Détail : `nouveau/LISEZMOI.md`, « Mettre en ligne ».
+- Le jeu d'origine reste à https://hadrienbasch.com/petite-ville/.
+
+## 25/12 : Istanbul, chapitre 2 « La boîte fermée à clé » (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 8 h 26) : « continue à améliorer globalement ». Lu comme : écrire la suite d'Istanbul. Histoire choisie par Claude, **à juger par lui**.
+- 17 missions, 185 répliques, 12 habitants bavards, même niveau intermédiaire, sans voix (sa décision du 24/12). Eleni arrive avec son petit-fils Niko, mais lui reproche ses lettres sans réponse ; le père de Belkıs, Hikmet, les avait cachées et gardait la moitié du jardin pour la famille d'Eleni. La clé de sa boîte est le robinet du samovar.
+- Ce qu'on apprend : rapporter les paroles d'un autre au mot près (-diğini söylüyor, -mesini istiyor, -diğini sanmak). Une réplique mal transmise relance le malentendu.
+- **Fil du chapitre 3** : une lettre de Levent à Belkıs, de 1986, jamais ouverte, que le joueur garde. À expliquer alors : pourquoi Hikmet l'a gardée aussi.
+- Lien : `nouveau/#istanbul-gouache-jour-ch2`. Joué par script avec les deux aides ; pas sur un vrai iPhone.
+
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 7 h 46) : « continue sur raffiner les histoires et vérifier la cohérence globale de tout ».
@@ -54,7 +69,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Liens : `nouveau/#edimbourg-maquette-jour-ch3`, `nouveau/#coyoacan-affiche-jour-ch3`, `nouveau/#paris-gouache-jour-ch3`. Joués par script du début à la fin aux deux niveaux ; muets (sa décision) ; pas sur un vrai iPhone. **À juger par lui.**
 - **Relecture des neuf chapitres à la suite (24/12 au soir)**, trous bouchés : Tom donne la cassette d'Arthur dès le premier soir, et tous les mots reconnus en route se retrouvent dans l'écoute de la fin ; la salsa qui fâche doña Meche vient d'une erreur de pot de Lupita ; Carmen nourrissait don Beto au marché (sinon il aurait reconnu la fonda) ; l'eau descend du troisième par le vieux tuyau ; l'agent Morel emmène Mme Delage.
 - Maison : quand le mur est plein, un tableau gagné prend sa place prévue et les autres se décalent (`pousser` dans `moteur/maison.js`).
-- Suite possible : écouter ses retours, puis Stockholm et Istanbul (chapitre 1 seulement).
+- Suite possible : écouter ses retours, puis Stockholm (chapitre 1 seulement) et Istanbul (chapitre 3).
 
 ## 24/12 : chapitre 2 d'Édimbourg « Le double des clés » et maison d'Arthur (`nouveau/`)
 
