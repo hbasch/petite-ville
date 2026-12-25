@@ -6,7 +6,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 | Dossier | Contenu |
 |---|---|
-| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `tablee.js` (table, chaises et bougies d'une fête), `interface.js` (texte qui s'écrit, petits sons, réglages, invitation à parler : il suit le jeu en observant la page), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `tablee.js` (table, chaises et bougies d'une fête), `reseau.js` (lire un fichier, avec trois nouveaux essais ; colle au mot l'espace française devant : ; ! ? », quelle que soit la façon dont le texte est tapé), `interface.js` (texte qui s'écrit, petits sons, réglages, invitation à parler : il suit le jeu en observant la page), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
 | `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |

@@ -20,3 +20,9 @@ window.fetch = async (quoi, options) => {
     await new Promise(suite => setTimeout(suite, 400 * n));
   }
 };
+
+/* les textes et les réglages. En français, l'espace devant : ; ! ? » et après « se colle au mot : sinon le signe se retrouve seul au début ou au bout d'une ligne */
+const coller = (_, v) => typeof v === 'string' ? v.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : v;
+/* les deux-points entre deux textes : une espace devant en français seulement */
+export const points = aide => aide === 'fr' ? '\u00a0: ' : ': ';
+export const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return JSON.parse(await r.text(), coller); };

@@ -1,8 +1,8 @@
 /* Ce qui s'achète : le catalogue, l'argent, le sac, et les phrases des magasins et des chats (langues/boutique.json, une seule table pour toutes les langues).
    L'argent vient des missions (jamais perdu si on rejoue un chapitre), du travail dans les magasins et des chats. Tout se compte en « unités » ; la monnaie de la ville les multiplie (5 unités = £5, 50 pesos).
    Une partie par ville, dans « chatter_sac_<ville> ». Les objets de la maison vont aussi dans « chatter_maison », comme les meubles gagnés. */
-import * as T from './lib/three.module.min.js'; import { commun } from './habitants.js'; import * as CH from './chapitre.js';
-export const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+import { json } from './reseau.js'; import * as T from './lib/three.module.min.js'; import { commun } from './habitants.js'; import * as CH from './chapitre.js';
+export const $ = s => document.querySelector(s);
 export const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 export const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants.filter(x => x != null)); return e; };
 export const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };

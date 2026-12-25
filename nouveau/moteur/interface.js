@@ -1,6 +1,7 @@
 /* L'interface : ce qui s'écrit, sonne et s'affiche par-dessus la ville.
    Le jeu garde bulle(), reponses(), objectif() ; ce module s'occupe du rendu : lettres qui s'écrivent, petits sons, réglages, invitation à parler.
    Il suit le jeu en regardant la page (langue de #mission, texte de #objectif…), pour que la logique de l'histoire n'ait pas à le connaître. */
+import { json } from './reseau.js';
 const $ = s => document.querySelector(s), tous = s => document.querySelectorAll(s);
 const garde = { lire: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, ecrire: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* */ } } };
 
@@ -67,7 +68,7 @@ inv.onclick = () => agir && agir();
 /* ---------- les textes de l'interface, dans la langue du joueur ---------- */
 let T = null; const textes = () => (T && T[$('#mission').lang] || {}).iu || {};
 export function traduire() { const u = textes(); tous('[data-t]').forEach(e => { let v = u[e.dataset.t]; if (v == null) return; e.lang = $('#mission').lang; if (e.id === 'son') v = muet ? u.son_non : u.son_oui; if (e.dataset.ta) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); $('#accueil').dataset.pret = 1; }
-fetch('langues/interface.json').then(r => r.json()).then(j => { T = j; traduire(); });
+json('langues/interface.json').then(j => { T = j; traduire(); });
 const suivre = (el, f, o) => new MutationObserver(f).observe(el, o);
 suivre($('#mission'), traduire, { attributes: true, attributeFilter: ['lang'] });
 /* un nouvel objectif se fait remarquer */

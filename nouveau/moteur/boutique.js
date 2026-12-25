@@ -1,8 +1,8 @@
 /* Les deux magasins de chaque ville : on y entre par la porte d'une façade, on touche un objet, on demande le prix, on choisit la couleur et on compte la monnaie, tout dans la langue apprise.
    On peut aussi y travailler : quatre clients demandent un objet, il faut leur donner le bon.
    Ce module a la même forme que maison.js (actif, charger, installer, parler, pas, cadrer…) : jeu.js s'adresse à l'un ou à l'autre. Décors : maisons/epicerie et maisons/bazar (atelier/magasin.py). Textes : langues/boutique.json. */
-import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import { bruit } from './ambiance.js'; import * as AC from './achats.js'; import { ouverte } from './maison.js';
-const { $, el, json, CATALOGUE, phrase, u } = AC;
+import { json, points } from './reseau.js'; import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { lireLumiere, lumiere } from './habitants.js'; import * as IU from './interface.js'; import { bruit } from './ambiance.js'; import * as AC from './achats.js'; import { ouverte } from './maison.js';
+const { $, el, CATALOGUE, phrase, u } = AC;
 /* dans chaque ville : [les affaires de chat, le bazar]. « ou » : l'enseigne de la façade et l'endroit de la porte ; « qui » : un habitant de l'histoire, ou un modèle à rhabiller */
 const HOTES = {
   edimbourg: [{ ou: ['MARKET', 1.9, -1.1], nom: 'Mrs Baird', modele: 'brodie', vari: { de: [-30, 14], vers: 205, vif: .5, clair: .95, sature: .5 } }, { ou: ['Fiona Gifts', -.9, -1.1], qui: 'fiona' }],
@@ -42,7 +42,7 @@ export const cible = () => null, but = () => u(travail ? 'travail' : 'but').repl
 export function traduire() { const s = J.M.hab.find(p => p.id === 'sortie'); if (s) s.c.invite = u('sortir'); etal(); }
 export function etal() {
   const r = $('#reserve'); if (!r || V == null) return; r.lang = J.E.aide; r.classList.add('la');
-  r.replaceChildren(el('small', { textContent: `${u('bourse')} : ${AC.signe(AC.argent())}` }), el('div', {}, ...vend(V, N).map(o => el('button', { type: 'button', className: AC.possede(o) ? 'eu' : '', onclick: () => choisir(o) }, AC.image(J.D, o), el('span', { textContent: AC.mot(o)[0], lang: AC.langue() })))));
+  r.replaceChildren(el('small', { textContent: u('bourse') + points(J.E.aide) + AC.signe(AC.argent()) }), el('div', {}, ...vend(V, N).map(o => el('button', { type: 'button', className: AC.possede(o) ? 'eu' : '', onclick: () => choisir(o) }, AC.image(J.D, o), el('span', { textContent: AC.mot(o)[0], lang: AC.langue() })))));
 }
 function choisir(o) { if (J.dlg) return; demande = o; J.parler(vendeur()); }
 const vise = e => { const c = J.D.R.domElement, d = new T.Vector3(e.clientX / c.clientWidth * 2 - 1, 1 - e.clientY / c.clientHeight * 2, .5).unproject(J.D.cam), o = J.D.oeil.clone(), r = new T.Ray(o, d.sub(o).normalize()), q = new T.Vector3(); let m = null, k = 1e9; for (const x of M3) if (r.intersectBox(x.boite, q)) { const e = q.distanceTo(o); if (e < k) { k = e; m = x; } } return m; };

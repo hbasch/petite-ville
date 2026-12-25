@@ -4,7 +4,7 @@
    - le voile : la traduction d'un habitant se cache quand tous ses mots ont déjà été vus deux fois ; on la touche pour vérifier ;
    - les sept bougies (Stockholm) : sept phrases à retrouver, prises dans « cartes » (dans l'histoire, les plus utiles d'abord). Une phrase sue revient après 1, 3, 7, 14 puis 30 jours.
    La mémoire du joueur est dans « chatter_appris_<ville> » ; elle suit la ville d'un chapitre à l'autre. Une réplique y est rangée sous « 2.1 » au chapitre 1, « 2:2.1 » au chapitre 2. */
-import { sons, silence } from './interface.js';
+import { json } from './reseau.js'; import { sons, silence } from './interface.js';
 const $ = s => document.querySelector(s), el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants.filter(x => x !== '' && x != null)); return e; };
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -13,7 +13,7 @@ const SUS = 2, BOUGIES = 7, JOURS = [0, 1, 3, 7, 14, 30], QUITTER = Symbol('plus
 /* A : ce que le joueur a appris ici, null dans une ville sans mot à mot ; O : ce que chapitre.js prête ; bonne : le bouton attendu (pour l'essai automatique) */
 let J = null, C = null, O = null, T = null, A = null, bonne = null, ouverte = false;
 const t = () => T[J.E.aide] || T.en, cle = () => 'chatter_appris_' + C.ville, sauver = () => garder(cle(), A), langueAide = () => Math.max(0, C.t.aides.indexOf(J.E.aide));
-export const preparer = async () => { T = T || await fetch('langues/apprendre.json').then(r => r.json()); }, attendu = () => bonne?.(), ouvert = () => ouverte;
+export const preparer = async () => { T = T || await json('langues/apprendre.json'); }, attendu = () => bonne?.(), ouvert = () => ouverte;
 
 /* ---------- la mémoire ---------- */
 /* C est le chapitre en cours, C.avant ceux d'avant ; id : une réplique et son chapitre, en un nom ; carte : le contraire */
