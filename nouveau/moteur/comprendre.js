@@ -8,8 +8,21 @@ export function mots(s, l) { const n = (NOMBRES[l] || '').split(' '); return pla
 function ecart(a, b) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[b.length]; }
 const racine = m => m.length > 3 ? m.replace(/(es|s)$/, '') : m;
 const pareil = (a, b) => { if (a === b || racine(a) === racine(b)) return true; const n = Math.min(a.length, b.length), g = Math.max(a.length, b.length); return (n >= 5 && a.slice(0, 5) === b.slice(0, 5)) || (n >= 4 && ecart(a, b) <= (g >= 8 ? 2 : 1)); };
+/* ---------- le chinois : on compare des syllabes sans leurs tons ---------- */
+/* le micro écrit un autre caractère qui se dit pareil, ou des chiffres : seul le son compte. La table (langues/syllabes-zh.json, faite par atelier/polices.py) donne la syllabe de chaque caractère courant ; elle n'est chargée que pour une ville chinoise */
+let SYL = null; export const syllabaire = t => { SYL = new Map(Object.entries(t).flatMap(([s, c]) => [...c].map(x => [x, s]))); }, sait = () => !!SYL;
+const CHIFFRES = '零一二三四五六七八九', enChinois = n => n.length > 2 ? [...n].map(c => CHIFFRES[c]).join('') : (d => (+n > 9 ? (d > 1 ? CHIFFRES[d] : '') + '十' : '') + (+n % 10 || +n === 0 ? CHIFFRES[n % 10] : ''))(Math.floor(n / 10));
+/* ce que les débutants confondent : zh, ch, sh et z, c, s ; -ng et -n ; et 两, 二, qui disent tous deux « deux » */
+const doux = s => s.replace(/^([zcs])h/, '$1').replace(/ng$/, 'n').replace(/^yi(?=.)/, 'y').replace(/^lian$/, 'er');
+export function syllabes(s, noms = []) { const n = new Set(noms.flatMap(x => plat(x).split(/[^a-z]+/))); return [...plat(s).replace(/\d+/g, enChinois).matchAll(/\p{Script=Han}|[a-z]+/gu)].map(([x]) => SYL.get(x) || x).filter(x => !n.has(x)).map(doux); }
+const commune = (a, b) => { let p = Array(b.length + 1).fill(0); for (const x of a) { const q = [0]; for (let j = 1; j <= b.length; j++) q[j] = x === b[j - 1] ? p[j - 1] + 1 : Math.max(p[j], q[j - 1]); p = q; } return p[b.length]; };
+function chinois(dit, phrases, noms) {
+  const a = syllabes(dit, noms), B = phrases.map(p => syllabes(p, noms)); if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste;
+  const notes = B.map((b, i) => ({ i, n: 2 * commune(a, b) / (a.length + b.length || 1) })).sort((x, y) => y.n - x.n); return notes[0].n >= .6 && (B.length < 2 || notes[0].n - notes[1].n >= .1) ? notes[0].i : -1;
+}
 /* renvoie le numéro de la réponse comprise, ou -1 */
 export function comprendre(dit, phrases, l, noms = []) {
+  if (l === 'zh') return chinois(dit, phrases, noms);
   const legers = new Set([...LEGERS[l].split(' '), ...noms.map(plat)]), leger = m => m.length < 2 || legers.has(m), B = phrases.map(p => mots(p, l)); let a = mots(dit, l);
   for (const b of B) for (let k = 0; k + 1 < b.length; k++) a = a.flatMap(m => m === b[k] + b[k + 1] ? [b[k], b[k + 1]] : [m]); /* « goodnight » pour « good night » */
   if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste; /* mot pour mot : l'ordre et les prénoms comptent (« prima la pentola, poi la ricetta », « è stato Leo ») */

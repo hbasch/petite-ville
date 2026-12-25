@@ -2,14 +2,14 @@
 from kit import *
 PANIERS |= {'frutta': ('orange', 'pomme', 'figue', 'citron', 'grenade', 'verte', 'fraise', 'orange'), 'verdura': ('artichaut', 'poireau', 'aubergine', 'carotte', 'tomate', 'salade', 'citron', 'radis')}
 G = [(-24.5, -1.6), (-16, 5.6), (-6.6, 7.5)]; D = [(6.9, 7.5), (16, 5.6), (24.5, -1.6)]; TR = '#e9dfca'; ROSE = '#d8b09a'; PI = '#e2d3b8'; FO = (.3, 2.3)
-def coppi(B, w, prof, haut, z, y0, col='#c0704a'):
+def coppi(B, w, prof, haut, z, y0, col='#c0704a', vieux=('#e9b48a', '#7a3f2c'), fond='#8a4a30'):
     """toit de tuiles rondes, rang par rang ; quelques-unes plus claires, comme de vieilles tuiles"""
-    a = math.atan2(haut, prof); L = math.hypot(haut, prof); B.pousse(Matrix.Translation((0, y0, z)) @ Matrix.Rotation(a, 4, 'X')); B.box('mat', 0, L / 2, -.1, w, L, .09, '#8a4a30', 0); n = max(2, round(w / .27)); m = max(2, round(L / .36)); t = np.linspace(0, math.pi, 6); q = w / n
+    a = math.atan2(haut, prof); L = math.hypot(haut, prof); B.pousse(Matrix.Translation((0, y0, z)) @ Matrix.Rotation(a, 4, 'X')); B.box('mat', 0, L / 2, -.1, w, L, .09, fond, 0); n = max(2, round(w / .27)); m = max(2, round(L / .36)); t = np.linspace(0, math.pi, 6); q = w / n
     for r in range(m):
         for k in range(n):
             x = -w / 2 + (k + .5) * q; y1, y2 = r * L / m - (.05 if r else .08), (r + 1) * L / m; ra, rb = q * .5, q * .42; h = .035
             V = [(x - ra * math.cos(u), y1, h + ra * .85 * math.sin(u)) for u in t] + [(x - rb * math.cos(u), y2, .005 + rb * .85 * math.sin(u)) for u in t]
-            B.add('mat', V, [[i, i + 1, i + 7, i + 6] for i in range(5)] + ([[5, 4, 3, 2, 1, 0]] if not r else []), nuance(rnd.choice((col, col, melange(col, '#e9b48a', .45), melange(col, '#7a3f2c', .3))), .1))
+            B.add('mat', V, [[i, i + 1, i + 7, i + 6] for i in range(5)] + ([[5, 4, 3, 2, 1, 0]] if not r else []), nuance(rnd.choice((col, col, melange(col, vieux[0], .45), melange(col, vieux[1], .3))), .1))
     B.tire()
 def arche(r, h, z, x=0., n=13, pointe=1.): return [(x - r, z), (x + r, z)] + [(x + r * math.cos(t), z + h + r * pointe * math.sin(t)) for t in np.linspace(0, math.pi, n)]
 def voussoirs(B, x, z, r, y, c, l=.26, n=11, ep=.16):

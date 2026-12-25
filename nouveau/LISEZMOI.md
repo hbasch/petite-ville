@@ -144,6 +144,17 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 - Recuire : `cuire.py paraty`, `ranger.py`, `rendu.py paraty jour|soir`, `lumiere.py`, comme les autres villes.
 - Pas de voix, pas de maison.
 
+## Suzhou (chinois avec pinyin, un seul niveau)
+
+- Ville `suzhou`, langue `zh` (mandarin, caractères simplifiés), trois chapitres, aides français, anglais et espagnol. Textes : `histoires/suzhou-<n>.md`, `-bavardages.md` et `suzhou-mots.md`.
+- **Le chinois n'a pas d'espaces** : à chaque caractère, on prend le plus long mot de `suzhou-mots.md` (six caractères au plus). `atelier/chapitres.py` et `moteur/apprendre.js` font la même coupe : changer l'un, c'est changer l'autre.
+- **Le pinyin n'est jamais écrit à la main dans les chapitres** : `chapitres.py` le compose avec la colonne « Se lit » du lexique et le tableau « Selon la phrase » (`SELIT = '*'` : montré avec toutes les langues d'aide). Une erreur de pinyin se corrige donc dans `suzhou-mots.md`. Pour les magasins, il est dans `langues/boutique.json`, sous `zh_lit`.
+- `{国}` : le pays du joueur (« 我从{国}来 », « Wǒ cóng {国} lái »).
+- **Polices** : seuls les caractères utilisés sont livrés. Après tout nouveau texte chinois, relancer `python atelier/polices.py <NotoSansSC[wght].ttf> <MaShanZheng-Regular.ttf>` (fonttools, brotli et pypinyin), sinon un caractère peut manquer.
+- **Micro** : `moteur/comprendre.js` compare des syllabes sans les tons (`langues/syllabes-zh.json`), car la reconnaissance écrit souvent un autre caractère du même son.
+- Recuire : `cuire.py suzhou`, `ranger.py`, `rendu.py suzhou jour|soir`, `lumiere.py`, comme les autres villes. `ranger.py` baisse les lanternes le soir (1,3), sinon elles virent au rose.
+- Pas de voix, pas de maison.
+
 ## Une langue pour grand débutant (Stockholm)
 
 - **« Se lit »** : une sixième colonne dans `../histoires/stockholm-1*.md` donne la prononciation écrite pour un francophone. `SELIT` dans `atelier/chapitres.py` dit pour quelle langue d'aide elle vaut ; le jeu ne l'affiche que dans cette langue. Même méthode pour une autre ville : ajouter la colonne et une ligne à `SELIT`.
@@ -154,7 +165,7 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 
 ### Retenir ce qu'on entend (`moteur/apprendre.js`)
 
-Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et depuis le 25 décembre Édimbourg, Coyoacán et Montmartre (trois chapitres chacune), Istanbul (deux chapitres), Perugia et Paraty (trois). Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
+Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et depuis le 25 décembre Édimbourg, Coyoacán et Montmartre (trois chapitres chacune), Istanbul (deux chapitres), Perugia, Paraty et Suzhou (trois). Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
 
 - **Le mot à mot** : `../histoires/<ville>-mots.md`, un tableau « Mots » (mot, puis son sens dans chaque langue d'aide de la ville ; prononciation en plus pour Stockholm), un tableau « Selon la phrase » s'il en faut un, et un tableau « Remarques » (une règle en une ligne). Une entrée peut avoir jusqu'à quatre mots (« s'il vous plaît ») : la plus longue gagne. Un mot survolé ou touché dans la bulle s'ouvre ; dans les réponses, seulement au survol. `atelier/chapitres.py` range dans chaque `langues/chapitres/<ville>-<n>.json` les seuls mots de ce chapitre et s'arrête si un mot d'une réplique manque. Les prénoms sont dans `NOMS`.
 - **Le sens de la phrase, pas celui du dictionnaire** (règle née d'une erreur vue par l'utilisateur le 25 décembre : « till = jusqu'à » quand Tom met le joueur à la caisse) : le sens affiché doit être celui que le mot a dans la phrase touchée. Trois façons de faire, de la plus simple à la plus fine : donner ce sens-là dans « Mots » si le mot n'en a qu'un dans le jeu ; ajouter l'expression entière (« take your time », « hay que », « tout de suite ») ; ou, pour un mot qui change de sens d'une phrase à l'autre, une ligne dans le tableau facultatif « Selon la phrase » : mot, bout de phrase où il change (en minuscules, « ^ » pour le début de la phrase), puis ses sens. La première ligne qui convient gagne ; `chapitres.py` s'arrête si un bout de phrase n'est plus dit par personne.
@@ -216,6 +227,7 @@ Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons
 | Istanbul | Manav, Kemal Bey | Antika, Pertev Bey |
 | Perugia | Alimentari, Signora Pina | Cartoleria, Fiamma |
 | Paraty | Mercadinho, Dona Neide | Ateliê da Flora, Flora |
+| Suzhou | 小卖部 (Xiǎomàibù), 陈阿姨 | 灯笼店 (Dēnglong diàn), 小梅 |
 | Stockholm | MARKNAD, Gunnar | Presenter, Astrid |
 
 - **Modules** : `achats.js` (catalogue, prix, argent, sac, phrases), `boutique.js` (les magasins ; même forme que `maison.js`, `jeu.js` choisit l'un ou l'autre par `MA`), `chats.js` (nourrir, adopter, suivre), `minou.js` (squelette et attitudes), `sac.js` (panneau et habits portés). Mise en page : `boutique.css`.
@@ -223,6 +235,6 @@ Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons
 - **Argent** : 5 unités par mission atteinte, dans tous les chapitres ; rejouer un chapitre n'en enlève pas. Les sommes remises par l'histoire s'y ajoutent (`PRIMES` dans `achats.js`, à compléter si un nouveau chapitre donne de l'argent). Une unité vaut £1, 1 €, ou 10 pesos, lira, couronnes (`monnaies`). On en gagne aussi en aidant au magasin (4 clients, 4 à 8 unités) et parfois grâce à un chat.
 - **Acheter** : demander le prix, l'entendre en toutes lettres, choisir la couleur, donner la somme exacte en pièces. Un objet de maison arrive dans la réserve de la maison ; un habit se porte tout de suite ; le reste va dans le sac.
 - **Chats errants** : 3 par place, 4 à Istanbul (`ERRANTS` dans `chats.js`). Trois cœurs, puis on demande au chat de vivre avec soi et on lui choisit un nom. Il suit le joueur sur la place et dans les magasins (`suite`), et vit dans la maison. On reçoit trois paquets de croquettes une fois par ville (`OFFERT` dans `achats.js`) : de quoi adopter un premier chat sans rien acheter. Un cœur flotte au-dessus des chats errants, le nom au-dessus d'un chat adopté (`etiquettes`), et un conseil explique l'adoption une fois par ville (`conseil` dans `boutique.json`). Essai de toutes les villes et de tous les chapitres : `node nouveau/atelier/essais/chats.js`. Il a faim chaque jour, sans jamais tomber malade ni partir. Les chats de l'histoire sont à part.
-- **Mémoire** : `chatter_sac_<ville>`. Istanbul, Stockholm, Perugia et Paraty n'ont pas de maison : on n'y vend pas de meubles.
+- **Mémoire** : `chatter_sac_<ville>`. Istanbul, Stockholm, Perugia, Paraty et Suzhou n'ont pas de maison : on n'y vend pas de meubles.
 - **Fabrication** : `atelier/chats.py` (modèle et sept robes, dont le roux de Misse), `atelier/achats.py` (objets, puis `cuire.py` et `ranger.py`), `atelier/magasin.py`, `epicerie.py`, `bazar.py` (intérieurs). Aucune voix, aucun crédit dépensé.
 - **Essai** : `node nouveau/atelier/essais/magasins.js [ville] [niveau] [aide]`, environ 1 min 20 par ville ; `TOUT=1` achète tout.
