@@ -10,6 +10,7 @@
   "chat": {"nom": "", "modele": "cat", "h": 0.55, "fixe": true},
   "misse": {"nom": "Misse", "modele": "minou", "h": 0.66, "robe": "roux", "felin": true, "pose": "assis"},
   "cacao": {"nom": "Cacao", "modele": "minou", "h": 0.66, "robe": "noir", "felin": true, "pose": "assis"},
+  "pirata": {"nom": "Pirata", "modele": "minou", "h": 0.66, "robe": "noirblanc", "felin": true, "pose": "assis"},
   "chien": {"nom": "", "modele": "chien", "h": 0.62, "fixe": true},
   "pemberton": {"nom": "Mr Pemberton", "h": 1.6, "bras": {"x": 0.15, "y": 0.54, "ay": 0.47}, "taille": 0.28, "menton": 0.65, "yeux": [], "os": {"epaule": [0.2851, 1.0265, -0.0415], "coude": [0.4885, 0.7898, -0.0448], "angle": 0.71, "repos": 0.36}},
   "brodie": {"nom": "Mrs Brodie", "h": 1.55, "bras": {"x": 0.14, "y": 0.54, "ay": 0.47}, "taille": 0.26, "menton": 0.64, "yeux": [], "os": {"epaule": [0.2663, 1.0271, -0.0021], "coude": [0.452, 0.7707, 0.0544], "angle": 0.627, "repos": 0.38}},

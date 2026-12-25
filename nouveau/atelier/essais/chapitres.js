@@ -1,7 +1,7 @@
 // Joue les chapitres de bout en bout, sans écran. Servir le dépôt sur le port 8124, puis : node nouveau/atelier/essais/chapitres.js [ville[-chapitre]] [niveau 0|1] [aide] [dossier de captures]
 // DEPART=14 commence à la 14e étape ; TOUT=1 écrit toutes les répliques ; FIN=fichier.png photographie la carte de fin
 const {chromium}=require('/opt/node-tools/node_modules/playwright'),fs=require('fs');
-const [,,V,N,A,CAPTURES]=process.argv,AIDES={coyoacan:'fr',paris:'en',edimbourg:'es',istanbul:'fr',stockholm:'fr',perouse:'fr'};
+const [,,V,N,A,CAPTURES]=process.argv,AIDES={coyoacan:'fr',paris:'en',edimbourg:'es',istanbul:'fr',stockholm:'fr',perouse:'fr',paraty:'fr'};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});let faute=0;
 const N_=JSON.parse(fs.readFileSync(`${__dirname}/../../histoires/chapitres.json`));for(const vc of V?[V]:Object.keys(AIDES).flatMap(v=>Array.from({length:N_[v]||1},(_,i)=>`${v}-${i+1}`)))for(const niveau of N?[+N]:[0,1]){const [ville,ch]=[vc.split('-')[0],+vc.split('-')[1]||1],c=await b.newContext({viewport:CAPTURES==='tel'?{width:390,height:760}:CAPTURES?{width:1100,height:640}:{width:260,height:180}}),p=await c.newPage(),aide=A||AIDES[ville];const erreurs=[];p.on('pageerror',e=>erreurs.push(e.message));p.on('console',m=>m.type()==='error'&&erreurs.push(m.text()));p.on('response',r=>r.status()>=400&&erreurs.push(r.status()+' '+r.url()));
 const H=JSON.parse(fs.readFileSync(`${__dirname}/../../histoires/${ville}-${ch}.json`)),etapes=H.etapes;
