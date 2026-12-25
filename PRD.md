@@ -310,7 +310,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 **Pour l’instant, rien n’est payant** (décision de l’utilisateur, 24/12) : les chapitres 2 et 3 sont dans ce dépôt, mais le site public ne propose plus que le chapitre 1 depuis le 25/12. Ce qui suit est le plan pour le jour de la vente.
 
-- Chapitre 1 gratuit dans chaque ville, puis achat unique : 7,99 € la ville sur sa page (décision du 25/12, à la place de 12,99 €) ; 9,99 $ sur itch.io et 19,99 € toutes les villes sont proposés, pas confirmés. Finir les voix avant de vendre. Ni publicité ni abonnement.
+- Chapitre 1 gratuit dans chaque ville, puis achat unique : 7,99 € la ville sur sa page (décision du 25/12, à la place de 12,99 €) ; 9,99 $ la ville sur itch.io (décision du 25/12, 21 h 35) ; 19,99 € toutes les villes est proposé, pas confirmé. Finir les voix avant de vendre. Ni publicité ni abonnement.
 - Vente sur le site d'abord, puis Steam, puis les applications mobiles si le site prouve que les gens achètent.
 - Paiement : Stripe Managed Payments conseillé, Paddle en repli.
 - GitHub Pages interdit les sites de vente : changer d'hébergeur avant de vendre.
@@ -319,18 +319,18 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 ### Vente sur itch.io (25/12)
 
-Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Prix et date de mise en vente : à confirmer par lui. Mode d'emploi : `outils/itch/LISEZMOI.md`.
+Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Versions à télécharger : Windows et Mac (sa demande, 25/12), sans signature payante pour l'instant, donc avec un avertissement au premier lancement. Date de mise en vente : à confirmer par lui, après les voix. Mode d'emploi : `outils/itch/LISEZMOI.md`.
 
 ### Vente sur une page internet, en plus d'itch.io (25/12)
 
 Il demande aussi une vente sur une page internet, et à plusieurs endroits à la fois. Rien ne l'interdit dans les conditions d'itch.io.
 
-- **Montage conseillé** : la page internet vend l'accès à une ville, jouée dans le navigateur (téléphone et micro compris) ; itch.io vend la version Windows et fait connaître le jeu. Prix plus bas sur la page.
+- **Montage conseillé** : la page internet vend l'accès à une ville, jouée dans le navigateur (téléphone et micro compris) ; itch.io vend les versions Windows et Mac et fait connaître le jeu. Prix plus bas sur la page.
 - **Paiement** : Stripe Managed Payments. France et jeux vidéo acceptés, TVA et litiges gérés par Stripe, qui valide chaque compte ([conditions](https://docs.stripe.com/payments/managed-payments/eligibility)). Environ 0,90 € de frais sur 12,99 € avec une carte européenne (1,5 % + 0,25 € + 3,5 %), contre environ 2 € sur itch.io au partage habituel de 10 %. Paddle en repli (5 % + 0,50 $).
 - **Hébergement** : Cloudflare, gratuit à cette taille, car GitHub Pages interdit les sites de vente. Dépôt privé pour les chapitres payants, servis seulement après vérification de l'achat (Supabase).
 - **Acheteurs d'itch.io** : leur achat peut être vérifié par le service d'itch.io, donc la même ville peut aussi s'ouvrir sur la page.
 - **Décidé par lui (25/12, 20 h 41)** : itch.io d'abord ; prix plus bas sur sa page que sur itch.io, et le dire ; seul le chapitre 1 reste proposé sur le site public (fait) ; il a une micro-entreprise.
-- **À décider ou à faire par lui** : le prix sur itch.io et le prix de toutes les villes, compte Stripe, paiement itch.io, licences Suno et Meshy.
+- **À décider ou à faire par lui** : le prix de toutes les villes, compte Stripe, paiement itch.io, licences Suno et Meshy.
 
 ## Étapes de fabrication
 
