@@ -6,7 +6,7 @@
 
 | Mot | Français | Anglais | Espagnol |
 | --- | --- | --- | --- |
-| a | à, au | to, at | a |
+| a | à | to | a |
 | abbiamo | avons | have | tenemos, hemos |
 | abita | habite | lives | vive |
 | abitano | habitent | live | viven |
@@ -15,7 +15,7 @@
 | ah | ah | ah | ah |
 | aiutare | aider | help | ayudar |
 | aiuto | aide | help | ayuda |
-| al | à, au | to the, at the | al |
+| al | au | to | al |
 | alla | à la | to the, at the | a la |
 | alle | à (telle heure) | at (a time) | a las |
 | allora | alors | then, so | entonces |
@@ -23,7 +23,7 @@
 | altra | autre | other | otra |
 | anche | aussi | also, too | también |
 | anch'io | moi aussi | me too | yo también |
-| ancora | encore | again, still | otra vez, todavía |
+| ancora | encore | again | otra vez |
 | andare | aller | go | ir |
 | andata | allée | gone | ido |
 | andiamo | allons, on y va | let's go | vamos |
@@ -68,7 +68,7 @@
 | burro | beurre | butter | mantequilla |
 | c' | y, là (devant un verbe) | there (before a verb) | (delante de un verbo) ahí |
 | c'è | il y a | there is | hay |
-| cacao | cacao ; c'est aussi le nom du chat | cocoa; it's also the cat's name | cacao; también es el nombre del gato |
+| cacao | cacao | cocoa | cacao |
 | caffè | café | coffee | café |
 | caldo | chaud | hot, warm | caliente |
 | campana | cloche | bell | campana |
@@ -77,15 +77,15 @@
 | cappello | chapeau | hat | sombrero |
 | cappuccini | cappuccinos | cappuccinos | capuchinos |
 | cappuccino | cappuccino | cappuccino | capuchino |
-| cara | chère | expensive, dear | cara |
-| caro | cher | expensive, dear | caro |
+| cara | chère | expensive | cara |
+| caro | cher | expensive | caro |
 | carta | papier | paper | papel |
-| ce | y, là | there | ahí |
+| ce | y | there | ahí |
 | ce l'ha | l'a, la possède | has it | lo tiene, la tiene |
-| cerca | cherche, cherchez | looks for, are looking for | busca |
+| cerca | cherche | is looking for | busca |
 | cerco | je cherche | I'm looking for | busco |
 | certo | bien sûr | of course | claro |
-| che | que, quel, quelle | that, what | que, qué |
+| che | quel, quelle | what | qué |
 | che cosa | qu'est-ce que, quoi | what | qué |
 | chi | qui | who | quién |
 | chiami | appelles | call | llamas |
@@ -101,31 +101,31 @@
 | chiuse | fermées | closed | cerradas |
 | chiusi | fermés | closed | cerrados |
 | chiuso | fermé | closed | cerrado |
-| ci | y | there, in it | ahí, en ello |
+| ci | y | in it | en ello |
 | ci credo | j'y crois | I believe it | me lo creo |
 | ciao | salut | hi, bye | hola, adiós |
 | cioccolateria | chocolaterie | chocolate shop | chocolatería |
 | cioccolatini | chocolats | chocolates | bombones |
 | cioccolatino | chocolat (un seul, à croquer) | a chocolate | bombón |
-| com' | comment | how, what like | cómo |
+| com' | comment | how | cómo |
 | com'è | comment est | what is it like | cómo es |
 | com'era | comment était | what was it like | cómo era |
-| come | comment, comme | how, like | cómo, como |
+| come | comment | how | cómo |
 | comincio | je commence | I start | empiezo |
 | compra | achète | buys | compra |
 | compro | j'achète | I buy | compro |
 | con | avec | with | con |
-| conosce | connaît, connaissez | knows, know | conoce |
+| conosce | connaissez | know | conoce |
 | cornetti | croissants | croissants | cruasanes |
 | cornetto | croissant | croissant | cruasán |
 | corri | cours | run | corre |
-| cos' | chose, quoi | thing, what | cosa, qué |
+| cos' | quoi | what | qué |
 | cosa | chose | thing | cosa |
 | costa | coûte | costs | cuesta |
 | così | ainsi, comme ça | like that, so | así |
 | credo | je crois | I think, I believe | creo |
-| da | de, depuis, chez | from, since, at (someone's) | de, desde, a casa de |
-| dal | de, du, depuis | from the, since the | del, desde el |
+| da | de | from | de |
+| dal | du | from | de |
 | data | date | date | fecha |
 | davvero | vraiment | really | de verdad |
 | del | du, de | of the | del |
@@ -133,8 +133,8 @@
 | destra | droite | right | derecha |
 | a destra | à droite | to the right | a la derecha |
 | detto | dit | said | dicho |
-| deve | doit, devez | must | debe, tiene que |
-| di | de | of, from | de |
+| deve | devez | must | tiene que |
+| di | de | of | de |
 | di' | dis | tell, say | di |
 | dica | dites | say (polite) | diga |
 | dice | dit | says | dice |
@@ -156,22 +156,22 @@
 | domenica | dimanche | Sunday | domingo |
 | dopo | après | after | después de |
 | dorma | dormez | sleep (polite) | duerma |
-| dorme | dort, dormez | sleeps, sleep | duerme |
+| dorme | dormez | sleep, are sleeping | duerme |
 | dormito | dormi | slept | dormido |
 | dormo | je dors | I sleep | duermo |
 | dottore | docteur | doctor | doctor |
 | dov' | où | where | dónde |
 | dov'è | où est | where is | dónde está |
-| dove | où | where | dónde, adónde |
+| dove | où | where | dónde |
 | dritto | tout droit | straight on | todo recto |
 | due | deux | two | dos |
 | e | et | and | y |
 | ecco | voilà, voici | here you are, here is | aquí tiene, aquí está |
 | eh | eh, euh | er, well | eh |
-| era | était | was | era, estaba |
-| ero | j'étais | I was | yo era, yo estaba |
+| era | était | was | era |
+| ero | j'étais | I was | estaba |
 | euro | euro, euros | euro, euros | euro, euros |
-| fa | fait ; il y a (un certain temps) | does, makes; ago | hace |
+| fa | fait | does, makes | hace |
 | faceva | faisait | was making, went | hacía |
 | fai | fais | do, are doing | haces |
 | fame | faim | hunger | hambre |
@@ -197,17 +197,17 @@
 | guardate | regardez | look (several people) | mirad |
 | guardi | regardez | look (polite) | mire |
 | gusto | goût | taste | sabor |
-| ha | a, avez | has, have | tiene, ha |
+| ha | a | has | tiene |
 | ha bisogno | a besoin | needs | necesita |
 | ha freddo | a froid | is cold | tiene frío |
 | ha paura | a peur | is afraid | tiene miedo |
-| ha ragione | a raison, avez raison | is right, are right | tiene razón |
-| ha sonno | a sommeil, avez sommeil | is sleepy, are sleepy | tiene sueño |
-| hai | as | have | tienes, has |
+| ha ragione | a raison | is right | tiene razón |
+| ha sonno | avez sommeil | are sleepy | tiene sueño |
+| hai | as | have | has |
 | hai fame | tu as faim | you're hungry | tienes hambre |
 | hai ragione | tu as raison | you're right | tienes razón |
-| hanno | ont | have | tienen, han |
-| ho | j'ai | I have | tengo, he |
+| hanno | ont | have | tienen |
+| ho | j'ai | I have | tengo |
 | ho fame | j'ai faim | I'm hungry | tengo hambre |
 | ho freddo | j'ai froid | I'm cold | tengo frío |
 | ho paura | j'ai peur | I'm afraid | tengo miedo |
@@ -220,18 +220,18 @@
 | inverno | hiver | winter | invierno |
 | io | je, moi | I | yo |
 | italiano | italien | Italian | italiano |
-| l' | le, la | the, it | el, la, lo |
-| la | la | the, it | la |
+| l' | l' | the | el |
+| la | la | the | la |
 | lampada | lampe | lamp | lámpara |
 | latte | lait | milk | leche |
 | lavoro | travail | work, job | trabajo |
 | le | les | the | las |
-| lei | elle ; vous (de politesse) | she; you (polite) | ella; usted |
+| lei | vous (de politesse) | you (polite) | usted |
 | lettera | lettre | letter | carta |
 | letto | lit | bed | cama |
 | limoni | citrons | lemons | limones |
 | litigato | disputées | quarrelled | discutido |
-| lo | le | it, the | lo, el |
+| lo | le | it | lo |
 | lui | lui, il | him, he | él |
 | lunedì | lundi | Monday | lunes |
 | lì | là | there | ahí |
@@ -255,15 +255,15 @@
 | mezzogiorno | midi | noon | mediodía |
 | mi | me, moi | me, myself | me |
 | mi scusi | excusez-moi | excuse me, I'm sorry | disculpe |
-| mia | ma, à moi | my, mine | mi, mía |
+| mia | ma | my | mi |
 | miao | miaou | miaow | miau |
 | miele | miel | honey | miel |
 | mille | mille | a thousand | mil |
-| mio | mon, à moi | my, mine | mi, mío |
+| mio | mon | my | mi |
 | mistero | mystère | mystery | misterio |
 | mmm | hum | hmm | mmm |
 | molta | beaucoup de | a lot of | mucha |
-| molto | très, beaucoup | very, a lot | muy, mucho |
+| molto | très | very | muy |
 | neanch'io | moi non plus | neither do I | yo tampoco |
 | nessuno | personne | nobody | nadie |
 | niente | rien | nothing | nada |
@@ -292,12 +292,12 @@
 | pentola | casserole, marmite | cooking pot | olla |
 | peperoncino | piment | chilli | guindilla |
 | per | pour | for | para, por |
-| perché | pourquoi, parce que | why, because | por qué, porque |
+| perché | pourquoi | why | por qué |
 | perfetto | parfait | perfect | perfecto |
 | permesso | autorisation | permit | permiso |
 | persona | personne, quelqu'un | person | persona |
 | persone | personnes, gens | people | personas |
-| piacere | enchanté, enchantée ; plaisir | nice to meet you; pleasure | mucho gusto; placer |
+| piacere | enchanté, enchantée | nice to meet you | mucho gusto |
 | piccola | petite | small | pequeña |
 | pioggia | pluie | rain | lluvia |
 | piova | pleuve | rain | llueva |
@@ -311,16 +311,16 @@
 | posta | poste | post office | correo |
 | povera | pauvre | poor | pobre |
 | preferita | préférée | favourite | favorita |
-| prende | prend, prenez | takes, are having | toma |
+| prende | prenez | are having | toma |
 | prendi | prends | take | toma |
 | preso | pris | taken | tomado |
-| prima | d'abord, avant | first, before | primero, antes |
+| prima | d'abord | first | primero |
 | pronta | prête | ready | lista |
 | puoi | tu peux | you can | puedes |
-| può | peut, pouvez | can | puede |
+| può | pouvez | can | puede |
 | qualcosa | quelque chose | something | algo |
 | quale | quel, quelle | which, what | qué, cuál |
-| quando | quand | when | cuando, cuándo |
+| quando | quand | when | cuando |
 | quanto | combien | how much | cuánto |
 | quaranta | quarante | forty | cuarenta |
 | quattro | quatre | four | cuatro |
@@ -337,7 +337,7 @@
 | resto | je reste | I'm staying | me quedo |
 | ricetta | recette | recipe | receta |
 | ricorda | rappelle | reminds | recuerda |
-| si ricorda | se souvient, vous souvenez | remembers, remember | se acuerda |
+| si ricorda | vous souvenez | remember | se acuerda |
 | ricordi | rappelles | remind | recuerdas |
 | ti ricordi | tu te souviens | you remember | te acuerdas |
 | ricordo | je rappelle | I remind | recuerdo |
@@ -348,7 +348,7 @@
 | sale | sel | salt | sal |
 | saluta | salue, dis bonjour à | say hello to | saluda |
 | sapere | savoir | know | saber |
-| sapeva | savait ; avait le goût | knew; tasted | sabía |
+| sapeva | savait | knew | sabía |
 | sapeva di | avait le goût de | tasted of | sabía a |
 | sapevo | je savais | I knew | sabía |
 | sceglieva | choisissait | chose | elegía |
@@ -359,12 +359,12 @@
 | scusi | excusez | excuse (polite) | disculpe |
 | sedia | chaise | chair | silla |
 | segreto | secret | secret | secreto |
-| sei | es ; six | are; six | eres; seis |
+| sei | es | are | eres |
 | sempre | toujours | always | siempre |
 | sentito | entendu | heard | oído |
 | senza | sans | without | sin |
-| si | se, vous | oneself, yourself | se |
-| siamo | nous sommes | we are | somos, estamos |
+| si | se | himself, herself | se |
+| siamo | nous sommes | we are | estamos |
 | sicurissimo | tout à fait sûr | absolutely certain | segurísimo |
 | sicuro | sûr | certain, sure | seguro |
 | signor | monsieur | Mr | señor |
@@ -377,17 +377,17 @@
 | sole | soleil | sun | sol |
 | solo | seulement | only | solo |
 | sonno | sommeil | sleepiness | sueño |
-| sono | je suis, sont | I am, are | soy, estoy, son |
+| sono | je suis | I am | soy |
 | sorella | sœur | sister | hermana |
 | sorelle | sœurs | sisters | hermanas |
 | sparita | disparu | disappeared | desaparecida |
 | speriamo | espérons | let's hope | esperemos |
 | sta | va, allez (santé) | is, are (feeling) | está |
-| come sta | comment allez-vous, comment va | how are you, how is | cómo está |
+| come sta | comment allez-vous | how are you | cómo está |
 | stai | vas (santé) | are (feeling) | estás |
 | come stai | comment vas-tu | how are you | cómo estás |
 | stanotte | cette nuit | tonight | esta noche |
-| stata | été (féminin) | been (feminine) | sido |
+| stata | été | been | sido |
 | è stata | c'est … qui l'a fait (une femme) | it was (a woman) | fue (una mujer) |
 | stato | été | been | sido |
 | è stato | c'est … qui l'a fait | it was | fue |
@@ -395,10 +395,10 @@
 | storia | histoire | story | historia |
 | strano | bizarre, étrange | strange | raro |
 | su | sur | on | en, sobre |
-| sua | sa, votre | her, his, your (polite) | su |
+| sua | votre | your (polite) | su |
 | sull' | sur l' | on the | sobre el, sobre la |
 | sulla | sur la | on the | sobre la |
-| suo | son, votre | her, his, your (polite) | su |
+| suo | votre | your (polite) | su |
 | suono | je sonne | I ring | toco |
 | sì | oui | yes | sí |
 | tardi | tard | late | tarde |
@@ -415,7 +415,7 @@
 | troppo | trop | too | demasiado |
 | trovato | trouvé | found | encontrado |
 | tu | tu, toi | you | tú |
-| tutti | tous, tout le monde | everyone, all | todos |
+| tutti | tout le monde | everyone | todos |
 | tutto | tout | everything | todo |
 | un | un | a, one | un |
 | un' | une | a, one | una |
@@ -437,10 +437,179 @@
 | visto | vu | seen | visto |
 | voglio | je veux | I want | quiero |
 | vorrei | je voudrais | I would like | quisiera |
-| vuole | veut, voulez | wants, want | quiere |
+| vuole | voulez | want | quiere |
 | vuoto | vide | empty | vacío |
+| che cos'è | qu'est-ce que c'est | what is | qué es |
+| anche a me | moi aussi | me too | yo también |
+| anche a lei | à vous aussi | you too | a usted también |
+| di chi | à qui | whose | de quién |
+| di dove | d'où | where … from | de dónde |
+| hai sentito | tu as entendu | did you hear | has oído |
+| ho capito | j'ai compris | I understand | he entendido |
+| ho detto | j'ai dit | I said | dije |
+| ho visto | j'ai vu | I saw | vi |
+| ho preso | j'ai pris | I took | tomé |
+| ha preso | a pris | took | tomó |
+| ha detto | a dit | said | dijo |
+| hai detto | tu as dit | you said | has dicho |
+| non ho detto | je n'ai pas dit | I didn't say | no dije |
+| dieci anni fa | il y a dix ans | ten years ago | hace diez años |
+| che bello | super, que c'est beau | how nice, how lovely | qué bonito, qué bien |
+| come va | comment va | how's … going | qué tal va |
+| non ho tempo | je n'ai pas le temps | I have no time | no tengo tiempo |
+| hanno litigato | se sont disputées | quarrelled | se pelearon |
+| fa freddo | il fait froid | it's cold | hace frío |
+| su due pagine | en deux morceaux | on two bits of paper | en dos trozos |
+| sono io | c'est moi | that's me | soy yo |
 | zucchero | sucre | sugar | azúcar |
-| è | est ; c'est | is; it is | es, está |
+| è | est | is | es |
+
+## Selon la phrase
+
+*Un mot qui a plusieurs sens montre celui de la phrase : le jeu prend la première ligne dont le bout de phrase est là (« ^ » marque le début de la phrase), sinon le sens du tableau « Mots ».*
+
+| Mot | Dans | Français | Anglais | Espagnol |
+| --- | --- | --- | --- | --- |
+| a | a mezzogiorno | à (midi) | at (noon) | a |
+| a | a destra | à | to the | a la |
+| a | a sinistra | à | to the | a la |
+| a | abitano a | à | in | en |
+| a | chiedi a tutti | à | (ask) everyone | a |
+| a | chieda a samuele | à | (ask) Samuele | a |
+| a | chiedeva a tutti | à | (asked) everyone | a |
+| al | al raffreddore | au | for | con el |
+| al | al giorno | par | a | al |
+| al | al sabato | au | to | a |
+| da | da un anno | depuis | for | desde hace |
+| da | da dieci anni | depuis | for | desde hace |
+| da | vai da | chez | to | a ver a |
+| da | andare da | chez | to | a ver a |
+| da | corri da | chez | to | a ver a |
+| da | comincio da | par | with | por |
+| di | bisogno di | d' | (not translated) | (no se traduce) |
+| di | di rame | en | (made of) | de |
+| di | mal di | à | (not translated) | de |
+| fa | che cosa fa | faites | are doing | hace |
+| sei | sei euro | six | six | seis |
+| sei | non sei stata | es | were | fuiste |
+| sono | sono venti | ça fait | that's | son |
+| sono | sono chiuse | elles sont | they are | están |
+| sono | sono buone | sont | are | están |
+| sono | sono arrabbiate | sont-elles | are they | están |
+| sono | sono qui | je suis | I'm | estoy |
+| sono | sono felice | je suis | I'm | estoy |
+| sono | sono triste | je suis | I'm | me siento |
+| sono | sono stata | (ce n')était | was | fui |
+| stata | sono stata | (moi), une femme | was (a woman) | fui |
+| stata | sei stata | (toi), une femme | were (a woman) | fuiste |
+| l' | l'ha | l' | it | la |
+| l' | l'altra | l' | the | la |
+| l' | l'acqua | l' | the | el |
+| l' | l'arancia | l' | (not translated) | la |
+| la | la cerco | la | it | la |
+| la | la domenica | le | on | los |
+| la | la carta blu | le | the | el |
+| la | la posta | la | the | el |
+| la | la carta è | le | the | el |
+| la | ho la carta | le | the | el |
+| la | la sua valigia | (ne se traduit pas) | (not translated) | (no se traduce) |
+| la | la sua scrittura | (ne se traduit pas) | (not translated) | (no se traduce) |
+| la | la mia | (ne se traduit pas) | (not translated) | (no se traduce) |
+| il | il mio | (ne se traduit pas) | (not translated) | (no se traduce) |
+| il | il suo | (ne se traduit pas) | (not translated) | (no se traduce) |
+| sua | la sua scrittura | son | her | su |
+| mia | ^è mia | à moi | mine | mía |
+| mia | , è mia | à moi | mine | mía |
+| lei | con lei | elle | her | ella |
+| lei | l'ha lei | elle | she | ella |
+| lei | anche lei ha | elle | she | ella |
+| come | ^come? non | comment | what | cómo |
+| come | come il sole | comme | like | como |
+| come sta | come sta rosa | comment va | how is | cómo está |
+| perché | ^perché… perché… | parce que | because | porque |
+| molto | molto lavoro | beaucoup de | a lot of | mucho |
+| molto | pioveva molto | beaucoup | a lot, hard | mucho |
+| ancora | piove ancora | encore | still | todavía |
+| cerca | cosa cerca | cherchez | are looking for | busca |
+| cerca | perché cerca | cherchez | are looking for | busca |
+| ha | chi ha scritto | a | (not translated) | (no se traduce) |
+| ha | ha scritto lei | avez | did | (no se traduce) |
+| ha | ha capito | avez | have | ha |
+| ha | ha chiesto | a | (not translated) | (no se traduce) |
+| ha | ha solo | a | has | tiene |
+| hai | hai un lavoro | tu as | you've got | tienes |
+| hanno | hanno la | ont | have | tienen |
+| ho | ho scritto | j'ai | (not translated) | (no se traduce) |
+| ho | ho sentito | (je n')ai | did (not) | he |
+| ho | ho venduto | j'ai | (not translated) | he |
+| quando | quando è | quand | when | cuándo |
+| che | che gusto | quel | what | a qué |
+| che | che giorno | quel | what | qué |
+| che | che strano | comme c'est | how | qué |
+| che | che buono | que c'est | (so) good | qué |
+| che | che non | que | (that) | que |
+| vuole | non vuole | veut | wants | quiere |
+| vuole | ma vuole | veut | wants | quiere |
+| di dove | di dove sei | d'où | where … from | de dónde |
+| dorme | dove dorme | dormez | are sleeping | duerme |
+| può | può scrivere | pouvez | can | puede |
+| ha ragione | ^ha ragione | vous avez raison | you're right | tiene razón |
+| ha ragione | chi ha ragione | a raison | is right | tiene razón |
+| si ricorda | chi si ricorda | se souvient | remembers | se acuerda |
+| niente | niente festa | pas de | no | no hay |
+| un | un'altra | une | (another) | (no se traduce) |
+| una | una notte sola | une | one | una |
+| sola | notte sola | seule | only | sola |
+| sola | è sola | seule | alone | sola |
+| era | chi era malato | était | was | estaba |
+| era | quella notte era | était | was | estaba |
+| era | chi era? non | était | was | era |
+| era | era inverno | c'était | it was | era |
+| ero | ero molto felice | j'étais | I was | era |
+| com'è | com'è la | comment est | what … looks like | cómo es |
+| cosa | solo una cosa | chose | thing | cosa |
+| tutti | ^tutti dicono | tout le monde | everyone | cada uno |
+| tutti | per tutti | tout le monde | everyone | todos |
+| prima | caffè prima del | avant | before | antes |
+| è | è chiusa | est | is | está |
+| è | è chiuso | est | is | está |
+| è | è aperta | est | is | está |
+| è | è aperto | est | is | está |
+| è | niente è vietato | n'est | is | está |
+| è | è sparita | a | has | ha |
+| è | è sola | est | is | está |
+| è | rosa è triste | est | is | está |
+| è | il bar è vuoto | est | is | está |
+| è | è pronta | est | is | está |
+| è | è felice | est | is | está |
+| è | ^è tardi | il est | it's | es |
+| è | ! è tardi | il est | it's | es |
+| è | ^è buono | il est | it's | está |
+| è | , è molto buono | il est | it's | está |
+| è | ! è buono | il est | is it | está |
+| è | ^è mia | elle est | it's | es |
+| è | sì, è mia | il est | it's | es |
+| è | una valigia qui? è vietato | c'est | it's | está |
+| è | in testa? è vietato | c'est | it's | está |
+| è | qui è vietato! anche lì è vietato | c'est | it's | está |
+| è | permesso è vietato | c'est | it's | está |
+| è | . è lì | elle est | she's | está |
+| è | ^è bellissima | elle est | it's | es |
+| è | ^è grande | elle est | it's | es |
+| è | ! è caldo | c'est | it's | está |
+| è | ^è | c'est | it's | es |
+| è | . è lei | c'est | are (you) | es |
+| è | . è la | c'est | it's | es |
+| è | . è una | c'est | it's | es |
+| è | . è un | c'est | it's | es |
+| è | ! è un segreto | c'est | it's | es |
+| è | ? è strano | c'est | it's | es |
+| è | . è strano | c'est | it's | es |
+| è | perché è strano | c'est | is it | es |
+| è | è l' | c'est | it's | es |
+| è | ma è solo | ce n'est | it's | es |
+| è | . è arancia | c'est | it's | es |
+| è | ! è per | c'est | it's | es |
 
 ## Remarques
 
@@ -459,7 +628,7 @@
 | da | « Vengo da », je viens de ; « da un anno », depuis un an ; « da Rosa », chez Rosa. | “Vengo da”, I come from; “da un anno”, for a year; “da Rosa”, at Rosa's. | «Vengo da», vengo de; «da un anno», desde hace un año; «da Rosa», a casa de Rosa. |
 | fa | « Dieci anni fa », il y a dix ans : « fa » se met après. | “Dieci anni fa”, ten years ago: “fa” comes after, like “ago”. | «Dieci anni fa», hace diez años: «fa» va detrás. |
 | perché | Le même mot pour demander et pour répondre. | The same word to ask and to answer. | La misma palabra para preguntar y para responder. |
-| due | On l'entend partout : due euro, due anni. | “Euro” doesn't change: due euro. | «Euro» no cambia: due euro. |
+| due | « Euro » ne change pas : due euro. | “Euro” doesn't change: due euro. | «Euro» no cambia: due euro. |
 | c'è | Pour une seule chose. Pour plusieurs : « ci sono ». | For one thing. For several: “ci sono”. | Para una sola cosa. Para varias: «ci sono». |
 | piacere | Se dit en serrant la main, la première fois. | Said while shaking hands, the first time you meet. | Se dice al dar la mano, la primera vez. |
 | ecco | Quand on donne ou qu'on montre quelque chose. | When you hand over or point out something. | Cuando das o enseñas algo. |

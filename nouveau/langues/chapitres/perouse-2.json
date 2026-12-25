@@ -1980,8 +1980,8 @@
  },
  "mots": {
   "a": [
-   "à, au",
-   "to, at",
+   "à",
+   "to",
    "a"
   ],
   "abita": [
@@ -2000,8 +2000,8 @@
    "ahora"
   ],
   "al": [
-   "à, au",
-   "to the, at the",
+   "au",
+   "to",
    "al"
   ],
   "allora": [
@@ -2026,8 +2026,8 @@
   ],
   "ancora": [
    "encore",
-   "again, still",
-   "otra vez, todavía"
+   "again",
+   "otra vez"
   ],
   "andare": [
    "aller",
@@ -2150,9 +2150,9 @@
    "hay"
   ],
   "cacao": [
-   "cacao ; c'est aussi le nom du chat",
-   "cocoa; it's also the cat's name",
-   "cacao; también es el nombre del gato"
+   "cacao",
+   "cocoa",
+   "cacao"
   ],
   "caffè": [
    "café",
@@ -2176,7 +2176,7 @@
   ],
   "cara": [
    "chère",
-   "expensive, dear",
+   "expensive",
    "cara"
   ],
   "carta": [
@@ -2185,7 +2185,7 @@
    "papel"
   ],
   "ce": [
-   "y, là",
+   "y",
    "there",
    "ahí"
   ],
@@ -2195,8 +2195,8 @@
    "lo tiene, la tiene"
   ],
   "cerca": [
-   "cherche, cherchez",
-   "looks for, are looking for",
+   "cherche",
+   "is looking for",
    "busca"
   ],
   "cerco": [
@@ -2210,9 +2210,9 @@
    "claro"
   ],
   "che": [
-   "que, quel, quelle",
-   "that, what",
-   "que, qué"
+   "quel, quelle",
+   "what",
+   "qué"
   ],
   "che cosa": [
    "qu'est-ce que, quoi",
@@ -2241,8 +2241,8 @@
   ],
   "ci": [
    "y",
-   "there, in it",
-   "ahí, en ello"
+   "in it",
+   "en ello"
   ],
   "ci credo": [
    "j'y crois",
@@ -2261,7 +2261,7 @@
   ],
   "com'": [
    "comment",
-   "how, what like",
+   "how",
    "cómo"
   ],
   "com'è": [
@@ -2275,9 +2275,9 @@
    "cómo era"
   ],
   "come": [
-   "comment, comme",
-   "how, like",
-   "cómo, como"
+   "comment",
+   "how",
+   "cómo"
   ],
   "con": [
    "avec",
@@ -2285,9 +2285,9 @@
    "con"
   ],
   "cos'": [
-   "chose, quoi",
-   "thing, what",
-   "cosa, qué"
+   "quoi",
+   "what",
+   "qué"
   ],
   "cosa": [
    "chose",
@@ -2305,9 +2305,9 @@
    "creo"
   ],
   "da": [
-   "de, depuis, chez",
-   "from, since, at (someone's)",
-   "de, desde, a casa de"
+   "de",
+   "from",
+   "de"
   ],
   "davvero": [
    "vraiment",
@@ -2340,13 +2340,13 @@
    "dicho"
   ],
   "deve": [
-   "doit, devez",
+   "devez",
    "must",
-   "debe, tiene que"
+   "tiene que"
   ],
   "di": [
    "de",
-   "of, from",
+   "of",
    "de"
   ],
   "di'": [
@@ -2437,7 +2437,7 @@
   "dove": [
    "où",
    "where",
-   "dónde, adónde"
+   "dónde"
   ],
   "dritto": [
    "tout droit",
@@ -2462,7 +2462,7 @@
   "era": [
    "était",
    "was",
-   "era, estaba"
+   "era"
   ],
   "euro": [
    "euro, euros",
@@ -2470,8 +2470,8 @@
    "euro, euros"
   ],
   "fa": [
-   "fait ; il y a (un certain temps)",
-   "does, makes; ago",
+   "fait",
+   "does, makes",
    "hace"
   ],
   "faceva": [
@@ -2535,9 +2535,9 @@
    "mire"
   ],
   "ha": [
-   "a, avez",
-   "has, have",
-   "tiene, ha"
+   "a",
+   "has",
+   "tiene"
   ],
   "ha paura": [
    "a peur",
@@ -2545,19 +2545,19 @@
    "tiene miedo"
   ],
   "ha ragione": [
-   "a raison, avez raison",
-   "is right, are right",
+   "a raison",
+   "is right",
    "tiene razón"
   ],
   "ha sonno": [
-   "a sommeil, avez sommeil",
-   "is sleepy, are sleepy",
+   "avez sommeil",
+   "are sleepy",
    "tiene sueño"
   ],
   "hai": [
    "as",
    "have",
-   "tienes, has"
+   "has"
   ],
   "hai fame": [
    "tu as faim",
@@ -2572,12 +2572,12 @@
   "hanno": [
    "ont",
    "have",
-   "tienen, han"
+   "tienen"
   ],
   "ho": [
    "j'ai",
    "I have",
-   "tengo, he"
+   "tengo"
   ],
   "ho fame": [
    "j'ai faim",
@@ -2620,13 +2620,13 @@
    "yo"
   ],
   "l'": [
-   "le, la",
-   "the, it",
-   "el, la, lo"
+   "l'",
+   "the",
+   "el"
   ],
   "la": [
    "la",
-   "the, it",
+   "the",
    "la"
   ],
   "latte": [
@@ -2645,9 +2645,9 @@
    "las"
   ],
   "lei": [
-   "elle ; vous (de politesse)",
-   "she; you (polite)",
-   "ella; usted"
+   "vous (de politesse)",
+   "you (polite)",
+   "usted"
   ],
   "lettera": [
    "lettre",
@@ -2666,8 +2666,8 @@
   ],
   "lo": [
    "le",
-   "it, the",
-   "lo, el"
+   "it",
+   "lo"
   ],
   "lui": [
    "lui, il",
@@ -2740,9 +2740,9 @@
    "me"
   ],
   "mia": [
-   "ma, à moi",
-   "my, mine",
-   "mi, mía"
+   "ma",
+   "my",
+   "mi"
   ],
   "miao": [
    "miaou",
@@ -2750,9 +2750,9 @@
    "miau"
   ],
   "molto": [
-   "très, beaucoup",
-   "very, a lot",
-   "muy, mucho"
+   "très",
+   "very",
+   "muy"
   ],
   "neanch'io": [
    "moi non plus",
@@ -2835,9 +2835,9 @@
    "para, por"
   ],
   "perché": [
-   "pourquoi, parce que",
-   "why, because",
-   "por qué, porque"
+   "pourquoi",
+   "why",
+   "por qué"
   ],
   "persona": [
    "personne, quelqu'un",
@@ -2900,9 +2900,9 @@
    "tomado"
   ],
   "prima": [
-   "d'abord, avant",
-   "first, before",
-   "primero, antes"
+   "d'abord",
+   "first",
+   "primero"
   ],
   "puoi": [
    "tu peux",
@@ -2917,7 +2917,7 @@
   "quando": [
    "quand",
    "when",
-   "cuando, cuándo"
+   "cuando"
   ],
   "quaranta": [
    "quarante",
@@ -3010,9 +3010,9 @@
    "secreto"
   ],
   "sei": [
-   "es ; six",
-   "are; six",
-   "eres; seis"
+   "es",
+   "are",
+   "eres"
   ],
   "sentito": [
    "entendu",
@@ -3055,9 +3055,9 @@
    "sueño"
   ],
   "sono": [
-   "je suis, sont",
-   "I am, are",
-   "soy, estoy, son"
+   "je suis",
+   "I am",
+   "soy"
   ],
   "sorella": [
    "sœur",
@@ -3080,13 +3080,13 @@
    "está"
   ],
   "come sta": [
-   "comment allez-vous, comment va",
-   "how are you, how is",
+   "comment allez-vous",
+   "how are you",
    "cómo está"
   ],
   "stata": [
-   "été (féminin)",
-   "been (feminine)",
+   "été",
+   "been",
    "sido"
   ],
   "è stata": [
@@ -3245,8 +3245,8 @@
    "quisiera"
   ],
   "vuole": [
-   "veut, voulez",
-   "wants, want",
+   "voulez",
+   "want",
    "quiere"
   ],
   "vuoto": [
@@ -3254,15 +3254,975 @@
    "empty",
    "vacío"
   ],
+  "che cos'è": [
+   "qu'est-ce que c'est",
+   "what is",
+   "qué es"
+  ],
+  "anche a me": [
+   "moi aussi",
+   "me too",
+   "yo también"
+  ],
+  "anche a lei": [
+   "à vous aussi",
+   "you too",
+   "a usted también"
+  ],
+  "di chi": [
+   "à qui",
+   "whose",
+   "de quién"
+  ],
+  "di dove": [
+   "d'où",
+   "where … from",
+   "de dónde"
+  ],
+  "hai sentito": [
+   "tu as entendu",
+   "did you hear",
+   "has oído"
+  ],
+  "ho capito": [
+   "j'ai compris",
+   "I understand",
+   "he entendido"
+  ],
+  "ho detto": [
+   "j'ai dit",
+   "I said",
+   "dije"
+  ],
+  "ho visto": [
+   "j'ai vu",
+   "I saw",
+   "vi"
+  ],
+  "ho preso": [
+   "j'ai pris",
+   "I took",
+   "tomé"
+  ],
+  "ha preso": [
+   "a pris",
+   "took",
+   "tomó"
+  ],
+  "ha detto": [
+   "a dit",
+   "said",
+   "dijo"
+  ],
+  "hai detto": [
+   "tu as dit",
+   "you said",
+   "has dicho"
+  ],
+  "non ho detto": [
+   "je n'ai pas dit",
+   "I didn't say",
+   "no dije"
+  ],
+  "dieci anni fa": [
+   "il y a dix ans",
+   "ten years ago",
+   "hace diez años"
+  ],
+  "che bello": [
+   "super, que c'est beau",
+   "how nice, how lovely",
+   "qué bonito, qué bien"
+  ],
+  "come va": [
+   "comment va",
+   "how's … going",
+   "qué tal va"
+  ],
+  "hanno litigato": [
+   "se sont disputées",
+   "quarrelled",
+   "se pelearon"
+  ],
+  "su due pagine": [
+   "en deux morceaux",
+   "on two bits of paper",
+   "en dos trozos"
+  ],
+  "sono io": [
+   "c'est moi",
+   "that's me",
+   "soy yo"
+  ],
   "zucchero": [
    "sucre",
    "sugar",
    "azúcar"
   ],
   "è": [
-   "est ; c'est",
-   "is; it is",
-   "es, está"
+   "est",
+   "is",
+   "es"
+  ]
+ },
+ "selon": {
+  "a": [
+   [
+    "a mezzogiorno",
+    "à (midi)",
+    "at (noon)",
+    "a"
+   ],
+   [
+    "a destra",
+    "à",
+    "to the",
+    "a la"
+   ],
+   [
+    "a sinistra",
+    "à",
+    "to the",
+    "a la"
+   ],
+   [
+    "abitano a",
+    "à",
+    "in",
+    "en"
+   ],
+   [
+    "chiedi a tutti",
+    "à",
+    "(ask) everyone",
+    "a"
+   ],
+   [
+    "chieda a samuele",
+    "à",
+    "(ask) Samuele",
+    "a"
+   ],
+   [
+    "chiedeva a tutti",
+    "à",
+    "(asked) everyone",
+    "a"
+   ]
+  ],
+  "al": [
+   [
+    "al raffreddore",
+    "au",
+    "for",
+    "con el"
+   ],
+   [
+    "al giorno",
+    "par",
+    "a",
+    "al"
+   ],
+   [
+    "al sabato",
+    "au",
+    "to",
+    "a"
+   ]
+  ],
+  "da": [
+   [
+    "da un anno",
+    "depuis",
+    "for",
+    "desde hace"
+   ],
+   [
+    "da dieci anni",
+    "depuis",
+    "for",
+    "desde hace"
+   ],
+   [
+    "vai da",
+    "chez",
+    "to",
+    "a ver a"
+   ],
+   [
+    "andare da",
+    "chez",
+    "to",
+    "a ver a"
+   ],
+   [
+    "corri da",
+    "chez",
+    "to",
+    "a ver a"
+   ],
+   [
+    "comincio da",
+    "par",
+    "with",
+    "por"
+   ]
+  ],
+  "di": [
+   [
+    "bisogno di",
+    "d'",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "di rame",
+    "en",
+    "(made of)",
+    "de"
+   ],
+   [
+    "mal di",
+    "à",
+    "(not translated)",
+    "de"
+   ]
+  ],
+  "fa": [
+   [
+    "che cosa fa",
+    "faites",
+    "are doing",
+    "hace"
+   ]
+  ],
+  "sei": [
+   [
+    "sei euro",
+    "six",
+    "six",
+    "seis"
+   ],
+   [
+    "non sei stata",
+    "es",
+    "were",
+    "fuiste"
+   ]
+  ],
+  "sono": [
+   [
+    "sono venti",
+    "ça fait",
+    "that's",
+    "son"
+   ],
+   [
+    "sono chiuse",
+    "elles sont",
+    "they are",
+    "están"
+   ],
+   [
+    "sono buone",
+    "sont",
+    "are",
+    "están"
+   ],
+   [
+    "sono arrabbiate",
+    "sont-elles",
+    "are they",
+    "están"
+   ],
+   [
+    "sono qui",
+    "je suis",
+    "I'm",
+    "estoy"
+   ],
+   [
+    "sono felice",
+    "je suis",
+    "I'm",
+    "estoy"
+   ],
+   [
+    "sono triste",
+    "je suis",
+    "I'm",
+    "me siento"
+   ],
+   [
+    "sono stata",
+    "(ce n')était",
+    "was",
+    "fui"
+   ]
+  ],
+  "stata": [
+   [
+    "sono stata",
+    "(moi), une femme",
+    "was (a woman)",
+    "fui"
+   ],
+   [
+    "sei stata",
+    "(toi), une femme",
+    "were (a woman)",
+    "fuiste"
+   ]
+  ],
+  "l'": [
+   [
+    "l'ha",
+    "l'",
+    "it",
+    "la"
+   ],
+   [
+    "l'altra",
+    "l'",
+    "the",
+    "la"
+   ],
+   [
+    "l'acqua",
+    "l'",
+    "the",
+    "el"
+   ],
+   [
+    "l'arancia",
+    "l'",
+    "(not translated)",
+    "la"
+   ]
+  ],
+  "la": [
+   [
+    "la cerco",
+    "la",
+    "it",
+    "la"
+   ],
+   [
+    "la domenica",
+    "le",
+    "on",
+    "los"
+   ],
+   [
+    "la carta blu",
+    "le",
+    "the",
+    "el"
+   ],
+   [
+    "la posta",
+    "la",
+    "the",
+    "el"
+   ],
+   [
+    "la carta è",
+    "le",
+    "the",
+    "el"
+   ],
+   [
+    "ho la carta",
+    "le",
+    "the",
+    "el"
+   ],
+   [
+    "la sua valigia",
+    "(ne se traduit pas)",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "la sua scrittura",
+    "(ne se traduit pas)",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "la mia",
+    "(ne se traduit pas)",
+    "(not translated)",
+    "(no se traduce)"
+   ]
+  ],
+  "il": [
+   [
+    "il mio",
+    "(ne se traduit pas)",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "il suo",
+    "(ne se traduit pas)",
+    "(not translated)",
+    "(no se traduce)"
+   ]
+  ],
+  "mia": [
+   [
+    "^è mia",
+    "à moi",
+    "mine",
+    "mía"
+   ],
+   [
+    ", è mia",
+    "à moi",
+    "mine",
+    "mía"
+   ]
+  ],
+  "lei": [
+   [
+    "con lei",
+    "elle",
+    "her",
+    "ella"
+   ],
+   [
+    "l'ha lei",
+    "elle",
+    "she",
+    "ella"
+   ],
+   [
+    "anche lei ha",
+    "elle",
+    "she",
+    "ella"
+   ]
+  ],
+  "come": [
+   [
+    "^come? non",
+    "comment",
+    "what",
+    "cómo"
+   ],
+   [
+    "come il sole",
+    "comme",
+    "like",
+    "como"
+   ]
+  ],
+  "come sta": [
+   [
+    "come sta rosa",
+    "comment va",
+    "how is",
+    "cómo está"
+   ]
+  ],
+  "perché": [
+   [
+    "^perché… perché…",
+    "parce que",
+    "because",
+    "porque"
+   ]
+  ],
+  "molto": [
+   [
+    "molto lavoro",
+    "beaucoup de",
+    "a lot of",
+    "mucho"
+   ],
+   [
+    "pioveva molto",
+    "beaucoup",
+    "a lot, hard",
+    "mucho"
+   ]
+  ],
+  "ancora": [
+   [
+    "piove ancora",
+    "encore",
+    "still",
+    "todavía"
+   ]
+  ],
+  "cerca": [
+   [
+    "cosa cerca",
+    "cherchez",
+    "are looking for",
+    "busca"
+   ],
+   [
+    "perché cerca",
+    "cherchez",
+    "are looking for",
+    "busca"
+   ]
+  ],
+  "ha": [
+   [
+    "chi ha scritto",
+    "a",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "ha scritto lei",
+    "avez",
+    "did",
+    "(no se traduce)"
+   ],
+   [
+    "ha capito",
+    "avez",
+    "have",
+    "ha"
+   ],
+   [
+    "ha chiesto",
+    "a",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "ha solo",
+    "a",
+    "has",
+    "tiene"
+   ]
+  ],
+  "hai": [
+   [
+    "hai un lavoro",
+    "tu as",
+    "you've got",
+    "tienes"
+   ]
+  ],
+  "hanno": [
+   [
+    "hanno la",
+    "ont",
+    "have",
+    "tienen"
+   ]
+  ],
+  "ho": [
+   [
+    "ho scritto",
+    "j'ai",
+    "(not translated)",
+    "(no se traduce)"
+   ],
+   [
+    "ho sentito",
+    "(je n')ai",
+    "did (not)",
+    "he"
+   ],
+   [
+    "ho venduto",
+    "j'ai",
+    "(not translated)",
+    "he"
+   ]
+  ],
+  "quando": [
+   [
+    "quando è",
+    "quand",
+    "when",
+    "cuándo"
+   ]
+  ],
+  "che": [
+   [
+    "che gusto",
+    "quel",
+    "what",
+    "a qué"
+   ],
+   [
+    "che giorno",
+    "quel",
+    "what",
+    "qué"
+   ],
+   [
+    "che strano",
+    "comme c'est",
+    "how",
+    "qué"
+   ],
+   [
+    "che buono",
+    "que c'est",
+    "(so) good",
+    "qué"
+   ],
+   [
+    "che non",
+    "que",
+    "(that)",
+    "que"
+   ]
+  ],
+  "vuole": [
+   [
+    "non vuole",
+    "veut",
+    "wants",
+    "quiere"
+   ],
+   [
+    "ma vuole",
+    "veut",
+    "wants",
+    "quiere"
+   ]
+  ],
+  "di dove": [
+   [
+    "di dove sei",
+    "d'où",
+    "where … from",
+    "de dónde"
+   ]
+  ],
+  "ha ragione": [
+   [
+    "^ha ragione",
+    "vous avez raison",
+    "you're right",
+    "tiene razón"
+   ],
+   [
+    "chi ha ragione",
+    "a raison",
+    "is right",
+    "tiene razón"
+   ]
+  ],
+  "niente": [
+   [
+    "niente festa",
+    "pas de",
+    "no",
+    "no hay"
+   ]
+  ],
+  "un": [
+   [
+    "un'altra",
+    "une",
+    "(another)",
+    "(no se traduce)"
+   ]
+  ],
+  "una": [
+   [
+    "una notte sola",
+    "une",
+    "one",
+    "una"
+   ]
+  ],
+  "era": [
+   [
+    "chi era malato",
+    "était",
+    "was",
+    "estaba"
+   ],
+   [
+    "quella notte era",
+    "était",
+    "was",
+    "estaba"
+   ],
+   [
+    "chi era? non",
+    "était",
+    "was",
+    "era"
+   ],
+   [
+    "era inverno",
+    "c'était",
+    "it was",
+    "era"
+   ]
+  ],
+  "com'è": [
+   [
+    "com'è la",
+    "comment est",
+    "what … looks like",
+    "cómo es"
+   ]
+  ],
+  "cosa": [
+   [
+    "solo una cosa",
+    "chose",
+    "thing",
+    "cosa"
+   ]
+  ],
+  "prima": [
+   [
+    "caffè prima del",
+    "avant",
+    "before",
+    "antes"
+   ]
+  ],
+  "è": [
+   [
+    "è chiusa",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "è chiuso",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "è aperta",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "è aperto",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "niente è vietato",
+    "n'est",
+    "is",
+    "está"
+   ],
+   [
+    "è sparita",
+    "a",
+    "has",
+    "ha"
+   ],
+   [
+    "è sola",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "rosa è triste",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "il bar è vuoto",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "è pronta",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "è felice",
+    "est",
+    "is",
+    "está"
+   ],
+   [
+    "^è tardi",
+    "il est",
+    "it's",
+    "es"
+   ],
+   [
+    "! è tardi",
+    "il est",
+    "it's",
+    "es"
+   ],
+   [
+    "^è buono",
+    "il est",
+    "it's",
+    "está"
+   ],
+   [
+    ", è molto buono",
+    "il est",
+    "it's",
+    "está"
+   ],
+   [
+    "! è buono",
+    "il est",
+    "is it",
+    "está"
+   ],
+   [
+    "^è mia",
+    "elle est",
+    "it's",
+    "es"
+   ],
+   [
+    "sì, è mia",
+    "il est",
+    "it's",
+    "es"
+   ],
+   [
+    "una valigia qui? è vietato",
+    "c'est",
+    "it's",
+    "está"
+   ],
+   [
+    "in testa? è vietato",
+    "c'est",
+    "it's",
+    "está"
+   ],
+   [
+    "qui è vietato! anche lì è vietato",
+    "c'est",
+    "it's",
+    "está"
+   ],
+   [
+    "permesso è vietato",
+    "c'est",
+    "it's",
+    "está"
+   ],
+   [
+    ". è lì",
+    "elle est",
+    "she's",
+    "está"
+   ],
+   [
+    "^è bellissima",
+    "elle est",
+    "it's",
+    "es"
+   ],
+   [
+    "^è grande",
+    "elle est",
+    "it's",
+    "es"
+   ],
+   [
+    "! è caldo",
+    "c'est",
+    "it's",
+    "está"
+   ],
+   [
+    "^è",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    ". è lei",
+    "c'est",
+    "are (you)",
+    "es"
+   ],
+   [
+    ". è la",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    ". è una",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    ". è un",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    "! è un segreto",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    "? è strano",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    ". è strano",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    "perché è strano",
+    "c'est",
+    "is it",
+    "es"
+   ],
+   [
+    "è l'",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    "ma è solo",
+    "ce n'est",
+    "it's",
+    "es"
+   ],
+   [
+    ". è arancia",
+    "c'est",
+    "it's",
+    "es"
+   ],
+   [
+    "! è per",
+    "c'est",
+    "it's",
+    "es"
+   ]
   ]
  },
  "remarques": {
@@ -3322,7 +4282,7 @@
    "La misma palabra para preguntar y para responder."
   ],
   "due": [
-   "On l'entend partout : due euro, due anni.",
+   "« Euro » ne change pas : due euro.",
    "“Euro” doesn't change: due euro.",
    "«Euro» no cambia: due euro."
   ],

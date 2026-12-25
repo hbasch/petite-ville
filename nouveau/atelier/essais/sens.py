@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/..')
 import chapitres as K
 
 # ce qu'est un mot, comme dans moteur/apprendre.js
-MOT = {'en': r"[^\W_]+(?:'[^\W\d_]+)*", 'tr': r"[^\W_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W_]+'?"}
+MOT = {'en': r"[^\W_]+(?:'[^\W\d_]+)*", 'tr': r"[^\W_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W_]+'?"}; MOT['it'] = MOT['fr']
 
 def phrases(ville):
     """le lexique de la ville et toutes ses phrases : (chapitre et repère, [texte, traductions])"""
