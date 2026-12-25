@@ -14,6 +14,17 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Correction : les bruits du jeu viennent bien de l'offre payante d'ElevenLabs, contrairement à ce que disaient plusieurs notes.
 - Pas essayé : la version Windows sur un vrai PC, la démo dans une vraie page itch.io.
 
+## 25/12, soir : Suzhou, le chinois avec pinyin en trois chapitres (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 19 h 43) : « et le chinois avec une transcription lettres européennes ».
+- **La ville** : Suzhou (`villes/suzhou`, `atelier/suzhou.py`), choisie par Claude. Canal, pont de pierre, barque, pagode, saules, lanternes rouges.
+- **L'histoire** : (1) quatre vieilles lanternes demandent 你在哪里, « Où es-tu ? » ; un enfant les envoyait à sa mère. (2) Une lettre jamais donnée a séparé Li nainai et A Yue pendant cinquante-cinq ans ; A Yue arrive samedi à trois heures, et Li nainai part à la même minute. (3) Cent lanternes répondent 我在这里, « Je suis ici » ; tout le monde se retrouve. Tous les mystères ont leur réponse.
+- **Pour apprendre** : débutant, un seul niveau, aides en français, anglais et espagnol. Pinyin avec les tons sous les phrases, les réponses et les mots à toucher, mot à mot de chaque phrase (`histoires/suzhou-mots.md`), dernières scènes sans traduction mais toujours avec le pinyin.
+- **Magasins et chats** : 小卖部 (陈阿姨) et 灯笼店 (小梅), prix en yuans, trois chats errants, et Tangyuan, le chat blanc de l'histoire.
+- **Vérifié sans écran** : les trois chapitres joués jusqu'au bout, 1 603 mots touchés, magasins, chats, écran de téléphone, surfaces qui clignotent (42 points le jour, 10 le soir sur neuf vues).
+- **Aucun crédit dépensé** : pas de voix, aucun accord pour en enregistrer.
+- **Pas fait** : maison à meubler, vrai iPhone, micro avec une vraie voix chinoise.
+
 ## 25/12, soir : Paraty, le portugais du Brésil en trois chapitres (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 19 h 43) : « fais le en brésilien portugais ». Le chinois a son propre fil.

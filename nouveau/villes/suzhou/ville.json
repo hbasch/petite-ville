@@ -1,0 +1,2 @@
+{"nom": "苏州 Suzhou", "langue": "zh", "style": "affiche", "soleil": [-140, 40], "trottoir": 1.6, "facades": [[[-24.5, -1.6], [-16, 5.6], [-6.6, 7.5]], [[6.9, 7.5], [16, 5.6], [24.5, -1.6]]], "depart": [1.4, -5.4],
+ "police": "Pinceau,AbrilFatface", "air": "petales", "lune": "pleine", "ambiance": {"mousse": 0.7, "humide": 0.7, "fleurs": ["#ffffff", "#f0a0b4", "#e0587a"]}, "habitants": [], "promeneurs": []}

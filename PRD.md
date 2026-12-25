@@ -179,6 +179,20 @@ Ville ajoutée le 25 décembre à la demande de l'utilisateur (« fais-le en br�
 
 **Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix brésilienne.
 
+### Suzhou · 《你在哪里》 « Où es-tu ? » · chinois avec pinyin
+
+Ville ajoutée le 25 décembre à la demande de l'utilisateur (« et le chinois avec une transcription lettres européennes »). Un quai de canal inspiré de Suzhou : maisons blanches aux tuiles noires, pont de pierre en demi-lune, barque, pagode sur la colline, saules et lanternes rouges. Mandarin, caractères simplifiés. Aides en français, anglais et espagnol. Un seul niveau, débutant. La ville, l'histoire, le niveau et l'absence de voix sont des choix de Claude, à juger par lui.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. Les lanternes du canal | Chaque soir à huit heures, une vieille lanterne arrive par le canal, avec un seul caractère. Li nainai, qui tient la maison de thé, pâlit en la voyant. Au quatrième soir, elles se lisent ensemble : 你在哪里, « Où es-tu ? ». Xiao Long, neuf ans, les avait trouvées dans une boîte sous le pont et les envoyait à sa mère, partie travailler loin. Elles sont signées A Yue, l'amie perdue de Li nainai | Se présenter, commander des nouilles, un prix, compter, l'heure, lire quatre caractères | Jouable, sans voix |
+| 2. La lettre jamais arrivée | Au fond de la boîte, une lettre fermée depuis cinquante-cinq ans : A Yue attendait son amie sur le pont. Lao Zhou, dix ans alors, l'avait oubliée. On retrouve A Yue : elle arrive samedi à trois heures. Mais Li nainai, fatiguée, prend ce jour-là le train de trois heures | Les jours, un rendez-vous, gauche et droite, téléphoner, d'où l'on vient et où l'on va | Jouable, sans voix |
+| 3. Je suis ici | Toute la rue prépare en secret cent lanternes qui répondent 我在这里, « Je suis ici », et cent tangyuan pour retenir Li nainai. Elle disparaît, on la retrouve dans la barque, et les deux amies se revoient sur le quai à huit heures. La mère de Xiao Long revient aussi | Proposer, décrire quelqu'un par ses vêtements, « le meilleur » et « trop », dire où l'on est | Jouable, sans voix |
+
+**Mécanique nouvelle :** la prononciation (pinyin, avec les tons) est écrite sous chaque phrase, sous chaque réponse et sur chaque mot à remettre en ordre, dans toutes les langues d'aide, et même dans les scènes sans traduction. Le micro compare les sons sans juger les tons.
+
+**Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix chinoise.
+
 ## La maison et le potager
 
 La maison montre les progrès, et le potager fait réviser. Les deux font partie de l’apprentissage.
@@ -342,4 +356,5 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
 - **Perugia (italien, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Perugia » plus haut.
 - **Paraty (portugais du Brésil, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Paraty » plus haut.
+- **Suzhou (chinois avec pinyin, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Suzhou » plus haut.
 - **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, deux chapitres : « Le secret du samovar » (vu ou entendu dire, -di et -miş) et « La boîte fermée à clé » (25/12 : rapporter fidèlement les paroles des autres). Sans voix, sa décision. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

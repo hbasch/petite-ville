@@ -1,0 +1,3107 @@
+{
+ "langue": "zh",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "李奶奶很喜欢灯笼，对吗？",
+     "Li nainai adore les lanternes, non ?",
+     "Li nainai loves lanterns, right?",
+     "A Li nainai le encantan los farolillos, ¿verdad?",
+     "Lǐ nǎinai hěn xǐhuan dēnglong, duì ma?"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "对。为什么？",
+     "Oui. Pourquoi ?",
+     "Yes. Why?",
+     "Sí. ¿Por qué?",
+     "Duì. Wèishénme?"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "我们做很多灯笼！一百个！",
+     "On va faire plein de lanternes ! Cent !",
+     "We'll make lots of lanterns! A hundred!",
+     "¡Vamos a hacer muchos farolillos! ¡Cien!",
+     "Wǒmen zuò hěn duō dēnglong! Yìbǎi gè!"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我们写什么？",
+     "Qu'est-ce qu'on écrit dessus ?",
+     "What do we write on them?",
+     "¿Qué escribimos en ellos?",
+     "Wǒmen xiě shénme?"
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "阿月问：“你在哪里？”",
+     "A Yue demande : « Où es-tu ? »",
+     "A Yue asks: “Where are you?”",
+     "A Yue pregunta: «¿Dónde estás?»",
+     "Ā Yuè wèn: “Nǐ zài nǎlǐ?”"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "我们说什么？",
+     "Et nous, qu'est-ce qu'on répond ?",
+     "What do we answer?",
+     "¿Y nosotros qué contestamos?",
+     "Wǒmen shuō shénme?"
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "“我在这里！”",
+     "« Je suis ici ! »",
+     "“I'm here!”",
+     "«¡Estoy aquí!»",
+     "“Wǒ zài zhèlǐ!”"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "“太贵了！”",
+     "« C'est trop cher ! »",
+     "“That's too expensive!”",
+     "«¡Es demasiado caro!»",
+     "“Tài guì le!”"
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "“明天见！”",
+     "« À demain ! »",
+     "“See you tomorrow!”",
+     "«¡Hasta mañana!»",
+     "“Míngtiān jiàn!”"
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "对！我们去找小梅吧！",
+     "Oui ! Allons voir Xiao Mei !",
+     "Yes! Let's go and see Xiao Mei!",
+     "¡Sí! ¡Vamos a ver a Xiao Mei!",
+     "Duì! Wǒmen qù zhǎo Xiǎo Méi ba!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "小梅，我们要做一百个灯笼！",
+     "Xiao Mei, on veut faire cent lanternes !",
+     "Xiao Mei, we want to make a hundred lanterns!",
+     "Xiao Mei, ¡queremos hacer cien farolillos!",
+     "Xiǎo Méi, wǒmen yào zuò yìbǎi gè dēnglong!"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "一百个？！什么时候要？",
+     "Cent ?! Pour quand ?",
+     "A hundred?! For when?",
+     "¡¿Cien?! ¿Para cuándo?",
+     "Yìbǎi gè?! Shénme shíhou yào?"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "星期六晚上。",
+     "Samedi soir.",
+     "Saturday evening.",
+     "El sábado por la noche.",
+     "Xīngqīliù wǎnshang."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "今天星期三。好，我帮你！",
+     "On est mercredi. D'accord, je t'aide !",
+     "Today is Wednesday. All right, I'll help you!",
+     "Hoy es miércoles. ¡Bien, te ayudo!",
+     "Jīntiān xīngqīsān. Hǎo, wǒ bāng nǐ!"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "给我纸、剪刀和胶水。",
+     "Passe-moi le papier, les ciseaux et la colle.",
+     "Give me the paper, the scissors and the glue.",
+     "Dame el papel, las tijeras y el pegamento.",
+     "Gěi wǒ zhǐ, jiǎndāo hé jiāoshuǐ."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "不对。纸、剪刀和胶水。",
+     "Non. Le papier, les ciseaux et la colle.",
+     "No. Paper, scissors and glue.",
+     "No. El papel, las tijeras y el pegamento.",
+     "Bú duì. Zhǐ, jiǎndāo hé jiāoshuǐ."
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "很漂亮！谁写字？",
+     "Très joli ! Et qui écrit ?",
+     "Lovely! Who does the writing?",
+     "¡Muy bonito! ¿Y quién escribe?",
+     "Hěn piàoliang! Shéi xiě zì?"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "赵老师！",
+     "Le professeur Zhao !",
+     "Teacher Zhao!",
+     "¡El profesor Zhao!",
+     "Zhào lǎoshī!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "老师，请帮我们写字！",
+     "Professeur, aidez-nous à écrire, s'il vous plaît !",
+     "Teacher, please help us write!",
+     "Profesor, ¡ayúdenos a escribir, por favor!",
+     "Lǎoshī, qǐng bāng wǒmen xiě zì!"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "我不写。你写！",
+     "Moi, je n'écris pas. C'est toi qui écris !",
+     "I'm not writing. You are!",
+     "Yo no escribo. ¡Escribes tú!",
+     "Wǒ bù xiě. Nǐ xiě!"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我？我写得不好！",
+     "Moi ? J'écris mal !",
+     "Me? My writing's bad!",
+     "¿Yo? ¡Escribo mal!",
+     "Wǒ? Wǒ xiě de bù hǎo!"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "没关系。慢慢写。“我在这里。”",
+     "Ce n'est pas grave. Écris lentement. « Je suis ici. »",
+     "Never mind. Write slowly. “I am here.”",
+     "No pasa nada. Escribe despacio. «Estoy aquí.»",
+     "Méi guānxi. Mànmàn xiě. “Wǒ zài zhèlǐ.”"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "再看看：我、在、这、里。",
+     "Regarde encore : wǒ, zài, zhè, lǐ.",
+     "Look again: wǒ, zài, zhè, lǐ.",
+     "Mira otra vez: wǒ, zài, zhè, lǐ.",
+     "Zài kànkan: wǒ, zài, zhè, lǐ."
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "很好！你是我的好学生。",
+     "Très bien ! Je suis fier de toi.",
+     "Very good! You're a fine student.",
+     "¡Muy bien! Estoy orgulloso de ti.",
+     "Hěn hǎo! Nǐ shì wǒ de hǎo xuésheng."
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "谢谢老师！",
+     "Merci, professeur !",
+     "Thank you, Teacher!",
+     "¡Gracias, profesor!",
+     "Xièxie lǎoshī!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "我也有一个办法！",
+     "Moi aussi, j'ai une idée !",
+     "I've got an idea, too!",
+     "¡Yo también tengo una idea!",
+     "Wǒ yě yǒu yí gè bànfǎ!"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "什么办法？",
+     "Quelle idée ?",
+     "What idea?",
+     "¿Qué idea?",
+     "Shénme bànfǎ?"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "元宵节，我们都吃汤圆。",
+     "À la fête des Lanternes, on mange tous des tangyuan.",
+     "At the Lantern Festival we all eat tangyuan.",
+     "En la Fiesta de los Faroles todos comemos tangyuan.",
+     "Yuánxiāo Jié, wǒmen dōu chī tāngyuán."
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "李奶奶的汤圆最好吃！",
+     "Les tangyuan de Li nainai sont les meilleurs !",
+     "Li nainai's tangyuan are the best!",
+     "¡Los tangyuan de Li nainai son los mejores!",
+     "Lǐ nǎinai de tāngyuán zuì hǎochī!"
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "你告诉她：我要一百个！",
+     "Dis-lui que j'en veux cent !",
+     "Tell her I want a hundred!",
+     "¡Dile que quiero cien!",
+     "Nǐ gàosu tā: wǒ yào yìbǎi gè!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "一百个？太多了！",
+     "Cent ? C'est beaucoup trop !",
+     "A hundred? That's far too many!",
+     "¿Cien? ¡Son demasiados!",
+     "Yìbǎi gè? Tài duō le!"
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "对！她没有时间去火车站！",
+     "Justement ! Elle n'aura pas le temps d'aller à la gare !",
+     "Exactly! She won't have time to go to the station!",
+     "¡Exacto! ¡No tendrá tiempo de ir a la estación!",
+     "Duì! Tā méiyǒu shíjiān qù huǒchēzhàn!"
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "这个办法很好！",
+     "C'est une très bonne idée !",
+     "That's a great idea!",
+     "¡Es muy buena idea!",
+     "Zhège bànfǎ hěn hǎo!"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "你今天买什么？",
+     "Qu'est-ce que tu achètes aujourd'hui ?",
+     "What are you buying today?",
+     "¿Qué compras hoy?",
+     "Nǐ jīntiān mǎi shénme?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我想做汤圆。",
+     "Je voudrais faire des tangyuan.",
+     "I'd like to make tangyuan.",
+     "Quiero hacer tangyuan.",
+     "Wǒ xiǎng zuò tāngyuán."
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "好！你要糯米粉、芝麻和糖。",
+     "Bien ! Il te faut de la farine de riz, du sésame et du sucre.",
+     "Good! You need rice flour, sesame and sugar.",
+     "¡Bien! Necesitas harina de arroz, sésamo y azúcar.",
+     "Hǎo! Nǐ yào nuòmǐfěn, zhīma hé táng."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "不对！汤圆里没有鱼！",
+     "Non ! Pas de poisson dans les tangyuan !",
+     "No! There's no fish in tangyuan!",
+     "¡No! ¡Los tangyuan no llevan pescado!",
+     "Bú duì! Tāngyuán lǐ méiyǒu yú!"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "一共多少钱？",
+     "Ça fait combien ?",
+     "How much is it altogether?",
+     "¿Cuánto es todo?",
+     "Yígòng duōshao qián?"
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "不要钱！给李奶奶的。",
+     "Rien du tout ! C'est pour Li nainai.",
+     "Nothing! It's for Li nainai.",
+     "¡Nada! Es para Li nainai.",
+     "Bú yào qián! Gěi Lǐ nǎinai de."
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "谢谢阿姨！",
+     "Merci, madame Liu !",
+     "Thank you, Auntie!",
+     "¡Gracias, señora!",
+     "Xièxie āyí!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "李奶奶，王师傅要一百个汤圆！",
+     "Li nainai, Wang shifu veut cent tangyuan !",
+     "Li nainai, Wang shifu wants a hundred tangyuan!",
+     "Li nainai, ¡Wang shifu quiere cien tangyuan!",
+     "Lǐ nǎinai, Wáng shīfu yào yìbǎi gè tāngyuán!"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "一百个？！他疯了吗？",
+     "Cent ?! Il est devenu fou ?",
+     "A hundred?! Has he gone mad?",
+     "¡¿Cien?! ¿Se ha vuelto loco?",
+     "Yìbǎi gè?! Tā fēng le ma?"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "他说：“你的汤圆最好吃！”",
+     "Il dit : « Ce sont les vôtres les meilleurs ! »",
+     "He says: “Yours are the best!”",
+     "Dice: «¡Los suyos son los mejores!»",
+     "Tā shuō: “Nǐ de tāngyuán zuì hǎochī!”"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "好吧。你帮我吗？",
+     "Bon, d'accord. Tu m'aides ?",
+     "All right, then. Will you help me?",
+     "Bueno, está bien. ¿Me ayudas?",
+     "Hǎo ba. Nǐ bāng wǒ ma?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我帮你！",
+     "Je vous aide !",
+     "I'll help you!",
+     "¡Yo le ayudo!",
+     "Wǒ bāng nǐ!"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "一个大的，两个小的。看！",
+     "Un gros, deux petits. Regarde !",
+     "One big one, two small ones. Look!",
+     "Uno grande, dos pequeños. ¡Mira!",
+     "Yí gè dà de, liǎng gè xiǎo de. Kàn!"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "不对。一个大的，两个小的。",
+     "Non. Un gros, deux petits.",
+     "No. One big one, two small ones.",
+     "No. Uno grande, dos pequeños.",
+     "Bú duì. Yí gè dà de, liǎng gè xiǎo de."
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "阿月做得很不好！都是大的！",
+     "A Yue les faisait très mal ! Rien que des gros !",
+     "A Yue was hopeless at it! Hers were all huge!",
+     "¡A A Yue le salían fatal! ¡Todos enormes!",
+     "Ā Yuè zuò de hěn bù hǎo! Dōu shì dà de!"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "星期六，我还是要走。",
+     "Samedi, je pars quand même.",
+     "On Saturday I'm still leaving.",
+     "El sábado me voy de todas formas.",
+     "Xīngqīliù, wǒ háishi yào zǒu."
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "张警官！李奶奶不见了！",
+     "Agent Zhang ! Li nainai a disparu !",
+     "Officer Zhang! Li nainai has disappeared!",
+     "¡Agente Zhang! ¡Li nainai ha desaparecido!",
+     "Zhāng jǐngguān! Lǐ nǎinai bú jiàn le!"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "别怕！她穿什么衣服？",
+     "Pas de panique ! Comment est-elle habillée ?",
+     "Don't worry! What is she wearing?",
+     "¡Calma! ¿Qué ropa lleva?",
+     "Bié pà! Tā chuān shénme yīfu?"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "她穿蓝色的衣服。",
+     "Elle porte des vêtements bleus.",
+     "She's wearing blue.",
+     "Lleva ropa azul.",
+     "Tā chuān lánsè de yīfu."
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "她穿红色的衣服。",
+     "Elle porte des vêtements rouges.",
+     "She's wearing red.",
+     "Lleva ropa roja.",
+     "Tā chuān hóngsè de yīfu."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "她穿黑色的衣服。",
+     "Elle porte des vêtements noirs.",
+     "She's wearing black.",
+     "Lleva ropa negra.",
+     "Tā chuān hēisè de yīfu."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "她在火车站吗？",
+     "Elle est à la gare ?",
+     "Is she at the station?",
+     "¿Está en la estación?",
+     "Tā zài huǒchēzhàn ma?"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我不知道！",
+     "Je ne sais pas !",
+     "I don't know!",
+     "¡No lo sé!",
+     "Wǒ bù zhīdào!"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "我去火车站，你去问老周！",
+     "Je file à la gare. Toi, demande à Lao Zhou !",
+     "I'll go to the station, you ask Lao Zhou!",
+     "Yo voy a la estación. ¡Tú pregúntale a Lao Zhou!",
+     "Wǒ qù huǒchēzhàn, nǐ qù wèn Lǎo Zhōu!"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "好！我去问老周！",
+     "D'accord ! Je vais demander à Lao Zhou !",
+     "All right! I'll ask Lao Zhou!",
+     "¡Bien! ¡Le pregunto a Lao Zhou!",
+     "Hǎo! Wǒ qù wèn Lǎo Zhōu!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "老周！李奶奶在哪里？",
+     "Lao Zhou ! Où est Li nainai ?",
+     "Lao Zhou! Where's Li nainai?",
+     "¡Lao Zhou! ¿Dónde está Li nainai?",
+     "Lǎo Zhōu! Lǐ nǎinai zài nǎlǐ?"
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "小声点儿！她在我的船里。",
+     "Plus bas ! Elle est dans mon bateau.",
+     "Keep your voice down! She's in my boat.",
+     "¡Más bajo! Está en mi barca.",
+     "Xiǎoshēng diǎnr! Tā zài wǒ de chuán lǐ."
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "李奶奶！你在这里！",
+     "Li nainai ! Vous êtes là !",
+     "Li nainai! You're here!",
+     "¡Li nainai! ¡Está aquí!",
+     "Lǐ nǎinai! Nǐ zài zhèlǐ!"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "我不想走。我也不想说再见。",
+     "Je ne veux pas partir. Et je ne veux pas dire au revoir.",
+     "I don't want to leave. And I don't want to say goodbye.",
+     "No quiero irme. Y tampoco quiero despedirme.",
+     "Wǒ bù xiǎng zǒu. Wǒ yě bù xiǎng shuō zàijiàn."
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "现在三点。火车走了。",
+     "Il est trois heures. Le train est parti.",
+     "It's three o'clock. The train has gone.",
+     "Son las tres. El tren se ha ido.",
+     "Xiànzài sān diǎn. Huǒchē zǒu le."
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "很好！别走！",
+     "Très bien ! Restez !",
+     "Good! Don't go!",
+     "¡Muy bien! ¡No se vaya!",
+     "Hěn hǎo! Bié zǒu!"
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "我不走了。我累了。",
+     "Je ne pars plus. Je suis fatiguée.",
+     "I'm not leaving any more. I'm tired.",
+     "Ya no me voy. Estoy cansada.",
+     "Wǒ bù zǒu le. Wǒ lèi le."
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "你想喝茶吗？",
+     "Vous voulez du thé ?",
+     "Would you like some tea?",
+     "¿Quiere té?",
+     "Nǐ xiǎng hē chá ma?"
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "好，喝茶。我不走了。",
+     "Oui, du thé. Je ne pars plus.",
+     "Yes, tea. I'm not leaving any more.",
+     "Sí, té. Ya no me voy.",
+     "Hǎo, hē chá. Wǒ bù zǒu le."
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "晚上八点，请你来桥上！",
+     "À huit heures, ce soir, venez sur le pont, s'il vous plaît !",
+     "At eight tonight, please come to the bridge!",
+     "Esta noche, a las ocho, ¡venga al puente, por favor!",
+     "Wǎnshang bā diǎn, qǐng nǐ lái qiáo shàng!"
+    ]
+   ]
+  },
+  "8.11": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "八点？为什么？",
+     "Huit heures ? Pourquoi ?",
+     "Eight? Why?",
+     "¿A las ocho? ¿Por qué?",
+     "Bā diǎn? Wèishénme?"
+    ]
+   ]
+  },
+  "8.12": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "你来吧，李兰。",
+     "Viens, Li Lan.",
+     "Just come, Li Lan.",
+     "Tú ven, Li Lan.",
+     "Nǐ lái ba, Lǐ Lán."
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "你好！请问，这是平安桥吗？",
+     "Bonjour ! S'il te plaît, c'est bien le pont de la Paix ?",
+     "Hello! Excuse me, is this the Bridge of Peace?",
+     "¡Hola! Perdona, ¿este es el Puente de la Paz?",
+     "Nǐ hǎo! Qǐngwèn, zhè shì Píng'ān Qiáo ma?"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "对，这是平安桥。",
+     "Oui, c'est le pont de la Paix.",
+     "Yes, this is the Bridge of Peace.",
+     "Sí, este es el Puente de la Paz.",
+     "Duì, zhè shì Píng'ān Qiáo."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "你是阿月！",
+     "Vous êtes A Yue !",
+     "You're A Yue!",
+     "¡Usted es A Yue!",
+     "Nǐ shì Ā Yuè!"
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "你是李兰！",
+     "Vous êtes Li Lan !",
+     "You're Li Lan!",
+     "¡Usted es Li Lan!",
+     "Nǐ shì Lǐ Lán!"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "你是我的老师！",
+     "Vous êtes ma professeure !",
+     "You're my teacher!",
+     "¡Usted es mi profesora!",
+     "Nǐ shì wǒ de lǎoshī!"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "对，我是阿月。你是{n}！",
+     "Oui, je suis A Yue. Et toi, tu es {n} !",
+     "Yes, I'm A Yue. And you're {n}!",
+     "Sí, soy A Yue. ¡Y tú eres {n}!",
+     "Duì, wǒ shì Ā Yuè. Nǐ shì {n}!"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "李兰没看到你的信！",
+     "Li Lan n'a jamais vu votre lettre !",
+     "Li Lan never saw your letter!",
+     "¡Li Lan no vio su carta!",
+     "Lǐ Lán méi kàndào nǐ de xìn!"
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "她没看到？她不知道？",
+     "Elle ne l'a pas vue ? Elle ne savait pas ?",
+     "She didn't see it? She didn't know?",
+     "¿No la vio? ¿No lo sabía?",
+     "Tā méi kàndào? Tā bù zhīdào?"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "晚上八点，她在桥上等你。",
+     "À huit heures, ce soir, elle vous attend sur le pont.",
+     "At eight tonight, she'll be waiting for you on the bridge.",
+     "Esta noche, a las ocho, la espera en el puente.",
+     "Wǎnshang bā diǎn, tā zài qiáo shàng děng nǐ."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "八点……好。我等了五十五年。",
+     "Huit heures… D'accord. J'attends depuis cinquante-cinq ans.",
+     "Eight o'clock… All right. I've waited fifty-five years.",
+     "A las ocho… De acuerdo. Llevo cincuenta y cinco años esperando.",
+     "Bā diǎn… hǎo. Wǒ děng le wǔshíwǔ nián."
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "你看：“一加一，不是二。”",
+     "Regarde : « Un plus un, ça ne fait pas deux. »",
+     "Look: “One plus one is not two.”",
+     "Mira: «Uno más uno no son dos.»",
+     "Nǐ kàn: “Yī jiā yī, bú shì èr.”"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "不是二？是什么？",
+     "Pas deux ? C'est quoi, alors ?",
+     "Not two? What is it, then?",
+     "¿No son dos? ¿Entonces qué?",
+     "Bú shì èr? Shì shénme?"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "是一个字！一、加、一……",
+     "C'est un caractère ! Un trait, un plus, un trait…",
+     "It's a character! A line, a plus, a line…",
+     "¡Es un carácter! Una raya, un más, una raya…",
+     "Shì yí gè zì! Yī, jiā, yī…"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "不对！一、加、一！",
+     "Non ! Un trait, un plus, un trait !",
+     "No! A line, a plus, a line!",
+     "¡No! ¡Una raya, un más, una raya!",
+     "Bú duì! Yī, jiā, yī!"
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "对！是王师傅的“王”！",
+     "Oui ! C'est le « wáng » de Wang shifu !",
+     "Yes! It's the “wáng” in Wang shifu!",
+     "¡Sí! ¡Es el «wáng» de Wang shifu!",
+     "Duì! Shì Wáng shīfu de “wáng”!"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我也会写汉字了！",
+     "Moi aussi, je sais écrire des caractères !",
+     "I can write characters now, too!",
+     "¡Yo también sé escribir caracteres!",
+     "Wǒ yě huì xiě Hànzì le!"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "快八点了！我们走吧！",
+     "Il est presque huit heures ! On y va !",
+     "It's nearly eight! Let's go!",
+     "¡Son casi las ocho! ¡Vamos!",
+     "Kuài bā diǎn le! Wǒmen zǒu ba!"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "这么多灯笼！这是什么字？",
+     "Que de lanternes ! Quels sont ces caractères ?",
+     "So many lanterns! What do they say?",
+     "¡Cuántos farolillos! ¿Qué dicen?",
+     "Zhème duō dēnglong! Zhè shì shénme zì?"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "“我在这里。”",
+     "« Je suis ici. »",
+     "“I am here.”",
+     "«Estoy aquí.»",
+     "“Wǒ zài zhèlǐ.”"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "谁在这里？",
+     "Qui est ici ?",
+     "Who is here?",
+     "¿Quién está aquí?",
+     "Shéi zài zhèlǐ?"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "兰，你在哪里？",
+     "Lan, où es-tu ?",
+     "Lan, where are you?",
+     "Lan, ¿dónde estás?",
+     "Lán, nǐ zài nǎlǐ?"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "阿月……我在这里！",
+     "A Yue… Je suis ici !",
+     "A Yue… I'm here!",
+     "A Yue… ¡Estoy aquí!",
+     "Ā Yuè… wǒ zài zhèlǐ!"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "阿月，对不起。我忘了你的信。",
+     "A Yue, pardon. J'ai oublié ta lettre.",
+     "A Yue, I'm sorry. I forgot your letter.",
+     "A Yue, perdón. Olvidé tu carta.",
+     "Ā Yuè, duìbuqǐ. Wǒ wàng le nǐ de xìn."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "你是小周？你老了！",
+     "Tu es le petit Zhou ? Comme tu as vieilli !",
+     "You're little Zhou? You've got old!",
+     "¿Tú eres el pequeño Zhou? ¡Qué viejo estás!",
+     "Nǐ shì Xiǎo Zhōu? Nǐ lǎo le!"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "妈妈！",
+     "Maman !",
+     "Mum!",
+     "¡Mamá!",
+     "Māma!"
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "mere",
+   "niveaux": [
+    [
+     "小龙！我看到了你的灯笼！",
+     "Xiao Long ! J'ai vu tes lanternes !",
+     "Xiao Long! I saw your lanterns!",
+     "¡Xiao Long! ¡He visto tus farolillos!",
+     "Xiǎo Lóng! Wǒ kàndào le nǐ de dēnglong!"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "你还走吗？",
+     "Tu vas repartir ?",
+     "Are you leaving again?",
+     "¿Te vas otra vez?",
+     "Nǐ hái zǒu ma?"
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "mere",
+   "niveaux": [
+    [
+     "不走了。我在苏州工作了。",
+     "Non. J'ai trouvé du travail à Suzhou.",
+     "No. I've got a job in Suzhou now.",
+     "No. Ahora trabajo en Suzhou.",
+     "Bù zǒu le. Wǒ zài Sūzhōu gōngzuò le."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "早上好，{n}！你吃汤圆吗？",
+     "Bonjour, {n} ! Tu veux des tangyuan ?",
+     "Good morning, {n}! Would you like some tangyuan?",
+     "¡Buenos días, {n}! ¿Quieres tangyuan?",
+     "Zǎoshang hǎo, {n}! Nǐ chī tāngyuán ma?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "好，我要三个！",
+     "Oui, j'en veux trois !",
+     "Yes, three please!",
+     "¡Sí, quiero tres!",
+     "Hǎo, wǒ yào sān gè!"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "好，我十八岁！",
+     "Oui, j'ai dix-huit ans !",
+     "Yes, I'm eighteen!",
+     "¡Sí, tengo dieciocho años!",
+     "Hǎo, wǒ shíbā suì!"
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "好，在左边！",
+     "Oui, à gauche !",
+     "Yes, on the left!",
+     "¡Sí, a la izquierda!",
+     "Hǎo, zài zuǒbian!"
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "这个大的是我做的！",
+     "Le gros, c'est moi qui l'ai fait !",
+     "I made the big one!",
+     "¡El grande lo he hecho yo!",
+     "Zhège dà de shì wǒ zuò de!"
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "李奶奶，茶馆还开吗？",
+     "Li nainai, la maison de thé reste ouverte ?",
+     "Li nainai, is the tea house staying open?",
+     "Li nainai, ¿la casa de té sigue abierta?",
+     "Lǐ nǎinai, cháguǎn hái kāi ma?"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "开！我们两个人一起开！",
+     "Oui ! Nous la tiendrons toutes les deux !",
+     "Yes! The two of us will run it together!",
+     "¡Sí! ¡La llevaremos entre las dos!",
+     "Kāi! Wǒmen liǎng gè rén yìqǐ kāi!"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "ayue",
+   "niveaux": [
+    [
+     "{n}，你从哪里来？",
+     "{n}, d'où viens-tu ?",
+     "{n}, where are you from?",
+     "{n}, ¿de dónde eres?",
+     "{n}, nǐ cóng nǎlǐ lái?"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我从{国}来。",
+     "Je viens de {pays}.",
+     "I come from {country}.",
+     "Vengo de {país}.",
+     "Wǒ cóng {国} lái."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "现在三点。",
+     "Il est trois heures.",
+     "It's three o'clock.",
+     "Son las tres.",
+     "Xiànzài sān diǎn."
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "我要一碗面。",
+     "Je voudrais un bol de nouilles.",
+     "I'd like a bowl of noodles.",
+     "Quiero un tazón de fideos.",
+     "Wǒ yào yì wǎn miàn."
+    ]
+   ]
+  },
+  "12.12": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "你还在苏州吗？",
+     "Tu restes à Suzhou ?",
+     "Are you staying in Suzhou?",
+     "¿Te quedas en Suzhou?",
+     "Nǐ hái zài Sūzhōu ma?"
+    ]
+   ]
+  },
+  "12.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "对，我在这里！",
+     "Oui, je suis ici !",
+     "Yes, I'm here!",
+     "¡Sí, estoy aquí!",
+     "Duì, wǒ zài zhèlǐ!"
+    ]
+   ]
+  },
+  "12.14": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "欢迎你回家，{n}。",
+     "Bienvenue chez toi, {n}.",
+     "Welcome home, {n}.",
+     "Estás en tu casa, {n}.",
+     "Huānyíng nǐ huí jiā, {n}."
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "你好！你会做灯笼吗？",
+     "Salut ! Tu sais faire des lanternes ?",
+     "Hi! Can you make lanterns?",
+     "¡Hola! ¿Sabes hacer farolillos?",
+     "Nǐ hǎo! Nǐ huì zuò dēnglong ma?"
+    ]
+   ],
+   [
+    [
+     "星期六一起吃汤圆吧！",
+     "Samedi, mangeons des tangyuan ensemble !",
+     "Let's eat tangyuan together on Saturday!",
+     "¡El sábado comemos tangyuan juntos!",
+     "Xīngqīliù yìqǐ chī tāngyuán ba!"
+    ]
+   ],
+   [
+    [
+     "你看，月亮很大！",
+     "Regarde, la lune est énorme !",
+     "Look, the moon is huge!",
+     "¡Mira, qué grande está la luna!",
+     "Nǐ kàn, yuèliang hěn dà!"
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "请坐！喝茶吧。",
+     "Assieds-toi ! Bois du thé.",
+     "Sit down! Have some tea.",
+     "¡Siéntate! Toma té.",
+     "Qǐng zuò! Hē chá ba."
+    ]
+   ],
+   [
+    [
+     "一百个汤圆！我很累！",
+     "Cent tangyuan ! Je suis épuisée !",
+     "A hundred tangyuan! I'm worn out!",
+     "¡Cien tangyuan! ¡Estoy agotada!",
+     "Yìbǎi gè tāngyuán! Wǒ hěn lèi!"
+    ]
+   ],
+   [
+    [
+     "晚安，{n}。",
+     "Bonne nuit, {n}.",
+     "Good night, {n}.",
+     "Buenas noches, {n}.",
+     "Wǎn'ān, {n}."
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "早上好！我有一个办法……",
+     "Bonjour ! J'ai une idée…",
+     "Good morning! I have an idea…",
+     "¡Buenos días! Tengo una idea…",
+     "Zǎoshang hǎo! Wǒ yǒu yí gè bànfǎ…"
+    ]
+   ],
+   [
+    [
+     "别告诉李奶奶！",
+     "Ne dis rien à Li nainai !",
+     "Don't tell Li nainai!",
+     "¡No le digas nada a Li nainai!",
+     "Bié gàosu Lǐ nǎinai!"
+    ]
+   ],
+   [
+    [
+     "今天晚上都吃汤圆！",
+     "Ce soir, tangyuan pour tout le monde !",
+     "Tangyuan for everybody tonight!",
+     "¡Esta noche, tangyuan para todos!",
+     "Jīntiān wǎnshang dōu chī tāngyuán!"
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "你好！你要什么灯笼？",
+     "Bonjour ! Quelle lanterne veux-tu ?",
+     "Hello! Which lantern would you like?",
+     "¡Hola! ¿Qué farolillo quieres?",
+     "Nǐ hǎo! Nǐ yào shénme dēnglong?"
+    ]
+   ],
+   [
+    [
+     "我做了四十个灯笼！",
+     "J'ai fait quarante lanternes !",
+     "I've made forty lanterns!",
+     "¡He hecho cuarenta farolillos!",
+     "Wǒ zuò le sìshí gè dēnglong!"
+    ]
+   ],
+   [
+    [
+     "太漂亮了！",
+     "C'est magnifique !",
+     "It's so beautiful!",
+     "¡Qué precioso!",
+     "Tài piàoliang le!"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "你好！今天天气很好。",
+     "Bonjour ! Il fait beau aujourd'hui.",
+     "Hello! It's a fine day.",
+     "¡Hola! Hoy hace buen tiempo.",
+     "Nǐ hǎo! Jīntiān tiānqì hěn hǎo."
+    ]
+   ],
+   [
+    [
+     "我的船也很漂亮，对吗？",
+     "Mon bateau aussi est joli, non ?",
+     "My boat's pretty too, isn't it?",
+     "Mi barca también es bonita, ¿verdad?",
+     "Wǒ de chuán yě hěn piàoliang, duì ma?"
+    ]
+   ],
+   [
+    [
+     "小心！水很冷！",
+     "Attention ! L'eau est froide !",
+     "Careful! The water's cold!",
+     "¡Cuidado! ¡El agua está fría!",
+     "Xiǎoxīn! Shuǐ hěn lěng!"
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "你好！你今天写字了吗？",
+     "Bonjour ! Tu as écrit, aujourd'hui ?",
+     "Hello! Have you done any writing today?",
+     "¡Hola! ¿Hoy has escrito?",
+     "Nǐ hǎo! Nǐ jīntiān xiě zì le ma?"
+    ]
+   ],
+   [
+    [
+     "慢慢写，没关系。",
+     "Écris lentement, ce n'est pas grave.",
+     "Write slowly, it's all right.",
+     "Escribe despacio, no pasa nada.",
+     "Mànmàn xiě, méi guānxi."
+    ]
+   ],
+   [
+    [
+     "今天的月亮最漂亮！",
+     "La lune n'a jamais été aussi belle !",
+     "Tonight's moon is the most beautiful!",
+     "¡La luna de hoy es la más bonita!",
+     "Jīntiān de yuèliang zuì piàoliang!"
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "你好！今天没有信。",
+     "Bonjour ! Pas de lettre aujourd'hui.",
+     "Hello! No letters today.",
+     "¡Hola! Hoy no hay cartas.",
+     "Nǐ hǎo! Jīntiān méiyǒu xìn."
+    ]
+   ],
+   [
+    [
+     "我也想做灯笼！",
+     "Moi aussi, je veux faire une lanterne !",
+     "I want to make a lantern too!",
+     "¡Yo también quiero hacer un farolillo!",
+     "Wǒ yě xiǎng zuò dēnglong!"
+    ]
+   ],
+   [
+    [
+     "我没回家，我看灯笼！",
+     "Je ne suis pas rentré, je regarde les lanternes !",
+     "I didn't go home, I'm watching the lanterns!",
+     "No me he ido a casa, ¡miro los farolillos!",
+     "Wǒ méi huí jiā, wǒ kàn dēnglong!"
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "你好！别吃太多糖！",
+     "Bonjour ! Pas trop de sucre !",
+     "Hello! Don't eat too much sugar!",
+     "¡Hola! ¡No comas demasiado azúcar!",
+     "Nǐ hǎo! Bié chī tài duō táng!"
+    ]
+   ],
+   [
+    [
+     "一百个汤圆？太多了！",
+     "Cent tangyuan ? C'est beaucoup trop !",
+     "A hundred tangyuan? That's far too many!",
+     "¿Cien tangyuan? ¡Son demasiados!",
+     "Yìbǎi gè tāngyuán? Tài duō le!"
+    ]
+   ],
+   [
+    [
+     "我也吃了三个汤圆！",
+     "Moi aussi, j'en ai mangé trois !",
+     "I had three tangyuan myself!",
+     "¡Yo también me he comido tres!",
+     "Wǒ yě chī le sān gè tāngyuán!"
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "今天买什么？",
+     "Qu'est-ce que tu achètes, aujourd'hui ?",
+     "What are you buying today?",
+     "¿Qué compras hoy?",
+     "Jīntiān mǎi shénme?"
+    ]
+   ],
+   [
+    [
+     "小龙今天买了两条鱼！",
+     "Xiao Long a acheté deux poissons aujourd'hui !",
+     "Xiao Long bought two fish today!",
+     "¡Xiao Long ha comprado hoy dos pescados!",
+     "Xiǎo Lóng jīntiān mǎi le liǎng tiáo yú!"
+    ]
+   ],
+   [
+    [
+     "橘子给你，不要钱！",
+     "Tiens, des mandarines, cadeau !",
+     "Here, have some mandarins, for free!",
+     "¡Toma unas mandarinas, son gratis!",
+     "Júzi gěi nǐ, bú yào qián!"
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "你好！你在做什么？",
+     "Bonjour ! Tu fais quoi ?",
+     "Hello! What are you doing?",
+     "¡Hola! ¿Qué estás haciendo?",
+     "Nǐ hǎo! Nǐ zài zuò shénme?"
+    ]
+   ],
+   [
+    [
+     "她在船里？太好了！",
+     "Elle est dans le bateau ? Ouf !",
+     "She's in the boat? Thank goodness!",
+     "¿Está en la barca? ¡Menos mal!",
+     "Tā zài chuán lǐ? Tài hǎo le!"
+    ]
+   ],
+   [
+    [
+     "现在几点？",
+     "Quelle heure est-il ?",
+     "What time is it?",
+     "¿Qué hora es?",
+     "Xiànzài jǐ diǎn?"
+    ]
+   ]
+  ],
+  "thief": [
+   [
+    [
+     "我们做灯笼吧！",
+     "Faisons des lanternes !",
+     "Let's make lanterns!",
+     "¡Hagamos farolillos!",
+     "Wǒmen zuò dēnglong ba!"
+    ]
+   ],
+   [
+    [
+     "我也写了一个！",
+     "Moi aussi, j'en ai écrit une !",
+     "I wrote one, too!",
+     "¡Yo también he escrito uno!",
+     "Wǒ yě xiě le yí gè!"
+    ]
+   ],
+   [
+    [
+     "你看，很多灯笼！",
+     "Regarde, toutes ces lanternes !",
+     "Look, all those lanterns!",
+     "¡Mira, cuántos farolillos!",
+     "Nǐ kàn, hěn duō dēnglong!"
+    ]
+   ]
+  ],
+  "ayue": [
+   [
+    [
+     "苏州的茶很好喝！",
+     "Le thé de Suzhou est délicieux !",
+     "Suzhou tea is delicious!",
+     "¡El té de Suzhou está muy rico!",
+     "Sūzhōu de chá hěn hǎohē!"
+    ]
+   ],
+   [
+    [
+     "这里不冷！",
+     "Il ne fait pas froid, ici !",
+     "It isn't cold here!",
+     "¡Aquí no hace frío!",
+     "Zhèlǐ bù lěng!"
+    ]
+   ],
+   [
+    [
+     "月亮在桥上。",
+     "La lune est sur le pont.",
+     "The moon is on the bridge.",
+     "La luna está sobre el puente.",
+     "Yuèliang zài qiáo shàng."
+    ]
+   ]
+  ],
+  "mere": [
+   [
+    [
+     "你好！我是小龙的妈妈。",
+     "Bonjour ! Je suis la maman de Xiao Long.",
+     "Hello! I'm Xiao Long's mum.",
+     "¡Hola! Soy la mamá de Xiao Long.",
+     "Nǐ hǎo! Wǒ shì Xiǎo Lóng de māma."
+    ]
+   ],
+   [
+    [
+     "谢谢你！",
+     "Merci !",
+     "Thank you!",
+     "¡Gracias!",
+     "Xièxie nǐ!"
+    ]
+   ],
+   [
+    [
+     "小龙，别跑！",
+     "Xiao Long, ne cours pas !",
+     "Xiao Long, don't run!",
+     "Xiao Long, ¡no corras!",
+     "Xiǎo Lóng, bié pǎo!"
+    ]
+   ]
+  ],
+  "chat": [
+   [
+    [
+     "喵！",
+     "Miaou !",
+     "Meow!",
+     "¡Miau!",
+     "Miāo!"
+    ]
+   ],
+   [
+    [
+     "喵，喵！",
+     "Miaou, miaou !",
+     "Meow, meow!",
+     "¡Miau, miau!",
+     "Miāo, miāo!"
+    ]
+   ],
+   [
+    [
+     "呼噜……",
+     "Ronron…",
+     "Purr…",
+     "Ronron…",
+     "Hūlū…"
+    ]
+   ]
+  ]
+ },
+ "selit": "*",
+ "mots": {
+  "一": [
+   "un",
+   "one",
+   "uno",
+   "yī"
+  ],
+  "一个": [
+   "un, une",
+   "a, one",
+   "un, una",
+   "yí gè"
+  ],
+  "一共": [
+   "en tout",
+   "altogether",
+   "en total",
+   "yígòng"
+  ],
+  "一起": [
+   "ensemble",
+   "together",
+   "juntos",
+   "yìqǐ"
+  ],
+  "一百": [
+   "cent",
+   "a hundred",
+   "cien",
+   "yìbǎi"
+  ],
+  "一碗": [
+   "un bol de",
+   "a bowl of",
+   "un tazón de",
+   "yì wǎn"
+  ],
+  "二": [
+   "deux",
+   "two",
+   "dos",
+   "èr"
+  ],
+  "两": [
+   "deux (devant un nom)",
+   "two (before a noun)",
+   "dos (delante de un nombre)",
+   "liǎng"
+  ],
+  "三": [
+   "trois",
+   "three",
+   "tres",
+   "sān"
+  ],
+  "八": [
+   "huit",
+   "eight",
+   "ocho",
+   "bā"
+  ],
+  "十八": [
+   "dix-huit",
+   "eighteen",
+   "dieciocho",
+   "shíbā"
+  ],
+  "四十": [
+   "quarante",
+   "forty",
+   "cuarenta",
+   "sìshí"
+  ],
+  "五十五": [
+   "cinquante-cinq",
+   "fifty-five",
+   "cincuenta y cinco",
+   "wǔshíwǔ"
+  ],
+  "个": [
+   "(pour compter)",
+   "(for counting)",
+   "(para contar)",
+   "gè"
+  ],
+  "条": [
+   "(pour compter les poissons)",
+   "(for counting fish)",
+   "(para contar pescados)",
+   "tiáo"
+  ],
+  "钱": [
+   "argent",
+   "money",
+   "dinero",
+   "qián"
+  ],
+  "多少": [
+   "combien",
+   "how much",
+   "cuánto",
+   "duōshao"
+  ],
+  "贵": [
+   "cher",
+   "expensive",
+   "caro",
+   "guì"
+  ],
+  "买": [
+   "acheter",
+   "to buy",
+   "comprar",
+   "mǎi"
+  ],
+  "我": [
+   "je, moi",
+   "I, me",
+   "yo",
+   "wǒ"
+  ],
+  "我们": [
+   "nous",
+   "we, us",
+   "nosotros",
+   "wǒmen"
+  ],
+  "你": [
+   "tu, toi",
+   "you",
+   "tú",
+   "nǐ"
+  ],
+  "你好": [
+   "bonjour",
+   "hello",
+   "hola",
+   "nǐ hǎo"
+  ],
+  "早上好": [
+   "bonjour (le matin)",
+   "good morning",
+   "buenos días",
+   "zǎoshang hǎo"
+  ],
+  "晚安": [
+   "bonne nuit",
+   "good night",
+   "buenas noches",
+   "wǎn'ān"
+  ],
+  "再见": [
+   "au revoir",
+   "goodbye",
+   "adiós",
+   "zàijiàn"
+  ],
+  "见": [
+   "voir, se voir",
+   "to see, to meet",
+   "ver, verse",
+   "jiàn"
+  ],
+  "他": [
+   "il, lui",
+   "he, him",
+   "él",
+   "tā"
+  ],
+  "她": [
+   "elle",
+   "she, her",
+   "ella",
+   "tā"
+  ],
+  "谁": [
+   "qui",
+   "who",
+   "quién",
+   "shéi"
+  ],
+  "什么": [
+   "quoi, quel",
+   "what",
+   "qué",
+   "shénme"
+  ],
+  "什么时候": [
+   "quand",
+   "when",
+   "cuándo",
+   "shénme shíhou"
+  ],
+  "为什么": [
+   "pourquoi",
+   "why",
+   "por qué",
+   "wèishénme"
+  ],
+  "哪里": [
+   "où",
+   "where",
+   "dónde",
+   "nǎlǐ"
+  ],
+  "这里": [
+   "ici",
+   "here",
+   "aquí",
+   "zhèlǐ"
+  ],
+  "这": [
+   "ceci, ce",
+   "this",
+   "esto",
+   "zhè"
+  ],
+  "这个": [
+   "ce, celui-ci",
+   "this one",
+   "este",
+   "zhège"
+  ],
+  "这么": [
+   "si, tellement",
+   "so",
+   "tan",
+   "zhème"
+  ],
+  "几": [
+   "combien, quel (nombre)",
+   "how many, what (number)",
+   "cuántos, qué (número)",
+   "jǐ"
+  ],
+  "是": [
+   "être",
+   "to be",
+   "ser",
+   "shì"
+  ],
+  "在": [
+   "être (quelque part), à",
+   "to be (somewhere), at",
+   "estar, en",
+   "zài"
+  ],
+  "有": [
+   "avoir, il y a",
+   "to have, there is",
+   "tener, hay",
+   "yǒu"
+  ],
+  "没有": [
+   "ne pas avoir, il n'y a pas",
+   "to not have, there isn't",
+   "no tener, no hay",
+   "méiyǒu"
+  ],
+  "没": [
+   "ne… pas (passé)",
+   "didn't",
+   "no (pasado)",
+   "méi"
+  ],
+  "没关系": [
+   "ce n'est pas grave",
+   "never mind",
+   "no pasa nada",
+   "méi guānxi"
+  ],
+  "不": [
+   "ne… pas",
+   "not",
+   "no",
+   "bù"
+  ],
+  "不是": [
+   "ce n'est pas",
+   "is not",
+   "no es",
+   "bú shì"
+  ],
+  "不对": [
+   "ce n'est pas ça",
+   "that's not right",
+   "no es eso",
+   "bú duì"
+  ],
+  "不要": [
+   "ne pas vouloir",
+   "not want",
+   "no querer",
+   "bú yào"
+  ],
+  "不见": [
+   "disparu",
+   "disappeared",
+   "desaparecer",
+   "bú jiàn"
+  ],
+  "对": [
+   "oui, exact",
+   "right, yes",
+   "sí, correcto",
+   "duì"
+  ],
+  "对不起": [
+   "pardon",
+   "sorry",
+   "perdón",
+   "duìbuqǐ"
+  ],
+  "谢谢": [
+   "merci",
+   "thank you",
+   "gracias",
+   "xièxie"
+  ],
+  "请": [
+   "s'il te plaît",
+   "please",
+   "por favor",
+   "qǐng"
+  ],
+  "请问": [
+   "s'il vous plaît (pour demander)",
+   "excuse me (to ask)",
+   "perdone (para preguntar)",
+   "qǐngwèn"
+  ],
+  "欢迎": [
+   "bienvenue",
+   "welcome",
+   "dar la bienvenida",
+   "huānyíng"
+  ],
+  "好": [
+   "bien, bon",
+   "good, well",
+   "bien, bueno",
+   "hǎo"
+  ],
+  "好吧": [
+   "bon, d'accord",
+   "all right then",
+   "bueno, vale",
+   "hǎo ba"
+  ],
+  "好吃": [
+   "bon (à manger)",
+   "delicious (food)",
+   "rico (de comer)",
+   "hǎochī"
+  ],
+  "好喝": [
+   "bon (à boire)",
+   "delicious (drink)",
+   "rico (de beber)",
+   "hǎohē"
+  ],
+  "太": [
+   "trop, vraiment",
+   "too, so",
+   "demasiado, qué",
+   "tài"
+  ],
+  "很": [
+   "très",
+   "very",
+   "muy",
+   "hěn"
+  ],
+  "最": [
+   "le plus",
+   "the most",
+   "el más",
+   "zuì"
+  ],
+  "也": [
+   "aussi",
+   "also, too",
+   "también",
+   "yě"
+  ],
+  "都": [
+   "tous, tout",
+   "all",
+   "todos",
+   "dōu"
+  ],
+  "还": [
+   "encore",
+   "still",
+   "todavía",
+   "hái"
+  ],
+  "还是": [
+   "quand même",
+   "still, all the same",
+   "de todas formas",
+   "háishi"
+  ],
+  "再": [
+   "encore, de nouveau",
+   "again",
+   "otra vez",
+   "zài"
+  ],
+  "别": [
+   "ne… pas (un ordre)",
+   "don't",
+   "no (una orden)",
+   "bié"
+  ],
+  "和": [
+   "et",
+   "and",
+   "y",
+   "hé"
+  ],
+  "的": [
+   "de, à (possession)",
+   "of, 's (possession)",
+   "de (posesión)",
+   "de"
+  ],
+  "得": [
+   "(lie le verbe à « bien », « mal »)",
+   "(links a verb to “well”, “badly”)",
+   "(une el verbo con «bien», «mal»)",
+   "de"
+  ],
+  "了": [
+   "(c'est fait, ça a changé)",
+   "(it's done, it has changed)",
+   "(ya está, ha cambiado)",
+   "le"
+  ],
+  "吗": [
+   "(fait une question)",
+   "(makes a question)",
+   "(hace una pregunta)",
+   "ma"
+  ],
+  "吧": [
+   "(propose, adoucit)",
+   "(suggests, softens)",
+   "(propone, suaviza)",
+   "ba"
+  ],
+  "从": [
+   "de, depuis",
+   "from",
+   "de, desde",
+   "cóng"
+  ],
+  "来": [
+   "venir",
+   "to come",
+   "venir",
+   "lái"
+  ],
+  "去": [
+   "aller",
+   "to go",
+   "ir",
+   "qù"
+  ],
+  "走": [
+   "partir",
+   "to leave",
+   "irse",
+   "zǒu"
+  ],
+  "回家": [
+   "rentrer à la maison",
+   "to go home",
+   "volver a casa",
+   "huí jiā"
+  ],
+  "坐": [
+   "s'asseoir",
+   "to sit",
+   "sentarse",
+   "zuò"
+  ],
+  "跑": [
+   "courir",
+   "to run",
+   "correr",
+   "pǎo"
+  ],
+  "等": [
+   "attendre",
+   "to wait",
+   "esperar",
+   "děng"
+  ],
+  "找": [
+   "chercher",
+   "to look for",
+   "buscar",
+   "zhǎo"
+  ],
+  "看": [
+   "regarder",
+   "to look",
+   "mirar",
+   "kàn"
+  ],
+  "看看": [
+   "jeter un œil",
+   "to have a look",
+   "echar un vistazo",
+   "kànkan"
+  ],
+  "看到": [
+   "voir",
+   "to see",
+   "ver",
+   "kàndào"
+  ],
+  "说": [
+   "dire, parler",
+   "to say, to speak",
+   "decir, hablar",
+   "shuō"
+  ],
+  "问": [
+   "demander",
+   "to ask",
+   "preguntar",
+   "wèn"
+  ],
+  "告诉": [
+   "dire à",
+   "to tell",
+   "decir a",
+   "gàosu"
+  ],
+  "写": [
+   "écrire",
+   "to write",
+   "escribir",
+   "xiě"
+  ],
+  "写字": [
+   "écrire",
+   "to write",
+   "escribir",
+   "xiě zì"
+  ],
+  "字": [
+   "caractère",
+   "character",
+   "carácter",
+   "zì"
+  ],
+  "汉字": [
+   "caractère chinois",
+   "Chinese character",
+   "carácter chino",
+   "Hànzì"
+  ],
+  "学生": [
+   "élève",
+   "student",
+   "alumno",
+   "xuésheng"
+  ],
+  "想": [
+   "vouloir, avoir envie",
+   "to want, would like",
+   "querer",
+   "xiǎng"
+  ],
+  "要": [
+   "vouloir",
+   "to want",
+   "querer",
+   "yào"
+  ],
+  "会": [
+   "savoir (faire)",
+   "can, to know how",
+   "saber (hacer)",
+   "huì"
+  ],
+  "喜欢": [
+   "aimer",
+   "to like",
+   "gustar",
+   "xǐhuan"
+  ],
+  "知道": [
+   "savoir",
+   "to know",
+   "saber",
+   "zhīdào"
+  ],
+  "忘": [
+   "oublier",
+   "to forget",
+   "olvidar",
+   "wàng"
+  ],
+  "怕": [
+   "avoir peur",
+   "to be afraid",
+   "tener miedo",
+   "pà"
+  ],
+  "疯": [
+   "fou",
+   "mad",
+   "loco",
+   "fēng"
+  ],
+  "帮": [
+   "aider",
+   "to help",
+   "ayudar",
+   "bāng"
+  ],
+  "给": [
+   "donner, pour",
+   "to give, for",
+   "dar, para",
+   "gěi"
+  ],
+  "做": [
+   "faire",
+   "to do, to make",
+   "hacer",
+   "zuò"
+  ],
+  "工作": [
+   "travailler",
+   "to work",
+   "trabajar",
+   "gōngzuò"
+  ],
+  "开": [
+   "ouvrir",
+   "to open",
+   "abrir",
+   "kāi"
+  ],
+  "穿": [
+   "porter (un vêtement)",
+   "to wear",
+   "llevar (ropa)",
+   "chuān"
+  ],
+  "吃": [
+   "manger",
+   "to eat",
+   "comer",
+   "chī"
+  ],
+  "喝": [
+   "boire",
+   "to drink",
+   "beber",
+   "hē"
+  ],
+  "加": [
+   "plus, ajouter",
+   "plus, to add",
+   "más, añadir",
+   "jiā"
+  ],
+  "茶": [
+   "thé",
+   "tea",
+   "té",
+   "chá"
+  ],
+  "茶馆": [
+   "maison de thé",
+   "tea house",
+   "casa de té",
+   "cháguǎn"
+  ],
+  "水": [
+   "eau",
+   "water",
+   "agua",
+   "shuǐ"
+  ],
+  "面": [
+   "nouilles",
+   "noodles",
+   "fideos",
+   "miàn"
+  ],
+  "鱼": [
+   "poisson",
+   "fish",
+   "pescado",
+   "yú"
+  ],
+  "橘子": [
+   "mandarine",
+   "mandarin",
+   "mandarina",
+   "júzi"
+  ],
+  "汤圆": [
+   "boulette de riz sucrée",
+   "sweet rice ball",
+   "bolita dulce de arroz",
+   "tāngyuán"
+  ],
+  "糯米粉": [
+   "farine de riz gluant",
+   "sticky rice flour",
+   "harina de arroz glutinoso",
+   "nuòmǐfěn"
+  ],
+  "芝麻": [
+   "sésame",
+   "sesame",
+   "sésamo",
+   "zhīma"
+  ],
+  "糖": [
+   "sucre",
+   "sugar",
+   "azúcar",
+   "táng"
+  ],
+  "灯笼": [
+   "lanterne",
+   "lantern",
+   "farolillo",
+   "dēnglong"
+  ],
+  "月亮": [
+   "lune",
+   "moon",
+   "luna",
+   "yuèliang"
+  ],
+  "桥": [
+   "pont",
+   "bridge",
+   "puente",
+   "qiáo"
+  ],
+  "船": [
+   "bateau",
+   "boat",
+   "barca",
+   "chuán"
+  ],
+  "火车": [
+   "train",
+   "train",
+   "tren",
+   "huǒchē"
+  ],
+  "火车站": [
+   "gare",
+   "train station",
+   "estación de tren",
+   "huǒchēzhàn"
+  ],
+  "信": [
+   "lettre",
+   "letter",
+   "carta",
+   "xìn"
+  ],
+  "纸": [
+   "papier",
+   "paper",
+   "papel",
+   "zhǐ"
+  ],
+  "剪刀": [
+   "ciseaux",
+   "scissors",
+   "tijeras",
+   "jiǎndāo"
+  ],
+  "胶水": [
+   "colle",
+   "glue",
+   "pegamento",
+   "jiāoshuǐ"
+  ],
+  "衣服": [
+   "vêtements",
+   "clothes",
+   "ropa",
+   "yīfu"
+  ],
+  "办法": [
+   "idée, solution",
+   "idea, way",
+   "idea, solución",
+   "bànfǎ"
+  ],
+  "红色": [
+   "rouge",
+   "red",
+   "rojo",
+   "hóngsè"
+  ],
+  "蓝色": [
+   "bleu",
+   "blue",
+   "azul",
+   "lánsè"
+  ],
+  "黑色": [
+   "noir",
+   "black",
+   "negro",
+   "hēisè"
+  ],
+  "老": [
+   "vieux (une personne)",
+   "old (a person)",
+   "viejo (una persona)",
+   "lǎo"
+  ],
+  "大": [
+   "grand, gros",
+   "big",
+   "grande",
+   "dà"
+  ],
+  "小": [
+   "petit",
+   "small",
+   "pequeño",
+   "xiǎo"
+  ],
+  "多": [
+   "beaucoup, nombreux",
+   "many, much",
+   "mucho",
+   "duō"
+  ],
+  "冷": [
+   "froid",
+   "cold",
+   "frío",
+   "lěng"
+  ],
+  "累": [
+   "fatigué",
+   "tired",
+   "cansado",
+   "lèi"
+  ],
+  "漂亮": [
+   "joli, beau",
+   "pretty, beautiful",
+   "bonito",
+   "piàoliang"
+  ],
+  "慢慢": [
+   "lentement",
+   "slowly",
+   "despacio",
+   "mànmàn"
+  ],
+  "快": [
+   "presque",
+   "nearly",
+   "casi",
+   "kuài"
+  ],
+  "小心": [
+   "attention",
+   "careful",
+   "cuidado",
+   "xiǎoxīn"
+  ],
+  "小声": [
+   "à voix basse",
+   "quietly",
+   "en voz baja",
+   "xiǎoshēng"
+  ],
+  "点儿": [
+   "un peu",
+   "a bit",
+   "un poco",
+   "diǎnr"
+  ],
+  "左边": [
+   "gauche, à gauche",
+   "left",
+   "izquierda",
+   "zuǒbian"
+  ],
+  "上": [
+   "sur",
+   "on",
+   "en, sobre",
+   "shàng"
+  ],
+  "里": [
+   "dans",
+   "in",
+   "en, dentro de",
+   "lǐ"
+  ],
+  "现在": [
+   "maintenant",
+   "now",
+   "ahora",
+   "xiànzài"
+  ],
+  "今天": [
+   "aujourd'hui",
+   "today",
+   "hoy",
+   "jīntiān"
+  ],
+  "明天": [
+   "demain",
+   "tomorrow",
+   "mañana",
+   "míngtiān"
+  ],
+  "晚上": [
+   "soir",
+   "evening",
+   "noche",
+   "wǎnshang"
+  ],
+  "时间": [
+   "temps",
+   "time",
+   "tiempo",
+   "shíjiān"
+  ],
+  "天气": [
+   "temps (météo)",
+   "weather",
+   "tiempo (clima)",
+   "tiānqì"
+  ],
+  "点": [
+   "heure",
+   "o'clock",
+   "hora",
+   "diǎn"
+  ],
+  "年": [
+   "an, année",
+   "year",
+   "año",
+   "nián"
+  ],
+  "岁": [
+   "an (âge)",
+   "years old",
+   "años (edad)",
+   "suì"
+  ],
+  "星期三": [
+   "mercredi",
+   "Wednesday",
+   "miércoles",
+   "xīngqīsān"
+  ],
+  "星期六": [
+   "samedi",
+   "Saturday",
+   "sábado",
+   "xīngqīliù"
+  ],
+  "元宵节": [
+   "fête des Lanternes",
+   "Lantern Festival",
+   "Fiesta de los Faroles",
+   "Yuánxiāo Jié"
+  ],
+  "人": [
+   "personne, quelqu'un",
+   "person, someone",
+   "persona, alguien",
+   "rén"
+  ],
+  "妈妈": [
+   "maman",
+   "mum",
+   "mamá",
+   "māma"
+  ],
+  "阿姨": [
+   "tante, madame",
+   "auntie, ma'am",
+   "tía, señora",
+   "āyí"
+  ],
+  "老师": [
+   "professeur",
+   "teacher",
+   "profesor",
+   "lǎoshī"
+  ],
+  "喵": [
+   "miaou",
+   "meow",
+   "miau",
+   "miāo"
+  ],
+  "呼噜": [
+   "ronron",
+   "purr",
+   "ronroneo",
+   "hūlū"
+  ],
+  "兰": [
+   "orchidée ; un prénom",
+   "orchid; a first name",
+   "orquídea; un nombre",
+   "lán"
+  ],
+  "王": [
+   "roi ; un nom de famille",
+   "king; a family name",
+   "rey; un apellido",
+   "wáng"
+  ],
+  "李奶奶": [
+   "mamie Li",
+   "Grandma Li",
+   "abuela Li",
+   "Lǐ nǎinai"
+  ],
+  "李兰": [
+   "Li Lan (Li nainai)",
+   "Li Lan (Li nainai)",
+   "Li Lan (Li nainai)",
+   "Lǐ Lán"
+  ],
+  "阿月": [
+   "A Yue, « petite Lune »",
+   "A Yue, “little Moon”",
+   "A Yue, «Lunita»",
+   "Ā Yuè"
+  ],
+  "王师傅": [
+   "maître Wang",
+   "Master Wang",
+   "maestro Wang",
+   "Wáng shīfu"
+  ],
+  "小梅": [
+   "Xiao Mei",
+   "Xiao Mei",
+   "Xiao Mei",
+   "Xiǎo Méi"
+  ],
+  "小龙": [
+   "Xiao Long, « petit dragon »",
+   "Xiao Long, “little dragon”",
+   "Xiao Long, «dragoncito»",
+   "Xiǎo Lóng"
+  ],
+  "老周": [
+   "le vieux Zhou",
+   "old Zhou",
+   "el viejo Zhou",
+   "Lǎo Zhōu"
+  ],
+  "小周": [
+   "le petit Zhou",
+   "little Zhou",
+   "el pequeño Zhou",
+   "Xiǎo Zhōu"
+  ],
+  "赵老师": [
+   "professeur Zhao",
+   "Teacher Zhao",
+   "profesor Zhao",
+   "Zhào lǎoshī"
+  ],
+  "张警官": [
+   "agent Zhang",
+   "Officer Zhang",
+   "agente Zhang",
+   "Zhāng jǐngguān"
+  ],
+  "苏州": [
+   "Suzhou",
+   "Suzhou",
+   "Suzhou",
+   "Sūzhōu"
+  ],
+  "平安桥": [
+   "pont de la Paix",
+   "Bridge of Peace",
+   "Puente de la Paz",
+   "Píng'ān Qiáo"
+  ]
+ },
+ "selon": {
+  "你好": [
+   [
+    "你好吗",
+    "tu vas bien",
+    "you are well",
+    "estás bien",
+    "nǐ hǎo"
+   ]
+  ],
+  "想": [
+   [
+    "想阿月",
+    "penser à, manquer",
+    "to miss",
+    "echar de menos",
+    "xiǎng"
+   ]
+  ],
+  "坐": [
+   [
+    "坐船",
+    "prendre (un bateau)",
+    "to take (a boat)",
+    "coger (un barco)",
+    "zuò"
+   ]
+  ],
+  "要": [
+   [
+    "李奶奶要走",
+    "aller (partir)",
+    "to be going to",
+    "ir a (irse)",
+    "yào"
+   ],
+   [
+    "还是要走",
+    "devoir (partir)",
+    "must",
+    "tener que",
+    "yào"
+   ]
+  ],
+  "好": [
+   [
+    "老师好",
+    "bonjour",
+    "hello",
+    "hola",
+    "hǎo"
+   ]
+  ],
+  "太": [
+   [
+    "太好了",
+    "que c'est, vraiment",
+    "so",
+    "qué",
+    "tài"
+   ],
+   [
+    "太漂亮",
+    "vraiment",
+    "so",
+    "qué",
+    "tài"
+   ]
+  ],
+  "上": [
+   [
+    "火车上",
+    "dans (le train)",
+    "on (the train)",
+    "en (el tren)",
+    "shàng"
+   ]
+  ],
+  "会": [
+   [
+    "猫会写字",
+    "savoir",
+    "can",
+    "saber",
+    "huì"
+   ]
+  ],
+  "开": [
+   [
+    "茶馆还开",
+    "être ouvert",
+    "to be open",
+    "estar abierto",
+    "kāi"
+   ],
+   [
+    "不开茶馆",
+    "tenir (un commerce)",
+    "to run (a shop)",
+    "llevar (un negocio)",
+    "kāi"
+   ],
+   [
+    "一起开",
+    "tenir (un commerce)",
+    "to run (a shop)",
+    "llevar (un negocio)",
+    "kāi"
+   ]
+  ],
+  "做": [
+   [
+    "你在做什么",
+    "faire",
+    "to do",
+    "hacer",
+    "zuò"
+   ]
+  ],
+  "在": [
+   [
+    "你在做什么",
+    "être en train de",
+    "to be (doing)",
+    "estar (haciendo)",
+    "zài"
+   ],
+   [
+    "阿月在吗",
+    "être là",
+    "to be there",
+    "estar",
+    "zài"
+   ]
+  ],
+  "不要": [
+   [
+    "不要钱",
+    "ne pas demander",
+    "not to ask for",
+    "no pedir",
+    "bú yào"
+   ]
+  ]
+ },
+ "remarques": {
+  "你好": [
+   "Mot à mot : « toi, bien ».",
+   "Word for word: “you, good”.",
+   "Palabra por palabra: «tú, bien»."
+  ],
+  "吗": [
+   "Ajoute 吗 à la fin d'une phrase : elle devient une question. Rien d'autre ne change.",
+   "Add 吗 to the end of a sentence and it becomes a question. Nothing else changes.",
+   "Añade 吗 al final de una frase y se convierte en pregunta. No cambia nada más."
+  ],
+  "的": [
+   "我的 : à moi. 你的 : à toi. 谁的 : à qui.",
+   "我的: mine. 你的: yours. 谁的: whose.",
+   "我的: mío. 你的: tuyo. 谁的: de quién."
+  ],
+  "了": [
+   "Le chinois ne conjugue pas ses verbes : 了 dit que c'est fait, ou que quelque chose a changé.",
+   "Chinese verbs never change: 了 says that it's done, or that something has changed.",
+   "En chino los verbos no se conjugan: 了 indica que ya está hecho o que algo ha cambiado."
+  ],
+  "个": [
+   "On ne dit pas « trois mandarines » mais « trois 个 mandarines ». 个 marche avec presque tout.",
+   "You don't say “three mandarins” but “three 个 mandarins”. 个 works with almost everything.",
+   "No se dice «tres mandarinas» sino «tres 个 mandarinas». 个 sirve para casi todo."
+  ],
+  "条": [
+   "Pour ce qui est long et souple : un poisson, une rivière, une rue.",
+   "For long, bendy things: a fish, a river, a street.",
+   "Para lo largo y flexible: un pez, un río, una calle."
+  ],
+  "不": [
+   "不 se dit bù, mais bú devant un quatrième ton : bú shì, bú duì.",
+   "不 is bù, but bú before a fourth tone: bú shì, bú duì.",
+   "不 se dice bù, pero bú delante de un cuarto tono: bú shì, bú duì."
+  ],
+  "一": [
+   "一 change de ton selon le mot qui suit : yī tout seul, yí gè, yì wǎn.",
+   "一 changes tone with the next word: yī on its own, yí gè, yì wǎn.",
+   "一 cambia de tono según la palabra siguiente: yī solo, yí gè, yì wǎn."
+  ],
+  "两": [
+   "Pour compter des choses, « deux » se dit 两, pas 二.",
+   "To count things, “two” is 两, not 二.",
+   "Para contar cosas, «dos» se dice 两, no 二."
+  ],
+  "哪里": [
+   "Troisième ton : la voix descend puis remonte, comme une question.",
+   "Third tone: your voice dips and rises, like a question.",
+   "Tercer tono: la voz baja y sube, como una pregunta."
+  ],
+  "他": [
+   "他 (lui), 她 (elle) et 它 (un animal) se disent tous tā. Seule l'écriture change.",
+   "他 (he), 她 (she) and 它 (it) are all said tā. Only the writing differs.",
+   "他 (él), 她 (ella) y 它 (un animal) se dicen todos tā. Solo cambia la escritura."
+  ],
+  "妈妈": [
+   "妈 (mā) contient 马 (mǎ), « cheval » : il donne le son, et 女, « femme », donne le sens.",
+   "妈 (mā) contains 马 (mǎ), “horse”: that gives the sound, and 女, “woman”, gives the meaning.",
+   "妈 (mā) contiene 马 (mǎ), «caballo»: da el sonido, y 女, «mujer», da el sentido."
+  ],
+  "王师傅": [
+   "师傅, « maître » : pour quelqu'un qui connaît son métier, un cuisinier, un chauffeur.",
+   "师傅, “master”: for someone who knows their trade, a cook, a driver.",
+   "师傅, «maestro»: para quien domina su oficio, un cocinero, un conductor."
+  ],
+  "月亮": [
+   "Le caractère 月 est un vieux dessin de croissant de lune.",
+   "The character 月 is an ancient drawing of a crescent moon.",
+   "El carácter 月 es un antiguo dibujo de la luna creciente."
+  ],
+  "好": [
+   "女 (une femme) et 子 (un enfant), côte à côte.",
+   "女 (a woman) and 子 (a child), side by side.",
+   "女 (una mujer) y 子 (un niño), uno al lado del otro."
+  ],
+  "元宵节": [
+   "Le quinzième jour de l'année chinoise, à la première pleine lune : lanternes, devinettes et tangyuan.",
+   "The fifteenth day of the Chinese year, at the first full moon: lanterns, riddles and tangyuan.",
+   "El día quince del año chino, con la primera luna llena: farolillos, adivinanzas y tangyuan."
+  ],
+  "汤圆": [
+   "圆 veut dire « rond » : on en mange pour que la famille soit réunie.",
+   "圆 means “round”: people eat them so that the family will be together.",
+   "圆 significa «redondo»: se comen para que la familia esté reunida."
+  ],
+  "火车": [
+   "火 « feu » et 车 « véhicule » : la voiture de feu.",
+   "火 “fire” and 车 “vehicle”: the fire car.",
+   "火 «fuego» y 车 «vehículo»: el carro de fuego."
+  ]
+ },
+ "voix": {}
+}
