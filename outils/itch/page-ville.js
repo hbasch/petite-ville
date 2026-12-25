@@ -17,8 +17,9 @@ window.pageVille = async (commit, v) => {
   document.querySelector('.payment_mode_disable_payments')?.click(); document.querySelector('input[name="ai_disclosure[ai_generated]"][value=yes]').click(); await dors(300);
   /* ce qui a été fait avec l'IA : images, sons, textes et code */
   for (const c of document.querySelectorAll('input[type=checkbox][name^="ai_disclosure"]')) if (!c.checked) c.click();
-  const g = document.querySelector('#game_genre_input'); g.focus(); g.click(); await dors(400);
-  const choix = [...document.querySelectorAll('[role=option]')].find(o => o.textContent.trim() === 'Educational'); for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) choix.dispatchEvent(new MouseEvent(t, { bubbles: true }));
+  const g = document.querySelector('#game_genre_input'); let choix; const genre = () => [...document.querySelectorAll('[role=option]')].find(o => o.textContent.trim() === 'Educational');
+  for (let i = 0; i < 6 && !(choix = genre()); i++) { g.focus(); if (i % 2) g.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })), g.click(); if (!genre()) g.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })); await dors(400); }
+  for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) choix.dispatchEvent(new MouseEvent(t, { bubbles: true }));
   const s = Q('game[tags]').selectize; for (const t of ['language-learning', tag, 'cozy']) { s.addOption({ slug: t }); s.addItem(t); }
   document.querySelector('.redactor-in').innerHTML = await (await fetch(B + `villes/${v}.html`)).text();
   /* l'éditeur n'enregistre le texte que s'il voit quelqu'un écrire */
