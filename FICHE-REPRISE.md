@@ -15,8 +15,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 ## 25/12, soir : les voix muettes avec Gemini
 
 - Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
-- **Fait** : 122 répliques de Coyoacán (Lupita, Don Leo, Juárez, Doña Meche), dont 82 au chapitre 1, dans `audio/es/`. Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
-- **Reste** : environ 2 750 répliques, une quinzaine de prises par jour. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
+- **Fait** : 257 répliques. En ligne, chapitres 1 : 122 à Coyoacán (Lupita, Don Leo, Juárez, Doña Meche, Sam, Rosa, Tom, une partie de Maya) et 46 à Istanbul (Belkıs, Levent). Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
+- **Reste** : environ 2 620 répliques, une quinzaine de prises par jour. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
 - Les voix des chapitres 2 et 3 restent hors du dépôt public, à cause de la vente (dossier du projet, `voix/chapitres-2-3/`).
 
 ## 25/12, soir : préparer itch.io
