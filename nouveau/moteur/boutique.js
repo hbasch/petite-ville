@@ -9,7 +9,8 @@ const HOTES = {
   coyoacan: [{ ou: ['Mercado', 0, -1.1], nom: 'Don Chucho', modele: 'tom', vari: { de: [180, 260], vers: 130, vif: .5 } }, { ou: ['Artesanías', -1.9, -1.2], nom: 'Doña Pilar', modele: 'rosa', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }],
   paris: [{ ou: ['FROMAGERIE', 0, -1.1], nom: 'M. Fournier', modele: 'leo', vari: { de: [180, 260], vers: 20, vif: .5 } }, { ou: ['LIBRAIRIE', 0, -1.1], nom: 'Mme Vidal', modele: 'fiona', vari: { de: [-30, 14], vers: 190, vif: .5, clair: 1, sature: .5 } }],
   istanbul: [{ ou: ['Manav', 0, -1.1], nom: 'Kemal Bey', modele: 'tom', vari: { de: [180, 260], vers: 15, vif: .5 } }, { ou: ['Antika', -1.7, -1.6], qui: 'pertev' }],
-  stockholm: [{ ou: ['MARKNAD', 1.9, -1.1], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }]
+  stockholm: [{ ou: ['MARKNAD', 1.9, -1.1], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }],
+  perouse: [{ ou: ['Alimentari', 0, -1.1], nom: 'Signora Pina', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 } }, { ou: ['Cartoleria', 0, -1.1], qui: 'fiona' }]
 };
 const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4;
 /* les objets sur les étagères et par terre : [x, y, hauteur, échelle] ; les planches sont à .52, 1.16 et 1.8 (atelier/magasin.py) */

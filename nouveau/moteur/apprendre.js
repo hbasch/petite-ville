@@ -28,7 +28,7 @@ export function commencer(c, jeu, outils) {
 }
 /* une phrase en morceaux : a ce qui précède le premier mot (« ¿ »), t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då », « s'il vous plaît ») reste d'un bloc.
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
-const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
+const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {

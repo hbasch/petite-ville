@@ -36,10 +36,10 @@ export function recevoir(o, c) { if (CATALOGUE[o].va === 'maison') { const m = l
 export function user(o) { if (!(S.sac[o] = combien(o) - 1)) delete S.sac[o]; sauver(); }
 
 /* ---------- les phrases : [dans la langue apprise, dans celle du joueur, prononciation] ---------- */
-const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv' }, maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(l === 'lit' ? 'fr' : l));
+const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it' }, maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(l === 'lit' ? 'fr' : l));
 export const langue = () => LG[V], aide = () => E.aide, u = k => X.interface[E.aide][k], couleurs = () => X.couleurs, noms = () => X.noms[langue()], teinte = c => new T.Color(X.couleurs[c]?.teinte || '#ece3d0');
 const niveau = () => lire('chatter_niveau', 0) ? 1 : 0;
-export const intermediaire = () => V === 'istanbul' || V !== 'stockholm' && !!niveau();
+export const intermediaire = () => V === 'istanbul' || V !== 'stockholm' && V !== 'perouse' && !!niveau();
 export const pluriel = o => X.objets[o][langue()][2], signe = n => { const m = X.monnaies[V]; return m.signe.replace('{n}', n * m.x); };
 const montant = (n, l) => { const m = X.monnaies[V], w = X.nombres; return l === 'lit' ? m.lit.replace('{n}', w.lit[n]) : m.mot.replace('{n}', w[l][n]); };
 /* « a » : { o: objet, c: couleur, n: prix } ; le prix se lit en chiffres dans la langue du joueur */
