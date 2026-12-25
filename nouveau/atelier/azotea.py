@@ -1,6 +1,6 @@
 """La chambre sur le toit de la fonda, à Coyoacán : une pièce blanche et bleue sous ses poutres, ouverte devant, et l'azotea avec ses quatre bacs.
 Mêmes mesures que le grenier d'Édimbourg (grenier.py) : le sol est à z = 0, la rue en dessous."""
-from kit import *; import coyoacan, grenier
+from kit import *; from mobilier import cactus, nopal; import coyoacan, grenier
 XG, XD, XT, PROF, H = -6., 1.6, 7.8, 5., 3.
 MUR, ROSE, BLEU, CHAUX, JAUNE, BRIQUE = '#e0633f', '#e98aa0', '#2f6fb0', '#f8eedb', '#f3c23c', '#c8714a'
 FENETRES = [(-5.05, -3.75, .95, 2.25), (-1.0, .3, .95, 2.25)]; TRAG = (-1.5, -.2, 1.1, 2.5)      # fenêtres du fond ; puits de jour dans le toit
@@ -18,8 +18,9 @@ def talavera(B, x0, x1, y, z, e=.2):
     for k in range(n):
         x = x0 + (k + .5) * w; f, m = ('#fbf5e6', BLEU) if k % 2 else (BLEU, '#fbf5e6'); B.box('peinture', x, y, z, w - .008, .03, w - .008, f, .004); B.box('peinture', x, y - .012, z + w * .3, w * .4, .016, w * .4, m, .003, R=Matrix.Rotation(math.pi / 4, 3, 'Y')); B.boule('peinture', x, y - .022, z + w * .5, w * .1, JAUNE, (1, .4, 1), 1)
 def pot_plante(B, x, y, z, genre, c, e=1.):
-    B.tour('peinture', x, y, z, [(.12 * e, 0), (.18 * e, .26 * e), (.2 * e, .26 * e), (.2 * e, .32 * e), (.16 * e, .32 * e)], c, 14)
-    if genre == 'cactus': [(B.tour('feuille', x + q * e, y, z + (.2 if q == 0 else .5) * e, [(.07 * e, 0), (.085 * e, .3 * h * e), (.075 * e, h * e), (.02 * e, (h + .06) * e)], '#4f8a4a', 9), q and B.tube('feuille', [(x, y, z + .5 * e), (x + q * e, y, z + .55 * e)], .05 * e, '#4f8a4a', 7)) for q, h in ((0, .95), (.2, .4), (-.19, .28))]
+    B.tour('peinture', x, y, z, [(.12 * e, 0), (.18 * e, .26 * e), (.2 * e, .26 * e), (.2 * e, .32 * e), (.16 * e, .32 * e)], c, 14); B.tour('mat', x, y, z + .322 * e, [(.165 * e, 0), (0, .01)], '#5a3f2c', 14, fonds=False)
+    if genre == 'cactus': cactus(B, x, y, z + .31 * e, .5 * e, None)
+    elif genre == 'nopal': nopal(B, x, y, z + .31 * e, .62 * e, None)
     elif genre == 'agave':
         for k in range(16): a = k * 2.4; r = (.12 + .02 * k) * e; B.tube('feuille', [(x, y, z + .3 * e), (x + r * .6 * math.cos(a), y + r * .6 * math.sin(a), z + (.62 - .012 * k) * e), (x + r * 1.15 * math.cos(a), y + r * 1.15 * math.sin(a), z + (.8 - .028 * k) * e)], .035 * e, nuance('#6fa58a', .08), 5, .003)
     else: B.feuilles(x, y, z + .5 * e, .26 * e, ('#4f7d3a', '#6a9a48', '#5c8c45'), 130, .07, fleurs=(genre,), nf=70)
@@ -80,8 +81,10 @@ def construire(B):
     B.box('crepi', c + .02, -.24, H - .02, XD - XG + .72, .3, .62, MUR, .03); B.box('pierre', c + .02, -.24, H + .6, XD - XG + .8, .4, .09, '#f7efe0', .025); talavera(B, XG - .3, XD + .32, -.4, H + .3, .22)
     for x, y, w, d in ((XG - .16, PROF / 2, .28, PROF + .5), (XD + .2, PROF / 2, .28, PROF + .5), (c, PROF + .28, XD - XG + .6, .28)): B.box('crepi', x, y, H + .1, w, d, .5, MUR, .03); B.box('pierre', x, y, H + .6, w + .1, d + .1, .08, '#f7efe0', .02)
     # sur le toit : la cuve d'eau, les pots
-    B.tour('peinture', -4.5, 3.2, H + .2, [(.72, 0), (.74, .1), (.7, .2), (.74, .45), (.7, .55), (.74, .8), (.7, .95), (.5, 1.2), (.25, 1.3), (.25, 1.4), (.02, 1.42)], '#3a3f45', 22)
-    for x, g, k, e in ((-5.6, 'cactus', '#2f6fb0', 1.1), (-3.0, '#e0368f', JAUNE, .95), (-1.9, 'agave', '#c8562f', 1.), (.0, '#f3c23c', '#1f8f8a', .95), (1.2, 'cactus', '#e0368f', .95)): pot_plante(B, x, .15, H + .35, g, k, e)
+    # la citerne du toit, à côtes, avec son couvercle et son tuyau
+    X, Y, Z, k = -4.5, 3.2, H + .2, '#8d5a44'; B.tour('peinture', X, Y, Z, [(.7, 0), (.74, .06), (.74, .16), (.69, .22), (.69, .3), (.74, .36), (.74, .46), (.69, .52), (.69, .6), (.74, .66), (.74, .76), (.69, .82), (.69, .92), (.62, 1.08), (.42, 1.22), (.3, 1.26)], k, 32, rond=1); B.tour('peinture', X, Y, Z + 1.24, [(.3, 0), (.33, .02), (.33, .1), (.28, .14), (0, .17)], melange(k, '#ffffff', .22), 24)
+    B.tube('metal', [(X + .66, Y - .2, Z + .12), (X + .95, Y - .2, Z + .12), (X + 1.0, Y - .2, Z - .1)], .035, '#c9973f', 8, doux=2)
+    for x, g, k, e in ((-5.6, 'cactus', '#2f6fb0', 1.1), (-3.0, '#e0368f', JAUNE, .95), (-1.9, 'agave', '#c8562f', 1.), (.0, '#f3c23c', '#1f8f8a', .95), (1.2, 'nopal', '#e0368f', .95)): pot_plante(B, x, .15, H + .35, g, k, e)
     autel(B, -5.35, 4.65); grenier.trappe(B, .95, 4.25, BRIQUE, '#8a5a38', BLEU)
     # la suspension en étoile
     x, y = -2.4, 2.45; B.tube('metal', [(x, y, H - .1), (x, y, 2.35)], .01, '#26302c', 5); z = 2.18; B.boule('lueur', x, y, z, .13, '#ffd08a')
