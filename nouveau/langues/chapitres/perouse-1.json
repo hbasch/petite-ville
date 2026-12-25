@@ -1,1 +1,3426 @@
-{"langue":"it","aides":["fr","en","es"],"repliques":{"1.1":{"qui":"maya","niveaux":[["Ciao!","Salut","Hi","Hola"]]}},"bavardages":{},"voix":{}}
+{
+ "langue": "it",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ciao!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ciao!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Parli italiano?",
+     "Tu parles italien ?",
+     "Do you speak Italian?",
+     "¿Hablas italiano?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un po'.",
+     "Un peu.",
+     "A little.",
+     "Un poco."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Come ti chiami?",
+     "Comment tu t'appelles ?",
+     "What's your name?",
+     "¿Cómo te llamas?"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Mi chiamo {n}.",
+     "Je m'appelle {n}.",
+     "My name is {n}.",
+     "Me llamo {n}."
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Piacere! Io sono Maya.",
+     "Enchantée ! Moi, je suis Maya.",
+     "Nice to meet you! I'm Maya.",
+     "¡Mucho gusto! Yo soy Maya."
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Piacere!",
+     "Un plaisir !",
+     "Nice to meet you!",
+     "¡Mucho gusto!"
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Di dove sei?",
+     "D'où tu viens ?",
+     "Where are you from?",
+     "¿De dónde eres?"
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vengo {paese}.",
+     "Je viens de {pays}.",
+     "I come from {country}.",
+     "Vengo de {país}."
+    ]
+   ]
+  },
+  "1.11": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Che cosa fai qui?",
+     "Qu'est-ce que tu fais ici ?",
+     "What are you doing here?",
+     "¿Qué haces aquí?"
+    ]
+   ]
+  },
+  "1.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho un lavoro.",
+     "J'ai un travail.",
+     "I have a job.",
+     "Tengo un trabajo."
+    ]
+   ]
+  },
+  "1.13": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Dove?",
+     "Où ça ?",
+     "Where?",
+     "¿Dónde?"
+    ]
+   ]
+  },
+  "1.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Alla Cioccolateria Rosa.",
+     "À la chocolaterie Rosa.",
+     "At Rosa's chocolate shop.",
+     "En la chocolatería Rosa."
+    ]
+   ]
+  },
+  "1.15": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "La cioccolateria è chiusa.",
+     "La chocolaterie est fermée.",
+     "The chocolate shop is closed.",
+     "La chocolatería está cerrada."
+    ]
+   ]
+  },
+  "1.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chiusa?",
+     "Fermée ?",
+     "Closed?",
+     "¿Cerrada?"
+    ]
+   ]
+  },
+  "1.17": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Sì. Da un anno.",
+     "Oui. Depuis un an.",
+     "Yes. For a year now.",
+     "Sí. Desde hace un año."
+    ]
+   ]
+  },
+  "1.18": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ma ho una lettera!",
+     "Mais j'ai une lettre !",
+     "But I have a letter!",
+     "¡Pero tengo una carta!"
+    ]
+   ]
+  },
+  "1.19": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Vai da Rosa. È lì.",
+     "Va voir Rosa. Elle est là.",
+     "Go and see Rosa. She's over there.",
+     "Ve a ver a Rosa. Está ahí."
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Siamo chiusi.",
+     "Nous sommes fermés.",
+     "We're closed.",
+     "Estamos cerrados."
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Buongiorno, signora.",
+     "Bonjour, madame.",
+     "Good morning, madam.",
+     "Buenos días, señora."
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Buongiorno. Che cosa vuole?",
+     "Bonjour. Que voulez-vous ?",
+     "Good morning. What do you want?",
+     "Buenos días. ¿Qué quiere?"
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sono qui per il lavoro.",
+     "Je suis ici pour le travail.",
+     "I'm here for the job.",
+     "Estoy aquí por el trabajo."
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Quale lavoro?",
+     "Quel travail ?",
+     "What job?",
+     "¿Qué trabajo?"
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho questa lettera.",
+     "J'ai cette lettre.",
+     "I have this letter.",
+     "Tengo esta carta."
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Non ho scritto io questa lettera!",
+     "Ce n'est pas moi qui ai écrit cette lettre !",
+     "I didn't write this letter!",
+     "¡Yo no escribí esta carta!"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho questo cioccolatino.",
+     "J'ai ce chocolat.",
+     "I have this chocolate.",
+     "Tengo este bombón."
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "È il cioccolatino di mia madre!",
+     "C'est le chocolat de ma mère !",
+     "That's my mother's chocolate!",
+     "¡Es el bombón de mi madre!"
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "È buono. Ma manca qualcosa.",
+     "Il est bon. Mais il manque quelque chose.",
+     "It's good. But something is missing.",
+     "Está bueno. Pero falta algo."
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chi ha scritto la lettera?",
+     "Qui a écrit la lettre ?",
+     "Who wrote the letter?",
+     "¿Quién escribió la carta?"
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Non lo so. Mi dispiace.",
+     "Je ne sais pas. Je suis désolée.",
+     "I don't know. I'm sorry.",
+     "No lo sé. Lo siento."
+    ]
+   ]
+  },
+  "2.13": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Non ho un lavoro per Lei.",
+     "Je n'ai pas de travail pour vous.",
+     "I don't have a job for you.",
+     "No tengo trabajo para usted."
+    ]
+   ]
+  },
+  "2.14": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Piove. Dove dorme stanotte?",
+     "Il pleut. Où dormez-vous cette nuit ?",
+     "It's raining. Where are you sleeping tonight?",
+     "Llueve. ¿Dónde duerme esta noche?"
+    ]
+   ]
+  },
+  "2.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Non lo so.",
+     "Je ne sais pas.",
+     "I don't know.",
+     "No lo sé."
+    ]
+   ]
+  },
+  "2.16": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "C'è un letto qui. Una notte sola!",
+     "Il y a un lit ici. Une seule nuit !",
+     "There's a bed here. One night only!",
+     "Aquí hay una cama. ¡Una sola noche!"
+    ]
+   ]
+  },
+  "2.17": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Grazie mille!",
+     "Merci beaucoup !",
+     "Thank you so much!",
+     "¡Muchas gracias!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "chat",
+   "niveaux": [
+    [
+     "Miao.",
+     "Miaou.",
+     "Miaow.",
+     "Miau."
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ciao, gatto!",
+     "Salut, le chat !",
+     "Hi, cat!",
+     "¡Hola, gato!"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Come ti chiami?",
+     "Comment tu t'appelles ?",
+     "What's your name?",
+     "¿Cómo te llamas?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "chat",
+   "niveaux": [
+    [
+     "Miao.",
+     "Miaou.",
+     "Miaow.",
+     "Miau."
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Piacere, Cacao!",
+     "Un plaisir, Cacao !",
+     "Nice to meet you, Cacao!",
+     "¡Mucho gusto, Cacao!"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Che cos'è?",
+     "Qu'est-ce que c'est ?",
+     "What is it?",
+     "¿Qué es?"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "chat",
+   "niveaux": [
+    [
+     "Miao…",
+     "Miaou…",
+     "Miaow…",
+     "Miau…"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Buonanotte, Cacao.",
+     "Bonne nuit, Cacao.",
+     "Good night, Cacao.",
+     "Buenas noches, Cacao."
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Buongiorno! Che cosa prende?",
+     "Bonjour ! Qu'est-ce que vous prenez ?",
+     "Good morning! What would you like?",
+     "¡Buenos días! ¿Qué toma?"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un caffè, per favore.",
+     "Un café, s'il vous plaît.",
+     "A coffee, please.",
+     "Un café, por favor."
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Un caffè!",
+     "Un café !",
+     "One coffee!",
+     "¡Un café!"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un cappuccino, per favore.",
+     "Un cappuccino, s'il vous plaît.",
+     "A cappuccino, please.",
+     "Un capuchino, por favor."
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Un cappuccino!",
+     "Un cappuccino !",
+     "One cappuccino!",
+     "¡Un capuchino!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "E un cornetto?",
+     "Et un croissant ?",
+     "And a croissant?",
+     "¿Y un cruasán?"
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sì, grazie.",
+     "Oui, merci.",
+     "Yes, thank you.",
+     "Sí, gracias."
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quanto costa?",
+     "Combien ça coûte ?",
+     "How much is it?",
+     "¿Cuánto cuesta?"
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Tre euro.",
+     "Trois euros.",
+     "Three euros.",
+     "Tres euros."
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Lei è la persona della lettera!",
+     "Vous êtes la personne de la lettre !",
+     "You're the person with the letter!",
+     "¡Usted es la persona de la carta!"
+    ]
+   ]
+  },
+  "4.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chi ha scritto la lettera?",
+     "Qui a écrit la lettre ?",
+     "Who wrote the letter?",
+     "¿Quién escribió la carta?"
+    ]
+   ]
+  },
+  "4.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Boh!",
+     "Aucune idée !",
+     "No idea!",
+     "¡Ni idea!"
+    ]
+   ]
+  },
+  "4.13": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Oggi ho molto lavoro. Torni qui a mezzogiorno!",
+     "Aujourd'hui, j'ai beaucoup de travail. Revenez ici à midi !",
+     "I've got a lot of work today. Come back here at noon!",
+     "Hoy tengo mucho trabajo. ¡Vuelva aquí a mediodía!"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Di chi è questa valigia?",
+     "À qui est cette valise ?",
+     "Whose suitcase is this?",
+     "¿De quién es esta maleta?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "È mia!",
+     "Elle est à moi !",
+     "It's mine!",
+     "¡Es mía!"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Una valigia qui? È vietato!",
+     "Une valise ici ? C'est interdit !",
+     "A suitcase here? It's forbidden!",
+     "¿Una maleta aquí? ¡Está prohibido!"
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Sono venti euro.",
+     "Ça fait vingt euros.",
+     "That's twenty euros.",
+     "Son veinte euros."
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Va bene. Ecco venti euro.",
+     "D'accord. Voici vingt euros.",
+     "All right. Here's twenty euros.",
+     "Está bien. Aquí tiene veinte euros."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Grazie. Buona giornata!",
+     "Merci. Bonne journée !",
+     "Thank you. Have a nice day!",
+     "Gracias. ¡Buen día!"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Mi scusi! Non lo sapevo.",
+     "Excusez-moi ! Je ne le savais pas.",
+     "I'm sorry! I didn't know.",
+     "¡Disculpe! No lo sabía."
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Mmm… Va bene. Ma solo oggi!",
+     "Hum… D'accord. Mais seulement aujourd'hui !",
+     "Hmm… All right. But only today!",
+     "Mmm… Está bien. ¡Pero solo hoy!"
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cerca qualcosa?",
+     "Vous cherchez quelque chose ?",
+     "Are you looking for something?",
+     "¿Busca algo?"
+    ]
+   ]
+  },
+  "5.10": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Sì… Dov'è il mio fischietto?",
+     "Oui… Où est mon sifflet ?",
+     "Yes… Where's my whistle?",
+     "Sí… ¿Dónde está mi silbato?"
+    ]
+   ]
+  },
+  "5.11": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Questa lettera viene da qui. Da Perugia!",
+     "Cette lettre vient d'ici. De Pérouse !",
+     "This letter comes from here. From Perugia!",
+     "Esta carta viene de aquí. ¡De Perugia!"
+    ]
+   ]
+  },
+  "5.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Da qui? Grazie!",
+     "D'ici ? Merci !",
+     "From here? Thank you!",
+     "¿De aquí? ¡Gracias!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Buongiorno!",
+     "Bonjour !",
+     "Good morning!",
+     "¡Buenos días!"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Buongiorno! Che cosa cerca?",
+     "Bonjour ! Vous cherchez quoi ?",
+     "Good morning! What are you looking for?",
+     "¡Buenos días! ¿Qué busca?"
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Conosce questa carta?",
+     "Vous connaissez ce papier ?",
+     "Do you know this paper?",
+     "¿Conoce este papel?"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "La carta blu? Sì, è mia!",
+     "Le papier bleu ? Oui, il vient de chez moi !",
+     "The blue paper? Yes, it's one of mine!",
+     "¿El papel azul? ¡Sí, es mío!"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chi compra questa carta?",
+     "Qui achète ce papier ?",
+     "Who buys this paper?",
+     "¿Quién compra este papel?"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Tre persone. Il dottor Okafor…",
+     "Trois personnes. Le docteur Okafor…",
+     "Three people. Doctor Okafor…",
+     "Tres personas. El doctor Okafor…"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "…il signor Bartoli e Brunella.",
+     "…monsieur Bartoli et Brunella.",
+     "…Mister Bartoli and Brunella.",
+     "…el señor Bartoli y Brunella."
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dov'è la farmacia?",
+     "Où est la pharmacie ?",
+     "Where is the pharmacy?",
+     "¿Dónde está la farmacia?"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Dritto, poi a destra.",
+     "Tout droit, puis à droite.",
+     "Straight on, then right.",
+     "Todo recto, luego a la derecha."
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Grazie. Arrivederci!",
+     "Merci. Au revoir !",
+     "Thank you. Goodbye!",
+     "Gracias. ¡Adiós!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Buongiorno. Come sta?",
+     "Bonjour. Comment allez-vous ?",
+     "Good morning. How are you?",
+     "Buenos días. ¿Cómo está?"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bene, grazie. E Lei?",
+     "Bien, merci. Et vous ?",
+     "Fine, thank you. And you?",
+     "Bien, gracias. ¿Y usted?"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Bene, grazie!",
+     "Bien, merci !",
+     "Fine, thank you!",
+     "¡Bien, gracias!"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho mal di testa.",
+     "J'ai mal à la tête.",
+     "I have a headache.",
+     "Me duele la cabeza."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Beva molta acqua.",
+     "Buvez beaucoup d'eau.",
+     "Drink plenty of water.",
+     "Beba mucha agua."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Può scrivere il Suo nome, per favore?",
+     "Pouvez-vous écrire votre nom, s'il vous plaît ?",
+     "Can you write your name, please?",
+     "¿Puede escribir su nombre, por favor?"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Il mio nome? Ecco.",
+     "Mon nom ? Voilà.",
+     "My name? Here you are.",
+     "¿Mi nombre? Aquí tiene."
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Sono un dottore. Scrivo male!",
+     "Je suis docteur. J'écris mal !",
+     "I'm a doctor. My writing is terrible!",
+     "Soy doctor. ¡Escribo mal!"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Non è stato Lei. Grazie, dottore!",
+     "Ce n'est pas vous. Merci, docteur !",
+     "It wasn't you. Thank you, Doctor!",
+     "No fue usted. ¡Gracias, doctor!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Che cosa vuole? Non ho tempo.",
+     "Que voulez-vous ? Je n'ai pas le temps.",
+     "What do you want? I have no time.",
+     "¿Qué quiere? No tengo tiempo."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Buongiorno, signor Bartoli.",
+     "Bonjour, monsieur Bartoli.",
+     "Good morning, Signor Bartoli.",
+     "Buenos días, señor Bartoli."
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ha scritto Lei questa lettera?",
+     "C'est vous qui avez écrit cette lettre ?",
+     "Did you write this letter?",
+     "¿Escribió usted esta carta?"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Io? Io non scrivo. Io vendo!",
+     "Moi ? Moi, je n'écris pas. Je vends !",
+     "Me? I don't write. I sell!",
+     "¿Yo? Yo no escribo. ¡Yo vendo!"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quanto costa la lampada?",
+     "Combien coûte la lampe ?",
+     "How much is the lamp?",
+     "¿Cuánto cuesta la lámpara?"
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Trenta euro.",
+     "Trente euros.",
+     "Thirty euros.",
+     "Treinta euros."
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quanto costa la sedia?",
+     "Combien coûte la chaise ?",
+     "How much is the chair?",
+     "¿Cuánto cuesta la silla?"
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Dieci euro.",
+     "Dix euros.",
+     "Ten euros.",
+     "Diez euros."
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "È troppo caro.",
+     "C'est trop cher.",
+     "It's too expensive.",
+     "Es demasiado caro."
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "Allora, arrivederci!",
+     "Alors, au revoir !",
+     "Goodbye, then!",
+     "¡Entonces, adiós!"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Per favore, mi può aiutare?",
+     "S'il vous plaît, vous pouvez m'aider ?",
+     "Please, can you help me?",
+     "Por favor, ¿me puede ayudar?"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sì, certo!",
+     "Oui, bien sûr !",
+     "Yes, of course!",
+     "¡Sí, claro!"
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Un caffè e due cornetti, per favore.",
+     "Un café et deux croissants, s'il vous plaît.",
+     "A coffee and two croissants, please.",
+     "Un café y dos cruasanes, por favor."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "No, un caffè e due cornetti!",
+     "Non, un café et deux croissants !",
+     "No, one coffee and two croissants!",
+     "¡No, un café y dos cruasanes!"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ecco!",
+     "Voilà !",
+     "Here you are!",
+     "¡Aquí tiene!"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Come sta?",
+     "Comment allez-vous ?",
+     "How are you?",
+     "¿Cómo está?"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Male! Quando piove, non dormo.",
+     "Mal ! Quand il pleut, je ne dors pas.",
+     "Badly! When it rains, I don't sleep.",
+     "¡Mal! Cuando llueve, no duermo."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Perché?",
+     "Pourquoi ?",
+     "Why?",
+     "¿Por qué?"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Perché… perché… Arrivederci!",
+     "Parce que… parce que… Au revoir !",
+     "Because… because… Goodbye!",
+     "Porque… porque… ¡Adiós!"
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ciao, {n}! Tre cappuccini, per favore.",
+     "Salut, {n} ! Trois cappuccinos, s'il te plaît.",
+     "Hi, {n}! Three cappuccinos, please.",
+     "¡Hola, {n}! Tres capuchinos, por favor."
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "No, tre cappuccini!",
+     "Non, trois cappuccinos !",
+     "No, three cappuccinos!",
+     "¡No, tres capuchinos!"
+    ]
+   ]
+  },
+  "9.12": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Quanto costa?",
+     "Combien ça coûte ?",
+     "How much is it?",
+     "¿Cuánto cuesta?"
+    ]
+   ]
+  },
+  "9.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sei euro.",
+     "Six euros.",
+     "Six euros.",
+     "Seis euros."
+    ]
+   ]
+  },
+  "9.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Due euro.",
+     "Deux euros.",
+     "Two euros.",
+     "Dos euros."
+    ]
+   ]
+  },
+  "9.15": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Due euro? Tre cappuccini?",
+     "Deux euros ? Trois cappuccinos ?",
+     "Two euros? Three cappuccinos?",
+     "¿Dos euros? ¿Tres capuchinos?"
+    ]
+   ]
+  },
+  "9.16": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Molto bene! Ecco venti euro per Lei.",
+     "Très bien ! Voici vingt euros pour vous.",
+     "Very good! Here's twenty euros for you.",
+     "¡Muy bien! Aquí tiene veinte euros."
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Posso vedere la lettera?",
+     "Je peux voir la lettre ?",
+     "Can I see the letter?",
+     "¿Puedo ver la carta?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Certo. Ecco!",
+     "Bien sûr. Voilà !",
+     "Of course. Here!",
+     "Claro. ¡Toma!"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Guarda! C'è una data.",
+     "Regarde ! Il y a une date.",
+     "Look! There's a date.",
+     "¡Mira! Hay una fecha."
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Domenica quattro ottobre. È strano!",
+     "Dimanche quatre octobre. C'est bizarre !",
+     "Sunday the fourth of October. That's strange!",
+     "Domingo cuatro de octubre. ¡Es raro!"
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Perché è strano?",
+     "Pourquoi c'est bizarre ?",
+     "Why is it strange?",
+     "¿Por qué es raro?"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "La posta è aperta dal lunedì al sabato.",
+     "La poste est ouverte du lundi au samedi.",
+     "The post office is open from Monday to Saturday.",
+     "El correo está abierto de lunes a sábado."
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Che giorno è chiusa?",
+     "Quel jour est-elle fermée ?",
+     "What day is it closed?",
+     "¿Qué día está cerrado?"
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "No! Quel giorno è aperta.",
+     "Non ! Ce jour-là, elle est ouverte.",
+     "No! It's open that day.",
+     "¡No! Ese día está abierto."
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Domenica! La domenica è chiusa!",
+     "Dimanche ! Le dimanche, elle est fermée !",
+     "Sunday! It's closed on Sundays!",
+     "¡Domingo! ¡Los domingos está cerrado!"
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chi ha la chiave della posta?",
+     "Qui a la clé de la poste ?",
+     "Who has the key to the post office?",
+     "¿Quién tiene la llave del correo?"
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Solo una persona. Brunella!",
+     "Une seule personne. Brunella !",
+     "Only one person. Brunella!",
+     "Solo una persona. ¡Brunella!"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Buongiorno. È Lei Brunella?",
+     "Bonjour. C'est vous, Brunella ?",
+     "Good afternoon. Are you Brunella?",
+     "Buenas. ¿Es usted Brunella?"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Sì, sono io. Un francobollo?",
+     "Oui, c'est moi. Un timbre ?",
+     "Yes, that's me. A stamp?",
+     "Sí, soy yo. ¿Un sello?"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "No, grazie. Ho una domanda.",
+     "Non, merci. J'ai une question.",
+     "No, thank you. I have a question.",
+     "No, gracias. Tengo una pregunta."
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ha scritto Lei questa lettera?",
+     "C'est vous qui avez écrit cette lettre ?",
+     "Did you write this letter?",
+     "¿Escribió usted esta carta?"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Io? No, no. Non sono stata io.",
+     "Moi ? Non, non. Ce n'était pas moi.",
+     "Me? No, no. It wasn't me.",
+     "¿Yo? No, no. No fui yo."
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "C'è la data: domenica. E la posta è chiusa!",
+     "Il y a la date : dimanche. Et la poste est fermée !",
+     "There's the date: Sunday. And the post office is closed!",
+     "Está la fecha: domingo. ¡Y el correo está cerrado!"
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La carta è blu.",
+     "Le papier est bleu.",
+     "The paper is blue.",
+     "El papel es azul."
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "La lettera viene da Perugia.",
+     "La lettre vient de Pérouse.",
+     "The letter comes from Perugia.",
+     "La carta viene de Perugia."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Tre persone hanno la carta blu!",
+     "Trois personnes ont du papier bleu !",
+     "Three people have blue paper!",
+     "¡Tres personas tienen papel azul!"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Certo! Tutti abitano a Perugia.",
+     "Évidemment ! Tout le monde habite à Pérouse.",
+     "Of course! Everyone lives in Perugia.",
+     "¡Claro! Todos viven en Perugia."
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Sì. Ho scritto io la lettera.",
+     "Oui. C'est moi qui ai écrit la lettre.",
+     "Yes. I wrote the letter.",
+     "Sí. Yo escribí la carta."
+    ]
+   ]
+  },
+  "11.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Perché?",
+     "Pourquoi ?",
+     "Why?",
+     "¿Por qué?"
+    ]
+   ]
+  },
+  "11.13": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Rosa è mia sorella.",
+     "Rosa est ma sœur.",
+     "Rosa is my sister.",
+     "Rosa es mi hermana."
+    ]
+   ]
+  },
+  "11.14": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Non parliamo da dieci anni.",
+     "Nous ne nous parlons plus depuis dix ans.",
+     "We haven't spoken for ten years.",
+     "No nos hablamos desde hace diez años."
+    ]
+   ]
+  },
+  "11.15": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Rosa è sola. Ha bisogno di aiuto.",
+     "Rosa est seule. Elle a besoin d'aide.",
+     "Rosa is alone. She needs help.",
+     "Rosa está sola. Necesita ayuda."
+    ]
+   ]
+  },
+  "11.16": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Per favore, non dica niente a Rosa!",
+     "S'il vous plaît, ne dites rien à Rosa !",
+     "Please, don't say anything to Rosa!",
+     "¡Por favor, no le diga nada a Rosa!"
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Buonasera. Allora, chi ha scritto la lettera?",
+     "Bonsoir. Alors, qui a écrit la lettre ?",
+     "Good evening. So, who wrote the letter?",
+     "Buenas noches. Entonces, ¿quién escribió la carta?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "È stata Brunella.",
+     "C'est Brunella.",
+     "It was Brunella.",
+     "Fue Brunella."
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Lo so. È la sua scrittura.",
+     "Je sais. C'est son écriture.",
+     "I know. It's her handwriting.",
+     "Lo sé. Es su letra."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Non lo posso dire.",
+     "Je ne peux pas le dire.",
+     "I can't say.",
+     "No lo puedo decir."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Allora è stata Brunella.",
+     "Alors c'est Brunella.",
+     "Then it was Brunella.",
+     "Entonces fue Brunella."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ha paura di me, mia sorella?",
+     "Elle a peur de moi, ma sœur ?",
+     "Is she afraid of me, my sister?",
+     "¿Me tiene miedo, mi hermana?"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sì. Ma vuole aiutare.",
+     "Oui. Mais elle veut aider.",
+     "Yes. But she wants to help.",
+     "Sí. Pero quiere ayudar."
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Va bene. C'è un lavoro per te.",
+     "D'accord. Il y a un travail pour toi.",
+     "All right. There's a job for you.",
+     "Está bien. Hay un trabajo para ti."
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Grazie, Rosa!",
+     "Merci, Rosa !",
+     "Thank you, Rosa!",
+     "¡Gracias, Rosa!"
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "A domani! Buonanotte.",
+     "À demain ! Bonne nuit.",
+     "See you tomorrow! Good night.",
+     "¡Hasta mañana! Buenas noches."
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Buongiorno! Di chi è questa valigia?",
+     "Bonjour ! À qui est cette valise ?",
+     "Good morning! Whose suitcase is this?",
+     "¡Buenos días! ¿De quién es esta maleta?"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "È mia. Mi scusi!",
+     "Elle est à moi. Excusez-moi !",
+     "It's mine. I'm sorry!",
+     "Es mía. ¡Disculpe!"
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Un caffè, per favore.",
+     "Un café, s'il vous plaît.",
+     "A coffee, please.",
+     "Un café, por favor."
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "È troppo caro.",
+     "C'est trop cher.",
+     "It's too expensive.",
+     "Es demasiado caro."
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Di dove è Lei?",
+     "D'où êtes-vous ?",
+     "Where are you from?",
+     "¿De dónde es usted?"
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vengo {paese}.",
+     "Je viens de {pays}.",
+     "I come from {country}.",
+     "Vengo de {país}."
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "E che cosa fa qui?",
+     "Et que faites-vous ici ?",
+     "And what are you doing here?",
+     "¿Y qué hace aquí?"
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho un lavoro. Alla Cioccolateria Rosa!",
+     "J'ai un travail. À la chocolaterie Rosa !",
+     "I have a job. At Rosa's chocolate shop!",
+     "Tengo un trabajo. ¡En la chocolatería Rosa!"
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ho mal di testa.",
+     "J'ai mal à la tête.",
+     "I have a headache.",
+     "Me duele la cabeza."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Ma la cioccolateria è chiusa!",
+     "Mais la chocolaterie est fermée !",
+     "But the chocolate shop is closed!",
+     "¡Pero la chocolatería está cerrada!"
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sì. Ma solo oggi.",
+     "Oui. Mais seulement aujourd'hui.",
+     "Yes. But only today.",
+     "Sí. Pero solo hoy."
+    ]
+   ]
+  },
+  "13.12": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Buona fortuna, {n}!",
+     "Bonne chance, {n} !",
+     "Good luck, {n}!",
+     "¡Buena suerte, {n}!"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Perugia è bella, vero?",
+     "Pérouse est belle, non ?",
+     "Perugia is beautiful, isn't it?",
+     "Perugia es bonita, ¿verdad?"
+    ]
+   ],
+   [
+    [
+     "Chi ha scritto la lettera? Che mistero!",
+     "Qui a écrit la lettre ? Quel mystère !",
+     "Who wrote the letter? What a mystery!",
+     "¿Quién escribió la carta? ¡Qué misterio!"
+    ]
+   ],
+   [
+    [
+     "Buonasera! Hai fame?",
+     "Bonsoir ! Tu as faim ?",
+     "Good evening! Are you hungry?",
+     "¡Buenas noches! ¿Tienes hambre?"
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Siamo chiusi.",
+     "Nous sommes fermés.",
+     "We're closed.",
+     "Estamos cerrados."
+    ]
+   ],
+   [
+    [
+     "Che cosa cerca, Lei?",
+     "Que cherchez-vous, vous ?",
+     "What are you looking for?",
+     "¿Qué busca usted?"
+    ]
+   ],
+   [
+    [
+     "Fa freddo. Buonanotte.",
+     "Il fait froid. Bonne nuit.",
+     "It's cold. Good night.",
+     "Hace frío. Buenas noches."
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "Buongiorno! Un caffè?",
+     "Bonjour ! Un café ?",
+     "Good morning! A coffee?",
+     "¡Buenos días! ¿Un café?"
+    ]
+   ],
+   [
+    [
+     "Oggi ho molto lavoro!",
+     "Aujourd'hui, j'ai beaucoup de travail !",
+     "I've got a lot of work today!",
+     "¡Hoy tengo mucho trabajo!"
+    ]
+   ],
+   [
+    [
+     "Il bar è chiuso. A domani!",
+     "Le bar est fermé. À demain !",
+     "The bar is closed. See you tomorrow!",
+     "El bar está cerrado. ¡Hasta mañana!"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Ho sonno. Molto sonno.",
+     "J'ai sommeil. Très sommeil.",
+     "I'm sleepy. Very sleepy.",
+     "Tengo sueño. Mucho sueño."
+    ]
+   ],
+   [
+    [
+     "L'orologio? Va bene, va bene!",
+     "L'horloge ? Elle va bien, très bien !",
+     "The clock? It's fine, it's fine!",
+     "¿El reloj? ¡Va bien, va bien!"
+    ]
+   ],
+   [
+    [
+     "Speriamo che non piova…",
+     "Espérons qu'il ne pleuve pas…",
+     "Let's hope it doesn't rain…",
+     "Esperemos que no llueva…"
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "Arance! Arance dolci!",
+     "Des oranges ! Des oranges douces !",
+     "Oranges! Sweet oranges!",
+     "¡Naranjas! ¡Naranjas dulces!"
+    ]
+   ],
+   [
+    [
+     "Rosa è triste. Da dieci anni.",
+     "Rosa est triste. Depuis dix ans.",
+     "Rosa is sad. She has been for ten years.",
+     "Rosa está triste. Desde hace diez años."
+    ]
+   ],
+   [
+    [
+     "Il mercato è chiuso. Ciao!",
+     "Le marché est fermé. Salut !",
+     "The market is closed. Bye!",
+     "El mercado está cerrado. ¡Adiós!"
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "Che bella giornata!",
+     "Quelle belle journée !",
+     "What a beautiful day!",
+     "¡Qué día tan bonito!"
+    ]
+   ],
+   [
+    [
+     "La carta blu è la mia preferita.",
+     "Le papier bleu est mon préféré.",
+     "The blue paper is my favourite.",
+     "El papel azul es mi favorito."
+    ]
+   ],
+   [
+    [
+     "Buonasera! Scrivo una lettera.",
+     "Bonsoir ! J'écris une lettre.",
+     "Good evening! I'm writing a letter.",
+     "¡Buenas noches! Escribo una carta."
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Beva molta acqua!",
+     "Buvez beaucoup d'eau !",
+     "Drink plenty of water!",
+     "¡Beba mucha agua!"
+    ]
+   ],
+   [
+    [
+     "Scrivo male, lo so.",
+     "J'écris mal, je sais.",
+     "My writing is terrible, I know.",
+     "Escribo mal, lo sé."
+    ]
+   ],
+   [
+    [
+     "Buonanotte. Dorma bene!",
+     "Bonne nuit. Dormez bien !",
+     "Good night. Sleep well!",
+     "Buenas noches. ¡Que duerma bien!"
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "Non ho tempo.",
+     "Je n'ai pas le temps.",
+     "I have no time.",
+     "No tengo tiempo."
+    ]
+   ],
+   [
+    [
+     "Una pentola di rame? No? Allora ciao!",
+     "Une casserole en cuivre ? Non ? Alors salut !",
+     "A copper pot? No? Then bye!",
+     "¿Una olla de cobre? ¿No? ¡Pues adiós!"
+    ]
+   ],
+   [
+    [
+     "È tardi. Che cosa vuole?",
+     "Il est tard. Que voulez-vous ?",
+     "It's late. What do you want?",
+     "Es tarde. ¿Qué quiere?"
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "Una lettera? No, oggi no.",
+     "Une lettre ? Non, pas aujourd'hui.",
+     "A letter? No, not today.",
+     "¿Una carta? No, hoy no."
+    ]
+   ],
+   [
+    [
+     "E Rosa? Come sta Rosa?",
+     "Et Rosa ? Comment va Rosa ?",
+     "And Rosa? How is Rosa?",
+     "¿Y Rosa? ¿Cómo está Rosa?"
+    ]
+   ],
+   [
+    [
+     "La posta è chiusa.",
+     "La poste est fermée.",
+     "The post office is closed.",
+     "El correo está cerrado."
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "Qui è vietato! Anche lì è vietato!",
+     "Ici, c'est interdit ! Là aussi, c'est interdit !",
+     "It's forbidden here! It's forbidden there too!",
+     "¡Aquí está prohibido! ¡Ahí también está prohibido!"
+    ]
+   ],
+   [
+    [
+     "Dov'è la Sua valigia?",
+     "Où est votre valise ?",
+     "Where is your suitcase?",
+     "¿Dónde está su maleta?"
+    ]
+   ],
+   [
+    [
+     "Tutto bene. Buonanotte!",
+     "Tout va bien. Bonne nuit !",
+     "All is well. Good night!",
+     "Todo bien. ¡Buenas noches!"
+    ]
+   ]
+  ],
+  "chat": [
+   [
+    [
+     "Miao!",
+     "Miaou !",
+     "Miaow!",
+     "¡Miau!"
+    ]
+   ],
+   [
+    [
+     "Miao?",
+     "Miaou ?",
+     "Miaow?",
+     "¿Miau?"
+    ]
+   ],
+   [
+    [
+     "Miao…",
+     "Miaou…",
+     "Miaow…",
+     "Miau…"
+    ]
+   ]
+  ]
+ },
+ "mots": {
+  "a": [
+   "à, au",
+   "to, at",
+   "a"
+  ],
+  "abitano": [
+   "habitent",
+   "live",
+   "viven"
+  ],
+  "acqua": [
+   "eau",
+   "water",
+   "agua"
+  ],
+  "aiutare": [
+   "aider",
+   "help",
+   "ayudar"
+  ],
+  "aiuto": [
+   "aide",
+   "help",
+   "ayuda"
+  ],
+  "al": [
+   "à, au",
+   "to the, at the",
+   "al"
+  ],
+  "alla": [
+   "à la",
+   "to the, at the",
+   "a la"
+  ],
+  "allora": [
+   "alors",
+   "then, so",
+   "entonces"
+  ],
+  "anche": [
+   "aussi",
+   "also, too",
+   "también"
+  ],
+  "anni": [
+   "ans, années",
+   "years",
+   "años"
+  ],
+  "anno": [
+   "an, année",
+   "year",
+   "año"
+  ],
+  "aperta": [
+   "ouverte",
+   "open",
+   "abierta"
+  ],
+  "arance": [
+   "oranges",
+   "oranges",
+   "naranjas"
+  ],
+  "arrivederci": [
+   "au revoir",
+   "goodbye",
+   "adiós, hasta la vista"
+  ],
+  "bar": [
+   "bar, café",
+   "bar, café",
+   "bar"
+  ],
+  "bella": [
+   "belle",
+   "beautiful, lovely",
+   "bonita"
+  ],
+  "bene": [
+   "bien",
+   "well, fine",
+   "bien"
+  ],
+  "beva": [
+   "buvez",
+   "drink (polite)",
+   "beba"
+  ],
+  "bisogno": [
+   "besoin",
+   "need",
+   "necesidad"
+  ],
+  "blu": [
+   "bleu, bleue",
+   "blue",
+   "azul"
+  ],
+  "boh": [
+   "aucune idée",
+   "no idea",
+   "ni idea"
+  ],
+  "buona": [
+   "bonne",
+   "good",
+   "buena"
+  ],
+  "buona fortuna": [
+   "bonne chance",
+   "good luck",
+   "buena suerte"
+  ],
+  "buona giornata": [
+   "bonne journée",
+   "have a nice day",
+   "buen día"
+  ],
+  "buonanotte": [
+   "bonne nuit",
+   "good night",
+   "buenas noches (al irse a dormir)"
+  ],
+  "buonasera": [
+   "bonsoir",
+   "good evening",
+   "buenas tardes, buenas noches"
+  ],
+  "buongiorno": [
+   "bonjour",
+   "good morning, hello",
+   "buenos días"
+  ],
+  "buono": [
+   "bon",
+   "good",
+   "bueno"
+  ],
+  "c'": [
+   "y, là (devant un verbe)",
+   "there (before a verb)",
+   "(delante de un verbo) ahí"
+  ],
+  "c'è": [
+   "il y a",
+   "there is",
+   "hay"
+  ],
+  "cacao": [
+   "cacao ; c'est aussi le nom du chat",
+   "cocoa; it's also the cat's name",
+   "cacao; también es el nombre del gato"
+  ],
+  "caffè": [
+   "café",
+   "coffee",
+   "café"
+  ],
+  "cappuccini": [
+   "cappuccinos",
+   "cappuccinos",
+   "capuchinos"
+  ],
+  "cappuccino": [
+   "cappuccino",
+   "cappuccino",
+   "capuchino"
+  ],
+  "caro": [
+   "cher",
+   "expensive, dear",
+   "caro"
+  ],
+  "carta": [
+   "papier",
+   "paper",
+   "papel"
+  ],
+  "cerca": [
+   "cherche, cherchez",
+   "looks for, are looking for",
+   "busca"
+  ],
+  "certo": [
+   "bien sûr",
+   "of course",
+   "claro"
+  ],
+  "che": [
+   "que, quel, quelle",
+   "that, what",
+   "que, qué"
+  ],
+  "che cosa": [
+   "qu'est-ce que, quoi",
+   "what",
+   "qué"
+  ],
+  "chi": [
+   "qui",
+   "who",
+   "quién"
+  ],
+  "chiami": [
+   "appelles",
+   "call",
+   "llamas"
+  ],
+  "ti chiami": [
+   "tu t'appelles",
+   "your name is",
+   "te llamas"
+  ],
+  "chiamo": [
+   "j'appelle",
+   "I call",
+   "llamo"
+  ],
+  "mi chiamo": [
+   "je m'appelle",
+   "my name is",
+   "me llamo"
+  ],
+  "chiave": [
+   "clé",
+   "key",
+   "llave"
+  ],
+  "chiusa": [
+   "fermée",
+   "closed",
+   "cerrada"
+  ],
+  "chiusi": [
+   "fermés",
+   "closed",
+   "cerrados"
+  ],
+  "chiuso": [
+   "fermé",
+   "closed",
+   "cerrado"
+  ],
+  "ciao": [
+   "salut",
+   "hi, bye",
+   "hola, adiós"
+  ],
+  "cioccolateria": [
+   "chocolaterie",
+   "chocolate shop",
+   "chocolatería"
+  ],
+  "cioccolatino": [
+   "chocolat (un seul, à croquer)",
+   "a chocolate",
+   "bombón"
+  ],
+  "come": [
+   "comment, comme",
+   "how, like",
+   "cómo, como"
+  ],
+  "compra": [
+   "achète",
+   "buys",
+   "compra"
+  ],
+  "conosce": [
+   "connaît, connaissez",
+   "knows, know",
+   "conoce"
+  ],
+  "cornetti": [
+   "croissants",
+   "croissants",
+   "cruasanes"
+  ],
+  "cornetto": [
+   "croissant",
+   "croissant",
+   "cruasán"
+  ],
+  "cos'": [
+   "chose, quoi",
+   "thing, what",
+   "cosa, qué"
+  ],
+  "cosa": [
+   "chose",
+   "thing",
+   "cosa"
+  ],
+  "costa": [
+   "coûte",
+   "costs",
+   "cuesta"
+  ],
+  "da": [
+   "de, depuis, chez",
+   "from, since, at (someone's)",
+   "de, desde, a casa de"
+  ],
+  "dal": [
+   "de, du, depuis",
+   "from the, since the",
+   "del, desde el"
+  ],
+  "data": [
+   "date",
+   "date",
+   "fecha"
+  ],
+  "della": [
+   "de la",
+   "of the",
+   "de la"
+  ],
+  "destra": [
+   "droite",
+   "right",
+   "derecha"
+  ],
+  "a destra": [
+   "à droite",
+   "to the right",
+   "a la derecha"
+  ],
+  "di": [
+   "de",
+   "of, from",
+   "de"
+  ],
+  "dica": [
+   "dites",
+   "say (polite)",
+   "diga"
+  ],
+  "dieci": [
+   "dix",
+   "ten",
+   "diez"
+  ],
+  "dire": [
+   "dire",
+   "say",
+   "decir"
+  ],
+  "dispiace": [
+   "fait de la peine",
+   "makes sorry",
+   "da pena"
+  ],
+  "mi dispiace": [
+   "je suis désolé, je suis désolée",
+   "I'm sorry",
+   "lo siento"
+  ],
+  "dolci": [
+   "doux, douces, sucrés",
+   "sweet",
+   "dulces"
+  ],
+  "domanda": [
+   "question",
+   "question",
+   "pregunta"
+  ],
+  "domani": [
+   "demain",
+   "tomorrow",
+   "mañana"
+  ],
+  "a domani": [
+   "à demain",
+   "see you tomorrow",
+   "hasta mañana"
+  ],
+  "domenica": [
+   "dimanche",
+   "Sunday",
+   "domingo"
+  ],
+  "dorma": [
+   "dormez",
+   "sleep (polite)",
+   "duerma"
+  ],
+  "dorme": [
+   "dort, dormez",
+   "sleeps, sleep",
+   "duerme"
+  ],
+  "dormo": [
+   "je dors",
+   "I sleep",
+   "duermo"
+  ],
+  "dottore": [
+   "docteur",
+   "doctor",
+   "doctor"
+  ],
+  "dov'": [
+   "où",
+   "where",
+   "dónde"
+  ],
+  "dov'è": [
+   "où est",
+   "where is",
+   "dónde está"
+  ],
+  "dove": [
+   "où",
+   "where",
+   "dónde, adónde"
+  ],
+  "dritto": [
+   "tout droit",
+   "straight on",
+   "todo recto"
+  ],
+  "due": [
+   "deux",
+   "two",
+   "dos"
+  ],
+  "e": [
+   "et",
+   "and",
+   "y"
+  ],
+  "ecco": [
+   "voilà, voici",
+   "here you are, here is",
+   "aquí tiene, aquí está"
+  ],
+  "euro": [
+   "euro, euros",
+   "euro, euros",
+   "euro, euros"
+  ],
+  "fa": [
+   "fait ; il y a (un certain temps)",
+   "does, makes; ago",
+   "hace"
+  ],
+  "fai": [
+   "fais",
+   "do, are doing",
+   "haces"
+  ],
+  "fame": [
+   "faim",
+   "hunger",
+   "hambre"
+  ],
+  "farmacia": [
+   "pharmacie",
+   "pharmacy",
+   "farmacia"
+  ],
+  "favore": [
+   "faveur, service",
+   "favour",
+   "favor"
+  ],
+  "per favore": [
+   "s'il vous plaît, s'il te plaît",
+   "please",
+   "por favor"
+  ],
+  "fischietto": [
+   "sifflet",
+   "whistle",
+   "silbato"
+  ],
+  "fortuna": [
+   "chance",
+   "luck",
+   "suerte"
+  ],
+  "francobollo": [
+   "timbre",
+   "stamp",
+   "sello"
+  ],
+  "freddo": [
+   "froid",
+   "cold",
+   "frío"
+  ],
+  "gatto": [
+   "chat",
+   "cat",
+   "gato"
+  ],
+  "giornata": [
+   "journée",
+   "day",
+   "día"
+  ],
+  "giorno": [
+   "jour",
+   "day",
+   "día"
+  ],
+  "grazie": [
+   "merci",
+   "thank you",
+   "gracias"
+  ],
+  "grazie mille": [
+   "merci beaucoup",
+   "thank you so much",
+   "muchas gracias"
+  ],
+  "guarda": [
+   "regarde",
+   "look",
+   "mira"
+  ],
+  "ha": [
+   "a, avez",
+   "has, have",
+   "tiene, ha"
+  ],
+  "ha bisogno": [
+   "a besoin",
+   "needs",
+   "necesita"
+  ],
+  "ha freddo": [
+   "a froid",
+   "is cold",
+   "tiene frío"
+  ],
+  "ha paura": [
+   "a peur",
+   "is afraid",
+   "tiene miedo"
+  ],
+  "ha sonno": [
+   "a sommeil, avez sommeil",
+   "is sleepy, are sleepy",
+   "tiene sueño"
+  ],
+  "hai": [
+   "as",
+   "have",
+   "tienes, has"
+  ],
+  "hai fame": [
+   "tu as faim",
+   "you're hungry",
+   "tienes hambre"
+  ],
+  "hanno": [
+   "ont",
+   "have",
+   "tienen, han"
+  ],
+  "ho": [
+   "j'ai",
+   "I have",
+   "tengo, he"
+  ],
+  "ho fame": [
+   "j'ai faim",
+   "I'm hungry",
+   "tengo hambre"
+  ],
+  "ho freddo": [
+   "j'ai froid",
+   "I'm cold",
+   "tengo frío"
+  ],
+  "ho paura": [
+   "j'ai peur",
+   "I'm afraid",
+   "tengo miedo"
+  ],
+  "ho sonno": [
+   "j'ai sommeil",
+   "I'm sleepy",
+   "tengo sueño"
+  ],
+  "il": [
+   "le",
+   "the",
+   "el"
+  ],
+  "io": [
+   "je, moi",
+   "I",
+   "yo"
+  ],
+  "italiano": [
+   "italien",
+   "Italian",
+   "italiano"
+  ],
+  "l'": [
+   "le, la",
+   "the, it",
+   "el, la, lo"
+  ],
+  "la": [
+   "la",
+   "the, it",
+   "la"
+  ],
+  "lampada": [
+   "lampe",
+   "lamp",
+   "lámpara"
+  ],
+  "lavoro": [
+   "travail",
+   "work, job",
+   "trabajo"
+  ],
+  "lei": [
+   "elle ; vous (de politesse)",
+   "she; you (polite)",
+   "ella; usted"
+  ],
+  "lettera": [
+   "lettre",
+   "letter",
+   "carta"
+  ],
+  "letto": [
+   "lit",
+   "bed",
+   "cama"
+  ],
+  "lo": [
+   "le",
+   "it, the",
+   "lo, el"
+  ],
+  "lunedì": [
+   "lundi",
+   "Monday",
+   "lunes"
+  ],
+  "lì": [
+   "là",
+   "there",
+   "ahí"
+  ],
+  "ma": [
+   "mais",
+   "but",
+   "pero"
+  ],
+  "madre": [
+   "mère",
+   "mother",
+   "madre"
+  ],
+  "mal": [
+   "mal",
+   "ache",
+   "dolor"
+  ],
+  "mal di testa": [
+   "mal à la tête",
+   "a headache",
+   "dolor de cabeza"
+  ],
+  "male": [
+   "mal",
+   "badly",
+   "mal"
+  ],
+  "manca": [
+   "manque",
+   "is missing",
+   "falta"
+  ],
+  "me": [
+   "moi",
+   "me",
+   "mí"
+  ],
+  "mercato": [
+   "marché",
+   "market",
+   "mercado"
+  ],
+  "mezzogiorno": [
+   "midi",
+   "noon",
+   "mediodía"
+  ],
+  "mi": [
+   "me, moi",
+   "me, myself",
+   "me"
+  ],
+  "mi scusi": [
+   "excusez-moi",
+   "excuse me, I'm sorry",
+   "disculpe"
+  ],
+  "mia": [
+   "ma, à moi",
+   "my, mine",
+   "mi, mía"
+  ],
+  "miao": [
+   "miaou",
+   "miaow",
+   "miau"
+  ],
+  "mille": [
+   "mille",
+   "a thousand",
+   "mil"
+  ],
+  "mio": [
+   "mon, à moi",
+   "my, mine",
+   "mi, mío"
+  ],
+  "mistero": [
+   "mystère",
+   "mystery",
+   "misterio"
+  ],
+  "mmm": [
+   "hum",
+   "hmm",
+   "mmm"
+  ],
+  "molta": [
+   "beaucoup de",
+   "a lot of",
+   "mucha"
+  ],
+  "molto": [
+   "très, beaucoup",
+   "very, a lot",
+   "muy, mucho"
+  ],
+  "niente": [
+   "rien",
+   "nothing",
+   "nada"
+  ],
+  "no": [
+   "non",
+   "no",
+   "no"
+  ],
+  "nome": [
+   "nom",
+   "name",
+   "nombre"
+  ],
+  "non": [
+   "ne … pas",
+   "not",
+   "no"
+  ],
+  "notte": [
+   "nuit",
+   "night",
+   "noche"
+  ],
+  "oggi": [
+   "aujourd'hui",
+   "today",
+   "hoy"
+  ],
+  "orologio": [
+   "horloge, montre",
+   "clock, watch",
+   "reloj"
+  ],
+  "ottobre": [
+   "octobre",
+   "October",
+   "octubre"
+  ],
+  "parli": [
+   "parles",
+   "speak",
+   "hablas"
+  ],
+  "parliamo": [
+   "parlons",
+   "speak, talk",
+   "hablamos"
+  ],
+  "paura": [
+   "peur",
+   "fear",
+   "miedo"
+  ],
+  "pentola": [
+   "casserole, marmite",
+   "cooking pot",
+   "olla"
+  ],
+  "per": [
+   "pour",
+   "for",
+   "para, por"
+  ],
+  "perché": [
+   "pourquoi, parce que",
+   "why, because",
+   "por qué, porque"
+  ],
+  "persona": [
+   "personne, quelqu'un",
+   "person",
+   "persona"
+  ],
+  "persone": [
+   "personnes, gens",
+   "people",
+   "personas"
+  ],
+  "piacere": [
+   "enchanté, enchantée ; plaisir",
+   "nice to meet you; pleasure",
+   "mucho gusto; placer"
+  ],
+  "piova": [
+   "pleuve",
+   "rain",
+   "llueva"
+  ],
+  "piove": [
+   "il pleut",
+   "it's raining",
+   "llueve"
+  ],
+  "po'": [
+   "peu",
+   "little",
+   "poco"
+  ],
+  "un po'": [
+   "un peu",
+   "a little",
+   "un poco"
+  ],
+  "poi": [
+   "puis, ensuite",
+   "then",
+   "luego"
+  ],
+  "posso": [
+   "je peux",
+   "I can",
+   "puedo"
+  ],
+  "posta": [
+   "poste",
+   "post office",
+   "correo"
+  ],
+  "preferita": [
+   "préférée",
+   "favourite",
+   "favorita"
+  ],
+  "prende": [
+   "prend, prenez",
+   "takes, are having",
+   "toma"
+  ],
+  "può": [
+   "peut, pouvez",
+   "can",
+   "puede"
+  ],
+  "qualcosa": [
+   "quelque chose",
+   "something",
+   "algo"
+  ],
+  "quale": [
+   "quel, quelle",
+   "which, what",
+   "qué, cuál"
+  ],
+  "quando": [
+   "quand",
+   "when",
+   "cuando, cuándo"
+  ],
+  "quanto": [
+   "combien",
+   "how much",
+   "cuánto"
+  ],
+  "quattro": [
+   "quatre",
+   "four",
+   "cuatro"
+  ],
+  "quel": [
+   "ce … là",
+   "that",
+   "ese"
+  ],
+  "questa": [
+   "cette, celle-ci",
+   "this",
+   "esta"
+  ],
+  "questo": [
+   "ce, celui-ci",
+   "this",
+   "este"
+  ],
+  "qui": [
+   "ici",
+   "here",
+   "aquí"
+  ],
+  "rame": [
+   "cuivre",
+   "copper",
+   "cobre"
+  ],
+  "sabato": [
+   "samedi",
+   "Saturday",
+   "sábado"
+  ],
+  "sapevo": [
+   "je savais",
+   "I knew",
+   "sabía"
+  ],
+  "scritto": [
+   "écrit",
+   "written",
+   "escrito"
+  ],
+  "scrittura": [
+   "écriture",
+   "handwriting",
+   "letra"
+  ],
+  "scrivere": [
+   "écrire",
+   "write",
+   "escribir"
+  ],
+  "scrivo": [
+   "j'écris",
+   "I write",
+   "escribo"
+  ],
+  "scusi": [
+   "excusez",
+   "excuse (polite)",
+   "disculpe"
+  ],
+  "sedia": [
+   "chaise",
+   "chair",
+   "silla"
+  ],
+  "sei": [
+   "es ; six",
+   "are; six",
+   "eres; seis"
+  ],
+  "siamo": [
+   "nous sommes",
+   "we are",
+   "somos, estamos"
+  ],
+  "signor": [
+   "monsieur",
+   "Mr",
+   "señor"
+  ],
+  "signora": [
+   "madame, dame",
+   "Mrs, madam, lady",
+   "señora"
+  ],
+  "so": [
+   "je sais",
+   "I know",
+   "sé"
+  ],
+  "non lo so": [
+   "je ne sais pas",
+   "I don't know",
+   "no lo sé"
+  ],
+  "sola": [
+   "seule",
+   "alone, only one",
+   "sola"
+  ],
+  "solo": [
+   "seulement",
+   "only",
+   "solo"
+  ],
+  "sonno": [
+   "sommeil",
+   "sleepiness",
+   "sueño"
+  ],
+  "sono": [
+   "je suis, sont",
+   "I am, are",
+   "soy, estoy, son"
+  ],
+  "sorella": [
+   "sœur",
+   "sister",
+   "hermana"
+  ],
+  "speriamo": [
+   "espérons",
+   "let's hope",
+   "esperemos"
+  ],
+  "sta": [
+   "va, allez (santé)",
+   "is, are (feeling)",
+   "está"
+  ],
+  "come sta": [
+   "comment allez-vous, comment va",
+   "how are you, how is",
+   "cómo está"
+  ],
+  "stanotte": [
+   "cette nuit",
+   "tonight",
+   "esta noche"
+  ],
+  "stata": [
+   "été (féminin)",
+   "been (feminine)",
+   "sido"
+  ],
+  "è stata": [
+   "c'est … qui l'a fait (une femme)",
+   "it was (a woman)",
+   "fue (una mujer)"
+  ],
+  "stato": [
+   "été",
+   "been",
+   "sido"
+  ],
+  "è stato": [
+   "c'est … qui l'a fait",
+   "it was",
+   "fue"
+  ],
+  "strano": [
+   "bizarre, étrange",
+   "strange",
+   "raro"
+  ],
+  "sua": [
+   "sa, votre",
+   "her, his, your (polite)",
+   "su"
+  ],
+  "suo": [
+   "son, votre",
+   "her, his, your (polite)",
+   "su"
+  ],
+  "sì": [
+   "oui",
+   "yes",
+   "sí"
+  ],
+  "tardi": [
+   "tard",
+   "late",
+   "tarde"
+  ],
+  "te": [
+   "toi",
+   "you",
+   "ti"
+  ],
+  "tempo": [
+   "temps",
+   "time",
+   "tiempo"
+  ],
+  "testa": [
+   "tête",
+   "head",
+   "cabeza"
+  ],
+  "ti": [
+   "te",
+   "you, yourself",
+   "te"
+  ],
+  "torni": [
+   "revenez",
+   "come back (polite)",
+   "vuelva"
+  ],
+  "tre": [
+   "trois",
+   "three",
+   "tres"
+  ],
+  "trenta": [
+   "trente",
+   "thirty",
+   "treinta"
+  ],
+  "triste": [
+   "triste",
+   "sad",
+   "triste"
+  ],
+  "troppo": [
+   "trop",
+   "too",
+   "demasiado"
+  ],
+  "tutti": [
+   "tous, tout le monde",
+   "everyone, all",
+   "todos"
+  ],
+  "tutto": [
+   "tout",
+   "everything",
+   "todo"
+  ],
+  "un": [
+   "un",
+   "a, one",
+   "un"
+  ],
+  "una": [
+   "une",
+   "a, one",
+   "una"
+  ],
+  "va": [
+   "va",
+   "goes",
+   "va"
+  ],
+  "va bene": [
+   "d'accord, ça va",
+   "all right, okay",
+   "está bien"
+  ],
+  "vai": [
+   "va, vas",
+   "go",
+   "ve, vas"
+  ],
+  "valigia": [
+   "valise",
+   "suitcase",
+   "maleta"
+  ],
+  "vedere": [
+   "voir",
+   "see",
+   "ver"
+  ],
+  "vendo": [
+   "je vends",
+   "I sell",
+   "vendo"
+  ],
+  "vengo": [
+   "je viens",
+   "I come",
+   "vengo"
+  ],
+  "venti": [
+   "vingt",
+   "twenty",
+   "veinte"
+  ],
+  "vero": [
+   "vrai",
+   "true",
+   "verdad"
+  ],
+  "viene": [
+   "vient",
+   "comes",
+   "viene"
+  ],
+  "vietato": [
+   "interdit",
+   "forbidden",
+   "prohibido"
+  ],
+  "vuole": [
+   "veut, voulez",
+   "wants, want",
+   "quiere"
+  ],
+  "è": [
+   "est ; c'est",
+   "is; it is",
+   "es, está"
+  ]
+ },
+ "remarques": {
+  "carta": [
+   "Faux ami : « carta », c'est le papier. Une lettre se dit « lettera ».",
+   "“Carta” is paper, not a card. A letter is “lettera”.",
+   "¡Falso amigo! «Carta» es papel. Una carta se dice «lettera»."
+  ],
+  "caffè": [
+   "« Un caffè », c'est toujours un petit expresso.",
+   "“Un caffè” is always a small espresso.",
+   "«Un caffè» es siempre un espresso pequeño."
+  ],
+  "ciao": [
+   "Pour arriver et pour partir, avec les gens à qui on dit « tu ».",
+   "For hello and goodbye, with people you call “tu”.",
+   "Para llegar y para irse, con la gente a la que tratas de tú."
+  ],
+  "lei": [
+   "« lei », c'est elle ; « Lei », c'est aussi le vous de politesse, avec le verbe de « elle » : « Come sta? ».",
+   "“lei” means she; it's also the polite “you”, with the verb for “she”: “Come sta?”.",
+   "«lei» es ella; también es «usted», con el mismo verbo: «Come sta?»."
+  ],
+  "come sta": [
+   "À quelqu'un qu'on vouvoie. À un ami : « Come stai? ».",
+   "To someone you're polite with. To a friend: “Come stai?”.",
+   "A alguien a quien tratas de usted. A un amigo: «Come stai?»."
+  ],
+  "boh": [
+   "Avec un haussement d'épaules. Entre amis.",
+   "Said with a shrug, among friends.",
+   "Encogiéndose de hombros, entre amigos."
+  ],
+  "sei": [
+   "Deux mots en un : « tu sei », tu es ; et le chiffre 6.",
+   "Two words in one: “tu sei”, you are; and the number 6.",
+   "Dos palabras en una: «tu sei», tú eres; y el número 6."
+  ],
+  "sono": [
+   "« io sono », je suis ; « loro sono », ils sont.",
+   "“io sono”, I am; “loro sono”, they are.",
+   "«io sono», yo soy; «loro sono», ellos son."
+  ],
+  "da": [
+   "« Vengo da », je viens de ; « da un anno », depuis un an ; « da Rosa », chez Rosa.",
+   "“Vengo da”, I come from; “da un anno”, for a year; “da Rosa”, at Rosa's.",
+   "«Vengo da», vengo de; «da un anno», desde hace un año; «da Rosa», a casa de Rosa."
+  ],
+  "fa": [
+   "« Dieci anni fa », il y a dix ans : « fa » se met après.",
+   "“Dieci anni fa”, ten years ago: “fa” comes after, like “ago”.",
+   "«Dieci anni fa», hace diez años: «fa» va detrás."
+  ],
+  "perché": [
+   "Le même mot pour demander et pour répondre.",
+   "The same word to ask and to answer.",
+   "La misma palabra para preguntar y para responder."
+  ],
+  "due": [
+   "On l'entend partout : due euro, due anni.",
+   "“Euro” doesn't change: due euro.",
+   "«Euro» no cambia: due euro."
+  ],
+  "c'è": [
+   "Pour une seule chose. Pour plusieurs : « ci sono ».",
+   "For one thing. For several: “ci sono”.",
+   "Para una sola cosa. Para varias: «ci sono»."
+  ],
+  "piacere": [
+   "Se dit en serrant la main, la première fois.",
+   "Said while shaking hands, the first time you meet.",
+   "Se dice al dar la mano, la primera vez."
+  ],
+  "ecco": [
+   "Quand on donne ou qu'on montre quelque chose.",
+   "When you hand over or point out something.",
+   "Cuando das o enseñas algo."
+  ],
+  "buonanotte": [
+   "Seulement pour partir ou aller dormir. Pour arriver : « buonasera ».",
+   "Only when leaving or going to bed. To arrive: “buonasera”.",
+   "Solo para irse o ir a dormir. Para llegar: «buonasera»."
+  ],
+  "cornetto": [
+   "Au centre de l'Italie, « cornetto » ; à Milan, « brioche ».",
+   "“Cornetto” in central Italy; “brioche” in Milan.",
+   "«Cornetto» en el centro de Italia; «brioche» en Milán."
+  ],
+  "ho": [
+   "Le « h » ne se prononce pas : « ho » se dit « o ».",
+   "The “h” is silent: “ho” sounds like “o”.",
+   "La «h» no se pronuncia: «ho» suena «o»."
+  ],
+  "ho freddo": [
+   "En italien aussi, on « a » froid, faim, sommeil, peur.",
+   "In Italian you “have” cold, hunger, sleep and fear.",
+   "Como en español: se «tiene» frío, hambre, sueño y miedo."
+  ],
+  "è stata": [
+   "« È stato » pour un homme, « è stata » pour une femme.",
+   "“È stato” for a man, “è stata” for a woman.",
+   "«È stato» para un hombre, «è stata» para una mujer."
+  ],
+  "mi dispiace": [
+   "Pour s'excuser, et aussi pour dire qu'on est triste pour quelqu'un.",
+   "To apologise, and also to say you feel sorry for someone.",
+   "Para pedir perdón, y también para decir que sientes la pena de alguien."
+  ]
+ },
+ "voix": {}
+}

@@ -18,7 +18,7 @@ export const CATALOGUE = {
 };
 const MISSION = 5; /* l'argent de chaque mission ; on arrive sans rien, comme dans l'histoire */
 /* les sommes que l'histoire remet au joueur, en plus des 5 de la mission : « chapitre.étape » (le colis de la mère, la première paie de Lupita, la matinée chez Tom, les 400 € de l'annonce) */
-const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 } };
+const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 }, perouse: { '1.9': 20 } };
 let X = null, OBJ = null, V = null, S = null, E = null, paquet = null, change = () => {};
 export const textes = async () => X = X || await json('langues/boutique.json');
 export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => { const { gramophone: tourne_disque, guirlande: lumieres, ...o } = D.objets(l); return OBJ = { ...o, tourne_disque, lumieres }; }));

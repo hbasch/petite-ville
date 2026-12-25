@@ -1,5 +1,6 @@
 """Pérouse, Borgo Sant'Angelo : maisons de pierre et d'enduit chaud, toits de coppi, la grande fontaine, le palais et ses marches en éventail, l'arc étrusque, la tour de l'horloge ; au fond, les collines d'Ombrie."""
 from kit import *
+PANIERS |= {'frutta': ('orange', 'pomme', 'figue', 'citron', 'grenade', 'verte', 'fraise', 'orange'), 'verdura': ('artichaut', 'poireau', 'aubergine', 'carotte', 'tomate', 'salade', 'citron', 'radis')}
 G = [(-24.5, -1.6), (-16, 5.6), (-6.6, 7.5)]; D = [(6.9, 7.5), (16, 5.6), (24.5, -1.6)]; TR = '#e9dfca'; ROSE = '#d8b09a'; PI = '#e2d3b8'; FO = (.3, 2.3)
 def coppi(B, w, prof, haut, z, y0, col='#c0704a'):
     """toit de tuiles rondes, rang par rang ; quelques-unes plus claires, comme de vieilles tuiles"""
@@ -137,11 +138,11 @@ def colline(B):
         for j in range(m):
             for i in range(n): x = -39 + 78 * i / (n - 1); u = j / (m - 1); V.append((x, y0 + (y1 - y0) * u, z(x, u))); k = int((x + 40) / 5.5 + 1.4 * math.sin(j * .8 + ph)) % 3; C.append(np.array(lin((c1, c2, melange(c1, c2, .5))[k])) * r.uniform(.93, 1.07))
         B.add('terre', V, np.array([[j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i] for j in range(m - 1) for i in range(n - 1)]), np.array(C), True); return z
-    z1 = dos(16.5, 24, 1.6, .9, 1.3, '#8fa057', '#c2a65a'); z2 = dos(24, 31.5, 4.6, 1.3, 3.1, '#7f9a5a', '#a8a75e'); z3 = dos(31.5, 39, 7.6, 1.7, 5.2, '#8fa88a', '#a3b494')
+    z1 = dos(16.5, 24, 1.6, .9, 1.3, '#7f9440', '#c79f43'); z2 = dos(24, 31.5, 4.6, 1.3, 3.1, '#6f9048', '#a89a48'); z3 = dos(31.5, 39, 7.6, 1.7, 5.2, '#7d9c78', '#93a87c')
     for k in range(64):
         x = rnd.uniform(-37, 37); c, y0, y1, z = rnd.choice(((1, 16.5, 24, z1), (2, 24, 31.5, z2))); u = rnd.uniform(.25, .95); y = y0 + (y1 - y0) * u; r = rnd.uniform(.55, .85); B.tour('bois', x, y, z(x, u) - .1, [(.09, 0), (.06, r)], '#7a6a54', 6); B.feuilles(x, y, z(x, u) + r * 1.15, r, ('#8f9f78', '#a6b38c', '#76875f'), 230, .13)
     for k in range(46):
-        x = rnd.choice((-1, 1)) * rnd.uniform(3, 37); c, y0, y1, z = rnd.choice(((1, 16.5, 24, z1), (2, 24, 31.5, z2), (3, 31.5, 39, z3))); u = rnd.uniform(.3, .95); h = rnd.uniform(2.0, 3.4); y = y0 + (y1 - y0) * u; [B.feuilles(x, y, z(x, u) + h * (.14 + .2 * q), h * (.13 - .022 * abs(q - 1.3)), ('#3f5a3a', '#4c6a42', '#33492f'), 130, .1, e=(1, 1, 1.7)) for q in range(5)]
+        x = rnd.choice((-1, 1)) * rnd.uniform(3, 37); c, y0, y1, z = rnd.choice(((1, 16.5, 24, z1), (2, 24, 31.5, z2), (3, 31.5, 39, z3))); u = rnd.uniform(.3, .95); h = rnd.uniform(1.7, 2.7); y = y0 + (y1 - y0) * u; [B.feuilles(x, y, z(x, u) + h * (.14 + .2 * q), h * (.19 - .035 * abs(q - 1.2)), ('#3f5a3a', '#4c6a42', '#33492f'), 260, .13, e=(1, 1, 1.7)) for q in range(5)]
     def village(cx, y, u, z, n, e):
         for k in range(n):
             x = cx + (k - n / 2) * 1.05 * e + rnd.uniform(-.2, .2); yy = y + rnd.uniform(-.5, .5); zz = z(x, u) - .3; w, h = rnd.uniform(.9, 1.3) * e, rnd.uniform(1.2, 2.1) * e; B.box('crepi', x, yy, zz, w, 1, h, nuance(rnd.choice(('#ecd9b4', '#e3c49a', '#dcb79a', '#f0e4cc')), .05), .02); B.prisme('mat', [(x - w / 2 - .08, zz + h), (x + w / 2 + .08, zz + h), (x, zz + h + .42 * e)], yy - .6, yy + .5, nuance('#b9623e', .08)); [B.box('vitre', x + s * w * .22, yy - .51, zz + h * .55, .16, .03, .28, '#39464f', 0) for s in (-1, 1)]
@@ -178,11 +179,11 @@ def construire(B):
     casa(B, *e(D, 1, .48, 1), 2, '#e9cf9c', dict(col='#2f5f8a', nom='Ceramiche', etal='poterie', police=lob, cote=-1), '#7a4f34', fleurs=(0, 3))
     trottoir(B, G, 1.6, '#d6c4a8', '#c0aa8c'); trottoir(B, D, 1.6, '#d6c4a8', '#c0aa8c'); fx, fy = FO; paves(B, -26, 26, -14, 13.4, ('#b98f74', '#c49d80', '#a98066', '#c9aa8c', '#b5937c'), .34, .17, dedans=lambda x, y: (y < 8.2 or abs(x) < 8) and math.hypot(x - fx, y - fy) > 4.0); rosace(B, fx, fy, 2.9, .36, 4, .42, lambda k, i: nuance('#e2d3b8' if (k + i // 2) % 2 else '#b57a62', .08))
     palais(B, .3, 12.4); torre(B, 6.75, 11.2); arco(B, -6.4, 11.6); fontana(B, fx, fy); colline(B); arriere(B)
-    au = ('#d98a2f', '#e0a83a', '#b9632a', '#c9b04a'); arbre(B, -11.6, .8, 4.9, 1.8, au, n=2000); arbre(B, 12.6, .9, 4.7, 1.8, ('#c9482a', '#d9742f', '#a83a2a', '#e0a83a'), n=2000); banc(B, -11.6, -.6, 0, '#7a4f30'); banc(B, 12.6, -.5, 0, '#7a4f30')
-    for x, y in ((-8.0, 4.3), (4.6, 6.9), (8.6, 1.6), (15.6, 3.6), (-15.6, 2.6), (-4.0, 6.9)): reverbere(B, x, y, 3.1, '#2a2d30')
-    fn = ('#c8242f', '#fbf5e6'); fanions(B, (-8.0, 4.3, 3.6), (-4.0, 6.9, 3.6), fn, .3, 14); fanions(B, (4.6, 6.9, 3.6), (8.6, 1.6, 3.6), fn, .35, 18)
+    au = ('#d98a2f', '#e0a83a', '#b9632a', '#c9b04a'); arbre(B, -15.4, .5, 4.9, 1.8, au, n=2000, port='platane'); arbre(B, 15.4, -.4, 4.7, 1.8, ('#c9482a', '#d9742f', '#a83a2a', '#e0a83a'), n=2000); banc(B, -11.4, .9, 0, '#7a4f30'); banc(B, 12.2, .4, 0, '#7a4f30')
+    for x, y in ((-10.8, 4.1), (4.6, 6.9), (10.1, 2.4), (15.6, 3.6), (-15.6, 2.6), (-4.0, 6.9)): reverbere(B, x, y, 3.1, '#2a2d30')
+    fn = ('#c8242f', '#fbf5e6'); fanions(B, (-10.8, 4.1, 3.6), (-4.0, 6.9, 3.6), fn, .3, 14); fanions(B, (4.6, 6.9, 3.6), (10.1, 2.4, 3.6), fn, .35, 18)
     for x, y in ((8.0, 4.7), (10.6, 4.3)): table_cafe(B, x, y, '#c23a2a', '#3a3d3f')
-    etal(B, -18.3, -4.6, .5, '#4f7a4a', '#fbf5e6'); etal(B, 18.4, -4.8, -.5, '#c23a2a', '#fbf5e6'); etal(B, -14.0, -2.3, .3, '#d9862f', '#fbf5e6')
+    etal(B, -18.3, -4.6, .5, '#4f7a4a', '#fbf5e6', paniers='verdura'); etal(B, 18.4, -4.8, -.5, '#c23a2a', '#fbf5e6', paniers='frutta'); etal(B, -13.4, -3.4, .3, '#d9862f', '#fbf5e6', paniers='frutta')
     ardoise_menu(B, 6.6, 5.6, .1, 'Caffè'); vespa(B, 14.4, 3.2, -.22); boite_rossa(B, 17.9, 2.2); [botte(B, x, y) for x, y in ((-13.7, 4.7), (-13.0, 4.95))]; B.obstacle(-13.35, 4.8, .8); velo(B, -19.0, .9, 0, .7, '#c23a2a')
     for x, y, r in ((-2.5, 9.0, .3), (3.4, 9.0, .3), (-6.9, 6.1, .3), (-12.6, 5.2, .26), (-17.0, 3.2, .28), (13.2, 5.1, .28), (5.6, 7.0, .3), (19.6, .3, .28)): pot(B, x, y, r, .48, rnd.choice((('#d9402f', '#ff9a6a'), ('#f3c23c', '#ffffff'), ('#e0793a', '#c8372f'))), '#b8623c')
     for x, y in ((-5.3, 8.6), (5.9, 8.6)): B.tour('mat', x, y, 0, [(.3, 0), (.42, .45), (.46, .46), (.46, .56), (.34, .56)], '#b8623c', 16); [B.feuilles(x, y, .85 + q * .42, .3 - .055 * q, ('#3f5a3a', '#4c6a42', '#33492f'), 260, .07, e=(1, 1, 1.3)) for q in range(5)]

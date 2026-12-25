@@ -14,8 +14,9 @@ QUI |= {'M. Garnier': 'garnier', 'Madame Delage': 'delage', 'Le chat': 'chat'}  
 QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 'duke', 'Arthur': 'arthur'}   # Édimbourg, chapitre 3
 QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 QUI |= {'Basile': 'basile', 'Sacha': 'sacha'}   # Montmartre, chapitre 3
+QUI |= {'Tommaso': 'tom', 'Samuele': 'sam', 'Fiamma': 'fiona', 'Dottor Okafor': 'okafor', 'Bartoli': 'pemberton', 'Brunella': 'brodie', 'Vigile Gianni': 'jones', 'Gianni': 'jones', 'Cacao': 'chat'}   # Perugia
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
-NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
+NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo', 'Perugia', 'Adele']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
 # ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc
 MOT = {'en': r"[^\W\d_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W\d_]+'?"}; MOT['tr'] = MOT['en']; MOT['it'] = MOT['fr']
 minuscules = lambda x, langue: (x.replace('İ', 'i').replace('I', 'ı') if langue == 'tr' else x).lower()   # en turc, İ donne i et I donne ı

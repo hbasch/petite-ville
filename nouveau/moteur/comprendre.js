@@ -12,7 +12,7 @@ const pareil = (a, b) => { if (a === b || racine(a) === racine(b)) return true; 
 export function comprendre(dit, phrases, l, noms = []) {
   const legers = new Set([...LEGERS[l].split(' '), ...noms.map(plat)]), leger = m => m.length < 2 || legers.has(m), B = phrases.map(p => mots(p, l)); let a = mots(dit, l);
   for (const b of B) for (let k = 0; k + 1 < b.length; k++) a = a.flatMap(m => m === b[k] + b[k + 1] ? [b[k], b[k + 1]] : [m]); /* « goodnight » pour « good night » */
-  if (!a.length) return -1;
+  if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste; /* mot pour mot : l'ordre et les prénoms comptent (« prima la pentola, poi la ricetta », « è stato Leo ») */
   const notes = B.map((b, i) => { const forts = b.filter(m => !leger(m)), vises = forts.length ? forts : b; return { i, n: vises.filter(m => a.some(q => pareil(q, m))).length / vises.length }; }).sort((x, y) => y.n - x.n);
   return notes[0].n >= (B.length > 1 ? .6 : .5) && (B.length < 2 || notes[0].n - notes[1].n >= .15) ? notes[0].i : -1;
 }

@@ -1,7 +1,7 @@
 // Joue les magasins et les chats sans écran : acheter, compter la monnaie, travailler, nourrir et adopter un chat, le retrouver chez soi. Servir le dépôt sur le port 8124, puis :
 // node nouveau/atelier/essais/magasins.js [ville] [niveau 0|1] [aide] [dossier de captures] ; TEL=1 pour la taille d'un téléphone ; TOUT=1 achète tout et écrit toutes les répliques
 const {chromium}=require('/opt/node-tools/node_modules/playwright'),fs=require('fs');
-const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es'},STYLE={coyoacan:'affiche',paris:'gouache'},LOGEES=['edimbourg','coyoacan','paris'];
+const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es'},STYLE={coyoacan:'affiche',paris:'gouache',istanbul:'gouache',perouse:'gouache'},LOGEES=['edimbourg','coyoacan','paris'];
 const jouer=async(b,ville,niveau,aide)=>{
  const h=JSON.parse(fs.readFileSync(`${__dirname}/../../histoires/${ville}-1.json`)),c=await b.newContext({viewport:process.env.TEL?{width:390,height:664}:{width:1100,height:640},deviceScaleFactor:1}),p=await c.newPage(),vu=[],faute=[];
  p.on('pageerror',e=>/localStorage/.test(e.message)||faute.push('ERREUR '+e.message));p.on('console',m=>{if(m.type()==='error')faute.push('CONSOLE '+m.text().slice(0,300))});
