@@ -17,7 +17,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - 20 h 41 (utilisateur) : commencer par itch.io, y dire que c'est moins cher sur sa page, retirer les chapitres 2 et 3, envoyer les fichiers à sa place. Il a une micro-entreprise.
 - **Fait le soir même** : démo envoyée et essayée dans la vraie page itch.io (brouillon) ; page de Montmartre créée en brouillon ; le site public ne propose plus que le chapitre 1 (`?complet` rend les autres, voir `nouveau/LISEZMOI.md`). Les fichiers des chapitres 2 et 3 restent dans ce dépôt public : le rendre privé demande de quitter GitHub Pages d'abord.
 - **21 h 30 : page itch.io publique** (son accord, 21 h 29) : https://hadrienbasch.itch.io/chatterville, chapitre 1 des huit villes gratuit. La phrase « moins cher sur notre page » y est au futur tant que la boutique n'existe pas. La page de vente de Montmartre reste privée.
-- **Prix (son accord)** : 7,99 € la ville sur sa page. Proposés, sans réponse : 9,99 $ sur itch.io, 19,99 € toutes les villes. Finir les voix avant de vendre.
+- **Prix (son accord)** : 7,99 € la ville sur sa page, 9,99 $ sur itch.io (21 h 35). Proposé, sans réponse : 19,99 € toutes les villes. Finir les voix avant de vendre.
+- **Version Mac (sa demande, 21 h 35)** : Montmartre fabriqué pour puces Apple et Intel, signature acceptée par macOS, jeu ouvert sur un Mac Intel de test. Ville pas encore vue sur un Mac : à prouver avant de vendre. Détail : `outils/itch/LISEZMOI.md`.
 
 ## 25/12 : accueil, toutes les langues visibles d'un coup
 
