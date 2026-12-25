@@ -3465,6 +3465,2278 @@
    ]
   ]
  },
+ "mots": {
+  "a lot": [
+   "beaucoup",
+   "mucho"
+  ],
+  "a": [
+   "un, une",
+   "un, una"
+  ],
+  "about": [
+   "au sujet de, à peu près",
+   "sobre, más o menos"
+  ],
+  "accident": [
+   "accident",
+   "accidente"
+  ],
+  "advice": [
+   "un conseil",
+   "un consejo"
+  ],
+  "afraid": [
+   "peur (avoir)",
+   "miedo (tener)"
+  ],
+  "after": [
+   "après",
+   "después"
+  ],
+  "again": [
+   "encore, de nouveau",
+   "otra vez"
+  ],
+  "all": [
+   "tout, tous",
+   "todo, todos"
+  ],
+  "almost": [
+   "presque",
+   "casi"
+  ],
+  "always": [
+   "toujours",
+   "siempre"
+  ],
+  "am": [
+   "suis",
+   "soy, estoy"
+  ],
+  "an": [
+   "un, une",
+   "un, una"
+  ],
+  "and": [
+   "et",
+   "y"
+  ],
+  "answered": [
+   "a répondu",
+   "contestó"
+  ],
+  "any": [
+   "du, aucun, n'importe quel",
+   "algún, ningún"
+  ],
+  "anyway": [
+   "de toute façon",
+   "de todos modos"
+  ],
+  "apples": [
+   "des pommes",
+   "manzanas"
+  ],
+  "are": [
+   "es, êtes, sommes, sont",
+   "eres, son, estás, están"
+  ],
+  "arthur's": [
+   "d'Arthur",
+   "de Arthur"
+  ],
+  "ask": [
+   "demander",
+   "preguntar, pedir"
+  ],
+  "asked": [
+   "a demandé",
+   "preguntó, pidió"
+  ],
+  "at": [
+   "à, chez",
+   "en, a"
+  ],
+  "ate": [
+   "a mangé",
+   "comió"
+  ],
+  "awake": [
+   "réveillé",
+   "despierto"
+  ],
+  "away": [
+   "loin, au loin",
+   "lejos"
+  ],
+  "back": [
+   "dos, de retour",
+   "espalda, de vuelta"
+  ],
+  "bad": [
+   "mauvais",
+   "malo"
+  ],
+  "bake": [
+   "cuire au four",
+   "hornear"
+  ],
+  "bakery": [
+   "boulangerie",
+   "panadería"
+  ],
+  "bath": [
+   "bain",
+   "baño"
+  ],
+  "beautiful": [
+   "beau, belle",
+   "hermoso, hermosa"
+  ],
+  "be": [
+   "être",
+   "ser, estar"
+  ],
+  "bed": [
+   "lit",
+   "cama"
+  ],
+  "before": [
+   "avant",
+   "antes"
+  ],
+  "being": [
+   "en train d'être",
+   "siendo"
+  ],
+  "believe": [
+   "croire",
+   "creer"
+  ],
+  "best": [
+   "le meilleur",
+   "el mejor"
+  ],
+  "better": [
+   "mieux, meilleur",
+   "mejor"
+  ],
+  "big": [
+   "grand, gros",
+   "grande"
+  ],
+  "birthday": [
+   "anniversaire",
+   "cumpleaños"
+  ],
+  "biscuit": [
+   "biscuit",
+   "galleta"
+  ],
+  "blue": [
+   "bleu",
+   "azul"
+  ],
+  "book": [
+   "livre",
+   "libro"
+  ],
+  "boss": [
+   "patron, patronne",
+   "jefe, jefa"
+  ],
+  "box": [
+   "boîte",
+   "caja"
+  ],
+  "bread": [
+   "pain",
+   "pan"
+  ],
+  "bring": [
+   "apporter",
+   "traer"
+  ],
+  "brings": [
+   "apporte",
+   "trae"
+  ],
+  "bunch": [
+   "bouquet",
+   "ramo"
+  ],
+  "burnt": [
+   "brûlé",
+   "quemado"
+  ],
+  "busy": [
+   "occupé",
+   "ocupado"
+  ],
+  "but": [
+   "mais",
+   "pero"
+  ],
+  "butter": [
+   "beurre",
+   "mantequilla"
+  ],
+  "buy": [
+   "acheter",
+   "comprar"
+  ],
+  "by": [
+   "près de, par, avant",
+   "junto a, por, antes de"
+  ],
+  "café": [
+   "café (le lieu)",
+   "café (el lugar)"
+  ],
+  "cake": [
+   "gâteau",
+   "pastel"
+  ],
+  "calendar": [
+   "calendrier",
+   "calendario"
+  ],
+  "came": [
+   "est venu",
+   "vino"
+  ],
+  "can't": [
+   "ne peux pas, ne peut pas",
+   "no puedo, no puede"
+  ],
+  "can": [
+   "peux, peut",
+   "puedo, puede"
+  ],
+  "car": [
+   "voiture",
+   "coche"
+  ],
+  "careful": [
+   "prudent, attention",
+   "cuidado"
+  ],
+  "carrots": [
+   "des carottes",
+   "zanahorias"
+  ],
+  "case": [
+   "valise, cas",
+   "maleta, caso"
+  ],
+  "cassette": [
+   "cassette (audio)",
+   "casete"
+  ],
+  "cat": [
+   "chat",
+   "gato"
+  ],
+  "c": [
+   "C",
+   "C"
+  ],
+  "chance": [
+   "occasion",
+   "oportunidad"
+  ],
+  "cheat": [
+   "tricher",
+   "hacer trampa"
+  ],
+  "cheats": [
+   "triche",
+   "hace trampa"
+  ],
+  "checked": [
+   "vérifié",
+   "revisado"
+  ],
+  "checkmate": [
+   "échec et mat",
+   "jaque mate"
+  ],
+  "chess": [
+   "les échecs",
+   "ajedrez"
+  ],
+  "choir": [
+   "chorale",
+   "coro"
+  ],
+  "clients": [
+   "des clients",
+   "clientes"
+  ],
+  "closed": [
+   "fermé",
+   "cerrado"
+  ],
+  "closing": [
+   "qui ferme",
+   "cerrando"
+  ],
+  "club": [
+   "club",
+   "club"
+  ],
+  "coat": [
+   "manteau",
+   "abrigo"
+  ],
+  "cold": [
+   "froid",
+   "frío"
+  ],
+  "come": [
+   "venir, viens",
+   "venir, ven"
+  ],
+  "count": [
+   "compter",
+   "contar"
+  ],
+  "course": [
+   "« of course » : bien sûr",
+   "« of course »: claro"
+  ],
+  "cousin": [
+   "cousin, cousine",
+   "primo, prima"
+  ],
+  "crane's": [
+   "de Crane",
+   "de Crane"
+  ],
+  "croissant": [
+   "croissant",
+   "cuernito"
+  ],
+  "croissants": [
+   "des croissants",
+   "cuernitos"
+  ],
+  "customer": [
+   "client",
+   "cliente"
+  ],
+  "dared": [
+   "a osé",
+   "se atrevió"
+  ],
+  "day": [
+   "jour",
+   "día"
+  ],
+  "days": [
+   "des jours",
+   "días"
+  ],
+  "dear": [
+   "mon petit, cher",
+   "querido, corazón"
+  ],
+  "deep": [
+   "profond",
+   "profundo"
+  ],
+  "describe": [
+   "décrire",
+   "describir"
+  ],
+  "diary": [
+   "agenda, journal",
+   "agenda, diario"
+  ],
+  "did": [
+   "a fait ; sert à demander au passé",
+   "hizo; sirve para preguntar en pasado"
+  ],
+  "didn't": [
+   "n'a pas (au passé)",
+   "no (en pasado)"
+  ],
+  "died": [
+   "est mort",
+   "murió"
+  ],
+  "dig": [
+   "creuser",
+   "cavar"
+  ],
+  "document": [
+   "document",
+   "documento"
+  ],
+  "do": [
+   "faire ; sert à poser une question",
+   "hacer; sirve para preguntar"
+  ],
+  "does": [
+   "fait ; sert à poser une question",
+   "hace; sirve para preguntar"
+  ],
+  "doesn't": [
+   "ne … pas (il, elle)",
+   "no (él, ella)"
+  ],
+  "dog": [
+   "chien",
+   "perro"
+  ],
+  "doing": [
+   "en train de faire",
+   "haciendo"
+  ],
+  "don't": [
+   "ne … pas",
+   "no"
+  ],
+  "door": [
+   "porte",
+   "puerta"
+  ],
+  "doughnuts": [
+   "des beignets",
+   "donas"
+  ],
+  "down": [
+   "en bas, vers le bas",
+   "abajo, hacia abajo"
+  ],
+  "drove": [
+   "a conduit",
+   "manejó"
+  ],
+  "dry": [
+   "sec",
+   "seco"
+  ],
+  "duty": [
+   "service, devoir",
+   "servicio, deber"
+  ],
+  "earplugs": [
+   "des bouchons d'oreilles",
+   "tapones para los oídos"
+  ],
+  "eating": [
+   "en train de manger",
+   "comiendo"
+  ],
+  "eight": [
+   "huit",
+   "ocho"
+  ],
+  "enjoy": [
+   "profiter, aimer",
+   "disfrutar"
+  ],
+  "even": [
+   "même",
+   "incluso"
+  ],
+  "evening": [
+   "soir",
+   "noche, tarde"
+  ],
+  "evenings": [
+   "des soirs",
+   "noches"
+  ],
+  "ever": [
+   "jamais, un jour",
+   "alguna vez"
+  ],
+  "everybody": [
+   "tout le monde",
+   "todos"
+  ],
+  "every": [
+   "chaque",
+   "cada"
+  ],
+  "everyone": [
+   "tout le monde",
+   "todos"
+  ],
+  "everything": [
+   "tout",
+   "todo"
+  ],
+  "exactly": [
+   "exactement",
+   "exactamente"
+  ],
+  "except": [
+   "sauf",
+   "excepto"
+  ],
+  "excuse me": [
+   "excusez-moi, pardon",
+   "disculpe"
+  ],
+  "excuse": [
+   "excuse, excuser",
+   "excusa, disculpar"
+  ],
+  "eyes": [
+   "des yeux",
+   "ojos"
+  ],
+  "fairly": [
+   "honnêtement",
+   "con justicia"
+  ],
+  "fake": [
+   "faux",
+   "falso"
+  ],
+  "favourites": [
+   "les préférés",
+   "favoritos"
+  ],
+  "feed": [
+   "nourrir",
+   "dar de comer"
+  ],
+  "file": [
+   "dossier",
+   "expediente"
+  ],
+  "find": [
+   "trouver",
+   "encontrar"
+  ],
+  "fine": [
+   "bien, d'accord",
+   "bien, de acuerdo"
+  ],
+  "finish": [
+   "finir",
+   "terminar"
+  ],
+  "first": [
+   "premier, d'abord",
+   "primero"
+  ],
+  "five": [
+   "cinq",
+   "cinco"
+  ],
+  "flour": [
+   "farine",
+   "harina"
+  ],
+  "flowers": [
+   "des fleurs",
+   "flores"
+  ],
+  "for": [
+   "pour, pendant",
+   "para, por"
+  ],
+  "forty": [
+   "quarante",
+   "cuarenta"
+  ],
+  "four": [
+   "quatre",
+   "cuatro"
+  ],
+  "fourteenth": [
+   "quatorzième, le quatorze",
+   "catorce (fecha)"
+  ],
+  "free": [
+   "gratuit, libre",
+   "gratis, libre"
+  ],
+  "friday": [
+   "vendredi",
+   "viernes"
+  ],
+  "friend": [
+   "ami, amie",
+   "amigo, amiga"
+  ],
+  "friends": [
+   "des amis",
+   "amigos"
+  ],
+  "from": [
+   "de, depuis",
+   "de, desde"
+  ],
+  "front": [
+   "devant ; « in front of » : devant",
+   "frente"
+  ],
+  "game": [
+   "partie, jeu",
+   "partida, juego"
+  ],
+  "garden": [
+   "jardin",
+   "jardín"
+  ],
+  "gave": [
+   "a donné",
+   "dio"
+  ],
+  "get": [
+   "obtenir, aller, devenir",
+   "conseguir, llegar"
+  ],
+  "glad": [
+   "content",
+   "contento"
+  ],
+  "goes": [
+   "va",
+   "va"
+  ],
+  "go": [
+   "aller, va",
+   "ir, ve"
+  ],
+  "going": [
+   "va, en train d'aller",
+   "va, yendo"
+  ],
+  "gone": [
+   "parti, disparu",
+   "se fue, desapareció"
+  ],
+  "good evening": [
+   "bonsoir",
+   "buenas noches"
+  ],
+  "good morning": [
+   "bonjour (le matin)",
+   "buenos días"
+  ],
+  "good night": [
+   "bonne nuit",
+   "buenas noches"
+  ],
+  "good": [
+   "bon, bien",
+   "bueno, bien"
+  ],
+  "got": [
+   "a, a eu",
+   "tiene, consiguió"
+  ],
+  "grandad": [
+   "papi, grand-père",
+   "abuelito"
+  ],
+  "grandfather": [
+   "grand-père",
+   "abuelo"
+  ],
+  "grandmother": [
+   "grand-mère",
+   "abuela"
+  ],
+  "great": [
+   "super, grand",
+   "genial, gran"
+  ],
+  "grey": [
+   "gris",
+   "gris"
+  ],
+  "had": [
+   "avait, a eu",
+   "tenía, tuvo"
+  ],
+  "ha": [
+   "ha",
+   "ja"
+  ],
+  "half": [
+   "demi, moitié",
+   "medio, mitad"
+  ],
+  "happy": [
+   "heureux, content",
+   "feliz, contento"
+  ],
+  "hard": [
+   "dur, difficile",
+   "duro, difícil"
+  ],
+  "has": [
+   "a",
+   "tiene, ha"
+  ],
+  "hate": [
+   "détester",
+   "odiar"
+  ],
+  "have": [
+   "avoir, ai, as",
+   "tener, tengo, he"
+  ],
+  "having": [
+   "en train d'avoir, de prendre",
+   "teniendo"
+  ],
+  "he's": [
+   "il est, il a",
+   "él es, él está"
+  ],
+  "he": [
+   "il",
+   "él"
+  ],
+  "hello": [
+   "bonjour",
+   "hola"
+  ],
+  "helped": [
+   "a aidé",
+   "ayudó"
+  ],
+  "help": [
+   "aider, aide",
+   "ayudar, ayuda"
+  ],
+  "here you are": [
+   "voilà, tenez",
+   "aquí tiene"
+  ],
+  "here": [
+   "ici",
+   "aquí"
+  ],
+  "hidden": [
+   "caché",
+   "escondido"
+  ],
+  "hid": [
+   "a caché",
+   "escondió"
+  ],
+  "him": [
+   "le, lui",
+   "lo, él"
+  ],
+  "himself": [
+   "lui-même, se",
+   "él mismo, se"
+  ],
+  "his": [
+   "son, sa, ses",
+   "su, sus"
+  ],
+  "hmm": [
+   "hum",
+   "mmm"
+  ],
+  "home": [
+   "maison, chez soi",
+   "casa, hogar"
+  ],
+  "hospital": [
+   "hôpital",
+   "hospital"
+  ],
+  "hotel": [
+   "hôtel",
+   "hotel"
+  ],
+  "house": [
+   "maison",
+   "casa"
+  ],
+  "hunting": [
+   "chasse",
+   "caza"
+  ],
+  "hurry": [
+   "se dépêcher",
+   "darse prisa"
+  ],
+  "hurts": [
+   "fait mal",
+   "duele"
+  ],
+  "i'll": [
+   "je vais (futur)",
+   "voy a (futuro)"
+  ],
+  "i'm": [
+   "je suis",
+   "soy, estoy"
+  ],
+  "i've": [
+   "j'ai",
+   "he, tengo"
+  ],
+  "idea": [
+   "idée",
+   "idea"
+  ],
+  "if": [
+   "si",
+   "si"
+  ],
+  "i": [
+   "je",
+   "yo"
+  ],
+  "ill": [
+   "malade",
+   "enfermo"
+  ],
+  "impossible": [
+   "impossible",
+   "imposible"
+  ],
+  "improving": [
+   "qui s'améliore",
+   "mejorando"
+  ],
+  "in": [
+   "dans, en",
+   "en"
+  ],
+  "into": [
+   "dans (avec un mouvement)",
+   "hacia adentro de"
+  ],
+  "invitation": [
+   "invitation",
+   "invitación"
+  ],
+  "invitations": [
+   "des invitations",
+   "invitaciones"
+  ],
+  "is": [
+   "est",
+   "es, está"
+  ],
+  "isn't": [
+   "n'est pas",
+   "no es, no está"
+  ],
+  "it's": [
+   "c'est, il est (l'heure)",
+   "es, son (la hora)"
+  ],
+  "it": [
+   "ça, il, elle (une chose)",
+   "eso, lo"
+  ],
+  "jelly": [
+   "gelée, confiture",
+   "jalea, gelatina"
+  ],
+  "keeping": [
+   "en train de garder",
+   "guardando"
+  ],
+  "keep": [
+   "garder",
+   "guardar, quedarse con"
+  ],
+  "kept": [
+   "a gardé",
+   "guardó"
+  ],
+  "keys": [
+   "des clés",
+   "llaves"
+  ],
+  "king": [
+   "roi",
+   "rey"
+  ],
+  "kitchen": [
+   "cuisine",
+   "cocina"
+  ],
+  "knee": [
+   "genou",
+   "rodilla"
+  ],
+  "knew": [
+   "savait, connaissait",
+   "sabía, conocía"
+  ],
+  "knitting": [
+   "tricot",
+   "tejido"
+  ],
+  "know": [
+   "savoir, connaître",
+   "saber, conocer"
+  ],
+  "knows": [
+   "sait, connaît",
+   "sabe, conoce"
+  ],
+  "la": [
+   "la (en chantant)",
+   "la (cantando)"
+  ],
+  "lamps": [
+   "des lampes",
+   "lámparas"
+  ],
+  "lanterns": [
+   "des lanternes",
+   "faroles"
+  ],
+  "last": [
+   "dernier",
+   "último, pasado"
+  ],
+  "late": [
+   "en retard, tard",
+   "tarde"
+  ],
+  "learn": [
+   "apprendre",
+   "aprender"
+  ],
+  "leave": [
+   "partir, laisser",
+   "irse, dejar"
+  ],
+  "left": [
+   "gauche, a laissé, reste",
+   "izquierda, dejó, queda"
+  ],
+  "lemon": [
+   "citron",
+   "limón"
+  ],
+  "lemons": [
+   "des citrons",
+   "limones"
+  ],
+  "lending": [
+   "en train de prêter",
+   "prestando"
+  ],
+  "let's": [
+   "allons, faisons",
+   "vamos a"
+  ],
+  "let": [
+   "laisser",
+   "dejar"
+  ],
+  "letters": [
+   "des lettres",
+   "cartas"
+  ],
+  "lies": [
+   "des mensonges",
+   "mentiras"
+  ],
+  "light": [
+   "lumière, léger",
+   "luz, ligero"
+  ],
+  "like": [
+   "aimer, comme",
+   "gustar, como"
+  ],
+  "likes": [
+   "aime",
+   "le gusta"
+  ],
+  "listening": [
+   "en train d'écouter",
+   "escuchando"
+  ],
+  "listen": [
+   "écouter",
+   "escuchar"
+  ],
+  "little": [
+   "petit",
+   "pequeño"
+  ],
+  "lock": [
+   "serrure",
+   "cerradura"
+  ],
+  "looking": [
+   "en train de regarder",
+   "mirando"
+  ],
+  "look": [
+   "regarder",
+   "mirar"
+  ],
+  "lot": [
+   "« a lot » : beaucoup",
+   "« a lot »: mucho"
+  ],
+  "loved": [
+   "a aimé",
+   "amaba, amó"
+  ],
+  "love": [
+   "aimer, amour",
+   "amar, amor"
+  ],
+  "lovely": [
+   "charmant, très joli",
+   "encantador, lindo"
+  ],
+  "lucky": [
+   "chanceux",
+   "afortunado"
+  ],
+  "lying": [
+   "en train de mentir",
+   "mintiendo"
+  ],
+  "made": [
+   "a fait, fabriqué",
+   "hizo, hecho"
+  ],
+  "make": [
+   "faire, fabriquer",
+   "hacer"
+  ],
+  "man": [
+   "homme",
+   "hombre"
+  ],
+  "march": [
+   "mars",
+   "marzo"
+  ],
+  "market": [
+   "marché",
+   "mercado"
+  ],
+  "may": [
+   "pouvoir (poli), mai",
+   "poder (cortés), mayo"
+  ],
+  "mean": [
+   "vouloir dire",
+   "querer decir"
+  ],
+  "medicine": [
+   "médicament",
+   "medicina"
+  ],
+  "me": [
+   "moi, me",
+   "me, mí"
+  ],
+  "memory": [
+   "mémoire, souvenir",
+   "memoria, recuerdo"
+  ],
+  "message": [
+   "message",
+   "mensaje"
+  ],
+  "mine": [
+   "le mien, la mienne",
+   "el mío, la mía"
+  ],
+  "mistake": [
+   "erreur",
+   "error"
+  ],
+  "mistakes": [
+   "des erreurs",
+   "errores"
+  ],
+  "monday": [
+   "lundi",
+   "lunes"
+  ],
+  "money": [
+   "argent",
+   "dinero"
+  ],
+  "more": [
+   "plus, encore",
+   "más"
+  ],
+  "morning": [
+   "matin",
+   "mañana"
+  ],
+  "mr": [
+   "monsieur",
+   "señor"
+  ],
+  "mrs": [
+   "madame",
+   "señora"
+  ],
+  "much": [
+   "beaucoup ; « how much » : combien",
+   "mucho; « how much »: cuánto"
+  ],
+  "must": [
+   "devoir, dois",
+   "deber, debo"
+  ],
+  "my": [
+   "mon, ma, mes",
+   "mi, mis"
+  ],
+  "myself": [
+   "moi-même",
+   "yo mismo, yo misma"
+  ],
+  "name": [
+   "nom",
+   "nombre"
+  ],
+  "need": [
+   "avoir besoin de",
+   "necesitar"
+  ],
+  "needs": [
+   "a besoin de",
+   "necesita"
+  ],
+  "never": [
+   "jamais",
+   "nunca"
+  ],
+  "next": [
+   "prochain, à côté",
+   "próximo, al lado"
+  ],
+  "nice": [
+   "gentil, agréable",
+   "amable, agradable"
+  ],
+  "night": [
+   "nuit, soir",
+   "noche"
+  ],
+  "nine": [
+   "neuf",
+   "nueve"
+  ],
+  "nobody": [
+   "personne",
+   "nadie"
+  ],
+  "noise": [
+   "bruit",
+   "ruido"
+  ],
+  "no": [
+   "non, pas de",
+   "no, ningún"
+  ],
+  "nonsense": [
+   "bêtises",
+   "tonterías"
+  ],
+  "nothing": [
+   "rien",
+   "nada"
+  ],
+  "not": [
+   "ne … pas",
+   "no"
+  ],
+  "now": [
+   "maintenant",
+   "ahora"
+  ],
+  "number": [
+   "numéro, nombre",
+   "número"
+  ],
+  "o'clock": [
+   "heures (pile)",
+   "en punto"
+  ],
+  "of course": [
+   "bien sûr",
+   "claro que sí"
+  ],
+  "office": [
+   "bureau",
+   "oficina"
+  ],
+  "officially": [
+   "officiellement",
+   "oficialmente"
+  ],
+  "of": [
+   "de",
+   "de"
+  ],
+  "old": [
+   "vieux, âgé",
+   "viejo"
+  ],
+  "once": [
+   "une fois",
+   "una vez"
+  ],
+  "one": [
+   "un, une",
+   "uno, una"
+  ],
+  "only": [
+   "seulement",
+   "solo"
+  ],
+  "on": [
+   "sur",
+   "en, sobre"
+  ],
+  "open": [
+   "ouvert, ouvrir",
+   "abierto, abrir"
+  ],
+  "or": [
+   "ou",
+   "o"
+  ],
+  "other": [
+   "autre",
+   "otro"
+  ],
+  "ovens": [
+   "des fours",
+   "hornos"
+  ],
+  "over": [
+   "terminé, par-dessus",
+   "terminado, encima"
+  ],
+  "overpaid": [
+   "a payé trop cher",
+   "pagó de más"
+  ],
+  "owls": [
+   "des hiboux",
+   "búhos"
+  ],
+  "own": [
+   "propre, à soi",
+   "propio"
+  ],
+  "page": [
+   "page",
+   "página"
+  ],
+  "paper": [
+   "papier",
+   "papel"
+  ],
+  "papers": [
+   "des papiers",
+   "papeles"
+  ],
+  "parties": [
+   "des fêtes",
+   "fiestas"
+  ],
+  "party": [
+   "fête",
+   "fiesta"
+  ],
+  "past": [
+   "passé, après (l'heure)",
+   "pasado, y (la hora)"
+  ],
+  "patient": [
+   "patient",
+   "paciente"
+  ],
+  "pc": [
+   "agent de police",
+   "agente de policía"
+  ],
+  "perfect": [
+   "parfait",
+   "perfecto"
+  ],
+  "perhaps": [
+   "peut-être",
+   "tal vez"
+  ],
+  "photographed": [
+   "photographié",
+   "fotografiado"
+  ],
+  "photos": [
+   "des photos",
+   "fotos"
+  ],
+  "played": [
+   "a joué",
+   "jugó"
+  ],
+  "play": [
+   "jouer",
+   "jugar"
+  ],
+  "please": [
+   "s'il te plaît, s'il vous plaît",
+   "por favor"
+  ],
+  "pm": [
+   "de l'après-midi, du soir",
+   "de la tarde, de la noche"
+  ],
+  "police": [
+   "police",
+   "policía"
+  ],
+  "politely": [
+   "poliment",
+   "con cortesía"
+  ],
+  "polite": [
+   "poli",
+   "educado, cortés"
+  ],
+  "post": [
+   "le courrier, la poste",
+   "el correo"
+  ],
+  "pound": [
+   "livre (la monnaie)",
+   "libra (la moneda)"
+  ],
+  "present": [
+   "cadeau",
+   "regalo"
+  ],
+  "problem": [
+   "problème",
+   "problema"
+  ],
+  "promised": [
+   "a promis",
+   "prometió"
+  ],
+  "promise": [
+   "promettre, promesse",
+   "prometer, promesa"
+  ],
+  "properly": [
+   "comme il faut",
+   "como debe ser"
+  ],
+  "proud": [
+   "fier, fière",
+   "orgulloso, orgullosa"
+  ],
+  "prove": [
+   "prouver",
+   "demostrar"
+  ],
+  "put": [
+   "mettre",
+   "poner"
+  ],
+  "quiet": [
+   "calme, silencieux",
+   "tranquilo, callado"
+  ],
+  "raincoat": [
+   "imperméable, ciré",
+   "impermeable"
+  ],
+  "read": [
+   "lire",
+   "leer"
+  ],
+  "really": [
+   "vraiment",
+   "de verdad"
+  ],
+  "refused": [
+   "a refusé",
+   "se negó"
+  ],
+  "remember": [
+   "se souvenir",
+   "recordar"
+  ],
+  "rest": [
+   "se reposer, le reste",
+   "descansar, el resto"
+  ],
+  "ridiculous": [
+   "ridicule",
+   "ridículo"
+  ],
+  "right": [
+   "droite, juste, bien",
+   "derecha, correcto, bien"
+  ],
+  "roof": [
+   "toit",
+   "techo"
+  ],
+  "room": [
+   "pièce, chambre",
+   "cuarto"
+  ],
+  "rosa's": [
+   "de Rosa",
+   "de Rosa"
+  ],
+  "roses": [
+   "des roses",
+   "rosas"
+  ],
+  "rule": [
+   "règle",
+   "regla"
+  ],
+  "sacks": [
+   "des sacs (grands)",
+   "costales"
+  ],
+  "saddest": [
+   "le plus triste",
+   "el más triste"
+  ],
+  "sad": [
+   "triste",
+   "triste"
+  ],
+  "said": [
+   "a dit",
+   "dijo"
+  ],
+  "sang": [
+   "a chanté",
+   "cantó"
+  ],
+  "saturday's": [
+   "de samedi",
+   "del sábado"
+  ],
+  "saturday": [
+   "samedi",
+   "sábado"
+  ],
+  "sausages": [
+   "des saucisses",
+   "salchichas"
+  ],
+  "save": [
+   "sauver, garder",
+   "salvar, guardar"
+  ],
+  "saw": [
+   "a vu",
+   "vio"
+  ],
+  "say": [
+   "dire",
+   "decir"
+  ],
+  "says": [
+   "dit",
+   "dice"
+  ],
+  "scared": [
+   "effrayé",
+   "asustado"
+  ],
+  "scarf": [
+   "écharpe",
+   "bufanda"
+  ],
+  "scotland": [
+   "Écosse",
+   "Escocia"
+  ],
+  "scottish": [
+   "écossais",
+   "escocés"
+  ],
+  "second": [
+   "deuxième",
+   "segundo"
+  ],
+  "secret": [
+   "secret",
+   "secreto"
+  ],
+  "secrets": [
+   "des secrets",
+   "secretos"
+  ],
+  "seen": [
+   "vu",
+   "visto"
+  ],
+  "see": [
+   "voir",
+   "ver"
+  ],
+  "seven": [
+   "sept",
+   "siete"
+  ],
+  "sharp": [
+   "pile (heure)",
+   "en punto"
+  ],
+  "she": [
+   "elle",
+   "ella"
+  ],
+  "shop": [
+   "boutique, magasin",
+   "tienda"
+  ],
+  "should": [
+   "devrais, devrait",
+   "debería"
+  ],
+  "show": [
+   "montrer",
+   "enseñar, mostrar"
+  ],
+  "signed": [
+   "signé",
+   "firmado"
+  ],
+  "sign": [
+   "signer, panneau",
+   "firmar, letrero"
+  ],
+  "singing": [
+   "en train de chanter",
+   "cantando"
+  ],
+  "single": [
+   "seul, unique",
+   "solo, único"
+  ],
+  "sing": [
+   "chanter",
+   "cantar"
+  ],
+  "six": [
+   "six",
+   "seis"
+  ],
+  "size": [
+   "taille",
+   "talla, tamaño"
+  ],
+  "sky": [
+   "ciel",
+   "cielo"
+  ],
+  "sleep": [
+   "dormir, sommeil",
+   "dormir, sueño"
+  ],
+  "sleeps": [
+   "dort",
+   "duerme"
+  ],
+  "slowly": [
+   "lentement",
+   "despacio"
+  ],
+  "smart": [
+   "élégant, malin",
+   "elegante, listo"
+  ],
+  "smell": [
+   "odeur, sentir",
+   "olor, oler"
+  ],
+  "smells": [
+   "sent (une odeur)",
+   "huele"
+  ],
+  "smile": [
+   "sourire",
+   "sonrisa, sonreír"
+  ],
+  "smiling": [
+   "qui sourit",
+   "sonriendo"
+  ],
+  "socks": [
+   "des chaussettes",
+   "calcetines"
+  ],
+  "sold": [
+   "vendu",
+   "vendido"
+  ],
+  "somebody": [
+   "quelqu'un",
+   "alguien"
+  ],
+  "someone": [
+   "quelqu'un",
+   "alguien"
+  ],
+  "some": [
+   "du, de la, quelques",
+   "algo de, algunos"
+  ],
+  "something": [
+   "quelque chose",
+   "algo"
+  ],
+  "song": [
+   "chanson",
+   "canción"
+  ],
+  "songs": [
+   "des chansons",
+   "canciones"
+  ],
+  "soon": [
+   "bientôt",
+   "pronto"
+  ],
+  "sorry": [
+   "désolé, pardon",
+   "perdón, lo siento"
+  ],
+  "so": [
+   "alors, si, donc",
+   "entonces, tan"
+  ],
+  "soup": [
+   "soupe",
+   "sopa"
+  ],
+  "speak": [
+   "parler",
+   "hablar"
+  ],
+  "spell": [
+   "épeler",
+   "deletrear"
+  ],
+  "spent": [
+   "a dépensé, a passé",
+   "gastó, pasó"
+  ],
+  "spring": [
+   "printemps",
+   "primavera"
+  ],
+  "square": [
+   "place, carré",
+   "plaza, cuadrado"
+  ],
+  "stars": [
+   "des étoiles",
+   "estrellas"
+  ],
+  "start": [
+   "commencer",
+   "empezar"
+  ],
+  "still": [
+   "encore, toujours",
+   "todavía"
+  ],
+  "stop": [
+   "arrêter",
+   "parar"
+  ],
+  "story": [
+   "histoire",
+   "historia"
+  ],
+  "suitcase": [
+   "valise",
+   "maleta"
+  ],
+  "summer": [
+   "été",
+   "verano"
+  ],
+  "sunday": [
+   "dimanche",
+   "domingo"
+  ],
+  "sure": [
+   "sûr",
+   "seguro"
+  ],
+  "sweet": [
+   "mignon, sucré",
+   "dulce, tierno"
+  ],
+  "take": [
+   "prendre",
+   "tomar, llevar"
+  ],
+  "talk": [
+   "parler",
+   "hablar"
+  ],
+  "tartan": [
+   "tartan, tissu écossais",
+   "tartán, tela escocesa"
+  ],
+  "tell": [
+   "dire, raconter",
+   "decir, contar"
+  ],
+  "tenor": [
+   "ténor",
+   "tenor"
+  ],
+  "ten": [
+   "dix",
+   "diez"
+  ],
+  "terrible": [
+   "terrible, très mauvais",
+   "terrible"
+  ],
+  "thank you": [
+   "merci",
+   "gracias"
+  ],
+  "thank": [
+   "remercier",
+   "agradecer"
+  ],
+  "than": [
+   "que (plus … que)",
+   "que (más … que)"
+  ],
+  "that's": [
+   "c'est",
+   "eso es"
+  ],
+  "that": [
+   "ça, cela, que",
+   "eso, que"
+  ],
+  "them": [
+   "les, eux, leur",
+   "los, ellos, les"
+  ],
+  "then": [
+   "alors, ensuite",
+   "entonces, luego"
+  ],
+  "there's": [
+   "il y a",
+   "hay"
+  ],
+  "there": [
+   "là, là-bas",
+   "ahí, allá"
+  ],
+  "the": [
+   "le, la, les",
+   "el, la, los, las"
+  ],
+  "they": [
+   "ils, elles",
+   "ellos, ellas"
+  ],
+  "thinking": [
+   "en train de penser",
+   "pensando"
+  ],
+  "thinks": [
+   "pense",
+   "piensa"
+  ],
+  "think": [
+   "penser, croire",
+   "pensar, creer"
+  ],
+  "thirty": [
+   "trente",
+   "treinta"
+  ],
+  "this": [
+   "ce, cette, ceci",
+   "este, esta, esto"
+  ],
+  "three": [
+   "trois",
+   "tres"
+  ],
+  "throw": [
+   "jeter, lancer",
+   "tirar, lanzar"
+  ],
+  "th": [
+   "e (14e)",
+   "(fecha)"
+  ],
+  "thursdays": [
+   "les jeudis",
+   "los jueves"
+  ],
+  "thursday": [
+   "jeudi",
+   "jueves"
+  ],
+  "tie": [
+   "cravate",
+   "corbata"
+  ],
+  "times": [
+   "des fois",
+   "veces"
+  ],
+  "time": [
+   "temps, heure, fois",
+   "tiempo, hora, vez"
+  ],
+  "tired": [
+   "fatigué",
+   "cansado"
+  ],
+  "today": [
+   "aujourd'hui",
+   "hoy"
+  ],
+  "told": [
+   "a dit, a raconté",
+   "dijo, contó"
+  ],
+  "tomorrow": [
+   "demain",
+   "mañana"
+  ],
+  "tonight": [
+   "ce soir",
+   "esta noche"
+  ],
+  "took": [
+   "a pris",
+   "tomó, se llevó"
+  ],
+  "too": [
+   "aussi, trop",
+   "también, demasiado"
+  ],
+  "to": [
+   "à, vers ; devant un verbe",
+   "a, hacia; antes de un verbo"
+  ],
+  "trust": [
+   "faire confiance",
+   "confiar"
+  ],
+  "tuesday": [
+   "mardi",
+   "martes"
+  ],
+  "turn": [
+   "tourner, tour",
+   "girar, turno"
+  ],
+  "twelve": [
+   "douze",
+   "doce"
+  ],
+  "twenty": [
+   "vingt",
+   "veinte"
+  ],
+  "twice": [
+   "deux fois",
+   "dos veces"
+  ],
+  "two": [
+   "deux",
+   "dos"
+  ],
+  "understand": [
+   "comprendre",
+   "entender"
+  ],
+  "under": [
+   "sous",
+   "debajo de"
+  ],
+  "until": [
+   "jusqu'à",
+   "hasta"
+  ],
+  "up": [
+   "en haut, vers le haut",
+   "arriba, hacia arriba"
+  ],
+  "used": [
+   "« used to » : avait l'habitude de",
+   "« used to »: solía"
+  ],
+  "usually": [
+   "d'habitude",
+   "normalmente"
+  ],
+  "us": [
+   "nous",
+   "nos, nosotros"
+  ],
+  "very": [
+   "très",
+   "muy"
+  ],
+  "waited": [
+   "a attendu",
+   "esperó"
+  ],
+  "wait": [
+   "attendre",
+   "esperar"
+  ],
+  "walked": [
+   "a marché",
+   "caminó"
+  ],
+  "walking": [
+   "en train de marcher",
+   "caminando"
+  ],
+  "wanted": [
+   "voulait, recherché",
+   "quería, se busca"
+  ],
+  "wants": [
+   "veut",
+   "quiere"
+  ],
+  "want": [
+   "vouloir",
+   "querer"
+  ],
+  "was": [
+   "était",
+   "era, estaba"
+  ],
+  "waved": [
+   "a fait signe",
+   "saludó con la mano"
+  ],
+  "we'll": [
+   "nous allons (futur)",
+   "vamos a (futuro)"
+  ],
+  "we're": [
+   "nous sommes",
+   "somos, estamos"
+  ],
+  "wearing": [
+   "qui porte (un habit)",
+   "que lleva puesto"
+  ],
+  "wear": [
+   "porter (un habit)",
+   "llevar puesto"
+  ],
+  "weather": [
+   "temps (météo)",
+   "clima, tiempo"
+  ],
+  "wedding": [
+   "mariage",
+   "boda"
+  ],
+  "wednesday": [
+   "mercredi",
+   "miércoles"
+  ],
+  "week": [
+   "semaine",
+   "semana"
+  ],
+  "well": [
+   "bien, eh bien",
+   "bien, bueno"
+  ],
+  "went": [
+   "est allé",
+   "fue"
+  ],
+  "were": [
+   "étais, étaient",
+   "eras, estaban"
+  ],
+  "we": [
+   "nous",
+   "nosotros"
+  ],
+  "what's": [
+   "qu'est-ce qui est, quel est",
+   "qué es, cuál es"
+  ],
+  "whatever": [
+   "n'importe quoi, peu importe",
+   "lo que sea"
+  ],
+  "what": [
+   "que, quoi, quel",
+   "qué, cuál"
+  ],
+  "when": [
+   "quand",
+   "cuándo, cuando"
+  ],
+  "where": [
+   "où",
+   "dónde, donde"
+  ],
+  "which": [
+   "quel, lequel",
+   "cuál"
+  ],
+  "while": [
+   "pendant que, un moment",
+   "mientras, un rato"
+  ],
+  "who": [
+   "qui",
+   "quién"
+  ],
+  "why": [
+   "pourquoi",
+   "por qué"
+  ],
+  "will": [
+   "va (futur)",
+   "va a (futuro)"
+  ],
+  "window": [
+   "fenêtre",
+   "ventana"
+  ],
+  "wish": [
+   "souhaiter",
+   "desear"
+  ],
+  "with": [
+   "avec",
+   "con"
+  ],
+  "witnesses": [
+   "des témoins",
+   "testigos"
+  ],
+  "won't": [
+   "ne va pas (futur)",
+   "no va a (futuro)"
+  ],
+  "wonderful": [
+   "merveilleux",
+   "maravilloso"
+  ],
+  "won": [
+   "a gagné",
+   "ganó"
+  ],
+  "woof": [
+   "ouaf",
+   "guau"
+  ],
+  "wool": [
+   "laine",
+   "lana"
+  ],
+  "word": [
+   "mot",
+   "palabra"
+  ],
+  "wore": [
+   "portait (un habit)",
+   "llevaba puesto"
+  ],
+  "worked": [
+   "a travaillé",
+   "trabajó"
+  ],
+  "works": [
+   "travaille, marche",
+   "trabaja, funciona"
+  ],
+  "work": [
+   "travail, travailler",
+   "trabajo, trabajar"
+  ],
+  "worries": [
+   "des soucis",
+   "preocupaciones"
+  ],
+  "worry": [
+   "s'inquiéter",
+   "preocuparse"
+  ],
+  "worst": [
+   "le pire",
+   "el peor"
+  ],
+  "would": [
+   "voudrait (conditionnel)",
+   "(condicional: -ría)"
+  ],
+  "write": [
+   "écrire",
+   "escribir"
+  ],
+  "wrong": [
+   "faux, qui ne va pas",
+   "equivocado, mal"
+  ],
+  "wrote": [
+   "a écrit",
+   "escribió"
+  ],
+  "yawn": [
+   "bâillement",
+   "bostezo"
+  ],
+  "years": [
+   "des années, ans",
+   "años"
+  ],
+  "yellow": [
+   "jaune",
+   "amarillo"
+  ],
+  "yesterday": [
+   "hier",
+   "ayer"
+  ],
+  "yes": [
+   "oui",
+   "sí"
+  ],
+  "yet": [
+   "encore, déjà",
+   "todavía, ya"
+  ],
+  "you're": [
+   "tu es, vous êtes",
+   "eres, estás"
+  ],
+  "you've": [
+   "tu as, vous avez",
+   "has, tienes"
+  ],
+  "young": [
+   "jeune",
+   "joven"
+  ],
+  "yours": [
+   "le tien, le vôtre",
+   "el tuyo, el suyo"
+  ],
+  "your": [
+   "ton, ta, votre",
+   "tu, su"
+  ],
+  "you": [
+   "tu, toi, vous",
+   "tú, usted, te"
+  ],
+  "zzz": [
+   "zzz",
+   "zzz"
+  ]
+ },
+ "remarques": {
+  "do": [
+   "« Do » ouvre la question et ne se traduit pas : Do you live here? = Tu habites ici ?",
+   "«Do» abre la pregunta y no se traduce: Do you live here? = ¿Vives aquí?"
+  ],
+  "does": [
+   "« Do » avec he, she, it : Does he smile? Le verbe perd alors son « s ».",
+   "«Do» con he, she, it: Does he smile? El verbo pierde entonces la «s»."
+  ],
+  "did": [
+   "La question au passé. Le verbe reste simple : Did you see him?",
+   "La pregunta en pasado. El verbo no cambia: Did you see him?"
+  ],
+  "got": [
+   "« I've got » = j'ai. « Have you got…? » = tu as… ?",
+   "«I've got» = tengo. «Have you got…?» = ¿tienes…?"
+  ],
+  "i'm": [
+   "I'm = I am. À l'oral, on raccourcit presque toujours.",
+   "I'm = I am. Al hablar, casi siempre se acorta."
+  ],
+  "it's": [
+   "It's = it is. « Its », sans apostrophe, veut dire « son, sa ».",
+   "It's = it is. «Its», sin apóstrofo, quiere decir «su»."
+  ],
+  "his": [
+   "His : la chose est à lui. Her : la chose est à elle.",
+   "His: la cosa es de él. Her: la cosa es de ella."
+  ],
+  "an": [
+   "« An » devant une voyelle : an oven, an apple.",
+   "«An» antes de vocal: an oven, an apple."
+  ],
+  "at": [
+   "« At » pour l'heure : at nine o'clock.",
+   "«At» para la hora: at nine o'clock."
+  ],
+  "on": [
+   "« On » pour un jour : on Friday.",
+   "«On» para un día: on Friday."
+  ],
+  "in": [
+   "« In » pour un mois ou un lieu : in March, in Edinburgh.",
+   "«In» para un mes o un lugar: in March, in Edinburgh."
+  ],
+  "looking": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "look": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "used": [
+   "« He used to talk » : il parlait, avant, souvent.",
+   "«He used to talk»: antes hablaba, a menudo."
+  ],
+  "smells": [
+   "Avec he, she, it, le verbe prend un « s » : it smells.",
+   "Con he, she, it, el verbo lleva «s»: it smells."
+  ],
+  "let's": [
+   "Let's go! = On y va !",
+   "Let's go! = ¡Vamos!"
+  ],
+  "would": [
+   "« I would like », ou « I'd like » : je voudrais, plus poli que « I want ».",
+   "«I would like», o «I'd like»: quisiera, más cortés que «I want»."
+  ]
+ },
  "voix": {
   "thief|Excuse me! What time is it?": "en/thief-h01.mp3"
  }

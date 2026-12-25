@@ -12,7 +12,7 @@
    {revoir: 1}                   les sept bougies (apprendre.js) ; « rappels » et « cartes », à côté des étapes, ne servent qu'à une langue qui a un mot à mot
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari. */
-import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js';
+import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js';
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
@@ -74,7 +74,7 @@ const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, 
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
 const sansAide = () => !!(C.etape < C.h.etapes.length && etape().sansAide);
-const ligne = (q, qui, toujours) => { const a = C.t.aides, i = a.indexOf(J.E.aide), sans = !toujours && sansAide(); return [jokers(q[0], C.t.langue), sans ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide), ...(C.t.selit ? [!sans && C.t.selit === J.E.aide ? jokers(q[a.length + 1]) : '', enregistree(q[0], qui)] : [])]; };
+const ligne = (q, qui, toujours) => { const a = C.t.aides, i = a.indexOf(J.E.aide), sans = !toujours && sansAide(); return [jokers(q[0], C.t.langue), sans ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide), ...(C.t.mots ? [!sans && C.t.selit === J.E.aide ? jokers(q[a.length + 1]) : '', enregistree(q[0], qui)] : [])]; };
 /* la voix d'une réplique ; celles du joueur sont muettes, sauf si un habitant dit exactement la même phrase */
 const enregistree = (t, qui) => C.t.voix[qui + '|' + t] || Object.entries(C.t.voix).find(([c]) => c.slice(c.indexOf('|') + 1) === t)?.[1];
 /* « c » : un chapitre d'avant, pour une phrase à revoir */
@@ -83,7 +83,7 @@ let dite = ['', '']; /* la dernière réplique, pour la remettre à l'écran apr
 function dire(qui, textes, voix, k) { dite = textes; const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.voix(voix); J.bulle(textes); AP.entendre(k, textes); }
 const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee); if (parlee) AP.reponses(); });
 /* une réplique du joueur : à lire et à toucher, ou à retrouver lui-même ; « Voir la phrase » la redonne comme d'habitude */
-const repondre = async r => { if (!AP.rappel(r.k) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
+const repondre = async r => { if (!AP.rappel(r.k, r.textes) || await attendre(ok => AP.composer(r.k, r.textes, ok)) === 'voir') await proposer([r.textes]); AP.vue(r.k, r.textes[0]); };
 const suite = () => proposer([[UI[J.E.aide].suite, '']], false), duJoueur = s => (typeof s === 'string' && C.t.repliques[s].qui === 'joueur') || s?.choix || s?.dis || s?.touche || s?.panier || s?.ordre || s?.barre || s?.reste !== undefined || s?.demande;
 
 /* ce que l'histoire donne pour la maison */
@@ -101,7 +101,7 @@ async function jouer(pas, e, apres) {
     else if (s.touche || s.panier || s.ordre) await toucher(s);
     else if (s.barre || s.reste !== undefined) await calendrier(s);
     else if (s.demande) await demander(s.demande);
-    else if (s.maison) { gagner([s]); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
+    else if (s.maison) { gagner([s]); bruit('cadeau'); await carte(el('div', { className: 'gain', innerHTML: dessin(s.maison) }), el('small', { textContent: UI[J.E.aide].maison }), el('p', { textContent: s.nom, lang: C.t.langue }), ...(s.recit ? [el('p', { className: 'don', textContent: trad(s.recit) })] : [])); }
     else if (s.met) C.retient[s.met] = 1;
     else if (s.si) await jouer(C.retient[s.si] ? s.alors : s.sinon, e, puis);
     else throw new Error('pas inconnu : ' + JSON.stringify(s));
@@ -184,7 +184,7 @@ function reglage() {
   const u = UI[J.E.aide], b = $('#recommencer') || el('button', { id: 'recommencer', type: 'button' }), dire = sur => { clearTimeout(retour); b.classList.toggle('sur', sur); b.textContent = sur ? u.certain : u.rejouer; if (sur) retour = setTimeout(dire, 4000, false); };
   $('#demain').before(b); b.hidden = !C.etape; b.lang = J.E.aide; dire(false); b.onclick = () => b.classList.contains('sur') ? recommencer() : dire(true);
 }
-export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
+export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(C, J.E.aide); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
   /* le chapitre d'après, s'il existe */
   let s = $('#chapitresuivant'); if (C.n >= chapitres(C.ville)) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { choisir(C.ville, C.n + 1); relancer(); }; }
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */

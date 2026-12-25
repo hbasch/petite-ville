@@ -34,6 +34,8 @@
   {"mot": "dos veces al día", "en": "twice a day", "fr": "deux fois par jour"},
   {"mot": "el timbre", "en": "the stamp", "fr": "le timbre"}
  ],
+ "sais": {"en": ["greet people and say thank you", "take an order and serve", "say numbers, colours and sizes", "ask how much it costs"], "fr": ["saluer et remercier", "prendre une commande et servir", "dire les nombres, les couleurs, les tailles", "demander combien ça coûte"]},
+ "rappels": {"4.2": ["el"], "5.9": ["cebolla"], "5.11": ["está"], "6.7": ["y"], "11.2": ["son"], "14.2": ["un"], "14.4": ["roja"], "15.2": ["tienes"], "15.15": ["una"], "7.1": ["un"], "16.2": ["por"], "10.1": ["este"]},
  "etapes": [
   {"qui": "maya", "but": {"en": "Say hello to Maya, near the bandstand", "fr": "Va dire bonjour à Maya, près du kiosque"}, "soir": false, "avant": {"recit": {"en": "You step off the bus with one bag. Your aunt Lupita lives here, but you don't speak Spanish. Someone is waving at you near the bandstand.", "fr": "Tu descends du bus avec un sac. Ta tante Lupita habite ici, mais tu ne parles pas espagnol. Quelqu'un te fait signe près du kiosque."}}, "suite": ["1.1", "1.2", "1.3", "1.4", "1.5"]},
   {"qui": "lupita", "but": {"en": "Find your aunt Lupita at the fonda", "fr": "Retrouve ta tante Lupita à la fonda"}, "place": {"maya": ["Fonda Lupita", 0.2, -2.7]}, "suite": ["2.1", "2.2", "2.3", {"touche": "tamal", "parmi": ["taco", "tamal"], "faux": "2.4"}, "2.5", "2.6", "2.7", {"touche": "verre", "parmi": ["salsa_roja", "verre", "sopa"]}, "2.8", {"recit": {"en": "Lupita laughs, steps back, slips on a corn husk and twists her foot.", "fr": "Lupita rit, recule, glisse sur une feuille de maïs et se tord le pied."}}, "2.9", "2.10"]},
