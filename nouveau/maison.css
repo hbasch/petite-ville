@@ -23,3 +23,5 @@
 @media(max-width:760px){body:has(#chezmoi:not([hidden])) #mission{top:calc(4.4rem + env(safe-area-inset-top));max-width:calc(100vw - 2rem)}.gestes button{padding:0 .5rem;white-space:nowrap}}
 @media(max-width:760px){.collection{grid-template-columns:repeat(3,1fr);gap:.4rem}.collection img{width:4rem;height:4rem}.collection b{font-size:.85rem}.collection span{font-size:.75rem}#recit.tout{padding:.6rem}#recit.tout>div{padding:1rem .8rem}#reserve.vide{width:max-content}#reserve.vide>div{overflow:visible}}
 #objet em{display:block;margin-top:.3rem;font-style:normal;font-weight:600;font-size:.95rem;color:var(--doux)}
+/* sous 1040 px, la réserve passerait par-dessus la barre des touches */
+@media(max-width:1040px){.maison #aide{display:none}}

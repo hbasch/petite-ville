@@ -64,5 +64,8 @@
 /* les premiers pas : comment marcher et parler, jusqu'à la première conversation ; sur un téléphone, il n'y a pas de barre des touches */
 @media(max-width:760px),(max-height:600px){.premierspas:not(.debut):not(.maison) #aide{display:block;left:50%;translate:-50% 0;width:max-content;max-width:min(calc(100vw - 2rem),24rem);bottom:calc(5.4rem + env(safe-area-inset-bottom));padding:.7rem 1.2rem .8rem;font-size:1.05rem;line-height:1.3;text-align:center;text-wrap:balance;animation:flotte 1.6s ease-in-out infinite}body:has(#recit) #aide{visibility:hidden}}
 @media(max-height:600px) and (orientation:landscape){.premierspas:not(.debut):not(.maison) #aide{bottom:calc(1rem + env(safe-area-inset-bottom))}}
+/* une petite fenêtre d'ordinateur garde la barre des touches : elle s'élargit au lieu de les écraser */
+@media(hover:hover){.premierspas:not(.debut):not(.maison) #aide{max-width:calc(100vw - 2rem)}#aide .clavier{flex-wrap:wrap;justify-content:center}#aide kbd{flex:none}}
+@media(hover:hover) and (max-width:760px){.premierspas:not(.debut):not(.maison) #aide{bottom:calc(5.4rem + env(safe-area-inset-bottom))}}
 /* la bulle qu'on peut toucher pour continuer */
 #parole:has(.rep[data-suite]:only-child) #bulle{cursor:pointer}

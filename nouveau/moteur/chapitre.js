@@ -14,8 +14,8 @@
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache ; un quatrième élément donne l'attitude d'un chat (moteur/minou.js).
    tient: {id: "paquet" | "moufles" | null} ce qu'il porte (moteur/habitants.js) ; « joueur » pour le joueur. « place » et « tient » vont dans l'étape, relus quand on reprend la partie, ou parmi les pas, tout de suite. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari.
    dresse: "nom" | null         de même, dans l'étape ou parmi les pas : une table de fête, rangée dans « tables » (moteur/tablee.js). */
-import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js';
-const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js';
+const $ = s => document.querySelector(s);
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
 const melange = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };

@@ -1,10 +1,10 @@
 /* Le jeu : charge une ville + une langue + une histoire, et fait vivre la place. Aucun texte ni aucun lieu n'est écrit ici. */
-import './reseau.js'; import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as MAI from './maison.js'; import * as HA from './achats.js'; import * as BO from './boutique.js'; import * as TA from './tablee.js'; import * as CT from './chats.js'; import * as SA from './sac.js'; import * as AIR from './ambiance.js';
+import { json } from './reseau.js'; import * as T from './lib/three.module.min.js'; import { Decor, lireImage } from './decor.js'; import { habitant, animer, saluer, poserLumiere, commun, COURBE } from './habitants.js'; import { Sol } from './chemin.js'; import * as micro from './micro.js'; import { comprendre } from './comprendre.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as MAI from './maison.js'; import * as HA from './achats.js'; import * as BO from './boutique.js'; import * as TA from './tablee.js'; import * as CT from './chats.js'; import * as SA from './sac.js'; import * as AIR from './ambiance.js';
 /* un intérieur à la fois : un magasin quand on y est, sinon la maison (les deux modules ont la même forme) */
 const MA = new Proxy({}, { get: (_, k) => (BO.actif() && k in BO ? BO : MAI)[k] });
 /* ce qui mène la partie : le chapitre sur la place, ou la maison quand on y est */
 const H_ = () => MA.actif() ? MA : CH;
-const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const $ = s => document.querySelector(s);
 export const DIRECTIONS = { maquette: 'a', affiche: 'b', gouache: 'c' }, /* une langue à apprendre = une ville ; une langue inscrite ici apparaît à l'accueil. « SEUL » : les langues écrites à un seul niveau (0 débutant, 1 intermédiaire) */
   VDE = { en: 'edimbourg', es: 'coyoacan', fr: 'paris', tr: 'istanbul', sv: 'stockholm' }, SEUL = { sv: 0, tr: 1 }, VILLES = Object.values(VDE),
   /* les langues du joueur ; « POUR » : celles qui ne sont traduites que pour certaines langues à apprendre */
