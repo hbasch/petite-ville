@@ -92,3 +92,32 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 - Sept fichiers sont découpés dans une prise plus longue du même habitant, avec un fondu aux deux bouts : `birgitta-h11` (« Du kan svenska! », dans h07), `tom-h28` (« Hej hej! », h25), `tom-h29` (« Bra! », h23), `tom-h30` (« Men det är fika! », h06), `tom-h31` (« Kan du räkna? », h12), `tom-h32` (« Du bor här. », h11), `leo-h11` (« Tack! », h09).
 - Contrôle : reconnaissance vocale sur la machine (faster-whisper, modèle « small », suédois), les sept retrouvés mot pour mot. Personne ne les a écoutés à l'oreille.
 - S'il donne son accord : `python3 outils/voix/prises.py 2 stockholm` donne les 53 phrases qui manquent, environ 650 crédits, mêmes voix que ci-dessus.
+
+## 25/12 : Gemini, pour toutes les répliques encore muettes (décisions de l'utilisateur, 25/12)
+- « je veux que toutes les voix soient faites », « pas besoin de refaire les voix deja faites », et sur la carte : « Gratuit, par ton Chrome ». Cela remplace Istanbul et Édimbourg 2 « sans voix ». Les phrases du joueur restent muettes.
+- Modèle `gemini-3.8-flash-tts`, page https://aistudio.google.com/generate-speech, compte Google déjà ouvert dans son Chrome. Deux voix par prise, environ 2 500 signes (3 min 30). Le 25/12, la limite gratuite est tombée après une quinzaine de prises.
+- Chaîne : `gemini_liste.py`, `gemini_studio.js`, `gemini_couper.py <prise> <langue> <ville> <qui:chapitres> …`, `gemini_ranger.py <dossier privé>`, puis `nouveau/atelier/chapitres.py`. La découpe suit la reconnaissance vocale (faster-whisper « small », avec `HF_HUB_DISABLE_XET=1`) et signale les répliques douteuses ; un nombre écrit en chiffres est une fausse alerte.
+- Les voix des chapitres 2 et 3 ne vont pas dans ce dépôt public : `/mnt/project-files/voix/chapitres-2-3/<langue>/`.
+- Fin des consignes, partout : « native … accent, clear and unhurried ».
+
+| Coyoacán | Voix Gemini |
+|---|---|
+| Lupita | Sulafat |
+| Don Leo | Charon |
+| Sam | Puck |
+| Rosa | Despina |
+| Oficial Juárez | Orus |
+| Doña Meche | Vindemiatrix |
+| Tom | Achird |
+| Maya | Leda |
+| Dr. Okafor | Sadaltager |
+| Don Ernesto | Algenib |
+
+| Istanbul | Voix Gemini |
+|---|---|
+| Belkıs | Gacrux |
+| Levent | Charon |
+| Cihan | Orus |
+| Nermin | Kore |
+| Pertev | Algenib |
+| Figen | Aoede |
