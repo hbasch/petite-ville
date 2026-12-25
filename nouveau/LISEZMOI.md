@@ -38,7 +38,7 @@ Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx h
 La ville est une vraie 3D. Blender calcule la lumière du ciel, ses rebonds et tout le soir, et la range dans les sommets. Le jeu n'ajoute que le soleil direct, avec une ombre dessinée une seule fois au chargement. Les trois styles sont trois peintures du même décor : on en change sans rien recalculer.
 
 ```
-python3 -m venv v && v/bin/pip install bpy numpy scipy pillow     # Python 3.13
+python3 -m venv v && v/bin/pip install bpy numpy scipy pillow numba     # Python 3.13
 cd nouveau/atelier
 v/bin/python cuire.py edimbourg /tmp/cuit 10                       # environ 5 min sur 4 cœurs, affiche les faces visibles sauvées (2 au lieu de 10 : essai)
 v/bin/python ranger.py /tmp/cuit edimbourg ../villes/edimbourg
@@ -48,6 +48,14 @@ v/bin/python rendu.py edimbourg jour 64 1 /tmp/sol && v/bin/python lumiere.py /t
 Ajouté au chargement par `decor.js`, sans cuisson : la lumière des réverbères (`allumer`, d'après `lampes` de `decor.json`), les herbes et la mousse (`verdir`). `ambiance` dans `ville.json` les règle : `mousse` et `humide` (reflets du soir) de 0 à 1, `herbe` (nombre de touffes), `fleurs` (couleurs). Sans ce réglage, des valeurs moyennes ; avec `"air": "neige"`, ni herbe ni mousse. Le vent, l'eau et l'ombre des nuages suivent `commun.temps` et s'arrêtent dans les maisons (`commun.dehors`).
 
 Pour une nouvelle boutique : `etal=` choisit ce qu'on voit derrière la vitrine (`pain`, `patisserie`, `fromage`, `livres`, `poste`, `fleurs`, `pharmacie`, `cafe`, `the`, `epicerie`, `cadeaux`, `poterie`, `tailleur`, `galerie`). `trottoir` dans `ville.json` est la largeur donnée à `trottoir()` dans le fichier de la ville : les habitants montent dessus.
+
+### Les surfaces qui clignotent
+
+Deux faces posées au même endroit se disputent chaque point de l'écran dès que la caméra bouge.
+- `atelier/decoller.py <dossier>` lit un `decor.bin`, écarte de 3 mm environ les faces confondues et réécrit le fichier (besoin de `numba` en plus de `numpy` et `scipy`). `ranger.py` l'appelle à la fin d'une cuisson. Après un `decor.bin` venu d'ailleurs, le relancer à la main.
+- `node nouveau/atelier/essais/clignote.js stockholm [jour|soir] [dossier d'images]` mesure ce qui saute à l'écran (environ 1 min) ; le nombre « en plaques » doit rester proche de 0. `:maison`, `:magasin1`, `:magasin2` après la ville. `superposees.js` cherche les faces trop proches, même si elles ne sautent pas encore.
+- Le format des décors s'arrête à 40 m : ce qui est plus loin est écrasé sur un plan. Garder les lointains en deçà.
+- `atelier/enseigne.py` refait un mot en relief dont la cuisson a retiré des morceaux (elle enlève ce que ses caméras ne voient pas ; prévoir une vue de téléphone tenu debout dans `VUES`).
 
 ## Les personnages
 

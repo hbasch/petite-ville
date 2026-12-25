@@ -48,3 +48,4 @@ y = P[:, 1]; sel = (y < 9) & (N[:, 2] > -.2); so = I['soleil']; az, el = np.radi
 I['force']['soir']['interieur'] = 1.5   # à l'écran, plus fort, les vitrines deviennent blanches
 I.update(sommets=len(v), triangles=len(F), echelle=E, kj=round(kj, 4), ks=round(ks, 4), ref=dict(jour=round(float(np.percentile(jt, 88)), 4), soir=round(float(np.percentile(lum(S)[sel], 96)), 4)), tranches=tr); I['ciel'] = {h: [[round(float(c), 4) for c in srgb(np.array(q))] for q in I['ciel'][h]] for h in I['ciel']}
 json.dump(I, open(f'{out}/decor3d.json', 'w')); print(len(v), 'sommets', len(F), 'triangles', os.path.getsize(f'{out}/decor.bin') // 1024, 'Ko', kj, ks, I['ref'])
+import decoller; decoller.traiter(out)   # les surfaces posées l'une sur l'autre sont écartées de quelques millimètres : sinon elles clignotent
