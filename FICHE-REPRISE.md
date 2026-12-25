@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : les objets en 3D (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 17 h 12) : « améliore les objets 3D fait passser un agent ». Un agent a jugé environ 180 objets photographiés de près avec la vraie peinture du jeu : 25 familles à refaire, une quinzaine de vrais défauts.
+- **La cause de la moitié des défauts était dans les outils** : tubes pincés dans les virages, arêtes fondues, feuillages en boules lisses. `kit.py` est réparé, donc tout ce qui l'utilise y gagne.
+- **La rue** : fontaine au chardon, cabine, boîtes aux lettres de chaque pays, kiosque, cactus, fontaine Wallace, colonne Morris, chevalet, fontaine ottomane, comptoir à thé, charrette à simit, puits de Stockholm, bancs, réverbères, vélos, arbres (une silhouette par ville), vraies fleurs, étals avec les produits du pays.
+- **Meubles et achats** : lit, matelas, plante, théière, paniers, tableaux, guitare, cornemuse, gramophone, plantes du potager, écharpe, bonnet, sac à dos, globe, pelote, arbre à chat.
+- **Trottoirs** : les dalles manquantes devant les boutiques (trous noirs, dont Montmartre) sont revenues ; la cuisson les retirait à tort (`cuire.py`).
+- Aucune règle du jeu, aucune histoire ni aucun crédit n'a changé. Mode d'emploi : `nouveau/LISEZMOI.md`, « Les objets ».
+- **Pas essayé** : vrai iPhone, images par seconde. À juger par lui.
+
 ## 25/12, matin : Stockholm, chapitre 2 « Le paquet sans nom » (`nouveau/`)
 
 - Demandes de l'utilisateur : « continue à faire des nouveaux chapitres, toujours en faisant attention d'avoir une histoire qui se suive et que les gens puissent suivre » (24/12, 19 h 03) et « Continue à améliorer globalement » (25/12, 8 h 26). Lu par Claude, pour Stockholm, comme : écrire la suite du chapitre 1.

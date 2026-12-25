@@ -11,7 +11,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |
 | `personnages/` | modèles du jeu actuel, affinés par `atelier/visages.py`, et leurs mesures |
-| `atelier/` | le kit Blender (`kit.py`), un fichier par ville, la cuisson (`cuire.py`, `ranger.py`), la lumière des habitants (`rendu.py`, `lumiere.py`), les personnages (`visages.py`) |
+| `atelier/` | le kit Blender (`kit.py`), le mobilier de rue (`mobilier.py`), un fichier par ville, la cuisson (`cuire.py`, `ranger.py`), la lumière des habitants (`rendu.py`, `lumiere.py`), les personnages (`visages.py`) |
 
 ## Les chapitres
 
@@ -62,6 +62,14 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 - `node nouveau/atelier/essais/clignote.js stockholm [jour|soir] [dossier d'images]` mesure ce qui saute à l'écran (environ 1 min) ; le nombre « en plaques » doit rester proche de 0. `:maison`, `:magasin1`, `:magasin2` après la ville. `superposees.js` cherche les faces trop proches, même si elles ne sautent pas encore.
 - Le format des décors s'arrête à 40 m : ce qui est plus loin est écrasé sur un plan. Garder les lointains en deçà.
 - `atelier/enseigne.py` refait un mot en relief dont la cuisson a retiré des morceaux (elle enlève ce que ses caméras ne voient pas ; prévoir une vue de téléphone tenu debout dans `VUES`).
+
+### Les objets
+
+- `atelier/mobilier.py` : les pièces de rue qu'on regarde de près (fontaine au chardon, cabine, boîtes aux lettres des cinq pays, kiosque, cactus, fontaine Wallace, colonne Morris, chevalet, fontaine ottomane, comptoir à thé, charrette à simit, tonneau). Ce qui sert partout (arbres, pots, bancs, réverbères, vélos, étals, tables de café) reste dans `kit.py`.
+- Options du kit : `arbre(port=…)` choisit une silhouette dans `PORTS` ; `etal(paniers=…)` remplit les cageots avec les produits du pays (`PANIERS`, `PRODUITS`) ; `muret_fleuri` fait les massifs du premier plan ; `texte(autour=rayon)` écrit sur un objet rond ; `Chantier.feuille` et `Chantier.rose` font de vraies feuilles et de vraies fleurs.
+- **Regarder un objet de près**, avec la peinture du jeu : servir le dépôt sur le port 8124, puis `node nouveau/atelier/essais/objets.js <dossier d'images> <ville>[:jour|soir] ["nom,nom"]`, ou `… pieces meubles achats` pour les meubles et les objets à acheter. Les places de caméra sont en haut du fichier. `atelier/rue.py` se cuit comme les meubles et met tous les objets de rue sur une planche, sans refaire une ville.
+- Pièges de la cuisson, tous rencontrés le 25/12 : un sommet caché sous une autre pièce cuit en noir et assombrit sa face entière, donc garder les coins à découvert ou couper la face ; un côté qui rentre sous l'objet cuit en noir aussi ; un pot ou un plat ouvert a besoin d'un fond intérieur ; `tissu` bouge avec le vent dehors ; deux couches peintes l'une sur l'autre se séparent de 3 mm.
+- Les mesures des meubles sont liées au jeu : table `F` de `moteur/maison.js` et `f` du catalogue de `moteur/achats.js`. Un objet de rue déplacé change ses obstacles dans `villes/<ville>/decor.json`.
 
 ## Les personnages
 
