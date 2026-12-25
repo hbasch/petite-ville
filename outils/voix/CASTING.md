@@ -86,3 +86,9 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 | Sam | Sam | hEY7iwvy8xiSt9L5crUT |
 | Rosa | Stella | 9fK0keAumlIiFbAVbyo9 |
 | Birgitta | Karin | 2z4pujvcLHrr5ilDhLnD |
+
+## 25/12 : Stockholm, chapitre 2, sans nouvelle voix (aucun crédit)
+- L'utilisateur n'a pas donné son accord pour de nouvelles voix : 28 phrases reprennent un enregistrement du chapitre 1, les autres restent muettes.
+- Sept fichiers sont découpés dans une prise plus longue du même habitant, avec un fondu aux deux bouts : `birgitta-h11` (« Du kan svenska! », dans h07), `tom-h28` (« Hej hej! », h25), `tom-h29` (« Bra! », h23), `tom-h30` (« Men det är fika! », h06), `tom-h31` (« Kan du räkna? », h12), `tom-h32` (« Du bor här. », h11), `leo-h11` (« Tack! », h09).
+- Contrôle : reconnaissance vocale sur la machine (faster-whisper, modèle « small », suédois), les sept retrouvés mot pour mot. Personne ne les a écoutés à l'oreille.
+- S'il donne son accord : `python3 outils/voix/prises.py 2 stockholm` donne les 53 phrases qui manquent, environ 650 crédits, mêmes voix que ci-dessus.

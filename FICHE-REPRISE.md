@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, matin : Stockholm, chapitre 2 « Le paquet sans nom » (`nouveau/`)
+
+- Demandes de l'utilisateur : « continue à faire des nouveaux chapitres, toujours en faisant attention d'avoir une histoire qui se suive et que les gens puissent suivre » (24/12, 19 h 03) et « Continue à améliorer globalement » (25/12, 8 h 26). Lu par Claude, pour Stockholm, comme : écrire la suite du chapitre 1.
+- **L'histoire** : le matin de Noël, le dernier paquet de Birgitta n'a plus de nom. On demande à toute la place « Är det till dig? » (« C'est pour toi ? »). Tous disent non et tous parlent de trois heures ; Misse vole le paquet et le rend contre une brioche ; Leo est seul, on l'invite. À trois heures, la table de six devient une table de sept, et le paquet est pour le joueur : des moufles rouges, parce qu'il habite la place. Deux dernières scènes sans aide.
+- **Ce qu'on apprend** : une trentaine de mots, compter jusqu'à dix, l'heure, à qui et de qui, où on habite, inviter, froid et chaud. Dix phrases à retrouver, 34 phrases aux bougies.
+- **Nouveau dans le jeu** : Misse est un vrai chat roux animé, dans les deux chapitres ; le paquet et les moufles se voient dans les mains ; pendant un dialogue, la caméra évite les sapins, les étals et le puits, dans toutes les villes.
+- **Voix** : aucun crédit. 28 phrases reprennent un enregistrement du chapitre 1 (7 découpées dans une phrase plus longue), 53 restent muettes. Les enregistrer coûterait environ 650 crédits : à lui de le dire.
+- Vérifié : les deux chapitres joués en entier par script, chaque dialogue du chapitre 2 regardé sur ordinateur et au format téléphone. **Pas essayé** : vrai iPhone, micro avec une vraie voix suédoise.
+- Pour la suite, idée de Claude, pas encore proposée : l'horloge de la place s'est arrêtée à trois heures ; la réparer avant le Nouvel An ferait le chapitre 3.
+
 ## 25/12, matin : apprendre, premiers pas, rythme et musique dans les trois villes (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 8 h 26) : « Continue à améliorer globalement ». Choix de Claude, après avoir joué comme un nouveau joueur : ce qui était le plus faible, c'est qu'on finissait un chapitre d'Édimbourg, de Coyoacán ou de Montmartre en touchant presque toujours la seule réponse proposée, avec la traduction toujours sous les yeux.

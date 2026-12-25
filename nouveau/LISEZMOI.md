@@ -29,6 +29,10 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Arriver en courant.** `{fuit: id, de, vers}` fait partir un habitant en courant ; avec `reste: 1`, il arrive au contraire et reste là, sans fermer la conversation. `de` et `vers` acceptent `[x, y]` ou `[repère, dx, dy]`. Au soir d'un dîner, laisser un passage d'environ 1 m entre les invités : l'essai dit « INACCESSIBLE » sinon.
 
+**Porter un objet, prendre une pose.** `tient: {id: "paquet" | "moufles" | null}` met un objet dans les mains d'un habitant, du joueur (`joueur`) ou dans la gueule d'un chat ; `place: {chat: [x, y, cap, "mange"]}` donne au quatrième rang l'attitude d'un chat (`moteur/minou.js`). Les deux s'écrivent dans l'étape (relus quand on reprend la partie) ou parmi les pas (tout de suite). Un nouvel objet se dessine dans `tenir()` (`moteur/habitants.js`). Une scène du soir garde `soir: true` à chacune de ses étapes, sinon il refait jour quand on recharge la page.
+
+**Un chat dans l'histoire.** `felin: true` dans `personnages.json` : le personnage a le squelette des chats (`minou.glb`), une `robe`, une `pose`, et miaule au lieu de parler. Misse, à Stockholm, est le premier ; ses répliques sont dans les `.md` comme les autres (`'Misse': 'chat'` dans `QUI`).
+
 **L'histoire jusqu'ici et le journal.** `resume` (une phrase par langue d'aide) dans le déroulé s'affiche au début du chapitre, avant la première mission. Toucher l'objectif ouvre le journal : le résumé, puis les missions faites et celle en cours (`journal()` dans `chapitre.js`).
 
 Essai de bout en bout sans écran, une ville à la fois (environ 5 min) : `npx http-server . -p 8124`, puis `node nouveau/atelier/essais/chapitres.js coyoacan 0 fr` (ville ou `ville-chapitre`, niveau 0 ou 1, aide ; `TOUT=1` écrit toutes les répliques).
@@ -64,6 +68,8 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 ## La caméra
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
+
+Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de plus de 0,7 m : sapin, étal, puits) se trouve entre elle et l'habitant, et le joueur se place en conséquence (`bouche()`, `angle()` et `cote()` dans `jeu.js`). Le reste se règle dans l'histoire : ne pas placer un habitant juste derrière un arbre ou un étal.
 
 ## L'interface
 
@@ -115,6 +121,7 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 - **Réécouter** : `#redire` sur la bulle rejoue la réplique lentement, puis normalement au deuxième appui ; l'oreille des réponses fait l'inverse, car on n'a pas encore entendu la phrase (`oreille()` et `voix(fichier, lent)` dans `jeu.js`).
 - **Un seul niveau** : `SEUL` dans `jeu.js` donne le niveau d'une ville qui n'en a qu'un (0 pour le suédois) ; l'accueil affiche alors une phrase à la place du choix.
 - **La neige** : `"air": "neige"` dans `ville.json`.
+- **Les chapitres suivants** : `../histoires/stockholm-<n>.md`, écrits à partir des mots déjà connus et d'une trentaine de nouveaux, chacun repris au moins trois fois. Un seul lexique pour tous, `stockholm-mots.md`. Le chapitre 2 n'a pas coûté de crédit : 28 phrases reprennent un enregistrement du chapitre 1, dont 7 découpées dans une phrase plus longue (voir `outils/voix/CASTING.md`) ; les autres se lisent.
 
 ### Retenir ce qu'on entend (`moteur/apprendre.js`)
 
@@ -178,5 +185,5 @@ Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons
 - **Acheter** : demander le prix, l'entendre en toutes lettres, choisir la couleur, donner la somme exacte en pièces. Un objet de maison arrive dans la réserve de la maison ; un habit se porte tout de suite ; le reste va dans le sac.
 - **Chats errants** : 3 par place, 4 à Istanbul (`ERRANTS` dans `chats.js`). Trois cœurs, puis on demande au chat de vivre avec soi et on lui choisit un nom. Il suit le joueur et vit dans la maison. Il a faim chaque jour, sans jamais tomber malade ni partir. Les chats de l'histoire sont à part.
 - **Mémoire** : `chatter_sac_<ville>`. Istanbul et Stockholm n'ont pas de maison : on n'y vend pas de meubles.
-- **Fabrication** : `atelier/chats.py` (modèle et six robes), `atelier/achats.py` (objets, puis `cuire.py` et `ranger.py`), `atelier/magasin.py`, `epicerie.py`, `bazar.py` (intérieurs). Aucune voix, aucun crédit dépensé.
+- **Fabrication** : `atelier/chats.py` (modèle et sept robes, dont le roux de Misse), `atelier/achats.py` (objets, puis `cuire.py` et `ranger.py`), `atelier/magasin.py`, `epicerie.py`, `bazar.py` (intérieurs). Aucune voix, aucun crédit dépensé.
 - **Essai** : `node nouveau/atelier/essais/magasins.js [ville] [niveau] [aide]`, environ 1 min 20 par ville ; `TOUT=1` achète tout.
