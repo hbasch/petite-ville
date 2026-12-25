@@ -18,6 +18,7 @@
 
 ## Limites
 
+- itch.io déplie lui-même les fichiers gzip (`decor.bin`) : `decor.js` accepte les deux cas. Panne vue le 25/12 dans la vraie page, invisible en local.
 - Démo dans la page : pas de micro. La fonction `ecoute` refuse l'adresse d'itch.io ; ajouter l'origine demande une mise en ligne sur Supabase.
 - Version Windows : essayée sous Linux (page, voix, micro ouvert, service « ecoute » qui accepte l'adresse), pas sur un vrai PC Windows. Elle n'est pas signée : Windows affiche un avertissement au premier lancement.
 
