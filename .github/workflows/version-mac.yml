@@ -1,0 +1,49 @@
+# Fabrique la version Mac d'itch.io sur de vrais Mac, l'ouvre et y joue les trois chapitres de Montmartre. Ne publie rien.
+name: Version Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['outils/itch/app/**', 'outils/itch/mac/**', 'outils/itch/construire.mjs', '.github/workflows/version-mac.yml']
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { machine: macos-latest, puce: arm64, zip: apple }
+          - { machine: macos-15-intel, puce: x64, zip: intel }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fabriquer
+        run: |
+          curl -fsSL -o rc.tgz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-macos-universal.tar.gz"
+          echo "d98372d5524226ccf9dc0eda03d4e4f5826182dabb2fc3f2bd303ed9113a748d  rc.tgz" | shasum -a 256 -c -
+          mkdir rc && tar xzf rc.tgz -C rc
+          RCODESIGN="$(find "$PWD/rc" -name rcodesign -type f)" node outils/itch/construire.mjs mac paris sortie ${{ matrix.puce }}
+          ditto -xk sortie/chatterville-montmartre-mac-${{ matrix.zip }}.zip appli
+      - name: Signature
+        run: |
+          sw_vers; A="appli/Chatterville Montmartre.app"
+          codesign --verify --deep --strict --verbose=2 "$A"
+          xattr -w com.apple.quarantine "0081;00000000;Safari;" "$A"; spctl -a -vv "$A" || true; xattr -dr com.apple.quarantine "$A"
+      - name: Ouvrir comme un joueur
+        if: always()
+        run: |
+          open "appli/Chatterville Montmartre.app"; sleep 25; pgrep -fl "MacOS/Chatterville"; screencapture -x ecran.png || true; pkill -f "MacOS/Chatterville"; sleep 3
+      - name: Jouer les trois chapitres
+        if: always()
+        env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core' }
+        run: |
+          npm i --no-save --no-package-lock playwright-core@1.56.1 >/dev/null
+          export APPLI="$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"
+          for c in 1 2 3; do node nouveau/atelier/essais/chapitres.js paris-$c 0 en; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ecran-${{ matrix.zip }}', path: ecran.png, retention-days: 3, if-no-files-found: ignore }

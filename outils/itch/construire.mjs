@@ -1,11 +1,12 @@
 // Prépare ce qu'on envoie sur itch.io. Mode d'emploi : outils/itch/LISEZMOI.md
 //   node outils/itch/construire.mjs demo <dossier>             chapitre 1 de toutes les villes, à jouer dans le navigateur (un zip)
 //   node outils/itch/construire.mjs pc <ville,ville> <dossier> villes entières, version Windows à télécharger (un zip ; sous Windows, un dossier à envoyer avec butler)
+//   node outils/itch/construire.mjs mac <ville,ville> <dossier> [arm64|x64] villes entières, version Mac : un zip pour les puces Apple, un pour Intel (sous Linux ou Mac, avec rcodesign : RCODESIGN=<chemin>)
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-const ICI = path.dirname(fileURLToPath(import.meta.url)), DEPOT = path.join(ICI, '../..'), ELECTRON = '45.8.2';
+const ICI = path.dirname(fileURLToPath(import.meta.url)), DEPOT = path.join(ICI, '../..'), ELECTRON = '45.8.2', VERSION = '0.1.0';
 const NOMS = { edimbourg: 'Edinburgh', coyoacan: 'Coyoacan', paris: 'Montmartre', istanbul: 'Istanbul', stockholm: 'Stockholm', perouse: 'Perugia', paraty: 'Paraty', suzhou: 'Suzhou' };
 const [, , genre, ...reste] = process.argv, demo = genre === 'demo', villes = demo ? Object.keys(NOMS) : (reste.shift() || '').split(','), sortie = path.resolve(reste[0] || '');
-if (!['demo', 'pc'].includes(genre) || !reste[0] || villes.some(v => !NOMS[v])) { console.error('node construire.mjs demo <dossier> | pc <' + Object.keys(NOMS).join(',') + '> <dossier>'); process.exit(1); }
+if (!['demo', 'pc', 'mac'].includes(genre) || !reste[0] || villes.some(v => !NOMS[v])) { console.error('node construire.mjs demo <dossier> | pc|mac <' + Object.keys(NOMS).join(',') + '> <dossier>'); process.exit(1); }
 
 const lire = f => fs.readFileSync(f, 'utf8'), copier = (de, vers, filtre) => fs.cpSync(de, vers, { recursive: true, filter: filtre && (f => filtre(f.replaceAll('\\', '/'))) }), json = f => JSON.parse(lire(f));
 
@@ -26,7 +27,7 @@ function jeu(vers) {
   return voix.size;
 }
 const fichiers = d => fs.readdirSync(d, { recursive: true, withFileTypes: true }).filter(f => f.isFile());
-const zipper = (dossier, zip) => { fs.rmSync(zip, { force: true }); execFileSync('zip', ['-qr9', zip, '.'], { cwd: dossier }); console.log(zip, (fs.statSync(zip).size / 1048576).toFixed(1) + ' Mo'); };
+const zipper = (dossier, zip) => { fs.rmSync(zip, { force: true }); execFileSync('zip', ['-qry9', zip, '.'], { cwd: dossier }); console.log(zip, (fs.statSync(zip).size / 1048576).toFixed(1) + ' Mo'); };
 
 fs.mkdirSync(sortie, { recursive: true }); const T = fs.mkdtempSync(path.join(os.tmpdir(), 'itch-'));
 if (demo) {
@@ -37,13 +38,30 @@ if (demo) {
   fs.writeFileSync(path.join(ICI, 'demo.json'), JSON.stringify(liste, null, 1) + '\n');
   zipper(T, path.join(sortie, 'chatterville-demo-web.zip'));
 } else {
-  const nom = villes.map(v => NOMS[v]).join('-'), cache = path.join(os.tmpdir(), `electron-${ELECTRON}-win32-x64.zip`);
-  if (!fs.existsSync(cache)) execFileSync('curl', ['-fsSL', '-o', cache, `https://github.com/electron/electron/releases/download/v${ELECTRON}/electron-v${ELECTRON}-win32-x64.zip`], { stdio: 'inherit' });
-  const D = path.join(T, 'Chatterville ' + nom); fs.mkdirSync(D); process.platform === 'win32' ? execFileSync(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-xf', cache, '-C', D]) : execFileSync('unzip', ['-q', cache, '-d', D]);
-  fs.renameSync(D + '/electron.exe', D + '/Chatterville.exe'); fs.rmSync(D + '/resources/default_app.asar', { force: true });
-  for (const f of fs.readdirSync(D + '/locales')) if (!/^(en-US|fr|es|es-419|tr)\.pak$/.test(f)) fs.rmSync(path.join(D, 'locales', f));
-  const A = D + '/resources/app'; fs.mkdirSync(A); copier(path.join(ICI, 'app'), A); console.log(jeu(A + '/jeu'), 'voix');
-  fs.writeFileSync(A + '/package.json', JSON.stringify({ name: 'chatterville-' + nom.toLowerCase(), productName: 'Chatterville ' + nom, version: '0.1.0', main: 'main.cjs' }));
-  if (process.platform === 'win32') { fs.cpSync(D, path.join(sortie, 'Chatterville ' + nom), { recursive: true }); console.log(path.join(sortie, 'Chatterville ' + nom)); } else zipper(T, path.join(sortie, `chatterville-${nom.toLowerCase()}-windows.zip`));
+  const nom = villes.map(v => NOMS[v]).join('-'), titre = 'Chatterville ' + nom.replaceAll('-', ' ');
+  const electron = systeme => { const f = `electron-v${ELECTRON}-${systeme}.zip`, z = path.join(os.tmpdir(), f); if (!fs.existsSync(z)) { execFileSync('curl', ['-fsSL', '-o', z + '.part', `https://github.com/electron/electron/releases/download/v${ELECTRON}/${f}`], { stdio: 'inherit' }); fs.renameSync(z + '.part', z); } return z; };
+  const application = A => {
+    fs.mkdirSync(A); copier(path.join(ICI, 'app'), A); console.log(jeu(A + '/jeu'), 'voix');
+    fs.writeFileSync(A + '/package.json', JSON.stringify({ name: 'chatterville-' + nom.toLowerCase(), productName: 'Chatterville ' + nom, version: VERSION, main: 'main.cjs' }));
+  };
+  if (genre === 'pc') {
+    const cache = electron('win32-x64'), D = path.join(T, 'Chatterville ' + nom); fs.mkdirSync(D); process.platform === 'win32' ? execFileSync(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-xf', cache, '-C', D]) : execFileSync('unzip', ['-q', cache, '-d', D]);
+    fs.renameSync(D + '/electron.exe', D + '/Chatterville.exe'); fs.rmSync(D + '/resources/default_app.asar', { force: true });
+    for (const f of fs.readdirSync(D + '/locales')) if (!/^(en-US|fr|es|es-419|tr)\.pak$/.test(f)) fs.rmSync(path.join(D, 'locales', f));
+    application(D + '/resources/app');
+    if (process.platform === 'win32') { fs.cpSync(D, path.join(sortie, 'Chatterville ' + nom), { recursive: true }); console.log(path.join(sortie, 'Chatterville ' + nom)); } else zipper(T, path.join(sortie, `chatterville-${nom.toLowerCase()}-windows.zip`));
+  } else for (const puce of reste[1] ? [reste[1]] : ['arm64', 'x64']) {
+    const D = path.join(T, puce), B = path.join(D, titre + '.app'), C = B + '/Contents', R = C + '/Resources'; fs.mkdirSync(D);
+    execFileSync('unzip', ['-q', electron('darwin-' + puce), 'Electron.app/*', '-d', D]); fs.renameSync(D + '/Electron.app', B);
+    fs.renameSync(C + '/MacOS/Electron', C + '/MacOS/Chatterville'); for (const f of ['default_app.asar', 'electron.icns']) fs.rmSync(path.join(R, f)); fs.copyFileSync(path.join(ICI, 'mac/icone.icns'), R + '/icone.icns');
+    /* le nom des programmes « Electron Helper » ne change pas : Electron les cherche sous ce nom */
+    const dit = { CFBundleDisplayName: titre, CFBundleName: titre, CFBundleExecutable: 'Chatterville', CFBundleIconFile: 'icone.icns', CFBundleIdentifier: 'com.hadrienbasch.chatterville.' + nom.toLowerCase(), CFBundleShortVersionString: VERSION, CFBundleVersion: VERSION, LSApplicationCategoryType: 'public.app-category.educational-games', NSMicrophoneUsageDescription: 'Chatterville listens when you press the microphone button, so you can answer out loud.' };
+    let p = lire(C + '/Info.plist').replace(/\t<key>ElectronAsarIntegrity<\/key>\n\t<dict>[\s\S]*?\n\t<\/dict>\n/, '').replace(/\t<key>NS(AudioCapture|BluetoothAlways|BluetoothPeripheral|Camera)UsageDescription<\/key>\n\t<string>.*<\/string>\n/g, '');
+    for (const [k, v] of Object.entries(dit)) { const q = p.replace(new RegExp(`(<key>${k}</key>\\s*<string>)[^<]*`), (_, a) => a + v); if (!q.includes(v)) throw new Error('Info.plist : ' + k); p = q; }
+    fs.writeFileSync(C + '/Info.plist', p); application(R + '/app');
+    /* signature sans compte Apple : sans elle, un Mac à puce Apple dit que l'application est abîmée */
+    execFileSync(process.env.RCODESIGN || 'rcodesign', ['sign', B], { stdio: ['ignore', 'ignore', 'inherit'] });
+    zipper(D, path.join(sortie, `chatterville-${nom.toLowerCase()}-mac-${puce === 'x64' ? 'intel' : 'apple'}.zip`));
+  }
 }
 fs.rmSync(T, { recursive: true, force: true });
