@@ -58,10 +58,12 @@
 /* Le site laisse le navigateur garder ses fichiers dix minutes : on fait d'abord vérifier le moteur et les textes, sinon une correction tout juste mise
    en ligne n'arrive pas, ou pire, à moitié. Un fichier inchangé ne se retélécharge pas. Nouveau module : l'ajouter à la liste (atelier/essais/fraicheur.mjs le vérifie). */
 (async () => {
-  const l = 'achats ambiance apprendre boutique chapitre chats chemin comprendre decor habitants interface jeu maison micro minou navigateur objets reseau sac sauvegarde tablee'.split(' ').map(m => 'moteur/' + m + '.js').concat('langues/interface.json');
+  const l = 'acheter achats ambiance apprendre boutique chapitre chats chemin comprendre decor habitants interface jeu maison micro minou navigateur objets reseau sac sauvegarde tablee'.split(' ').map(m => 'moteur/' + m + '.js').concat('langues/interface.json');
   await Promise.race([Promise.allSettled(l.map(u => fetch(u, { cache: 'no-cache' }).then(r => r.arrayBuffer()))), new Promise(r => setTimeout(r, 4000))]);
   /* la partie jouée sur un autre appareil se pose avant que le jeu ne lise la sienne ; quoi qu'il arrive, le jeu démarre */
   await import('./moteur/sauvegarde.js').then(m => m.debut()).catch(() => {});
+  /* puis les villes achetées : le retour de la boutique, avec « #achat=… » */
+  await import('./moteur/acheter.js').then(m => m.debut()).catch(() => {});
   /* un module qui n'arrive pas : on recharge, trois fois au plus */
   const s = document.createElement('script'); s.type = 'module'; s.src = 'moteur/jeu.js'; s.onload = () => sessionStorage.removeItem('recharge');
   s.onerror = () => { const n = +sessionStorage.recharge || 0; if (n < 3) { sessionStorage.recharge = n + 1; setTimeout(() => location.reload(), 600 * (n + 1)); } }; document.body.append(s);
