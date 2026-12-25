@@ -87,7 +87,8 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
                 for g_ in (fi, pl):
                     n_ = g_.max() + 1; k = np.bincount(g_[bon], minlength=n_); s_ = np.stack([np.bincount(g_[bon], a[bon, c], n_) for c in range(3)], 1) / np.maximum(k, 1)[:, None]; r_ = ~bon & (k[g_] > 0); a[r_] = s_[g_[r_]]; bon |= r_
     vu = np.zeros(nf, bool); vu[list(vus[o.name])] = True; secours = 0
-    if nom != 'pave':
+    if nom == 'pave': vu &= fn[:, 2] > .9   # le dessus d'une dalle prise entre une table et une devanture : sans cela, un trou noir dans le trottoir
+    if vu.any():
         for a in (a1, a2, a3):   # une face vue mais sans aucune lumière connue prend celle du coin éclairé le plus proche
             l = a.max(1); h = np.zeros(nf); np.maximum.at(h, fi, l); mal = (vu & (h < .012))[fi]; bon = l > .02
             if mal.any() and bon.any(): secours += int(mal.sum()); a[mal] = a[bon][cKDTree(co[vi[bon]]).query(co[vi[mal]], workers=-1)[1]]
@@ -100,7 +101,7 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     ctr = np.zeros((nf, 3)); np.add.at(ctr, fi, co[vi]); ctr /= lt[:, None]; garde &= ~((ctr[:, 1] > 12) & (fn[:, 1] > .25)) & (ctr[:, 2] > -.5) | (nom in ('terre',))
     if nom != 'pave': dit(nom, 'faces vues qui auraient manqué', int((vu & ~garde).sum()), 'coins sans lumière', secours); garde |= vu
     if TOUT: garde[:] = nom != 'terre'
-    if nom == 'pave': garde &= fn[:, 2] > .3   # entre deux pavés, on ne voit que le fond sombre
+    if nom == 'pave': garde &= fn[:, 2] > .3; garde |= vu   # entre deux pavés, on ne voit que le fond sombre
     me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = get(me.loop_triangles, 'loops', nt * 3, np.int32).reshape(-1, 3); tp = get(me.loop_triangles, 'polygon_index', nt, np.int32); tl = tl[garde[tp]]
     if not len(tl): continue
     key = np.concatenate([vi[:, None], np.round(cn * 12).astype(np.int32)], 1); used = np.unique(tl); _, inv = np.unique(key[used], axis=0, return_inverse=True); inv = inv.ravel(); m = inv.max() + 1; pw = (ar[fi] + 1e-7)[used]; tw = np.bincount(inv, pw, m)

@@ -1,5 +1,5 @@
 """Istanbul, Kuzguncuk : maisons de bois à encorbellement (cumba), grand platane, fontaine de marbre ; au fond le Bosphore, un vapur, la mosquée et le pont."""
-from kit import *
+from kit import *; from mobilier import *
 G = [(-24.5, -1.6), (-16, 5.6), (-5.2, 7.4)]; D = [(5.2, 7.4), (16, 5.6), (24.5, -1.6)]; BL = '#fbf5e6'
 def planches(B, w, z0, z1, trous, c, y=0.):
     """bardage : des planches couchées qui se recouvrent ; un morceau court est coupé en deux, pour garder un sommet éclairé entre deux fenêtres"""
@@ -87,23 +87,12 @@ def arriere(B):
         if abs(xm) < 12.5: continue
         h = 4.2 + rnd.uniform(-.4, .8) + 1.8 * min(1, (abs(xm) - 12) / 9); c = nuance(rnd.choice(('#e9c46a', '#d98a78', '#8fb5b0', '#f1e4c8', '#a9b98a', '#c98a9a')), .05); B.box('crepi', xm, 15.6, 0, w - .08, 3, h, c, .03); B.pousse(Matrix.Translation((xm, 14.1, 0))); pan(B, w, 1.7, .9, h, 'tuile', '#b9583a', -.35); B.tire(); B.box('mat', xm, 16.2, h + .8, w, 1.9, .06, '#a8502f', 0); [B.box('peinture', x - w + w * (k + .5) / 3, 14.07, h - 1.85, .74, .05, 1.4, BL, .01) for k in range(3)]; [B.box('vitre_allumee' if rnd.random() < .3 else 'vitre', x - w + w * (k + .5) / 3, 14.03, h - 1.75, .52, .04, 1.2, '#ffc774' if rnd.random() < .3 else '#39464f', 0) for k in range(3)]
     for k in range(26): x = rnd.choice((-1, 1)) * rnd.uniform(8.5, 29); B.feuilles(x, 18.5 + rnd.uniform(-1, 2), 3 + rnd.uniform(-1, 1.6) * (abs(x) > 12) - (abs(x) < 12), rnd.uniform(1.1, 1.8), rnd.choice((('#6f8f45', '#87a552', '#577a3b'), ('#4f7446', '#638a52', '#40633a'), ('#d86aa8', '#e98cc0', '#c4549a'))), 900, .13)
-def cesme(B, x, y):
-    """fontaine de quartier : marbre, arc brisé et carreaux d'Iznik"""
-    m = '#ece4d6'; f = '#cfc3ae'; B.box('pierre', x, y + .1, 0, 3.0, 1.9, .14, f, .02); B.box('pierre', x, y + .4, .14, 2.4, .9, 2.7, m, .03); [B.box('pierre', x + s * 1.12, y - .1, .14, .26, .26, 2.6, m, .03) for s in (-1, 1)]; B.box('pierre', x, y + .25, 2.8, 2.9, 1.4, .16, f, .03); B.box('pierre', x, y + .3, 2.96, 2.5, 1.1, .2, m, .03)
-    ogive = lambda r, h, z: [(x - r, z), (x + r, z)] + [(x + r * math.cos(t), z + h + r * 1.15 * math.sin(t)) for t in np.linspace(0, math.pi, 15)]
-    B.prisme('peinture', ogive(.86, 1.05, .75), y - .1, y - .05, f); B.prisme('peinture', ogive(.74, 1.05, .8), y - .14, y - .1, '#f6f2e8')
-    for i in range(5):
-        for j in range(5):
-            u, v = -.52 + i * .26, 1.02 + j * .26
-            if u * u + max(0, v - 1.75) ** 2 < .42: B.box('peinture', x + u, y - .15, v - .11, .235, .02, .235, ('#1f6f9a', '#eef4f2')[(i + j) % 2], .006); B.boule('peinture', x + u, y - .163, v, .05, ('#eef4f2', '#c8372f')[(i + j) % 2], (1, .25, 1), 1)
-    B.box('pierre', x, y - .42, .14, 1.7, .62, .55, m, .04); B.box('mat', x, y - .42, .67, 1.4, .4, .04, '#4aa3b5', 0); B.tube('metal', [(x, y - .12, 1.0), (x, y - .3, 1.02), (x, y - .36, .94)], .03, '#d8a94a', 8); B.tour('mat', x, y + .3, 3.16, [(1.0, 0), (.8, .25), (.4, .5), (.06, .62)], '#7d8b94', 8, False); B.tour('metal', x, y + .3, 3.76, [(.06, 0), (.08, .1), (.01, .4)], '#d8a94a', 8)
-    for q in (-1.0, 0, 1.0): B.obstacle(x + q, y - .1, .75)
 def table_basse(B, x, y, c, n=3, dec=.4):
     """petite table ronde, tabourets bas en paille, verres de thé"""
     B.tour('metal', x, y, .5, [(.4, 0), (.43, .03), (.4, .035)], '#c98a3a', 22); [B.tube('bois', [(x + .24 * math.cos(a), y + .24 * math.sin(a), 0), (x - .16 * math.cos(a), y - .16 * math.sin(a), .5)], .02, '#6d4527', 6) for a in (.5, 2.1, 3.7, 5.3)]
     for k in range(n):
         a = dec + k * 2 * math.pi / n; u, v = x + .8 * math.cos(a), y + .8 * math.sin(a); B.box('bois', u, v, .34, .36, .36, .05, c, .015); B.box('tissu', u, v, .385, .3, .3, .03, '#e3c27a', .01); [B.box('bois', u + p * .14, v + q * .14, 0, .05, .05, .35, c, .008) for p in (-1, 1) for q in (-1, 1)]
-        p, q = x + .22 * math.cos(a), y + .22 * math.sin(a); B.tour('peinture', p, q, .537, [(.06, 0), (.065, .01)], '#fbf6ea', 12); B.tour('peinture', p, q, .547, [(.024, 0), (.03, .03), (.021, .06), (.032, .1)], '#b8401f', 10)
+        p, q = x + .22 * math.cos(a), y + .22 * math.sin(a); the(B, p, q, .537)
     B.obstacle(x, y, .95)
 def construire(B):
     B.fumees = []; ab, lob, osb = 'AbrilFatface-Regular.ttf', 'Lobster-Regular.ttf', 'OldStandard-Bold.ttf'
@@ -120,23 +109,18 @@ def construire(B):
     B.box('pierre', 0, 12.0, -.1, 26, .55, .3, '#d9cdb8', .03); [B.tour('metal', x, 11.95, .2, [(.13, 0), (.11, .1), (.09, .4), (.15, .48), (.1, .58)], '#2f3b40', 12) for x in np.linspace(-6, 6, 7)]; [B.tube('metal', [(x + t * 2, 11.95, .62 - .22 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 9)], .025, '#2f3b40', 5) for x in np.linspace(-6, 4, 6)]
     bosphore(B); arriere(B); cesme(B, fx, fy)
     # le platane et le jardin de thé
-    px, py = -5.6, 2.4; pt = ('#7fa64a', '#97bb5c', '#64883a', '#b3cc6e'); B.tour('bois', px, py, 0, [(.72, 0), (.5, .3), (.42, 1.0), (.4, 2.2), (.3, 3.4)], '#9a8a72', 14); [B.boule('mat', px + .4 * math.cos(a), py + .4 * math.sin(a), h, .14, rnd.choice(('#cfc3a4', '#7f7058')), (1, 1, 1.5), 1) for a, h in ((-1.6, .9), (-2.2, 1.6), (-1.1, 1.5), (-1.8, 2.3), (-.8, 2.1))]; arbre(B, px, py, 6.6, 2.7, pt, tronc='#9a8a72', n=3600, grille=False); B.obstacle(px, py, .8)
+    px, py = -5.6, 2.4; pt = ('#7fa64a', '#97bb5c', '#64883a', '#b3cc6e'); B.tour('bois', px, py, 0, [(.72, 0), (.5, .3), (.42, 1.0), (.4, 2.2), (.3, 3.4)], '#9a8a72', 14); [B.boule('mat', px + .4 * math.cos(a), py + .4 * math.sin(a), h, .14, rnd.choice(('#cfc3a4', '#7f7058')), (1, 1, 1.5), 1) for a, h in ((-1.6, .9), (-2.2, 1.6), (-1.1, 1.5), (-1.8, 2.3), (-.8, 2.1))]; arbre(B, px, py, 6.6, 2.7, pt, tronc='#9a8a72', n=3600, grille=False, port='platane'); B.obstacle(px, py, .8)
     B.tour('pierre', px, py, 0, [(1.15, 0), (1.15, .32), (.95, .33), (.95, .2)], '#cfc3ae', 16, False); B.obstacle(px, py, 1.15)
     for x, y, c in ((-8.6, 2.2, '#c23a2a'), (-7.6, 4.4, '#2f7a86'), (-3.0, 4.6, '#c23a2a'), (-10.6, 3.9, '#d9962b')): table_basse(B, x, y, c)
-    B.box('bois', -1.6, 6.15, 0, 1.5, .6, .8, '#7a4f30', .02); B.box('tissu', -1.6, 6.13, .8, 1.6, .7, .03, '#c23a2a', .01); B.box('tissu', -1.6, 5.78, .5, 1.6, .02, .32, '#c23a2a', .004); [B.tour('peinture', -1.2 + k * .13, 6.0, .83, [(.024, 0), (.03, .03), (.021, .06), (.032, .1)], '#dfe9e6', 10) for k in range(5)]; B.obstacle(-1.6, 6.1, .8); theiere(B, -1.95, 6.05, .83, '#f3ead8')
-    er = ('#d86aa8', '#e98cc0', '#c4549a', '#f0a8d0'); arbre(B, 14.0, 1.1, 4.9, 1.9, er, n=2000); arbre(B, -13.6, .9, 4.6, 1.7, er, n=1800); banc(B, 14.0, -.3, 0, '#2f6b6a'); banc(B, -13.6, -.5, 0, '#2f6b6a')
+    comptoir_the(B, -1.6, 6.15)
+    er = ('#d86aa8', '#e98cc0', '#c4549a', '#f0a8d0'); arbre(B, 14.0, 1.1, 4.9, 1.9, er, n=2000, port='nuage'); arbre(B, -13.6, .9, 4.6, 1.7, er, n=1800, port='nuage'); banc(B, 14.0, -.3, 0, '#2f6b6a'); banc(B, -13.6, -.5, 0, '#2f6b6a')
     for x, y in ((-10.0, 5.1), (2.6, 6.6), (7.5, 5.0), (15.0, 4.1), (-16.2, 1.6)): reverbere(B, x, y, 3.1, '#26383c')
     fn = ('#c8372f', '#fbf5e6', '#1f7f8f', '#e9b53a'); fanions(B, (-10.0, 5.1, 3.6), (2.6, 6.6, 3.6), fn, .4, 24); fanions(B, (2.6, 6.6, 3.6), (7.5, 5.0, 3.6), fn, .4, 14)
-    etal(B, 18.6, -5.0, -.5, '#1f7f8f', '#fbf5e6'); etal(B, -17.0, -2.6, .55, '#4f7a3a', '#fbf5e6')
-    # la charrette à simit
-    sx, sy = 7.5, .1; B.box('bois', sx, sy, .55, 1.2, .62, .5, '#c8372f', .02); B.box('peinture', sx, sy - .32, .68, 1.0, .02, .22, '#f3c23c', .004); B.texte('mat', 'SİMİT', ab, sx, sy - .34, .79, .15, '#8a1f1a', .8, .01); B.box('vitre', sx, sy + .1, 1.05, 1.1, .3, .02, '#8fb0b8', 0); [B.box('bois', sx + s * .56, sy + q, 1.05, .05, .05, .85, '#c8372f', .008) for s in (-1, 1) for q in (-.27, .27)]; B.box('bois', sx, sy, 1.9, 1.35, .8, .07, '#f3c23c', .02)
-    for k in range(4):
-        for j in range(3): B.tour('mat', sx - .42 + k * .28, sy - .1 + .14 * (j % 2), 1.08 + j * .075, [(.07, .0), (.12, .0), (.135, .03), (.12, .065), (.07, .065), (.055, .03), (.07, 0)], nuance('#b9702f', .12), 14)
-    for s in (-1, 1): B.pousse(Matrix.Translation((sx + s * .42, sy - .36, .34)) @ Matrix.Rotation(math.pi / 2, 4, 'X')); B.tour('bois', 0, 0, -.03, [(.3, 0), (.34, 0), (.34, .06), (.3, .06), (.3, 0)], '#3a2a20', 20, False); [B.tube('bois', [(-.3 * math.cos(a), -.3 * math.sin(a), 0), (.3 * math.cos(a), .3 * math.sin(a), 0)], .015, '#e9c46a', 5) for a in np.linspace(0, math.pi, 5)[:-1]]; B.tire()
-    B.obstacle(sx, sy, .95)
-    ardoise_menu(B, -4.6, 5.9, .1, 'Çay'); ardoise_menu(B, 9.7, 5.5, -.1, 'Börek'); velo(B, 13.6, 4.4, 0, -.25, '#1f7f8f'); boite = (17.8, 2.4); B.box('peinture', *boite, .5, .5, .4, .75, '#e9b53a', .04); B.box('metal', *boite, 0, .08, .08, .5, '#3a3d3f', .01); B.texte('mat', 'PTT', ab, boite[0], boite[1] - .21, .85, .16, '#1f4f8a', .4, .01); B.obstacle(*boite, .4)
+    etal(B, 18.6, -5.0, -.5, '#1f7f8f', '#fbf5e6', paniers='istanbul'); etal(B, -17.0, -2.6, .55, '#4f7a3a', '#fbf5e6', paniers='manav')
+    charrette_simit(B, 7.5, .1)
+    ardoise_menu(B, -4.6, 5.9, .1, 'Çay'); ardoise_menu(B, 9.7, 5.5, -.1, 'Börek'); velo(B, 13.6, 4.0, 0, -.25, '#1f7f8f'); boite_ptt(B, 17.8, 2.4)
     for x, y in ((-5.6, 6.2), (5.7, 6.2), (-15.6, 3.6), (-19.4, .4), (11.2, 5.0), (19.6, .2), (3.6, 7.6), (-3.6, 7.7)): pot(B, x, y, .29, .46, rnd.choice((('#e9432f', '#ff8fb0'), ('#e98cc0', '#ffffff'), ('#c8372f', '#f3c23c'))), rnd.choice(('#b8623c', '#1f7f8f', '#d9cdb8')))
+    muret_fleuri(B, ('#d86aa8', '#c8372f', '#f3c23c', '#ffffff'))
     for s in (-1, 1):
         B.box('pierre', s * 18, -8.6, 0, 12.8, .5, .7, '#cfc3ae', .04); B.box('pierre', s * 18, -8.6, .7, 12.9, .62, .1, '#e6dccb', .03)
-        for k in range(20): B.feuilles(s * (12 + k * .62), -9.5, .75 + rnd.uniform(0, .3), rnd.uniform(.45, .7), ('#5c8c45', '#7bab57', '#4a7638'), 220, .1, fleurs=(rnd.choice(('#d86aa8', '#c8372f', '#f3c23c', '#ffffff')),), nf=150)
 INFOS = dict(cle='istanbul', jour=dict(az=-146, el=40, force=4.8, sol='#ffe0b0', ciel=('#7dbbe0', '#fbe6c8'), amb='#b4d2ea', brume='#e9e4d8'), soir=dict(ciel=('#34407c', '#f59a6c'), brume='#8f7096'), marche=[[-19, 18.5], [-7.6, 5.9]])
