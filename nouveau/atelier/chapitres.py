@@ -15,7 +15,9 @@ QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 
 QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 QUI |= {'Basile': 'basile', 'Sacha': 'sacha'}   # Montmartre, chapitre 3
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
-NOMS = ['Misse', 'Stockholm']   # des noms propres qui ne parlent pas : le mot à mot les laisse tels quels
+NOMS = ['Misse', 'Stockholm', 'R']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
+# ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français
+MOT = {'en': r"[^\W\d_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W\d_]+'?"}
 
 def lignes(nom):
     """toutes les lignes de tableau d'un fichier, avec le titre qui les précède"""
@@ -23,7 +25,7 @@ def lignes(nom):
     if not os.path.exists(TEXTES + nom + '.md'): return   # le niveau 2 et les bavardages sont facultatifs
     for l in open(TEXTES + nom + '.md', encoding='utf-8'):
         if l.startswith('## '): titre = l[3:].strip(); scene += 1
-        elif l.startswith('| ') and not re.match(r'\| (Qui|Moment|Suédois|---)', l): yield scene, titre, [c.strip() for c in l.strip().strip('|').split('|')]
+        elif l.startswith('| ') and not re.match(r'\| (Qui|Moment|Mot|Suédois|---)', l): yield scene, titre, [c.strip() for c in l.strip().strip('|').split('|')]
 
 def repliques(nom, aides):
     out, rang = {}, {}
@@ -42,18 +44,22 @@ def bavardages(nom, aides):
     assert len({len(m) for l in out.values() for m in l}) <= 1, nom   # tous à un niveau, ou tous à deux
     return out
 
-def lexique(nom, aides):
-    """le mot à mot d'une langue pour grand débutant (<nom>-mots.md) : {mot ou expression: [un sens par langue d'aide, « se lit »]} et les remarques, dans les mêmes langues ; rien si le fichier n'existe pas"""
+def lexique(nom, aides, selit):
+    """le mot à mot d'une langue (<nom>-mots.md) : {mot ou expression: [un sens par langue d'aide, et « se lit » si la ville l'écrit]} et les remarques, dans les mêmes langues ; rien si le fichier n'existe pas"""
     mots, notes = {}, {}
     for _, titre, (m, *textes) in lignes(nom + '-mots'):
-        l, n = (mots, len(aides) + 1) if titre == 'Mots' else (notes, len(aides))
+        l, n = (mots, len(aides) + selit) if titre == 'Mots' else (notes, len(aides))
         assert m == m.lower() and m not in l and len(textes) == n and all(textes), (nom, titre, m, textes); l[m] = textes
     assert set(notes) <= set(mots), set(notes) - set(mots); return mots, notes
 
-def sans_sens(mots, noms, textes):
-    """les mots des répliques qui manquent au lexique ; une expression (« hej då ») compte pour ses mots"""
-    connus = {w for m in mots for w in m.split()} | {w for n in noms for w in re.findall(r"[^\W\d_]+", n.lower())}
-    return sorted({w for t in textes for w in re.findall(r"[^\W\d_]+", re.sub(r'\{\w+\}', '', t).lower())} - connus)
+def decouper(texte, langue):
+    return re.findall(MOT.get(langue, r"[^\W\d_]+"), re.sub(r'\{[^}]+\}', '', texte).replace('’', "'").lower())
+
+def mots_du_chapitre(mots, noms, textes, langue):
+    """les entrées du lexique qui servent dans ce chapitre ; s'arrête si un mot n'a pas de sens (une expression, « hej då », compte pour ses mots)"""
+    connus = {w for m in mots for w in decouper(m, langue)} | {w for n in noms for w in decouper(n, langue)}
+    dits = {w for t in textes for w in decouper(t, langue)}; assert dits <= connus, ('sans sens', sorted(dits - connus))
+    return {m: q for m, q in mots.items() if set(decouper(m, langue)) <= dits}
 
 def voix(langue, *textes):
     """les enregistrements déjà faits (audio/<langue>/index.json, clé « qui|texte ») des répliques dont le texte n'a pas changé ; seuls les fichiers « -h » viennent d'une offre qui permet la vente"""
@@ -69,13 +75,13 @@ if __name__ == '__main__':
             f = f'{nom}-{n}'; a, b = repliques(f, colonnes), repliques(f + '-niveau2', colonnes); assert not b or {k: v[0] for k, v in a.items()} == {k: v[0] for k, v in b.items()}, f
             d = {'langue': langue, 'aides': aides, 'repliques': {k: {'qui': a[k][0], 'niveaux': [a[k][1]] + ([b[k][1]] if b else [])} for k in a}, 'bavardages': bavardages(f + '-bavardages', colonnes)}
             if ville in SELIT: d['selit'] = SELIT[ville]
-            mots, notes = lexique(nom, aides)
+            mots, notes = lexique(nom, aides, ville in SELIT)
             if mots:
                 noms = [q['nom'] for q in json.load(open(ICI + '/../personnages/personnages.json', encoding='utf-8')).values() if q.get('nom')] + list(QUI) + NOMS
-                oubli = sans_sens(mots, noms, [r['niveaux'][0][0] for r in d['repliques'].values()] + [m[0][0] for l in d['bavardages'].values() for m in l]); assert not oubli, ('sans sens', f, oubli)
-                d['mots'], d['remarques'] = mots, notes; h = json.load(open(ICI + f'/../histoires/{ville}-{n}.json', encoding='utf-8'))
-                for k, faux in h['rappels'].items(): assert a[k][0] == 'joueur' and all(x in a if '.' in x else x in mots for x in faux), ('rappel', k, faux)
-                assert all(k in a for k in h['cartes']), 'cartes'
+                d['mots'] = mots_du_chapitre(mots, noms, [t[0] for r in d['repliques'].values() for t in r['niveaux']] + [t[0] for l in d['bavardages'].values() for m in l for t in m], langue)
+                d['remarques'] = {m: t for m, t in notes.items() if m in d['mots']}; h = json.load(open(ICI + f'/../histoires/{ville}-{n}.json', encoding='utf-8'))
+                for k, faux in h.get('rappels', {}).items(): assert a[k][0] == 'joueur' and all(x in a if '.' in x else x in mots for x in faux), ('rappel', k, faux)
+                assert all(k in a for k in h.get('cartes', [])), 'cartes'
             d['voix'] = voix(langue, *[(r['qui'], t[0]) for r in d['repliques'].values() for t in r['niveaux']], *[(q, t[0]) for q, l in d['bavardages'].items() for m in l for t in m])
             with open(SORTIE + f'{ville}-{n}.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
             print(ville, n, len(a), 'répliques,', len(d['bavardages']), 'habitants bavards,', len(d['voix']), 'voix'); n += 1

@@ -1,7 +1,7 @@
 /* Les chats errants de la place : on leur parle, on les nourrit, et quand ils ont trois cœurs on peut leur demander de vivre avec soi. Un chat adopté suit le joueur sur la place et vit dans sa maison.
    Rien ne tourne mal : un chat qui n'a pas mangé attend, il ne s'en va pas. Ce ne sont pas les chats de l'histoire (« chat », Marmalade), que ce module ne touche pas.
    Leur état est dans « chatter_sac_<ville> » (moteur/achats.js) ; le squelette et les attitudes dans moteur/minou.js. */
-import * as IU from './interface.js'; import * as AC from './achats.js'; import * as BO from './boutique.js';
+import * as IU from './interface.js'; import { bruit } from './ambiance.js'; import * as AC from './achats.js'; import * as BO from './boutique.js';
 const { $, el, phrase, u, lire } = AC, COEURS = 3, REPAS = ['poisson', 'croquettes'];
 /* [robe, promenade…] ; le numéro d'un chat est sa place dans la liste : en ajouter à la fin */
 const ERRANTS = {
@@ -49,7 +49,7 @@ const attendre = f => new Promise((oui, non) => { rompre = non; f(v => { if (rom
 export function arreter() { if (rompre) { const r = rompre; rompre = null; r(ARRET); } }
 const proposer = l => attendre(ok => J.reponses(l.map((t, i) => [t, () => { J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), 400); }]), true));
 /* le chat miaule dans la langue de la ville ; en dessous, ce qu'il fait, dans la langue du joueur */
-const raconte = (t, cri = 'miaou') => { const m = phrase(cri); J.dlg.libre = 0; J.dlg.p.parle = .8; J.bulle([m[0], t, m[2]]); }, coeurs = c => '♥'.repeat(Math.min(COEURS, c.coeurs)) + '♡'.repeat(Math.max(0, COEURS - c.coeurs));
+const raconte = (t, cri = 'miaou') => { const m = phrase(cri); bruit(cri); J.dlg.libre = 0; J.dlg.p.parle = .8; J.bulle([m[0], t, m[2]]); }, coeurs = c => '♥'.repeat(Math.min(COEURS, c.coeurs)) + '♡'.repeat(Math.max(0, COEURS - c.coeurs));
 export async function parler(p) { try { await causer(p); } catch (e) { if (e !== ARRET) throw e; return; } finally { p.pose = 'assis'; } if (J.dlg) J.fermer(); }
 async function causer(p) {
   const c = etat(p.n), auj = AC.jour(); let dit = c.adopte ? repu(c) ? u('repu') : u('afaim').replace('{x}', c.nom) : c.coeurs >= COEURS ? u('pret') : c.coeurs ? u('frotte') : u('peur'), cri = c.adopte && repu(c) ? 'ronron' : 'miaou'; p.pose = 'assis';

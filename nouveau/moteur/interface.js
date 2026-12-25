@@ -6,7 +6,9 @@ const garde = { lire: k => { try { return localStorage.getItem(k); } catch (e) {
 
 /* ---------- les sons : quelques notes douces, fabriquées sur place (aucun fichier) ---------- */
 let ctx = null, muet = garde.lire('chatter_son') === '0', voixEnCours = null;
-const reveil = () => { if (muet) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); } catch (e) { ctx = null; } };
+/* un seul contexte audio pour toute la page ; ambiance.js s'en sert aussi */
+export const contexte = () => ctx;
+const reveil = () => { try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); } catch (e) { ctx = null; } };
 addEventListener('pointerdown', reveil, true); addEventListener('keydown', reveil, true);
 function note(f, { d = .09, v = .05, quand = 0, forme = 'sine', glisse = 1 } = {}) {
   if (muet || !ctx || ctx.state !== 'running') return; const t = ctx.currentTime + quand, o = ctx.createOscillator(), g = ctx.createGain();
@@ -46,7 +48,13 @@ export function ecrire(el, qui) {
 export const attendre = () => { if (ecrit) tous('#reponses button').forEach(x => { x.disabled = true; }); };
 export const passer = () => { if (!ecrit) return false; ecrit.fin(); return true; };
 addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && passer()) e.preventDefault(); }, true);
-$('#parole').addEventListener('pointerdown', () => passer());
+/* quand il n'y a qu'à lire, toucher la bulle (ou Espace, Entrée) fait la suite ; pas le même geste que celui qui finit la phrase */
+let finie = false; $('#parole').addEventListener('pointerdown', () => { finie = passer(); });
+const enchainer = () => { const l = tous('#reponses .rep'), b = l.length === 1 && l[0]; if (!b || b.dataset.suite !== '1' || b.disabled) return false; b.click(); return true; };
+$('#bulle').addEventListener('click', e => { if (!finie && !e.target.closest('.mot,button,.voile')) enchainer(); });
+addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.defaultPrevented && document.activeElement === document.body && enchainer()) e.preventDefault(); });
+/* les premiers pas : au téléphone, une phrase dit comment marcher et parler, jusqu'à la première conversation */
+document.body.classList.toggle('premierspas', !garde.lire('chatter_sait')); export const sait = () => { if (document.body.classList.contains('premierspas')) { document.body.classList.remove('premierspas'); garde.ecrire('chatter_sait', 1); } };
 
 /* ---------- l'invitation à parler, au-dessus de l'habitant le plus proche ---------- */
 let agir = null; const inv = $('#invite');
@@ -58,7 +66,7 @@ inv.onclick = () => agir && agir();
 
 /* ---------- les textes de l'interface, dans la langue du joueur ---------- */
 let T = null; const textes = () => (T && T[$('#mission').lang] || {}).iu || {};
-function traduire() { const u = textes(); tous('[data-t]').forEach(e => { let v = u[e.dataset.t]; if (v == null) return; e.lang = $('#mission').lang; if (e.id === 'son') v = muet ? u.son_non : u.son_oui; if (e.dataset.ta) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); $('#accueil').dataset.pret = 1; }
+export function traduire() { const u = textes(); tous('[data-t]').forEach(e => { let v = u[e.dataset.t]; if (v == null) return; e.lang = $('#mission').lang; if (e.id === 'son') v = muet ? u.son_non : u.son_oui; if (e.dataset.ta) { e.setAttribute('aria-label', v); e.title = v; } else e.textContent = v; }); $('#accueil').dataset.pret = 1; }
 fetch('langues/interface.json').then(r => r.json()).then(j => { T = j; traduire(); });
 const suivre = (el, f, o) => new MutationObserver(f).observe(el, o);
 suivre($('#mission'), traduire, { attributes: true, attributeFilter: ['lang'] });
