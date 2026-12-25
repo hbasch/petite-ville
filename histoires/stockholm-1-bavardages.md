@@ -49,3 +49,11 @@
 | Au début | Je débute | God dag! Välkommen! | Bonjour ! Bienvenue ! | Good day! Welcome! | ¡Buenos días! ¡Pase, pase! | gou DA ! VÈL-ko-menn |
 | Plus tard | Je débute | Var är Misse? | Où est Misse ? | Where is Misse? | ¿Dónde está Misse? | VAR è MIS-sé |
 | Le soir | Je débute | Kom, Misse! God natt! | Viens, Misse ! Bonne nuit ! | Come, Misse! Good night! | ¡Ven, Misse! ¡Buenas noches! | KOMM, MIS-sé ! gou NATT |
+
+## Misse, le chat
+
+| Moment | Niveau | Suédois | Aide en français | Aide en anglais | Aide en espagnol | Se lit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Au début | Je débute | Mjau! | Miaou ! | Meow! | ¡Miau! | MYAOU |
+| Plus tard | Je débute | Mjau! Mjau! | Miaou ! Miaou ! | Meow! Meow! | ¡Miau! ¡Miau! | MYAOU ! MYAOU |
+| Le soir | Je débute | Mjau… | Miaou… | Meow… | Miau… | MYAOU |

@@ -1,4 +1,4 @@
-/* Le squelette des chats qu'on adopte (personnages/modeles/minou.glb, fait par atelier/chats.py) : un corps, une tête, une queue en deux morceaux et quatre pattes, avec leurs attitudes. */
+/* Le squelette des chats, ceux qu'on adopte et Misse (personnages/modeles/minou.glb, fait par atelier/chats.py) : un corps, une tête, une queue en deux morceaux et quatre pattes, avec leurs attitudes. */
 import * as T from './lib/three.module.min.js';
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /* le chat du modèle est debout, tourné vers +z, les pattes posées à y = 0 (mesures en unités du modèle) */
@@ -17,7 +17,7 @@ export function squelette(mesh, matiere) {
 /* [descente, corps, pattes avant, pattes arrière, tête, queue, bout] ; angle positif : vers l'avant et le bas */
 const POSES = { debout: [0, 0, 0, 0, 0, 0, 0], assis: [-.17, -.55, .55, -1.3, .42, -.95, -.5], dort: [-.225, .04, -1.45, -1.45, .5, -1.5, -.6], mange: [-.03, .3, -.3, .1, .3, -.1, 0], joue: [-.1, .35, -1, .1, -.2, .2, .3] };
 export function pose(p, dt) {
-  const { O, v } = p.R.minou, t = p.t, w = Math.min(1, p.vit / 1.2), V = POSES[w > .06 ? 'debout' : p.pose || 'debout'], e = 1 - Math.exp(-dt * 7); for (let i = 0; i < 7; i++) v[i] += (V[i] - v[i]) * e;
+  const { O, v } = p.R.minou, t = p.t, w = Math.min(1, p.vit / 1.2), V = POSES[w > .06 ? 'debout' : p.pose || p.c.pose || 'debout'], e = 1 - Math.exp(-dt * 7); for (let i = 0; i < 7; i++) v[i] += (V[i] - v[i]) * e;
   p.ph += dt * (3 + p.vit * 4.2) * (w > .02 ? 1 : 0); const a = Math.sin(p.ph) * .55 * w, r = 1 - w, dort = p.pose === 'dort' && r, mange = p.pose === 'mange' && r; O.racine.position.y = v[0] + Math.abs(Math.sin(p.ph)) * .02 * w; O.corps.rotation.x = v[1]; O.corps.scale.setScalar(1 + Math.sin(t * (dort ? 1.3 : 2.2)) * (dort ? .022 : .01));
   O.avG.rotation.x = v[2] + a; O.avD.rotation.x = v[2] - a; O.arG.rotation.x = v[3] - a; O.arD.rotation.x = v[3] + a;
   const cible = p.regarde && !mange ? Math.max(-.7, Math.min(.7, Math.atan2(Math.sin(Math.atan2(p.regarde.x - p.x, p.y - p.regarde.y) - p.G.rotation.y), Math.cos(Math.atan2(p.regarde.x - p.x, p.y - p.regarde.y) - p.G.rotation.y)))) : dort ? 0 : Math.sin(t * .5) * .3 * r;

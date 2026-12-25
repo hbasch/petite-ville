@@ -72,7 +72,7 @@ export async function habitant(id, c, base) {
   const ici = { value: new T.Vector3(.8, .8, .8) }, vif = { value: 0 }, amb = { value: new T.Vector3(.4, .4, .4) }, lampe = { value: new T.Vector3(0, .5, .5) }, u = { carte: { value: carte }, temps: commun.temps, dehors: commun.dehors, ici, amb, lampe, solC: commun.solC, ombres: commun.ombres, vif, expo: commun.expo, style: commun.style, soir: commun.soir }, m = mat(COULEUR, u), G = new T.Group(), M = new T.Group(); G.add(M);
   /* le chat n'a pas de squelette de marche : il reste entier */
   let R = null, corps; if (c.fixe) { const g = mesh.geometry.clone(); flottants(g); g.applyMatrix4(mesh.matrixWorld); if (!g.attributes.normal) g.computeVertexNormals(); g.computeBoundingBox(); corps = new T.Mesh(g, m); corps.frustumCulled = false; R = { sk: corps, bb: g.boundingBox, H: g.boundingBox.max.y - g.boundingBox.min.y }; }
-  else { const g = mesh.geometry; mesh.geometry = g.clone(); flottants(mesh.geometry); mesh.geometry.applyMatrix4(mesh.matrixWorld); R = c.minou ? MI.squelette(mesh, m) : squelette(mesh, c, m); mesh.geometry = g; corps = R.sk; }
+  else { const g = mesh.geometry; mesh.geometry = g.clone(); flottants(mesh.geometry); mesh.geometry.applyMatrix4(mesh.matrixWorld); R = c.minou || c.felin ? MI.squelette(mesh, m) : squelette(mesh, c, m); /* minou : un chat errant (chats.js) ; felin : un chat de l'histoire, à qui l'on parle comme à un habitant */ mesh.geometry = g; corps = R.sk; }
   const k = c.h / R.H; M.scale.setScalar(k); M.add(corps); corps.position.set(-(R.bb.min.x + R.bb.max.x) / 2, -R.bb.min.y, -(R.bb.min.z + R.bb.max.z) / 2);
   const jumeau = (mm, ordre) => { const o = corps.isSkinnedMesh ? new T.SkinnedMesh(corps.geometry, mm) : new T.Mesh(corps.geometry, mm); if (o.isSkinnedMesh) o.bind(corps.skeleton, corps.bindMatrix); o.position.copy(corps.position); o.frustumCulled = false; o.renderOrder = ordre; M.add(o); return o; };
   const op = { value: .4 }, teinte = { value: new T.Color(.16, .13, .26) };
@@ -89,7 +89,7 @@ export function poserLumiere(...a) { L = lireLumiere(...a); }
 export function lumiere(x, y, M = L) { const L = M, f = L.f, u = Math.max(0, Math.min(L.w - 1.01, (x - f[0]) / (f[1] - f[0]) * L.w - .5)), v = Math.max(0, Math.min(L.h - 1.01, (f[3] - y) / (f[3] - f[2]) * L.h - .5)), i = u | 0, j = v | 0, a = u - i, b = v - j, o = [0, 0, 0]; for (let c = 0; c < 3; c++) { const g = (X, Y) => (L.d[(Y * L.w + X) * 4 + c] / 255) ** 2 * L.k; o[c] = (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b; } return o; }
 const borne = (v, m) => Math.max(-m, Math.min(m, v)), tour = a => Math.atan2(Math.sin(a), Math.cos(a));
 /* un bras : `angle` le long du corps au repos (jamais dans le corps), balancé en marchant, coude plié ; `s` = 1 à gauche, -1 à droite */
-const PLI = new T.Vector3(), Qz = new T.Quaternion(), HAUT = new T.Vector3(0, 0, 1);
+const PLI = new T.Vector3(), Qz = new T.Quaternion(), PENCHE = new T.Quaternion(), HAUT = new T.Vector3(0, 0, 1), DROITE = new T.Vector3(1, 0, 0);
 function bras(p, b, a, s, pas, t, w) {
   const o = p.R.os; let angle = o.repos + .05 * w + Math.sin(t * 2.1) * .015, avant = pas * .7 * w - .05, pli = .18 + .35 * w + Math.max(0, -pas) * .3 * w, dehors = -.1; const k = p.bavard = (p.bavard || 0) + ((p.parle > 0 ? 1 : 0) - (p.bavard || 0)) * .06;
   avant -= k * (.22 + Math.sin(t * 3.1) * .1); pli += k * (.75 + Math.sin(t * 4.3) * .28);
@@ -108,6 +108,31 @@ export function animer(p, dt) {
   let ry = Math.sin(t * .4) * .12 * r, rx = 0; if (p.regarde) { ry = borne(tour(Math.atan2(p.regarde.x - p.x, -(p.regarde.y - p.y)) - G.rotation.y), .7); } if (p.parle > 0) { p.parle -= dt; rx = Math.sin(t * 9) * .06; }
   O.tete.rotation.x += (rx - O.tete.rotation.x) * Math.min(1, dt * 9); O.tete.rotation.y += (ry - O.tete.rotation.y) * Math.min(1, dt * 6); O.tete.rotation.z = Math.sin(t * .9) * .03 * r + Math.sin(ph) * .03 * w;
   O.jambeG.rotation.x = Math.sin(ph) * .62 * w; O.jambeD.rotation.x = -Math.sin(ph) * .62 * w; bras(p, O.brasG, O.avantG, 1, -Math.sin(ph), t, w); bras(p, O.brasD, O.avantD, -1, Math.sin(ph), t + 2, w); p.M.position.y = w * Math.abs(Math.sin(ph)) * .045;
+  if (p.pendu) p.pendu.quaternion.copy(p.pendu.parent.getWorldQuaternion(Qz)).invert().multiply(G.quaternion).multiply(PENCHE.setFromAxisAngle(DROITE, Math.sin(ph - .6) * .22 * w));
   if (p.geste && (p.geste.t -= dt) <= 0) p.geste = null;
 }
 export const saluer = p => { p.geste = { t: 1.6, d: 1.6 }; };
+
+/* ---------- ce qu'un personnage porte ---------- */
+/* « paquet » : pendu à la main, ou dans la gueule d'un chat ; « moufles » : aux deux mains. L'objet prend la lumière de celui qui le porte. */
+const peint = (n, f) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; return t; };
+const uni = c => peint(4, g => { g.fillStyle = c; g.fillRect(0, 0, 4, 4); }), papier = () => peint(64, g => { g.fillStyle = '#c79a5e'; g.fillRect(0, 0, 64, 64); for (let i = 0; i < 90; i++) { g.fillStyle = i % 2 ? '#b98a4e' : '#d2a86d'; g.fillRect(i * 37 % 64, i * 23 % 64, 5, 1); } g.fillStyle = '#c92f2a'; g.fillRect(27, 0, 10, 64); g.fillRect(0, 27, 64, 10); });
+const boule = (r, [x, y, z], [a, b, c] = [1, 1, 1]) => new T.SphereGeometry(r, 16, 12).scale(a, b, c).translate(x, y, z);
+/* le bout du bras dans le modèle : son centre, sa grosseur et la direction de l'avant-bras, mesurés sur les sommets que ce bras entraîne */
+function main(p, s) {
+  const { sk, os, bb } = p.R, a = sk.geometry.attributes, o = s > 0 ? 7 : 8, C = new T.Vector3((bb.min.x + bb.max.x) / 2 + s * os.coude[0], bb.min.y + os.coude[1], os.coude[2]), v = new T.Vector3(), l = []; let loin = 0;
+  const d = new T.Vector3(s * (os.coude[0] - os.epaule[0]), os.coude[1] - os.epaule[1], os.coude[2] - os.epaule[2]).normalize(); for (let i = 0; i < a.position.count; i++) if (a.skinIndex.getX(i) === o && a.skinWeight.getX(i) > .6) { v.fromBufferAttribute(a.position, i).sub(C); l.push(v.clone()); loin = Math.max(loin, v.dot(d)); }
+  const bout = l.filter(q => q.dot(d) > loin * .6), c = bout.reduce((m, q) => m.add(q), new T.Vector3()).divideScalar(bout.length || 1), r = Math.sqrt(bout.reduce((m, q) => m + v.copy(q).sub(c).addScaledVector(d, -v.dot(d)).lengthSq(), 0) / (bout.length || 1)); return { c, d, r, loin };
+}
+export function tenir(p, quoi = null) {
+  if ((p.tient || null) === quoi) return; for (const o of p.objets || []) { o.parent.remove(o); o.geometry.dispose(); o.material.uniforms.carte.value.dispose(); o.material.dispose(); } p.tient = quoi; p.objets = []; p.pendu = null; if (!quoi) return;
+  const { O, H, minou } = p.R, poser = (os, g, carte) => { const o = new T.Mesh(g, mat(COULEUR, { carte: { value: carte }, temps: commun.temps, dehors: commun.dehors, ici: p.ici, amb: p.amb, lampe: p.lampe, solC: commun.solC, ombres: commun.ombres, vif: p.vif, expo: commun.expo, style: commun.style, soir: commun.soir })); o.frustumCulled = false; o.renderOrder = 3; os.add(o); p.objets.push(o); return o; };
+  if (quoi === 'paquet') {
+    /* k : la même taille dans la main que dans la gueule ; « pendu » : au bout de sa ficelle, il reste droit quand le bras balance */
+    const k = minou ? 1 : .62 * H / p.c.h, y = minou ? -.13 : -.3 * k, rouge = () => uni('#c92f2a'), S = new T.Group(); if (minou) { S.position.set(0, .03, .44); minou.O.tete.add(S); } else { const m = main(p, 1); S.position.copy(m.c).addScaledVector(m.d, m.r * .5); O.avantG.add(S); p.pendu = S; }
+    const x = minou ? 0 : .05 * k; poser(S, new T.BoxGeometry(.34 * k, .22 * k, .24 * k).translate(x, y, 0), papier()); for (const s of [-1, 1]) poser(S, boule(.055 * k, [x + s * .055 * k, y + .135 * k, 0], [1.3, .8, .7]), rouge()); if (!minou) poser(S, new T.CylinderGeometry(.012 * k, .012 * k, .2 * k, 6).translate(x * .5, -.08 * k, 0), rouge());
+  } else if (quoi === 'moufles') for (const s of [1, -1]) {
+    const m = main(p, s), os = s > 0 ? O.avantG : O.avantD, tour = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, -1, 0), m.d), r = m.r * 1.36, pose = o => { o.position.copy(m.c); o.quaternion.copy(tour); };
+    pose(poser(os, boule(r, [0, -r * .2, 0], [1.05, 1.35, 1.05]), uni('#c92f2a'))); pose(poser(os, boule(r * .42, [-s * r * .2, -r * .1, r * 1.05], [1, 1.5, 1]), uni('#c92f2a'))); pose(poser(os, new T.CylinderGeometry(r * 1.08, r * 1.04, r * .95, 16).translate(0, r * 1.2, 0), uni('#fbf3e4')));
+  }
+}

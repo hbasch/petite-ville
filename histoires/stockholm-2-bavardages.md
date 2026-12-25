@@ -49,3 +49,11 @@
 | Au début | Je débute | Posten är stängd i dag. | La poste est fermée aujourd'hui. | The post office is closed today. | El correo está cerrado hoy. | POS-tenn è STÈNGD i DA |
 | Plus tard | Je débute | Var är Misse? | Où est Misse ? | Where is Misse? | ¿Dónde está Misse? | VAR è MIS-sé |
 | Le soir | Je débute | Vad bra! Du kan svenska! | Très bien ! Tu sais parler suédois ! | Very good! You can speak Swedish! | ¡Muy bien! ¡Sabes sueco! | va BRA ! du kann SVÈNN-ska |
+
+## Misse, le chat
+
+| Moment | Niveau | Suédois | Aide en français | Aide en anglais | Aide en espagnol | Se lit |
+| --- | --- | --- | --- | --- | --- | --- |
+| Au début | Je débute | Mjau! | Miaou ! | Meow! | ¡Miau! | MYAOU |
+| Plus tard | Je débute | Mjau! Mjau! | Miaou ! Miaou ! | Meow! Meow! | ¡Miau! ¡Miau! | MYAOU ! MYAOU |
+| Le soir | Je débute | Mjau… | Miaou… | Meow… | Miau… | MYAOU |
