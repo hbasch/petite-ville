@@ -44,7 +44,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **En ligne** : quand le service refuse, le navigateur du joueur prend la suite tout seul ; sur Brave et Firefox, le bouton du micro se cache le temps de la panne. Détail : `nouveau/LISEZMOI.md`, « Le micro ».
 - **En ligne** : `index.html` fait vérifier les modules à chaque chargement, une correction n'attend plus dix minutes.
 - **Décisions de l'utilisateur (25/12)** : 19 h 47, un deuxième compte ElevenLabs ; 19 h 51, finalement Google AI Studio à la place ; 19 h 54, « 1000 crédits ca va mais a long terme faudrait trouver une solution quasi gratuite et locale ».
-- La fonction `ecoute` est prête pour Google (Gemini Transcribe) avec ElevenLabs en second, mais **pas posée sur Supabase** : conditions et étapes dans `supabase/LISEZMOI.md`, à faire par lui (jamais de clé dans une conversation).
+- La nouvelle fonction `ecoute` (Cloudflare, Google, ElevenLabs) n'est **pas encore posée sur Supabase** : étapes dans `supabase/LISEZMOI.md`, à faire par lui (jamais de clé dans une conversation).
+- **Comparaison des écoutes** : `docs/ecoute-du-micro.md`. Recommandation de Claude : Cloudflare Workers AI, gratuit jusqu'à environ 2 500 phrases par jour, avec le navigateur en secours. Un petit modèle dans la page rate environ une phrase d'apprenant sur quatre. **Choix de l'utilisateur (25/12, 20 h 36) : « ok go cloudflare alors ».** La fonction est prête, Cloudflare en premier et ElevenLabs en secours ; la clé et le nouveau code sont à poser par lui (`supabase/LISEZMOI.md`). Reste à mesurer la rapidité : un banc extérieur donne 3 à 5 s, contre 1 s pour ElevenLabs.
 - Aucun accord donné pour enregistrer de nouvelles voix.
 - Vérifié par script (faux services, faux navigateur, format téléphone). **Pas essayé** : vrai iPhone, vraie reconnaissance d'un navigateur avec une vraie voix, Google avec une vraie clé.
 
