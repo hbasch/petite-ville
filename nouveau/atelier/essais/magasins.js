@@ -1,7 +1,7 @@
 // Joue les magasins et les chats sans écran : acheter, compter la monnaie, travailler, nourrir et adopter un chat, le retrouver chez soi. Servir le dépôt sur le port 8124, puis :
 // node nouveau/atelier/essais/magasins.js [ville] [niveau 0|1] [aide] [dossier de captures] ; TEL=1 pour la taille d'un téléphone ; TOUT=1 achète tout et écrit toutes les répliques
 const {chromium}=require('/opt/node-tools/node_modules/playwright'),fs=require('fs');
-const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es'},STYLE={coyoacan:'affiche',paris:'gouache',istanbul:'gouache',perouse:'gouache'},LOGEES=['edimbourg','coyoacan','paris'];
+const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es',suzhou:'fr'},STYLE={coyoacan:'affiche',paris:'gouache',istanbul:'gouache',perouse:'gouache',suzhou:'affiche'},LOGEES=['edimbourg','coyoacan','paris'];
 const jouer=async(b,ville,niveau,aide)=>{
  const h=JSON.parse(fs.readFileSync(`${__dirname}/../../histoires/${ville}-1.json`)),c=await b.newContext({viewport:process.env.TEL?{width:390,height:664}:{width:1100,height:640},deviceScaleFactor:1}),p=await c.newPage(),vu=[],faute=[];
  p.on('pageerror',e=>/localStorage/.test(e.message)||faute.push('ERREUR '+e.message));p.on('console',m=>{if(m.type()==='error')faute.push('CONSOLE '+m.text().slice(0,300))});
@@ -13,7 +13,7 @@ const jouer=async(b,ville,niveau,aide)=>{
  const attendre=async()=>{for(let i=0;i<40;i++){await p.waitForTimeout(110);const r=await lire();if(r.recit||r.rep.length||r.pieces||r.objets.length||!r.parle)return r.parle||r.recit?note(r):r}faute.push('BLOQUÉ');return{rep:[],objets:[]}};
  const note=r=>{const t=[r.recit,r.dit,r.trad,...r.rep].join(' | ');if(/undefined|null|\{|NaN/.test(t))faute.push('TEXTE '+t);if(r.dit)vu.push(`${r.qui} : ${r.dit} / ${r.trad}${r.selit?' / '+r.selit:''}  ⇒ ${r.rep.join('  ·  ')}`);return r};
  const rep=async i=>{await p.evaluate(i=>document.querySelectorAll('#reponses .rep')[i].click(),i);return attendre()},recit=()=>p.evaluate(()=>[...document.querySelectorAll('#recit button')].at(-1).click());
- const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.replace(/[\u00a0\u202f]/g,' ').startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
+ const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it',suzhou:'zh'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.replace(/[\u00a0\u202f]/g,' ').startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
  const sac=()=>p.evaluate(v=>JSON.parse(localStorage.getItem('chatter_sac_'+v)),ville);
  try{
   for(const m of [1,2]){
@@ -23,7 +23,7 @@ const jouer=async(b,ville,niveau,aide)=>{
     if(!r.pieces){faute.push('PAS DE CAISSE '+JSON.stringify(r));break}
     /* une pièce de trop d'abord, puis la bonne somme (lue dans le nombre en toutes lettres) */
     const donner=s=>p.evaluate(s=>{for(const b of [...document.querySelectorAll('.piece')].reverse())while(s>=+b.dataset.k){b.click();s-=+b.dataset.k}document.querySelector('.pret').click()},s);
-    const noms=Object.entries(T.nombres[L]).sort((a,b)=>b[1].length-a[1].length),lu=(await lire()).dit.toLocaleLowerCase(L),prix=+noms.find(([,w])=>lu.includes(w))[0];if(i===0){await photo('caisse'+m);await donner(prix+1);note(await lire());await p.evaluate(()=>{});if(!(await lire()).pieces)faute.push('TROP ACCEPTÉ')}
+    const noms=Object.entries(T.nombres[L]).sort((a,b)=>b[1].length-a[1].length),lu=(await lire()).dit.toLocaleLowerCase(L).replace('一共',''),prix=+noms.find(([,w])=>lu.includes(w))[0];if(i===0){await photo('caisse'+m);await donner(prix+1);note(await lire());await p.evaluate(()=>{});if(!(await lire()).pieces)faute.push('TROP ACCEPTÉ')}
     await donner(prix);r=await attendre();if(!r.rep.length)faute.push('ACHAT RATÉ');r=await rep(0);if(!r.recit)faute.push('PAS DE CARTE');if(i===0)await photo('carte'+m);const apres=await sac();if(apres.depense-(avant.depense||0)!==prix)faute.push(`PRIX ${prix} / ${apres.depense-avant.depense}`);await recit();await attendre()}
    /* le travail : une erreur, puis tout juste */
    await p.evaluate(()=>JEU.parler(JEU.M.hab.find(q=>q.id.startsWith('vendeur'))));let r=await attendre();r=await rep(1);r=await rep(0);const g=(await sac()).gagne;

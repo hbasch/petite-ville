@@ -11,7 +11,7 @@ MOT = {'en': r"[^\W_]+(?:'[^\W\d_]+)*", 'tr': r"[^\W_]+(?:'[^\W\d_]+)*", 'fr': r
 
 def phrases(ville):
     """le lexique de la ville et toutes ses phrases : (chapitre et repère, [texte, traductions])"""
-    langue, aides = K.VILLES[ville]; nom = K.FICHIERS[ville][:-2]; colonnes = aides + (['selit'] if ville in K.SELIT else []); out = []; n = 1
+    langue, aides = K.VILLES[ville]; nom = K.FICHIERS[ville][:-2]; colonnes = aides + (['selit'] if K.SELIT.get(ville, '*') != '*' else []); out = []; n = 1
     while os.path.exists(K.TEXTES + f'{nom}-{n}.md'):
         for f in (f'{nom}-{n}', f'{nom}-{n}-niveau2'): out += [(f'{n} {k}', t) for k, (_, t) in K.repliques(f, colonnes).items()]
         out += [(f'{n} {q}', t) for q, l in K.bavardages(f'{nom}-{n}-bavardages', colonnes).items() for m in l for t in m]; n += 1
@@ -19,6 +19,8 @@ def phrases(ville):
 
 def morceaux(texte, langue, mots):
     """les mots et les expressions d'une phrase, avec leur place : la plus longue entrée du lexique gagne, jusqu'à quatre mots"""
+    if langue == 'zh':
+        K.LEXIQUE.update(mots); yield from ((m, i) for i, _, m in K.chinois(texte) if m); return
     p = K.cherche(texte, langue)[1:]; l = list(re.finditer(MOT.get(langue, r'[^\W_]+'), p)); i = 0
     while i < len(l):
         j = min(len(l) - 1, i + 3)

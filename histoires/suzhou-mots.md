@@ -306,6 +306,7 @@
 | 做 | 你在做什么 | faire | to do | hacer | zuò |
 | 在 | 你在做什么 | être en train de | to be (doing) | estar (haciendo) | zài |
 | 在 | 阿月在吗 | être là | to be there | estar | zài |
+| 不要 | 不要钱 | ne pas demander | not to ask for | no pedir | bú yào |
 
 ## Remarques
 
