@@ -1,0 +1,49 @@
+# Fabrique les versions à télécharger d'itch.io, les ouvre sur de vrais Windows et Mac et y joue les trois chapitres de Montmartre. Ne publie rien.
+name: Versions Windows et Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['outils/itch/app/**', 'outils/itch/essai/**', 'outils/itch/construire.mjs', '.github/workflows/version-pc-mac.yml']
+permissions:
+  contents: read
+concurrency: { group: 'version-pc-mac-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  essai:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [windows-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 25
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fabriquer pour Windows
+        if: runner.os == 'Windows'
+        run: |
+          ESSAI=1 node outils/itch/construire.mjs pc paris sortie
+          echo "APPLI=$(cygpath -w "$PWD/sortie/Chatterville Montmartre/Chatterville Montmartre.exe")" >> "$GITHUB_ENV"
+      - name: Fabriquer pour Mac
+        if: runner.os == 'macOS'
+        run: |
+          curl -fsSL -o rc.tgz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-macos-universal.tar.gz"
+          echo "d98372d5524226ccf9dc0eda03d4e4f5826182dabb2fc3f2bd303ed9113a748d  rc.tgz" | shasum -a 256 -c -
+          mkdir rc && tar xzf rc.tgz -C rc
+          export RCODESIGN="$(find "$PWD/rc" -name rcodesign -type f)"; ESSAI=1 node outils/itch/construire.mjs mac paris sortie
+          ditto -xk sortie/chatterville-montmartre-mac.zip appli
+          echo "APPLI=$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville" >> "$GITHUB_ENV"
+      - name: Signature du Mac
+        if: runner.os == 'macOS'
+        run: |
+          sw_vers; A="appli/Chatterville Montmartre.app"; codesign --verify --deep --strict --verbose=2 "$A"; lipo -archs "$APPLI"
+          open "$A"; sleep 8; pgrep -fl "MacOS/Chatterville"; pkill -f "MacOS/Chatterville"; sleep 2
+      # code 3 : la machine de test n'a pas de 3D, et on ne peut donc pas y voir la ville
+      - name: Ce qui s'affiche
+        run: |
+          node outils/itch/essai/pont.cjs "$APPLI" && echo "JOUER=1" >> "$GITHUB_ENV" || { c=$?; [ $c = 3 ] && echo "::warning::Pas de 3D sur cette machine : ville et chapitres non essayés" || exit $c; }
+      - name: Jouer les trois chapitres
+        if: env.JOUER == '1'
+        run: for c in 1 2 3; do node nouveau/atelier/essais/chapitres.js paris-$c 0 en; done
