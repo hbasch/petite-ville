@@ -27,7 +27,7 @@
 
 - Version Mac : pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ». Avec ce compte, il faudrait signer avec un certificat « Developer ID » et faire valider l'application par Apple.
 - Mac à puce Apple de test chez GitHub (macOS 15) : trois chapitres de Montmartre joués jusqu'au bout le 25/12. Micro pas essayé.
-- Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais aucun WebGL (pas de carte graphique), donc ville jamais vue sur un Mac Intel.
+- Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais cette machine n'a pas de 3D, même avec Electron sans le jeu : ville jamais vue sur un Mac Intel.
 
 ## Droits, avant une vente
 
