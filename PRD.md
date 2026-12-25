@@ -146,7 +146,7 @@ Ville ajoutée le 24 décembre à la demande de l'utilisateur, **pour lui-même*
 - **La traduction qui s'efface.** Quand tous les mots d'une réplique ont déjà été vus, la traduction se cache ; on la touche pour vérifier.
 - **Les sept bougies.** Une révision d'une à deux minutes, tirée du chandelier que les Suédois mettent à leur fenêtre en décembre : sept phrases, une bougie chacune. Une phrase sue revient de plus en plus tard. Un jour manqué n'enlève rien.
 
-Les trois premières servent aussi à Édimbourg, Coyoacán et Montmartre depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
+Les trois premières servent aussi à Édimbourg, Coyoacán, Montmartre et Istanbul depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
 
 Un relecteur mexicain et un relecteur français vérifieront la langue et les détails culturels avant toute voix.
 

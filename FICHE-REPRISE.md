@@ -29,6 +29,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - 17 missions, 185 répliques, 12 habitants bavards, même niveau intermédiaire, sans voix (sa décision du 24/12). Eleni arrive avec son petit-fils Niko, mais lui reproche ses lettres sans réponse ; le père de Belkıs, Hikmet, les avait cachées et gardait la moitié du jardin pour la famille d'Eleni. La clé de sa boîte est le robinet du samovar.
 - Ce qu'on apprend : rapporter les paroles d'un autre au mot près (-diğini söylüyor, -mesini istiyor, -diğini sanmak). Une réplique mal transmise relance le malentendu.
 - **Fil du chapitre 3** : une lettre de Levent à Belkıs, de 1986, jamais ouverte, que le joueur garde. À expliquer alors : pourquoi Hikmet l'a gardée aussi.
+- Le même jour, les deux chapitres ont reçu les aides pour retenir : un sens et parfois une remarque pour chaque mot (`histoires/istanbul-mots.md`, 1 400 formes environ), 25 phrases à retrouver, la traduction qui s'efface et un bilan de fin de chapitre. Sens écrits par Claude, **à juger par lui**.
 - Lien : `nouveau/#istanbul-gouache-jour-ch2`. Joué par script avec les deux aides ; pas sur un vrai iPhone.
 
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)

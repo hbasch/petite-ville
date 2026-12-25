@@ -1908,5 +1908,3225 @@
    ]
   ]
  },
+ "mots": {
+  "acaba": [
+   "I wonder",
+   "je me demande"
+  ],
+  "acele etme": [
+   "don't rush",
+   "ne te précipite pas"
+  ],
+  "açık": [
+   "open; light (tea)",
+   "ouvert ; léger (thé)"
+  ],
+  "açık kalmış": [
+   "was left open, it seems",
+   "est restée ouverte, paraît-il"
+  ],
+  "açıktı": [
+   "was open, was on",
+   "était ouvert, allumé"
+  ],
+  "açılmadan önce": [
+   "before it opens",
+   "avant l'ouverture"
+  ],
+  "adam": [
+   "man",
+   "homme"
+  ],
+  "adım": [
+   "my name",
+   "mon nom"
+  ],
+  "adın": [
+   "your name",
+   "ton nom"
+  ],
+  "adresi": [
+   "the address",
+   "l'adresse"
+  ],
+  "adresini": [
+   "her address",
+   "son adresse"
+  ],
+  "aferin sana": [
+   "well done",
+   "bravo"
+  ],
+  "ah": [
+   "oh",
+   "ah"
+  ],
+  "ailenin": [
+   "of the family",
+   "de la famille"
+  ],
+  "akşam": [
+   "evening",
+   "soir"
+  ],
+  "akşamlar": [
+   "evenings",
+   "soirs"
+  ],
+  "akşamları": [
+   "in the evenings",
+   "le soir"
+  ],
+  "al": [
+   "take, buy",
+   "prends, achète"
+  ],
+  "alabilir miyim": [
+   "may I have",
+   "puis-je avoir"
+  ],
+  "alayım": [
+   "let me take",
+   "que je prenne"
+  ],
+  "aldınız": [
+   "you took",
+   "vous avez pris"
+  ],
+  "alışabildin": [
+   "you could get used to",
+   "tu as pu t'habituer"
+  ],
+  "alıyorum": [
+   "I'm buying",
+   "j'achète"
+  ],
+  "almış": [
+   "took, it seems",
+   "a pris, paraît-il"
+  ],
+  "almış olabilir": [
+   "may have taken",
+   "a pu prendre"
+  ],
+  "alo": [
+   "hello (on the phone)",
+   "allô"
+  ],
+  "alsam": [
+   "if I bought",
+   "si j'achetais"
+  ],
+  "altında": [
+   "under",
+   "sous"
+  ],
+  "altından": [
+   "from under",
+   "de sous"
+  ],
+  "altındaymış": [
+   "was under, it turns out",
+   "était dessous, en fait"
+  ],
+  "altmış": [
+   "sixty",
+   "soixante"
+  ],
+  "ama": [
+   "but",
+   "mais"
+  ],
+  "anahtar": [
+   "key",
+   "clé"
+  ],
+  "anahtarı": [
+   "the key, its key",
+   "la clé, sa clé"
+  ],
+  "anladım": [
+   "I understood",
+   "j'ai compris"
+  ],
+  "anlardı": [
+   "used to understand",
+   "comprenait"
+  ],
+  "anlaşıldı": [
+   "understood, I see",
+   "compris"
+  ],
+  "anlaştık": [
+   "it's a deal",
+   "marché conclu"
+  ],
+  "anlaştık mı": [
+   "do we have a deal?",
+   "marché conclu ?"
+  ],
+  "anlat": [
+   "tell",
+   "raconte"
+  ],
+  "anlatacağım": [
+   "I'll tell",
+   "je raconterai"
+  ],
+  "anlatmadı": [
+   "didn't tell",
+   "n'a pas raconté"
+  ],
+  "anlatmalı": [
+   "must tell",
+   "doit raconter"
+  ],
+  "anlattı": [
+   "told",
+   "a raconté"
+  ],
+  "antikacıya": [
+   "to the antique shop",
+   "chez l'antiquaire"
+  ],
+  "arkadaşı": [
+   "her friend",
+   "son amie, son ami"
+  ],
+  "arkadaşımdı": [
+   "was my friend",
+   "était mon amie"
+  ],
+  "artık": [
+   "now, any more",
+   "désormais, ne… plus"
+  ],
+  "arzunuz": [
+   "your wish",
+   "votre désir"
+  ],
+  "asalım": [
+   "let's hang",
+   "accrochons"
+  ],
+  "aşk olsun": [
+   "how could you!",
+   "tu n'as pas honte !"
+  ],
+  "atina'da": [
+   "in Athens",
+   "à Athènes"
+  ],
+  "atina'ya": [
+   "to Athens",
+   "à Athènes"
+  ],
+  "atmış": [
+   "threw, it seems",
+   "a jeté, paraît-il"
+  ],
+  "ayakta": [
+   "standing up",
+   "debout"
+  ],
+  "ayıralım": [
+   "let's separate",
+   "séparons"
+  ],
+  "aynen öyle": [
+   "exactly",
+   "exactement"
+  ],
+  "aynı": [
+   "same",
+   "même"
+  ],
+  "bahçe": [
+   "garden",
+   "jardin"
+  ],
+  "bahçesine": [
+   "to the garden",
+   "au jardin"
+  ],
+  "bahçeyi": [
+   "the garden (object)",
+   "le jardin (complément)"
+  ],
+  "bahçeyle": [
+   "with the garden",
+   "avec le jardin"
+  ],
+  "bak": [
+   "look",
+   "regarde"
+  ],
+  "bakabilir miyim": [
+   "may I look at",
+   "puis-je regarder"
+  ],
+  "bakalım": [
+   "let's see",
+   "voyons"
+  ],
+  "bakar mısınız": [
+   "excuse me (to a waiter)",
+   "s'il vous plaît (pour appeler)"
+  ],
+  "bakarsınız": [
+   "you'll look",
+   "vous regarderez"
+  ],
+  "bakın": [
+   "look (polite)",
+   "regardez"
+  ],
+  "bakıyorsun": [
+   "you're looking",
+   "tu regardes"
+  ],
+  "bakmadan": [
+   "without looking",
+   "sans regarder"
+  ],
+  "bal gibi": [
+   "like honey",
+   "comme le miel"
+  ],
+  "balık": [
+   "fish",
+   "poisson"
+  ],
+  "balık tutuyorum": [
+   "I fish",
+   "je pêche"
+  ],
+  "balıktı": [
+   "was a fish",
+   "c'était un poisson"
+  ],
+  "bana": [
+   "to me",
+   "à moi"
+  ],
+  "bardak": [
+   "glass",
+   "verre"
+  ],
+  "başka": [
+   "other, else",
+   "autre"
+  ],
+  "başkasından": [
+   "from someone else",
+   "de quelqu'un d'autre"
+  ],
+  "başkaydı": [
+   "was different",
+   "était différent"
+  ],
+  "başlayalım": [
+   "let's start",
+   "commençons"
+  ],
+  "baştan başlarım": [
+   "I start all over",
+   "je recommence tout"
+  ],
+  "battaniyeye": [
+   "in a blanket",
+   "dans une couverture"
+  ],
+  "bedava": [
+   "free of charge",
+   "gratuit"
+  ],
+  "beklemiş": [
+   "has waited",
+   "a attendu"
+  ],
+  "bekler": [
+   "waits, will wait",
+   "attend, attendra"
+  ],
+  "bekliyor": [
+   "is waiting",
+   "attend"
+  ],
+  "bekliyorum": [
+   "I'm waiting",
+   "j'attends"
+  ],
+  "belkıs'a": [
+   "to Belkıs",
+   "à Belkıs"
+  ],
+  "belkıs'ı": [
+   "Belkıs (object)",
+   "Belkıs (complément)"
+  ],
+  "belki": [
+   "maybe",
+   "peut-être"
+  ],
+  "ben": [
+   "I",
+   "moi, je"
+  ],
+  "bence": [
+   "in my opinion",
+   "à mon avis"
+  ],
+  "bende": [
+   "on me, I have it",
+   "chez moi, je l'ai"
+  ],
+  "benden": [
+   "from me",
+   "de moi"
+  ],
+  "benden duymuş olmayın": [
+   "you didn't hear it from me",
+   "ce n'est pas moi qui l'ai dit"
+  ],
+  "beni": [
+   "me",
+   "me, moi"
+  ],
+  "beş": [
+   "five",
+   "cinq"
+  ],
+  "bey": [
+   "Mr (after the first name)",
+   "monsieur (après le prénom)"
+  ],
+  "bey'in": [
+   "Mr…'s",
+   "de monsieur…"
+  ],
+  "bırakıyormuş": [
+   "leaves, they say",
+   "dépose, paraît-il"
+  ],
+  "bırakma": [
+   "don't leave",
+   "ne laisse pas"
+  ],
+  "bırakmış": [
+   "left, it turns out",
+   "a laissé, en fait"
+  ],
+  "bile": [
+   "even",
+   "même"
+  ],
+  "bilirsen": [
+   "if you know",
+   "si tu sais"
+  ],
+  "biliyor": [
+   "knows",
+   "sait"
+  ],
+  "biliyor musunuz": [
+   "do you know?",
+   "savez-vous ?"
+  ],
+  "biliyorum": [
+   "I know",
+   "je sais"
+  ],
+  "bilmeye": [
+   "to know",
+   "de savoir"
+  ],
+  "bir": [
+   "a, one",
+   "un, une"
+  ],
+  "bir daha": [
+   "again, once more",
+   "encore une fois"
+  ],
+  "bir dakika": [
+   "one minute",
+   "une minute"
+  ],
+  "bir de": [
+   "and also",
+   "et aussi"
+  ],
+  "bir şey": [
+   "something",
+   "quelque chose"
+  ],
+  "bir şey mi oldu": [
+   "did something happen?",
+   "il s'est passé quelque chose ?"
+  ],
+  "biraz": [
+   "a little",
+   "un peu"
+  ],
+  "birbirini": [
+   "each other",
+   "l'un l'autre"
+  ],
+  "biri": [
+   "one of them, someone",
+   "l'un, quelqu'un"
+  ],
+  "birinden": [
+   "from someone",
+   "de quelqu'un"
+  ],
+  "birini": [
+   "one of them, someone (object)",
+   "l'un d'eux, quelqu'un"
+  ],
+  "birlikte": [
+   "together",
+   "ensemble"
+  ],
+  "bitmedi": [
+   "didn't run out",
+   "n'a pas fini"
+  ],
+  "bitmesin": [
+   "may it not run out",
+   "qu'il ne finisse pas"
+  ],
+  "bitti": [
+   "is finished",
+   "c'est fini"
+  ],
+  "bize": [
+   "to us",
+   "à nous"
+  ],
+  "bizim": [
+   "our",
+   "notre"
+  ],
+  "boğaz'ın": [
+   "of the Bosphorus",
+   "du Bosphore"
+  ],
+  "bol": [
+   "plenty of",
+   "beaucoup de"
+  ],
+  "bomboştu": [
+   "was completely empty",
+   "était complètement vide"
+  ],
+  "borcum ne kadar": [
+   "how much do I owe you?",
+   "combien je vous dois ?"
+  ],
+  "boş": [
+   "empty",
+   "vide"
+  ],
+  "boş ver": [
+   "never mind",
+   "laisse tomber"
+  ],
+  "bozulur": [
+   "gets ruined",
+   "s'abîme"
+  ],
+  "bu": [
+   "this",
+   "ce, ceci"
+  ],
+  "bu sefer": [
+   "this time",
+   "cette fois"
+  ],
+  "bugün": [
+   "today",
+   "aujourd'hui"
+  ],
+  "bulabiliriz": [
+   "we can find",
+   "on peut trouver"
+  ],
+  "buldum": [
+   "I found",
+   "j'ai trouvé"
+  ],
+  "buldunuz": [
+   "you found",
+   "vous avez trouvé"
+  ],
+  "bulursak": [
+   "if we find",
+   "si on trouve"
+  ],
+  "bulursun": [
+   "you find",
+   "tu trouves"
+  ],
+  "bunlar": [
+   "these",
+   "ceux-ci"
+  ],
+  "bunu": [
+   "this (object)",
+   "ceci"
+  ],
+  "burada": [
+   "here",
+   "ici"
+  ],
+  "buradaki": [
+   "that is here",
+   "qui est ici"
+  ],
+  "buralarda": [
+   "around here",
+   "par ici"
+  ],
+  "buralı": [
+   "from here",
+   "d'ici"
+  ],
+  "buralı oldun": [
+   "you're one of us now",
+   "tu es d'ici maintenant"
+  ],
+  "buralıyım": [
+   "I'm from here",
+   "je suis d'ici"
+  ],
+  "burası": [
+   "this place",
+   "cet endroit"
+  ],
+  "buraya": [
+   "to here",
+   "jusqu'ici"
+  ],
+  "buymuş": [
+   "was this, it turns out",
+   "c'était ça, en fait"
+  ],
+  "buyurun": [
+   "here you are, go ahead",
+   "je vous en prie, allez-y"
+  ],
+  "büyük": [
+   "big; grown-up",
+   "grand ; adulte"
+  ],
+  "canım": [
+   "my dear",
+   "mon cher, ma chère"
+  ],
+  "cumartesi": [
+   "Saturday",
+   "samedi"
+  ],
+  "cumartesiye": [
+   "by Saturday",
+   "pour samedi"
+  ],
+  "çaldığınızı": [
+   "that you stole",
+   "que vous avez volé"
+  ],
+  "çalındı": [
+   "was stolen (known fact)",
+   "a été volé (fait certain)"
+  ],
+  "çalındığını": [
+   "that it was stolen",
+   "qu'on l'a volé"
+  ],
+  "çalınmadı": [
+   "wasn't stolen",
+   "n'a pas été volé"
+  ],
+  "çalınmamış": [
+   "wasn't stolen, it turns out",
+   "n'a pas été volé, en fait"
+  ],
+  "çalınmış": [
+   "was stolen, I'm told",
+   "a été volé, paraît-il"
+  ],
+  "çalışıyor": [
+   "is working",
+   "travaille, marche"
+  ],
+  "çalışmayabilir": [
+   "may not run",
+   "ne circulera peut-être pas"
+  ],
+  "çalmadım": [
+   "I didn't steal",
+   "je n'ai pas volé"
+  ],
+  "çalmak": [
+   "to steal",
+   "voler"
+  ],
+  "çalmış": [
+   "stole, it seems",
+   "a volé, paraît-il"
+  ],
+  "çay": [
+   "tea",
+   "thé"
+  ],
+  "çayı": [
+   "the tea, its tea",
+   "le thé, son thé"
+  ],
+  "çayımız": [
+   "our tea",
+   "notre thé"
+  ],
+  "çayın": [
+   "your tea",
+   "ton thé"
+  ],
+  "çayınız": [
+   "your tea (polite)",
+   "votre thé"
+  ],
+  "çekiç": [
+   "hammer",
+   "marteau"
+  ],
+  "çekilmiş": [
+   "was taken (photo)",
+   "a été prise (photo)"
+  ],
+  "çekiyormuşsunuz": [
+   "you take photos, I hear",
+   "vous photographiez, paraît-il"
+  ],
+  "çektiğiniz": [
+   "that you took",
+   "que vous avez prises"
+  ],
+  "çerçeveleri": [
+   "the frames",
+   "les cadres"
+  ],
+  "çıkarır": [
+   "makes (a noise)",
+   "fait (un bruit)"
+  ],
+  "çıkarsa": [
+   "if it comes out, gets up",
+   "s'il sort, se lève"
+  ],
+  "çıkınca": [
+   "on going out",
+   "en sortant"
+  ],
+  "çıktı": [
+   "came out",
+   "est sorti"
+  ],
+  "çıktığımda": [
+   "when I went out",
+   "quand je suis sorti"
+  ],
+  "çıktığında": [
+   "when he went out",
+   "quand il est sorti"
+  ],
+  "çınarın": [
+   "of the plane tree",
+   "du platane"
+  ],
+  "çırak": [
+   "apprentice",
+   "apprenti"
+  ],
+  "çiçek": [
+   "flower",
+   "fleur"
+  ],
+  "çivi": [
+   "nail",
+   "clou"
+  ],
+  "çocukken": [
+   "as a child",
+   "enfant, à l'époque"
+  ],
+  "çok": [
+   "very, a lot",
+   "très, beaucoup"
+  ],
+  "çünkü": [
+   "because",
+   "parce que"
+  ],
+  "da": [
+   "too, and",
+   "aussi, et"
+  ],
+  "daha": [
+   "more, still",
+   "plus, encore"
+  ],
+  "daha dün": [
+   "only yesterday",
+   "pas plus tard qu'hier"
+  ],
+  "daha önce": [
+   "earlier, before",
+   "plus tôt, avant"
+  ],
+  "dakika": [
+   "minute",
+   "minute"
+  ],
+  "de": [
+   "too, and",
+   "aussi, et"
+  ],
+  "dedim": [
+   "I said",
+   "j'ai dit"
+  ],
+  "dediniz": [
+   "you said",
+   "vous avez dit"
+  ],
+  "değil": [
+   "not",
+   "ne… pas, pas"
+  ],
+  "değil mi": [
+   "isn't it?",
+   "n'est-ce pas ?"
+  ],
+  "değildiniz": [
+   "you weren't",
+   "vous n'étiez pas"
+  ],
+  "deli": [
+   "crazy",
+   "fou"
+  ],
+  "deme": [
+   "don't say",
+   "ne dis pas"
+  ],
+  "demedim": [
+   "I didn't say",
+   "je n'ai pas dit"
+  ],
+  "demek": [
+   "to say, to mean; so",
+   "dire, vouloir dire ; donc"
+  ],
+  "demek ki": [
+   "so, that means",
+   "donc, cela veut dire que"
+  ],
+  "demektir": [
+   "it means",
+   "cela veut dire"
+  ],
+  "demiştim": [
+   "I had said",
+   "j'avais dit"
+  ],
+  "demlerken": [
+   "while brewing",
+   "en préparant (le thé)"
+  ],
+  "demli": [
+   "strong (tea)",
+   "fort (thé)"
+  ],
+  "deniz": [
+   "sea",
+   "mer"
+  ],
+  "denize": [
+   "into the sea",
+   "à la mer"
+  ],
+  "derdi": [
+   "used to say",
+   "disait"
+  ],
+  "deyin": [
+   "say (polite)",
+   "dites"
+  ],
+  "dışarı": [
+   "outside",
+   "dehors"
+  ],
+  "dikkat edin": [
+   "pay attention",
+   "faites attention"
+  ],
+  "dikkatli": [
+   "careful",
+   "attentif"
+  ],
+  "dil": [
+   "language",
+   "langue"
+  ],
+  "dinlemesini bilirsen": [
+   "if you know how to listen",
+   "si on sait écouter"
+  ],
+  "diye": [
+   "saying; so that",
+   "en disant ; pour que"
+  ],
+  "doğma büyüme": [
+   "born and bred",
+   "né et élevé ici"
+  ],
+  "doğru": [
+   "true; towards; straight",
+   "vrai ; vers ; tout droit"
+  ],
+  "doğru düzgün": [
+   "proper",
+   "vrai, comme il faut"
+  ],
+  "doğrusu": [
+   "to be honest",
+   "à vrai dire"
+  ],
+  "dokunmadan önce": [
+   "before touching",
+   "avant de toucher"
+  ],
+  "dokuzda": [
+   "at nine",
+   "à neuf heures"
+  ],
+  "dolmadan": [
+   "before it fills up",
+   "avant qu'il se remplisse"
+  ],
+  "domates": [
+   "tomato",
+   "tomate"
+  ],
+  "domatesler": [
+   "tomatoes",
+   "tomates"
+  ],
+  "döndü": [
+   "turned",
+   "a tourné"
+  ],
+  "dört": [
+   "four",
+   "quatre"
+  ],
+  "dörtte": [
+   "in (sixty-)four",
+   "en (soixante-)quatre"
+  ],
+  "durun": [
+   "stop, wait (polite)",
+   "arrêtez, attendez"
+  ],
+  "duyduğu": [
+   "that he heard",
+   "qu'il a entendu"
+  ],
+  "duydum": [
+   "I heard",
+   "j'ai entendu"
+  ],
+  "duydunuz": [
+   "you heard (polite)",
+   "vous avez entendu"
+  ],
+  "duyduysanız": [
+   "if you heard",
+   "si vous avez entendu"
+  ],
+  "duymuş": [
+   "heard, he says",
+   "a entendu, dit-il"
+  ],
+  "dükkân": [
+   "shop",
+   "boutique"
+  ],
+  "dükkânı": [
+   "the shop, his shop",
+   "la boutique, sa boutique"
+  ],
+  "dün": [
+   "yesterday",
+   "hier"
+  ],
+  "dün gece": [
+   "last night",
+   "cette nuit, hier soir"
+  ],
+  "düştü": [
+   "fell",
+   "est tombé"
+  ],
+  "düşündükçe": [
+   "the more I think",
+   "plus j'y pense"
+  ],
+  "düşündüm": [
+   "I thought",
+   "j'ai pensé"
+  ],
+  "düşünün": [
+   "think (polite)",
+   "réfléchissez"
+  ],
+  "düşürmek": [
+   "to drop",
+   "faire tomber"
+  ],
+  "düşürmüş": [
+   "dropped, it seems",
+   "a fait tomber, paraît-il"
+  ],
+  "düzgün": [
+   "straight",
+   "droit"
+  ],
+  "edebilirim": [
+   "I can do",
+   "je peux faire"
+  ],
+  "edebilirsiniz": [
+   "you can do",
+   "vous pouvez faire"
+  ],
+  "efendim": [
+   "sir, madam",
+   "monsieur, madame"
+  ],
+  "eleni'nin": [
+   "Eleni's",
+   "d'Eleni"
+  ],
+  "elinden": [
+   "out of his hands",
+   "de ses mains"
+  ],
+  "elinizde": [
+   "in your hands",
+   "dans vos mains"
+  ],
+  "ellerinize sağlık": [
+   "well done (to whoever made it)",
+   "merci, c'était bon (à qui l'a préparé)"
+  ],
+  "elli": [
+   "fifty",
+   "cinquante"
+  ],
+  "emin misiniz": [
+   "are you sure? (polite)",
+   "c'est bien sûr ?"
+  ],
+  "en": [
+   "most",
+   "le plus"
+  ],
+  "en son": [
+   "last",
+   "en dernier"
+  ],
+  "en yakın": [
+   "closest",
+   "le plus proche"
+  ],
+  "erir": [
+   "melts",
+   "fond"
+  ],
+  "eski": [
+   "old",
+   "vieux, ancien"
+  ],
+  "eskiden": [
+   "in the old days",
+   "autrefois"
+  ],
+  "eşyanın": [
+   "of objects",
+   "des objets"
+  ],
+  "ev": [
+   "house",
+   "maison"
+  ],
+  "evet": [
+   "yes",
+   "oui"
+  ],
+  "evladım": [
+   "my child",
+   "mon enfant"
+  ],
+  "evleri": [
+   "their house",
+   "leur maison"
+  ],
+  "eyvallah": [
+   "thanks (friendly)",
+   "merci (familier)"
+  ],
+  "ezik": [
+   "bruised",
+   "abîmé"
+  ],
+  "fena değil": [
+   "not bad",
+   "pas mal"
+  ],
+  "fırını": [
+   "the oven",
+   "le four"
+  ],
+  "fotoğraf": [
+   "photo",
+   "photo"
+  ],
+  "fotoğrafını": [
+   "the photo of",
+   "la photo de"
+  ],
+  "fotoğraflara": [
+   "at the photos",
+   "les photos"
+  ],
+  "galiba": [
+   "probably, I think",
+   "je crois, sans doute"
+  ],
+  "gece": [
+   "night",
+   "nuit"
+  ],
+  "geceleri": [
+   "at night",
+   "la nuit"
+  ],
+  "gecesi": [
+   "the night of",
+   "la nuit de"
+  ],
+  "geç": [
+   "late",
+   "tard"
+  ],
+  "geç kalmışsın": [
+   "you're late",
+   "tu arrives trop tard"
+  ],
+  "geçti": [
+   "passed, went",
+   "a passé, s'est passé"
+  ],
+  "geldi": [
+   "came",
+   "est venu"
+  ],
+  "geldin": [
+   "you came",
+   "tu es venu"
+  ],
+  "geldiniz": [
+   "you came (polite)",
+   "vous êtes venu"
+  ],
+  "gelemezsen": [
+   "if you can't come",
+   "si tu ne peux pas venir"
+  ],
+  "gelin": [
+   "come (polite)",
+   "venez"
+  ],
+  "gelirim": [
+   "I'll come",
+   "je viendrai"
+  ],
+  "gelirsen": [
+   "if you come",
+   "si tu viens"
+  ],
+  "geliyor": [
+   "is coming",
+   "arrive"
+  ],
+  "geliyormuş": [
+   "is coming, I hear",
+   "arrive, paraît-il"
+  ],
+  "gerçekten": [
+   "really",
+   "vraiment"
+  ],
+  "geri": [
+   "back",
+   "en retour"
+  ],
+  "geri getirin": [
+   "bring it back",
+   "rapportez-la"
+  ],
+  "getirdi": [
+   "brought",
+   "a apporté"
+  ],
+  "getirin": [
+   "bring (polite)",
+   "apportez"
+  ],
+  "gezmek": [
+   "to look around, stroll",
+   "se promener"
+  ],
+  "gibi": [
+   "like",
+   "comme"
+  ],
+  "gidince": [
+   "when they left",
+   "quand ils sont partis"
+  ],
+  "gidip": [
+   "going (and…)",
+   "aller (et…)"
+  ],
+  "gidiyormuş": [
+   "was going, he says",
+   "allait, paraît-il"
+  ],
+  "girmiş": [
+   "went in, it turns out",
+   "est entré, en fait"
+  ],
+  "git": [
+   "go",
+   "va"
+  ],
+  "gitmek zorunda kaldılar": [
+   "they were forced to leave",
+   "ils ont été forcés de partir"
+  ],
+  "göndermek": [
+   "to send",
+   "envoyer"
+  ],
+  "gördüm": [
+   "I saw",
+   "j'ai vu"
+  ],
+  "gördünüz": [
+   "you saw",
+   "vous avez vu"
+  ],
+  "görmedim": [
+   "I didn't see",
+   "je n'ai pas vu"
+  ],
+  "görmemiş": [
+   "didn't see, it seems",
+   "n'a pas vu, paraît-il"
+  ],
+  "görmüş": [
+   "saw, he says",
+   "a vu, paraît-il"
+  ],
+  "görmüşler": [
+   "they saw, I hear",
+   "on a vu, paraît-il"
+  ],
+  "göster": [
+   "show",
+   "montre"
+  ],
+  "göstermem": [
+   "I don't show",
+   "je ne montre pas"
+  ],
+  "gözüme toz kaçtı": [
+   "I've got dust in my eye",
+   "j'ai une poussière dans l'œil"
+  ],
+  "gözünüzle": [
+   "with your eyes",
+   "de vos yeux"
+  ],
+  "gülmüş": [
+   "laughed, he says",
+   "a ri, paraît-il"
+  ],
+  "gün": [
+   "day",
+   "jour"
+  ],
+  "günaydın": [
+   "good morning",
+   "bonjour"
+  ],
+  "günü": [
+   "the day",
+   "le jour"
+  ],
+  "güzel": [
+   "beautiful, good",
+   "beau, bien"
+  ],
+  "güzeldi": [
+   "was beautiful",
+   "était beau"
+  ],
+  "güzeli": [
+   "the most beautiful one",
+   "la plus belle"
+  ],
+  "ha": [
+   "ah, oh",
+   "ah"
+  ],
+  "haber": [
+   "news",
+   "nouvelle"
+  ],
+  "haberiniz olsun": [
+   "just so you know",
+   "je vous le dis"
+  ],
+  "hadi": [
+   "come on",
+   "allez"
+  ],
+  "hafif": [
+   "light",
+   "léger"
+  ],
+  "hafta": [
+   "week",
+   "semaine"
+  ],
+  "haftaya": [
+   "next week",
+   "la semaine prochaine"
+  ],
+  "hakkı var": [
+   "has the right",
+   "a le droit"
+  ],
+  "haklısın": [
+   "you're right",
+   "tu as raison"
+  ],
+  "hâlâ": [
+   "still",
+   "encore, toujours"
+  ],
+  "hamur": [
+   "dough",
+   "pâte"
+  ],
+  "hangisi": [
+   "which one",
+   "lequel"
+  ],
+  "hanım": [
+   "Ms (after the first name)",
+   "madame (après le prénom)"
+  ],
+  "hanım'ın": [
+   "Ms…'s",
+   "de madame…"
+  ],
+  "hatırlarsanız": [
+   "if you remember",
+   "si vous vous souvenez"
+  ],
+  "hatırlıyor": [
+   "remembers",
+   "se souvient"
+  ],
+  "hatırlıyor musun": [
+   "do you remember?",
+   "te souviens-tu ?"
+  ],
+  "hayır": [
+   "no",
+   "non"
+  ],
+  "hazır": [
+   "ready",
+   "prêt"
+  ],
+  "hazırlarken": [
+   "while preparing",
+   "en préparant"
+  ],
+  "hazırlayalım": [
+   "let's prepare",
+   "préparons"
+  ],
+  "hem": [
+   "both; and what's more",
+   "à la fois ; et en plus"
+  ],
+  "hem de": [
+   "and what's more",
+   "et en plus"
+  ],
+  "hemen": [
+   "right away",
+   "tout de suite"
+  ],
+  "henüz": [
+   "yet",
+   "pas encore"
+  ],
+  "hep": [
+   "always",
+   "toujours"
+  ],
+  "hepimizin": [
+   "all of ours",
+   "à nous tous"
+  ],
+  "hepsi": [
+   "all of them",
+   "tous, tout"
+  ],
+  "her": [
+   "every",
+   "chaque"
+  ],
+  "her gün": [
+   "every day",
+   "chaque jour"
+  ],
+  "her sabah": [
+   "every morning",
+   "chaque matin"
+  ],
+  "her şey": [
+   "everything",
+   "tout"
+  ],
+  "herkes": [
+   "everyone",
+   "tout le monde"
+  ],
+  "herkesi": [
+   "everyone (object)",
+   "tout le monde (complément)"
+  ],
+  "hesabı": [
+   "the bill",
+   "l'addition"
+  ],
+  "hırsızın": [
+   "the thief's",
+   "du voleur"
+  ],
+  "hırsızlık": [
+   "theft",
+   "vol"
+  ],
+  "hiç": [
+   "never, at all",
+   "jamais, pas du tout"
+  ],
+  "hikâyesini": [
+   "its story",
+   "leur histoire"
+  ],
+  "hoş": [
+   "pleasant",
+   "agréable"
+  ],
+  "hoş bulduk": [
+   "thanks (reply to \"welcome\")",
+   "merci (réponse à « bienvenue »)"
+  ],
+  "hoş geldin": [
+   "welcome (to one friend)",
+   "bienvenue (à un proche)"
+  ],
+  "hoş geldiniz": [
+   "welcome (polite)",
+   "bienvenue"
+  ],
+  "ışığı": [
+   "its light, the light",
+   "sa lumière, la lumière"
+  ],
+  "ışığınız": [
+   "your light",
+   "votre lumière"
+  ],
+  "ışık": [
+   "light",
+   "lumière"
+  ],
+  "ışıklarına": [
+   "at its lights",
+   "ses lumières"
+  ],
+  "iç": [
+   "drink",
+   "bois"
+  ],
+  "içerdi": [
+   "used to drink",
+   "buvait"
+  ],
+  "içeri": [
+   "inside",
+   "à l'intérieur"
+  ],
+  "içeriden": [
+   "from inside",
+   "de l'intérieur"
+  ],
+  "içilmez": [
+   "isn't drunk",
+   "ne se boit pas"
+  ],
+  "içim": [
+   "my heart, inside me",
+   "mon cœur, en moi"
+  ],
+  "için": [
+   "for",
+   "pour"
+  ],
+  "içtik": [
+   "we drank",
+   "nous avons bu"
+  ],
+  "ifadenizi": [
+   "your statement",
+   "votre déposition"
+  ],
+  "iki": [
+   "two",
+   "deux"
+  ],
+  "ikisi": [
+   "both of them",
+   "les deux"
+  ],
+  "ilk": [
+   "first",
+   "premier"
+  ],
+  "inan": [
+   "believe me",
+   "crois-moi"
+  ],
+  "insan": [
+   "person, one",
+   "on, une personne"
+  ],
+  "iskeleye": [
+   "to the jetty",
+   "vers l'embarcadère"
+  ],
+  "ismi": [
+   "the name",
+   "le prénom"
+  ],
+  "istanbul'da": [
+   "in Istanbul",
+   "à Istanbul"
+  ],
+  "istemem": [
+   "I don't want",
+   "je ne veux pas"
+  ],
+  "istemiş": [
+   "wanted, he says",
+   "a voulu, paraît-il"
+  ],
+  "isterim": [
+   "I'd like",
+   "j'aimerais"
+  ],
+  "isteyeceğim en son şey": [
+   "the last thing I'd want",
+   "la dernière chose que je voudrais"
+  ],
+  "istiyorum": [
+   "I want",
+   "je veux"
+  ],
+  "işletiyormuş": [
+   "runs (a business), I hear",
+   "tient (un commerce), paraît-il"
+  ],
+  "işte": [
+   "here it is",
+   "voilà"
+  ],
+  "iyi": [
+   "good",
+   "bon, bien"
+  ],
+  "iyi akşamlar": [
+   "good evening",
+   "bonsoir"
+  ],
+  "iyi ki geldin": [
+   "I'm so glad you came",
+   "tu tombes bien"
+  ],
+  "iyiliğini": [
+   "your kindness",
+   "ta gentillesse"
+  ],
+  "iyisi": [
+   "the good one",
+   "le bon"
+  ],
+  "izi": [
+   "a trace of",
+   "une trace de"
+  ],
+  "kadar": [
+   "as much as, until",
+   "autant que, jusqu'à"
+  ],
+  "kadının": [
+   "the woman's",
+   "de la femme"
+  ],
+  "kahve": [
+   "coffee",
+   "café"
+  ],
+  "kal": [
+   "stay",
+   "reste"
+  ],
+  "kalayın": [
+   "of the tin lining",
+   "de l'étamage"
+  ],
+  "kalmış": [
+   "was left to, they say",
+   "est resté à, paraît-il"
+  ],
+  "kapalı": [
+   "closed",
+   "fermé"
+  ],
+  "kapalıyız": [
+   "we're closed",
+   "c'est fermé"
+  ],
+  "kapatın": [
+   "close (polite)",
+   "fermez"
+  ],
+  "kapatıyorum": [
+   "I'm closing",
+   "je ferme"
+  ],
+  "kapatmadan önce": [
+   "before closing",
+   "avant de fermer"
+  ],
+  "kapı": [
+   "door",
+   "porte"
+  ],
+  "kapıda": [
+   "at the door",
+   "à la porte"
+  ],
+  "kapımıza": [
+   "to our door",
+   "devant notre porte"
+  ],
+  "kapınızda": [
+   "at your door",
+   "devant votre porte"
+  ],
+  "kapıyı": [
+   "the door (object)",
+   "la porte (complément)"
+  ],
+  "kaptan": [
+   "captain",
+   "capitaine"
+  ],
+  "kaptan'da anahtar varmış": [
+   "the captain had a key",
+   "le capitaine avait une clé"
+  ],
+  "kaptan dediğin": [
+   "a real captain",
+   "un vrai capitaine"
+  ],
+  "kaptan'ı": [
+   "the captain (object)",
+   "le capitaine (complément)"
+  ],
+  "kargo": [
+   "parcel",
+   "colis"
+  ],
+  "karnını doyur": [
+   "eat something",
+   "mange un peu"
+  ],
+  "karşı": [
+   "facing, towards",
+   "face à, vers"
+  ],
+  "kayboldukça": [
+   "every time you get lost",
+   "chaque fois qu'on se perd"
+  ],
+  "kaybolmasından korkuyorum": [
+   "I'm afraid it'll get lost",
+   "j'ai peur qu'elle se perde"
+  ],
+  "kedi": [
+   "cat",
+   "chat"
+  ],
+  "kedilerden": [
+   "than the cats",
+   "que les chats"
+  ],
+  "kendi": [
+   "own",
+   "propre"
+  ],
+  "kendi kendine": [
+   "by itself",
+   "tout seul"
+  ],
+  "kendim": [
+   "myself",
+   "moi-même"
+  ],
+  "kendiniz": [
+   "yourself",
+   "vous-même"
+  ],
+  "kere": [
+   "times",
+   "fois"
+  ],
+  "keşke": [
+   "if only",
+   "si seulement"
+  ],
+  "keyfi kaçtı": [
+   "lost her good mood",
+   "n'a plus le moral"
+  ],
+  "kez": [
+   "time, occasion",
+   "fois"
+  ],
+  "kıpırdamayın": [
+   "don't move",
+   "ne bougez pas"
+  ],
+  "kırk": [
+   "forty",
+   "quarante"
+  ],
+  "kırmış": [
+   "broke, it seems",
+   "a cassé, paraît-il"
+  ],
+  "kızar mıydım": [
+   "would I have been angry?",
+   "je me serais fâchée ?"
+  ],
+  "kızı": [
+   "the daughter of",
+   "la fille de"
+  ],
+  "kızmadım": [
+   "I'm not angry",
+   "je ne suis pas en colère"
+  ],
+  "ki": [
+   "that, so",
+   "que"
+  ],
+  "kilitlediğini": [
+   "that she locked",
+   "qu'elle a fermé à clé"
+  ],
+  "kilo": [
+   "kilo",
+   "kilo"
+  ],
+  "kilosu": [
+   "a kilo of it",
+   "le kilo"
+  ],
+  "kim": [
+   "who",
+   "qui"
+  ],
+  "kimdi": [
+   "who was",
+   "qui était"
+  ],
+  "kimin": [
+   "whose",
+   "à qui"
+  ],
+  "kimse": [
+   "nobody, anyone",
+   "personne"
+  ],
+  "kimseden": [
+   "nobody (after \"suspect\")",
+   "personne (après « soupçonner »)"
+  ],
+  "kimseye": [
+   "to nobody",
+   "à personne"
+  ],
+  "kocaman": [
+   "huge",
+   "énorme"
+  ],
+  "kolay": [
+   "easy",
+   "facile"
+  ],
+  "komşulardan": [
+   "from the neighbours",
+   "par les voisins"
+  ],
+  "konuşmamış": [
+   "didn't speak, he says",
+   "n'a rien dit, paraît-il"
+  ],
+  "konuştuk": [
+   "we talked",
+   "on a parlé"
+  ],
+  "konuşulurdu": [
+   "used to be spoken",
+   "se parlait"
+  ],
+  "konuşur": [
+   "speaks",
+   "parle"
+  ],
+  "korkudan": [
+   "out of fear",
+   "de peur"
+  ],
+  "koyu": [
+   "dark",
+   "foncé"
+  ],
+  "kömür": [
+   "charcoal",
+   "charbon"
+  ],
+  "köprü": [
+   "bridge",
+   "pont"
+  ],
+  "köprünün": [
+   "of the bridge",
+   "du pont"
+  ],
+  "köşeye": [
+   "to the corner",
+   "à ce coin"
+  ],
+  "kötü": [
+   "bad",
+   "mauvais, grave"
+  ],
+  "kulağınız açık olsun": [
+   "keep your ears open",
+   "gardez l'oreille ouverte"
+  ],
+  "kural": [
+   "rule",
+   "règle"
+  ],
+  "kuraldır": [
+   "is a rule",
+   "est la règle"
+  ],
+  "kuran": [
+   "who founded",
+   "qui a fondé"
+  ],
+  "kusura bakma": [
+   "forgive me",
+   "excuse-moi"
+  ],
+  "kutlayacaktık": [
+   "we were going to celebrate",
+   "nous allions fêter"
+  ],
+  "kuzeni": [
+   "her cousin",
+   "son cousin"
+  ],
+  "küçüğü": [
+   "the small one",
+   "la petite"
+  ],
+  "lehimi": [
+   "its solder",
+   "sa soudure"
+  ],
+  "lira": [
+   "lira",
+   "livre (turque)"
+  ],
+  "liraya": [
+   "for … lira",
+   "pour … livres"
+  ],
+  "lodosa": [
+   "to the south (wind)",
+   "au sud (vent)"
+  ],
+  "lokanta": [
+   "restaurant",
+   "restaurant"
+  ],
+  "lütfen": [
+   "please",
+   "s'il vous plaît"
+  ],
+  "mahallede": [
+   "in the neighbourhood",
+   "dans le quartier"
+  ],
+  "mahallenin": [
+   "the neighbourhood's",
+   "du quartier"
+  ],
+  "makine": [
+   "machine",
+   "machine"
+  ],
+  "makinemi": [
+   "my camera",
+   "mon appareil"
+  ],
+  "makinesi": [
+   "machine (for…)",
+   "machine (à…)"
+  ],
+  "masalarda": [
+   "at the tables",
+   "à ces tables"
+  ],
+  "maya'nın": [
+   "Maya's",
+   "de Maya"
+  ],
+  "mektubu": [
+   "the letter (object)",
+   "la lettre (complément)"
+  ],
+  "mektubunuz": [
+   "your letter",
+   "votre lettre"
+  ],
+  "mektup": [
+   "letter",
+   "lettre"
+  ],
+  "memnun oldum": [
+   "pleased to meet you",
+   "enchanté, ravi"
+  ],
+  "memur": [
+   "officer",
+   "agent"
+  ],
+  "merak ettim": [
+   "I was curious",
+   "j'étais curieux"
+  ],
+  "merhaba": [
+   "hello",
+   "bonjour"
+  ],
+  "mesai": [
+   "office hours",
+   "les heures de bureau"
+  ],
+  "meselesi": [
+   "the matter of",
+   "l'histoire de"
+  ],
+  "metal": [
+   "metal",
+   "métal"
+  ],
+  "meydanda": [
+   "on the square",
+   "sur la place"
+  ],
+  "mı": [
+   "(turns it into a question)",
+   "(pose la question)"
+  ],
+  "mısınız": [
+   "do you? (polite question)",
+   "(question à « vous »)"
+  ],
+  "mıydım": [
+   "did I? (question)",
+   "(question à « je », au passé)"
+  ],
+  "mi": [
+   "(turns it into a question)",
+   "(pose la question)"
+  ],
+  "misafirisiniz": [
+   "you are … guest",
+   "vous êtes l'invité de"
+  ],
+  "misiniz": [
+   "do you? (polite question)",
+   "(question à « vous »)"
+  ],
+  "miyim": [
+   "do I? (question)",
+   "(question à « je »)"
+  ],
+  "mor": [
+   "purple",
+   "violet"
+  ],
+  "mu": [
+   "(turns it into a question)",
+   "(pose la question)"
+  ],
+  "musun": [
+   "do you? (question)",
+   "(question à « tu »)"
+  ],
+  "musunuz": [
+   "do you? (polite question)",
+   "(question à « vous »)"
+  ],
+  "mü": [
+   "(turns it into a question)",
+   "(pose la question)"
+  ],
+  "nasıl": [
+   "how",
+   "comment"
+  ],
+  "nasıl bir": [
+   "what kind of",
+   "quel genre de"
+  ],
+  "nasıl isterseniz": [
+   "as you wish",
+   "comme vous voulez"
+  ],
+  "ne": [
+   "what; ne… ne: neither… nor",
+   "quoi, que ; ne… ne : ni… ni"
+  ],
+  "ne demek": [
+   "what does it mean?",
+   "que veut dire ?"
+  ],
+  "ne güzel": [
+   "how lovely",
+   "quel beau, quelle belle"
+  ],
+  "ne kadar": [
+   "how much",
+   "combien"
+  ],
+  "ne olduğunu": [
+   "what happened, what is",
+   "ce qui s'est passé, ce qu'il y a"
+  ],
+  "ne vereyim": [
+   "what can I get you?",
+   "qu'est-ce que je vous donne ?"
+  ],
+  "ne zaman": [
+   "when",
+   "quand"
+  ],
+  "neden": [
+   "why",
+   "pourquoi"
+  ],
+  "nerede": [
+   "where",
+   "où"
+  ],
+  "nereden": [
+   "from where",
+   "d'où"
+  ],
+  "nereye": [
+   "where to",
+   "vers où"
+  ],
+  "neydi": [
+   "what was it",
+   "c'était quoi"
+  ],
+  "nice seksen yıllara": [
+   "eighty more years!",
+   "encore quatre-vingts ans !"
+  ],
+  "niye": [
+   "why",
+   "pourquoi"
+  ],
+  "normal": [
+   "normal; standard (mail)",
+   "normal ; ordinaire (courrier)"
+  ],
+  "not": [
+   "note",
+   "mot, message"
+  ],
+  "notunu": [
+   "your note",
+   "ton mot"
+  ],
+  "numara": [
+   "number",
+   "numéro"
+  ],
+  "o": [
+   "that; he, she, it",
+   "ce ; il, elle"
+  ],
+  "o kadar": [
+   "that's all; so much",
+   "c'est tout ; tellement"
+  ],
+  "o zaman": [
+   "then",
+   "alors, à ce moment-là"
+  ],
+  "oda": [
+   "room",
+   "chambre"
+  ],
+  "odana": [
+   "to your room",
+   "ta chambre"
+  ],
+  "odanın": [
+   "of the room",
+   "de la chambre"
+  ],
+  "okumuş": [
+   "read, he says",
+   "a lu, paraît-il"
+  ],
+  "okuyun": [
+   "read (polite)",
+   "lisez"
+  ],
+  "ol": [
+   "be",
+   "sois"
+  ],
+  "olabilir": [
+   "it's possible",
+   "c'est possible"
+  ],
+  "olan": [
+   "that is",
+   "qui est"
+  ],
+  "oldu": [
+   "became, happened",
+   "est devenu, s'est passé"
+  ],
+  "olduğunu": [
+   "that it is, what happened",
+   "que c'est, ce qui s'est passé"
+  ],
+  "olmaz": [
+   "no way",
+   "impossible"
+  ],
+  "olsun": [
+   "let it be",
+   "que ce soit"
+  ],
+  "olur": [
+   "happens, is",
+   "est, devient"
+  ],
+  "olur mu": [
+   "all right?",
+   "d'accord ?"
+  ],
+  "on": [
+   "ten",
+   "dix"
+  ],
+  "on beş": [
+   "fifteen",
+   "quinze"
+  ],
+  "on bir": [
+   "eleven",
+   "onze"
+  ],
+  "on biri": [
+   "eleven of them",
+   "onze d'entre elles"
+  ],
+  "on geçe": [
+   "at ten past",
+   "dix"
+  ],
+  "on iki": [
+   "twelve",
+   "douze"
+  ],
+  "ona": [
+   "to her, to him",
+   "à elle, à lui"
+  ],
+  "onu": [
+   "him, her, it",
+   "le, la"
+  ],
+  "onun": [
+   "his, her",
+   "son, sa"
+  ],
+  "orada": [
+   "there",
+   "là-bas"
+  ],
+  "ortada": [
+   "there, in evidence",
+   "là, en vue"
+  ],
+  "otur": [
+   "sit",
+   "assieds-toi"
+  ],
+  "oturuyorsunuz": [
+   "you live",
+   "vous habitez"
+  ],
+  "otuz": [
+   "thirty",
+   "trente"
+  ],
+  "öğrenemedim": [
+   "I couldn't find out",
+   "je n'ai pas pu apprendre"
+  ],
+  "öğreniyor": [
+   "learns",
+   "apprend"
+  ],
+  "önce": [
+   "first; before, ago",
+   "d'abord ; avant, il y a"
+  ],
+  "önemli değil": [
+   "it doesn't matter",
+   "ce n'est pas grave"
+  ],
+  "önlüğünü": [
+   "your apron",
+   "ton tablier"
+  ],
+  "ötekilere": [
+   "at the others",
+   "les autres"
+  ],
+  "öyle": [
+   "like that",
+   "comme ça"
+  ],
+  "öyle mi": [
+   "is that so?",
+   "ah bon ?"
+  ],
+  "pahalı": [
+   "expensive",
+   "cher"
+  ],
+  "parlatayım": [
+   "let me polish",
+   "que je le fasse briller"
+  ],
+  "parlatıp": [
+   "polishing (and…)",
+   "le faire briller (et…)"
+  ],
+  "parlatmak": [
+   "to polish",
+   "faire briller"
+  ],
+  "peki": [
+   "all right; and",
+   "bon ; et"
+  ],
+  "pencereden": [
+   "from the window",
+   "de la fenêtre"
+  ],
+  "penceresini": [
+   "its window",
+   "sa fenêtre"
+  ],
+  "polise": [
+   "to the police",
+   "à la police"
+  ],
+  "pul": [
+   "stamp",
+   "timbre"
+  ],
+  "rahatladı": [
+   "feels relieved",
+   "est soulagé"
+  ],
+  "rahatladım": [
+   "I'm relieved",
+   "je suis soulagé"
+  ],
+  "rum": [
+   "Greek (from Turkey)",
+   "grec (de Turquie)"
+  ],
+  "rüzgâr": [
+   "wind",
+   "vent"
+  ],
+  "saat": [
+   "hour, o'clock",
+   "heure"
+  ],
+  "saat üçü on geçe": [
+   "at ten past three",
+   "à trois heures dix"
+  ],
+  "saatte": [
+   "at (this) hour",
+   "à (cette) heure"
+  ],
+  "sabah": [
+   "morning",
+   "matin"
+  ],
+  "sabaha": [
+   "by morning",
+   "pour le matin"
+  ],
+  "sabaha karşı": [
+   "before dawn",
+   "avant l'aube"
+  ],
+  "sabahları": [
+   "in the mornings",
+   "le matin"
+  ],
+  "sade": [
+   "plain, without sugar",
+   "nature, sans sucre"
+  ],
+  "sadece": [
+   "only",
+   "seulement"
+  ],
+  "sağ ol": [
+   "thank you",
+   "merci"
+  ],
+  "sakın": [
+   "whatever you do, don't",
+   "surtout, ne… pas"
+  ],
+  "sakin": [
+   "calm",
+   "calme"
+  ],
+  "saklıyor": [
+   "is hiding",
+   "cache"
+  ],
+  "sana": [
+   "to you",
+   "à toi"
+  ],
+  "sanıyordum": [
+   "I thought (wrongly)",
+   "je croyais (à tort)"
+  ],
+  "sanki": [
+   "as if",
+   "comme si"
+  ],
+  "sardım": [
+   "I wrapped",
+   "j'ai enveloppé"
+  ],
+  "sarılı": [
+   "wrapped",
+   "enveloppé"
+  ],
+  "satın": [
+   "(with almak) to buy",
+   "(avec almak) acheter"
+  ],
+  "satın almış": [
+   "bought, they say",
+   "a acheté, paraît-il"
+  ],
+  "satın alsam": [
+   "if I bought",
+   "si j'achetais"
+  ],
+  "satmak": [
+   "to sell",
+   "vendre"
+  ],
+  "seçmece": [
+   "pick your own",
+   "au choix"
+  ],
+  "sefer": [
+   "time, occasion",
+   "fois"
+  ],
+  "seksen": [
+   "eighty",
+   "quatre-vingts"
+  ],
+  "sekseninci": [
+   "eightieth",
+   "quatre-vingtième"
+  ],
+  "semaver": [
+   "samovar",
+   "samovar"
+  ],
+  "semaveri": [
+   "the samovar, her samovar",
+   "le samovar, son samovar"
+  ],
+  "semaverin": [
+   "of the samovar",
+   "du samovar"
+  ],
+  "sen": [
+   "you",
+   "toi, tu"
+  ],
+  "seni": [
+   "you (object)",
+   "te, toi"
+  ],
+  "sensin": [
+   "it's you",
+   "c'est toi"
+  ],
+  "sergi": [
+   "exhibition",
+   "exposition"
+  ],
+  "serginin": [
+   "of the exhibition",
+   "de l'exposition"
+  ],
+  "sergiyi": [
+   "the exhibition (object)",
+   "l'exposition (complément)"
+  ],
+  "serin": [
+   "cool",
+   "frais"
+  ],
+  "ses": [
+   "noise, voice, sound",
+   "bruit, voix, son"
+  ],
+  "sesi": [
+   "the sound of",
+   "le bruit de"
+  ],
+  "severmiş": [
+   "used to love, they say",
+   "aimait, paraît-il"
+  ],
+  "sevgili": [
+   "dear",
+   "cher, chère"
+  ],
+  "sıcak": [
+   "hot, warm",
+   "chaud"
+  ],
+  "sıradaki": [
+   "next (in the queue)",
+   "au suivant"
+  ],
+  "simidin": [
+   "of the simit",
+   "du simit"
+  ],
+  "simit": [
+   "simit (sesame ring)",
+   "simit (anneau au sésame)"
+  ],
+  "simitler": [
+   "simits",
+   "simits"
+  ],
+  "siz": [
+   "you (polite, or several)",
+   "vous"
+  ],
+  "size": [
+   "to you (polite)",
+   "à vous"
+  ],
+  "size ihtiyacı var": [
+   "needs you",
+   "a besoin de vous"
+  ],
+  "sizi": [
+   "you (polite, object)",
+   "vous"
+  ],
+  "sizi mi kıracağım": [
+   "how could I refuse you?",
+   "je ne vais pas vous dire non"
+  ],
+  "sizin": [
+   "your (polite)",
+   "votre"
+  ],
+  "soğuyor": [
+   "is getting cold",
+   "refroidit"
+  ],
+  "sokak": [
+   "street",
+   "rue"
+  ],
+  "sokakta": [
+   "in the street",
+   "dans la rue"
+  ],
+  "sokaktan": [
+   "from the street",
+   "de la rue"
+  ],
+  "son": [
+   "last",
+   "dernier"
+  ],
+  "sonra": [
+   "after, then",
+   "après, ensuite"
+  ],
+  "soracağım": [
+   "I'll ask",
+   "je vais demander"
+  ],
+  "sordunuz": [
+   "you asked",
+   "vous avez demandé"
+  ],
+  "sorun": [
+   "ask (polite)",
+   "demandez"
+  ],
+  "söyleme": [
+   "don't tell",
+   "ne dis pas"
+  ],
+  "söylemedi": [
+   "didn't say",
+   "n'a pas dit"
+  ],
+  "söylemedim": [
+   "I didn't tell",
+   "je n'ai pas dit"
+  ],
+  "söylemek": [
+   "to say",
+   "dire"
+  ],
+  "söylemişsin": [
+   "you told, I hear",
+   "tu as dit, paraît-il"
+  ],
+  "söylersin": [
+   "you'll say",
+   "tu diras"
+  ],
+  "söyleseydi": [
+   "if he had told",
+   "s'il avait dit"
+  ],
+  "söyleyecek misiniz": [
+   "will you tell?",
+   "allez-vous dire ?"
+  ],
+  "söyleyecektim": [
+   "I was going to say",
+   "je voulais dire"
+  ],
+  "söyleyin": [
+   "tell (polite)",
+   "dites"
+  ],
+  "söylüyor": [
+   "says",
+   "dit"
+  ],
+  "söz": [
+   "word; promise",
+   "mot ; promesse"
+  ],
+  "söz veremem": [
+   "I can't promise",
+   "je ne peux pas promettre"
+  ],
+  "söz veriyorum": [
+   "I promise",
+   "je promets"
+  ],
+  "su": [
+   "water",
+   "eau"
+  ],
+  "susamlı": [
+   "with sesame",
+   "au sésame"
+  ],
+  "susuz": [
+   "without water",
+   "sans eau"
+  ],
+  "sürpriz": [
+   "surprise",
+   "surprise"
+  ],
+  "süt": [
+   "milk",
+   "lait"
+  ],
+  "şekersiz": [
+   "without sugar",
+   "sans sucre"
+  ],
+  "şey": [
+   "thing; um",
+   "chose ; euh"
+  ],
+  "şeyi": [
+   "the thing (object)",
+   "la chose (complément)"
+  ],
+  "şimdi": [
+   "now",
+   "maintenant"
+  ],
+  "şöyle": [
+   "like this",
+   "comme ceci"
+  ],
+  "şu": [
+   "that (over there), this",
+   "ce, celui-là"
+  ],
+  "şunu": [
+   "this (object)",
+   "ceci"
+  ],
+  "şüpheleniyor musunuz": [
+   "do you suspect?",
+   "soupçonnez-vous ?"
+  ],
+  "şüphelenmek": [
+   "to suspect",
+   "soupçonner"
+  ],
+  "şüpheli": [
+   "suspect",
+   "suspect"
+  ],
+  "taahhütlü": [
+   "registered (mail)",
+   "recommandé (courrier)"
+  ],
+  "tabii": [
+   "of course",
+   "bien sûr"
+  ],
+  "tak": [
+   "put on",
+   "mets"
+  ],
+  "takip edebilirsiniz": [
+   "you can track",
+   "vous pouvez suivre"
+  ],
+  "tam": [
+   "exactly",
+   "exactement, juste"
+  ],
+  "tam zamanında": [
+   "just in time",
+   "juste à temps"
+  ],
+  "tamam": [
+   "all right",
+   "d'accord"
+  ],
+  "tamir ediyor": [
+   "is repairing",
+   "répare"
+  ],
+  "tamir etti": [
+   "repaired",
+   "a réparé"
+  ],
+  "tamir ettikçe": [
+   "the more one repairs",
+   "plus on répare"
+  ],
+  "tanesini": [
+   "one of them",
+   "l'une d'elles"
+  ],
+  "tanıdık": [
+   "someone known",
+   "quelqu'un de connu"
+  ],
+  "tanır": [
+   "knows (a person)",
+   "connaît"
+  ],
+  "tanıştığımıza": [
+   "that we've met",
+   "de vous rencontrer"
+  ],
+  "tartarım": [
+   "I'll weigh",
+   "je pèse"
+  ],
+  "taşırken": [
+   "while carrying",
+   "en transportant"
+  ],
+  "taşıyormuş": [
+   "was carrying, he says",
+   "portait, paraît-il"
+  ],
+  "taze": [
+   "fresh",
+   "frais"
+  ],
+  "taze kalsın diye": [
+   "so it stays fresh",
+   "pour qu'il reste frais"
+  ],
+  "tek": [
+   "only, single",
+   "seul"
+  ],
+  "tek bir": [
+   "a single",
+   "un seul"
+  ],
+  "teşekkür ederim": [
+   "thank you",
+   "merci"
+  ],
+  "teşekkürler": [
+   "thanks",
+   "merci"
+  ],
+  "teyze": [
+   "aunt; also a respectful name",
+   "tante ; aussi un nom de respect"
+  ],
+  "teyze'nin": [
+   "Aunt …'s",
+   "de tante…"
+  ],
+  "teyze'ye": [
+   "to Aunt …",
+   "à tante…"
+  ],
+  "torunu": [
+   "her grandson",
+   "son petit-fils"
+  ],
+  "toz": [
+   "dust",
+   "poussière"
+  ],
+  "tuhaf": [
+   "strange",
+   "bizarre"
+  ],
+  "unutma": [
+   "don't forget",
+   "n'oublie pas"
+  ],
+  "unutmam": [
+   "I won't forget",
+   "je n'oublierai pas"
+  ],
+  "unuttunuz": [
+   "you forgot",
+   "vous avez oublié"
+  ],
+  "usta": [
+   "master (of a trade)",
+   "maître (d'un métier)"
+  ],
+  "usta'dan": [
+   "from master …",
+   "chez maître…"
+  ],
+  "usta'nın": [
+   "master …'s",
+   "de maître…"
+  ],
+  "uyandım": [
+   "I woke up",
+   "je me suis réveillée"
+  ],
+  "uyandırır": [
+   "wakes up",
+   "réveille"
+  ],
+  "uykum kaçıyor": [
+   "I can't sleep",
+   "je n'arrive plus à dormir"
+  ],
+  "uyuyamam": [
+   "I can't sleep",
+   "je ne peux pas dormir"
+  ],
+  "uyuyamıyorum": [
+   "I can't sleep",
+   "je ne peux pas dormir"
+  ],
+  "üç": [
+   "three",
+   "trois"
+  ],
+  "üçte": [
+   "at three o'clock",
+   "à trois heures"
+  ],
+  "üçü": [
+   "all three of them",
+   "les trois"
+  ],
+  "üst kattaki": [
+   "upstairs",
+   "du dessus"
+  ],
+  "üşümesin diye": [
+   "so it wouldn't be cold",
+   "pour qu'il n'ait pas froid"
+  ],
+  "üzgün": [
+   "sad",
+   "triste"
+  ],
+  "üzmek": [
+   "to upset",
+   "faire de la peine"
+  ],
+  "üzüldüm": [
+   "I'm sorry, it saddened me",
+   "ça m'a fait de la peine"
+  ],
+  "üzülüyor": [
+   "is upset",
+   "a de la peine"
+  ],
+  "vapur": [
+   "ferry",
+   "vapur (bateau)"
+  ],
+  "vapur kullandım": [
+   "I sailed ferries",
+   "j'ai conduit des vapurs"
+  ],
+  "vapurla": [
+   "by ferry",
+   "en vapur"
+  ],
+  "vapurlar": [
+   "ferries",
+   "vapurs"
+  ],
+  "var": [
+   "there is, has",
+   "il y a, avoir"
+  ],
+  "var mı": [
+   "is there?",
+   "y a-t-il ?"
+  ],
+  "varmış": [
+   "there was, it turns out",
+   "il y avait, paraît-il"
+  ],
+  "ver": [
+   "give",
+   "donne"
+  ],
+  "veremiyorum": [
+   "I can't give",
+   "je ne peux pas donner"
+  ],
+  "verirdi": [
+   "used to give",
+   "donnait"
+  ],
+  "veririm": [
+   "I'll give",
+   "je donne"
+  ],
+  "vuruyor": [
+   "strikes, falls on",
+   "tombe sur"
+  ],
+  "yakarsak": [
+   "if we light",
+   "si on allume"
+  ],
+  "yakıyordum": [
+   "I was lighting",
+   "j'allumais"
+  ],
+  "yakmayı": [
+   "how to light",
+   "allumer"
+  ],
+  "yalan": [
+   "lie",
+   "mensonge"
+  ],
+  "yalan söylerken": [
+   "when lying",
+   "en mentant"
+  ],
+  "yanıyor": [
+   "is lit",
+   "est allumé"
+  ],
+  "yani": [
+   "that is, so",
+   "c'est-à-dire, donc"
+  ],
+  "yapmak": [
+   "to make, do",
+   "faire"
+  ],
+  "yapmazsam": [
+   "if I don't do",
+   "si je ne fais pas"
+  ],
+  "yardım edebilirim": [
+   "I can help",
+   "je peux aider"
+  ],
+  "yardım et": [
+   "help",
+   "aide"
+  ],
+  "yardım etmek": [
+   "to help",
+   "aider"
+  ],
+  "yarın": [
+   "tomorrow",
+   "demain"
+  ],
+  "yaşıt": [
+   "the same age",
+   "du même âge"
+  ],
+  "yaşlı": [
+   "old",
+   "vieux"
+  ],
+  "yatarım": [
+   "I go to bed",
+   "je me couche"
+  ],
+  "yazabilseydim": [
+   "if I had been able to write",
+   "si j'avais pu écrire"
+  ],
+  "yazarız": [
+   "we'll write",
+   "nous écrirons"
+  ],
+  "yazıyı": [
+   "the inscription (object)",
+   "l'inscription (complément)"
+  ],
+  "yedide": [
+   "at seven",
+   "à sept heures"
+  ],
+  "yeni": [
+   "new; just now",
+   "nouveau ; à l'instant"
+  ],
+  "yenir": [
+   "is eaten",
+   "se mange"
+  ],
+  "yere": [
+   "to the ground; place",
+   "par terre ; endroit"
+  ],
+  "yerin": [
+   "your place",
+   "ta place"
+  ],
+  "yeter": [
+   "that's enough",
+   "ça suffit"
+  ],
+  "yetiştireceğim": [
+   "I'll have it ready in time",
+   "je le finirai à temps"
+  ],
+  "yıl": [
+   "year",
+   "an, année"
+  ],
+  "yıldır": [
+   "for … years",
+   "depuis … ans"
+  ],
+  "yılımızı": [
+   "our (…th) year",
+   "nos … ans"
+  ],
+  "yıllık": [
+   "… years old",
+   "de … ans"
+  ],
+  "yine": [
+   "again",
+   "encore"
+  ],
+  "yok": [
+   "no; there isn't",
+   "non ; il n'y a pas"
+  ],
+  "yokmuş": [
+   "there wasn't, he says",
+   "il n'y avait pas, paraît-il"
+  ],
+  "yoktu": [
+   "there wasn't",
+   "il n'y avait pas"
+  ],
+  "yola çıktı": [
+   "set off",
+   "est parti"
+  ],
+  "yolculuk": [
+   "trip",
+   "voyage"
+  ],
+  "yolda": [
+   "on the way",
+   "en route"
+  ],
+  "yoruldum": [
+   "I got tired",
+   "je suis fatigué"
+  ],
+  "yoruldun": [
+   "you got tired",
+   "tu es fatigué"
+  ],
+  "yorulmadım": [
+   "I'm not tired",
+   "je ne suis pas fatigué"
+  ],
+  "yurt dışına": [
+   "abroad",
+   "à l'étranger"
+  ],
+  "yüksek sesle": [
+   "out loud",
+   "à voix haute"
+  ],
+  "yürüyüşü": [
+   "walk",
+   "promenade"
+  ],
+  "yüz": [
+   "hundred; face",
+   "cent ; visage"
+  ],
+  "yüzüme": [
+   "at my face",
+   "vers moi, mon visage"
+  ],
+  "yüzün": [
+   "your face",
+   "ton visage"
+  ],
+  "yüzünüze": [
+   "on your face",
+   "sur votre visage"
+  ],
+  "zaman": [
+   "time",
+   "temps, moment"
+  ],
+  "zarfı": [
+   "the envelope (object)",
+   "l'enveloppe (complément)"
+  ],
+  "zor": [
+   "difficult",
+   "difficile"
+  ],
+  "zorlama": [
+   "forcing, break-in",
+   "effraction"
+  ],
+  "zorlanmamış": [
+   "wasn't forced, it seems",
+   "n'a pas été forcée, paraît-il"
+  ]
+ },
+ "remarques": {
+  "çalındı": [
+   "-dı: you know it, you were there or it is certain.",
+   "-dı : tu le sais, tu étais là ou c'est certain."
+  ],
+  "çalınmış": [
+   "-mış: you were told, or you work it out from what you see.",
+   "-mış : on te l'a dit, ou tu le devines d'après ce que tu vois."
+  ],
+  "duydum": [
+   "\"Duydum\": I heard it myself. \"Duymuş\": he says he heard it.",
+   "« Duydum » : je l'ai entendu moi-même. « Duymuş » : il dit l'avoir entendu."
+  ],
+  "duymuş": [
+   "\"Duymuş\": he says he heard it. \"Duydum\": I heard it myself.",
+   "« Duymuş » : il dit l'avoir entendu. « Duydum » : je l'ai entendu moi-même."
+  ],
+  "varmış": [
+   "\"Vardı\" if you saw it, \"varmış\" if you were told or just found out.",
+   "« Vardı » si tu l'as vu, « varmış » si on te l'a dit ou si tu viens de le découvrir."
+  ],
+  "yokmuş": [
+   "\"Yoktu\" if you saw it yourself, \"yokmuş\" if you were told.",
+   "« Yoktu » si tu l'as vu toi-même, « yokmuş » si on te l'a dit."
+  ],
+  "keşke": [
+   "Keşke + -seydi: a regret about the past.",
+   "Keşke + -seydi : un regret sur le passé."
+  ],
+  "siz": [
+   "The polite \"you\", also for several people. The verb ends in -siniz.",
+   "Le « vous » poli, ou plusieurs personnes. Le verbe finit en -siniz."
+  ],
+  "sen": [
+   "For a friend, a child or family. Otherwise, say \"siz\".",
+   "Pour un ami, un enfant, la famille. Sinon, dis « siz »."
+  ],
+  "teyze": [
+   "After a first name, for an older woman you respect, even if she isn't family.",
+   "Après le prénom, pour une femme plus âgée qu'on respecte, même hors de la famille."
+  ],
+  "bey": [
+   "Always after the first name: Pertev Bey.",
+   "Toujours après le prénom : Pertev Bey."
+  ],
+  "hanım": [
+   "Always after the first name: Eleni Hanım.",
+   "Toujours après le prénom : Eleni Hanım."
+  ],
+  "demli": [
+   "Tea comes strong (demli) or light (açık): it's all about how much hot water is added.",
+   "Le thé se demande fort (demli) ou léger (açık) : tout dépend de l'eau qu'on ajoute."
+  ],
+  "açık": [
+   "\"Open\", but for tea it means \"light\".",
+   "« Ouvert », mais pour un thé, « léger »."
+  ],
+  "hoş bulduk": [
+   "The set reply to \"hoş geldin\" or \"hoş geldiniz\".",
+   "La réponse toute faite à « hoş geldin » ou « hoş geldiniz »."
+  ],
+  "ellerinize sağlık": [
+   "\"Health to your hands\": said to whoever cooked or made something.",
+   "« Santé à vos mains » : se dit à qui a cuisiné ou fabriqué quelque chose."
+  ],
+  "simit": [
+   "A bread ring covered in sesame, sold in the street.",
+   "Un pain en anneau couvert de sésame, vendu dans la rue."
+  ],
+  "rum": [
+   "A Greek from Turkey. A Greek from Greece is \"Yunan\".",
+   "Un Grec de Turquie. Un Grec de Grèce se dit « Yunan »."
+  ],
+  "aşk olsun": [
+   "A friendly reproach: \"how could you think that of me?\"",
+   "Un reproche affectueux : « comment peux-tu penser ça de moi ? »"
+  ],
+  "taahhütlü": [
+   "A letter you sign for on delivery.",
+   "Une lettre qu'on remet contre signature."
+  ]
+ },
  "voix": {}
 }
