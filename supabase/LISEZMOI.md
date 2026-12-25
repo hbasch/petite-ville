@@ -36,3 +36,13 @@ Ensuite, rouvrir le jeu dans un nouvel onglet et dire une phrase. Si le micro re
 ## Essayer sans dépenser
 
 `node outils/tests/ecoute_services.mjs` : la vraie fonction, avec de faux services et un faux Supabase.
+
+# Les parties sauvegardées : `sql/parties.sql`
+
+Une table `parties` et trois fonctions (`partie_lire`, `partie_garder`, `partie_effacer`) que le jeu appelle avec la clé publique et le code du joueur.
+
+**Installer (une seule fois)** : ouvrir https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/sql/new , coller tout le fichier, « Run ». La page doit répondre « Success ». Le relancer ne perd rien.
+
+**Ce qui est stocké** : l'empreinte du code (pas le code), l'avancée par ville, les mots appris, l'argent, la maison, les chats, la langue d'aide, le niveau, le prénom et le pays donnés dans l'histoire, et deux dates. Ni e-mail, ni compte. Le joueur peut tout effacer dans « Ma partie ». Un code perdu ne se retrouve pas.
+
+**La boutique, plus tard** : une table des achats qui pointe vers `parties.id`. Le code du joueur rouvrira alors aussi ses villes ; l'e-mail reste chez Stripe ou dans cette table d'achats, pour retrouver un code perdu. Avant de vendre, décider ce que devient un achat quand le joueur efface sa partie.

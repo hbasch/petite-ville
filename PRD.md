@@ -268,6 +268,10 @@ Le nouveau jeu reprend la musique et les bruits du jeu d’origine : un air en v
 
 La fonction actuelle est reprise telle quelle : enregistrement court, reconnaissance par ElevenLabs, comparaison indulgente, clé protégée côté serveur. On y ajoute l’espagnol et le français. Le micro reste facultatif et le jeu se termine entièrement sans lui. Quand le service n’a plus de crédits, le navigateur du joueur écoute à sa place s’il sait le faire ; sinon le bouton du micro se cache et on touche les réponses. **But à long terme (utilisateur, 25/12) : une écoute quasi gratuite et locale.** Premier pas choisi le même jour : Cloudflare, gratuit jusqu’à environ 2 500 phrases par jour (`docs/ecoute-du-micro.md`).
 
+### La partie du joueur
+
+La partie se sauvegarde en ligne toute seule dès la première étape réussie (demandé le 25/12). Pas de compte ni d'e-mail : un code de 12 signes, ou un lien, la rouvre sur un autre appareil ou quand le navigateur l'a effacée. Le jeu continue sans connexion et rattrape ensuite. Le joueur voit ce qui est gardé et peut l'effacer. La boutique rattachera les achats à ce même code.
+
 ### Une structure en briques
 
 Le moteur ne connaît aucune langue. Ajouter une ville revient à ajouter un dossier, sans toucher au code commun. La structure détaillée est préparée avec le test graphique.

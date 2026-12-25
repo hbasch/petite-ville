@@ -6,6 +6,19 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : la partie sauvegardée en ligne (`nouveau/`)
+
+- Demande de l'utilisateur (21 h 35) : « oui sauvegarde », avant la vente. Safari peut effacer la partie après sept jours sans visite.
+- Choix de Claude : un code de 12 signes et un lien, sans e-mail ni compte. `nouveau/moteur/sauvegarde.js`, `supabase/sql/parties.sql` ; règles dans `nouveau/LISEZMOI.md` et `supabase/LISEZMOI.md`.
+- Essayé avec deux navigateurs et un PostgreSQL d'essai (19 contrôles). **En ligne le 25/12 à 23 h** : il a collé le SQL dans Supabase, puis essai complet sur le site avec le vrai service (sauvegarder, rouvrir par le lien, effacer). Pas essayé sur un vrai iPhone.
+
+## 25/12, soir : les voix muettes avec Gemini
+
+- Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
+- **Fait** : 257 répliques. En ligne, chapitres 1 : 122 à Coyoacán (Lupita, Don Leo, Juárez, Doña Meche, Sam, Rosa, Tom, une partie de Maya) et 46 à Istanbul (Belkıs, Levent). Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
+- **Reste** : environ 2 620 répliques, une quinzaine de prises par jour. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
+- Les voix des chapitres 2 et 3 restent hors du dépôt public, à cause de la vente (dossier du projet, `voix/chapitres-2-3/`).
+
 ## 25/12, soir : préparer itch.io
 
 - Demande de l'utilisateur (20 h 02) : « ok go pour itch […] explique plutôt le principe global pour itch que une ville et après fait la liste des villes et des exemples de missions ». Il garde son compte itch.io actuel.

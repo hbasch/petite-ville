@@ -121,7 +121,7 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.
 - Il faut un navigateur avec `DecompressionStream` (Safari 16.4 et plus).
-- Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur est toujours muet). Au niveau « Je débute », tous les habitants parlent à Montmartre (`../audio/fr/`) et à Édimbourg sauf Mrs Patel ; à Coyoacán (`../audio/es/`), seulement Lupita, Maya et Meche, les autres après le 29/12. Niveau « Je me débrouille » : après le 29/12. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
+- Voix : à Édimbourg, les répliques reprises du jeu d'origine ont leur voix (`../audio/en/`, offre qui permet la vente ; le joueur est toujours muet). Au niveau « Je débute », tous les habitants parlent à Montmartre (`../audio/fr/`) et à Édimbourg sauf Mrs Patel ; à Coyoacán (`../audio/es/`), Lupita, Meche, Don Leo et Juárez aux deux niveaux, Maya au premier. **Depuis le 25/12, les répliques muettes de toutes les villes se font avec Gemini**, chapitres 1 d'abord : `../outils/voix/CASTING.md`, à la fin. Aucune synthèse du navigateur. `atelier/chapitres.py` retrouve seul l'enregistrement d'une réplique dont le texte est identique.
 - Stockholm (suédois) : seuls les habitants ont une voix (`../audio/sv/`). Les phrases du joueur restent écrites, avec leur prononciation (décision de l'utilisateur, 24/12) ; quand un habitant dit la même phrase, son enregistrement sert aussi à l'oreille du joueur. Pas de maison à meubler.
 - three.js r170 (licence MIT) est copié dans `moteur/lib/`. Polices : Google Fonts, licence OFL.
 
@@ -188,6 +188,16 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 - Brave coupe cette reconnaissance et Firefox téléchargerait 140 Mo : là, le bouton du micro disparaît le temps de la panne et on touche les réponses. Sur certains iPhone sous iOS 27, la reconnaissance de Safari démarre sans jamais rien entendre ([défaut ouvert chez Apple](https://bugs.webkit.org/show_bug.cgi?id=321436)) : après trois essais muets, le micro se met aussi en pause.
 - **Nouvelle langue** : ajouter son code dans `PAYS` (`moteur/navigateur.js`) et ses règles dans `moteur/comprendre.js`.
 - **Quel service** : la fonction `ecoute` essaie Cloudflare, Google, puis ElevenLabs, selon les clés posées dans les secrets Supabase. Conditions et étapes : `supabase/LISEZMOI.md`. Essai : `node outils/tests/ecoute_services.mjs`.
+
+## La partie sauvegardée en ligne
+
+- `moteur/sauvegarde.js` est le seul à s'en occuper. Le reste du jeu écrit dans `localStorage` sans rien savoir : ce module relit les clés toutes les 20 secondes et quand la page se cache, date celles qui ont changé, et les envoie. `index.html` l'appelle avant `jeu.js`, pour poser ce qu'un autre appareil a joué (2,5 s d'attente au plus).
+- **Une clé nouvelle qui fait partie de la partie** (et pas d'un réglage de l'appareil) : l'ajouter à `GARDEES`, sinon elle ne part pas. La ville est toujours à la fin du nom.
+- **Le code** (12 signes) naît à la première étape réussie. Il s'affiche dans « Ma partie », à l'accueil et dans les réglages, avec un lien `…/play/#partie=CODE` qui demande avant d'ouvrir. Un rappel passe une fois, après trois étapes. Textes : `langues/sauvegarde.json`.
+- **Deux appareils** : la dernière écriture gagne, clé par clé ; les meubles s'additionnent. Quand on ouvre un code sur un appareil qui a déjà sa partie, chaque ville vient de la plus avancée des deux.
+- **Côté Supabase** : `supabase/sql/parties.sql`, installation dans `supabase/LISEZMOI.md`. Tant que le fichier n'y est pas collé, les boutons ne s'affichent pas. La démo d'itch.io n'a pas de réglage Supabase : pas de sauvegarde en ligne là-bas.
+- **Limite** : ouvrir un code sur un appareil qui avait déjà le sien laisse l'ancienne copie en ligne ; elle n'est pas effacée, un autre appareil peut s'en servir.
+- **Essai** : `node nouveau/atelier/essais/sauvegarde.js` (deux navigateurs et un PostgreSQL d'essai, environ 1 min, mode d'emploi en tête du fichier).
 
 ## Mettre en ligne
 
