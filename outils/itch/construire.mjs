@@ -58,9 +58,13 @@ if (demo) {
     const dit = { CFBundleDisplayName: titre, CFBundleName: titre, CFBundleExecutable: 'Chatterville', CFBundleIconFile: 'icone.icns', CFBundleIdentifier: 'com.hadrienbasch.chatterville.' + nom.toLowerCase(), CFBundleShortVersionString: VERSION, CFBundleVersion: VERSION, LSApplicationCategoryType: 'public.app-category.educational-games', NSMicrophoneUsageDescription: 'Chatterville listens when you press the microphone button, so you can answer out loud.' };
     let p = lire(C + '/Info.plist').replace(/\t<key>ElectronAsarIntegrity<\/key>\n\t<dict>[\s\S]*?\n\t<\/dict>\n/, '').replace(/\t<key>NS(AudioCapture|BluetoothAlways|BluetoothPeripheral|Camera)UsageDescription<\/key>\n\t<string>.*<\/string>\n/g, '');
     for (const [k, v] of Object.entries(dit)) { const q = p.replace(new RegExp(`(<key>${k}</key>\\s*<string>)[^<]*`), (_, a) => a + v); if (!q.includes(v)) throw new Error('Info.plist : ' + k); p = q; }
-    fs.writeFileSync(C + '/Info.plist', p); application(R + '/app');
+    fs.writeFileSync(C + '/Info.plist', p);
+    /* leur fiche ne dit pas quel programme lancer : sans cette ligne, rcodesign ne les signe pas et le Mac refuse la signature de l'ensemble */
+    for (const h of fs.readdirSync(C + '/Frameworks').filter(f => /^Electron Helper.*\.app$/.test(f))) { const f = path.join(C, 'Frameworks', h, 'Contents/Info.plist'); fs.writeFileSync(f, lire(f).replace('<dict>', `<dict>\n\t<key>CFBundleExecutable</key>\n\t<string>${h.slice(0, -4)}</string>`).replace('com.github.Electron.helper', dit.CFBundleIdentifier + '.helper')); }
+    application(R + '/app');
     /* signature sans compte Apple : sans elle, un Mac à puce Apple dit que l'application est abîmée */
     execFileSync(process.env.RCODESIGN || 'rcodesign', ['sign', B], { stdio: ['ignore', 'ignore', 'inherit'] });
+    if (!lire(C + '/_CodeSignature/CodeResources').includes('Electron Helper (GPU).app')) throw new Error('signature incomplète');
     zipper(D, path.join(sortie, `chatterville-${nom.toLowerCase()}-mac-${puce === 'x64' ? 'intel' : 'apple'}.zip`));
   }
 }

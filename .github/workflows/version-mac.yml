@@ -7,6 +7,7 @@ on:
     paths: ['outils/itch/app/**', 'outils/itch/mac/**', 'outils/itch/construire.mjs', '.github/workflows/version-mac.yml']
 permissions:
   contents: read
+concurrency: { group: version-mac-${{ github.ref }}, cancel-in-progress: true }
 jobs:
   mac:
     strategy:
@@ -36,14 +37,18 @@ jobs:
       - name: Ouvrir comme un joueur
         if: always()
         run: |
-          open "appli/Chatterville Montmartre.app"; sleep 25; pgrep -fl "MacOS/Chatterville"; screencapture -x ecran.png || true; pkill -f "MacOS/Chatterville"; sleep 3
-      - name: Jouer les trois chapitres
+          open "appli/Chatterville Montmartre.app"; sleep 15; pgrep -fl "Chatterville Montmartre.app/Contents" | sed 's/ --.*//'; pkill -f "MacOS/Chatterville"; sleep 2
+          npm i --no-save --no-package-lock playwright-core@1.56.1 >/dev/null
+      # les Mac de test n'ont pas toujours de carte graphique : on regarde d'abord sans rien forcer, puis avec le rendu par le processeur
+      - name: Ce qui s'affiche
         if: always()
         env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core' }
         run: |
-          npm i --no-save --no-package-lock playwright-core@1.56.1 >/dev/null
+          P="$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"
+          node outils/itch/mac/etat.cjs "$P" || node outils/itch/mac/etat.cjs "$P" --enable-unsafe-swiftshader --use-angle=swiftshader
+      - name: Jouer les trois chapitres
+        if: always()
+        env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core', OPTIONS: '--enable-unsafe-swiftshader --ignore-gpu-blocklist' }
+        run: |
           export APPLI="$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"
           for c in 1 2 3; do node nouveau/atelier/essais/chapitres.js paris-$c 0 en; done
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'ecran-${{ matrix.zip }}', path: ecran.png, retention-days: 3, if-no-files-found: ignore }
