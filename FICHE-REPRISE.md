@@ -16,6 +16,15 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Aucune histoire ni aucune réplique n'a changé. Les neuf chapitres rejoués par script ; ni vrai iPhone, ni écoute du son. À juger par lui.
 - Règle pour la suite : toute réplique nouvelle de ces villes doit avoir ses mots dans `<ville>-mots.md` (avec le turc pour Montmartre), sinon `chapitres.py` s'arrête.
 
+## 25/12, matin : plus de surfaces qui clignotent, et graphismes, troisième passage (`nouveau/`)
+
+- Demande de l'utilisateur (8 h 28) : « continue à améliorer les graphismes et le z fighting ». Fait sans crédit et sans recuire.
+- **Clignotement** : des faces posées exactement l'une sur l'autre (neige et pavés de Stockholm, étiquettes, dalles, murs, lointain écrasé à 40 m) sautaient d'une couleur à l'autre quand la caméra bougeait. `atelier/decoller.py` les écarte de quelques millimètres dans les 13 `decor.bin` ; `ranger.py` l'appelle désormais tout seul après une cuisson. En plus : profondeur plus précise au loin (`placer`), ombres au sol qui passent un cheveu devant (`coller`), traits à l'encre de Coyoacán adoucis.
+- **Mesure** : `atelier/essais/clignote.js` compte ce qui saute vraiment. Points « en plaques », avant puis après : Stockholm 658 puis 0, maison de Montmartre 454 puis 16 (au loin, 8 points de large), maison d'Édimbourg 80 puis 0, place d'Édimbourg 21 puis 0. À Coyoacán il ne reste que le tremblement d'un point des traits à l'encre, réduit d'environ un tiers.
+- **Graphismes** : verre devant les vitrines (reflets qui glissent quand on marche) et sur les portes, fond des vitrines éclairé d'en haut, pétales et feuilles tombés au pied des arbres, sol plus calme au loin. Un arbre placé devant le joueur s'éclaircit feuille par feuille, sans nuage de points.
+- **Réparé** : les enseignes « Tom's Bakery » et « Fonda Lupita » sous les maisons avaient des lettres trouées, visibles au téléphone tenu debout (`atelier/enseigne.py`).
+- Vérifié : jour et soir, cinq villes, trois maisons, trois magasins, trois chapitres joués jusqu'au bout (Édimbourg 1, Montmartre 1, Istanbul 2). Coût par image en rendu logiciel : Édimbourg et Montmartre pareils à 5 % près, Coyoacán 15 % de plus. **Jamais mesuré sur un vrai téléphone.**
+
 ## 25/12 : une adresse propre, hadrienbasch.com/chatterville/play/
 
 - Demande de l'utilisateur : « met tout le projet sur un lien plus clean ».
@@ -29,6 +38,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - 17 missions, 185 répliques, 12 habitants bavards, même niveau intermédiaire, sans voix (sa décision du 24/12). Eleni arrive avec son petit-fils Niko, mais lui reproche ses lettres sans réponse ; le père de Belkıs, Hikmet, les avait cachées et gardait la moitié du jardin pour la famille d'Eleni. La clé de sa boîte est le robinet du samovar.
 - Ce qu'on apprend : rapporter les paroles d'un autre au mot près (-diğini söylüyor, -mesini istiyor, -diğini sanmak). Une réplique mal transmise relance le malentendu.
 - **Fil du chapitre 3** : une lettre de Levent à Belkıs, de 1986, jamais ouverte, que le joueur garde. À expliquer alors : pourquoi Hikmet l'a gardée aussi.
+- Le même jour, les deux chapitres ont reçu les aides pour retenir : un sens et parfois une remarque pour chaque mot (`histoires/istanbul-mots.md`, 1 400 formes environ), 25 phrases à retrouver, la traduction qui s'efface et un bilan de fin de chapitre. Sens écrits par Claude, **à juger par lui**.
 - Lien : `nouveau/#istanbul-gouache-jour-ch2`. Joué par script avec les deux aides ; pas sur un vrai iPhone.
 
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)

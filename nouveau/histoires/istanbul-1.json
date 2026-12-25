@@ -33,6 +33,8 @@
   {"mot": "Aşk olsun!", "en": "How could you!", "fr": "Tu n'as pas honte !"},
   {"mot": "buralı", "en": "from here", "fr": "d'ici"}
  ],
+ "sais": {"en": ["say what you saw (-dı) and what you were told (-mış)", "ask people what they saw and heard", "make a promise, or refuse kindly", "write a letter to a friend you haven't seen for years"], "fr": ["dire ce que tu as vu (-dı) et ce qu'on t'a raconté (-mış)", "demander aux gens ce qu'ils ont vu et entendu", "promettre, ou refuser gentiment", "écrire à une amie perdue de vue"]},
+ "rappels": {"3.2": ["olur"], "3.4": ["kaç"], "4.16": ["birini"], "5.13": ["oturuyorum"], "6.6": ["biri"], "6.9": ["nerede", "gidiyor"], "8.1": ["çekiyorum"], "8.3": ["fotoğrafını"], "9.10": ["duydum"], "10.12": ["altında"], "11.4": ["yanar"], "12.2": ["atina'dan"], "14.4": ["hazır"]},
  "etapes": [
   {"qui": "maya", "but": {"en": "Say hello to Maya, near the big plane tree", "fr": "Dis bonjour à Maya, près du grand platane"}, "soir": false, "avant": {"recit": {"en": "You step off the ferry at Kuzguncuk with your suitcase. You already get by in Turkish. Here, nobody will slow down for you.", "fr": "Tu descends du vapur à Kuzguncuk avec ta valise. Tu te débrouilles déjà en turc. Ici, personne ne ralentira pour toi."}}, "suite": ["1.1", {"choix": [["1.2"], ["1.3"]]}, "1.4", "1.5", "1.6", "1.7", "1.8"]},
   {"qui": "belkis", "but": {"en": "Meet Belkıs Teyze at the tea garden", "fr": "Va voir Belkıs Teyze au jardin de thé"}, "suite": ["2.1", {"demande": "nom"}, "2.2", "2.3", "2.4", "2.5", {"choix": [["2.6", "2.8"], ["2.7", "2.9"]]}, "2.10", "2.11", "2.12"]},
