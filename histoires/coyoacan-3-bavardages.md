@@ -106,7 +106,7 @@
 | Moment | Niveau | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- | --- |
 | Au début | Je débute | Hoy hay mucha gente. ¡Con cuidado! | There are lots of people today. Be careful! | Il y a beaucoup de monde aujourd'hui. Attention ! |
-| Au début | Je me débrouille | Busco a un hombre de amarillo. Quiero pedirle perdón. | I'm looking for a man in yellow. I want to apologise to him. | Je cherche un homme en jaune. Je veux m'excuser. |
+| Au début | Je me débrouille | Busco a un hombre de amarillo. Solo quiero hacerle unas preguntas. | I'm looking for a man in yellow. I just want to ask him a few questions. | Je cherche un homme en jaune. J'ai juste quelques questions à lui poser. |
 | Après la fête | Je débute | Ningún ladrón. ¡Solo canciones! | No thieves. Only songs! | Aucun voleur. Que des chansons ! |
 | Après la fête | Je me débrouille | Anoche no hubo quejas. Hasta los perros escuchaban. | There were no complaints last night. Even the dogs were listening. | Aucune plainte cette nuit. Même les chiens écoutaient. |
 | Le soir | Je débute | Buenas noches. Todo está en orden. | Good evening. Everything is in order. | Bonsoir. Tout est en ordre. |

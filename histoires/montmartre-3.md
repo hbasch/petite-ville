@@ -94,7 +94,7 @@ Il a déjà un pied dehors. Et du chocolat sur le nez.
 | Toi | Vous avez pris une photo chez monsieur Pemberton. | You took a photo at Mr Pemberton's. | Usted tomó una foto en casa del señor Pemberton. | Bay Pemberton'ın evinde bir fotoğraf çektiniz. |
 | Toi | Vous avez pris un bain chez monsieur Pemberton. | You took a bath at Mr Pemberton's. | Usted se bañó en casa del señor Pemberton. | Bay Pemberton'ın evinde banyo yaptınız. |
 | Basile | Un bain ? Jamais pendant le travail ! | A bath? Never at work! | ¿Bañarme? ¡Nunca en el trabajo! | Banyo mu? İş saatinde asla! |
-| Basile | Oui. Une dame voulait des photos, « pour le chauffage ». | Yes. A lady wanted some photos, “for the heating”. | Sí. Una señora quería unas fotos, «para la calefacción». | Evet. Bir hanım “kalorifer için” fotoğraf istemişti. |
+| Basile | Oui. Une dame voulait des photos, « pour le chauffage ». Et tout savoir sur la loge. | Yes. A lady wanted some photos, “for the heating”. And to know everything about the caretaker's room. | Sí. Una señora quería unas fotos, «para la calefacción». Y saberlo todo sobre la portería. | Evet. Bir hanım “kalorifer için” fotoğraf istemişti. Kapıcı dairesi hakkında da her şeyi bilmek istiyordu. |
 | Toi | Et pourquoi vous avez couru ? | And why did you run? | ¿Y por qué corrió? | Peki neden koştunuz? |
 | Basile | Je cours toujours ! J'avais un client à midi. | I always run! I had a customer at noon. | ¡Yo siempre corro! Tenía un cliente a mediodía. | Ben hep koşarım! Öğlen bir müşterim vardı. |
 | Toi | Avec cette photo, on m'a volé quatre cents euros. | Someone used that photo to steal four hundred euros from me. | Con esa foto me robaron cuatrocientos euros. | O fotoğrafla dört yüz euromu çaldılar. |
@@ -290,7 +290,7 @@ Quelques semaines plus tard. Quelqu'un regarde les fenêtres, une valise à la m
 | Toi | Bonjour ! Vous cherchez quelqu'un ? | Hello! Are you looking for someone? | ¡Hola! ¿Busca a alguien? | Merhaba! Birini mi arıyorsunuz? |
 | Sacha | Bonjour… L'appartement, s'il vous plaît. | Hello… The flat, please. | Hola… El departamento, por favor. | Merhaba… Daire, lütfen. |
 | Toi | Quel étage ? | Which floor? | ¿Qué piso? | Kaçıncı kat? |
-| Sacha | Troisième étage. Avec vue sur la mer. | Third floor. With a sea view. | Tercer piso. Con vista al mar. | Üçüncü kat. Deniz manzaralı. |
+| Sacha | Troisième étage, avec vue sur la mer. J'ai payé cet été. | Third floor, with a sea view. I paid this summer. | Tercer piso, con vista al mar. Pagué este verano. | Üçüncü kat, deniz manzaralı. Bu yaz ödedim. |
 | Toi | Le troisième ? C'est chez Edmond. | The third? That's Edmond's place. | ¿El tercero? Es la casa de Edmond. | Üçüncü mü? Orası Edmond'un evi. |
 | Sacha | Oh non… Et je ne parle pas bien français. | Oh no… And I don't speak French very well. | Ay, no… Y no hablo bien francés. | Olamaz… Fransızcam da iyi değil. |
 | Toi | Moi non plus, au début. | Neither did I, at the beginning. | Yo tampoco, al principio. | Başta benimki de iyi değildi. |

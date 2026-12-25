@@ -185,13 +185,14 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 - **On arrive sans argent.** Chaque mission en rapporte. On peut aussi servir au magasin : quatre clients demandent un objet, il faut donner le bon.
 - **Rejouer un chapitre n’enlève rien** : ni argent, ni achats, ni chats.
 - **Les prix ne bloquent jamais l’histoire.** Aucune mission ne demande un achat.
+- **La bourse suit l’histoire.** Quand un personnage remet une somme au joueur, elle arrive vraiment dans sa bourse (la matinée chez Tom, le colis de la mère, les 400 € de la fausse annonce). L’argent de la fonda, lui, n’est pas celui du joueur : Lupita refuse ses économies.
 
 ### Adopter un chat
 
 - **Trois ou quatre chats errants par place.** On leur parle dans la langue apprise, on les nourrit, on joue avec eux. À trois cœurs, on peut leur demander de vivre avec soi, et on leur choisit un nom.
 - **Un chat adopté suit le joueur** sur la place et vit dans sa maison. On peut en adopter plusieurs.
 - **Il a faim chaque jour, mais rien de triste n’arrive.** Il attend, il ne part pas, il ne tombe pas malade.
-- **Les chats de l’histoire** (Marmalade, le chat de la loge) ne s’adoptent pas ici.
+- **Les chats de l’histoire** (Marmalade, le chat de la loge) ne s’adoptent pas ici : ils s’installent chez le joueur quand l’histoire le dit.
 
 ## Images, voix et technique
 

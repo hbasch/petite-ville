@@ -86,7 +86,7 @@
 | Au début | Je débute | Bonjour ! Un colis ? | Hello! A parcel? | ¡Buenos días! ¿Un paquete? | Merhaba! Paket mi? |
 | Au début | Je me débrouille | Vous savez, un facteur connaît tout le monde. Et tous les chiens. | You know, a postwoman knows everyone. And every dog. | ¿Sabe? Una cartera conoce a todo el mundo. Y a todos los perros. | Biliyor musunuz, postacı herkesi tanır. Bütün köpekleri de. |
 | Après le concert | Je débute | J'ai encore la musique dans la tête ! | I still have the music in my head! | ¡Todavía tengo la música en la cabeza! | Müzik hâlâ kafamda! |
-| Après le concert | Je me débrouille | J'ai reçu une lettre pour une « loge vue sur la mer ». Bizarre, non ? | I got a letter for a "room with a sea view". Strange, isn't it? | Recibí una carta para una «portería con vista al mar». Raro, ¿no? | "Deniz manzaralı kapıcı dairesi" için bir mektup aldım. Tuhaf, değil mi? |
+| Après le concert | Je me débrouille | J'ai reçu une lettre pour une « loge vue sur la mer ». Bizarre, non ? | I got a letter for a "room with a sea view". Strange, isn't it? | Recibí una carta para una «portería con vista al mar». Raro, ¿no? | “Deniz manzaralı kapıcı dairesi” için bir mektup aldım. Tuhaf, değil mi? |
 | Le soir | Je débute | C'est fermé. Bonsoir ! | It's closed. Good evening! | Está cerrado. ¡Buenas noches! | Kapalı. İyi akşamlar! |
 | Le soir | Je me débrouille | Je rentre. J'ai marché dix kilomètres, et tous montaient. | I'm going home. I walked ten kilometres, all uphill. | Me voy a casa. Caminé diez kilómetros, todos cuesta arriba. | Eve gidiyorum. On kilometre yürüdüm, hepsi de yokuştu. |
 

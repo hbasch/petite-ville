@@ -650,7 +650,7 @@
     "¡Bienvenido a casa! Necesitas muebles. ¡Ayuda a la gente de la plaza!"
    ],
    [
-    "It's a bit bare up here, isn't it? Lend a hand in the square, and people will help you too.",
+    "It's a bit bare in here, isn't it? Lend a hand in the square, and people will help you too.",
     "C'est un peu vide ici, non ? Donne un coup de main sur la place, et les gens t'aideront aussi.",
     "Está un poco vacío aquí, ¿no? Echa una mano en la plaza y la gente también te ayudará."
    ]
@@ -667,9 +667,9 @@
     "Ya lo tienes todo. ¡Se ve genial!"
    ],
    [
-    "You've earned every last piece. What a room!",
-    "Tu as gagné tous les meubles, jusqu'au dernier. Quelle chambre !",
-    "Te has ganado hasta el último mueble. ¡Qué cuarto!"
+    "You've earned every last piece. What a home!",
+    "Tu as gagné tous les meubles, jusqu'au dernier. Quelle maison !",
+    "Te ganaste cada mueble, hasta el último. ¡Qué casa!"
    ]
   ],
   "recolte": {
@@ -731,9 +731,9 @@
  "maya": {
   "bonjour": [
    [
-    "I love your room! Can you show me some things?",
-    "J'adore ta chambre ! Tu me montres des choses ?",
-    "¡Me encanta tu cuarto! ¿Me enseñas unas cosas?"
+    "I love your place! Can you show me some things?",
+    "J'adore chez toi ! Tu me montres des choses ?",
+    "¡Me encanta tu casa! ¿Me enseñas unas cosas?"
    ],
    [
     "You've made this place so cosy. Give me the tour!",

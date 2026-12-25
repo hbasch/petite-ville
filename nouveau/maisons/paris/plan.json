@@ -1,6 +1,7 @@
 {
  "_": "Voir maisons/edimbourg/plan.json. Pièce construite par atelier/loge.py : le même plan, retourné (la cour est à gauche).",
  "hote": "rosa",
+ "chat": {"ou": [2.6, 0.75, -0.3], "des": [2, 17]},
  "places": {
   "hote": [0.25, 4.25, -0.1],
   "maya": [-7.2, 2.75, 0.2]

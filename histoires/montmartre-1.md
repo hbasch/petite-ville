@@ -125,7 +125,7 @@ Le soir des poubelles. Maya t'apprend à trier. Chaque objet va dans le bac de l
 | Toi | La bouteille, dans la jaune ? | The bottle, in the yellow one? | ¿La botella, en el amarillo? | Şişe sarı kutuya mı? |
 | Maya | Non ! Le verre, dans la blanche. | No! Glass, in the white one. | ¡No! El vidrio, en el blanco. | Hayır! Cam, beyaz kutuya. |
 | Toi | La bouteille, dans la blanche. | The bottle, in the white one. | La botella, en el blanco. | Şişe, beyaz kutuya. |
-| Maya | Parfait ! On se dit « tu » ? | Perfect! Shall we use "tu"? | ¡Perfecto! ¿Nos tuteamos? | Harika! Birbirimize "sen" diyelim mi? |
+| Maya | Parfait ! On se dit « tu » ? | Perfect! Shall we use "tu"? | ¡Perfecto! ¿Nos tuteamos? | Harika! Birbirimize “sen” diyelim mi? |
 | Toi | Oui ! Tu habites à quel étage ? | Yes! Which floor do you live on? | ¡Sí! ¿En qué piso vives? | Olur! Sen kaçıncı katta oturuyorsun? |
 | Maya | Au cinquième. Sans ascenseur ! | On the fifth. No lift! | En el quinto. ¡Sin elevador! | Beşinci katta. Asansör yok! |
 
@@ -293,7 +293,7 @@ Monsieur Pemberton commence par mentir. Il faut la preuve.
 | Pemberton | C'est ça. Au revoir ! | That's right. Goodbye! | Eso es. ¡Adiós! | Hah, öyle. Güle güle! |
 | Pemberton | Bon… Oui. C'est mon salon. | Well… Yes. It's my living room. | Bueno… Sí. Es mi sala. | Peki… Evet. Bu benim salonum. |
 | Toi | Qui a pris la photo ? | Who took the photo? | ¿Quién tomó la foto? | Fotoğrafı kim çekti? |
-| Pemberton | Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. » | A man in a yellow raincoat. He said: "It's for the heating." | Un hombre de impermeable amarillo. Dijo: «Es para la calefacción». | Sarı yağmurluklu bir adam. "Kalorifer için geldim." dedi. |
+| Pemberton | Un homme en ciré jaune. Il a dit : « C'est pour le chauffage. » | A man in a yellow raincoat. He said: "It's for the heating." | Un hombre de impermeable amarillo. Dijo: «Es para la calefacción». | Sarı yağmurluklu bir adam. “Kalorifer için geldim.” dedi. |
 | Toi | Un ciré jaune ? Comme lui ? | A yellow raincoat? Like him? | ¿Un impermeable amarillo? ¿Como él? | Sarı yağmurluk mu? Onunki gibi mi? |
 | Pemberton | C'est lui ! C'est l'homme du chauffage ! | It's him! It's the heating man! | ¡Es él! ¡Es el hombre de la calefacción! | Bu o! Kaloriferci adam! |
 

@@ -302,13 +302,13 @@
      "« La loge est à vendre. »",
      "\"The caretaker's room is for sale.\"",
      "«La portería está en venta.»",
-     "\"Kapıcı dairesi satılıktır.\""
+     "“Kapıcı dairesi satılıktır.”"
     ],
     [
      "« La loge est à vendre. »",
      "\"The caretaker's room is for sale.\"",
      "«La portería está en venta.»",
-     "\"Kapıcı dairesi satılıktır.\""
+     "“Kapıcı dairesi satılıktır.”"
     ]
    ]
   },
@@ -1254,13 +1254,13 @@
      "Bonjour, toi. On se dit « tu » ?",
      "Hello, you. Shall we say \"tu\"?",
      "Hola, tú. ¿Nos tuteamos?",
-     "Merhaba sen. Birbirimize \"sen\" diyelim mi?"
+     "Merhaba sen. Birbirimize “sen” diyelim mi?"
     ],
     [
      "Bonjour, toi. On se dit « tu » ?",
      "Hello, you. Shall we say \"tu\"?",
      "Hola, tú. ¿Nos tuteamos?",
-     "Merhaba sen. Birbirimize \"sen\" diyelim mi?"
+     "Merhaba sen. Birbirimize “sen” diyelim mi?"
     ]
    ]
   },
@@ -1608,16 +1608,16 @@
    "qui": "okafor",
    "niveaux": [
     [
-     "Il y a de l'eau. Merci. Mais je ne dors plus.",
-     "There's water. Thank you. But I can't sleep any more.",
-     "Hay agua. Gracias. Pero ya no duermo.",
-     "Su var. Teşekkürler. Ama artık uyuyamıyorum."
+     "Il y a de l'eau, merci. Vous ne faites pas de bruit. Mais je ne dors plus.",
+     "There's water, thank you. You don't make any noise. But I can't sleep any more.",
+     "Hay agua, gracias. Usted no hace ruido. Pero ya no duermo.",
+     "Su var, teşekkürler. Siz hiç gürültü yapmıyorsunuz. Ama artık uyuyamıyorum."
     ],
     [
-     "L'eau est revenue. Merci. Mais moi, je ne dors plus depuis une semaine.",
-     "The water is back. Thank you. But I haven't slept for a week.",
-     "Volvió el agua. Gracias. Pero yo llevo una semana sin dormir.",
-     "Su geri geldi. Teşekkürler. Ama ben bir haftadır uyuyamıyorum."
+     "L'eau est revenue, merci. Vous, on ne vous entend jamais. Mais moi, je ne dors plus depuis une semaine.",
+     "The water is back, thank you. You're as quiet as a mouse. But I haven't slept for a week.",
+     "Volvió el agua, gracias. A usted nunca se le oye. Pero yo llevo una semana sin dormir.",
+     "Su geri geldi, teşekkürler. Sizin hiç sesiniz çıkmıyor. Ama ben bir haftadır uyuyamıyorum."
     ]
    ]
   },
@@ -2223,13 +2223,13 @@
      "« Tu » ? On se connaît ?",
      "\"Tu\"? Do we know each other?",
      "¿«Tú»? ¿Nos conocemos?",
-     "\"Sen\" mi? Tanışıyor muyuz?"
+     "“Sen” mi? Tanışıyor muyuz?"
     ],
     [
      "« Tu » ? On se connaît ?",
      "\"Tu\"? Do we know each other?",
      "¿«Tú»? ¿Nos conocemos?",
-     "\"Sen\" mi? Tanışıyor muyuz?"
+     "“Sen” mi? Tanışıyor muyuz?"
     ]
    ]
   },
@@ -2444,13 +2444,13 @@
      "« Vous » ? J'ai vingt ans, pas cent !",
      "\"Vous\"? I'm twenty, not a hundred!",
      "¿«Usted»? ¡Tengo veinte años, no cien!",
-     "\"Siz\" mi? Yirmi yaşındayım, yüz değil!"
+     "“Siz” mi? Yirmi yaşındayım, yüz değil!"
     ],
     [
      "« Vous » ? J'ai vingt ans, pas cent !",
      "\"Vous\"? I'm twenty, not a hundred!",
      "¿«Usted»? ¡Tengo veinte años, no cien!",
-     "\"Siz\" mi? Yirmi yaşındayım, yüz değil!"
+     "“Siz” mi? Yirmi yaşındayım, yüz değil!"
     ]
    ]
   },
@@ -2733,13 +2733,13 @@
      "Pardon ? Je préfère « vous », merci.",
      "Excuse me? I prefer \"vous\", thank you.",
      "¿Perdón? Prefiero el «usted», gracias.",
-     "Pardon? \"Siz\" demenizi tercih ederim, teşekkürler."
+     "Pardon? “Siz” demenizi tercih ederim, teşekkürler."
     ],
     [
      "Pardon ? Je préfère « vous », merci.",
      "Excuse me? I prefer \"vous\", thank you.",
      "¿Perdón? Prefiero el «usted», gracias.",
-     "Pardon? \"Siz\" demenizi tercih ederim, teşekkürler."
+     "Pardon? “Siz” demenizi tercih ederim, teşekkürler."
     ]
    ]
   },
@@ -2886,13 +2886,13 @@
      "Bonsoir ! Ce morceau s'appelle « Quatrième étage ».",
      "Good evening! This piece is called \"Fourth Floor\".",
      "¡Buenas noches! Esta pieza se llama «Cuarto piso».",
-     "İyi akşamlar! Bu parçanın adı \"Dördüncü Kat\"."
+     "İyi akşamlar! Bu parçanın adı “Dördüncü Kat”."
     ],
     [
      "Bonsoir ! Ce morceau s'appelle « Quatrième étage ».",
      "Good evening! This piece is called \"Fourth Floor\".",
      "¡Buenas noches! Esta pieza se llama «Cuarto piso».",
-     "İyi akşamlar! Bu parçanın adı \"Dördüncü Kat\"."
+     "İyi akşamlar! Bu parçanın adı “Dördüncü Kat”."
     ]
    ]
   },
@@ -2971,13 +2971,13 @@
      "Moi, c'est Edmond. On se dit « tu » ?",
      "I'm Edmond. Shall we say \"tu\"?",
      "Yo soy Edmond. ¿Nos tuteamos?",
-     "Benim adım Edmond. Birbirimize \"sen\" diyelim mi?"
+     "Benim adım Edmond. Birbirimize “sen” diyelim mi?"
     ],
     [
      "Moi, c'est Edmond. On se dit « tu » ?",
      "I'm Edmond. Shall we say \"tu\"?",
      "Yo soy Edmond. ¿Nos tuteamos?",
-     "Benim adım Edmond. Birbirimize \"sen\" diyelim mi?"
+     "Benim adım Edmond. Birbirimize “sen” diyelim mi?"
     ]
    ]
   },
@@ -3022,13 +3022,13 @@
      "« Monsieur » ? J'ai dit Edmond ! Et « tu » !",
      "\"Sir\"? I said Edmond! And \"tu\"!",
      "¿«Señor»? ¡Dije Edmond! ¡Y «tú»!",
-     "\"Efendim\" mi? Edmond dedim! Hem de \"sen\"!"
+     "“Efendim” mi? Edmond dedim! Hem de “sen”!"
     ],
     [
      "« Monsieur » ? J'ai dit Edmond ! Et « tu » !",
      "\"Sir\"? I said Edmond! And \"tu\"!",
      "¿«Señor»? ¡Dije Edmond! ¡Y «tú»!",
-     "\"Efendim\" mi? Edmond dedim! Hem de \"sen\"!"
+     "“Efendim” mi? Edmond dedim! Hem de “sen”!"
     ]
    ]
   },
@@ -3192,7 +3192,7 @@
      "Ah non ! Tu es d'ici, maintenant. On se dit « tu » ?",
      "Oh no! You're one of us now. Shall we say \"tu\"?",
      "¡Ah, no! Ahora eres de aquí. ¿Nos tuteamos?",
-     "Olmaz! Sen artık buralısın. \"Sen\" diyelim mi?"
+     "Olmaz! Sen artık buralısın. “Sen” diyelim mi?"
     ],
     [
      "Ah non, pas question ! Tu fais partie de la maison. On se dit « tu » ?",
@@ -3243,13 +3243,13 @@
      "« Charmante loge, vue sur la mer » ?",
      "\"Charming room, sea view\"?",
      "¿«Encantadora portería, vista al mar»?",
-     "\"Şirin kapıcı dairesi, deniz manzaralı\" mı?"
+     "“Şirin kapıcı dairesi, deniz manzaralı” mı?"
     ],
     [
      "« Charmante loge, vue sur la mer » ?",
      "\"Charming room, sea view\"?",
      "¿«Encantadora portería, vista al mar»?",
-     "\"Şirin kapıcı dairesi, deniz manzaralı\" mı?"
+     "“Şirin kapıcı dairesi, deniz manzaralı” mı?"
     ]
    ]
   },
@@ -3708,7 +3708,7 @@
      "J'ai reçu une lettre pour une « loge vue sur la mer ». Bizarre, non ?",
      "I got a letter for a \"room with a sea view\". Strange, isn't it?",
      "Recibí una carta para una «portería con vista al mar». Raro, ¿no?",
-     "\"Deniz manzaralı kapıcı dairesi\" için bir mektup aldım. Tuhaf, değil mi?"
+     "“Deniz manzaralı kapıcı dairesi” için bir mektup aldım. Tuhaf, değil mi?"
     ]
    ],
    [

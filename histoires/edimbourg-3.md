@@ -62,7 +62,7 @@ Sur son banc, Leo menace sa propre reine.
 | Qui | Anglais | Aide en français | Aide en espagnol |
 | --- | --- | --- | --- |
 | Toi | Hello, Leo! When are you free this week? | Bonjour, Leo ! Tu es libre quand, cette semaine ? | ¡Hola, Leo! ¿Cuándo estás libre esta semana? |
-| Leo | On Monday and Tuesday, I play chess at the club. After that, I'm free. | Lundi et mardi, je joue aux échecs au club. Après, je suis libre. | El lunes y el martes juego ajedrez en el club. Después estoy libre. |
+| Leo | On Monday and Tuesday evenings, I play chess at the club. After that, I'm free. | Lundi soir et mardi soir, je joue aux échecs au club. Après, je suis libre. | El lunes y el martes por la noche juego ajedrez en el club. Después estoy libre. |
 | Toi | Sorry? Can you say that again? | Pardon ? Tu peux répéter ? | ¿Perdón? ¿Puedes repetir? |
 | Leo | Monday: chess. Tuesday: chess. The other days: no chess. Sad days! | Lundi : échecs. Mardi : échecs. Les autres jours : pas d'échecs. Tristes jours ! | Lunes: ajedrez. Martes: ajedrez. Los otros días: nada. ¡Días tristes! |
 | Leo | No, no. Monday and Tuesday. Chess! | Non, non. Lundi et mardi. Échecs ! | No, no. Lunes y martes. ¡Ajedrez! |
@@ -108,7 +108,7 @@ Au marché. Sam compte ses saucisses, par habitude.
 | Qui | Anglais | Aide en français | Aide en espagnol |
 | --- | --- | --- | --- |
 | Toi | Hello, Sam! Are you free this week? | Bonjour, Sam ! Tu es libre cette semaine ? | ¡Hola, Sam! ¿Estás libre esta semana? |
-| Sam | Saturday is market day. What's left? | Samedi, c'est jour de marché. Qu'est-ce qui reste ? | El sábado es día de mercado. ¿Qué queda? |
+| Sam | Saturday is my big market day. What's left? | Samedi, c'est mon grand jour de marché. Qu'est-ce qui reste ? | El sábado es mi gran día de mercado. ¿Qué queda? |
 | Toi | Only one day: Friday! | Un seul jour : vendredi ! | Un solo día: ¡el viernes! |
 | Toi | Only one day: Thursday! | Un seul jour : jeudi ! | Un solo día: ¡el jueves! |
 | Sam | On Thursday, Mr Okafor works all night. Look at your calendar! | Jeudi, Mr Okafor travaille toute la nuit. Regarde ton calendrier ! | El jueves el señor Okafor trabaja toda la noche. ¡Mira tu calendario! |
@@ -245,7 +245,7 @@ Samedi, sept heures du matin. Rosa est là, une pelle sur l'épaule.
 | Toi | Yes. I'm looking for the right page. | Oui. Je cherche la bonne page. | Sí. Busco la página correcta. |
 | Rosa | Not that page. Friday the fourteenth! | Pas cette page. Vendredi 14 ! | Esa página no. ¡Viernes 14! |
 | Arthur | Friday 14th March. The soup is terrible. Leo came at two. He thinks he won. | Vendredi 14 mars. La soupe est infecte. Leo est venu à deux heures. Il croit qu'il a gagné. | Viernes 14 de marzo. La sopa es horrible. Leo vino a las dos. Cree que ganó. |
-| Arthur | At three, Mr Crane came with a paper. He wants my house. I said no. | À trois heures, Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non. | A las tres vino el señor Crane con un papel. Quiere mi casa. Dije que no. |
+| Arthur | At three, Leo went to get more jelly, and Mr Crane came with a paper. He wants my house. I said no. | À trois heures, Leo est allé chercher encore de la gelée, et Mr Crane est venu avec un papier. Il veut ma maison. J'ai dit non. | A las tres, Leo fue por más gelatina, y vino el señor Crane con un papel. Quiere mi casa. Dije que no. |
 | Rosa | So Mr Crane was at the hospital too! What did Arthur say? | Donc Mr Crane était aussi à l'hôpital ! Qu'est-ce qu'Arthur a dit ? | ¡Entonces el señor Crane también estaba en el hospital! ¿Qué dijo Arthur? |
 | Toi | He said no. | Il a dit non. | Dijo que no. |
 | Toi | He said yes. | Il a dit oui. | Dijo que sí. |

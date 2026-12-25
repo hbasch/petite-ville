@@ -76,7 +76,7 @@ La boulangerie se vide. Tom compte la caisse.
 | Mrs Brodie | White, love. Like on your poster! | Blanc, mon chou. Comme sur ton affiche ! | Blanco, cielo. ¡Como en tu cartel! |
 | Mrs Brodie | Nine on the dot. I was just opening up. | Neuf heures pile. J'étais en train d'ouvrir. | Las nueve en punto. Justo estaba abriendo. |
 | Toi | Nine o'clock, heading for the market. That's a real clue! | Neuf heures, vers le marché. Ça, c'est un indice ! | A las nueve, hacia el mercado. ¡Eso sí es una pista! |
-| Mrs Brodie | Oh, and he had a sausage in his mouth. A big one, mind! | Ah, et il avait une saucisse dans la gueule. Une grosse, hein ! | Ah, y llevaba una salchicha en el hocico. ¡Y bien grande! |
+| Mrs Brodie | Oh, and he already had a sausage in his mouth. He was going back for more! | Ah, et il avait déjà une saucisse dans la gueule. Il retournait se servir ! | Ah, y ya llevaba una salchicha en el hocico. ¡Iba por más! |
 
 ## 6. The solicitor's news
 

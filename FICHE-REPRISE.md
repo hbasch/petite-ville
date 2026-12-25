@@ -1,10 +1,21 @@
-# Chatterville : fiche de reprise (à jour au 24 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 25 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 7 h 46) : « continue sur raffiner les histoires et vérifier la cohérence globale de tout ».
+- Relu à la suite, aux deux niveaux, avec les bavardages : les neuf chapitres, Stockholm et Istanbul (rien à y corriger), l'aide en turc de Montmartre, les textes des maisons et des magasins.
+- **Aucune mission, aucun rebondissement ni aucune fin n'a changé.** Une trentaine de détails corrigés dans les textes sans voix. Les principaux : Leo va chercher de la gelée quand Mr Crane passe à l'hôpital (sinon il l'aurait vu) ; Finn explique pourquoi il attend samedi ; Don Ernesto était facteur à Veracruz quand il a perdu la lettre ; le cahier de recettes vient de Carmen, pas d'une sœur ; Edmond a le tableau depuis un an, pas dix ; Sacha a payé avant l'arrestation de Mme Delage ; Basile dit pourquoi il posait des questions sur la loge.
+- **La bourse suit l'histoire** : la paie de Tom à Montmartre (20 €), le colis de la mère (20 £), la première paie de Lupita (200 pesos) et les 400 € rendus par Mme Delage arrivent vraiment dans la bourse (`PRIMES`, `moteur/achats.js`). Au chapitre 2 de Coyoacán, Lupita refuse les économies du joueur : cela explique la dette.
+- **La maison suit l'histoire** : Rosa tutoie le joueur dans la loge après le chapitre 2, et le chat de Montmartre s'y installe ; Tom ne parle plus de « chambre » dans la maison d'Arthur.
+- Deux répliques gardées telles quelles car elles ont une voix : « the only set » (Mr Pemberton) et « Mañana… tú » (Lupita).
+- Rejoué par script ; pas sur un vrai iPhone. À juger par lui.
+- Règle pour la suite : un personnage qui donne de l'argent, un chat ou un « tu » dans l'histoire doit le faire aussi dans la bourse et dans la maison.
 
 ## 24/12 : test complet du nouveau jeu et corrections, surtout au téléphone (`nouveau/`)
 

@@ -94,7 +94,7 @@ Il a déjà un pied dehors. Et du chocolat sur le nez.
 | Toi | Vous avez pris une photo chez monsieur Pemberton. | You took a photo at Mr Pemberton's. | Usted tomó una foto en casa del señor Pemberton. | Bay Pemberton'ın evinde bir fotoğraf çektiniz. |
 | Toi | Vous avez pris un bain chez monsieur Pemberton. | You took a bath at Mr Pemberton's. | Usted se bañó en casa del señor Pemberton. | Bay Pemberton'ın evinde banyo yaptınız. |
 | Basile | Un bain ? Jamais pendant le travail ! | A bath? Never at work! | ¿Bañarme? ¡Nunca en el trabajo! | Banyo mu? İş saatinde asla! |
-| Basile | Oui. Une dame m'a demandé des photos du salon, soi-disant « pour le chauffage ». | Yes. A lady asked me for photos of the living room, supposedly “for the heating”. | Sí. Una señora me pidió fotos de la sala, supuestamente «para la calefacción». | Evet. Bir hanım benden salonun fotoğraflarını istedi, sözde “kalorifer için”. |
+| Basile | Oui. Une dame m'a demandé des photos du salon, soi-disant « pour le chauffage ». Et elle voulait tout savoir sur la loge. | Yes. A lady asked me for photos of the living room, supposedly “for the heating”. And she wanted to know everything about the caretaker's room. | Sí. Una señora me pidió fotos de la sala, supuestamente «para la calefacción». Y quería saberlo todo sobre la portería. | Evet. Bir hanım benden salonun fotoğraflarını istedi, sözde “kalorifer için”. Kapıcı dairesi hakkında da her şeyi bilmek istiyordu. |
 | Toi | Et pourquoi vous avez couru ? | And why did you run? | ¿Y por qué corrió? | Peki neden koştunuz? |
 | Basile | Mais je cours toujours ! J'étais en retard, comme d'habitude. | But I'm always running! I was late, as usual. | ¡Pero si yo siempre corro! Llegaba tarde, como de costumbre. | Ama ben hep koşarım! Her zamanki gibi geç kalmıştım. |
 | Toi | Avec cette photo, on m'a volé quatre cents euros. | Someone used that photo to steal four hundred euros from me. | Con esa foto me robaron cuatrocientos euros. | O fotoğrafla dört yüz euromu çaldılar. |
@@ -273,7 +273,7 @@ Dimanche. Edmond descend ses trois étages, un grand paquet sous le bras.
 | --- | --- | --- | --- | --- |
 | Pemberton | Bonjour, {n}. C'est pour ton mur. | Hello, {n}. This is for your wall. | Hola, {n}. Es para tu pared. | Merhaba {n}. Bu, senin duvarın için. |
 | Toi | « La mer en Bretagne » ? Mais c'est ton tableau ! | “The Sea in Brittany”? But that's your painting! | ¿«El mar en Bretaña»? ¡Pero es tu cuadro! | “Bretanya'da Deniz” mi? Ama bu senin tablon! |
-| Pemberton | Justement. Depuis dix ans, je le regardais tout seul. | Exactly. For ten years, I've been looking at it all on my own. | Justamente. Llevo diez años mirándolo solo. | İşte öyle. On yıldır ona tek başıma bakıyordum. |
+| Pemberton | Justement. Depuis un an, je le regardais tout seul. | Exactly. For a whole year, I've been looking at it all on my own. | Justamente. Llevo un año mirándolo solo. | İşte öyle. Bir yıldır ona tek başıma bakıyordum. |
 | Pemberton | Maintenant, l'annonce est vraie. | Now the ad is true. | Ahora el anuncio es verdadero. | Artık ilan doğru. |
 | Toi | « Charmante loge, vue sur la mer » ! | “Charming caretaker's room, sea view”! | ¡«Encantadora portería, vista al mar»! | “Şirin kapıcı dairesi, deniz manzaralı”! |
 | Toi | « Charmante mer, vue sur la loge » ! | “Charming sea, caretaker's-room view”! | ¡«Encantador mar, vista a la portería»! | “Şirin deniz, kapıcı dairesi manzaralı”! |
@@ -290,7 +290,7 @@ Quelques semaines plus tard. Quelqu'un regarde les fenêtres, une valise à la m
 | Toi | Bonjour ! Vous cherchez quelqu'un ? | Hello! Are you looking for someone? | ¡Hola! ¿Busca a alguien? | Merhaba! Birini mi arıyorsunuz? |
 | Sacha | Bonjour… L'appartement, s'il vous plaît. | Hello… The flat, please. | Hola… El departamento, por favor. | Merhaba… Daire, lütfen. |
 | Toi | Quel étage ? | Which floor? | ¿Qué piso? | Kaçıncı kat? |
-| Sacha | Troisième étage. Avec vue sur la mer. | Third floor. With a sea view. | Tercer piso. Con vista al mar. | Üçüncü kat. Deniz manzaralı. |
+| Sacha | Au troisième étage, avec vue sur la mer. J'ai tout payé cet été. | On the third floor, with a sea view. I paid for everything this summer. | En el tercer piso, con vista al mar. Pagué todo este verano. | Üçüncü katta, deniz manzaralı. Bu yaz hepsini ödedim. |
 | Toi | Le troisième ? C'est chez Edmond. | The third? That's Edmond's place. | ¿El tercero? Es la casa de Edmond. | Üçüncü mü? Orası Edmond'un evi. |
 | Sacha | Oh non… Et je parle si mal français. | Oh no… And my French is so bad. | Ay, no… Y hablo tan mal francés. | Olamaz… Fransızcam da o kadar kötü ki. |
 | Toi | Moi non plus, je ne comprenais rien, au début. | I didn't understand anything either, at the beginning. | Yo tampoco entendía nada, al principio. | Başta ben de hiçbir şey anlamıyordum. |
