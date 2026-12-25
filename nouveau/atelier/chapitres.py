@@ -15,9 +15,10 @@ QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 
 QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 QUI |= {'Basile': 'basile', 'Sacha': 'sacha'}   # Montmartre, chapitre 3
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
-NOMS = ['Misse', 'Stockholm', 'R']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
-# ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français
-MOT = {'en': r"[^\W\d_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W\d_]+'?"}
+NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
+# ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc
+MOT = {'en': r"[^\W\d_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W\d_]+'?"}; MOT['tr'] = MOT['en']
+minuscules = lambda x, langue: (x.replace('İ', 'i').replace('I', 'ı') if langue == 'tr' else x).lower()   # en turc, İ donne i et I donne ı
 
 def lignes(nom):
     """toutes les lignes de tableau d'un fichier, avec le titre qui les précède"""
@@ -53,13 +54,17 @@ def lexique(nom, aides, selit):
     assert set(notes) <= set(mots), set(notes) - set(mots); return mots, notes
 
 def decouper(texte, langue):
-    return re.findall(MOT.get(langue, r"[^\W\d_]+"), re.sub(r'\{[^}]+\}', '', texte).replace('’', "'").lower())
+    return re.findall(MOT.get(langue, r"[^\W\d_]+"), minuscules(re.sub(r'\{[^}]+\}', '', texte).replace('’', "'"), langue))
 
 def mots_du_chapitre(mots, noms, textes, langue):
     """les entrées du lexique qui servent dans ce chapitre ; s'arrête si un mot n'a pas de sens (une expression, « hej då », compte pour ses mots)"""
     connus = {w for m in mots for w in decouper(m, langue)} | {w for n in noms for w in decouper(n, langue)}
     dits = {w for t in textes for w in decouper(t, langue)}; assert dits <= connus, ('sans sens', sorted(dits - connus))
     return {m: q for m, q in mots.items() if set(decouper(m, langue)) <= dits}
+
+def seules(suite):
+    """les répliques écrites seules dans une suite : les seules qu'un rappel peut demander (celle d'un « dis », ou la première d'un « choix », se choisit déjà)"""
+    return {k for s in suite or [] for k in ([s] if isinstance(s, str) else {x for b in s.get('choix', []) for x in seules(b[1:])} | seules(s.get('alors')) | seules(s.get('sinon')))}
 
 def voix(langue, *textes):
     """les enregistrements déjà faits (audio/<langue>/index.json, clé « qui|texte ») des répliques dont le texte n'a pas changé ; seuls les fichiers « -h » viennent d'une offre qui permet la vente"""
@@ -80,7 +85,8 @@ if __name__ == '__main__':
                 noms = [q['nom'] for q in json.load(open(ICI + '/../personnages/personnages.json', encoding='utf-8')).values() if q.get('nom')] + list(QUI) + NOMS
                 d['mots'] = mots_du_chapitre(mots, noms, [t[0] for r in d['repliques'].values() for t in r['niveaux']] + [t[0] for l in d['bavardages'].values() for m in l for t in m], langue)
                 d['remarques'] = {m: t for m, t in notes.items() if m in d['mots']}; h = json.load(open(ICI + f'/../histoires/{ville}-{n}.json', encoding='utf-8'))
-                for k, faux in h.get('rappels', {}).items(): assert a[k][0] == 'joueur' and all(x in a if '.' in x else x in mots for x in faux), ('rappel', k, faux)
+                dites = {k for e in h['etapes'] for k in seules(e['suite'])}
+                for k, faux in h.get('rappels', {}).items(): assert k in dites and a[k][0] == 'joueur' and all(x in a if '.' in x else x in mots for x in faux), ('rappel', k, faux)
                 assert all(k in a for k in h.get('cartes', [])), 'cartes'
             d['voix'] = voix(langue, *[(r['qui'], t[0]) for r in d['repliques'].values() for t in r['niveaux']], *[(q, t[0]) for q, l in d['bavardages'].items() for m in l for t in m])
             with open(SORTIE + f'{ville}-{n}.json', 'w', encoding='utf-8') as s: s.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')

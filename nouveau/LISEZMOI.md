@@ -89,6 +89,7 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 - Niveau intermédiaire, annoncé par `SEUL` dans `jeu.js`. Textes : `histoires/istanbul-<n>.md` et `istanbul-<n>-bavardages.md`, deux chapitres. Aides : anglais et français ; avec l'aide en espagnol, le chapitre s'affiche en anglais.
 - Le chapitre fait distinguer -di (vu) et -miş (entendu dire) : ne pas « simplifier » l'un en l'autre dans une réplique, les erreurs proposées en dépendent. Le chapitre 2 y ajoute le discours rapporté : « görmediğini » (pas vu) contre « açmadığını » (pas ouvert) change la suite.
+- Le mot à mot (`istanbul-mots.md`) a une entrée par forme avec ses suffixes ; un mot et ce qui suit son apostrophe (« Belkıs'a ») font un bloc. Minuscules turques : İ donne i, I donne ı (`minuscules` dans `chapitres.py`, `clef` dans `apprendre.js`).
 - `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse des deux chapitres.
 - Ni voix (décision de l'utilisateur, 24/12) ni maison : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
 
@@ -109,10 +110,10 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 ### Retenir ce qu'on entend (`moteur/apprendre.js`)
 
-Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et depuis le 25 décembre Édimbourg, Coyoacán et Montmartre (trois chapitres chacune). Istanbul ne l'a pas encore. Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
+Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et depuis le 25 décembre Édimbourg, Coyoacán et Montmartre (trois chapitres chacune), et Istanbul (deux chapitres). Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
 
 - **Le mot à mot** : `../histoires/<ville>-mots.md`, un tableau « Mots » (mot, puis son sens dans chaque langue d'aide de la ville ; prononciation en plus pour Stockholm) et un tableau « Remarques » (une règle en une ligne). Une entrée peut avoir jusqu'à quatre mots (« s'il vous plaît ») : la plus longue gagne. Un mot survolé ou touché dans la bulle s'ouvre ; dans les réponses, seulement au survol. `atelier/chapitres.py` range dans chaque `langues/chapitres/<ville>-<n>.json` les seuls mots de ce chapitre et s'arrête si un mot d'une réplique manque. Les prénoms sont dans `NOMS`.
-- **Les phrases à retrouver** : `rappels` dans `histoires/<ville>-<n>.json`, `{réplique: [mots en trop]}`, ou `[autres répliques]` si la phrase est trop courte pour être démontée. Le joueur touche les mots dans l'ordre, ou dit la phrase au micro ; « Voir la phrase » donne la réponse. Ne demander que des phrases déjà lues une fois.
+- **Les phrases à retrouver** : `rappels` dans `histoires/<ville>-<n>.json`, `{réplique: [mots en trop]}`, ou `[autres répliques]` si la phrase est trop courte pour être démontée. Le joueur touche les mots dans l'ordre, ou dit la phrase au micro ; « Voir la phrase » donne la réponse. Ne demander que des phrases déjà lues une fois. Seule compte une réplique du joueur écrite seule dans `suite` : celle d'un `dis` ou la première d'un `choix` se choisit déjà (`chapitres.py` le vérifie).
 - **Le voile** : la traduction d'un habitant se cache quand tous ses mots ont été vus deux fois (`SUS`) ; on la touche pour vérifier.
 - **Les sept bougies** : le pas `{"revoir": 1}` les ouvre dans l'histoire, puis un bouton rond reste en haut à droite. Les phrases viennent de `cartes`, les plus utiles d'abord. Une phrase sue revient après 1, 3, 7, 14 puis 30 jours ; une phrase manquée, le lendemain.
 - **Réglage** : « Phrases à retrouver : oui / non » coupe les rappels et le voile. La scène sans aide n'a rien de tout cela.
