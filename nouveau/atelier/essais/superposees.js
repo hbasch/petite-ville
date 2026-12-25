@@ -1,7 +1,7 @@
 // Cherche les surfaces superposées qui clignotent (« z-fighting »), sans écran. Servir le dépôt sur le port 8124, puis :
 //   node nouveau/atelier/essais/superposees.js edimbourg[:maison|:magasin1|:magasin2|:ch2-maison] [écart en mm, 1.5] [fichier json]
 // Chaque vue est dessinée deux fois : la surface la plus proche, puis tout ce qui passe à moins de l'écart demandé derrière elle, presque dans le même plan et d'une autre couleur ou d'une autre lumière.
-const { chromium } = require('/opt/node-tools/node_modules/playwright'), fs = require('fs'); const [, , OU, MM = '1.5', SORTIE] = process.argv, [V, LIEU] = OU.split(':'), ST = { coyoacan: 'affiche', paris: 'gouache', istanbul: 'gouache', perouse: 'gouache' }[V] || 'maquette';
+const { chromium } = require('/opt/node-tools/node_modules/playwright'), fs = require('fs'); const [, , OU, MM = '1.5', SORTIE] = process.argv, [V, LIEU] = OU.split(':'), ST = { coyoacan: 'affiche', paris: 'gouache', istanbul: 'gouache', perouse: 'gouache', paraty: 'gouache' }[V] || 'maquette';
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', e => console.log('ERREUR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 600)));
   await p.addInitScript(() => { window.ARRET = 1; localStorage.setItem('chatter_niveau', 0); localStorage.setItem('chatter_aide', 'fr'); });

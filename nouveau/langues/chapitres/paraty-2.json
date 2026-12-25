@@ -1,0 +1,4027 @@
+{
+ "langue": "pt",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bom dia, Seu Leo. O senhor dormiu?",
+     "Bonjour, monsieur Leo. Vous avez dormi ?",
+     "Good morning, Mr Leo. Did you sleep?",
+     "Buenos días, don Leo. ¿Durmió usted?"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Não. A Bia precisa de ajuda.",
+     "Non. Bia a besoin d'aide.",
+     "No. Bia needs help.",
+     "No. Bia necesita ayuda."
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quem é a Bia?",
+     "Qui est Bia ?",
+     "Who is Bia?",
+     "¿Quién es Bia?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Minha amiga. Ela está sozinha na ilha.",
+     "Mon amie. Elle est seule sur l'île.",
+     "My friend. She's alone on the island.",
+     "Mi amiga. Está sola en la isla."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Vamos de barco!",
+     "Allons-y en bateau !",
+     "Let's go by boat!",
+     "¡Vamos en barco!"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Sem hélice, o barco não sai.",
+     "Sans hélice, le bateau ne sort pas.",
+     "Without a propeller, the boat can't go out.",
+     "Sin hélice, el barco no sale."
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A hélice sumiu quando?",
+     "L'hélice a disparu quand ?",
+     "When did the propeller disappear?",
+     "¿Cuándo desapareció la hélice?"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Há um ano. À noite.",
+     "Il y a un an. La nuit.",
+     "A year ago. At night.",
+     "Hace un año. De noche."
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Hoje é lua cheia. A maré vai subir.",
+     "Aujourd'hui, c'est la pleine lune. La marée va monter.",
+     "There's a full moon today. The tide will rise.",
+     "Hoy hay luna llena. La marea va a subir."
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu vou procurar a hélice!",
+     "Je vais chercher l'hélice !",
+     "I'll go and look for the propeller!",
+     "¡Voy a buscar la hélice!"
+    ]
+   ]
+  },
+  "1.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu vou procurar um café!",
+     "Je vais chercher un café !",
+     "I'll go and look for a coffee!",
+     "¡Voy a buscar un café!"
+    ]
+   ]
+  },
+  "1.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu vou dormir!",
+     "Je vais dormir !",
+     "I'm going to sleep!",
+     "¡Voy a dormir!"
+    ]
+   ]
+  },
+  "1.13": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Agora? Não! A Bia precisa de ajuda!",
+     "Maintenant ? Non ! Bia a besoin d'aide !",
+     "Now? No! Bia needs help!",
+     "¿Ahora? ¡No! ¡Bia necesita ayuda!"
+    ]
+   ]
+  },
+  "1.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Rápido, por favor!",
+     "Vite, s'il te plaît !",
+     "Quickly, please!",
+     "¡Rápido, por favor!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bom dia! Café?",
+     "Bonjour ! Café ?",
+     "Good morning! Coffee?",
+     "¡Buenos días! ¿Café?"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quatro pães de queijo, por favor.",
+     "Quatre petits pains au fromage, s'il te plaît.",
+     "Four cheese breads, please.",
+     "Cuatro panes de queso, por favor."
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Quatro? Que fome!",
+     "Quatre ? Quelle faim !",
+     "Four? You're hungry!",
+     "¿Cuatro? ¡Qué hambre!"
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Hoje não. Não tenho tempo.",
+     "Pas aujourd'hui. Je n'ai pas le temps.",
+     "Not today. I don't have time.",
+     "Hoy no. No tengo tiempo."
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Sem café? É sério!",
+     "Sans café ? C'est grave !",
+     "No coffee? This is serious!",
+     "¿Sin café? ¡Es serio!"
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Você viu uma hélice?",
+     "Tu as vu une hélice ?",
+     "Have you seen a propeller?",
+     "¿Viste una hélice?"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Uma hélice? Como ela é?",
+     "Une hélice ? Elle est comment ?",
+     "A propeller? What's it like?",
+     "¿Una hélice? ¿Cómo es?"
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "É grande e de metal.",
+     "Elle est grande, en métal.",
+     "It's big and made of metal.",
+     "Es grande y de metal."
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "É pequena e azul.",
+     "Elle est petite et bleue.",
+     "It's small and blue.",
+     "Es pequeña y azul."
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "É velha e fala português.",
+     "Elle est vieille et parle portugais.",
+     "It's old and speaks Portuguese.",
+     "Es vieja y habla portugués."
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Não, não vi isso.",
+     "Non, je n'ai pas vu ça.",
+     "No, I haven't seen that.",
+     "No, no vi eso."
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Eu vi uma flor de metal!",
+     "J'ai vu une fleur en métal !",
+     "I saw a metal flower!",
+     "¡Vi una flor de metal!"
+    ]
+   ]
+  },
+  "2.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma flor? Onde?",
+     "Une fleur ? Où ça ?",
+     "A flower? Where?",
+     "¿Una flor? ¿Dónde?"
+    ]
+   ]
+  },
+  "2.14": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Na varanda da Rosa.",
+     "Sur le balcon de Rosa.",
+     "On Rosa's balcony.",
+     "En el balcón de Rosa."
+    ]
+   ]
+  },
+  "2.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Valeu, Tomás!",
+     "Merci, Tomás !",
+     "Thanks, Tomás!",
+     "¡Gracias, Tomás!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Oi, meu bem! Dormiu bem?",
+     "Salut, mon petit cœur ! Bien dormi ?",
+     "Hi, my dear! Did you sleep well?",
+     "¡Hola, cariño! ¿Dormiste bien?"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Muito bem. Que flor bonita!",
+     "Très bien. Quelle belle fleur !",
+     "Very well. What a beautiful flower!",
+     "Muy bien. ¡Qué flor tan bonita!"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "A flor? É… é uma flor do Brasil!",
+     "La fleur ? C'est… c'est une fleur du Brésil !",
+     "The flower? It's… it's a flower from Brazil!",
+     "¿La flor? Es… ¡es una flor de Brasil!"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Não. É a hélice do Seu Leo!",
+     "Non. C'est l'hélice de monsieur Leo !",
+     "No. It's Mr Leo's propeller!",
+     "No. ¡Es la hélice de don Leo!"
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Não. É um pão de queijo!",
+     "Non. C'est un petit pain au fromage !",
+     "No. It's a cheese bread!",
+     "No. ¡Es un pan de queso!"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Não. É o meu bilhete!",
+     "Non. C'est mon billet !",
+     "No. It's my ticket!",
+     "No. ¡Es mi billete!"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Que ideia! É uma flor!",
+     "Quelle idée ! C'est une fleur !",
+     "What an idea! It's a flower!",
+     "¡Qué idea! ¡Es una flor!"
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Fale baixo! Sim. Fui eu.",
+     "Parle moins fort ! Oui. C'est moi.",
+     "Keep your voice down! Yes. It was me.",
+     "¡Habla bajo! Sí. Fui yo."
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Por quê?",
+     "Pourquoi ?",
+     "Why?",
+     "¿Por qué?"
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "O Leo é meu irmão.",
+     "Leo est mon frère.",
+     "Leo is my brother.",
+     "Leo es mi hermano."
+    ]
+   ]
+  },
+  "3.11": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ele não vê bem. O barco bateu na pedra.",
+     "Il ne voit pas bien. Le bateau a heurté un rocher.",
+     "He can't see well. The boat hit a rock.",
+     "Él no ve bien. El barco chocó con una roca."
+    ]
+   ]
+  },
+  "3.12": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Eu tive medo.",
+     "J'ai eu peur.",
+     "I was scared.",
+     "Tuve miedo."
+    ]
+   ]
+  },
+  "3.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O Seu Leo sabe?",
+     "Monsieur Leo le sait ?",
+     "Does Mr Leo know?",
+     "¿Don Leo lo sabe?"
+    ]
+   ]
+  },
+  "3.14": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Não. Um ano sem falar nada…",
+     "Non. Un an sans rien dire…",
+     "No. A year without saying a word…",
+     "No. Un año sin decir nada…"
+    ]
+   ]
+  },
+  "3.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ele precisa de óculos!",
+     "Il a besoin de lunettes !",
+     "He needs glasses!",
+     "¡Necesita gafas!"
+    ]
+   ]
+  },
+  "3.16": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Ele não quer!",
+     "Il n'en veut pas !",
+     "He doesn't want any!",
+     "¡No quiere!"
+    ]
+   ]
+  },
+  "3.17": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma amiga dele precisa de ajuda.",
+     "Une amie à lui a besoin d'aide.",
+     "A friend of his needs help.",
+     "Una amiga suya necesita ayuda."
+    ]
+   ]
+  },
+  "3.18": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Então, primeiro os óculos. Depois, a hélice!",
+     "Alors, d'abord les lunettes. Ensuite, l'hélice !",
+     "Then glasses first. The propeller after!",
+     "Entonces, primero las gafas. ¡Después, la hélice!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Bom dia, doutor. Preciso de óculos.",
+     "Bonjour, docteur. J'ai besoin de lunettes.",
+     "Good morning, doctor. I need glasses.",
+     "Buenos días, doctor. Necesito gafas."
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Para você?",
+     "Pour vous ?",
+     "For you?",
+     "¿Para usted?"
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Não. Para o Seu Leo.",
+     "Non. Pour monsieur Leo.",
+     "No. For Mr Leo.",
+     "No. Para don Leo."
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Que bom! Ontem ele comprou um xampu.",
+     "Tant mieux ! Hier, il a acheté un shampoing.",
+     "Good! Yesterday he bought a shampoo.",
+     "¡Qué bien! Ayer compró un champú."
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Para beber!",
+     "Pour le boire !",
+     "To drink!",
+     "¡Para beber!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Tenho três óculos. Um, dois ou três?",
+     "J'ai trois paires. La une, la deux ou la trois ?",
+     "I have three pairs. One, two or three?",
+     "Tengo tres gafas. ¿Una, dos o tres?"
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Não sei. Posso levar os três?",
+     "Je ne sais pas. Je peux prendre les trois ?",
+     "I don't know. Can I take all three?",
+     "No lo sé. ¿Puedo llevar las tres?"
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Pode! E boa sorte!",
+     "Vous pouvez ! Et bonne chance !",
+     "You can! And good luck!",
+     "¡Puede! ¡Y buena suerte!"
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Obrigado, doutor!",
+     "Merci, docteur !",
+     "Thank you, doctor!",
+     "¡Gracias, doctor!"
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Obrigada, doutor!",
+     "Merci, docteur !",
+     "Thank you, doctor!",
+     "¡Gracias, doctor!"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Seu Leo, quantos barcos o senhor vê?",
+     "Monsieur Leo, combien de bateaux voyez-vous ?",
+     "Mr Leo, how many boats do you see?",
+     "Don Leo, ¿cuántos barcos ve?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Quatro barcos!",
+     "Quatre bateaux !",
+     "Four boats!",
+     "¡Cuatro barcos!"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "São dois barcos e dois pássaros.",
+     "Ce sont deux bateaux et deux oiseaux.",
+     "It's two boats and two birds.",
+     "Son dos barcos y dos pájaros."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Pássaros grandes!",
+     "De grands oiseaux !",
+     "Big birds!",
+     "¡Pájaros grandes!"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O senhor precisa de óculos.",
+     "Vous avez besoin de lunettes.",
+     "You need glasses.",
+     "Usted necesita gafas."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Eu? Nunca!",
+     "Moi ? Jamais !",
+     "Me? Never!",
+     "¿Yo? ¡Nunca!"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Por favor. Para a Bia.",
+     "S'il vous plaît. Pour Bia.",
+     "Please. For Bia.",
+     "Por favor. Por Bia."
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Para a Bia… Está bem.",
+     "Pour Bia… D'accord.",
+     "For Bia… All right.",
+     "Por Bia… Está bien."
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O número um. Está melhor?",
+     "Le numéro un. C'est mieux ?",
+     "Number one. Is that better?",
+     "El número uno. ¿Está mejor?"
+    ]
+   ]
+  },
+  "5.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Não. Está pior!",
+     "Non. C'est pire !",
+     "No. It's worse!",
+     "No. ¡Está peor!"
+    ]
+   ]
+  },
+  "5.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "E o número dois?",
+     "Et le numéro deux ?",
+     "And number two?",
+     "¿Y el número dos?"
+    ]
+   ]
+  },
+  "5.12": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Agora eu vejo oito barcos!",
+     "Maintenant, je vois huit bateaux !",
+     "Now I see eight boats!",
+     "¡Ahora veo ocho barcos!"
+    ]
+   ]
+  },
+  "5.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "E o número três?",
+     "Et le numéro trois ?",
+     "And number three?",
+     "¿Y el número tres?"
+    ]
+   ]
+  },
+  "5.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Ah… Eu vejo a ilha. Eu vejo tudo!",
+     "Ah… Je vois l'île. Je vois tout !",
+     "Ah… I see the island. I see everything!",
+     "Ah… Veo la isla. ¡Lo veo todo!"
+    ]
+   ]
+  },
+  "5.15": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Leo… A hélice. Fui eu. Desculpe.",
+     "Leo… L'hélice. C'est moi. Pardon.",
+     "Leo… The propeller. It was me. I'm sorry.",
+     "Leo… La hélice. Fui yo. Perdón."
+    ]
+   ]
+  },
+  "5.16": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Você, Rosa? Por quê?",
+     "Toi, Rosa ? Pourquoi ?",
+     "You, Rosa? Why?",
+     "¿Tú, Rosa? ¿Por qué?"
+    ]
+   ]
+  },
+  "5.17": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Eu tive medo. Você é meu irmão.",
+     "J'ai eu peur. Tu es mon frère.",
+     "I was scared. You're my brother.",
+     "Tuve miedo. Eres mi hermano."
+    ]
+   ]
+  },
+  "5.18": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Minha irmã… Está tudo bem.",
+     "Ma sœur… Tout va bien.",
+     "My sister… It's all right.",
+     "Hermana mía… Está todo bien."
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Oi! O que você quer hoje?",
+     "Salut ! Qu'est-ce que tu veux aujourd'hui ?",
+     "Hi! What would you like today?",
+     "¡Hola! ¿Qué quieres hoy?"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma lanterna, uma corda e duas águas.",
+     "Une lampe, une corde et deux bouteilles d'eau.",
+     "A lantern, a rope and two bottles of water.",
+     "Una linterna, una cuerda y dos aguas."
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Não! Uma lanterna, uma corda e duas águas!",
+     "Non ! Une lampe, une corde et deux bouteilles d'eau !",
+     "No! A lantern, a rope and two bottles of water!",
+     "¡No! ¡Una linterna, una cuerda y dos aguas!"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Vai para o mar?",
+     "Tu vas en mer ?",
+     "Are you going out to sea?",
+     "¿Vas al mar?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O Seu Leo vai!",
+     "Monsieur Leo, oui !",
+     "Mr Leo is!",
+     "¡Don Leo va!"
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "O Seu Leo? No mar? Que bom!",
+     "Monsieur Leo ? En mer ? Formidable !",
+     "Mr Leo? At sea? That's great!",
+     "¿Don Leo? ¿En el mar? ¡Qué bien!"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quanto custa?",
+     "Combien ça coûte ?",
+     "How much is it?",
+     "¿Cuánto cuesta?"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "Para o Seu Leo? Nada!",
+     "Pour monsieur Leo ? Rien !",
+     "For Mr Leo? Nothing!",
+     "¿Para don Leo? ¡Nada!"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Posso levar as caixas também?",
+     "Je peux prendre les caisses aussi ?",
+     "Can I take the boxes too?",
+     "¿Puedo llevar las cajas también?"
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "As caixas? Pode!",
+     "Les caisses ? Bien sûr !",
+     "The boxes? Sure!",
+     "¿Las cajas? ¡Claro!"
+    ]
+   ]
+  },
+  "6.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Valeu, Samuel!",
+     "Merci, Samuel !",
+     "Thanks, Samuel!",
+     "¡Gracias, Samuel!"
+    ]
+   ]
+  },
+  "6.12": {
+   "qui": "sam",
+   "niveaux": [
+    [
+     "De nada. Boa sorte!",
+     "De rien. Bonne chance !",
+     "You're welcome. Good luck!",
+     "De nada. ¡Buena suerte!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Pare! O mar está na rua!",
+     "Stop ! La mer est dans la rue !",
+     "Stop! The sea is in the street!",
+     "¡Alto! ¡El mar está en la calle!"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O mar? Na rua?",
+     "La mer ? Dans la rue ?",
+     "The sea? In the street?",
+     "¿El mar? ¿En la calle?"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "É a maré da lua cheia.",
+     "C'est la marée de la pleine lune.",
+     "It's the full moon tide.",
+     "Es la marea de la luna llena."
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "O barco não pode sair. É proibido!",
+     "Le bateau ne peut pas sortir. C'est interdit !",
+     "The boat can't go out. It's forbidden!",
+     "El barco no puede salir. ¡Está prohibido!"
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma pessoa precisa de ajuda!",
+     "Quelqu'un a besoin d'aide !",
+     "Someone needs help!",
+     "¡Una persona necesita ayuda!"
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu quero ver a lua!",
+     "Je veux voir la lune !",
+     "I want to see the moon!",
+     "¡Quiero ver la luna!"
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu adoro o mar!",
+     "J'adore la mer !",
+     "I love the sea!",
+     "¡Me encanta el mar!"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Hoje não! É proibido!",
+     "Pas aujourd'hui ! C'est interdit !",
+     "Not today! It's forbidden!",
+     "¡Hoy no! ¡Está prohibido!"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Quem? Onde?",
+     "Qui ? Où ?",
+     "Who? Where?",
+     "¿Quién? ¿Dónde?"
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma amiga do Seu Leo. Na ilha.",
+     "Une amie de monsieur Leo. Sur l'île.",
+     "A friend of Mr Leo's. On the island.",
+     "Una amiga de don Leo. En la isla."
+    ]
+   ]
+  },
+  "7.11": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Na ilha? Mas é proibido!",
+     "Sur l'île ? Mais c'est interdit !",
+     "On the island? But it's forbidden!",
+     "¿En la isla? ¡Pero está prohibido!"
+    ]
+   ]
+  },
+  "7.12": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "Número sete: \"Ajudar é obrigatório!\"",
+     "Numéro sept : « Aider est obligatoire ! »",
+     "Number seven: “Helping is compulsory!”",
+     "Número siete: «¡Ayudar es obligatorio!»"
+    ]
+   ]
+  },
+  "7.13": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "O barco pode sair. Rápido!",
+     "Le bateau peut sortir. Vite !",
+     "The boat can go out. Quickly!",
+     "El barco puede salir. ¡Rápido!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Você fica aqui, no cais.",
+     "Toi, tu restes ici, sur le quai.",
+     "You stay here, on the quay.",
+     "Tú te quedas aquí, en el muelle."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eu? Por quê?",
+     "Moi ? Pourquoi ?",
+     "Me? Why?",
+     "¿Yo? ¿Por qué?"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "À noite, eu preciso de uma luz.",
+     "La nuit, j'ai besoin d'une lumière.",
+     "At night, I need a light.",
+     "De noche, necesito una luz."
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Esta é a sua lanterna.",
+     "Voici ta lampe.",
+     "This is your lantern.",
+     "Esta es tu linterna."
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Está bem. Três luzes?",
+     "D'accord. Trois lumières ?",
+     "All right. Three lights?",
+     "Está bien. ¿Tres luces?"
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Três luzes. Tudo bem!",
+     "Trois lumières. Tout va bien !",
+     "Three lights. All's well!",
+     "Tres luces. ¡Todo bien!"
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cuidado, Seu Leo!",
+     "Faites attention, monsieur Leo !",
+     "Be careful, Mr Leo!",
+     "¡Cuidado, don Leo!"
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Agora eu vejo tudo!",
+     "Maintenant, je vois tout !",
+     "Now I can see everything!",
+     "¡Ahora lo veo todo!"
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Uma, duas, três!",
+     "Une, deux, trois !",
+     "One, two, three!",
+     "¡Una, dos, tres!"
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O barco!",
+     "Le bateau !",
+     "The boat!",
+     "¡El barco!"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Cuidado! Devagar!",
+     "Attention ! Doucement !",
+     "Careful! Slowly!",
+     "¡Cuidado! ¡Despacio!"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A senhora é a Bia?",
+     "C'est vous, Bia ?",
+     "Are you Bia?",
+     "¿Usted es Bia?"
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Sou eu! E você é a luz do cais!",
+     "C'est moi ! Et toi, tu es la lumière du quai !",
+     "That's me! And you're the light on the quay!",
+     "¡Soy yo! ¡Y tú eres la luz del muelle!"
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sou eu!",
+     "C'est moi !",
+     "That's me!",
+     "¡Soy yo!"
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O que tem nas caixas?",
+     "Qu'est-ce qu'il y a dans les caisses ?",
+     "What's in the boxes?",
+     "¿Qué hay en las cajas?"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Olhe. Mas fale baixo.",
+     "Regarde. Mais parle tout bas.",
+     "Look. But speak softly.",
+     "Mira. Pero habla bajo."
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ovos?",
+     "Des œufs ?",
+     "Eggs?",
+     "¿Huevos?"
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Ovos de tartaruga!",
+     "Des œufs de tortue !",
+     "Turtle eggs!",
+     "¡Huevos de tortuga!"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "O mar subiu. A praia sumiu!",
+     "La mer est montée. La plage a disparu !",
+     "The sea rose. The beach disappeared!",
+     "El mar subió. ¡La playa desapareció!"
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quantos ovos são?",
+     "Combien d'œufs y a-t-il ?",
+     "How many eggs are there?",
+     "¿Cuántos huevos son?"
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Cento e doze.",
+     "Cent douze.",
+     "One hundred and twelve.",
+     "Ciento doce."
+    ]
+   ]
+  },
+  "9.12": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Eles precisam de areia seca. Agora!",
+     "Ils ont besoin de sable sec. Maintenant !",
+     "They need dry sand. Now!",
+     "Necesitan arena seca. ¡Ahora!"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Oi! O que você faz aqui? À noite?",
+     "Salut ! Qu'est-ce que tu fais ici ? La nuit ?",
+     "Hi! What are you doing here? At night?",
+     "¡Hola! ¿Qué haces aquí? ¿De noche?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Maya, tem uma praia aqui?",
+     "Maya, il y a une plage ici ?",
+     "Maya, is there a beach here?",
+     "Maya, ¿hay una playa aquí?"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Uma praia? Agora?",
+     "Une plage ? Maintenant ?",
+     "A beach? Now?",
+     "¿Una playa? ¿Ahora?"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sim. Com areia seca!",
+     "Oui. Avec du sable sec !",
+     "Yes. With dry sand!",
+     "Sí. ¡Con arena seca!"
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Hum… Atrás da igreja!",
+     "Hum… Derrière l'église !",
+     "Hmm… Behind the church!",
+     "Mmm… ¡Detrás de la iglesia!"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O mar sobe lá?",
+     "La mer monte jusque-là ?",
+     "Does the sea come up there?",
+     "¿El mar sube hasta allí?"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Não. Nunca!",
+     "Non. Jamais !",
+     "No. Never!",
+     "No. ¡Nunca!"
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "À esquerda, depois em frente.",
+     "À gauche, puis tout droit.",
+     "Left, then straight on.",
+     "A la izquierda, luego todo recto."
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Valeu, Maya! É um segredo!",
+     "Merci, Maya ! C'est un secret !",
+     "Thanks, Maya! It's a secret!",
+     "¡Gracias, Maya! ¡Es un secreto!"
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Um segredo? Eu adoro segredos!",
+     "Un secret ? J'adore les secrets !",
+     "A secret? I love secrets!",
+     "¿Un secreto? ¡Me encantan los secretos!"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Aqui está bom. Primeiro, areia.",
+     "Ici, c'est bien. D'abord, du sable.",
+     "This is good. First, sand.",
+     "Aquí está bien. Primero, arena."
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Depois os ovos, e areia de novo.",
+     "Ensuite les œufs, et encore du sable.",
+     "Then the eggs, and sand again.",
+     "Después los huevos, y arena de nuevo."
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Eles estão bem?",
+     "Ils vont bien ?",
+     "Are they all right?",
+     "¿Están bien?"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Sim. Você ajudou muito!",
+     "Oui. Tu as beaucoup aidé !",
+     "Yes. You helped a lot!",
+     "Sí. ¡Ayudaste mucho!"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Quando as tartarugas nascem?",
+     "Quand naissent les tortues ?",
+     "When will the turtles hatch?",
+     "¿Cuándo nacen las tortugas?"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "No sábado, à noite.",
+     "Samedi, dans la nuit.",
+     "On Saturday, at night.",
+     "El sábado, por la noche."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sábado? É a Festa do Mar!",
+     "Samedi ? C'est la Fête de la Mer !",
+     "Saturday? That's the Festival of the Sea!",
+     "¿El sábado? ¡Es la Fiesta del Mar!"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "A festa? Com muita luz?",
+     "La fête ? Avec beaucoup de lumière ?",
+     "The festival? With lots of lights?",
+     "¿La fiesta? ¿Con mucha luz?"
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sim. Com muita luz.",
+     "Oui. Avec beaucoup de lumière.",
+     "Yes. With lots of lights.",
+     "Sí. Con mucha luz."
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Ah, não…",
+     "Oh, non…",
+     "Oh, no…",
+     "Ay, no…"
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Bom dia! Quem tem a hélice?",
+     "Bonjour ! Qui a l'hélice ?",
+     "Good morning! Who has the propeller?",
+     "¡Buenos días! ¿Quién tiene la hélice?"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O Seu Leo!",
+     "Monsieur Leo !",
+     "Mr Leo!",
+     "¡Don Leo!"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O gato!",
+     "Le chat !",
+     "The cat!",
+     "¡El gato!"
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cento e doze!",
+     "Cent douze !",
+     "One hundred and twelve!",
+     "¡Ciento doce!"
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "E ele vê bem?",
+     "Et il voit bien ?",
+     "And can he see well?",
+     "¿Y ve bien?"
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sim! Ele tem óculos!",
+     "Oui ! Il a des lunettes !",
+     "Yes! He has glasses!",
+     "¡Sí! ¡Tiene gafas!"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sim! Ele tem uma pousada!",
+     "Oui ! Il a une auberge !",
+     "Yes! He has a guest house!",
+     "¡Sí! ¡Tiene una posada!"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Sim! Ele tem três caixas!",
+     "Oui ! Il a trois caisses !",
+     "Yes! He has three boxes!",
+     "¡Sí! ¡Tiene tres cajas!"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Que bom! E quem mora na ilha?",
+     "Tant mieux ! Et qui habite sur l'île ?",
+     "Great! And who lives on the island?",
+     "¡Qué bien! ¿Y quién vive en la isla?"
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Agora? Ninguém!",
+     "Maintenant ? Personne !",
+     "Now? Nobody!",
+     "¿Ahora? ¡Nadie!"
+    ]
+   ]
+  },
+  "12.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Agora? Rápido!",
+     "Maintenant ? Vite !",
+     "Now? Quickly!",
+     "¿Ahora? ¡Rápido!"
+    ]
+   ]
+  },
+  "12.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Agora? É muito caro!",
+     "Maintenant ? C'est très cher !",
+     "Now? It's very expensive!",
+     "¿Ahora? ¡Es muy caro!"
+    ]
+   ]
+  },
+  "12.13": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "E o que tem atrás da igreja?",
+     "Et qu'est-ce qu'il y a derrière l'église ?",
+     "And what's behind the church?",
+     "¿Y qué hay detrás de la iglesia?"
+    ]
+   ]
+  },
+  "12.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nada! Só areia.",
+     "Rien ! Juste du sable.",
+     "Nothing! Just sand.",
+     "¡Nada! Solo arena."
+    ]
+   ]
+  },
+  "12.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ovos de tartaruga!",
+     "Des œufs de tortue !",
+     "Turtle eggs!",
+     "¡Huevos de tortuga!"
+    ]
+   ]
+  },
+  "12.16": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O número três!",
+     "Le numéro trois !",
+     "Number three!",
+     "¡El número tres!"
+    ]
+   ]
+  },
+  "12.17": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "O quê?",
+     "Quoi ?",
+     "What?",
+     "¿Qué?"
+    ]
+   ]
+  },
+  "12.18": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Hum… Só areia? Está bem!",
+     "Hum… Juste du sable ? D'accord !",
+     "Hmm… Just sand? All right!",
+     "Mmm… ¿Solo arena? ¡Está bien!"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Oi! Você dormiu bem?",
+     "Salut ! Tu as bien dormi ?",
+     "Hi! Did you sleep well?",
+     "¡Hola! ¿Dormiste bien?"
+    ]
+   ],
+   [
+    [
+     "Eu adoro segredos!",
+     "J'adore les secrets !",
+     "I love secrets!",
+     "¡Me encantan los secretos!"
+    ]
+   ],
+   [
+    [
+     "Olha! O mar está na rua!",
+     "Regarde ! La mer est dans la rue !",
+     "Look! The sea is in the street!",
+     "¡Mira! ¡El mar está en la calle!"
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Eu adoro flores!",
+     "J'adore les fleurs !",
+     "I love flowers!",
+     "¡Me encantan las flores!"
+    ]
+   ],
+   [
+    [
+     "Fale baixo, meu bem!",
+     "Parle moins fort, mon petit cœur !",
+     "Keep your voice down, my dear!",
+     "¡Habla bajo, cariño!"
+    ]
+   ],
+   [
+    [
+     "O meu irmão está no mar…",
+     "Mon frère est en mer…",
+     "My brother is out at sea…",
+     "Mi hermano está en el mar…"
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "Bom dia! Um pão de queijo?",
+     "Bonjour ! Un petit pain au fromage ?",
+     "Good morning! A cheese bread?",
+     "¡Buenos días! ¿Un pan de queso?"
+    ]
+   ],
+   [
+    [
+     "Uma flor de metal! Que ideia!",
+     "Une fleur en métal ! Quelle idée !",
+     "A metal flower! What an idea!",
+     "¡Una flor de metal! ¡Qué idea!"
+    ]
+   ],
+   [
+    [
+     "Hoje tem muita água!",
+     "Il y a beaucoup d'eau aujourd'hui !",
+     "There's a lot of water today!",
+     "¡Hoy hay mucha agua!"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Rápido! É lua cheia!",
+     "Vite ! C'est la pleine lune !",
+     "Quickly! It's a full moon!",
+     "¡Rápido! ¡Es luna llena!"
+    ]
+   ],
+   [
+    [
+     "Agora eu vejo tudo!",
+     "Maintenant, je vois tout !",
+     "Now I can see everything!",
+     "¡Ahora lo veo todo!"
+    ]
+   ],
+   [
+    [
+     "Três luzes. Não duas!",
+     "Trois lumières. Pas deux !",
+     "Three lights. Not two!",
+     "Tres luces. ¡No dos!"
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "Olha a fruta!",
+     "Regardez mes fruits !",
+     "Lovely fruit!",
+     "¡Miren la fruta!"
+    ]
+   ],
+   [
+    [
+     "O Seu Leo vai para o mar!",
+     "Monsieur Leo part en mer !",
+     "Mr Leo is going out to sea!",
+     "¡Don Leo va al mar!"
+    ]
+   ],
+   [
+    [
+     "As bananas estão na água!",
+     "Les bananes sont dans l'eau !",
+     "The bananas are in the water!",
+     "¡Los plátanos están en el agua!"
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "Hoje eu vou pintar a lua cheia.",
+     "Aujourd'hui, je vais peindre la pleine lune.",
+     "Today I'm going to paint the full moon.",
+     "Hoy voy a pintar la luna llena."
+    ]
+   ],
+   [
+    [
+     "O barco do Seu Leo é lindo!",
+     "Le bateau de monsieur Leo est magnifique !",
+     "Mr Leo's boat is lovely!",
+     "¡El barco de don Leo es precioso!"
+    ]
+   ],
+   [
+    [
+     "A lua na rua! Que lindo!",
+     "La lune dans la rue ! Que c'est beau !",
+     "The moon in the street! How lovely!",
+     "¡La luna en la calle! ¡Qué lindo!"
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Bom dia! Você precisa de ajuda?",
+     "Bonjour ! Vous avez besoin d'aide ?",
+     "Good morning! Do you need help?",
+     "¡Buenos días! ¿Necesita ayuda?"
+    ]
+   ],
+   [
+    [
+     "O Seu Leo está melhor?",
+     "Monsieur Leo va mieux ?",
+     "Is Mr Leo better?",
+     "¿Don Leo está mejor?"
+    ]
+   ],
+   [
+    [
+     "A água está na minha porta!",
+     "L'eau est à ma porte !",
+     "The water is at my door!",
+     "¡El agua está en mi puerta!"
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "O meu hotel tem vista para o mar!",
+     "Mon hôtel a vue sur la mer !",
+     "My hotel has a sea view!",
+     "¡Mi hotel tiene vista al mar!"
+    ]
+   ],
+   [
+    [
+     "Hoje a vista é muito boa!",
+     "Aujourd'hui, la vue est très bonne !",
+     "The view is very good today!",
+     "¡Hoy la vista es muy buena!"
+    ]
+   ],
+   [
+    [
+     "O mar está no meu hotel!",
+     "La mer est dans mon hôtel !",
+     "The sea is in my hotel!",
+     "¡El mar está en mi hotel!"
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "Uma flor de metal? É proibido? Não sei.",
+     "Une fleur en métal ? C'est interdit ? Je ne sais pas.",
+     "A metal flower? Is that forbidden? I don't know.",
+     "¿Una flor de metal? ¿Está prohibido? No lo sé."
+    ]
+   ],
+   [
+    [
+     "Ajudar é obrigatório!",
+     "Aider est obligatoire !",
+     "Helping is compulsory!",
+     "¡Ayudar es obligatorio!"
+    ]
+   ],
+   [
+    [
+     "Pare! Muita água!",
+     "Stop ! Trop d'eau !",
+     "Stop! Too much water!",
+     "¡Alto! ¡Demasiada agua!"
+    ]
+   ]
+  ],
+  "chat": [
+   [
+    [
+     "Miau.",
+     "Miaou.",
+     "Meow.",
+     "Miau."
+    ]
+   ],
+   [
+    [
+     "Miau!",
+     "Miaou !",
+     "Meow!",
+     "¡Miau!"
+    ]
+   ],
+   [
+    [
+     "Miau…",
+     "Miaou…",
+     "Meow…",
+     "Miau…"
+    ]
+   ]
+  ]
+ },
+ "mots": {
+  "a": [
+   "la",
+   "the",
+   "la"
+  ],
+  "adoro": [
+   "adore",
+   "love",
+   "me encanta"
+  ],
+  "agora": [
+   "maintenant",
+   "now",
+   "ahora"
+  ],
+  "ah": [
+   "ah",
+   "ah",
+   "ah"
+  ],
+  "ajuda": [
+   "aide",
+   "help",
+   "ayuda"
+  ],
+  "ajudar": [
+   "aider",
+   "help",
+   "ayudar"
+  ],
+  "ajudou": [
+   "as aidé",
+   "helped",
+   "ayudaste"
+  ],
+  "amiga": [
+   "amie",
+   "friend",
+   "amiga"
+  ],
+  "ano": [
+   "an",
+   "year",
+   "año"
+  ],
+  "aqui": [
+   "ici",
+   "here",
+   "aquí"
+  ],
+  "areia": [
+   "sable",
+   "sand",
+   "arena"
+  ],
+  "as": [
+   "les",
+   "the",
+   "las"
+  ],
+  "atrás": [
+   "derrière",
+   "behind",
+   "detrás"
+  ],
+  "azul": [
+   "bleu",
+   "blue",
+   "azul"
+  ],
+  "baixo": [
+   "bas",
+   "low, softly",
+   "bajo"
+  ],
+  "bananas": [
+   "bananes",
+   "bananas",
+   "plátanos"
+  ],
+  "barco": [
+   "bateau",
+   "boat",
+   "barco"
+  ],
+  "barcos": [
+   "bateaux",
+   "boats",
+   "barcos"
+  ],
+  "bateu": [
+   "a heurté",
+   "hit",
+   "chocó"
+  ],
+  "beber": [
+   "boire",
+   "drink",
+   "beber"
+  ],
+  "bem": [
+   "bien",
+   "well",
+   "bien"
+  ],
+  "bilhete": [
+   "billet",
+   "ticket",
+   "billete"
+  ],
+  "boa": [
+   "bonne",
+   "good",
+   "buena"
+  ],
+  "boa noite": [
+   "bonsoir, bonne nuit",
+   "good evening, good night",
+   "buenas noches"
+  ],
+  "boa sorte": [
+   "bonne chance",
+   "good luck",
+   "buena suerte"
+  ],
+  "bom": [
+   "bon, bien",
+   "good",
+   "bien, bueno"
+  ],
+  "bom dia": [
+   "bonjour",
+   "good morning",
+   "buenos días"
+  ],
+  "bonita": [
+   "belle",
+   "beautiful",
+   "bonita"
+  ],
+  "brasil": [
+   "Brésil",
+   "Brazil",
+   "Brasil"
+  ],
+  "café": [
+   "café",
+   "coffee",
+   "café"
+  ],
+  "cais": [
+   "quai",
+   "quay",
+   "muelle"
+  ],
+  "caixas": [
+   "caisses",
+   "boxes",
+   "cajas"
+  ],
+  "caro": [
+   "cher",
+   "expensive",
+   "caro"
+  ],
+  "cento e doze": [
+   "cent douze",
+   "one hundred and twelve",
+   "ciento doce"
+  ],
+  "cheia": [
+   "pleine",
+   "full",
+   "llena"
+  ],
+  "com": [
+   "avec",
+   "with",
+   "con"
+  ],
+  "como": [
+   "comment",
+   "how",
+   "cómo"
+  ],
+  "comprou": [
+   "a acheté",
+   "bought",
+   "compró"
+  ],
+  "corda": [
+   "corde",
+   "rope",
+   "cuerda"
+  ],
+  "cuidado": [
+   "attention",
+   "careful",
+   "cuidado"
+  ],
+  "custa": [
+   "coûte",
+   "costs",
+   "cuesta"
+  ],
+  "da": [
+   "de la",
+   "of the, from the",
+   "de la"
+  ],
+  "de": [
+   "de",
+   "of, from",
+   "de"
+  ],
+  "de nada": [
+   "de rien",
+   "you're welcome",
+   "de nada"
+  ],
+  "de novo": [
+   "encore, à nouveau",
+   "again",
+   "de nuevo"
+  ],
+  "dele": [
+   "à lui",
+   "of his",
+   "suyo, suya"
+  ],
+  "depois": [
+   "ensuite",
+   "then, after",
+   "después"
+  ],
+  "desculpe": [
+   "pardon",
+   "sorry",
+   "perdón"
+  ],
+  "devagar": [
+   "doucement, lentement",
+   "slowly",
+   "despacio"
+  ],
+  "dia": [
+   "jour",
+   "day",
+   "día"
+  ],
+  "do": [
+   "du",
+   "of the, from the",
+   "del"
+  ],
+  "dois": [
+   "deux",
+   "two",
+   "dos"
+  ],
+  "dormir": [
+   "dormir",
+   "sleep",
+   "dormir"
+  ],
+  "dormiu": [
+   "as dormi, avez dormi",
+   "slept",
+   "dormiste, durmió"
+  ],
+  "doutor": [
+   "docteur",
+   "doctor",
+   "doctor"
+  ],
+  "duas": [
+   "deux",
+   "two",
+   "dos"
+  ],
+  "e": [
+   "et",
+   "and",
+   "y"
+  ],
+  "ela": [
+   "elle",
+   "she, it",
+   "ella"
+  ],
+  "ele": [
+   "il",
+   "he, it",
+   "él"
+  ],
+  "eles": [
+   "ils",
+   "they",
+   "ellos"
+  ],
+  "em frente": [
+   "tout droit",
+   "straight on",
+   "todo recto"
+  ],
+  "então": [
+   "alors",
+   "then, so",
+   "entonces"
+  ],
+  "esquerda": [
+   "gauche",
+   "left",
+   "izquierda"
+  ],
+  "esta": [
+   "celle-ci",
+   "this",
+   "esta"
+  ],
+  "está": [
+   "est",
+   "is",
+   "está"
+  ],
+  "está bem": [
+   "d'accord",
+   "all right",
+   "está bien"
+  ],
+  "estão": [
+   "sont",
+   "are",
+   "están"
+  ],
+  "eu": [
+   "je, moi",
+   "I, me",
+   "yo"
+  ],
+  "fala": [
+   "parles",
+   "speak",
+   "hablas, habla"
+  ],
+  "falar": [
+   "dire, parler",
+   "say, speak",
+   "decir, hablar"
+  ],
+  "fale": [
+   "parle, dis",
+   "speak, say",
+   "habla, di"
+  ],
+  "faz": [
+   "fais, faites",
+   "do",
+   "haces, hace"
+  ],
+  "festa": [
+   "fête",
+   "festival",
+   "fiesta"
+  ],
+  "fica": [
+   "restes",
+   "stay",
+   "te quedas"
+  ],
+  "flor": [
+   "fleur",
+   "flower",
+   "flor"
+  ],
+  "flores": [
+   "fleurs",
+   "flowers",
+   "flores"
+  ],
+  "fome": [
+   "faim",
+   "hunger",
+   "hambre"
+  ],
+  "fruta": [
+   "fruits",
+   "fruit",
+   "fruta"
+  ],
+  "fui eu": [
+   "c'est moi",
+   "it was me",
+   "fui yo"
+  ],
+  "gato": [
+   "chat",
+   "cat",
+   "gato"
+  ],
+  "grande": [
+   "grand, grande",
+   "big",
+   "grande"
+  ],
+  "grandes": [
+   "grands",
+   "big",
+   "grandes"
+  ],
+  "hoje": [
+   "aujourd'hui",
+   "today",
+   "hoy"
+  ],
+  "hoje à noite": [
+   "ce soir",
+   "tonight",
+   "esta noche"
+  ],
+  "hotel": [
+   "hôtel",
+   "hotel",
+   "hotel"
+  ],
+  "hum": [
+   "hum",
+   "hmm",
+   "mmm"
+  ],
+  "há": [
+   "il y a, depuis",
+   "ago, for",
+   "hace"
+  ],
+  "hélice": [
+   "hélice",
+   "propeller",
+   "hélice"
+  ],
+  "ideia": [
+   "idée",
+   "idea",
+   "idea"
+  ],
+  "igreja": [
+   "église",
+   "church",
+   "iglesia"
+  ],
+  "ilha": [
+   "île",
+   "island",
+   "isla"
+  ],
+  "irmã": [
+   "sœur",
+   "sister",
+   "hermana"
+  ],
+  "irmão": [
+   "frère",
+   "brother",
+   "hermano"
+  ],
+  "isso": [
+   "ça",
+   "that",
+   "eso"
+  ],
+  "lanterna": [
+   "lampe",
+   "lantern",
+   "linterna"
+  ],
+  "levar": [
+   "prendre, emporter",
+   "take",
+   "llevar"
+  ],
+  "lindo": [
+   "très beau, magnifique",
+   "lovely",
+   "precioso, lindo"
+  ],
+  "lua": [
+   "lune",
+   "moon",
+   "luna"
+  ],
+  "lua cheia": [
+   "pleine lune",
+   "full moon",
+   "luna llena"
+  ],
+  "luz": [
+   "lumière",
+   "light",
+   "luz"
+  ],
+  "luzes": [
+   "lumières",
+   "lights",
+   "luces"
+  ],
+  "lá": [
+   "là-bas",
+   "there",
+   "allí"
+  ],
+  "mar": [
+   "mer",
+   "sea",
+   "mar"
+  ],
+  "maré": [
+   "marée",
+   "tide",
+   "marea"
+  ],
+  "mas": [
+   "mais",
+   "but",
+   "pero"
+  ],
+  "medo": [
+   "peur",
+   "fear",
+   "miedo"
+  ],
+  "melhor": [
+   "mieux",
+   "better",
+   "mejor"
+  ],
+  "metal": [
+   "métal",
+   "metal",
+   "metal"
+  ],
+  "meu": [
+   "mon",
+   "my",
+   "mi"
+  ],
+  "meu bem": [
+   "mon petit cœur",
+   "my dear",
+   "cariño"
+  ],
+  "miau": [
+   "miaou",
+   "meow",
+   "miau"
+  ],
+  "minha": [
+   "ma",
+   "my",
+   "mi"
+  ],
+  "mora": [
+   "habite",
+   "lives",
+   "vive"
+  ],
+  "muita": [
+   "beaucoup de",
+   "a lot of",
+   "mucha"
+  ],
+  "muito": [
+   "très, beaucoup",
+   "very, a lot",
+   "muy, mucho"
+  ],
+  "na": [
+   "dans la, sur la",
+   "in the, on the",
+   "en la"
+  ],
+  "nada": [
+   "rien",
+   "nothing",
+   "nada"
+  ],
+  "nas": [
+   "dans les",
+   "in the",
+   "en las"
+  ],
+  "nascem": [
+   "naissent",
+   "hatch, are born",
+   "nacen"
+  ],
+  "ninguém": [
+   "personne",
+   "nobody",
+   "nadie"
+  ],
+  "no": [
+   "dans le, sur le",
+   "in the, on the",
+   "en el"
+  ],
+  "noite": [
+   "nuit, soir",
+   "night, evening",
+   "noche"
+  ],
+  "nunca": [
+   "jamais",
+   "never",
+   "nunca"
+  ],
+  "não": [
+   "non, ne… pas",
+   "no, not",
+   "no"
+  ],
+  "número": [
+   "numéro",
+   "number",
+   "número"
+  ],
+  "o": [
+   "le",
+   "the",
+   "el"
+  ],
+  "o que": [
+   "que, qu'est-ce que",
+   "what",
+   "qué"
+  ],
+  "o quê": [
+   "quoi",
+   "what",
+   "qué"
+  ],
+  "obrigada": [
+   "merci (dit par une femme)",
+   "thank you (said by a woman)",
+   "gracias (lo dice una mujer)"
+  ],
+  "obrigado": [
+   "merci (dit par un homme)",
+   "thank you (said by a man)",
+   "gracias (lo dice un hombre)"
+  ],
+  "obrigatório": [
+   "obligatoire",
+   "compulsory",
+   "obligatorio"
+  ],
+  "oi": [
+   "salut",
+   "hi",
+   "hola"
+  ],
+  "oito": [
+   "huit",
+   "eight",
+   "ocho"
+  ],
+  "olha": [
+   "regarde",
+   "look",
+   "mira"
+  ],
+  "olhe": [
+   "regarde, regardez",
+   "look",
+   "mira, mire"
+  ],
+  "onde": [
+   "où",
+   "where",
+   "dónde"
+  ],
+  "ontem": [
+   "hier",
+   "yesterday",
+   "ayer"
+  ],
+  "os": [
+   "les",
+   "the",
+   "los"
+  ],
+  "ou": [
+   "ou",
+   "or",
+   "o"
+  ],
+  "ovos": [
+   "œufs",
+   "eggs",
+   "huevos"
+  ],
+  "para": [
+   "pour, vers, à",
+   "for, to",
+   "para, a"
+  ],
+  "pare": [
+   "stop, arrête",
+   "stop",
+   "alto, para"
+  ],
+  "pedra": [
+   "rocher, pierre",
+   "rock, stone",
+   "roca, piedra"
+  ],
+  "pequena": [
+   "petite",
+   "small",
+   "pequeña"
+  ],
+  "pessoa": [
+   "personne",
+   "person",
+   "persona"
+  ],
+  "pintar": [
+   "peindre",
+   "paint",
+   "pintar"
+  ],
+  "pior": [
+   "pire",
+   "worse",
+   "peor"
+  ],
+  "pode": [
+   "peux, peut",
+   "can",
+   "puedes, puede"
+  ],
+  "por favor": [
+   "s'il te plaît, s'il vous plaît",
+   "please",
+   "por favor"
+  ],
+  "por quê": [
+   "pourquoi",
+   "why",
+   "por qué"
+  ],
+  "porta": [
+   "porte",
+   "door",
+   "puerta"
+  ],
+  "português": [
+   "portugais",
+   "Portuguese",
+   "portugués"
+  ],
+  "posso": [
+   "je peux",
+   "can I, I can",
+   "puedo"
+  ],
+  "pousada": [
+   "auberge",
+   "guest house",
+   "posada"
+  ],
+  "praia": [
+   "plage",
+   "beach",
+   "playa"
+  ],
+  "precisa": [
+   "a besoin",
+   "needs",
+   "necesita"
+  ],
+  "precisam": [
+   "ont besoin",
+   "need",
+   "necesitan"
+  ],
+  "preciso": [
+   "j'ai besoin",
+   "I need",
+   "necesito"
+  ],
+  "primeiro": [
+   "d'abord",
+   "first",
+   "primero"
+  ],
+  "procurar": [
+   "chercher",
+   "look for",
+   "buscar"
+  ],
+  "proibido": [
+   "interdit",
+   "forbidden",
+   "prohibido"
+  ],
+  "pássaros": [
+   "oiseaux",
+   "birds",
+   "pájaros"
+  ],
+  "pães de queijo": [
+   "petits pains au fromage",
+   "cheese breads",
+   "panes de queso"
+  ],
+  "pão": [
+   "pain",
+   "bread",
+   "pan"
+  ],
+  "pão de queijo": [
+   "petit pain au fromage",
+   "cheese bread",
+   "pan de queso"
+  ],
+  "quando": [
+   "quand",
+   "when",
+   "cuándo"
+  ],
+  "quanto": [
+   "combien",
+   "how much",
+   "cuánto"
+  ],
+  "quantos": [
+   "combien de",
+   "how many",
+   "cuántos"
+  ],
+  "quatro": [
+   "quatre",
+   "four",
+   "cuatro"
+  ],
+  "que": [
+   "quel, quelle",
+   "what",
+   "qué"
+  ],
+  "que bom": [
+   "tant mieux, formidable",
+   "great",
+   "qué bien"
+  ],
+  "quem": [
+   "qui",
+   "who",
+   "quién"
+  ],
+  "quer": [
+   "veux, veut",
+   "want, wants",
+   "quieres, quiere"
+  ],
+  "quero": [
+   "veux",
+   "want",
+   "quiero"
+  ],
+  "rua": [
+   "rue",
+   "street",
+   "calle"
+  ],
+  "rápido": [
+   "vite",
+   "quickly",
+   "rápido"
+  ],
+  "sabe": [
+   "sait",
+   "knows",
+   "sabe"
+  ],
+  "sai": [
+   "sort, part",
+   "goes out, leaves",
+   "sale"
+  ],
+  "sair": [
+   "sortir",
+   "go out",
+   "salir"
+  ],
+  "seca": [
+   "sec",
+   "dry",
+   "seca"
+  ],
+  "segredo": [
+   "secret",
+   "secret",
+   "secreto"
+  ],
+  "segredos": [
+   "secrets",
+   "secrets",
+   "secretos"
+  ],
+  "sei": [
+   "sais",
+   "know",
+   "sé"
+  ],
+  "sem": [
+   "sans",
+   "without",
+   "sin"
+  ],
+  "senhor": [
+   "monsieur, vous",
+   "sir, you",
+   "señor, usted"
+  ],
+  "senhora": [
+   "madame, vous",
+   "ma'am, you",
+   "señora, usted"
+  ],
+  "sete": [
+   "sept",
+   "seven",
+   "siete"
+  ],
+  "seu": [
+   "monsieur",
+   "Mr",
+   "don"
+  ],
+  "sim": [
+   "oui",
+   "yes",
+   "sí"
+  ],
+  "sobe": [
+   "monte",
+   "rises, comes up",
+   "sube"
+  ],
+  "sou": [
+   "suis",
+   "am",
+   "soy"
+  ],
+  "sozinha": [
+   "seule",
+   "alone",
+   "sola"
+  ],
+  "sua": [
+   "ta, à toi",
+   "your, yours",
+   "tu, tuya"
+  ],
+  "subir": [
+   "monter",
+   "rise",
+   "subir"
+  ],
+  "subiu": [
+   "est montée",
+   "rose",
+   "subió"
+  ],
+  "sumiu": [
+   "a disparu",
+   "disappeared",
+   "desapareció"
+  ],
+  "sábado": [
+   "samedi",
+   "Saturday",
+   "sábado"
+  ],
+  "são": [
+   "sont, ce sont",
+   "are",
+   "son"
+  ],
+  "sério": [
+   "grave, sérieux",
+   "serious",
+   "serio"
+  ],
+  "só": [
+   "juste, seulement",
+   "just, only",
+   "solo"
+  ],
+  "também": [
+   "aussi",
+   "too",
+   "también"
+  ],
+  "tartaruga": [
+   "tortue",
+   "turtle",
+   "tortuga"
+  ],
+  "tartarugas": [
+   "tortues",
+   "turtles",
+   "tortugas"
+  ],
+  "tem": [
+   "as, a, il y a",
+   "have, has, there is",
+   "tienes, tiene, hay"
+  ],
+  "tempo": [
+   "temps",
+   "time",
+   "tiempo"
+  ],
+  "tenho": [
+   "j'ai",
+   "I have",
+   "tengo"
+  ],
+  "tive": [
+   "ai eu",
+   "had",
+   "tuve"
+  ],
+  "três": [
+   "trois",
+   "three",
+   "tres"
+  ],
+  "tudo": [
+   "tout",
+   "everything, all",
+   "todo"
+  ],
+  "tudo bem": [
+   "ça va, tout va bien",
+   "all well, I'm fine",
+   "todo bien"
+  ],
+  "um": [
+   "un",
+   "a, one",
+   "un, uno"
+  ],
+  "uma": [
+   "une",
+   "a, one",
+   "una"
+  ],
+  "vai": [
+   "va, vas",
+   "goes, go, will",
+   "va, vas"
+  ],
+  "valeu": [
+   "merci (entre amis)",
+   "thanks (between friends)",
+   "gracias (entre amigos)"
+  ],
+  "vamos": [
+   "allons, allons-y",
+   "let's, let's go",
+   "vamos"
+  ],
+  "varanda": [
+   "balcon",
+   "balcony",
+   "balcón"
+  ],
+  "vejo": [
+   "vois",
+   "see",
+   "veo"
+  ],
+  "velha": [
+   "vieille",
+   "old",
+   "vieja"
+  ],
+  "ver": [
+   "voir",
+   "see",
+   "ver"
+  ],
+  "vi": [
+   "ai vu",
+   "saw",
+   "vi"
+  ],
+  "vista": [
+   "vue",
+   "view",
+   "vista"
+  ],
+  "viu": [
+   "as vu",
+   "saw",
+   "viste"
+  ],
+  "você": [
+   "tu, toi",
+   "you",
+   "tú"
+  ],
+  "vou": [
+   "vais",
+   "am going to, will",
+   "voy"
+  ],
+  "vê": [
+   "voit, voyez",
+   "sees, see",
+   "ve"
+  ],
+  "xampu": [
+   "shampoing",
+   "shampoo",
+   "champú"
+  ],
+  "à": [
+   "à la, la (nuit)",
+   "at, in the",
+   "de, por la"
+  ],
+  "à esquerda": [
+   "à gauche",
+   "to the left",
+   "a la izquierda"
+  ],
+  "à noite": [
+   "la nuit, le soir",
+   "at night",
+   "de noche"
+  ],
+  "água": [
+   "eau",
+   "water",
+   "agua"
+  ],
+  "águas": [
+   "bouteilles d'eau",
+   "bottles of water",
+   "aguas"
+  ],
+  "é": [
+   "est, c'est",
+   "is, it's",
+   "es"
+  ],
+  "óculos": [
+   "lunettes",
+   "glasses",
+   "gafas"
+  ]
+ },
+ "selon": {
+  "a": [
+   [
+    "vai apagar a",
+    "la",
+    "the",
+    "la"
+   ],
+   [
+    "a hélice",
+    "l'",
+    "the",
+    "la"
+   ],
+   [
+    "a ilha",
+    "l'",
+    "the",
+    "la"
+   ],
+   [
+    "eu sou a",
+    "(devant un prénom, on ne traduit pas)",
+    "(used before a first name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "a bia",
+    "(devant un prénom, on ne traduit pas)",
+    "(used before a first name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "fale com a",
+    "(devant un prénom, on ne traduit pas)",
+    "(used before a first name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "a minha",
+    "(« a minha » : ma)",
+    "(“a minha”: my)",
+    "(«a minha»: mi)"
+   ],
+   [
+    "a dona",
+    "(devant un nom, on ne traduit pas)",
+    "(used before a name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ]
+  ],
+  "bem": [
+   [
+    "muito bem",
+    "bien",
+    "well, good",
+    "bien"
+   ]
+  ],
+  "bom": [
+   [
+    "aqui está bom",
+    "bien",
+    "good",
+    "bien"
+   ]
+  ],
+  "da": [
+   [
+    "na varanda da",
+    "de",
+    "of",
+    "de"
+   ]
+  ],
+  "de": [
+   [
+    "de onde você é",
+    "d'",
+    "from",
+    "de"
+   ],
+   [
+    "de metal",
+    "en",
+    "made of",
+    "de"
+   ],
+   [
+    "precisa de",
+    "de",
+    "(after “need”, not translated)",
+    "(con «necesitar», no se traduce)"
+   ],
+   [
+    "precisam de",
+    "de",
+    "(after “need”, not translated)",
+    "(con «necesitar», no se traduce)"
+   ],
+   [
+    "preciso de",
+    "de",
+    "(after “need”, not translated)",
+    "(con «necesitar», no se traduce)"
+   ],
+   [
+    "passeio de barco",
+    "en",
+    "by",
+    "en"
+   ],
+   [
+    "vamos de barco",
+    "en",
+    "by",
+    "en"
+   ]
+  ],
+  "do": [
+   [
+    "hélice do",
+    "de",
+    "of",
+    "de"
+   ],
+   [
+    "barco do",
+    "de",
+    "of",
+    "de"
+   ],
+   [
+    "amiga do",
+    "de",
+    "of",
+    "de"
+   ],
+   [
+    "festa do mar",
+    "de la",
+    "of the",
+    "del"
+   ],
+   [
+    "do meu",
+    "de",
+    "from, of",
+    "de"
+   ],
+   [
+    "do seu",
+    "de",
+    "from",
+    "de"
+   ]
+  ],
+  "e": [
+   [
+    "e você",
+    "et",
+    "and",
+    "y"
+   ]
+  ],
+  "esta": [
+   [
+    "esta é",
+    "voici",
+    "this",
+    "esta"
+   ]
+  ],
+  "fala": [
+   [
+    "fala português",
+    "parles, parle",
+    "speak, speaks",
+    "hablas, habla"
+   ]
+  ],
+  "muito": [
+   [
+    "muito trabalho",
+    "beaucoup de",
+    "a lot of",
+    "mucho"
+   ],
+   [
+    "muito bem",
+    "très",
+    "very",
+    "muy"
+   ],
+   [
+    "muito caro",
+    "très",
+    "very",
+    "muy"
+   ],
+   [
+    "muito boa",
+    "très",
+    "very",
+    "muy"
+   ],
+   [
+    "muito obrigad",
+    "beaucoup",
+    "very much",
+    "muchas"
+   ],
+   [
+    "ajudou muito",
+    "beaucoup",
+    "a lot",
+    "mucho"
+   ]
+  ],
+  "muita": [
+   [
+    "muita água!",
+    "beaucoup d'",
+    "a lot of",
+    "mucha"
+   ]
+  ],
+  "na": [
+   [
+    "na varanda",
+    "sur le",
+    "on the",
+    "en el"
+   ],
+   [
+    "na ilha",
+    "sur l'",
+    "on the",
+    "en la"
+   ],
+   [
+    "na praia",
+    "sur la",
+    "on the",
+    "en la"
+   ],
+   [
+    "na noite",
+    "le (soir)",
+    "on the",
+    "en la"
+   ],
+   [
+    "na porta",
+    "à la, sur la",
+    "at the, on the",
+    "en la"
+   ],
+   [
+    "na janela",
+    "à la",
+    "by the",
+    "en la"
+   ],
+   [
+    "na rua",
+    "dans la",
+    "in the",
+    "en la"
+   ],
+   [
+    "na minha",
+    "dans, à",
+    "in, at",
+    "en"
+   ],
+   [
+    "na água",
+    "dans l'",
+    "in the",
+    "en el"
+   ]
+  ],
+  "no": [
+   [
+    "no cais",
+    "sur le",
+    "on the",
+    "en el"
+   ],
+   [
+    "no mar",
+    "sur la, en",
+    "on the, at",
+    "en el"
+   ],
+   [
+    "no sábado",
+    "(samedi)",
+    "on",
+    "el"
+   ],
+   [
+    "no meu",
+    "dans",
+    "in",
+    "en"
+   ]
+  ],
+  "o": [
+   [
+    "que o senhor",
+    "(« o senhor » : vous)",
+    "(“o senhor”: you)",
+    "(«o senhor»: usted)"
+   ],
+   [
+    "o senhor",
+    "(« o senhor » : vous)",
+    "(“o senhor”: you)",
+    "(«o senhor»: usted)"
+   ],
+   [
+    "o seu leo",
+    "(devant un nom, on ne traduit pas)",
+    "(used before a name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "o leo",
+    "(devant un prénom, on ne traduit pas)",
+    "(used before a first name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "com o samuel",
+    "(devant un prénom, on ne traduit pas)",
+    "(used before a first name, not translated)",
+    "(delante de un nombre, no se traduce)"
+   ],
+   [
+    "o mar",
+    "la",
+    "the",
+    "el"
+   ],
+   [
+    "o ouro",
+    "l'",
+    "the",
+    "el"
+   ],
+   [
+    "o hotel",
+    "l'",
+    "the",
+    "el"
+   ],
+   [
+    "o cartaz",
+    "l'",
+    "the",
+    "el"
+   ],
+   [
+    "o azul",
+    "le",
+    "the",
+    "el"
+   ],
+   [
+    "o meu",
+    "(« o meu » : mon)",
+    "(“o meu”: my)",
+    "(«o meu»: mi)"
+   ]
+  ],
+  "para": [
+   [
+    "para uma pessoa",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "para quantas",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "para você?",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "para o seu leo",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "para a bia",
+    "pour",
+    "for",
+    "por"
+   ],
+   [
+    "para a festa",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "para beber",
+    "pour",
+    "to, for",
+    "para"
+   ],
+   [
+    "para o mar",
+    "vers la, en",
+    "to, towards",
+    "al"
+   ],
+   [
+    "para a ilha",
+    "sur",
+    "to",
+    "a"
+   ],
+   [
+    "para a cidade",
+    "vers",
+    "towards",
+    "hacia"
+   ],
+   [
+    "para onde",
+    "vers",
+    "to",
+    "a"
+   ],
+   [
+    "vem para",
+    "vers",
+    "to",
+    "hacia"
+   ]
+  ],
+  "pode": [
+   [
+    "hum… pode",
+    "c'est permis",
+    "you may",
+    "puedes"
+   ],
+   [
+    "? pode!",
+    "bien sûr",
+    "sure",
+    "claro"
+   ]
+  ],
+  "que": [
+   [
+    "que horas são",
+    "quelle",
+    "what",
+    "qué"
+   ],
+   [
+    "que flor",
+    "quelle",
+    "what a",
+    "qué"
+   ],
+   [
+    "que quadro",
+    "quel",
+    "what a",
+    "qué"
+   ],
+   [
+    "que luz",
+    "quelle",
+    "what a",
+    "qué"
+   ],
+   [
+    "que ideia",
+    "quelle",
+    "what an",
+    "qué"
+   ],
+   [
+    "que estranho",
+    "que c'est",
+    "how",
+    "qué"
+   ],
+   [
+    "que lindo",
+    "que c'est",
+    "how",
+    "qué"
+   ],
+   [
+    "que mistério",
+    "quel",
+    "what a",
+    "qué"
+   ],
+   [
+    "que fome",
+    "quelle",
+    "what",
+    "qué"
+   ]
+  ],
+  "quem": [
+   [
+    "quem está",
+    "qui",
+    "who",
+    "quién"
+   ]
+  ],
+  "seu": [
+   [
+    "do seu hotel",
+    "votre",
+    "your",
+    "su"
+   ],
+   [
+    "o seu hotel",
+    "votre",
+    "your",
+    "su"
+   ]
+  ],
+  "sem": [
+   [
+    "sem hélice",
+    "sans",
+    "without",
+    "sin"
+   ]
+  ],
+  "senhora": [
+   [
+    "a senhora é",
+    "vous",
+    "you",
+    "usted"
+   ],
+   [
+    "bom dia, senhora",
+    "madame",
+    "ma'am",
+    "señora"
+   ]
+  ],
+  "senhor": [
+   [
+    "o senhor",
+    "vous",
+    "you, sir",
+    "usted"
+   ]
+  ],
+  "tem": [
+   [
+    "tem um quarto",
+    "il y a",
+    "is there",
+    "hay"
+   ],
+   [
+    "tem uma luz.",
+    "il y a",
+    "there's",
+    "hay"
+   ],
+   [
+    "não tem",
+    "il n'y a pas",
+    "there's no",
+    "no hay"
+   ],
+   [
+    "tem muita",
+    "il y a",
+    "there's",
+    "hay"
+   ],
+   [
+    "tem uma praia",
+    "il y a",
+    "is there",
+    "hay"
+   ],
+   [
+    "o que tem",
+    "il y a",
+    "is there",
+    "hay"
+   ],
+   [
+    "tem vista",
+    "a",
+    "has",
+    "tiene"
+   ],
+   [
+    "hotel tem mil",
+    "a",
+    "has",
+    "tiene"
+   ],
+   [
+    "você tem",
+    "as",
+    "have",
+    "tienes"
+   ],
+   [
+    "ele tem",
+    "a",
+    "has",
+    "tiene"
+   ],
+   [
+    "ela tem",
+    "a",
+    "has",
+    "tiene"
+   ],
+   [
+    "quem tem",
+    "a",
+    "has",
+    "tiene"
+   ],
+   [
+    "leo tem",
+    "a",
+    "has",
+    "tiene"
+   ]
+  ],
+  "um": [
+   [
+    "há um ano",
+    "un",
+    "a",
+    "un"
+   ],
+   [
+    "número um",
+    "un",
+    "one",
+    "uno"
+   ],
+   [
+    "^um, dois",
+    "un",
+    "one",
+    "uno"
+   ]
+  ],
+  "uma": [
+   [
+    "^uma, duas",
+    "une",
+    "one",
+    "una"
+   ],
+   [
+    "uma na ilha",
+    "une",
+    "one",
+    "una"
+   ],
+   [
+    "uma no cais",
+    "une",
+    "one",
+    "otra"
+   ]
+  ],
+  "vai": [
+   [
+    "vai subir",
+    "va",
+    "will",
+    "va a"
+   ],
+   [
+    "vai para o mar?",
+    "vas",
+    "are you going",
+    "vas"
+   ],
+   [
+    "mundo vai",
+    "va",
+    "will",
+    "va a"
+   ]
+  ],
+  "vista": [
+   [
+    "tem vista",
+    "vue",
+    "view",
+    "vista"
+   ]
+  ],
+  "vou": [
+   [
+    "vou falar",
+    "vais",
+    "will",
+    "voy a"
+   ],
+   [
+    "vou fazer",
+    "vais",
+    "will",
+    "voy a"
+   ],
+   [
+    "vou ficar",
+    "vais",
+    "will",
+    "voy a"
+   ],
+   [
+    "vou pensar",
+    "vais",
+    "will",
+    "voy a"
+   ]
+  ],
+  "à": [
+   [
+    "à noite",
+    "la",
+    "at",
+    "de"
+   ]
+  ],
+  "é": [
+   [
+    "você é",
+    "es",
+    "are",
+    "eres"
+   ],
+   [
+    "a senhora é",
+    "êtes",
+    "are",
+    "es"
+   ]
+  ]
+ },
+ "remarques": {
+  "tudo bem": [
+   "C'est la question et la réponse : « Tudo bem? – Tudo bem! ».",
+   "It's both the question and the answer: “Tudo bem? – Tudo bem!”.",
+   "Es la pregunta y la respuesta: «Tudo bem? – Tudo bem!»."
+  ],
+  "obrigado": [
+   "Un homme dit « obrigado », une femme « obrigada », quelle que soit la personne qu'on remercie.",
+   "A man says “obrigado”, a woman “obrigada”, whoever they are thanking.",
+   "Un hombre dice «obrigado» y una mujer «obrigada», sea quien sea la otra persona."
+  ],
+  "obrigada": [
+   "Une femme dit « obrigada », un homme « obrigado », quelle que soit la personne qu'on remercie.",
+   "A woman says “obrigada”, a man “obrigado”, whoever they are thanking.",
+   "Una mujer dice «obrigada» y un hombre «obrigado», sea quien sea la otra persona."
+  ],
+  "valeu": [
+   "Entre amis. Le même pour un homme et pour une femme.",
+   "Among friends. The same for men and women.",
+   "Entre amigos. Igual para hombres y mujeres."
+  ],
+  "você": [
+   "Le « tu » de tous les jours au Brésil, avec le verbe de « il » : « você tem ».",
+   "The everyday “you” in Brazil, with the verb for “he”: “você tem”.",
+   "El «tú» de todos los días en Brasil, con el verbo de «él»: «você tem»."
+  ],
+  "senhor": [
+   "« O senhor », c'est le vous de politesse pour un homme.",
+   "“O senhor” is the polite “you” for a man.",
+   "«O senhor» es «usted» para un hombre."
+  ],
+  "senhora": [
+   "« A senhora », c'est le vous de politesse pour une femme.",
+   "“A senhora” is the polite “you” for a woman.",
+   "«A senhora» es «usted» para una mujer."
+  ],
+  "seu": [
+   "Devant un prénom, « monsieur » : « Seu Leo ». Sinon, « ton, votre » : « o seu hotel ».",
+   "Before a first name, “Mr”: “Seu Leo”. Otherwise “your”: “o seu hotel”.",
+   "Delante de un nombre, «don»: «Seu Leo». Si no, «tu, su»: «o seu hotel»."
+  ],
+  "tem": [
+   "« Tem » veut dire « a », et aussi « il y a ».",
+   "“Tem” means “has”, and also “there is”.",
+   "«Tem» significa «tiene» y también «hay»."
+  ],
+  "está": [
+   "Pour un état ou un lieu, qui peut changer. Pour ce qui dure : « é ».",
+   "For a state or a place, which can change. For what lasts: “é”.",
+   "Como «está» en español. Para lo que dura: «é»."
+  ],
+  "é": [
+   "Pour ce qui dure. Pour un état ou un lieu : « está ».",
+   "For what lasts. For a state or a place: “está”.",
+   "Como «es» en español. Para un estado o un lugar: «está»."
+  ]
+ },
+ "voix": {}
+}
