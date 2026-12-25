@@ -3,7 +3,7 @@
 //   node outils/itch/construire.mjs pc <ville,ville> <dossier> villes entières, version Windows à télécharger (un zip)
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const ICI = path.dirname(fileURLToPath(import.meta.url)), DEPOT = path.join(ICI, '../..'), ELECTRON = '45.8.2';
-const NOMS = { edimbourg: 'Edinburgh', coyoacan: 'Coyoacan', paris: 'Montmartre', istanbul: 'Istanbul', stockholm: 'Stockholm', perouse: 'Perugia' };
+const NOMS = { edimbourg: 'Edinburgh', coyoacan: 'Coyoacan', paris: 'Montmartre', istanbul: 'Istanbul', stockholm: 'Stockholm', perouse: 'Perugia', paraty: 'Paraty' };
 const [, , genre, ...reste] = process.argv, demo = genre === 'demo', villes = demo ? Object.keys(NOMS) : (reste.shift() || '').split(','), sortie = path.resolve(reste[0] || '');
 if (!['demo', 'pc'].includes(genre) || !reste[0] || villes.some(v => !NOMS[v])) { console.error('node construire.mjs demo <dossier> | pc <' + Object.keys(NOMS).join(',') + '> <dossier>'); process.exit(1); }
 
