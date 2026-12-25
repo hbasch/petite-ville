@@ -71,6 +71,6 @@
 #parole:has(.rep[data-suite]:only-child) #bulle{cursor:pointer}
 /* cinq langues à apprendre ne tiennent pas sur une ligne d'un téléphone debout : deux lignes, et le nom de la ville seul */
 @media(max-width:560px) and (orientation:portrait){
-  #r2{flex-wrap:wrap}#r2 button{flex:1 1 28%!important;padding-block:.35rem!important;min-height:0}
+  #r2{flex-wrap:wrap}#r2 button{flex:1 1 28%!important;padding-block:.25rem!important}#carte #r2 button{min-height:2.35rem}
   #r2 [lang=fr]:after{content:"Paris"}#r2 [lang=es]:after{content:"Mexico"}#r2 [lang=sv]:after{content:"Stockholm"}#r2 [lang=tr]:after{content:"Istanbul"}
 }
