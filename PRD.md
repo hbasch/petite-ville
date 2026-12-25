@@ -317,6 +317,20 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 - Ce dépôt est public : les chapitres payants et leurs voix n'y seront pas déposés.
 - Baisser le plafond quotidien du micro pour les joueurs gratuits (400 phrases aujourd'hui).
 
+### Vente sur itch.io (25/12)
+
+Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Prix et date de mise en vente : à confirmer par lui. Mode d'emploi : `outils/itch/LISEZMOI.md`.
+
+### Vente sur une page internet, en plus d'itch.io (recherche du 25/12, à valider par l'utilisateur)
+
+Il demande aussi une vente sur une page internet, et à plusieurs endroits à la fois. Rien ne l'interdit dans les conditions d'itch.io.
+
+- **Montage conseillé** : la page internet vend l'accès à une ville, jouée dans le navigateur (téléphone et micro compris) ; itch.io vend la version Windows et fait connaître le jeu. Même prix aux deux endroits.
+- **Paiement** : Stripe Managed Payments. France et jeux vidéo acceptés, TVA et litiges gérés par Stripe, qui valide chaque compte ([conditions](https://docs.stripe.com/payments/managed-payments/eligibility)). Environ 0,90 € de frais sur 12,99 € avec une carte européenne (1,5 % + 0,25 € + 3,5 %), contre environ 2 € sur itch.io au partage habituel de 10 %. Paddle en repli (5 % + 0,50 $).
+- **Hébergement** : Cloudflare, gratuit à cette taille, car GitHub Pages interdit les sites de vente. Dépôt privé pour les chapitres payants, servis seulement après vérification de l'achat (Supabase).
+- **Acheteurs d'itch.io** : leur achat peut être vérifié par le service d'itch.io, donc la même ville peut aussi s'ouvrir sur la page.
+- **À décider ou à faire par lui** : retirer du site public les chapitres 2 et 3, micro-entreprise, compte Stripe, licences Suno et Meshy, prix.
+
 ## Étapes de fabrication
 
 | Étape | Ce qui permet de passer à la suite |
@@ -341,7 +355,7 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 | Beau mais lent sur téléphone | Mesure sur l’iPhone 13 mini à chaque étape |
 | Langue fausse ou clichés | Relecture attentive par Claude, puis correction selon les retours des joueurs (22/12 : pas de relecteur natif) |
 | Peu de joueurs | Chapitres gratuits publics avant de finir le contenu payant |
-| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; refaire les voix et les bruits générés avec l’offre gratuite |
+| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; ne pas vendre les anciennes voix de l’offre gratuite. Les voix des chapitres et les 13 bruits viennent de l’offre payante (vérifié dans les fiches le 25/12) |
 
 ## Règles qui restent vraies
 
