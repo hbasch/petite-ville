@@ -58,8 +58,11 @@
   .debut #accueil{padding:.6rem 1rem;justify-content:flex-end;gap:.4rem}#logo h1{font-size:2rem}
   #carte{display:grid;grid-template-columns:1.45fr 1fr;gap:0 1.2rem;width:min(100%,46rem);max-height:calc(100dvh - 3.6rem);padding:.4rem 1rem .8rem}#carte p{margin:.35rem 0 .25rem}
   #q1,#r1,#q2,#r2{grid-column:1}#q1,#q3{grid-row:1}#r1,#r3{grid-row:2}#q2,#q4{grid-row:3}#r2,#r4{grid-row:4}#q3,#r3,#q4,#r4{grid-column:2}
-  #partir{grid-column:1/-1;justify-self:center;min-width:40%;margin-top:.6rem;min-height:2.9rem}
+  #partir{grid-column:1/-1;justify-self:center;min-width:40%;margin-top:.85rem;min-height:2.9rem}
+  #r3,#r4{align-self:start}#r1 button:before{font-size:1rem}
 }
+/* téléphone debout pas très haut : on serre un peu pour que tout l'accueil se voie d'un coup */
+@media(max-width:560px) and (orientation:portrait) and (max-height:820px){#logo p{display:none}#carte div button{min-height:2.6rem}#carte p{margin:.3rem 0}#partir{margin-top:.7rem}}
 
 /* les premiers pas : comment marcher et parler, jusqu'à la première conversation ; sur un téléphone, il n'y a pas de barre des touches */
 @media(max-width:760px),(max-height:600px){.premierspas:not(.debut):not(.maison) #aide{display:block;left:50%;translate:-50% 0;width:max-content;max-width:min(calc(100vw - 2rem),24rem);bottom:calc(5.4rem + env(safe-area-inset-bottom));padding:.7rem 1.2rem .8rem;font-size:1.05rem;line-height:1.3;text-align:center;text-wrap:balance;animation:flotte 1.6s ease-in-out infinite}body:has(#recit) #aide{visibility:hidden}}
@@ -69,8 +72,8 @@
 @media(hover:hover) and (max-width:760px){.premierspas:not(.debut):not(.maison) #aide{bottom:calc(5.4rem + env(safe-area-inset-bottom))}}
 /* la bulle qu'on peut toucher pour continuer */
 #parole:has(.rep[data-suite]:only-child) #bulle{cursor:pointer}
-/* cinq langues à apprendre ne tiennent pas sur une ligne d'un téléphone debout : deux lignes, et le nom de la ville seul */
-@media(max-width:560px) and (orientation:portrait){
-  #r2{flex-wrap:wrap}#r2 button{flex:1 1 28%!important;padding-block:.25rem!important}#carte #r2 button{min-height:2.35rem}
+/* téléphone debout : les langues à apprendre sur plusieurs lignes (réglé dans style.css), et le nom de la ville seul */
+@media(max-width:560px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+  #r2 button{padding-block:.35rem!important;min-height:0}
   #r2 [lang=fr]:after{content:"Paris"}#r2 [lang=es]:after{content:"Mexico"}#r2 [lang=sv]:after{content:"Stockholm"}#r2 [lang=tr]:after{content:"Istanbul"}
 }
