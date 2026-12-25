@@ -1661,15 +1661,15 @@
    "ALT"
   ],
   "blå": [
-   "bleu, bleue, bleus, bleues",
+   "bleues",
    "blue",
-   "azul, azules",
+   "azules",
    "BLÔ"
   ],
   "bor": [
-   "habite, habites",
-   "live, lives",
-   "vivo, vives",
+   "habites",
+   "live",
+   "vives",
    "BOUR"
   ],
   "bra": [
@@ -1697,15 +1697,15 @@
    "DA"
   ],
   "det": [
-   "ça, ce, c'",
-   "it, that",
+   "c', ce",
+   "it",
    "eso",
    "dé"
   ],
   "dig": [
-   "te, toi",
+   "toi",
    "you",
-   "te, ti",
+   "ti",
    "dèy"
   ],
   "du": [
@@ -1716,7 +1716,7 @@
   ],
   "en": [
    "un, une",
-   "a, one",
+   "a",
    "un, una",
    "enn"
   ],
@@ -1728,7 +1728,7 @@
   ],
   "ett": [
    "un, une",
-   "a, one",
+   "a",
    "un, una",
    "ètt"
   ],
@@ -1739,15 +1739,15 @@
    "FÈMM"
   ],
   "fika": [
-   "la pause café suédoise",
-   "the Swedish coffee break",
-   "la pausa sueca del café",
+   "la fika, la pause café suédoise",
+   "fika, the Swedish coffee break",
+   "la fika, la pausa sueca del café",
    "FI-ka"
   ],
   "fråga": [
-   "demande, demander",
+   "demande",
    "ask",
-   "pregunta, preguntar",
+   "pregunta",
    "FRÔ-ga"
   ],
   "från": [
@@ -1787,9 +1787,9 @@
    "ha HA"
   ],
   "har": [
-   "ai, as, a",
-   "have, has",
-   "tengo, tienes, tiene",
+   "a",
+   "has",
+   "tiene",
    "HAR"
   ],
   "hej": [
@@ -1823,7 +1823,7 @@
    "hounn"
   ],
   "här": [
-   "ici, voici",
+   "ici",
    "here",
    "aquí",
    "HÈR"
@@ -1889,15 +1889,15 @@
    "KALLT"
   ],
   "kan": [
-   "peux, peut, sais",
+   "peux",
    "can",
-   "puedo, puedes, sabes",
+   "puedes",
    "kann"
   ],
   "klockan": [
-   "l'horloge ; l'heure",
-   "the clock; o'clock",
-   "el reloj; la hora",
+   "l'heure (mot à mot : l'horloge)",
+   "the time, o'clock (word for word: the clock)",
+   "la hora (palabra por palabra: el reloj)",
    "KLOK-kann"
   ],
   "kom": [
@@ -1931,9 +1931,9 @@
    "menn"
   ],
   "mig": [
-   "me, moi",
-   "me, myself",
-   "me, mí",
+   "moi",
+   "me",
+   "mí",
    "mèy"
   ],
   "min": [
@@ -2029,7 +2029,7 @@
   "på": [
    "sur",
    "on",
-   "en, sobre",
+   "en",
    "pô"
   ],
   "räkna": [
@@ -2045,9 +2045,9 @@
    "REU-da"
   ],
   "ser": [
-   "voit, vois",
-   "sees, see",
-   "ve, veo",
+   "voit",
+   "sees",
+   "ve",
    "SÉR"
   ],
   "sex": [
@@ -2099,9 +2099,9 @@
    "STOU-lar"
   ],
   "stängd": [
-   "fermée, fermé",
+   "fermée",
    "closed",
-   "cerrado, cerrada",
+   "cerrado",
    "STÈNGD"
   ],
   "stängt": [
@@ -2135,15 +2135,15 @@
    "SÔG"
   ],
   "tack": [
-   "merci, s'il te plaît",
-   "thank you, please",
-   "gracias, por favor",
+   "merci",
+   "thank you",
+   "gracias",
    "TAK"
   ],
   "till": [
-   "pour, vers, à, jusqu'à",
-   "for, to",
-   "para, a, hasta",
+   "pour",
+   "for",
+   "para",
    "till"
   ],
   "tio": [
@@ -2177,9 +2177,9 @@
    "TVÔ"
   ],
   "vad": [
-   "quoi, que, comment",
-   "what, how",
-   "qué, cómo",
+   "quoi",
+   "what",
+   "qué",
    "va"
   ],
   "vantar": [
@@ -2201,9 +2201,9 @@
    "VARMT"
   ],
   "varsågod": [
-   "voilà, tiens, je t'en prie",
-   "here you are, you're welcome",
-   "aquí tienes, de nada",
+   "voilà, tiens",
+   "here you are",
+   "aquí tienes",
    "VA-cho-GOU"
   ],
   "vem": [
@@ -2213,27 +2213,27 @@
    "VÈMM"
   ],
   "vet": [
-   "sais, sait",
-   "know, knows",
-   "sé, sabes",
+   "sais",
+   "know",
+   "sé",
    "VÉT"
   ],
   "vi": [
-   "on, nous",
+   "nous",
    "we",
    "nosotros",
    "vi"
   ],
   "vill": [
-   "veux, veut",
-   "want, wants",
-   "quiero, quieres",
+   "veux",
+   "want",
+   "quieres",
    "vill"
   ],
   "vita": [
-   "blancs, blanches",
+   "blanches",
    "white",
-   "blancos, blancas",
+   "blancas",
    "VI-ta"
   ],
   "vän": [
@@ -2261,16 +2261,515 @@
    "OT-ta"
   ],
   "är": [
-   "suis, es, est, sommes",
-   "am, are, is",
-   "soy, eres, es, está, somos",
+   "est",
+   "is",
+   "es, está",
    "è"
   ],
   "öppna": [
-   "ouvre, ouvrir",
+   "ouvre",
    "open",
-   "abre, abrir",
+   "abre",
    "EUP-na"
+  ]
+ },
+ "selon": {
+  "är": [
+   [
+    "jag är",
+    "suis",
+    "am",
+    "estoy",
+    "è"
+   ],
+   [
+    "är du",
+    "es",
+    "are",
+    "eres",
+    "è"
+   ],
+   [
+    "du är inte",
+    "es",
+    "are",
+    "estás",
+    "è"
+   ],
+   [
+    "du är",
+    "es",
+    "are",
+    "eres",
+    "è"
+   ],
+   [
+    "vi är",
+    "sommes",
+    "are",
+    "somos",
+    "è"
+   ],
+   [
+    "det är kallt",
+    "(il) fait",
+    "is",
+    "hace",
+    "è"
+   ],
+   [
+    "är det varmt",
+    "(il) fait",
+    "is",
+    "hace",
+    "è"
+   ],
+   [
+    "det är snö och",
+    "(il) y a",
+    "is",
+    "hay",
+    "è"
+   ],
+   [
+    "klockan är",
+    "est",
+    "is",
+    "son",
+    "è"
+   ]
+  ],
+  "det": [
+   [
+    "det är kallt",
+    "il",
+    "it",
+    "(no se dice)",
+    "dé"
+   ],
+   [
+    "är det varmt",
+    "il",
+    "it",
+    "(no se dice)",
+    "dé"
+   ],
+   [
+    "det snöar",
+    "il",
+    "it",
+    "(no se dice)",
+    "dé"
+   ],
+   [
+    "det är snö och",
+    "il (y a)",
+    "there",
+    "(no se dice)",
+    "dé"
+   ],
+   [
+    "kostar det",
+    "ça",
+    "it",
+    "eso",
+    "dé"
+   ],
+   [
+    "det kostar",
+    "ça",
+    "it",
+    "eso",
+    "dé"
+   ],
+   [
+    "vad är det",
+    "ça",
+    "it, that",
+    "eso",
+    "dé"
+   ]
+  ],
+  "till": [
+   [
+    "välkommen till",
+    "à",
+    "to",
+    "a",
+    "till"
+   ],
+   [
+    "till vänster",
+    "à",
+    "to the",
+    "a",
+    "till"
+   ],
+   [
+    "till höger",
+    "à",
+    "to the",
+    "a",
+    "till"
+   ],
+   [
+    "räkna till",
+    "jusqu'à",
+    "to, up to",
+    "hasta",
+    "till"
+   ],
+   [
+    "kom till",
+    "à, vers",
+    "to",
+    "a",
+    "till"
+   ],
+   [
+    "oss till",
+    "à",
+    "to",
+    "para",
+    "till"
+   ]
+  ],
+  "på": [
+   [
+    "på posten",
+    "à",
+    "at",
+    "en",
+    "pô"
+   ],
+   [
+    "på kaféet",
+    "à",
+    "at",
+    "en",
+    "pô"
+   ]
+  ],
+  "vad": [
+   [
+    "vad heter",
+    "comment",
+    "what",
+    "cómo",
+    "va"
+   ],
+   [
+    "vad kostar",
+    "combien",
+    "how much",
+    "cuánto",
+    "va"
+   ],
+   [
+    "vad snäll",
+    "que, comme",
+    "how",
+    "qué",
+    "va"
+   ],
+   [
+    "vad bra",
+    "que, comme (« vad bra ! » : très bien !)",
+    "how (“vad bra!”: very good!)",
+    "qué (« ¡vad bra! »: ¡muy bien!)",
+    "va"
+   ]
+  ],
+  "god": [
+   [
+    "god jul",
+    "joyeux (mot à mot : bon)",
+    "merry (word for word: good)",
+    "feliz (palabra por palabra: buena)",
+    "gou"
+   ]
+  ],
+  "mig": [
+   [
+    "hjälpa mig",
+    "m', me",
+    "me",
+    "me",
+    "mèy"
+   ],
+   [
+    "lär mig",
+    "m', me",
+    "myself",
+    "me",
+    "mèy"
+   ]
+  ],
+  "dig": [
+   [
+    "hjälpa dig",
+    "t', te",
+    "you",
+    "te",
+    "dèy"
+   ]
+  ],
+  "en": [
+   [
+    "en, två",
+    "un",
+    "one",
+    "uno",
+    "enn"
+   ],
+   [
+    "en till",
+    "un",
+    "one",
+    "uno",
+    "enn"
+   ],
+   [
+    "en bulle",
+    "une",
+    "a",
+    "un",
+    "enn"
+   ],
+   [
+    "en stor",
+    "une",
+    "a",
+    "un",
+    "enn"
+   ],
+   [
+    "en svans",
+    "une",
+    "a",
+    "una",
+    "enn"
+   ],
+   [
+    "en stol",
+    "une",
+    "a",
+    "una",
+    "enn"
+   ],
+   [
+    "en kaffe",
+    "un",
+    "one, a",
+    "un",
+    "enn"
+   ],
+   [
+    "en te",
+    "un",
+    "one, a",
+    "un",
+    "enn"
+   ],
+   [
+    "en katt",
+    "un",
+    "a",
+    "un",
+    "enn"
+   ],
+   [
+    "en hemlighet",
+    "un",
+    "a",
+    "un",
+    "enn"
+   ]
+  ],
+  "ett": [
+   [
+    "ett ljus",
+    "une",
+    "a",
+    "una",
+    "ètt"
+   ],
+   [
+    "ett paket",
+    "un",
+    "a",
+    "un",
+    "ètt"
+   ]
+  ],
+  "har": [
+   [
+    "jag har",
+    "ai",
+    "have",
+    "tengo",
+    "HAR"
+   ],
+   [
+    "har du",
+    "as",
+    "have",
+    "tienes",
+    "HAR"
+   ],
+   [
+    "du har",
+    "as",
+    "have",
+    "tienes",
+    "HAR"
+   ]
+  ],
+  "kan": [
+   [
+    "kan du räkna",
+    "sais",
+    "can",
+    "sabes",
+    "kann"
+   ],
+   [
+    "kan svenska",
+    "sais (parler)",
+    "can speak",
+    "sabes",
+    "kann"
+   ],
+   [
+    "jag kan",
+    "peux",
+    "can",
+    "puedo",
+    "kann"
+   ],
+   [
+    "kan jag",
+    "peux",
+    "can",
+    "puedo",
+    "kann"
+   ]
+  ],
+  "bor": [
+   [
+    "jag bor",
+    "habite",
+    "live",
+    "vivo",
+    "BOUR"
+   ]
+  ],
+  "ser": [
+   [
+    "jag ser",
+    "vois",
+    "see",
+    "veo",
+    "SÉR"
+   ]
+  ],
+  "vi": [
+   [
+    "vi bakar",
+    "on, nous",
+    "we",
+    "nosotros",
+    "vi"
+   ]
+  ],
+  "tack": [
+   [
+    "nej, tack",
+    "merci",
+    "thank you",
+    "gracias",
+    "TAK"
+   ],
+   [
+    "ja, tack",
+    "merci",
+    "please",
+    "gracias",
+    "TAK"
+   ],
+   [
+    ", tack",
+    "s'il te plaît",
+    "please",
+    "por favor",
+    "TAK"
+   ]
+  ],
+  "ljus": [
+   [
+    "röda ljus",
+    "bougies",
+    "candles",
+    "velas",
+    "YUSS"
+   ],
+   [
+    "sex ljus",
+    "bougies",
+    "candles",
+    "velas",
+    "YUSS"
+   ],
+   [
+    "blå ljus",
+    "bougies",
+    "candles",
+    "velas",
+    "YUSS"
+   ]
+  ],
+  "fråga": [
+   [
+    "du fråga",
+    "demander",
+    "ask",
+    "preguntar",
+    "FRÔ-ga"
+   ]
+  ],
+  "öppna": [
+   [
+    "jag öppna",
+    "ouvrir",
+    "open",
+    "abrir",
+    "EUP-na"
+   ]
+  ],
+  "här": [
+   [
+    "här är din",
+    "voici (mot à mot : ici est)",
+    "here",
+    "aquí",
+    "HÈR"
+   ]
+  ],
+  "fika": [
+   [
+    "du fika",
+    "faire une fika, la pause café",
+    "have fika, the coffee break",
+    "hacer una fika, la pausa del café",
+    "FI-ka"
+   ],
+   [
+    "fika med oss",
+    "fais la fika, la pause café",
+    "have fika, the coffee break",
+    "haz la fika, la pausa del café",
+    "FI-ka"
+   ]
   ]
  },
  "remarques": {
@@ -2390,9 +2889,9 @@
    "Un café, algo dulce y tiempo para hablar. También es un verbo: vill du fika?"
   ],
   "varsågod": [
-   "Se dit quand on donne quelque chose.",
-   "Said when you hand something over.",
-   "Se dice al dar algo."
+   "Se dit quand on donne quelque chose, et pour répondre à un merci.",
+   "Said when you hand something over, and to answer a thank-you.",
+   "Se dice al dar algo y para responder a un «gracias»."
   ],
   "till": [
    "Pour quelqu'un (till dig), vers un lieu (till kaféet), jusqu'à un nombre (till tio).",
@@ -2478,6 +2977,16 @@
    "Le contraire : kallt.",
    "The opposite: kallt.",
    "Lo contrario: kallt."
+  ],
+  "så": [
+   "« Tack så mycket » : merci beaucoup.",
+   "“Tack så mycket”: thank you very much.",
+   "«Tack så mycket»: muchas gracias."
+  ],
+  "ha": [
+   "« Vill du ha… ? » : tu veux… ? (mot à mot : veux-tu avoir… ?)",
+   "“Vill du ha…?”: would you like…? (word for word: do you want to have…?)",
+   "«Vill du ha…?»: ¿quieres…? (palabra por palabra: ¿quieres tener…?)"
   ]
  },
  "voix": {

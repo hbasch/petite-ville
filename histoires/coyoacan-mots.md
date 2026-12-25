@@ -6,6 +6,7 @@
 
 | Mot | Anglais | Français |
 | --- | --- | --- |
+| a tiempo | (just) in time | à temps |
 | a veces | sometimes | parfois |
 | a | to, at | à |
 | abajo | down, below | en bas |
@@ -17,11 +18,12 @@
 | abrir | to open | ouvrir |
 | abuela | grandmother | grand-mère |
 | abuelo | grandfather | grand-père |
+| acabas de | you have just | tu viens de |
 | acabas | you finish | tu finis |
 | aceite | oil | huile |
 | acepto | I accept | j'accepte |
 | acostumbre | gets used to | s'habitue |
-| acostumbro | I get used to | je m'habitue |
+| acostumbro | I usually do | j'ai l'habitude |
 | además | besides | en plus |
 | adentro | inside | à l'intérieur |
 | adiós | goodbye | au revoir |
@@ -32,16 +34,17 @@
 | ah | ah | ah |
 | ahí | there | là |
 | ahora | now | maintenant |
+| al revés | the other way round | l'inverse, à l'envers |
 | al | to the, at the | au, à la |
-| alcanza | is enough, reaches | suffit, atteint |
+| alcanza | is enough | suffit |
 | alegre | cheerful | joyeux |
 | algo | something | quelque chose |
 | alguien | someone | quelqu'un |
 | alguna | some, any | une, quelque |
 | allá | over there | là-bas |
 | almohada | pillow | oreiller |
-| alta | tall, high | haute, grande |
-| alto | tall, high | haut, grand |
+| alta | tall | grande |
+| alto | tall | grand |
 | amable | kind | gentil, aimable |
 | amargo | bitter | amer |
 | amarillas | yellow | jaunes |
@@ -52,7 +55,7 @@
 | anaranjada | orange (colour) | orange (couleur) |
 | anaranjadas | orange (colour) | orange (couleur) |
 | anaranjados | orange (colour) | orange (couleur) |
-| anda | come on, goes around | allez, va |
+| anda | goes around (doing) | passe son temps à, va partout |
 | año | year | an, année |
 | anoche | last night | hier soir |
 | años | years | ans, années |
@@ -62,6 +65,9 @@
 | aprender | to learn | apprendre |
 | apúntalo | write it down | note-le |
 | apúrate | hurry up | dépêche-toi |
+| aquí tienes | here you are | voilà |
+| aquí tiene | here you are | voilà |
+| aquí mismo | right here | ici même |
 | aquí | here | ici |
 | arriba | up, upstairs | en haut |
 | arruinar | to ruin | gâcher |
@@ -87,12 +93,12 @@
 | bailar | to dance | danser |
 | bailo | I dance | je danse |
 | bajito | quietly, softly | tout bas |
-| bajo | low, I go down | bas, je descends |
+| bajo | low | doux (feu doux) |
 | bajó | came down | est descendu |
 | banco | bench | banc |
 | barata | cheap | pas chère |
 | barato | cheap | pas cher |
-| barras | stripes | rayures |
+| barras | (don't) sweep | (ne) balaie (pas) |
 | barrio | neighbourhood | quartier |
 | basta | that's enough | ça suffit |
 | bebe | drinks | boit |
@@ -136,7 +142,7 @@
 | cambio | change, change (money) | changement, monnaie |
 | camine | walk (polite) | marchez |
 | caminé | I walked | j'ai marché |
-| camino | way, I walk | chemin, je marche |
+| camino | path | chemin |
 | campeón | champion | champion |
 | canción | song | chanson |
 | canciones | songs | des chansons |
@@ -146,7 +152,7 @@
 | cantar | to sing | chanter |
 | canto | I sing | je chante |
 | cantó | sang | a chanté |
-| cara | face, expensive | visage, chère |
+| cara | face | tête, visage |
 | carácter | temper, character | caractère |
 | caro | expensive | cher |
 | carta | letter | lettre |
@@ -168,8 +174,8 @@
 | cerrado | closed | fermé |
 | cerrando | closing | en train de fermer |
 | cerré | I closed | j'ai fermé |
-| chica | girl, small | fille, petite |
-| chico | boy, small | garçon, petit |
+| chica | small | petite |
+| chico | small | petit |
 | chile | chilli | piment |
 | chiles | chillies | des piments |
 | chiquito | tiny | tout petit |
@@ -193,7 +199,7 @@
 | cobro | I charge | je fais payer |
 | cobró | charged | a fait payer |
 | cocinaba | used to cook | cuisinait |
-| cocina | kitchen, cooks | cuisine |
+| cocina | kitchen | cuisine |
 | cocinar | to cook | cuisiner |
 | cocino | I cook | je cuisine |
 | cocinó | cooked | a cuisiné |
@@ -208,11 +214,13 @@
 | comidas | meals | des repas |
 | comido | eaten | mangé |
 | comiste | you ate | tu as mangé |
-| como | like, as, I eat | comme, je mange |
+| cómo crees | no way! | tu plaisantes ! |
+| como | like, as | comme |
 | cómo | how | comment |
 | compraba | used to buy | achetait |
 | comprar | to buy | acheter |
 | compro | I buy | j'achète |
+| con cuidado | carefully | avec précaution, doucement |
 | concha | shell-shaped sweet bun | brioche en forme de coquille |
 | con | with | avec |
 | conmigo | with me | avec moi |
@@ -220,7 +228,7 @@
 | conocías | you knew | tu connaissais |
 | conozco | I know | je connais |
 | contaba | used to count, to tell | comptait, racontait |
-| contar | to count, to tell | compter, raconter |
+| contar | to tell | raconter |
 | contaron | they told, they counted | ils ont raconté, compté |
 | contaste | you told, you counted | tu as raconté, compté |
 | conté | I told, I counted | j'ai raconté, compté |
@@ -229,11 +237,12 @@
 | copias | copies | des copies |
 | corazón | heart | cœur |
 | corbata | tie | cravate |
+| corre por mi cuenta | it's on me, I'm paying | c'est moi qui paie |
 | corre | runs, run | court, cours |
 | correo | mail, post office | courrier, poste |
 | corrió | ran | a couru |
 | corro | I run | je cours |
-| corta | short, cuts | courte, coupe |
+| corta | cuts out | s'arrête, se coupe |
 | corte | cut | coupe |
 | coyoacán | Coyoacán (the neighbourhood) | Coyoacán (le quartier) |
 | creas | "no creas": don't think so | « no creas » : ne crois pas ça |
@@ -248,30 +257,34 @@
 | cuál | which, what | quel, quelle |
 | cuando | when | quand |
 | cuándo | when | quand |
-| cuánta | how much | combien de |
+| cuánta | how many, so many | que de, combien de |
 | cuántas | how many | combien de |
 | cuánto | how much | combien |
 | cuántos | how many | combien de |
 | cuarenta | forty | quarante |
-| cuarto | room, quarter | chambre, quart |
+| cuarto | room | chambre |
 | cuatro | four | quatre |
 | cubres | you cover | tu couvres |
-| cuenta | bill, tells, counts | addition, raconte, compte |
-| cuentas | you tell, accounts | tu racontes, des comptes |
+| cuenta | count | compte |
+| cuentas | you tell | tu racontes |
 | cuesta | costs | coûte |
-| cuidado | careful | attention |
+| cuidado | careful! | attention ! |
 | cuido | I take care of | je m'occupe de |
+| cumple años | has a birthday | fête son anniversaire |
 | cumpleaños | birthday | anniversaire |
 | cumple | birthday, keeps (a promise) | anniversaire, tient parole |
+| cumplo años | it's my birthday | c'est mon anniversaire |
 | cumplo | I keep my word | je tiens parole |
 | daba | used to give | donnait |
 | da | gives | donne |
 | dan | they give | ils donnent |
 | das | you give | tu donnes |
+| de memoria | by heart | par cœur |
+| de verdad | really | vraiment, pour de vrai |
 | debajo | under | dessous |
-| debe | must, owes | doit |
+| debe | owes | doit (de l'argent) |
 | debemos | we must, we owe | nous devons |
-| deben | they must, they owe | ils doivent |
+| deben | they owe | ils doivent (de l'argent) |
 | debería | should | devrais, devrait |
 | debo | I must, I owe | je dois |
 | decía | said, used to say | disait |
@@ -281,6 +294,7 @@
 | deja | leaves, lets, leave | laisse |
 | dejas | you leave | tu laisses |
 | dejé | I left | j'ai laissé |
+| dejó de cantar | stopped singing | a arrêté de chanter |
 | dejo | I leave | je laisse |
 | dejó | left | a laissé |
 | del | of the, from the | du |
@@ -288,7 +302,7 @@
 | demasiado | too much | trop |
 | deporte | sport | sport |
 | derecho | straight ahead | tout droit |
-| desafina | sings out of tune | chante faux |
+| desafina | goes out of tune | se désaccorde |
 | desayuno | breakfast | petit déjeuner |
 | descansa | rests, rest | se repose, repose-toi |
 | descansan | they rest | ils se reposent |
@@ -300,6 +314,7 @@
 | despacio | slowly | lentement |
 | después | after, then | après |
 | deuda | debt | dette |
+| día libre | day off | jour de congé |
 | día | day | jour |
 | días | days | jours |
 | dice | says | dit |
@@ -319,7 +334,7 @@
 | dímelo | tell me | dis-le-moi |
 | dinero | money | argent |
 | dio | gave | a donné |
-| disculpa | sorry, excuse me | excuse-moi |
+| disculpa | apology | les excuses |
 | doctor | doctor | docteur |
 | domingo | Sunday | dimanche |
 | donde | where | où |
@@ -345,6 +360,8 @@
 | empecé | I started | j'ai commencé |
 | empezar | to start | commencer |
 | empieza | starts | commence |
+| en medio | in the middle | au milieu |
+| en punto | on the dot | pile (à l'heure) |
 | encanta | "me encanta": I love it | « me encanta » : j'adore |
 | encontraba | found, was finding | trouvait |
 | encontramos | we found, we find | nous avons trouvé, nous trouvons |
@@ -388,6 +405,9 @@
 | esperó | waited | a attendu |
 | esposo | husband | mari |
 | esquina | corner | coin de rue |
+| está de pie | is standing, is up | est debout |
+| está bien | all right, OK | d'accord, c'est bon |
+| esta noche | tonight | ce soir |
 | estaba | was | était, étais |
 | estaban | they were | ils étaient |
 | esta | this | cette |
@@ -405,7 +425,7 @@
 | exacto | exactly | exact |
 | explicación | explanation | explication |
 | extraña | strange, misses (someone) | étrange, manque |
-| extraño | strange, I miss | étrange, me manque |
+| extraño | I miss | (me) manque, manquent |
 | falta | is missing | manque |
 | familia | family | famille |
 | familias | families | des familles |
@@ -428,12 +448,12 @@
 | fotos | photos | des photos |
 | frijol | beans | haricots |
 | fruta | fruit | fruits |
-| fue | was, went | a été, est allé |
+| fue | was | a été, était |
 | fuego | fire | feu |
 | fuente | fountain | fontaine |
 | fueron | they were, they went | ont été, sont allés |
 | fuerte | strong, loud | fort |
-| fui | I was, I went | j'ai été, je suis allé |
+| fui | I was | j'ai été |
 | funcionan | they work | fonctionnent |
 | gané | I won | j'ai gagné |
 | gato | cat | chat |
@@ -456,7 +476,7 @@
 | hablas | you speak | tu parles |
 | hable | speak (polite) | parlez |
 | hablo | I speak | je parle |
-| hace | makes, does; "hace dos días": two days ago | fait ; « hace dos días » : il y a deux jours |
+| hace | "hace un mes": a month ago | « hace un mes » : il y a un mois |
 | hacer | to do, to make | faire |
 | hacerle | to make him, her | lui faire |
 | haces | you do, you make | tu fais |
@@ -464,7 +484,10 @@
 | haciendo | doing, making | en train de faire |
 | hago | I do, I make | je fais |
 | hambre | hunger; "tengo hambre": I'm hungry | faim |
-| hasta | until, even | jusqu'à, même |
+| hasta mañana | see you tomorrow | à demain |
+| hasta luego | see you later | à bientôt, au revoir |
+| hasta | until, up to | jusqu'à |
+| hay que | you have to, we must | il faut |
 | hay | there is, there are | il y a |
 | haz | do, make | fais |
 | hecho | done, made | fait |
@@ -478,17 +501,18 @@
 | hijas | daughters | filles |
 | hijos | children, sons | enfants, fils |
 | historia | story | histoire |
-| hoja | sheet, leaf | feuille |
+| hoja | sheet (of paper) | feuille |
 | hola | hello | salut, bonjour |
 | hombre | man | homme |
 | honor | honour | honneur |
-| hora | hour, time | heure |
+| hora | hour | heure |
 | horas | hours | heures |
 | hoy | today | aujourd'hui |
 | hubo | there was | il y a eu |
 | huele | smells | sent (une odeur) |
 | huelo | I smell | je sens (une odeur) |
 | huesos | bones | des os |
+| igual que | just like | comme |
 | igual | the same | pareil |
 | igualito | exactly the same | tout pareil |
 | imagina | imagine | imagine |
@@ -541,47 +565,55 @@
 | llegas | you arrive | tu arrives |
 | llegó | arrived | est arrivé |
 | lleguen | arrive | arrivent |
-| llevaba | wore, was carrying | portait |
+| llevaba | used to wear | portait |
 | lleva | takes, wears | emporte, porte |
 | llévate | take with you | emporte |
 | llévele | take to him, to her (polite) | apportez-lui |
 | llevé | I took | j'ai emporté |
 | llévesela | take it with you (polite) | emportez-la |
-| llevo | I take, I wear | j'emporte, je porte |
+| llevo | I take | j'emporte, je prends |
 | llevó | took away | a emporté |
 | llorar | to cry | pleurer |
 | lloré | I cried | j'ai pleuré |
 | llores | "no llores": don't cry | « no llores » : ne pleure pas |
 | lloro | I cry | je pleure |
+| lo que | what | ce que, ce qui |
+| lo de siempre | the usual | comme d'habitude |
 | lo siento | I'm sorry | je suis désolé |
 | lo | it, him, the | le, ce |
 | los | the, them | les |
 | luces | lights | des lumières |
-| luego | later, then | plus tard, ensuite |
-| lugar | place | endroit |
+| luego | then | ensuite, puis |
+| lugar | place, room | place, endroit |
 | maduros | ripe | mûrs |
 | maíz | corn | maïs |
 | malo | bad | mauvais |
 | mamá | mum | maman |
 | mañana | tomorrow, morning | demain, matin |
 | mañanas | mornings | des matins |
-| manda | sends | envoie |
+| manda | sends, send | envoie, envoies |
 | mandan | they send | ils envoient |
 | mandaron | they sent | ils ont envoyé |
-| mandas | you send | tu envoies |
-| mando | I send | j'envoie |
+| mandas | you're in charge | tu commandes |
+| mando | I'm in charge | je commande |
 | mango | mango | mangue |
 | mangos | mangoes | des mangues |
 | manos | hands | des mains |
 | mapa | map | carte, plan |
+| más o menos | so-so, more or less | comme ci comme ça, à peu près |
 | más | more | plus |
+| me encanta | I love it | j'adore |
+| me dan miedo | (they) scare me | me font peur |
+| me da pena | I'm embarrassed | ça me gêne |
+| me da vergüenza | I'm ashamed | j'ai honte |
+| me toca a mí | it's my turn | c'est mon tour, c'est à moi |
 | me llamo | my name is | je m'appelle |
 | mediodía | midday | midi |
 | medio | half, middle | demi, milieu |
 | mejor | better, best | mieux, meilleur |
 | me | me, to me, myself | me, moi |
 | memoria | memory | mémoire |
-| menos | less, except | moins, sauf |
+| menos | less | moins |
 | mentira | lie | mensonge |
 | mercado | market | marché |
 | mesa | table | table |
@@ -601,7 +633,7 @@
 | mire | look (polite) | regardez |
 | mires | "no mires": don't look | « no mires » : ne regarde pas |
 | miró | looked | a regardé |
-| misma | same | même |
+| misma | herself | elle-même |
 | mis | my | mes |
 | mismo | same | même |
 | mitad | half | moitié |
@@ -637,11 +669,13 @@
 | negro | black | noir |
 | negros | black | noirs |
 | nervioso | nervous | nerveux |
+| ni siquiera | not even | même pas |
 | niña | girl | fille, petite |
 | ningún | no, not any | aucun |
 | ni | nor, not even | ni, même pas |
 | niño | boy | garçon, petit |
-| noche | night | nuit, soir |
+| no pasa nada | no problem, it's nothing | ce n'est rien |
+| noche | evening, night | soirée, nuit |
 | noches | nights; "buenas noches": good evening | nuits ; « buenas noches » : bonsoir |
 | nombre | name | nom, prénom |
 | no | no, not | non, ne … pas |
@@ -690,20 +724,21 @@
 | página | page | page |
 | pago | I pay | je paie |
 | país | country | pays |
+| pan de muerto | "bread of the dead", a sweet bread | « pain des morts », une brioche |
 | panes | breads, buns | des pains |
 | pan | bread | pain |
 | papeleo | paperwork | paperasse |
 | papeles | papers | des papiers |
 | para | for, in order to | pour |
-| parece | seems | semble, on dirait |
-| partes | parts | des parties |
+| parece | looks, seems | semble, on dirait |
+| partes | "en partes": bit by bit | « en partes » : en plusieurs fois |
 | pasado | past, last | passé, dernier |
-| pasa | happens, come in | se passe, entre |
+| pasa | happens | se passe |
 | pasar | to pass, to come in | passer, entrer |
 | pásele | come in | entrez |
 | pasó | happened | s'est passé |
 | pastel | cake | gâteau |
-| pata | paw, leg | patte |
+| pata | leg (of furniture) | pied (de meuble) |
 | patrullamos | we patrol | nous patrouillons |
 | pedazo | piece | morceau |
 | pedí | I asked for | j'ai demandé |
@@ -716,7 +751,7 @@
 | perdóname | forgive me | pardonne-moi |
 | perdono | I forgive | je pardonne |
 | perdón | sorry, forgiveness | pardon |
-| permiso | permission; "con permiso": excuse me | permission ; « con permiso » : pardon |
+| permiso | permit, permission | autorisation |
 | pero | but | mais |
 | perro | dog | chien |
 | perros | dogs | des chiens |
@@ -727,7 +762,7 @@
 | pesos | pesos (money) | pesos (la monnaie) |
 | pétalos | petals | des pétales |
 | pica | it's spicy | ça pique |
-| pide | asks for | demande |
+| pide | asks for, orders | demande, commande |
 | pidieron | they asked for | ils ont demandé |
 | pidió | asked for | a demandé |
 | piensa | thinks, think | pense |
@@ -737,14 +772,14 @@
 | pierdan | get lost | se perdent |
 | pierda | "no se pierda": don't get lost | « no se pierda » : ne vous perdez pas |
 | pies | feet | des pieds |
-| piso | floor | sol, étage |
+| piso | floor | sol |
 | planta | plant | plante |
 | plato | plate, dish | assiette, plat |
 | platos | plates, dishes | des assiettes, des plats |
 | plaza | square | place |
 | pobrecita | poor little thing | pauvre petite |
 | pobre | poor | pauvre |
-| poco | a little | peu |
+| poco | not much | peu |
 | podemos | we can | nous pouvons |
 | policía | police | police |
 | pomada | ointment | pommade |
@@ -754,6 +789,9 @@
 | pones | you put | tu mets |
 | pongo | I put | je mets |
 | poquito | a little bit | un petit peu |
+| por fin | at last | enfin |
+| por cierto | by the way | au fait |
+| por la mañana | in the morning | le matin |
 | por favor | please | s'il te plaît, s'il vous plaît |
 | por qué | why | pourquoi |
 | por | for, by, through | par, pour |
@@ -762,7 +800,7 @@
 | precioso | beautiful | magnifique |
 | preguntando | asking | en train de demander |
 | preguntan | they ask | ils demandent |
-| pregunta | question, asks | question, demande |
+| pregunta | ask, asks | demande |
 | preguntas | questions, you ask | des questions, tu demandes |
 | pregúntele | ask him, ask her (polite) | demandez-lui |
 | pregunte | ask (polite) | demandez |
@@ -785,7 +823,7 @@
 | propia | own | propre (à soi) |
 | provecho | "provecho": enjoy your meal | bon appétit |
 | proveedor | supplier | fournisseur |
-| prueba | proof, try, taste | preuve, goûte |
+| prueba | try, taste | goûte |
 | prueben | try, taste (everyone) | goûtez |
 | puede | can | peut |
 | puedo | I can | je peux |
@@ -793,8 +831,10 @@
 | pues | well, then | eh bien |
 | punto | dot; "en punto": on the dot | point ; « en punto » : pile |
 | puntual | on time | ponctuel |
-| puro | pure, only | pur, seulement |
+| puro | nothing but | rien que |
 | puso | put | a mis |
+| que descanses | sleep well, rest well | repose-toi bien |
+| que le vaya bien | take care, have a nice day | bonne journée |
 | queda | is left, stays | reste |
 | quedo | I stay | je reste |
 | quedó | stayed, turned out | est resté |
@@ -808,7 +848,7 @@
 | quién | who | qui |
 | quieras | you want | tu veuilles |
 | quieren | they want | ils veulent |
-| quiere | wants | veut |
+| quiere | wants, you want (polite) | veut, vous voulez |
 | quieres | you want | tu veux |
 | quiero | I want; "te quiero": I love you | je veux ; « te quiero » : je t'aime |
 | quinientos | five hundred | cinq cents |
@@ -822,7 +862,7 @@
 | recién | just, freshly | tout juste |
 | recomienda | recommends | recommande |
 | recomiendo | I recommend | je recommande |
-| regalo | gift, I give | cadeau, j'offre |
+| regalo | gift | cadeau |
 | regatear | to bargain | marchander |
 | regateo | bargaining | marchandage |
 | reloj | watch, clock | montre, horloge |
@@ -850,7 +890,8 @@
 | sabes | you know | tu sais |
 | sabía | knew | savait, savais |
 | sabías | you knew | tu savais |
-| sale | comes out, okay | sort, d'accord |
+| sale barato | it's a bargain | ça ne revient pas cher |
+| sale | comes out | sort |
 | salió | went out, came out | est sorti |
 | sal | salt | sel |
 | salsa | sauce, salsa | sauce, salsa |
@@ -861,9 +902,11 @@
 | salvaste | you saved | tu as sauvé |
 | san | Saint | saint |
 | santo | saint | saint |
+| se parece a | looks like | ressemble à |
+| se puso a | started to | s'est mis à |
 | se llama | is called | s'appelle |
 | secreto | secret | secret |
-| seguía | was still, followed | continuait |
+| seguía | followed | suivait |
 | seguro | sure | sûr |
 | seis | six | six |
 | semana | week | semaine |
@@ -888,11 +931,11 @@
 | siempre | always | toujours |
 | siéntate | sit down | assieds-toi |
 | siéntense | sit down (everyone) | asseyez-vous |
-| sientes | you feel | tu te sens |
+| sientes | you feel | tu sens |
 | siento | I feel; "lo siento": I'm sorry | je sens ; « lo siento » : je suis désolé |
 | siete | seven | sept |
-| siguen | they continue | ils continuent |
-| sigue | continues, still | continue, encore |
+| siguen | they follow | ils suivent |
+| sigue | is still | est toujours |
 | siguiente | next | suivant |
 | silencio | silence | silence |
 | silla | chair | chaise |
@@ -903,7 +946,7 @@
 | sirvió | served | a servi |
 | si | if | si |
 | sí | yes | oui |
-| sobre | about, on, envelope | sur, enveloppe |
+| sobre | envelope | enveloppe |
 | sola | alone | seule |
 | solo | only, alone | seulement, seul |
 | sol | sun | soleil |
@@ -913,13 +956,13 @@
 | son | are | sont |
 | sopa | soup | soupe |
 | soy | I am | je suis |
-| subí | I went up | je suis monté |
+| subí | I posted | j'ai mis en ligne |
 | suena | sounds, rings | sonne |
-| sueño | dream, sleep | rêve, sommeil |
+| sueño | sleep, sleepiness | sommeil |
 | supe | I found out | j'ai su |
 | sus | his, her, your (polite) | ses, vos |
 | su | his, her, your (polite) | son, sa, votre |
-| tablilla | clipboard | tablette (pour écrire) |
+| tablilla | bar (of chocolate) | tablette (de chocolat) |
 | tacos | tacos | des tacos |
 | taco | taco | taco |
 | tamales | tamales (steamed corn dough) | des tamales (pâte de maïs à la vapeur) |
@@ -931,12 +974,14 @@
 | tantos | so many | tant de |
 | tanto | so much | autant, tant |
 | tardes | afternoons; "buenas tardes": good afternoon | après-midis ; « buenas tardes » : bonjour |
-| tarde | late, afternoon | tard, après-midi |
+| tarde | late | tard, en retard |
 | tardó | took (time) | a mis du temps |
 | taza | cup | tasse |
 | tenemos | we have | nous avons |
+| tenga cuidado | be careful | faites attention |
 | tengas | you have | tu aies |
 | tenga | here you are (polite) | tenez |
+| tengo sueño | I'm sleepy | j'ai sommeil |
 | tengo | I have | j'ai |
 | tenía | had | avait, avais |
 | ten | here, take | tiens |
@@ -946,27 +991,31 @@
 | terminó | finished | a fini |
 | te | you, to you | te, toi |
 | tía | aunt | tante |
-| tiempo | time, weather | temps |
+| tiempo | time | temps |
+| tiene que | has to, must | doit |
 | tienes | you have | tu as |
-| tiene | has | a |
+| tiene | has, you have (polite) | a, vous avez |
 | tierra | earth, soil | terre |
-| timbre | stamp, doorbell | timbre, sonnette |
+| timbre | stamp | timbre |
 | tímido | shy | timide |
 | tires | "no tires": don't throw away | « no tires » : ne jette pas |
 | ti | you | toi |
 | tocaba | used to play (music) | jouait (de la musique) |
-| toca | it's your turn, plays, touches | c'est le tour de, joue, touche |
+| toca | it's the turn of | c'est le tour de |
+| todas partes | everywhere | partout |
 | todas | all | toutes |
 | toda | all | toute |
 | todavía | still, yet | encore |
+| todo el día | all day | toute la journée |
+| todo el mundo | everybody | tout le monde |
 | todos | all, everybody | tous |
 | todo | all, everything | tout |
 | tómala | take it | prends-la |
 | tomando | taking, drinking | en train de prendre, de boire |
-| tomar | to take, to drink | prendre, boire |
+| tomar | to take | prendre |
 | tomates | tomatoes | des tomates |
 | tomate | tomato | tomate |
-| toma | take, takes | prends, prend |
+| toma | take | prends |
 | tome | take (polite) | prenez |
 | tonto | silly | bête |
 | trabajaba | used to work | travaillait |
@@ -977,7 +1026,8 @@
 | traición | betrayal | trahison |
 | traigo | I bring | j'apporte |
 | traje | suit, I brought | costume, j'ai apporté |
-| tranquilo | calm, relax | tranquille |
+| tranquilo | quiet, calm | calme, tranquille |
+| trato hecho | it's a deal | marché conclu |
 | trato | deal | marché, accord |
 | treinta | thirty | trente |
 | tres | three | trois |
@@ -988,12 +1038,14 @@
 | tuve | I had | j'ai eu |
 | tuyo | yours | à toi, le tien |
 | último | last | dernier |
+| un poco | a little | un peu |
 | unas | some | des |
 | una | a, an | une |
 | uno | one | un |
 | un | a, an | un |
 | usaba | used, wore | utilisait |
 | usted | you (polite) | vous |
+| va de regalo | is free, is a gift | est offert |
 | vacía | empty | vide |
 | vainilla | vanilla | vanille |
 | valió | was worth it | a valu la peine |
@@ -1018,7 +1070,7 @@
 | ven | come | viens |
 | veo | I see | je vois |
 | veracruz | Veracruz (a port in Mexico) | Veracruz (port du Mexique) |
-| verdad | truth; "¿verdad?": right? | vérité ; « ¿verdad? » : n'est-ce pas ? |
+| verdad | truth | vérité |
 | verdes | green | verts |
 | verde | green | vert |
 | vergüenza | shame | honte |
@@ -1040,13 +1092,14 @@
 | vieron | they saw | ils ont vu |
 | vine | I came | je suis venu |
 | vinieron | they came | ils sont venus |
-| vino | came, wine | est venu, vin |
+| vino | came | est venu |
 | vi | I saw | j'ai vu |
 | volvemos | we come back | nous revenons |
 | volverá | will come back | reviendra |
 | volver | to come back | revenir |
 | volvió | came back | est revenu |
 | volví | I came back | je suis revenu |
+| voy por | I'm going to get | je vais chercher |
 | voy | I go, I'm going to | je vais |
 | voz | voice | voix |
 | vuelvan | come back (everyone) | revenez |
@@ -1055,9 +1108,119 @@
 | vuelves | you come back | tu reviens |
 | vuelve | comes back, come back | revient, reviens |
 | vuelvo | I come back | je reviens |
+| ya no | no longer, not any more | ne… plus |
 | ya | already, now | déjà, maintenant |
 | yo | I | je, moi |
 | y | and | et |
+
+## Selon la phrase
+
+*Un mot qui a plusieurs sens montre celui de la phrase : le jeu prend la première ligne dont le bout de phrase est là (« ^ » marque le début de la phrase), sinon le sens du tableau « Mots ».*
+
+| Mot | Dans | Anglais | Français |
+| --- | --- | --- | --- |
+| ven | ven bien | they see | voient |
+| como | yo como | I eat | je mange |
+| pasa | pasa la fonda | go past | dépasse |
+| quedó | quedó mole | is left | reste (il en reste) |
+| salió | salió tanto | came from | est venu, est sorti |
+| toma | no toma agua | drinks | boit |
+| toma | toma. | here, take this | tiens |
+| toma | ^toma, | here, take this | tiens |
+| toma | toma fotos | takes | prend |
+| voy por | voy por el tercer | I'm on (my third) | j'en suis à (mon troisième) |
+| fue | se fue | left | est parti |
+| fui | me fui | went away | suis parti |
+| cuenta | la cuenta | bill | l'addition |
+| hace | hace sol | "hace sol": it's sunny | « hace sol » : il fait beau |
+| hace | hace demasiado calor | "hace calor": it's hot | « hace calor » : il fait chaud |
+| hace | hace buena noche | "hace buena noche": it's a nice evening | « hace buena noche » : il fait bon ce soir |
+| hace | me hace llorar | makes | fait |
+| hace | desde hace | "desde hace": for, since… ago | « desde hace » : depuis |
+| hasta | hasta hablas | even | même |
+| hasta | hasta la salsa | even | même |
+| llevo | llevo cincuenta años | it's been (50 years) | ça fait (50 ans) |
+| llevaba | chocolate llevaba | had in it | contenait |
+| llevaba | llevaba cuatro | had in it | contenait |
+| llevaba | le llevaba | used to bring | apportait |
+| manda | ella manda | is in charge | commande |
+| mañana | la mañana | morning | matin |
+| mañana | mañana y noche | morning | matin |
+| pena | la pena | "valer la pena": to be worth it | « valer la pena » : valoir la peine |
+| sigue | quién sigue | is next | vient après (à qui le tour ?) |
+| sigue | cómo sigue | is doing | va, se porte |
+| sigue | sigue derecho | keep going | continue |
+| siento | me siento | sit down ("me siento": I sit down) | assieds (« me siento » : je m'assieds) |
+| sueño | su sueño | dream | rêve |
+| tarde | la tarde | afternoon | après-midi |
+| traigo | no traigo dinero | I have (on me) | j'ai (sur moi) |
+| traigo | traigo corbata | I'm wearing | je porte |
+| cambio | te lo cambio | I'll swap, I'll exchange | j'échange |
+| duermo | me duermo | fall asleep | endors (« me duermo » : je m'endors) |
+| alto | fuego alto | high | vif (feu vif) |
+| alto | más alto | louder | plus fort |
+| cocina | se cocina | it cooks | (ça) cuit |
+| verdad | ¿verdad? | right? | n'est-ce pas ? |
+| hacer | lo vuelvan a hacer | do (it) | (re)faire |
+| vuelvan | lo vuelvan a hacer | "volver a": … again | « volver a » : re-, à nouveau |
+| volverá | volverá a pasar | "volver a": … again | « volver a » : re-, à nouveau |
+| pasar | volverá a pasar | happen | se passer |
+| hora | qué hora | time | heure |
+| hora | es hora de | time (to…) | l'heure (de…) |
+| huele | huele a | smells of | sent (« huele a » : ça sent le, la…) |
+| lo | lo del | the matter (of) | l'histoire (de) |
+| lo | lo difícil | what is (hard) | ce qui est (difficile) |
+| primero | primero de noviembre | the 1st | le 1er |
+| qué | ¡qué | how…!, what a…! | quel… !, comme… ! |
+| que | más alta que | than | que |
+| que | más alto que | than | que |
+| que | ven, que | because | car, parce que |
+| que | cuidado, que | because | car, parce que |
+| regalo | te regalo | I'm giving (as a gift) | j'offre |
+| tienes | tienes hambre | are you (hungry) | as-tu (faim) |
+| tengo | tengo mucha hambre | I'm (hungry) | j'ai (faim) |
+| tengo | tengo mucho calor | I'm (hot) | j'ai (chaud) |
+| tengo | tengo prisa | I'm in a (hurry) | je suis (en vitesse) |
+| hace | hace años que | "hace años que": for years | « hace años que » : ça fait des années que |
+| nos | nos saludamos | each other | l'un l'autre (on se salue) |
+| nos | nos hablamos | to each other | l'un à l'autre (on se parle) |
+| camino | ya camino | I'm walking | je marche |
+| alto | sí, muy alto | high | vif (feu vif) |
+| hasta | hasta la mía | even | même |
+| hasta | hasta la receta | even | même |
+| hasta | hasta los ladrones | even | même |
+| hasta | hasta las orejas | even | même |
+| noche | cierran de noche | "de noche": at night | « de noche » : la nuit |
+| noche | es de noche | dark ("es de noche") | nuit (« es de noche » : il fait nuit) |
+| noche | la noche | night | nuit |
+| van | van a poner | are going to | allez (faire) |
+| son | son las | it's (… o'clock) | il est (… heures) |
+| son | son treinta | that comes to | ça fait |
+| son | son sesenta | that comes to | ça fait |
+| son | son cincuenta | that comes to | ça fait |
+| son | son cuarenta | that comes to | ça fait |
+| son | son ciento | that comes to | ça fait |
+| son | son cien | that comes to | ça fait |
+| son | son mil | that comes to | ça fait |
+| son | son dos mil | that comes to | ça fait |
+| son | son setecientos | that comes to | ça fait |
+| son | son ochenta | that comes to | ça fait |
+| a | huele a | "huele a": smells of | « huele a » : sent le, la… |
+| a | huelo a | "huelo a": I smell | « huelo a » : je sens |
+| a | a las | at | à |
+| a | a la una | at | à |
+| se | se lo d | to him, to her, to them | le, lui, leur |
+| se | cómo se siembra | you, one | on, ça |
+| se | cómo se escribe | you, one | on, ça |
+| si | pero si | (to insist: "but…!") | (pour insister : « mais… ! ») |
+| sí | yo sí | (to insist: "I do") | (pour insister : « moi, oui ») |
+| sí | esta sí | (to insist: "this one does") | (pour insister : « celle-ci, oui ») |
+| listo | ^listo. | done | c'est fait |
+| mucha | mucha hambre | very (hungry) | très (faim) |
+| mucho | mucho calor | very (hot) | très (chaud) |
+| mejor | mejor con la policía | rather | plutôt |
+| los | los extraño | you (all) | vous |
+| nadie | que nadie | anyone | personne, tout le monde |
 
 ## Remarques
 

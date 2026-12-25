@@ -3904,6 +3904,16 @@
   ]
  },
  "mots": {
+  "à vendre": [
+   "for sale",
+   "en venta",
+   "satılık"
+  ],
+  "à demain": [
+   "see you tomorrow",
+   "hasta mañana",
+   "yarın görüşürüz"
+  ],
   "a": [
    "has",
    "tiene, ha",
@@ -3925,9 +3935,9 @@
    "bayılırım, bayılır"
   ],
   "affaire": [
-   "matter, deal",
-   "asunto, negocio",
-   "iş, mesele"
+   "case (police)",
+   "caso (de la policía)",
+   "dosya (polis)"
   ],
   "affiches": [
    "posters",
@@ -3948,6 +3958,11 @@
    "age",
    "edad",
    "yaş"
+  ],
+  "ah bon": [
+   "really?",
+   "¿ah, sí?",
+   "öyle mi?"
   ],
   "ah": [
    "ah",
@@ -4043,6 +4058,21 @@
    "wait",
    "espere",
    "bekleyin"
+  ],
+  "au secours": [
+   "help!",
+   "¡auxilio!",
+   "imdat!"
+  ],
+  "au moins": [
+   "at least",
+   "por lo menos",
+   "en azından"
+  ],
+  "au fait": [
+   "by the way",
+   "por cierto",
+   "bu arada"
   ],
   "au revoir": [
    "goodbye",
@@ -4164,6 +4194,16 @@
    "buenos días, hola",
    "merhaba, günaydın"
   ],
+  "bonne soirée": [
+   "have a nice evening",
+   "buenas noches",
+   "iyi akşamlar"
+  ],
+  "bonne journée": [
+   "have a nice day",
+   "que tenga un buen día",
+   "iyi günler"
+  ],
   "bonne nuit": [
    "good night",
    "buenas noches",
@@ -4214,6 +4254,26 @@
    "eso, esto",
    "bu, şu"
   ],
+  "c'est ça": [
+   "that's right",
+   "eso es",
+   "aynen öyle"
+  ],
+  "ça vous va": [
+   "does that suit you?",
+   "¿le parece bien?",
+   "size uyar mı?"
+  ],
+  "ça me va": [
+   "that suits me",
+   "me parece bien",
+   "bana uyar"
+  ],
+  "ça fait": [
+   "that comes to",
+   "son (en total)",
+   "(toplam) … ediyor"
+  ],
   "ça va": [
    "I'm fine, how are you",
    "estoy bien, qué tal",
@@ -4228,6 +4288,11 @@
    "calm",
    "calma, tranquilo",
    "sakin"
+  ],
+  "carnet de chèques": [
+   "chequebook",
+   "chequera",
+   "çek defteri"
   ],
   "carnet": [
    "notebook",
@@ -4440,9 +4505,9 @@
    "karşı"
   ],
   "couche": [
-   "layer",
-   "capa",
-   "kat, tabaka"
+   "go to bed",
+   "acuesto (« je me couche »: me acuesto)",
+   "yatıyorum"
   ],
   "coule": [
    "leaks, runs",
@@ -4465,9 +4530,9 @@
    "alışveriş"
   ],
   "court": [
-   "runs, short",
-   "corre, corto",
-   "koşuyor, kısa"
+   "runs",
+   "corre",
+   "koşuyor"
   ],
   "crie": [
    "shouts",
@@ -4520,9 +4585,9 @@
    "Davis"
   ],
   "décrocher": [
-   "to take down, to pick up",
+   "to fall off, to come down",
    "descolgar",
-   "indirmek, açmak"
+   "yerinden çıkmak, düşmek"
   ],
   "de": [
    "of, from",
@@ -4544,6 +4609,11 @@
    "pregunte",
    "sorun"
   ],
+  "depuis tout petit": [
+   "ever since he was little",
+   "desde niño",
+   "küçüklüğünden beri"
+  ],
   "depuis": [
    "since, for",
    "desde",
@@ -4560,9 +4630,9 @@
    "bazı, -lerin"
   ],
   "dès": [
-   "from, as soon as",
-   "desde, en cuanto",
-   "-den itibaren"
+   "\"dès que\": as soon as",
+   "« dès que »: en cuanto",
+   "« dès que »: -ir -mez"
   ],
   "dessus": [
    "on top",
@@ -4608,6 +4678,11 @@
    "ten",
    "diez",
    "on"
+  ],
+  "dix-neuf": [
+   "nineteen",
+   "diecinueve",
+   "on dokuz"
   ],
   "dois": [
    "must, owe",
@@ -4675,9 +4750,9 @@
    "-in, biraz"
   ],
   "dure": [
-   "lasts, hard",
+   "lasts",
    "dura",
-   "sürüyor, sert"
+   "sürüyor"
   ],
   "eau": [
    "water",
@@ -4714,6 +4789,16 @@
    "ellas",
    "onlar (kadın)"
   ],
+  "en bas": [
+   "downstairs",
+   "abajo",
+   "aşağıda"
+  ],
+  "en pause": [
+   "on a break",
+   "en su descanso",
+   "molada"
+  ],
   "encore": [
    "again, still",
    "otra vez, todavía",
@@ -4732,7 +4817,7 @@
   "enfin": [
    "at last",
    "por fin",
-   "sonunda"
+   "nihayet"
   ],
   "ensemble": [
    "together",
@@ -4789,6 +4874,11 @@
    "es, está",
    "-dir"
   ],
+  "et puis": [
+   "besides",
+   "además",
+   "hem, üstelik"
+  ],
   "étage": [
    "floor",
    "piso",
@@ -4839,10 +4929,20 @@
    "cartero",
    "postacı"
   ],
+  "faire un prix": [
+   "to give a discount",
+   "hacer un descuento",
+   "indirim yapmak"
+  ],
   "faire": [
    "to do, to make",
    "hacer",
    "yapmak"
+  ],
+  "fais semblant": [
+   "pretend",
+   "finjo",
+   "-miş gibi yapıyorum"
   ],
   "faisant": [
    "doing, making",
@@ -4925,9 +5025,9 @@
    "bitmiş"
   ],
   "finis": [
-   "finish",
-   "termino, terminas",
-   "bitiriyorum"
+   "\"finir par\": to end up",
+   "« finir par »: acabar",
+   "« finir par »: sonunda … yapmak"
   ],
   "fleurs": [
    "flowers",
@@ -4945,14 +5045,14 @@
    "kez, defa"
   ],
   "fort": [
-   "strong, loud",
+   "loud",
    "fuerte",
-   "güçlü, yüksek sesle"
+   "yüksek sesle"
   ],
   "frais": [
-   "fresh, cool",
+   "fresh",
    "fresco",
-   "taze, serin"
+   "taze"
   ],
   "fromages": [
    "cheeses",
@@ -4983,6 +5083,11 @@
    "taste",
    "pruebe",
    "tadına bakın"
+  ],
+  "goutte à goutte": [
+   "drip by drip",
+   "gota a gota",
+   "damla damla"
   ],
   "goutte": [
    "drop",
@@ -5034,6 +5139,11 @@
    "por suerte",
    "neyse ki"
   ],
+  "hier soir": [
+   "last night",
+   "anoche",
+   "dün akşam"
+  ],
   "hier": [
    "yesterday",
    "ayer",
@@ -5068,6 +5178,26 @@
    "idea",
    "idea",
    "fikir"
+  ],
+  "il me faut": [
+   "I need",
+   "necesito",
+   "bana lazım"
+  ],
+  "il nous faut": [
+   "we need",
+   "necesitamos",
+   "bize lazım"
+  ],
+  "il vous faut": [
+   "you need",
+   "usted necesita",
+   "size lazım"
+  ],
+  "il faut": [
+   "you have to, we must",
+   "hay que",
+   "gerek, -meli"
   ],
   "il y a": [
    "there is, there are",
@@ -5118,6 +5248,21 @@
    "jazz",
    "jazz",
    "caz"
+  ],
+  "je vais bien": [
+   "I'm fine",
+   "estoy bien",
+   "iyiyim"
+  ],
+  "je t'en prie": [
+   "please, go ahead",
+   "por favor, pasa",
+   "lütfen, buyur"
+  ],
+  "je vous en prie": [
+   "you're welcome",
+   "de nada",
+   "rica ederim"
   ],
   "je m'appelle": [
    "my name is",
@@ -5225,9 +5370,9 @@
    "boş, özgür"
   ],
   "lit": [
-   "bed, reads",
-   "cama, lee",
-   "yatak, okuyor"
+   "bed",
+   "cama",
+   "yatak"
   ],
   "loge": [
    "caretaker's flat",
@@ -5310,9 +5455,9 @@
    "eksik"
   ],
   "marché": [
-   "market, deal",
-   "mercado, trato",
-   "pazar, anlaşma"
+   "market",
+   "mercado",
+   "pazar"
   ],
   "matin": [
    "morning",
@@ -5400,9 +5545,9 @@
    "ay"
   ],
   "monde": [
-   "world, people",
-   "mundo, gente",
-   "dünya, insanlar"
+   "people",
+   "gente",
+   "insanlar, kalabalık"
   ],
   "mon": [
    "my",
@@ -5412,7 +5557,7 @@
   "monsieur": [
    "sir, Mr",
    "señor",
-   "beyefendi"
+   "beyefendi, Bay"
   ],
   "montaient": [
    "were going up",
@@ -5435,9 +5580,9 @@
    "ölü, ölmüş"
   ],
   "mot": [
-   "word, note",
-   "palabra, nota",
-   "kelime, not"
+   "word",
+   "palabra",
+   "kelime"
   ],
   "mouillées": [
    "wet",
@@ -5489,15 +5634,20 @@
    "nueve, nuevo",
    "dokuz, yeni"
   ],
+  "non plus": [
+   "neither, either",
+   "tampoco",
+   "da… değil"
+  ],
   "non": [
    "no",
    "no",
    "hayır"
   ],
   "note": [
-   "note",
-   "nota",
-   "not"
+   "note (music)",
+   "nota (música)",
+   "nota (müzik)"
   ],
   "noté": [
    "written down",
@@ -5548,6 +5698,11 @@
    "organised",
    "organizado",
    "düzenlenmiş"
+  ],
+  "où ça": [
+   "where?",
+   "¿dónde?",
+   "nerede?"
   ],
   "oublié": [
    "forgotten",
@@ -5650,9 +5805,9 @@
    "gidiyordum"
   ],
   "partie": [
-   "part, game",
-   "parte, partida",
-   "bölüm, oyun"
+   "gone, left",
+   "salido, ido",
+   "gitmiş, yola çıkmış"
   ],
   "parti": [
    "gone, left",
@@ -5669,15 +5824,25 @@
    "por todas partes",
    "her yerde"
   ],
+  "pas du tout": [
+   "not at all",
+   "para nada",
+   "hiç de değil"
+  ],
+  "pas question": [
+   "no way",
+   "ni hablar",
+   "hayatta olmaz"
+  ],
   "pas": [
    "not",
    "no",
    "değil"
   ],
   "passe": [
-   "passes, spend",
-   "pasa, paso",
-   "geçiyor"
+   "comes by",
+   "pasa",
+   "uğruyor"
   ],
   "pause": [
    "break",
@@ -5710,9 +5875,9 @@
    "kaybolmuş"
   ],
   "personne": [
-   "nobody, person",
-   "nadie, persona",
-   "hiç kimse, kişi"
+   "nobody",
+   "nadie",
+   "hiç kimse"
   ],
   "personnes": [
    "people",
@@ -5744,6 +5909,11 @@
    "puede",
    "-ebilir"
   ],
+  "peut-être": [
+   "maybe",
+   "quizás",
+   "belki"
+  ],
   "photo": [
    "photo",
    "foto",
@@ -5770,9 +5940,9 @@
    "acıma, ne olur"
   ],
   "place": [
-   "place, seat, square",
-   "lugar, plaza",
-   "yer, meydan"
+   "square",
+   "plaza",
+   "meydan"
   ],
   "plaindre": [
    "to complain, to pity",
@@ -5800,9 +5970,9 @@
    "tesisatçı"
   ],
   "plus": [
-   "more, no longer",
-   "más, ya no",
-   "daha, artık"
+   "more",
+   "más",
+   "daha"
   ],
   "poisson": [
    "fish",
@@ -5829,6 +5999,11 @@
    "correo",
    "postane"
   ],
+  "pour de vrai": [
+   "for real",
+   "de verdad",
+   "gerçekten"
+  ],
   "pour": [
    "for, in order to",
    "para, por",
@@ -5838,6 +6013,11 @@
    "why",
    "por qué",
    "neden"
+  ],
+  "pourvu que": [
+   "let's hope",
+   "ojalá",
+   "umarım"
   ],
   "pourvu": [
    "\"pourvu que\": let's hope",
@@ -5919,10 +6099,25 @@
    "que",
    "ki, ne"
   ],
+  "qu'est-ce qui": [
+   "what",
+   "qué",
+   "ne"
+  ],
+  "qu'est-ce que": [
+   "what",
+   "qué",
+   "ne"
+  ],
   "quatorze": [
    "fourteen",
    "catorce",
    "on dört"
+  ],
+  "quatre-vingt-dix-huit": [
+   "ninety-eight",
+   "noventa y ocho",
+   "doksan sekiz"
   ],
   "quatre-vingts": [
    "eighty",
@@ -6064,6 +6259,11 @@
    "devuelva",
    "geri verin"
   ],
+  "rendez-vous": [
+   "appointment",
+   "cita",
+   "randevu"
+  ],
   "rentre": [
    "goes home, come home",
    "vuelve a casa",
@@ -6090,9 +6290,9 @@
    "tekrarlıyor, prova yapıyor"
   ],
   "reste": [
-   "stays, stay",
-   "se queda, quédate",
-   "kalıyor, kal"
+   "stay",
+   "quédate",
+   "kal"
   ],
   "réuni": [
    "brought together",
@@ -6184,6 +6384,11 @@
    "sábado",
    "cumartesi"
   ],
+  "sans doute": [
+   "probably",
+   "seguramente",
+   "herhalde"
+  ],
   "sans": [
    "without",
    "sin",
@@ -6235,9 +6440,9 @@
    "kokuyorlar"
   ],
   "sent": [
-   "smells, feels",
-   "huele, siente",
-   "kokuyor, hissediyor"
+   "smells of",
+   "huele a",
+   "kokuyor"
   ],
   "sept": [
    "seven",
@@ -6285,9 +6490,9 @@
    "şurup"
   ],
   "si": [
-   "if, so",
-   "si, tan",
-   "eğer, o kadar"
+   "if",
+   "si",
+   "eğer"
   ],
   "six": [
    "six",
@@ -6325,7 +6530,7 @@
    "-dirler"
   ],
   "sort": [
-   "goes out",
+   "comes out",
    "sale",
    "çıkıyor"
   ],
@@ -6363,6 +6568,11 @@
    "sure; \"bien sûr\": of course",
    "seguro; « bien sûr »: claro",
    "emin; « bien sûr »: tabii ki"
+  ],
+  "surtout pas": [
+   "definitely not",
+   "de ninguna manera",
+   "sakın, kesinlikle hayır"
   ],
   "surtout": [
    "above all",
@@ -6449,6 +6659,16 @@
    "todos",
    "hepsi, bütün"
   ],
+  "tout va bien": [
+   "everything's fine",
+   "todo va bien",
+   "her şey yolunda"
+  ],
+  "tout bas": [
+   "very quietly",
+   "muy bajito",
+   "çok hafif, kısık sesle"
+  ],
   "tout le monde": [
    "everybody",
    "todo el mundo",
@@ -6488,6 +6708,11 @@
    "thirty",
    "treinta",
    "otuz"
+  ],
+  "trente-neuf": [
+   "thirty-nine",
+   "treinta y nueve",
+   "otuz dokuz"
   ],
   "très": [
    "very",
@@ -6529,6 +6754,11 @@
    "encontrado",
    "bulunmuş"
   ],
+  "tu vas bien": [
+   "are you well?",
+   "¿estás bien?",
+   "iyi misin?"
+  ],
   "tuer": [
    "to kill",
    "matar",
@@ -6543,6 +6773,11 @@
    "pipes",
    "tuberías",
    "borular"
+  ],
+  "un peu": [
+   "a little, a bit",
+   "un poco",
+   "biraz"
   ],
   "une": [
    "a, one",
@@ -6583,6 +6818,11 @@
    "goes, is going to",
    "va",
    "gidiyor, -ecek"
+  ],
+  "vas-y": [
+   "go ahead",
+   "anda, ve",
+   "hadi, git"
   ],
   "vendanges": [
    "grape harvest",
@@ -6750,9 +6990,9 @@
    "doğru, gerçek"
   ],
   "vue": [
-   "view, seen",
+   "view",
    "vista",
-   "manzara, görülmüş"
+   "manzara"
   ],
   "vu": [
    "seen",
@@ -6763,6 +7003,496 @@
    "there; \"il y a\": there is",
    "ahí; « il y a »: hay",
    "orada; « il y a »: var"
+  ]
+ },
+ "selon": {
+  "je vous en prie": [
+   [
+    "entrez, je vous en prie",
+    "please (come in)",
+    "por favor (pase)",
+    "lütfen (buyurun)"
+   ]
+  ],
+  "loge": [
+   [
+    "je loge",
+    "I'm staying",
+    "me alojo",
+    "kalıyorum"
+   ]
+  ],
+  "marché": [
+   [
+    "j'ai marché",
+    "walked",
+    "caminado",
+    "yürümüş"
+   ]
+  ],
+  "partie": [
+   [
+    "fais partie de",
+    "\"faire partie de\": to be part of",
+    "« faire partie de »: ser parte de",
+    "« faire partie de »: -in bir parçası olmak"
+   ]
+  ],
+  "fait": [
+   [
+    "ça vous fait",
+    "comes to",
+    "son (en total)",
+    "ediyor, tutuyor"
+   ],
+   [
+    "il fait un concert",
+    "is giving (a concert)",
+    "da (un concierto)",
+    "(konser) veriyor"
+   ],
+   [
+    "le jazz fait vendre",
+    "makes",
+    "hace",
+    "sattırıyor (« faire vendre »)"
+   ],
+   [
+    "que fait la police",
+    "is doing",
+    "hace",
+    "yapıyor"
+   ],
+   [
+    "fait quoi",
+    "done",
+    "hecho",
+    "yapmış"
+   ],
+   [
+    "fait ça",
+    "done",
+    "hecho",
+    "yapmış"
+   ]
+  ],
+  "il faut": [
+   [
+    "il faut quelqu'un",
+    "we need",
+    "hace falta",
+    "lazım"
+   ]
+  ],
+  "reste": [
+   [
+    "le reste",
+    "rest",
+    "resto",
+    "gerisi, kalanı"
+   ],
+   [
+    "ce qui reste",
+    "is left",
+    "queda",
+    "kalıyor"
+   ],
+   [
+    "il reste",
+    "there is… left",
+    "queda, quedan",
+    "kaldı, var"
+   ],
+   [
+    "il en reste",
+    "is left",
+    "queda",
+    "kaldı"
+   ],
+   [
+    "ne me reste",
+    "is left",
+    "queda",
+    "kaldı"
+   ],
+   [
+    "ne nous reste",
+    "are left",
+    "quedan",
+    "kaldı"
+   ]
+  ],
+  "que": [
+   [
+    "n'attend plus que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "livre que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "nous reste que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "manque que",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "à personne que",
+    "that",
+    "que",
+    "ki, -diğini"
+   ],
+   [
+    "plus utile que",
+    "than",
+    "que",
+    "-den (daha)"
+   ],
+   [
+    "et que fait",
+    "what",
+    "qué",
+    "ne"
+   ]
+  ],
+  "qu'": [
+   [
+    "me reste qu'",
+    "only (\"ne… que\")",
+    "solo (« ne… que »)",
+    "sadece (« ne… que »)"
+   ],
+   [
+    "moins cher qu'",
+    "than",
+    "que",
+    "-den (daha)"
+   ],
+   [
+    "est-ce qu'il",
+    "that",
+    "que",
+    "ki"
+   ],
+   [
+    "ce qu'il",
+    "\"ce qu'\": what",
+    "« ce qu' »: lo que",
+    "« ce qu' »: -diği (şey)"
+   ]
+  ],
+  "plus": [
+   [
+    "le plus",
+    "most",
+    "más",
+    "en"
+   ],
+   [
+    "n'attend plus",
+    "\"n'attend plus que\": only waiting for",
+    "« n'attend plus que »: solo falta",
+    "« n'attend plus que »: sadece … bekleniyor"
+   ],
+   [
+    "y a plus",
+    "no more, no longer",
+    "ya no",
+    "artık yok"
+   ],
+   [
+    "parlent plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "dors plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "n'écoute plus",
+    "no longer",
+    "ya no",
+    "artık (değil)"
+   ],
+   [
+    "plus une seule",
+    "not (one more)",
+    "ni (una más)",
+    "artık (tek bir) … yok"
+   ],
+   [
+    "plus de trompette",
+    "no more",
+    "no más",
+    "artık yok"
+   ],
+   [
+    "plus pour longtemps",
+    "not (much longer)",
+    "no (por mucho tiempo)",
+    "(uzun) sürmez"
+   ]
+  ],
+  "à demain": [
+   [
+    "jusqu'à demain",
+    "(until) tomorrow",
+    "(hasta) mañana",
+    "yarın(a kadar)"
+   ]
+  ],
+  "si": [
+   [
+    "parle si mal",
+    "so",
+    "tan",
+    "o kadar"
+   ]
+  ],
+  "venez": [
+   [
+    "venez d'emménager",
+    "\"venir de\": to have just",
+    "« venir de »: acabar de",
+    "« venir de »: daha yeni … yapmış olmak"
+   ]
+  ],
+  "on": [
+   [
+    "on m'a",
+    "someone",
+    "alguien",
+    "biri, birileri"
+   ]
+  ],
+  "déjà": [
+   [
+    "numéro, déjà",
+    "again? (I've forgotten)",
+    "¿…, que se me olvidó?",
+    "neydi? (unuttum da)"
+   ]
+  ],
+  "enfin": [
+   [
+    "mais enfin",
+    "honestly!",
+    "¡pero bueno!",
+    "yahu, ama!"
+   ],
+   [
+    "enfin,",
+    "well, I mean",
+    "bueno, o sea",
+    "yani"
+   ],
+   [
+    "enfin…",
+    "well, I mean",
+    "bueno, o sea",
+    "yani"
+   ]
+  ],
+  "bien": [
+   [
+    "c'est bien mon salon",
+    "indeed, really",
+    "sí, en efecto",
+    "gerçekten"
+   ],
+   [
+    "faut bien que",
+    "(insists: \"I do have to\")",
+    "(insiste: « es que tengo que »)",
+    "(vurgular: « mecburum »)"
+   ]
+  ],
+  "bon": [
+   [
+    "bon…",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ],
+   [
+    "bon,",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ],
+   [
+    "^bon.",
+    "well, right",
+    "bueno",
+    "peki, eh"
+   ]
+  ],
+  "encore": [
+   [
+    "encore une !",
+    "another",
+    "otra",
+    "bir… daha"
+   ],
+   [
+    "sais pas encore",
+    "(not) yet",
+    "todavía",
+    "henüz"
+   ]
+  ],
+  "mot": [
+   [
+    "lu le mot",
+    "note",
+    "nota",
+    "not"
+   ]
+  ],
+  "note": [
+   [
+    "je note",
+    "I'm writing it down",
+    "apunto",
+    "not alıyorum"
+   ]
+  ],
+  "passe": [
+   [
+    "se passe",
+    "\"qu'est-ce qui se passe ?\": what's going on?",
+    "« qu'est-ce qui se passe ? »: ¿qué pasa?",
+    "« qu'est-ce qui se passe ? »: ne oluyor?"
+   ]
+  ],
+  "personne": [
+   [
+    "une personne",
+    "person",
+    "persona",
+    "kişi, insan"
+   ],
+   [
+    "cette personne",
+    "person",
+    "persona",
+    "kişi"
+   ],
+   [
+    "même personne",
+    "person",
+    "persona",
+    "kişi"
+   ],
+   [
+    "seule personne",
+    "person",
+    "persona",
+    "kişi"
+   ]
+  ],
+  "place": [
+   [
+    "de la place",
+    "room, space",
+    "lugar, espacio",
+    "yer"
+   ]
+  ],
+  "sort": [
+   [
+    "sort sa trompette",
+    "takes out",
+    "saca",
+    "çıkarıyor"
+   ]
+  ],
+  "monté": [
+   [
+    "monté vos colis",
+    "taken upstairs",
+    "subido",
+    "yukarı taşımış"
+   ],
+   [
+    "monté six bouteilles",
+    "taken upstairs",
+    "subido",
+    "yukarı taşımış"
+   ]
+  ],
+  "vue": [
+   [
+    "jamais vue",
+    "seen",
+    "visto",
+    "görmüş"
+   ]
+  ],
+  "bonne": [
+   [
+    "la bonne poubelle",
+    "right",
+    "correcta",
+    "doğru"
+   ]
+  ],
+  "de": [
+   [
+    "de l'eau",
+    "\"de l'eau\": some water",
+    "« de l'eau »: agua",
+    "« de l'eau »: (biraz) su"
+   ],
+   [
+    "de la terre",
+    "\"de la terre\": some soil",
+    "« de la terre »: tierra",
+    "« de la terre »: (biraz) toprak"
+   ],
+   [
+    "de la tarte",
+    "\"de la tarte\": some tart",
+    "« de la tarte »: tarta",
+    "« de la tarte »: (biraz) turta"
+   ]
+  ],
+  "là": [
+   [
+    "mais là,",
+    "right now",
+    "ahora",
+    "şu an"
+   ],
+   [
+    "colis-là",
+    "\"ces… -là\": those",
+    "« ces… -là »: esos",
+    "« ces… -là »: şu"
+   ]
+  ],
+  "où": [
+   [
+    "la journée où",
+    "when",
+    "en que",
+    "-diği (an)"
+   ]
   ]
  },
  "remarques": {

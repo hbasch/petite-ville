@@ -75,7 +75,7 @@ Il n’y a ni violence ni échec définitif. Une erreur fait réagir le personna
 ### Comment on apprend
 
 - **Comprendre avant de parler.** On répond d’abord par un geste ou un objet, puis par une phrase, puis au micro.
-- **On touche un mot, on a son sens** (fait le 25 décembre dans les trois villes : environ 3 000 mots, avec une règle en une ligne quand elle aide).
+- **On touche un mot, on a son sens** (fait le 25 décembre dans les trois villes : environ 3 000 mots, avec une règle en une ligne quand elle aide). Le sens montré est toujours celui du mot dans la phrase touchée, jamais une liste de dictionnaire : dans « you're on the till », « till » est la caisse.
 - **On reconstruit la phrase.** Plusieurs fois par chapitre, le joueur remet lui-même dans l’ordre une phrase déjà vue, ou la dit au micro, au lieu de la lire (123 phrases sur les neuf chapitres). Se tromper ne coûte rien. Un réglage permet de s’en passer.
 - **La traduction s’efface** quand tous les mots d’une réplique ont déjà été vus ; on la touche pour vérifier.
 - **La fin d’un chapitre dit ce qu’on sait faire**, en quatre points, avant la liste des mots.
@@ -152,6 +152,18 @@ Ville ajoutée le 24 décembre à la demande de l'utilisateur, **pour lui-même*
 Les trois premières aides servent aussi à Édimbourg, Coyoacán, Montmartre et Istanbul depuis le 25 décembre (choix de Claude après « Continue à améliorer globalement », à juger par l'utilisateur). Les sept bougies restent à Stockholm.
 
 Un relecteur mexicain et un relecteur français vérifieront la langue et les détails culturels avant toute voix.
+
+### Perugia · « La cioccolateria chiusa » · italien
+
+Ville ajoutée le 25 décembre à la demande de l'utilisateur (« fais-moi une version italienne avec 3 chapitres et une ville genre Perugia, petite ville »). Quartier inventé, Borgo Sant'Angelo, inspiré de Pérouse : palais, marches en éventail, arc étrusque, tour de l'horloge, collines d'Ombrie. Aides en français, anglais et espagnol. Un seul niveau, débutant. La ville, l'histoire, le niveau et l'absence de voix sont des choix de Claude, à juger par lui.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. La chocolaterie fermée | Une lettre sans nom promet un travail chez Rosa, mais la chocolaterie est fermée et Rosa n'a rien écrit. Papier bleu, trois acheteurs, trois écritures, et un cachet daté d'un dimanche, jour où la poste est fermée : c'est Brunella, la sœur de Rosa. Elles ne se parlent plus depuis dix ans | Se présenter, tu et vous, commander, un prix, qui, où, quoi, pourquoi | Jouable, sans voix |
+| 2. Les deux sœurs | La recette du « Grifo » est déchirée en deux, chaque sœur accuse l'autre d'avoir pris la casserole de leur mère. On porte les messages. Le bruit des nuits de pluie, entendu au chapitre 1, mène à la tour : Leo avait emprunté la casserole pour une fuite, puis n'a plus osé le dire | Porter un message, raconter au passé, décrire un objet, suivre un chemin | Jouable, sans voix |
+| 3. Le Griffon | Il manque « le secret ». Chacun se souvient d'un goût différent : la mère demandait « Come stai? » et faisait le chocolat pour la personne. Au dos des deux moitiés réunies : « Chiedi. E ascolta. » On ouvre le jour de la fête, et une dernière lettre dit « Resta » | Demander et dire comment on va, les goûts, servir des clients, les jours | Jouable, sans voix |
+
+**Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix italienne.
 
 ## La maison et le potager
 
@@ -309,4 +321,5 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Aucune clé secrète dans le dépôt ni dans la page ; ne jamais en taper une à la place de l'utilisateur.
 - Rien n'est publié sur les réseaux sans son accord.
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
+- **Perugia (italien, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Perugia » plus haut.
 - **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, deux chapitres : « Le secret du samovar » (vu ou entendu dire, -di et -miş) et « La boîte fermée à clé » (25/12 : rapporter fidèlement les paroles des autres). Sans voix, sa décision. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

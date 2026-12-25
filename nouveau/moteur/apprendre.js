@@ -28,16 +28,16 @@ export function commencer(c, jeu, outils) {
 }
 /* une phrase en morceaux : a ce qui précède le premier mot (« ¿ »), t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då », « s'il vous plaît ») reste d'un bloc.
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
-const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
+const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {
     let j = Math.min(l.length - 1, i + 3); while (j > i && !C.t.mots[clef(phrase.slice(l[i].index, fin(l[j])))]) j--;
-    const x = phrase.slice(l[i].index, fin(l[j])), m = clef(x); out.push({ a: i ? '' : phrase.slice(0, l[0].index), t: x, m: C.t.mots[m] ? m : null, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
+    const x = phrase.slice(l[i].index, fin(l[j])), m = clef(x); out.push({ a: i ? '' : phrase.slice(0, l[0].index), t: x, m: C.t.mots[m] ? m : null, p: l[i].index, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
   } return out;
 }
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
@@ -50,16 +50,20 @@ export function entendre(k, textes) {
   cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
   $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
 }
-function mot(texte, m, touche) {
-  const b = el('span', { className: 'mot', textContent: texte }), souris = e => e.pointerType === 'mouse'; b.onpointerenter = e => souris(e) && gloser(b, m); b.onpointerleave = e => souris(e) && cacher(); if (!touche) return b;
-  b.tabIndex = 0; b.setAttribute('role', 'button'); b.onclick = () => gloser(b, m); b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); gloser(b, m); } }; return b;
+/* le sens d'un mot dans cette phrase-là : « till » est « la caisse » dans « on the till ». « selon » donne, pour un mot, les bouts de phrase où il change de sens (« ^ » : le début de la phrase) ; sinon, son sens du lexique. p : la place du mot */
+function sens(m, phrase, p) {
+  const f = '^' + clef(phrase), s = C.t.selon?.[m]?.find(([x]) => { for (let d = f.indexOf(x); d >= 0; d = f.indexOf(x, d + 1)) if (d <= p + 1 && p + 1 < d + x.length) return true; }); return s ? s.slice(1) : C.t.mots[m];
 }
-const habille = (texte, touche) => morceaux(texte).flatMap(({ a, t: x, m, s }) => [a, m ? mot(x, m, touche) : x, s]);
+function mot(texte, m, touche, q) {
+  const b = el('span', { className: 'mot', textContent: texte }), souris = e => e.pointerType === 'mouse'; b.onpointerenter = e => souris(e) && gloser(b, m, q); b.onpointerleave = e => souris(e) && cacher(); if (!touche) return b;
+  b.tabIndex = 0; b.setAttribute('role', 'button'); b.onclick = () => gloser(b, m, q); b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); gloser(b, m, q); } }; return b;
+}
+const habille = (texte, touche) => morceaux(texte).flatMap(({ a, t: x, m, p, s }) => [a, m ? mot(x, m, touche, sens(m, texte, p)) : x, s]);
 /* la phrase est écrite : chaque mot s'ouvre au toucher. Dans les réponses, seulement au survol : les toucher, c'est répondre */
 document.addEventListener('ecrit', () => { const d = $('#dit'); if (traduit() && d.lang === C.t.langue) d.replaceChildren(...habille(d.textContent, true)); });
 export function reponses() { if (traduit()) for (const b of document.querySelectorAll('#reponses .rep')) if (b.firstChild?.nodeType === 3) b.firstChild.replaceWith(...habille(b.firstChild.data, false)); }
-function gloser(b, m) {
-  const i = langueAide(), q = C.t.mots[m], note = C.t.remarques[m]?.[i], g = $('#glose') || document.body.appendChild(el('div', { id: 'glose' })); g.setAttribute('role', 'tooltip'); g.lang = J.E.aide;
+function gloser(b, m, q) {
+  const i = langueAide(), note = C.t.remarques[m]?.[i], g = $('#glose') || document.body.appendChild(el('div', { id: 'glose' })); g.setAttribute('role', 'tooltip'); g.lang = J.E.aide;
   g.replaceChildren(el('b', { textContent: beau(m), lang: C.t.langue }), ...(C.t.selit === J.E.aide ? [el('em', { textContent: q[C.t.aides.length] })] : []), el('span', { textContent: q[i] }), ...(note ? [el('small', { textContent: note })] : [])); g.classList.add('la');
   const r = b.getBoundingClientRect(), x = r.left + r.width / 2, w = g.offsetWidth / 2 + 8, X = Math.max(w, Math.min(innerWidth - w, x)), haut = r.top - g.offsetHeight - 14; g.classList.toggle('dessous', haut < 6); g.style.left = X + 'px'; g.style.top = (haut < 6 ? r.bottom + 12 : haut) + 'px'; g.style.setProperty('--x', x - X + 'px');
 }
