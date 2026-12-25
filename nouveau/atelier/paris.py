@@ -1,5 +1,5 @@
 """Paris, Montmartre : façades crème, toits de zinc, grand escalier, Sacré-Cœur au-dessus."""
-from kit import *
+from kit import *; from mobilier import *
 G = [(-24.5, -1.6), (-16.5, 5.4), (-7.6, 7.4), (.6, 7.6)]; D = [(6.4, 7.6), (13.4, 6.6), (24.5, -.6)]
 def immeuble(B, a, b, etages, c, bout, nb, h0=3.35, fh=2.65, volet='#8fa6ac', fleurs=(), chem=(1, 1), balcons=True, lierre=None):
     M, w = place(*a, *b); B.pousse(M); w -= .06; tr = [(-w / 2 + w * (k + .5) / nb - .48, -w / 2 + w * (k + .5) / nb + .48, h0 + .5 + e * fh, h0 + .5 + e * fh + 1.9) for e in range(etages) for k in range(nb)]; haut = h0 + etages * fh + .25
@@ -55,25 +55,17 @@ def construire(B):
     escalier(B, 3.5, 5.76, 7.75, 20, .4, .16, '#cbbfa8')
     B.pousse(Matrix.Translation((0, 0, 1.0))); [reverbere(B, x, 7.67, 2.35, '#24302c') for x in (.77, 6.23)]; B.tire()   # sur les piles, de part et d'autre des marches
     trottoir(B, G, 1.7, '#cdc4b4', '#a8a49c'); trottoir(B, D, 1.7, '#cdc4b4', '#a8a49c'); paves(B, -26, 26, -14, 8, ('#8f8b88', '#a09a92', '#7f7f82', '#aaa196'), .24, .2, arcs=True)
-    # fontaine Wallace
-    v = '#1f5a48'; fx, fy = -3.2, .6; B.tour('pierre', fx, fy, 0, [(.85, 0), (.85, .16), (.6, .17), (.6, .3)], '#cbbfa8', 8, False); B.tour('peinture', fx, fy, .3, [(.42, 0), (.42, .15), (.3, .25), (.33, .75), (.45, .85), (.45, .95), (.3, .96)], v, 8, False)
-    for k in range(4): a = math.pi / 4 + k * math.pi / 2; B.tour('peinture', fx + .3 * math.cos(a), fy + .3 * math.sin(a), 1.25, [(.07, 0), (.11, .3), (.07, .55), (.1, .75), (.09, .9), (.03, 1.02)], v, 10)
-    B.tour('peinture', fx, fy, 2.25, [(.46, 0), (.5, .08), (.44, .16), (.36, .4), (.2, .62), (.08, .7), (.1, .85), (.02, 1.05)], v, 20); B.obstacle(fx, fy, .95)
-    # colonne Morris
-    mx, my = 9.0, 1.2; B.tour('peinture', mx, my, 0, [(.72, 0), (.72, .3), (.62, .34), (.62, 2.6), (.74, 2.64), (.8, 2.8)], v, 28); B.tour('peinture', mx, my, 2.8, [(.95, 0), (.92, .1), (.6, .35), (.3, .8), (.1, 1.0), (.12, 1.15), (.02, 1.4)], v, 28); B.obstacle(mx, my, .85); B.obstacle(mx, my - .3, .7)
-    for k, (c1, t) in enumerate((('#e9c46a', 'BAL'), ('#c8453a', 'CHAT'), ('#f3ead8', 'JAZZ'), ('#5f9aa8', 'OPÉRA'))):
-        a = -math.pi / 2 + (k - 1.5) * .85; B.pousse(Matrix.Translation((mx, my, 0)) @ Matrix.Rotation(a + math.pi / 2, 4, 'Z')); q = [(.64 * math.sin(u), -.64 * math.cos(u)) for u in np.linspace(-.38, .38, 7)]
-        B.add('mat', [(x, y, z) for z in (.6, 2.4) for x, y in q], [[i, i + 1, i + 8, i + 7] for i in range(6)], c1); B.texte('mat', t, lim, 0, -.655, 2.0, .22, '#2a2420', .42, .004); B.boule('mat', 0, -.64, 1.3, .2, ('#7a2f4a', '#2a2420', '#d9864a', '#fbf3e0')[k], (1, .15, 1.4)); B.tire()
-    vert = ('#6f9a3e', '#8bb34d', '#577f34', '#a4c25c'); arbre(B, -12.3, 1.3, 5.2, 1.85, vert); arbre(B, 14.6, 1.2, 4.9, 1.7, ('#f3b6c8', '#f9d3dc', '#ec9ab4', '#ffffff'), n=1800)
+    fontaine_wallace(B, -3.2, .6)
+    colonne_morris(B, 9.0, 1.2)
+    vert = ('#6f9a3e', '#8bb34d', '#577f34', '#a4c25c'); arbre(B, -12.3, 1.3, 5.2, 1.85, vert); arbre(B, 14.6, 1.2, 4.9, 1.7, ('#f3b6c8', '#f9d3dc', '#ec9ab4', '#ffffff'), n=1800, port='nuage')
     reverbere(B, -9.4, 2.2, 3.3, '#24302c'); reverbere(B, -6.6, 3.0, 3.3, '#24302c'); reverbere(B, 11.8, 3.0, 3.3, '#24302c')
     for x, y, c in ((-6.0, 4.6, '#b5322c'), (-4.0, 4.7, '#2c6f5a'), (-1.9, 4.8, '#b5322c'), (0.2, 4.8, '#2c6f5a'), (-1.0, 3.3, '#b5322c')): table_cafe(B, x, y, '#fbf6ea', c)
-    velo(B, 8.3, 5.2, 0, -.12); banc(B, -12.3, -.1, 0, '#3f6b4a'); banc(B, 14.6, -.2, 0, '#3f6b4a'); etal(B, -16.4, -2.6, .55, '#6b7f4a', '#fbf6ea'); etal(B, 18.4, -3.0, -.6, '#c9607a', '#fbf6ea', 2.0); ardoise_menu(B, -8.4, 5.0, .1, 'Menu'); ardoise_menu(B, 2.0, 5.6, -.1, 'Crêpes')
-    # chevalet de peintre
-    ex, ey = 4.6, 1.4; [B.tube('bois', [(ex + a, ey + b, 0), (ex, ey + .05, 1.6)], .022, '#a5784a') for a, b in ((-.38, -.1), (.38, -.1), (0, .5))]; B.pousse(Matrix.Translation((ex, ey - .06, .75)) @ Matrix.Rotation(-.12, 4, 'X')); B.box('mat', 0, 0, 0, .95, .04, .7, '#fbf6ea', .01); B.add('mat', [(-.44, -.025, .04), (.44, -.025, .04), (.44, -.025, .32), (-.44, -.025, .25)], [[0, 1, 2, 3]], '#8fae5a'); B.add('mat', [(-.44, -.026, .25), (.44, -.026, .32), (.44, -.026, .66), (-.44, -.026, .66)], [[0, 1, 2, 3]], '#a9cfe2'); B.boule('mat', .05, -.02, .36, .11, '#ffffff', (1, .1, 1.4)); [B.boule('mat', .05 + s * .17, -.02, .32, .06, '#ffffff', (1, .1, 1.3)) for s in (-1, 1)]; B.tire(); B.obstacle(ex, ey, .55)
+    velo(B, 8.3, 5.2, 0, -.12); banc(B, -12.3, -.1, 0, '#3f6b4a'); banc(B, 14.6, -.2, 0, '#3f6b4a'); etal(B, -16.4, -2.6, .55, '#6b7f4a', '#fbf6ea', paniers='paris'); etal(B, 18.4, -3.0, -.6, '#c9607a', '#fbf6ea', 2.0, 'primeurs'); ardoise_menu(B, -8.4, 5.0, .1, 'Menu'); ardoise_menu(B, 2.0, 5.6, -.1, 'Crêpes')
+    chevalet_peintre(B, 4.6, 1.4)
     for x, y in ((9.6, 6.2), (12.9, 5.2), (-15.4, 3.7), (-7.3, 6.2), (-.1, 6.45), (7.2, 6.75), (17.2, 2.5)): pot(B, x, y, .26, .42, rnd.choice((('#e0567a', '#ffffff'), ('#e9432f', '#ff7a5a'), ('#a884d8', '#ffffff'))), rnd.choice(('#b8623c', '#5a7f86', '#d8cdb8')))
     g = ('#fff3cf', '#ffe2a0'); fanions(B, (-6.6, 3.0, 3.7), (.77, 7.67, 3.55), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 18); fanions(B, (6.23, 7.67, 3.55), (11.8, 3.0, 3.7), ('#2c4f86', '#fbf6ea', '#c8372f'), .5, 16)
+    muret_fleuri(B, ('#a884d8', '#ffffff', '#e0567a', '#c5a6ea'))
     for s in (-1, 1):
         for k in range(3): B.box('pierre', s * 18, -8.6, k * .26, 12.8, .42, .25, nuance('#d5c9b2', .06), .03)
-        for k in range(20): B.feuilles(s * (12 + k * .62), -9.5, .75 + rnd.uniform(0, .3), rnd.uniform(.45, .7), ('#5c8c45', '#7bab57', '#4a7638', '#93b85f'), 300, .1, fleurs=(rnd.choice(('#a884d8', '#ffffff', '#e0567a', '#c5a6ea')),), nf=90)
     arriere(B); sacre_coeur(B)
 INFOS = dict(cle='paris', jour=dict(az=-145, el=40, force=4.4, sol='#ffe8c4', ciel=('#a9d2ea', '#f6ecd9'), amb='#b4cfe8', brume='#e6e8e6'), soir=dict(ciel=('#2c4274', '#eaa088'), brume='#75709c'), marche=[[-19, 18.5], [-7.6, 5.9]])

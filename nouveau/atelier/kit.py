@@ -20,6 +20,13 @@ def _gab(seg):
     if seg: bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.5, segments=seg, profile=.5, affect='EDGES')
     v = np.array([x.co[:] for x in bm.verts]); f = [[q.index for q in p.verts] for p in bm.faces]; bm.free()
     s = np.sign(v); return s, (v - s * .5) / .5 if seg else s * 0, f
+def lisse_(P, m, boucle=False):
+    """courbe douce par tous les points donnés (Catmull-Rom), m points ajoutés entre deux"""
+    P = [np.array(p, float) for p in P]; n = len(P); R = []
+    for i in range(n - 1):
+        b, c = P[i], P[i + 1]; a = P[i - 1] if i else P[-2] if boucle else 2 * b - c; d = P[i + 2] if i < n - 2 else P[1] if boucle else 2 * c - b
+        for k in range(m + 1): t = k / (m + 1); R.append(tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)))
+    return R + [tuple(P[-1])]
 GAB = {k: _gab(k) for k in (0, 1, 2)}
 def _sph(n=2):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=n, radius=1)
@@ -66,7 +73,9 @@ class Chantier:
         if R is not None: v = v @ np.array(R).T
         s.add(mat, v + [x, y, z + h / 2], f, c)
     def prisme(s, mat, poly, y0, y1, c):
-        """polygone (x,z) extrudé entre y0 et y1"""
+        """polygone (x,z) extrudé entre y0 et y1 ; le sens du contour est indifférent"""
+        aire = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, [*poly[1:], poly[0]]))
+        if aire * (y1 - y0) < 0: poly = list(poly)[::-1]   # à l'envers, la face de devant serait cuite toute noire
         n = len(poly); v = [(x, y0, z) for x, z in poly] + [(x, y1, z) for x, z in poly]
         f = [list(range(n)), list(range(2 * n - 1, n - 1, -1))] + [[i, i + n, (i + 1) % n + n, (i + 1) % n] for i in range(n)]
         s.add(mat, v, f, c)
@@ -75,19 +84,43 @@ class Chantier:
         P = np.array(poly, float); n = len(P); e = np.roll(P, -1, 0) - P; e /= np.maximum(np.linalg.norm(e, axis=1), 1e-9)[:, None]; N = np.stack([-e[:, 1], e[:, 0]], 1); Np = np.roll(N, 1, 0)
         Q = P + b * (N + Np) / np.maximum(1 + (N * Np).sum(1), .3)[:, None]; v = [(*q, z0) for q in P] + [(*q, z1 - b) for q in P] + [(*q, z1) for q in Q]
         s.add(mat, v, [[k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i] for k in range(2) for i in range(n)] + [[2 * n + i for i in range(n)]], c)
-    def tour(s, mat, x, y, z, prof, c, n=16, lisse=True):
-        """profil (r,z) tourné autour de l'axe vertical"""
-        a = np.arange(n) * 2 * math.pi / n; v = []; f = []
-        for r, h in prof: v += [(x + r * math.cos(t), y + r * math.sin(t), z + h) for t in a]
-        for k in range(len(prof) - 1): f += [[k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i] for i in range(n)]
-        f.append(list(range(n))[::-1]); f.append([(len(prof) - 1) * n + i for i in range(n)]); s.add(mat, v, f, c, lisse)
-    def tube(s, mat, pts, r, c, n=8, r2=None):
-        P = [Vector(p) for p in pts]; v = []; f = []
+    def tour(s, mat, x, y, z, prof, c, n=16, lisse=True, fonds=True, rond=0, cote=None):
+        """profil (r,z) tourné autour de l'axe vertical. Une arête vive du profil (plus de 45°) reste vive ; fonds : ferme les deux bouts ;
+        rond : points ajoutés entre deux points du profil, pour une courbe douce ; cote(angle) multiplie le rayon (cannelures, festons) ; c peut donner une couleur par anneau"""
+        prof = [tuple(q) for q in prof]; multi = isinstance(c, list)
+        if rond: P = lisse_(prof, rond); c = [melange(c[int(i / (rond + 1))], c[min(len(c) - 1, int(i / (rond + 1)) + 1)], i % (rond + 1) / (rond + 1)) for i in range(len(P))] if multi else c; prof = P
+        a = np.arange(n) * 2 * math.pi / n; k_ = np.array([cote(t) for t in a]) if cote else np.ones(n); co, si = np.cos(a) * k_, np.sin(a) * k_
+        dr = [math.atan2(q[0] - p[0], q[1] - p[1]) if math.dist(p, q) > 1e-6 else None for p, q in zip(prof, prof[1:])]; v, col, f, haut = [], [], [], []; m = 0
+        def anneau(k):
+            nonlocal m
+            r, h = prof[k]; v.append(np.stack([x + r * co, y + r * si, np.full(n, z + h)], 1)); col.append(np.tile(lin(c[k]) if multi else lin(c), (n, 1))); m += 1; return m - 1
+        av = anneau(0)
+        for k in range(len(prof) - 1):
+            ap = anneau(k + 1); f += [[av * n + i, av * n + (i + 1) % n, ap * n + (i + 1) % n, ap * n + i] for i in range(n)]; av = ap
+            if lisse and k < len(prof) - 2 and dr[k] is not None and dr[k + 1] is not None and abs((dr[k + 1] - dr[k] + math.pi) % (2 * math.pi) - math.pi) > .79: av = anneau(k + 1)
+        for k, sens in ((0, -1), (len(prof) - 1, 1)):
+            if fonds and prof[k][0] > 1e-4: q = anneau(k); f.append([q * n + i for i in range(n)][::sens])
+        s.add(mat, np.concatenate(v), f, np.concatenate(col), lisse)
+    def tore(s, mat, x, y, z, R, r, c, n=24, k=8, ex=1., ey=1., cote=None):
+        """anneau couché"""
+        A, C = np.linspace(0, 2 * math.pi, n, False), np.linspace(0, 2 * math.pi, k, False); q = [cote(t) if cote else 1 for t in A]
+        s.add(mat, [(x + ex * (R * q[i] + r * math.cos(b)) * math.cos(t), y + ey * (R * q[i] + r * math.cos(b)) * math.sin(t), z + r * math.sin(b)) for i, t in enumerate(A) for b in C], [[i * k + j, ((i + 1) % n) * k + j, ((i + 1) % n) * k + (j + 1) % k, i * k + (j + 1) % k] for i in range(n) for j in range(k)], c, True)
+    def tube(s, mat, pts, r, c, n=8, r2=None, doux=0, bouts=False, plat=None):
+        """doux : points ajoutés entre deux points, pour une courbe sans cassure ; r : un rayon, ou un par point ; bouts : ferme les deux bouts ;
+        plat : (épaisseur relative, direction de l'épaisseur), pour une sangle ou un ruban"""
+        N0 = len(pts); R = list(r) if isinstance(r, (list, tuple)) else [r if r2 is None else r + (r2 - r) * i / (N0 - 1) for i in range(N0)]; q = [(*p, k) for p, k in zip(pts, R)]
+        if doux and N0 > 2: q = lisse_(q, doux, math.dist(pts[0], pts[-1]) < 1e-4)
+        P = [Vector(p[:3]) for p in q]; v = []; f = []; u = None; boucle = len(P) > 3 and (P[0] - P[-1]).length < 1e-4
         for i, p in enumerate(P):
-            t = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); u = t.orthogonal().normalized(); w = t.cross(u)
-            q = r if r2 is None else r + (r2 - r) * i / (len(P) - 1)
-            v += [tuple(p + (u * math.cos(k * 2 * math.pi / n) + w * math.sin(k * 2 * math.pi / n)) * q) for k in range(n)]
+            t = ((P[i + 1] if i < len(P) - 1 else P[1] if boucle else p) - (P[i - 1] if i else P[-2] if boucle else p)).normalized()
+            # le repère suit le tube : recalculé à chaque point, il tournerait d'un coup et pincerait le tube
+            if plat: u = Vector(plat[1]) - t * t.dot(Vector(plat[1]))
+            else: u = t.orthogonal() if u is None else u - t * u.dot(t)
+            if u.length < 1e-6: u = t.orthogonal()
+            u.normalize(); w = t.cross(u); e = plat[0] if plat else 1
+            v += [tuple(p + (u * math.cos(k * 2 * math.pi / n) * e + w * math.sin(k * 2 * math.pi / n)) * q[i][3]) for k in range(n)]
         for i in range(len(P) - 1): f += [[i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k] for k in range(n)]
+        if bouts: m = len(P) - 1; v += v[:n] + v[m * n:m * n + n]; f += [[(m + 1) * n + k for k in range(n)][::-1], [(m + 2) * n + k for k in range(n)]]
         s.add(mat, v, f, c, True)
     def boule(s, mat, x, y, z, r, c, e=(1, 1, 1), n=2): v, f = SPH[n]; s.add(mat, v * np.array(e) * r + [x, y, z], f, c, True)
     def feuilles(s, x, y, z, r, cols, n=900, t=.09, e=(1, 1, .85), fleurs=None, nf=0, plein=.55):
@@ -99,13 +132,55 @@ class Chantier:
         F = np.arange(tot * 4).reshape(-1, 4); C = np.array([lin(c) for c in cols])[g.integers(0, len(cols), tot)] * g.uniform(.75, 1.2, tot)[:, None]
         if nf: C[n:] = np.array([lin(c) for c in fleurs])[g.integers(0, len(fleurs), nf)]
         s.add('feuille', V, F, np.repeat(np.clip(C, 0, 1), 4, 0))
-    def texte(s, mat, t, police, x, y, z, h, c, larg=None, ep=.015):
-        """mot en relief, centré, face vers -y"""
-        cu = bpy.data.curves.new('t', 'FONT'); cu.body = t; cu.font = bpy.data.fonts.load(os.path.join(ICI, '..', 'polices', police), check_existing=True); cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = .03; cu.resolution_u = 3
+    def coeur_vert(s, x, y, z, r, c, e=(1, 1, .85), n=2):
+        """le cœur sombre d'un feuillage : on ne voit pas le jour à travers ; chaque sommet a sa nuance, pour s'effacer morceau par morceau devant le joueur"""
+        v, f = SPH[n]; g = np.random.default_rng(rnd.randrange(1 << 30)); s.add('feuille', v * np.array(e) * r * g.uniform(.82, 1.12, (len(v), 1)) + [x, y, z], f, np.clip(np.array(lin(c)) * g.uniform(.6, 1.45, (len(v), 1)), 0, 1))
+    def touffe(s, x, y, z, r, cols, n=200, t=.08, e=(1, 1, .85), coeur=None, devant=False):
+        """boule de feuillage pleine : un cœur sombre, et des feuilles pointues tournées vers le dehors, plus claires en haut. devant : rien au dos, que la caméra ne voit jamais"""
+        g = np.random.default_rng(rnd.randrange(1 << 30)); d = g.normal(size=(n * (2 if devant else 1), 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+        if devant: d = d[np.argsort(d[:, 1] - d[:, 2] * .3)[:n]]
+        P = d * g.uniform(.74, 1.02, n)[:, None] * r * np.array(e) + [x, y, z]; N = d + g.normal(size=(n, 3)) * .34 + [0, 0, .15]; N /= np.linalg.norm(N, axis=1)[:, None]
+        U = np.cross(N, g.normal(size=(n, 3))) + np.array([0, 0, -.35]); U -= N * (U * N).sum(1)[:, None]; U /= np.linalg.norm(U, axis=1)[:, None]; W = np.cross(N, U); T = t * g.uniform(.75, 1.25, n)[:, None]
+        V = np.stack([P - U * T * .8, P - W * T * .5 + N * T * .2, P + U * T * 1.2 - N * T * .15, P + W * T * .5 + N * T * .2], 1).reshape(-1, 3)
+        k = (.80 + .34 * (d[:, 2] * .5 + .5)) * g.uniform(.86, 1.14, n); C = np.array([lin(c) for c in cols])[g.integers(0, len(cols), n)] * k[:, None]
+        C = np.repeat(np.clip(C, 0, 1), 4, 0); C[0::4] *= .72; s.add('feuille', V, np.arange(n * 4).reshape(-1, 4), C)
+        s.coeur_vert(x, y, z, r * .7, coeur or tuple(q * .3 for q in lin(cols[-1])), e, 2 if r > .22 else 1)
+    def corolles(s, P, N, t, c, coeur='#f3c23c', petales=5, creux=.35):
+        """de vraies petites fleurs, en P, tournées vers N : pétales arrondis et cœur ; c : une couleur, ou une par fleur"""
+        P, N = np.asarray(P, float), np.asarray(N, float); n = len(P); g = np.random.default_rng(rnd.randrange(1 << 30)); N = N / np.linalg.norm(N, axis=1)[:, None]; U = np.cross(N, g.normal(size=(n, 3))); U /= np.linalg.norm(U, axis=1)[:, None]; W = np.cross(N, U); T = t * g.uniform(.85, 1.15, n)[:, None]
+        C = np.array([lin(q) for q in (c if isinstance(c, list) else [c] * n)]) * g.uniform(.9, 1.1, n)[:, None]; V, K, a0 = [], [], g.uniform(0, 6.28, n)
+        for k in range(petales):
+            q = lambda da, l, h: P + (U * np.cos(a0 + 2 * math.pi * k / petales + da)[:, None] + W * np.sin(a0 + 2 * math.pi * k / petales + da)[:, None]) * T * l + N * T * h
+            o = math.pi / petales; V.append(np.stack([P, q(-o * .86, .66, creux * .5), q(-o * .42, 1., creux), q(o * .42, 1., creux), q(o * .86, .66, creux * .5)], 1)); K.append(np.stack([C * .55, C * .92, np.minimum(C * 1.12, 1), np.minimum(C * 1.12, 1), C * .92], 1))
+        V = np.concatenate(V).reshape(-1, 3); s.add('feuille', V, np.arange(len(V)).reshape(-1, 5), np.clip(np.concatenate(K).reshape(-1, 3), 0, 1))
+        V = np.stack([P + U * T * .24 + N * T * .2, P + W * T * .24 + N * T * .2, P - U * T * .24 + N * T * .2, P - W * T * .24 + N * T * .2], 1).reshape(-1, 3); s.add('feuille', V, np.arange(len(V)).reshape(-1, 4), coeur)
+    def bouquet(s, x, y, z, r, cols, verts=('#4f7d3a', '#6a9a48', '#86b35a', '#3f6b33'), n=130, t=.05, nf=18, tf=.05, e=(1, 1, .85), coeur='#f3c23c', petales=5):
+        """feuillage fleuri : les fleurs vont par trois, en surface, devant et dessus ; une couleur domine"""
+        s.touffe(x, y, z, r, verts, n, t, e, devant=True); g = np.random.default_rng(rnd.randrange(1 << 30)); m = max(1, round(nf / 3)); a = (np.arange(m) * 2.4 + g.uniform(0, 6.28)); h = np.linspace(.97, .02, m); d = np.stack([np.sqrt(1 - h * h) * np.cos(a), np.sqrt(1 - h * h) * np.sin(a), h], 1); d[:, 1] = np.where(d[:, 1] > .45, -d[:, 1], d[:, 1])
+        d = np.repeat(d, 3, 0) + g.normal(size=(m * 3, 3)) * (.75 * tf / r + .06); d /= np.linalg.norm(d, axis=1)[:, None]; cols = list(cols); g.shuffle(cols); s.corolles(np.array([x, y, z]) + d * np.array(e) * r * 1.03, d + [0, -.15, .2], tf, [cols[0] if k // 3 % 4 or len(cols) == 1 else cols[1] for k in range(m * 3)], coeur, petales)
+    def texte(s, mat, t, police, x, y, z, h, c, larg=None, ep=.015, fin=3, autour=None):
+        """mot en relief, centré, face vers -y ; fin : finesse des courbes des lettres (1 : trois fois moins de triangles) ; autour : rayon d'un objet rond d'axe vertical en (x, y), que le mot épouse"""
+        cu = bpy.data.curves.new('t', 'FONT'); cu.body = t; cu.font = bpy.data.fonts.load(os.path.join(ICI, '..', 'polices', police), check_existing=True); cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = .03; cu.resolution_u = fin
         o = bpy.data.objects.new('t', cu); bpy.context.scene.collection.objects.link(o); bpy.context.view_layer.update(); me = o.to_mesh()
         v = np.array([q.co[:] for q in me.vertices]); f = [list(p.vertices) for p in me.polygons]; o.to_mesh_clear(); bpy.data.objects.remove(o)
         w = np.ptp(v[:, 0]); k = h / .72; k = min(k, larg / w) if larg else k
+        if autour: a, r = v[:, 0] * k / autour, autour + (v[:, 2] + .03) * ep / .06; return s.add(mat, np.stack([x + r * np.sin(a), y - r * np.cos(a), v[:, 1] * k + z], 1), f, c)
         s.add(mat, np.stack([v[:, 0] * k + x, y - (v[:, 2] + .03) * ep / .06, v[:, 1] * k + z], 1), f, c)
+    def rose(s, x, y, z, r, c, vers=(0, 0, 1), rangs=((5, 1., 0.), (5, .7, .3), (3, .42, .5))):
+        """fleur double : des rangs de pétales arrondis (combien, rayon, hauteur), foncés au cœur ; vers : où elle regarde"""
+        N = Vector(vers).normalized(); U = N.orthogonal().normalized(); W = N.cross(U); V, F, C, c = [], [], [], np.array(nuance(c, .06)); o = Vector((x, y, z)); a0 = rnd.uniform(0, 6)
+        for j, (n, R, h) in enumerate(rangs):
+            for i in range(n):
+                a, w, m, k = a0 + j * .6 + i * 2 * math.pi / n, math.pi / n * 1.12, len(V), rnd.uniform(.9, 1.1)
+                for t, q, e, g in ((0, .12, -.28, .5), (-.9, .66, -.05, .8), (-.42, 1, .12, 1.12), (.42, 1, .12, 1.12), (.9, .66, -.05, .8)): V.append(tuple(o + (U * math.cos(a + t * w) + W * math.sin(a + t * w)) * r * R * q + N * r * (h + e * (1.2 if j else .8)))); C.append(np.clip(c * k * g * (1 - .1 * j), 0, 1))
+                F.append([m, m + 1, m + 2, m + 3, m + 4])
+        s.add('feuille', np.array(V), F, np.array(C))
+    def feuille(s, base, vers, L, contour, c, tombe=.25, pli=.22):
+        """une grande feuille découpée : contour = (avancée, demi-largeur) en parts de la longueur L ; elle retombe au bout et se plie le long de la nervure"""
+        d = Vector(vers).normalized(); w = Vector((-d.y, d.x, 0)); w = w.normalized() if w.length > 1e-4 else Vector((1, 0, 0)); n = w.cross(d) * -1; n = -n if n.z < 0 else n; b = Vector(base); c = np.array(lin(c)); V, F, C = [], [], []
+        for u, v in contour: m = b + d * L * u - Vector((0, 0, tombe * L * u * u)); V += [tuple(m)] + [tuple(m + w * q * v * L + n * pli * abs(v) * L) for q in (-1, 1)]; C += [np.minimum(c * 1.35, 1), c * .92, c]
+        for i in range(len(contour) - 1): k = 3 * i; F += [[k, k + 3, k + 4, k + 1], [k, k + 2, k + 5, k + 3]]
+        s.add('feuille', np.array(V), F, np.array(C))
     def glb(s, nom, x, y, z, h, rot=0):
         av = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=os.path.join(RACINE, 'assets', nom + '.glb')); nv = [o for o in bpy.data.objects if o not in av]
         bpy.context.view_layer.update(); ms = [o for o in nv if o.type == 'MESH']; P = [o.matrix_world @ Vector(c) for o in ms for c in o.bound_box]
@@ -190,8 +265,8 @@ def vitrage(B, x, z, w, h, y, allume=.3, rideau=True):
             for s in (-1, 1): B.prisme('tissu', [(x + s * w / 2, z), (x + s * w / 2, z + h), (x + s * w * .06, z + h), (x + s * w * .36, z + h * .35), (x + s * w * .32, z)][::s], y - .03, y - .015, c)
         else: B.box('tissu', x, y - .025, z + h * rnd.uniform(.45, .7), w, .015, h * .5, c, 0)
 def jardiniere(B, x, y, z, w, cols, bac='#5b4636'):
-    B.box('bois', x, y, z, w, .2, .17, bac, .015)
-    for k in range(max(3, int(w / .2))): B.feuilles(x + (k + .5) / max(3, int(w / .2)) * w - w / 2, y - .02, z + .22, .15, ('#4f7d3a', '#6a9a48', '#3f6b33'), 60, .05, fleurs=cols, nf=45)
+    B.box('bois', x, y, z, w, .2, .17, bac, .015); B.box('bois', x, y, z + .14, w + .03, .23, .035, melange(bac, '#ffffff', .12), .01); n = max(3, int(w / .22))
+    for k in range(n): B.bouquet(x + (k + .5) / n * w - w / 2, y - .02, z + .21, .155 * rnd.uniform(.88, 1.12), cols, ('#4f7d3a', '#6a9a48', '#3f6b33'), 34, .055, 9, .042)
 
 def fen_guillotine(B, x, z, w, h, trim='#efe8da', cadre='#f6f2ea', fleurs=None):
     B.box('pierre', x, -.02, z - .14, w + .42, .34, .13, nuance(trim, .05), .02); B.box('pierre', x, .03, z + h, w + .4, .24, .24, nuance(trim, .05), .02)
@@ -244,8 +319,12 @@ def pot_peint(B, x, y, z, c, c2, e=1.): B.tour('peinture', x, y, z, [(.05 * e, 0
 def gateau(B, x, y, z, c, creme='#fff6ea'):
     B.tour('peinture', x, y, z, [(.05, 0), (.015, .02), (.015, .08), (.12, .09), (.12, .1)], '#f4f1ea', 16); B.tour('mat', x, y, z + .1, [(.095, 0), (.095, .05)], c, 16); B.tour('mat', x, y, z + .15, [(.099, 0), (.1, .012), (.095, .022)], creme, 16); B.tour('mat', x, y, z + .172, [(.09, 0), (.09, .04)], c, 16); B.tour('mat', x, y, z + .212, [(.095, 0), (.097, .015), (.085, .028)], creme, 16)
     for k in range(6): t = k * math.pi / 3 + .4; B.boule('peinture', x + .06 * math.cos(t), y + .06 * math.sin(t), z + .255, .018, '#c8283a', n=1)
-def theiere(B, x, y, z, c): B.boule('peinture', x, y, z + .075, .08, c, (1.15, 1.1, .9)); B.tour('peinture', x, y, z + .14, [(.045, 0), (.02, .02), (.02, .035), (.002, .045)], '#f3d9a0', 10); B.tube('peinture', [(x + .07, y, z + .06), (x + .12, y, z + .08), (x + .145, y, z + .13)], .016, c, 6, .009); B.tube('peinture', [(x - .08, y, z + .11), (x - .135, y, z + .1), (x - .125, y, z + .04), (x - .08, y, z + .04)], .009, c, 6)
-def tasse(B, x, y, z, c='#fbf8f1'): B.tour('peinture', x, y, z, [(.055, 0), (.06, .008)], c, 12); B.tour('peinture', x, y, z + .008, [(.024, 0), (.042, .05), (.036, .05)], c, 12)
+def theiere(B, x, y, z, c, simple=False):
+    B.tour('peinture', x, y, z, [(.045, 0), (.05, .008), (.082, .045), (.092, .08), (.078, .118), (.045, .138)], [melange(c, '#000000', .2), c, c, c, c, c], 12 if simple else 20, rond=0 if simple else 1); B.tour('peinture', x, y, z + .136, [(.05, 0), (.047, .012), (.02, .024), (.012, .03), (.018, .042), (.0, .054)], ['#f3d9a0'] * 6 if simple else [melange(c, '#ffffff', .2)] * 3 + ['#f3d9a0'] * 3, 10 if simple else 16, fonds=False)
+    d = 1 if simple else 3; B.tube('peinture', [(x + .075, y, z + .055), (x + .118, y, z + .068), (x + .132, y, z + .105), (x + .155, y, z + .132)], [.022, .018, .013, .012], c, 7, doux=d); B.tube('peinture', [(x - .075, y, z + .112), (x - .118, y, z + .118), (x - .138, y, z + .08), (x - .118, y, z + .042), (x - .08, y, z + .038)], .009, c, 6, doux=d)
+def tasse(B, x, y, z, c='#fbf8f1', simple=False):
+    if simple: B.tour('peinture', x, y, z, [(.055, 0), (.06, .008)], c, 12); B.tour('peinture', x, y, z + .008, [(.024, 0), (.042, .05), (.036, .05)], c, 12); return
+    B.tour('peinture', x, y, z, [(.03, 0), (.062, .001), (.071, .013), (.06, .008), (0, .007)], c, 18, fonds=False); B.tour('peinture', x, y, z + .008, [(.022, 0), (.026, .006), (.04, .03), (.045, .056), (.041, .056), (.038, .046)], c, 16, fonds=False); B.tour('mat', x, y, z + .05, [(.041, 0), (0, .001)], '#a5622b', 14, fonds=False); B.tube('peinture', [(x + .042, y, z + .052), (x + .066, y, z + .05), (x + .066, y, z + .028), (x + .034, y, z + .022)], .0055, c, 5, doux=2)
 def cageot(B, x, y, z, c, r=.042):
     for q in (-1, 1): B.box('bois', x, y + q * .13, z, .3, .015, .09, '#c79a63', .003); B.box('bois', x + q * .145, y, z, .015, .26, .1, '#b98a55', .003)
     [B.boule('peinture', x - .1 + u * .067, y - .085 + v * .085, z + .085 + (.03 if u in (1, 2) and v == 1 else 0) + rnd.uniform(-.008, .008), r, nuance(c, .15), n=1) for u in range(4) for v in range(3)]
@@ -309,11 +388,11 @@ def etalage(B, genre, x0, x1, z0, z1, y=.55):
             rang(.21, f)
         elif genre == 'cafe':
             if dernier: rang(.15, lambda x, k: bouteille(B, x, g, z, ('#2f6b45', '#7a2a2a', '#c98a3a', '#2f5f7a', '#e9e2c6')[(k + r) % 5], (.32, .27, .3)[k % 3]))
-            elif q: rang(.24, lambda x, k: (tasse(B, x, g, z), tasse(B, x, g, z + .055)) if k % 3 else theiere(B, x, g, z, '#c8d2d6'))
+            elif q: rang(.24, lambda x, k: (tasse(B, x, g, z, simple=True), tasse(B, x, g, z + .055, simple=True)) if k % 3 else theiere(B, x, g, z, '#c8d2d6', True))
             else: rang(.36, lambda x, k: gateau(B, x, g, z, '#8a5234') if k % 3 == 1 else (B.box('mat', x, g, z, .3, .24, .015, '#f4efe2', .004), [croissant(B, x + u, g, z + .015) for u in (-.075, .075)]))
         elif genre == 'the':
-            if q % 2: rang(.36, lambda x, k: gateau(B, x, g, z, ('#e9a0b4', '#f0cf7a')[k % 2]) if k % 2 else theiere(B, x, g, z, ('#4f8f8a', '#d98a9a')[k // 2 % 2]))
-            else: rang(.27, lambda x, k: theiere(B, x, g, z, ('#e9c46a', '#6f8fc0', '#d98a9a')[k // 3 % 3]) if k % 3 == 0 else (tasse(B, x, g, z), tasse(B, x, g, z + .055)))
+            if q % 2: rang(.36, lambda x, k: gateau(B, x, g, z, ('#e9a0b4', '#f0cf7a')[k % 2]) if k % 2 else theiere(B, x, g, z, ('#4f8f8a', '#d98a9a')[k // 2 % 2], True))
+            else: rang(.27, lambda x, k: theiere(B, x, g, z, ('#e9c46a', '#6f8fc0', '#d98a9a')[k // 3 % 3], True) if k % 3 == 0 else (tasse(B, x, g, z, simple=True), tasse(B, x, g, z + .055, simple=True)))
         elif genre == 'epicerie':
             if q == 0: rang(.34, lambda x, k: cageot(B, x, g, z, ('#d8402f', '#f0a02c', '#7fae3d', '#f2d13f', '#b03a5c')[(k + r) % 5]))
             else:
@@ -403,46 +482,105 @@ def pignon(B, w, z, h, col, redents=True, genre='pierre', ep=.3):
 
 # ---------------------------------------------------------------- mobilier
 def reverbere(B, x, y, h=3.1, c='#1f3a35', bras=False):
-    B.tour('metal', x, y, 0, [(.2, 0), (.2, .12), (.13, .2), (.11, .55), (.07, .62), (.05, .75), (.045, h - .35), (.08, h - .32), (.05, h - .25), (.05, h)], c, 14)
-    B.tour('metal', x, y, h, [(.06, 0), (.12, .05)], c, 6, False); B.tour('lueur', x, y, h + .05, [(.11, 0), (.17, .42)], '#ffd08a', 6, False)
+    B.tour('metal', x, y, 0, [(.2, 0), (.2, .05), (.17, .07), (.17, .14), (.12, .2), (.1, .5), (.125, .53), (.125, .57), (.075, .62), (.05, .75), (.045, h - .62), (.075, h - .6), (.075, h - .57), (.045, h - .55), (.045, h - .3), (.09, h - .1), (.13, h)], c, 14); B.tour('metal', x, y, .16, [(.15, 0), (.115, .34)], c, 8, False)
+    B.tube('metal', [(x - .3, y, h - .48), (x + .3, y, h - .48)], .016, c, 6); [(B.boule('metal', x + s * .31, y, h - .48, .03, c, n=1), B.tube('metal', [(x + s * .24, y, h - .48), (x + s * .2, y, h - .62), (x + s * .05, y, h - .7)], .012, c, 5, doux=2)) for s in (-1, 1)]
+    B.tour('metal', x, y, h, [(.13, -.01), (.14, .02), (.13, .055)], c, 6, False); B.tour('lueur', x, y, h + .05, [(.11, 0), (.17, .42)], '#ffd08a', 6, False)
     for k in range(6): t = k * math.pi / 3; B.tube('metal', [(x + .115 * math.cos(t), y + .115 * math.sin(t), h + .05), (x + .18 * math.cos(t), y + .18 * math.sin(t), h + .47)], .012, c, 5)
-    B.tour('metal', x, y, h + .47, [(.23, 0), (.2, .05), (.07, .2), (.05, .24), (.02, .33)], c, 6, False); B.lampe(x, y, h - .1, 55, '#ffb25e', .12); B.obstacle(x, y, .3)
-def boite_lettres(B, x, y): B.tour('peinture', x, y, 0, [(.24, 0), (.24, .12), (.2, .14), (.2, 1.18), (.25, 1.22), (.25, 1.29), (.18, 1.38), (.02, 1.42)], '#c4241c', 20); B.box('mat', x, y - .195, 1.0, .22, .03, .035, '#151515', .005); B.box('mat', x, y - .2, .68, .13, .02, .18, '#f4efe2', .004); B.obstacle(x, y, .4)
+    B.tour('metal', x, y, h + .47, [(.23, 0), (.2, .05), (.07, .2), (.05, .24)], c, 6, False); B.boule('metal', x, y, h + .74, .045, c); B.tour('metal', x, y, h + .77, [(.02, 0), (.004, .1)], c, 6); B.lampe(x, y, h - .1, 55, '#ffb25e', .12); B.obstacle(x, y, .3)
 def banc(B, x, y, rot=0, c='#6b4a30', m='#24302c'):
     B.pousse(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rot, 4, 'Z'))
     for k in range(4): B.box('bois', 0, -.2 + k * .125, .43, 1.7, .105, .045, nuance(c, .1), .012)
     for k in range(3): B.box('bois', 0, .27 + k * .025, .6 + k * .14, 1.7, .035, .11, nuance(c, .1), .012)
-    for s in (-.7, .7): B.box('metal', s, 0, .38, .05, .5, .05, m, .01); [B.box('metal', s, q, 0, .05, .06, .4, m, .01) for q in (-.2, .2)]; B.box('metal', s, .3, .4, .05, .05, .55, m, .01); B.box('metal', s, -.02, .66, .05, .5, .035, m, .01)
+    for s in (-.7, .7): B.tube('metal', [(s, -.3, .015), (s, -.24, .1), (s, -.23, .3), (s, -.2, .405), (s, .2, .405), (s, .27, .62), (s, .355, 1.02)], .024, m, 7, doux=2, bouts=True); B.tube('metal', [(s, .34, .015), (s, .26, .12), (s, .2, .4)], .024, m, 7, doux=2, bouts=True); B.tube('metal', [(s, -.2, .41), (s, -.27, .56), (s, -.2, .68), (s, .0, .67), (s, .3, .72)], .02, m, 7, doux=2)
     B.obstacle(-.5, 0, .45); B.obstacle(.5, 0, .45); B.tire()
 def pot(B, x, y, r=.26, h=.42, cols=('#e0567a', '#f6d860', '#ffffff'), c='#b8623c', f=.36):
-    B.tour('mat', x, y, 0, [(r * .7, 0), (r * .95, h * .85), (r * 1.08, h * .86), (r * 1.08, h), (r * .8, h)], nuance(c, .1), 14); B.feuilles(x, y, h + f * .6, f, ('#4f7d3a', '#6a9a48', '#86b35a', '#3f6b33'), 260, .07, fleurs=cols, nf=110 if cols else 0)
+    c = nuance(c, .1); B.tour('mat', x, y, 0, [(r * .78, 0), (r * .8, .025), (r * .66, .03), (r * .68, .045), (r * .95, h * .8), (r * 1.1, h * .82), (r * 1.13, h * .98), (r * .98, h), (r * .96, h - .05)], [melange(c, '#000000', .25)] * 3 + [melange(c, '#000000', .12), c, melange(c, '#ffffff', .1), melange(c, '#ffffff', .14), c, melange(c, '#000000', .3)], 18); B.tour('mat', x, y, h - .035, [(r * .97, 0), (0, .012)], '#4a3626', 12, fonds=False)
+    B.bouquet(x, y, h + f * .52, f, cols, n=150, t=.06, nf=21, tf=.055) if cols else B.touffe(x, y, h + f * .52, f, ('#4f7d3a', '#6a9a48', '#86b35a', '#3f6b33'), 200, .06)
+def muret_fleuri(B, cols, z=.75, verts=('#5c8c45', '#7bab57', '#4a7638', '#93b85f')):
+    """les massifs qui dépassent du muret, au premier plan"""
+    for s in (-1, 1):
+        for k in range(20): c = rnd.choice(cols); B.bouquet(s * (12 + k * .62), -9.5, z + rnd.uniform(0, .3), rnd.uniform(.45, .7), (c, rnd.choice(cols)), verts, n=190, t=.1, nf=24, tf=.085)
 def table_cafe(B, x, y, nappe=None, chaise='#3f7a5a', n=2):
-    B.tour('metal', x, y, 0, [(.2, 0), (.2, .03), (.03, .06), (.03, .68), (.05, .7)], '#26292d', 12); B.tour('mat' if nappe else 'pierre', x, y, .7, [(.36, 0), (.37, .02), (.36, .04)], nappe or '#efeae0', 22)
-    B.tour('peinture', x - .12, y - .05, .74, [(.075, 0), (.08, .012)], '#ffffff', 12); B.tour('peinture', x - .12, y - .05, .75, [(.03, 0), (.045, .07), (.035, .07)], '#ffffff', 12); B.boule('mat', x + .13, y - .04, .77, .06, '#cf8f42', (1.5, .8, .6))
+    B.tour('metal', x, y, 0, [(.2, 0), (.205, .012), (.16, .03), (.05, .055), (.03, .09), (.026, .4), (.04, .43), (.026, .46), (.03, .66), (.09, .7)], '#26292d', 14); B.tour('mat' if nappe else 'pierre', x, y, .705, [(.35, 0), (.36, .012), (.355, .03)], nappe or '#efeae0', 26); B.tore('metal', x, y, .718, .362, .013, '#c9973f', 26, 6)
+    B.tour('peinture', x + .12, y - .06, .735, [(.02, 0), (.09, .002), (.106, .016), (.092, .01), (0, .009)], '#fdfaf2', 16, fonds=False); croissant(B, x + .12, y - .07, .745, .95); tasse(B, x - .13, y - .04, .735)
     for k in range(n):
         a = [math.pi, 0, math.pi / 2][k]; B.pousse(Matrix.Translation((x + .62 * math.cos(a), y + .62 * math.sin(a) + .05, 0)) @ Matrix.Rotation(a + math.pi / 2, 4, 'Z'))
-        B.tour('bois', 0, 0, .43, [(.2, 0), (.21, .02), (.2, .04)], '#d8b27a', 16)
-        for u, v in ((-.15, -.15), (.15, -.15), (-.15, .15), (.15, .15)): B.tube('bois', [(u * 1.15, v * 1.15, 0), (u, v, .44)], .016, chaise, 6)
-        B.tube('bois', [(-.18, -.15, .44), (-.19, -.21, .8), (-.1, -.23, .92), (.1, -.23, .92), (.19, -.21, .8), (.18, -.15, .44)], .018, chaise, 6); B.tube('bois', [(-.17, -.2, .68), (0, -.23, .72), (.17, -.2, .68)], .014, chaise, 6); B.tire()
+        B.tour('bois', 0, 0, .43, [(.185, 0), (.205, .008), (.205, .03), (.18, .038)], ['#a87a48', '#c08f58', '#d0a068', '#dcb881'], 20); B.tour('bois', 0, 0, .466, [(.165, 0), (.15, .004), (0, .002)], ['#b98a50', '#dcb881', '#e6c694'], 20, fonds=False)
+        for u in (-1, 1): B.tube('bois', [(u * .19, -.2, 0), (u * .165, -.15, .24), (u * .15, -.14, .44)], .015, chaise, 7, doux=1); B.tube('bois', [(u * .18, .17, 0), (u * .15, .135, .44)], .015, chaise, 7)
+        B.tore('bois', 0, 0, .2, .165, .009, chaise, 18, 5)
+        B.tube('bois', [(-.16, -.13, .44), (-.185, -.185, .66), (-.15, -.225, .86), (0, -.24, .94), (.15, -.225, .86), (.185, -.185, .66), (.16, -.13, .44)], .016, chaise, 7, doux=2); B.tube('bois', [(-.09, -.15, .45), (-.105, -.2, .66), (0, -.225, .79), (.105, -.2, .66), (.09, -.15, .45)], .011, chaise, 6, doux=2); B.tire()
     B.obstacle(x, y, .85)
-def arbre(B, x, y, h=4.6, r=1.5, cols=('#6f9a3e', '#8bb34d', '#577f34', '#a4c25c'), fleurs=None, tronc='#6b5442', n=1500, grille=True):
-    B.tube('bois', [(x, y, 0), (x + .05, y, h * .25), (x - .04, y + .03, h * .5), (x, y, h * .72)], .17, tronc, 10, .09)
-    for k in range(6): a = k * 1.05 + .3; B.tube('bois', [(x, y, h * (.4 + .04 * k)), (x + r * .3 * math.cos(a), y + r * .3 * math.sin(a), h * .62), (x + r * .65 * math.cos(a), y + r * .65 * math.sin(a), h * (.72 + .03 * (k % 3)))], .07, tronc, 7, .025)
-    for k in range(11): a = k * 2.4; q = r * .62 * math.sqrt(k / 11); B.feuilles(x + q * math.cos(a), y + q * math.sin(a), h * .8 + r * .45 * math.cos(k * 1.7) * (1 - q / r), r * rnd.uniform(.4, .64), cols, int(n / 2.6), .085, fleurs=fleurs, nf=n // 3 if fleurs else 0)
-    if grille: B.tour('metal', x, y, 0, [(.62, 0), (.62, .035), (.3, .035)], '#3a3d3f', 20, False)
+PORTS = {   # la couronne d'un arbre : des touffes séparées par des vides (x, y, z, rayon), en parts du rayon ; z part de la hauteur de la couronne ; dernier nombre : aplatissement
+    'rond': ([(0, .05, .5, .56), (-.56, -.12, .12, .5), (.58, -.05, .2, .48), (.05, -.5, -.08, .5), (-.28, .5, .02, .46), (.4, .42, -.12, .44), (-.12, -.1, -.42, .4), (.48, -.4, -.38, .3)], .86),
+    'parasol': ([(-.1, 0, .46, .5), (.42, .1, .34, .4), (-.62, -.1, .14, .46), (.0, -.46, .08, .48), (.72, -.2, -.02, .42), (.22, .5, .06, .44), (-.42, .42, .0, .4), (-.98, .1, -.22, .32), (1.02, .16, -.26, .3), (-.38, -.62, -.26, .32), (.5, -.62, -.24, .3)], .5),
+    'platane': ([(0, .05, .5, .5), (-.5, 0, .36, .44), (.52, .06, .32, .45), (.02, -.44, .22, .46), (-.86, -.12, .02, .4), (.88, -.08, .0, .4), (-.44, -.5, -.08, .4), (.48, -.52, -.06, .38), (-.3, .5, .1, .4), (.36, .5, .06, .4), (-.98, .1, -.32, .28), (1.0, .12, -.34, .27), (.0, -.3, -.3, .3)], .8),
+    'nuage': ([(.05, 0, .54, .46), (-.46, -.1, .3, .42), (.5, -.05, .26, .44), (.0, -.42, .12, .42), (-.82, .02, -.04, .33), (.84, .05, -.08, .33), (-.4, -.42, -.2, .34), (.4, -.46, -.2, .36), (.04, .44, .08, .42), (-.62, -.1, -.36, .24), (.68, -.16, -.4, .24)], .78)}
+def arbre(B, x, y, h=4.6, r=1.5, cols=('#6f9a3e', '#8bb34d', '#577f34', '#a4c25c'), tronc='#6b5442', n=1500, grille=True, port='rond', t=None, coeur=None):
+    """tronc évasé au pied, branches qu'on aperçoit entre les touffes ; n règle le nombre de feuilles"""
+    T, e = PORTS[port]; t = t or .1 * max(1, r / 1.8); hc = h * .78; clair = melange(tronc, '#ffffff', .12); k0 = min(1., r / 1.7); pied = Vector((x, y, h * .47))
+    B.tube('bois', [(x, y, -.02), (x + .01, y, .14), (x + .05, y, h * .22), (x + .01, y + .02, h * .38), pied], [.27 * k0, .175 * k0, .13 * k0, .115 * k0, .11 * k0], tronc, 12, doux=2)
+    for a in (.4, 1.9, 3.5, 5.1): B.tube('bois', [(x + .1 * k0 * math.cos(a), y + .1 * k0 * math.sin(a), .22), (x + .22 * k0 * math.cos(a), y + .22 * k0 * math.sin(a), .07), (x + .4 * k0 * math.cos(a), y + .4 * k0 * math.sin(a), -.03)], [.07 * k0, .06 * k0, .02], tronc, 6, doux=1)
+    a0 = rnd.uniform(-.25, .25); S = sum(q[3] ** 2 for q in T)
+    for u, v, w, q in T:
+        q *= rnd.uniform(.92, 1.08); u, v = u * math.cos(a0) - v * math.sin(a0), u * math.sin(a0) + v * math.cos(a0); c = Vector((x + u * r, y + v * r, hc + w * r)); m = pied.lerp(c, .5) + Vector((u * r * .12, v * r * .12, -.06 * r))
+        B.tube('bois', [pied - Vector((0, 0, .15)), m, c], [.085 * k0, .055 * k0, .02], rnd.choice((tronc, clair)), 6, doux=2); B.touffe(*c, q * r, cols, int(n * 2.1 * q * q / S), t, (1, 1, e), coeur)
+        for _ in range(3): d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, .5), rnd.uniform(-.5, .8))).normalized(); B.touffe(*(c + Vector((d.x, d.y, d.z * e)) * q * r * .86), q * r * rnd.uniform(.26, .38), cols, int(n * .1 * q * q * 3), t, (1, 1, .9), coeur)
+    if grille: B.tour('metal', x, y, 0, [(.62, 0), (.62, .035), (.6, .04), (.3, .04)], '#3a3d3f', 24, False); [B.box('metal', x + .46 * math.cos(a), y + .46 * math.sin(a), .038, .22, .022, .008, '#17191a', 0, R=Matrix.Rotation(a, 3, 'Z')) for a in np.arange(20) * math.pi / 10]
     B.obstacle(x, y, .4)
-def etal(B, x, y, rot, c1, c2, w=2.3):
-    B.pousse(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rot, 4, 'Z'))
-    for s in (-1, 1): [B.box('bois', s * (w / 2 - .05), q, 0, .07, .07, 2.15 if q > 0 else 1.95, '#8a623f', .01) for q in (-.45, .45)]
-    B.box('bois', 0, 0, .68, w, .95, .06, '#a67a4e', .01); B.box('bois', 0, -.46, .1, w - .1, .03, .58, '#94693f', .01); n = 9
-    for k in range(n): px = -w / 2 - .1 + (w + .2) * (k + .5) / n; B.box('tissu', px, -.05, 2.06, (w + .2) / n, 1.5, .035, c1 if k % 2 else c2, 0, R=Matrix.Rotation(.17, 3, 'X')); P = [(px - .13, 1.95), (px, 1.8), (px + .13, 1.95)]; B.prisme('tissu', P, -.8, -.78, c1 if k % 2 else c2)
-    F = [('#d8402f', .075), ('#f0a02c', .08), ('#7fae3d', .075), ('#f2d13f', .07), ('#b03a5c', .06), ('#e9743a', .08)]
-    for k in range(4):
-        px = -w / 2 + .32 + k * (w - .64) / 3
-        for j, q in enumerate((-.24, .2)):
-            B.box('bois', px, q, .76 + j * .1, .48, .4, .1, '#c79a63', .008); c, r = F[(k + j * 3) % 6]
-            for u in range(5):
-                for v in range(4): B.boule('peinture', px - .18 + u * .09, q - .13 + v * .09, .88 + j * .1 + rnd.uniform(0, .04), r * .72, nuance(c, .15), n=1)
+# ce qu'on trouve sur un étal : rond (deux couleurs, du pied au sommet ; rayon ; étirement ; queue), long (couché), chou (rosette), barquette
+PRODUITS = {'pomme': ('rond', '#8f1f1c', '#e0483a', .05, (1, 1, .92), '#5a3d22'), 'verte': ('rond', '#5f8f2c', '#a6cf4e', .05, (1, 1, .92), '#5a3d22'), 'orange': ('rond', '#d06a14', '#f7a02e', .052, (1, 1, .96), None), 'citron': ('rond', '#d9a81c', '#f8de4c', .042, (1.35, 1, 1), None), 'tomate': ('rond', '#a8201a', '#e84a30', .05, (1, 1, .8), '#4f7d3a'), 'grenade': ('rond', '#8a1c2c', '#d0404a', .054, (1, 1, .95), '#8a1c2c'), 'figue': ('rond', '#2f1f3a', '#6a4a7a', .036, (1, 1, 1.15), '#7a8a4a'), 'aubergine': ('long', '#2a1838', '#5f3a74', .036, .2, '#4f7d3a'), 'mangue': ('rond', '#c8452a', '#f6c23a', .056, (1.3, .9, .85), None), 'avocat': ('rond', '#26381c', '#5a7a34', .046, (1.3, .95, .9), None),
+            'carotte': ('long', '#e8701c', '#f79a3a', .02, .19, '#5f9440'), 'poireau': ('long', '#f4f2e0', '#cfe0a8', .021, .3, '#3f7a4a'), 'piment': ('long', '#b01c14', '#e23a24', .015, .15, '#4f7d3a'), 'radis': ('rond', '#b8204a', '#e8557a', .03, (1, 1, 1.1), '#5f9440'), 'chou': ('chou', '#2f6b3a', '#9fcf6a', .085), 'salade': ('chou', '#4f8f34', '#c4e07a', .08), 'artichaut': ('chou', '#4a6a44', '#8fa86a', .062), 'nopal': ('raquette', '#3f7a3a', '#79b356', .09), 'fraise': ('barquette', '#a81c1c', '#e8402e', .021), 'myrtille': ('barquette', '#26305a', '#5a6aa8', .017), 'asperge': ('botte', '#6f9a4a', '#5a4a7a', .012), 'fleur': ('fleur', '#e0567a', '#f6d860', .05)}
+def produit(B, nom, x, y, z, w=.46, d=.38):
+    """remplit un cageot"""
+    g, *q = PRODUITS[nom]; c1, c2, r = lin(q[0]), lin(q[1]), q[2]; var = lambda c: nuance(c, .1)
+    if g == 'rond':
+        e, queue = q[3], q[4]; nx, ny = max(2, int(w / (r * 2.05 * e[0]))), max(2, int(d / (r * 2.15 * e[1])))
+        for i in range(nx):
+            for j in range(ny):
+                u, v, h = x + (i - (nx - 1) / 2 + (.25 if j % 2 else -.25) * (nx > 2)) * w / (nx + .3), y + (j - (ny - 1) / 2) * d / (ny + .1), z + r * .5 + r * .8 * (1 - abs(2 * i / (nx - 1) - 1)) * (0 < j < ny - 1 or ny < 3) + rnd.uniform(-.1, .2) * r
+                a, b = var(c1), var(c2); B.pousse(Matrix.Translation((u, v, h)) @ Matrix.Rotation(rnd.uniform(-.5, .5), 4, 'Z') @ Matrix.Diagonal((*e, 1))); B.tour('peinture', 0, 0, 0, [(r * math.sin(t), -r * math.cos(t)) for t in (1.35, 1.95, 2.5, 3.14)], [a, melange(a, b, .55), b, b], 9, fonds=False)
+                if queue: B.box('mat', 0, 0, r * .92, r * .22, r * .22, r * .3, queue, 0)
+                B.tire()
+    elif g == 'long':
+        L, tige = q[3], q[4]; n = max(4, int(w / (r * 2.2)))
+        for i in range(n * 2):
+            u, h = x + ((i % n) - (n - 1) / 2) * w / n + (r if i >= n else 0), z + r * (1.2 if i < n else 2.9); y0 = y - L / 2 + rnd.uniform(-.02, .02) - .03; B.tube('peinture', [(u, y0, h), (u + rnd.uniform(-.01, .01), y0 + L * .5, h + .012), (u, y0 + L, h)], [r * .28, r * .9, r], var(melange(c1, c2, rnd.random())), 7, doux=1)
+            B.tube('feuille', [(u, y0 + L, h), (u, y0 + L * 1.15 + .02, h + .01), (u + rnd.uniform(-.03, .03), y0 + L * 1.3 + .05, h + .035)], [r * .7, r * .8, r * .3], tige, 5)
+    elif g == 'chou':
+        nx, ny = max(1, round(w / (r * 2.2))), max(1, round(d / (r * 2.2)))
+        for i in range(nx):
+            for j in range(ny):
+                X, Y, Z = x + (i - (nx - 1) / 2) * w / nx, y + (j - (ny - 1) / 2) * d / ny, z + r * .55; B.boule('feuille', X, Y, Z, r * .72, var(melange(c1, c2, .75)), (1, 1, .9), 2); V, F, C = [], [], []
+                for k in range(16): a, t = k * 2.4, .35 + 1.0 * (k / 15); o = np.array([math.sin(t) * math.cos(a), math.sin(t) * math.sin(a), math.cos(t)]); s_ = np.array([-math.sin(a), math.cos(a), 0]); m = np.cross(o, s_); l = r * (.55 + .3 * k / 15); P = np.array([X, Y, Z]) + o * r * .78; V += [P - m * l * .5, P - s_ * l * .55 + o * r * .1, P + m * l * -.0 + o * r * .22 - m * l * -.62, P + s_ * l * .55 + o * r * .1]; F.append([4 * k, 4 * k + 1, 4 * k + 2, 4 * k + 3]); cc = np.array(melange(c2, c1, k / 15)); C += [cc * .7, cc, np.minimum(cc * 1.25, 1), cc]
+                B.add('feuille', np.array(V), F, np.array(C))
+    elif g == 'raquette':
+        for i in range(8): B.pousse(Matrix.Translation((x + (i % 4 - 1.5) * w / 4.4, y + (.1 if i > 3 else -.08), z + .06 + .03 * (i > 3))) @ Matrix.Rotation(-1.0, 4, 'X') @ Matrix.Rotation(rnd.uniform(-.3, .3), 4, 'Y')); B.boule('peinture', 0, 0, 0, r, var(melange(c1, c2, rnd.random())), (.72, .14, 1.05), 2); [B.boule('mat', u, -.014, v, .006, '#f3ecc8', n=1) for u, v in ((-.025, .03), (.025, .035), (0, -.005), (-.02, -.045), (.026, -.04))]; B.tire()
+    elif g == 'barquette':
+        for i in range(3):
+            for j in range(2): X, Y = x + (i - 1) * w / 3, y + (j - .5) * d / 2; B.box('mat', X, Y, z, w / 3.3, d / 2.2, .05, '#efe6cf', .006); [B.tour('peinture', X + (k % 3 - 1) * r * 1.9, Y + (k // 3 - 1) * r * 2.1, z + .05, [(r, 0), (r * .8, r * .8), (0, r * 1.3)], [c1, c2, c2], 6, fonds=False) for k in range(9)]
+    elif g == 'botte':
+        for i in range(4): X = x + (i - 1.5) * w / 4; [B.tube('peinture', [(X + .03 * math.cos(k * 1.05), y + .03 * math.sin(k * 1.05), z), (X + .034 * math.cos(k * 1.05), y + .034 * math.sin(k * 1.05), z + .2 + .02 * (k % 2)), (X + .034 * math.cos(k * 1.05), y + .034 * math.sin(k * 1.05), z + .25 + .02 * (k % 2))], [r, r, .003], var(c1), 6) for k in range(7)]; B.tour('mat', X, y, z + .08, [(.049, 0), (.049, .03)], '#c9553a', 10, fonds=False)
+    else: [B.bouquet(x + (i - .5) * w / 2, y, z + .1, .13, (q[0], q[1]) if i else (q[1], '#ffffff'), n=40, nf=12, tf=.04) for i in range(2)]
+PANIERS = {'edimbourg': ('pomme', 'carotte', 'chou', 'poireau', 'citron', 'verte', 'tomate', 'orange'), 'fraises': ('poireau', 'verte', 'fraise', 'carotte', 'salade', 'pomme', 'myrtille', 'orange'),   # du fond au devant
+           'coyoacan': ('mangue', 'piment', 'nopal', 'orange', 'avocat', 'tomate', 'citron', 'grenade'), 'frutas': ('orange', 'nopal', 'mangue', 'carotte', 'fraise', 'avocat', 'grenade', 'piment'), 'verduras': ('piment', 'tomate', 'nopal', 'avocat', 'mangue', 'citron', 'radis', 'verte'),
+           'paris': ('artichaut', 'asperge', 'pomme', 'poireau', 'fraise', 'salade', 'radis', 'myrtille'), 'primeurs': ('asperge', 'tomate', 'artichaut', 'carotte', 'salade', 'fraise', 'citron', 'pomme'),
+           'istanbul': ('grenade', 'aubergine', 'citron', 'piment', 'figue', 'tomate', 'orange', 'verte'), 'manav': ('orange', 'piment', 'grenade', 'aubergine', 'citron', 'figue', 'verte', 'tomate')}
+def etal(B, x, y, rot, c1, c2, w=2.3, paniers='edimbourg'):
+    """huit cageots (PANIERS), du fond (4) au devant (4), sous une toile rayée"""
+    produits = PANIERS[paniers]
+    B.pousse(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rot, 4, 'Z')); bois, clair = '#8a623f', '#b98a58'
+    for s in (-1, 1): [B.box('bois', s * (w / 2 - .05), q, 0, .07, .07, 2.15 if q > 0 else 1.95, bois, .01) for q in (-.45, .45)]; B.box('bois', s * (w / 2 - .05), 0, 1.9, .05, .9, .05, bois, .01); [B.box('bois', s * (w / 2 - .03), -.34 + .17 * k, .1, .025, .16, .58, nuance('#a07448', .1), .006) for k in range(5)]
+    B.box('bois', 0, 0, .68, w + .04, .98, .06, clair, .012); n = max(9, round(w / .24)); [B.box('bois', -w / 2 + .1 + (w - .2) * (k + .5) / n, -.46, .08 + rnd.uniform(0, .012), (w - .2) / n - .008, .03, .6, nuance('#a87a4a', .12), .006) for k in range(n)]; [B.box('bois', 0, -.485, z, w - .1, .025, .06, bois, .008) for z in (.14, .56)]
+    B.box('bois', 0, -.45, 1.9, w, .05, .06, bois, .01); n = 9; q = (w + .2) / n
+    for k in range(n):
+        px = -w / 2 - .1 + (w + .2) * (k + .5) / n; c = c1 if k % 2 else c2; B.box('tissu', px, -.05, 2.06, q, 1.5, .035, c, 0, R=Matrix.Rotation(.17, 3, 'X')); B.prisme('tissu', [(px - q / 2, 1.95), (px - q / 2, 1.87)] + [(px - q / 2 * math.cos(t), 1.87 - .1 * math.sin(t)) for t in np.linspace(0, math.pi, 7)[1:-1]] + [(px + q / 2, 1.87), (px + q / 2, 1.95)], -.8, -.785, c)
+    for k in range(8):
+        L = min(.49, (w - .64) / 3 - .012); px, j = -w / 2 + .32 + (k % 4) * (w - .64) / 3, k < 4; py, z = (.2 if j else -.24), .75 + .14 * j; B.box('bois', px, py, z, L - .01, .4, .02, '#a87c4c', 0); [B.box('bois', px, py + u * .19, z, L, .018, .1, nuance('#cda570', .08), .004) for u in (-1, 1)]; [B.box('bois', px + u * (L / 2 - .007), py, z, .018, .38, .11, nuance('#c0955f', .08), .004) for u in (-1, 1)]
+        if j: B.box('bois', px, py, .74, .4, .34, .15, bois, 0)
+        produit(B, produits[k], px, py, z + .05, L - .03); B.pousse(Matrix.Translation((px + .1 * (-1) ** k, py - .205, z + .03)) @ Matrix.Rotation(-.2, 4, 'X')); B.box('mat', 0, 0, 0, .13, .01, .085, '#2a2f30', .004); B.box('mat', 0, -.006, .03, .075, .003, .012, '#fbf6ea', 0); B.box('mat', 0, -.006, .052, .05, .003, .009, '#fbf6ea', 0); B.tire()
+    # la balance pendue, un panier et un rouleau de sacs
+    X = w / 2 - .42; B.tube('metal', [(X, -.42, 1.92), (X, -.42, 1.72)], .006, '#3a3d3f', 5); B.pousse(Matrix.Translation((X, -.42, 1.62)) @ Matrix.Rotation(math.pi / 2, 4, 'X')); B.tour('peinture', 0, 0, -.025, [(.1, 0), (.105, .01), (.105, .045), (.095, .05)], '#c8372f', 18); B.tour('mat', 0, 0, .026, [(.085, 0), (0, .001)], '#fbf6ea', 16, fonds=False); B.box('mat', .012, .02, .028, .01, .07, .004, '#2a2f30', 0, R=Matrix.Rotation(.5, 3, 'Z')); B.tire()
+    [B.tube('metal', [(X, -.42, 1.52), (X + .13 * math.cos(a), -.42 + .13 * math.sin(a), 1.36)], .004, '#6b7075', 4) for a in (.5, 2.6, 4.7)]; B.tour('metal', X, -.42, 1.33, [(.04, 0), (.12, .013), (.146, .04), (.12, .02), (0, .008)], '#b9c0c4', 18, fonds=False)
     B.lampe(0, 0, 1.8, 14, '#ffc27a', .1); [B.obstacle(q, 0, .7) for q in (-.8, 0, .8)]; B.repere('marché', 0, -1.3); B.tire()
 def fanions(B, p, q, cols, creux=.7, n=16, papel=False):
     P = [Vector(p).lerp(Vector(q), k / 40) - Vector((0, 0, creux * 4 * (k / 40) * (1 - k / 40))) for k in range(41)]; B.tube('mat', [t[:] for t in P], .01, '#e9e1d2', 4); d = (Vector(q) - Vector(p)); d.z = 0; d.normalize()
@@ -464,9 +602,21 @@ def paves(B, x0, x1, y0, y1, col, l=.3, p=.19, z=0, dedans=lambda x, y: True, ar
         x = x0 + (l / 2 if r % 2 else 0) + rnd.uniform(-.03, .03)
         while x < x1:
             ll = l * rnd.uniform(.85, 1.15); yy = y + (.28 * abs(math.sin(x * math.pi / 2.6)) if arcs else 0)
-            if dedans(x, yy): B.box('pave', x + ll / 2, yy, z - .12 + rnd.uniform(-.012, .012), ll - .02, p - .02, .13, nuance(col if isinstance(col, str) else rnd.choice(col), .16), .028)
+            if dedans(x + ll / 2, yy): B.box('pave', x + ll / 2, yy, z - .12 + rnd.uniform(-.012, .012), ll - .02, p - .02, .13, nuance(col if isinstance(col, str) else rnd.choice(col), .16), .028)
             x += ll
         y += p; r += 1
+def rogne(P, u, v, m):
+    """polygone convexe (sens direct) coupé entre x = u et x = v, puis rentré de m pour le joint ; None s'il n'en reste rien"""
+    for lim, s in ((u, 1), (v, -1)):
+        Q = []
+        for a, b in zip(P, [*P[1:], P[0]]):
+            da, db = (a[0] - lim) * s, (b[0] - lim) * s
+            if da >= 0: Q.append(a)
+            if (da < 0) != (db < 0): t = da / (da - db); Q.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        P = Q
+    P = [p for i, p in enumerate(P) if math.dist(p, P[i - 1]) > .02]
+    if len(P) < 3 or sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, [*P[1:], P[0]])) < .02: return None
+    P = np.array(P); e = np.roll(P, -1, 0) - P; e /= np.linalg.norm(e, axis=1)[:, None]; N = np.stack([-e[:, 1], e[:, 0]], 1); Np = np.roll(N, 1, 0); return P + m * (N + Np) / np.maximum(1 + (N * Np).sum(1), .3)[:, None]
 def trottoir(B, P, larg, col, bord='#b9b0a2', h=.1):
     """dalles le long d'une ligne de façades (points de gauche à droite, le trottoir vient devant) : coins d'onglet, bordure jusqu'aux deux bouts"""
     d = [(Vector(b) - Vector(a)).normalized() for a, b in zip(P, P[1:])]; nn = [Vector((-u.y, u.x)) for u in d]; rangs = [-larg - .16, -larg, -larg * 2 / 3, -larg / 3, 0, .3]
@@ -479,9 +629,8 @@ def trottoir(B, P, larg, col, bord='#b9b0a2', h=.1):
             if len(X) > 2 and d0 - X[-2] < .3: X.pop(-2)
             X[-1] = d0 + .01
             for u, v in zip(X, X[1:]):
-                c = [(max(u, G(q0)), q0), (min(v, D(q0)), q0), (min(v, D(q1)), q1), (max(u, G(q1)), q1)]
-                if c[1][0] - c[0][0] < .03 or c[2][0] - c[3][0] < .03: continue
-                m = .007; B.dalle('pave' if j else 'pierre', [(c[0][0] + m, q0 + m), (c[1][0] - m, q0 + m), (c[2][0] - m, q1 - m), (c[3][0] + m, q1 - m)], -.02, h + (rnd.uniform(-.005, .005) if j else .03), nuance(col if j else bord, .1 if j else .08), .014 if j else .025)
+                c = rogne([(G(q0), q0), (D(q0), q0), (D(q1), q1), (G(q1), q1)], u, v, .007)   # en triangle aux onglets : sans elles, le trottoir a des trous
+                if c is not None: B.dalle('pave' if j else 'pierre', c, -.02, h + (rnd.uniform(-.005, .005) if j else .03), nuance(col if j else bord, .1 if j else .08), .014 if j else .025)
         for x in ([0] if ga else []) + ([L - .16] if gb else []): [B.dalle('pierre', [(x + .003, -larg + k * larg / 2 + .007), (x + .157, -larg + k * larg / 2 + .007), (x + .157, -larg + (k + 1) * larg / 2 - .007), (x + .003, -larg + (k + 1) * larg / 2 - .007)], -.02, h + .03, nuance(bord, .08), .025) for k in range(2)]
         B.tire()
 def rosace(B, cx, cy, r0, pas, n, large, couleur):
@@ -528,6 +677,6 @@ def velo(B, x, y, z, rot=0, c='#3f8f86', panier=True):
     T([(.1, .03, .3), (.2, .17, -z + .1 if z < .05 else 0)], .011, mt, 'metal'); [T([(.27, s * .05, .74), (.66, s * .06, .74)], .008, mt, 'metal', 6) for s in (-1, 1)]; [T([(.35 + k * .1, -.05, .74), (.35 + k * .1, .05, .74)], .006, mt, 'metal', 5) for k in range(4)]; [T([(.6, s * .06, .74), (ar, s * .05, R)], .007, mt, 'metal', 5) for s in (-1, 1)]
     if panier:
         px, pz = -.55, .78; B.tour('bois', px, 0, pz, [(.1, 0), (.115, .06), (.13, .12), (.15, .2), (.135, .2), (.12, .12)], '#b98a55', 16, False); [T([(px + r * math.cos(t), r * math.sin(t), pz + q) for t in np.linspace(0, 2 * math.pi, 17)], .010, '#9a6d3c', 'bois', 5) for r, q in ((.112, .03), (.124, .08), (.137, .135), (.15, .195))]; T([(px + .12, 0, pz + .1), (-.36, 0, .87)], .01, mt, 'metal')
-        B.feuilles(px - .03, -.02, pz + .23, .11, ('#5c8c45', '#7bab57'), 40, .05, fleurs=('#a884d8', '#ffffff', '#f6d860'), nf=55); T([(px + .05, .03, pz + .08), (px + .09, .05, pz + .38)], .03, '#cf9145', 'mat', 8, .022)
+        B.bouquet(px - .03, -.02, pz + .23, .13, ('#a884d8', '#ffffff'), n=70, t=.04, nf=9, tf=.034); T([(px + .05, .03, pz + .08), (px + .09, .05, pz + .38)], .03, '#cf9145', 'mat', 8, .022)
     B.tire(); B.obstacle(x, y, .7)
 def place(ax, ay, bx, by): return Matrix.Translation(((ax + bx) / 2, (ay + by) / 2, 0)) @ Matrix.Rotation(math.atan2(by - ay, bx - ax), 4, 'Z'), math.hypot(bx - ax, by - ay)
