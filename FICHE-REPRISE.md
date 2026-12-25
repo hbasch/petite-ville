@@ -11,7 +11,8 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Erreur vue par l'utilisateur à Édimbourg (25/12, 18 h 01) : « erreur till c'est caisse ». L'aide disait « till = jusqu'à » dans « you're on the till ».
 - Corrigé, puis tous les mots d'Édimbourg, de Coyoacán et de Montmartre relus dans leurs phrases, dans toutes les langues d'aide : environ 730 sens corrigés ou précisés, dont beaucoup d'expressions (« used to », « hay que », « ça fait »). Aucune réplique ni aucune voix n'a changé.
 - **Nouveau** : un mot peut avoir un sens selon la phrase (tableau « Selon la phrase » de `histoires/<ville>-mots.md`), et `nouveau/atelier/essais/sens.py <ville>` relit les sens. Règle dans `nouveau/LISEZMOI.md`, « Retenir ce qu'on entend » : pour chaque chapitre nouveau, donner le sens de la phrase, pas celui du dictionnaire.
-- Istanbul et Stockholm n'ont pas été relus ici : leurs threads sont prévenus.
+- **Stockholm relu aussi, le soir même** : les 138 mots dans les 222 phrases des deux chapitres. « är », « det », « till », « vad », « en », « kan » changent de sens d'une phrase à l'autre ; 67 lignes « Selon la phrase » montrent un seul sens à la fois (« jag är » : suis, « det är kallt » : il fait, « till tio » : jusqu'à). Istanbul l'a été aussi, par son thread (PR 61) : les cinq villes sont relues.
+- **L'aide sortait de l'écran au téléphone** : dans toutes les villes, environ un mot sur dix à Stockholm ouvrait une bulle coupée au bord gauche. Corrigé (`nouveau/apprendre.css`), et `nouveau/atelier/essais/mots.js [ville]` touche chaque mot de chaque réplique pour le vérifier : 18 458 mots touchés dans les treize chapitres, aucune bulle coupée.
 
 ## 25/12, matin : Stockholm, chapitre 2 « Le paquet sans nom » (`nouveau/`)
 
