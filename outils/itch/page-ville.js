@@ -17,9 +17,12 @@ window.pageVille = async (commit, v) => {
   document.querySelector('.payment_mode_disable_payments')?.click(); document.querySelector('input[name="ai_disclosure[ai_generated]"][value=yes]').click(); await dors(300);
   /* ce qui a été fait avec l'IA : images, sons, textes et code */
   for (const c of document.querySelectorAll('input[type=checkbox][name^="ai_disclosure"]')) if (!c.checked) c.click();
-  const g = document.querySelector('#game_genre_input'); g.focus(); g.click(); await dors(300); [...document.querySelectorAll('[role=option]')].find(o => /^Educational/.test(o.textContent.trim()))?.click();
-  const s = Q('game[tags]').selectize; for (const t of ['language-learning', tag, 'cozy']) { s.addOption({ value: t, text: t }); s.addItem(t); }
+  const g = document.querySelector('#game_genre_input'); g.focus(); g.click(); await dors(400);
+  const choix = [...document.querySelectorAll('[role=option]')].find(o => o.textContent.trim() === 'Educational'); for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) choix.dispatchEvent(new MouseEvent(t, { bubbles: true }));
+  const s = Q('game[tags]').selectize; for (const t of ['language-learning', tag, 'cozy']) { s.addOption({ slug: t }); s.addItem(t); }
   document.querySelector('.redactor-in').innerHTML = await (await fetch(B + `villes/${v}.html`)).text();
+  /* l'éditeur n'enregistre le texte que s'il voit quelqu'un écrire */
+  const e = document.querySelector('.redactor-in'), r = document.createRange(); e.focus(); r.selectNodeContents(e.querySelector('p')); r.collapse(false); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('insertText', false, ' '); await dors(200); document.execCommand('delete');
   /* les boutons d'itch.io ouvrent un choix de fichier : on lui donne l'image du dépôt */
   const image = async f => new File([await (await fetch(B + f)).blob()], f.split('/').pop(), { type: 'image/jpeg' }), clic = HTMLInputElement.prototype.click;
   const donner = async (bouton, fs) => { const d = new DataTransfer(); fs.forEach(f => d.items.add(f)); let vu = 0; HTMLInputElement.prototype.click = function () { if (this.type !== 'file') return clic.call(this); vu = 1; this.files = d.files; this.dispatchEvent(new Event('change', { bubbles: true })); }; try { bouton.click(); await dors(1500); } finally { HTMLInputElement.prototype.click = clic; } return vu; };
@@ -27,5 +30,5 @@ window.pageVille = async (commit, v) => {
   if (bouton('Upload Cover Image')) vus.push(await donner(bouton('Upload Cover Image'), [await image(`villes/vignette-${v}.jpg`)]));
   vus.push(await donner(bouton('Add screenshots'), await Promise.all([`images/${photo}.jpg`, `villes/parler-${v}.jpg`].map(image))));
   for (let i = 0; i < 40 && !(+Q('game[cover_image_id]').value); i++) await dors(500);
-  return { titre: Q('game[title]').value, adresse: Q('game[slug]').value, paiement: Q('game[payment_mode]').value, genre: Q('game[genre]').value, tags: Q('game[tags]').value, vignette: Q('game[cover_image_id]').value, vus, publie: document.querySelector('[name="game[published]"]:checked').value, ia: [...document.querySelectorAll('[name^="ai_disclosure"]:checked')].map(c => c.name + c.value) };
+  return { titre: Q('game[title]').value, adresse: Q('game[slug]').value, paiement: Q('game[payment_mode]').value, genre: Q('game[genre]').value, tags: Q('game[tags]').value, vignette: Q('game[cover_image_id]').value, texte: Q('game[description]').value.length, vus, publie: document.querySelector('[name="game[published]"]:checked').value, ia: [...document.querySelectorAll('[name^="ai_disclosure"]:checked')].map(c => c.name + c.value) };
 };
