@@ -1,7 +1,17 @@
 /* Le micro du jeu d'origine (app.js), rangé dans un module : la page enregistre la phrase, coupe au silence, puis l'envoie à la
-   fonction Supabase « ecoute », qui garde la clé ElevenLabs et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert. */
+   fonction Supabase « ecoute », qui garde la clé ElevenLabs et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert.
+   Quand ce service refuse, la reconnaissance du navigateur prend la suite (navigateur.js) ; s'il n'en a pas, le bouton du micro disparaît le temps de la panne. */
+import * as NAV from './navigateur.js';
 const CFG = window.PV_CONFIG || {}, SILENCE = 1100; /* ms de silence qui terminent la phrase : un débutant hésite, on ne coupe pas trop tôt */
-export const disponible = () => !!(CFG.url && window.MediaRecorder && window.isSecureContext && navigator.mediaDevices?.getUserMedia);
+/* une panne se retient le temps de l'onglet, une heure au plus : rouvrir le jeu suffit pour réessayer le service */
+const HEURE = 3600e3, jusque = k => { try { return +sessionStorage.getItem(k) || 0; } catch (e) { return 0; } }, noter = (k, ms) => { try { sessionStorage.setItem(k, Date.now() + ms); } catch (e) { /* */ } };
+const PANNE = 'chatter_ecoute_panne', SOURD = 'chatter_ecoute_sourd', enCours = k => jusque(k) > Date.now(); let rates = 0; /* envois ratés de suite */
+const reserve = () => NAV.possible() && !enCours(SOURD);
+/* vrai quand c'est le navigateur qui écoute : le joueur doit le savoir, sa phrase ne va plus au même endroit */
+export const parNavigateur = () => enCours(PANNE) && reserve();
+export const disponible = () => !!(CFG.url && window.MediaRecorder && window.isSecureContext && navigator.mediaDevices?.getUserMedia) && (!enCours(PANNE) || reserve());
+/* le service ne répond plus : on passe à la réserve pour `ms`, puis on lui redonne sa chance */
+const relayer = (ms, sinon) => { noter(PANNE, ms); return { erreur: reserve() ? 'relais' : sinon }; };
 
 /* ---------- la session : le compte du joueur s'il est connecté, sinon un invité anonyme (le même que dans le jeu actuel) ---------- */
 const INVITE = 'pv-mic-auth', lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, valide = s => s && s.access_token && s.expires_at * 1000 > Date.now() + 60000;
@@ -32,8 +42,10 @@ const format = () => ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=o
 function indices(phrases) { const l = new Set(); for (const p of phrases) { const m = p.replace(/[^\p{L}\p{N}'’ -]/gu, ' ').split(/\s+/).filter(Boolean); for (let i = 0; i < m.length; i += 4) { const c = m.slice(i, i + 5).join(' '); if (c.length <= 50) l.add(c); if (i + 5 >= m.length) break; } } return [...l].slice(0, 80); }
 
 /* une écoute : ecouter({ langue, phrases, etat }) → { fini, stop, annuler }.
-   `etat(nom, niveau)` suit l'affichage (« ouvre », « ecoute », « envoie »). `fini` donne { texte } ou { erreur : refus, micro, rien, quota, reseau, annule }. */
+   `etat(nom, niveau)` suit l'affichage (« ouvre », « ecoute », « envoie »). `fini` donne { texte, autres } ou { erreur : refus, micro, rien, quota, reseau, relais, pause, annule } ;
+   « relais » = redis ta phrase, le navigateur écoute maintenant ; « pause » = plus personne n'écoute pour l'instant. */
 export function ecouter({ langue, phrases, etat }) {
+  if (parNavigateur()) { rendre(); const n = NAV.ecouter({ langue, etat }); return { ...n, fini: n.fini.then(r => { if (r.erreur !== 'sourd') return r; noter(SOURD, HEURE); return { erreur: 'pause' }; }) }; } /* le micro ouvert par la page rend sourde la reconnaissance de Safari : on le ferme d'abord */
   let rec = null, mort = false, rompre = null; const abandon = new AbortController(); preparer(); const cle = jeton(); cle.catch(() => 0); /* préparée d'avance : le premier envoi va plus vite */
   const annule = new Promise(r => { rompre = () => { mort = true; abandon.abort(); if (rec && rec.state !== 'inactive') rec.stop(); r({ erreur: 'annule' }); }; });
   const suite = (async () => {
@@ -44,9 +56,11 @@ export function ecouter({ langue, phrases, etat }) {
     const f = new FormData(); f.append('file', son, 'voix.' + (/mp4|aac|m4a/.test(son.type) ? 'mp4' : /ogg/.test(son.type) ? 'ogg' : 'webm')); f.append('lang', langue); f.append('terms', JSON.stringify(indices(phrases)));
     try {
       const t = setTimeout(() => abandon.abort(), 15000), r = await fetch(CFG.url + '/functions/v1/ecoute', { method: 'POST', headers: { Authorization: 'Bearer ' + await cle, apikey: CFG.key }, body: f, signal: abandon.signal }); const d = await r.json().catch(() => ({})); clearTimeout(t);
-      if (r.status === 401) oublier(); if (!r.ok) { console.warn('écoute', r.status, d.error); return { erreur: r.status === 429 ? 'quota' : 'reseau' }; }
-      const texte = String(d.text || '').trim(); return texte ? { texte } : { erreur: 'rien' };
-    } catch (e) { console.warn('écoute', e.message); return { erreur: 'reseau' }; }
+      if (r.status === 401) { oublier(); return { erreur: 'reseau' }; }
+      /* 401 ou 402 chez ElevenLabs = plus de crédits ou clé refusée : cela dure ; le reste passe souvent tout seul */
+      if (!r.ok) { console.warn('écoute', r.status, d.error, d.status || ''); return r.status === 429 ? relayer(HEURE, 'quota') : relayer(/^40[123]$/.test(d.status) ? HEURE : HEURE / 6, 'pause'); }
+      rates = 0; const texte = String(d.text || '').trim(); return texte ? { texte } : { erreur: 'rien' };
+    } catch (e) { if (mort) return { erreur: 'annule' }; console.warn('écoute', e.message); return ++rates < 2 ? { erreur: 'reseau' } : (rates = 0, relayer(HEURE / 6, 'pause')); }
   })();
   async function enregistrer() {
     const parFil = actx ? await Promise.race([fil, new Promise(r => setTimeout(r, 600, false))]) : false; if (mort) return { erreur: 'annule' };

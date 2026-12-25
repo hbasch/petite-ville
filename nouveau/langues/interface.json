@@ -19,12 +19,15 @@
    "ecoute": "Go ahead, I'm listening…",
    "envoie": "Let me think…",
    "info": "Your sentence is sent to ElevenLabs to be recognised.",
+   "info_nav": "Your browser recognises your sentence, through Google, Microsoft or Apple.",
    "pas_compris": "I heard “{x}”. Try again, or tap an answer.",
    "rien": "I didn't hear anything. Try again, or tap an answer.",
    "refus": "The mic is blocked. Allow it in your browser, or tap an answer.",
    "micro": "The mic isn't responding. Tap an answer to go on.",
    "quota": "You've talked a lot today! Tap an answer to go on.",
-   "reseau": "I can't reach the listening service. Tap an answer to go on."
+   "reseau": "I can't reach the listening service. Tap an answer to go on.",
+   "relais": "The listening service is unavailable for now. Say it again: your browser will listen instead, through Google, Microsoft or Apple.",
+   "pause": "The mic is taking a break and will be back later. Tap an answer to go on."
   },
   "iu": {
    "objectif": "To do",
@@ -71,12 +74,15 @@
    "ecoute": "Parle, je t'écoute…",
    "envoie": "Je réfléchis…",
    "info": "Ta phrase est envoyée à ElevenLabs pour être reconnue.",
+   "info_nav": "C'est ton navigateur qui reconnaît ta phrase, avec Google, Microsoft ou Apple.",
    "pas_compris": "J'ai entendu « {x} ». Réessaie, ou touche une réponse.",
    "rien": "Je n'ai rien entendu. Réessaie, ou touche une réponse.",
    "refus": "Le micro est bloqué. Autorise-le dans ton navigateur, ou touche une réponse.",
    "micro": "Le micro ne répond pas. Touche une réponse pour continuer.",
    "quota": "Tu as beaucoup parlé aujourd'hui ! Touche une réponse pour continuer.",
-   "reseau": "Je n'arrive pas à joindre le service d'écoute. Touche une réponse pour continuer."
+   "reseau": "Je n'arrive pas à joindre le service d'écoute. Touche une réponse pour continuer.",
+   "relais": "Le service d'écoute n'est pas disponible en ce moment. Redis ta phrase : ton navigateur écoute à sa place, avec Google, Microsoft ou Apple.",
+   "pause": "Le micro fait une pause, il reviendra plus tard. Touche une réponse pour continuer."
   },
   "iu": {
    "objectif": "À faire",
@@ -123,12 +129,15 @@
    "ecoute": "Habla, te escucho…",
    "envoie": "Déjame pensar…",
    "info": "Tu frase se envía a ElevenLabs para reconocerla.",
+   "info_nav": "Tu navegador reconoce la frase, con Google, Microsoft o Apple.",
    "pas_compris": "He oído «{x}». Inténtalo otra vez o toca una respuesta.",
    "rien": "No he oído nada. Inténtalo otra vez o toca una respuesta.",
    "refus": "El micro está bloqueado. Permítelo en tu navegador o toca una respuesta.",
    "micro": "El micro no responde. Toca una respuesta para seguir.",
    "quota": "¡Hoy has hablado mucho! Toca una respuesta para seguir.",
-   "reseau": "No puedo conectar con el servicio de escucha. Toca una respuesta para seguir."
+   "reseau": "No puedo conectar con el servicio de escucha. Toca una respuesta para seguir.",
+   "relais": "El servicio de escucha no está disponible por ahora. Repite la frase: tu navegador escucha en su lugar, con Google, Microsoft o Apple.",
+   "pause": "El micro está en pausa y volverá más tarde. Toca una respuesta para seguir."
   },
   "iu": {
    "objectif": "Por hacer",
@@ -175,12 +184,15 @@
    "ecoute": "Konuş, seni dinliyorum…",
    "envoie": "Düşünüyorum…",
    "info": "Cümlen, tanınması için ElevenLabs'e gönderilir.",
+   "info_nav": "Cümleni tarayıcın tanır; Google, Microsoft ya da Apple aracılığıyla.",
    "pas_compris": "“{x}” duydum. Tekrar dene ya da bir cevaba dokun.",
    "rien": "Hiçbir şey duymadım. Tekrar dene ya da bir cevaba dokun.",
    "refus": "Mikrofon engellenmiş. Tarayıcında izin ver ya da bir cevaba dokun.",
    "micro": "Mikrofon yanıt vermiyor. Devam etmek için bir cevaba dokun.",
    "quota": "Bugün çok konuştun! Devam etmek için bir cevaba dokun.",
-   "reseau": "Dinleme servisine ulaşamıyorum. Devam etmek için bir cevaba dokun."
+   "reseau": "Dinleme servisine ulaşamıyorum. Devam etmek için bir cevaba dokun.",
+   "relais": "Dinleme servisi şu anda kullanılamıyor. Cümleni tekrar söyle: yerine tarayıcın dinleyecek; Google, Microsoft ya da Apple aracılığıyla.",
+   "pause": "Mikrofon mola verdi, daha sonra dönecek. Devam etmek için bir cevaba dokun."
   },
   "iu": {
    "objectif": "Yapılacak",
