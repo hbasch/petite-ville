@@ -28,7 +28,7 @@
 - itch.io déplie lui-même les fichiers gzip (`decor.bin`) : `decor.js` accepte les deux cas. Panne vue le 25/12 dans la vraie page, invisible en local.
 - Démo dans la page : pas de micro. La fonction `ecoute` refuse l'adresse d'itch.io ; ajouter l'origine demande une mise en ligne sur Supabase.
 - Version Windows : trois chapitres de Montmartre joués jusqu'au bout le 25/12 sur le Windows de test de GitHub. Micro et son pas essayés dans cette version. Elle demande WebView2, présent d'office dans Windows 11 et presque tous les Windows 10. Pas signée : Windows affiche un avertissement au premier lancement.
-- Version Mac : macOS 13 ou plus récent. Pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ».
+- Version Mac : macOS 13 ou plus récent. Trois chapitres de Montmartre joués jusqu'au bout le 25/12 sur le Mac à puce Apple de GitHub ; micro et son pas essayés. Pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ».
 - Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais cette machine n'a pas de 3D : ville jamais vue sur un Mac Intel.
 
 ## Droits, avant une vente
