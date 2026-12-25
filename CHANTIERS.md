@@ -39,6 +39,9 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 | 16 | Italie « Il registro » (intermédiaire) | Florence + village du Chianti, 1944 et 1966, style « carnet d'aquarelle » | Relecture de l'italien par un natif, puis voix ElevenLabs | **8/12** : prototype du chapitre 1 sur `?italia`, testé sans écran de bout en bout |
 | 15 | Communication | Site de présentation (`site/`), campagne Instagram et YouTube | Accord de l'utilisateur avant toute publication | **8/12** : site et plan prêts, rien publié ; bloquants : iPhone, voix offre gratuite, relecture polonais |
 
+## Vente sur itch.io (25/12)
+Texte, images, démo et essai Windows prêts (`outils/itch/`). En attente de l'utilisateur : prix, licences Suno et Meshy, essai sur son PC.
+
 ## Brief du 30/11 au soir (détail dans `BRIEF-SUITE.md`)
 | Ordre | Chantier | Contenu |
 |---|---|---|

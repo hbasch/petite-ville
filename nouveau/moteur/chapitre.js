@@ -28,7 +28,10 @@ let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, t
 /* ---------- charger ---------- */
 /* histoires/chapitres.json : le nombre de chapitres jouables par ville (1 si elle n'y est pas). Le chapitre en cours est dans « chatter_chapitre_<ville> », l'avancée de chacun dans « chatter_ch<n>_<ville> ». */
 let COMBIEN = null; const cle = (v, n) => `chatter_ch${n}_${v}`;
-export const chapitres = v => COMBIEN?.[v] || 1, numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
+/* avant la vente (25/12) : le site public ne propose que le premier chapitre. Ouvrir une fois l'adresse avec « ?complet » rend les autres, pour essayer. */
+if (/[?&]complet\b/.test(location.search)) garder('chatter_complet', 1);
+const PREMIER = location.hostname === 'hadrienbasch.com' && !lire('chatter_complet', 0);
+export const chapitres = v => (PREMIER ? 1 : COMBIEN?.[v] || 1), numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
 export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => json(`langues/chapitres/${ville}-${i}.json`), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), textes(n)]); if (t.mots) await AP.preparer(); if (t.langue === 'zh' && !sait()) syllabaire(await json('langues/syllabes-zh.json'));
   /* les chapitres d'avant : qui commence plus loin a déjà leurs meubles ; là où il y a un mot à mot, leurs mots, leurs voix et leurs phrases à revoir servent encore */
   const avant = await Promise.all(Array.from({ length: n - 1 }, async (_, i) => { const [a, b] = await Promise.all([json(`histoires/${ville}-${i + 1}.json`), t.mots && textes(i + 1)]); for (const e of a.etapes) gagner(e.suite, ville); return { n: i + 1, etape: etapeDe(ville, i + 1), h: a, t: b }; }));
