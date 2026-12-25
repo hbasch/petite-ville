@@ -22,7 +22,7 @@
 ## Droits, avant une vente
 
 - **Bruits : bons.** Les premiers venaient de l'offre gratuite d'ElevenLabs, mais les 13 sons du jeu ont été refaits le 29/11 avec l'offre payante (fiche de reprise, 29/11 et 30/11).
-- **Voix : bonnes.** Les seize chapitres n'utilisent que des fichiers `-h`, faits avec l'offre payante. Les anciennes voix gratuites ne sont pas copiées.
+- **Voix : bonnes.** Les chapitres qui ont une voix n'utilisent que des fichiers `-h`, faits avec l'offre payante. Les anciennes voix gratuites ne sont pas copiées.
 - **Musique : à confirmer par l'utilisateur.** Suno ne donne le droit de vendre que si l'abonnement était actif [le jour où le morceau a été créé](https://help.suno.com/en/articles/2416769).
 - **Modèles Meshy** : l'offre utilisée est à confirmer aussi.
 - **IA** : itch.io demande de déclarer ce qui est fait avec l'IA (images, sons, textes, code). Obligatoire pour les ressources, conseillé pour les jeux.

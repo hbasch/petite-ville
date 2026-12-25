@@ -2,7 +2,7 @@
 // Le jeu se croit à l'adresse http://localhost/, sans qu'aucun serveur ne tourne : c'est une adresse que le micro et le service « ecoute » acceptent, et la partie y reste gardée.
 const { app, BrowserWindow, protocol, net, session, shell } = require('electron'), path = require('node:path'), fs = require('node:fs/promises');
 const JEU = path.join(__dirname, 'jeu'), ADRESSE = 'http://localhost/nouveau/index.html';
-const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', mp3: 'audio/mpeg', glb: 'model/gltf-binary', ttf: 'font/ttf' };
+const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', mp3: 'audio/mpeg', glb: 'model/gltf-binary', ttf: 'font/ttf', woff2: 'font/woff2' };
 if (!app.requestSingleInstanceLock()) app.quit();
 let f = null; app.on('second-instance', () => { if (f) { if (f.isMinimized()) f.restore(); f.focus(); } });
 
