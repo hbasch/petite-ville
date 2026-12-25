@@ -22,20 +22,25 @@ async function appeler(corps) {
 }
 /* un seul paiement à la fois ; le bouton dit ce qui se passe */
 async function payer(v, b) {
-  const t = T[L]; if (!C.service) return repeter(v); const avant = b.textContent, mot = b.parentElement.querySelector('[role=status]'); document.querySelectorAll('.acheter').forEach(x => { x.disabled = true; }); b.textContent = t.ouvre; mot.textContent = '';
-  try { const { url } = await appeler({ action: 'payer', ville: v, langue: L }); location.href = url; }
+  const t = T[L], avant = b.textContent, mot = b.parentElement.querySelector('[role=status]'); document.querySelectorAll('.acheter').forEach(x => { x.disabled = true; }); b.textContent = t.ouvre; mot.textContent = '';
+  try { const { url } = await appeler({ action: 'payer', ville: v, langue: L, accord: true }); location.href = url; }
   catch (e) { mot.textContent = t.erreur; b.textContent = avant; document.querySelectorAll('.acheter').forEach(x => { x.disabled = false; }); }
 }
 /* revenu en arrière depuis la page de paiement : les boutons gelés reviennent */
 addEventListener('pageshow', e => { if (e.persisted) dessiner(); });
-function repeter(v) {
-  const t = T[L], o = { v: VILLES[v].nom, p: prix() }, d = $('#simu'); d.lang = L;
-  d.replaceChildren(el('h2', { textContent: t.simu_titre }), el('p', { textContent: met(t.simu, o) }), el('button', { type: 'button', className: 'fort', textContent: t.simu_ok, onclick: () => { d.close(); aller({ l: L, achat: 'essai_' + v }); } }), el('button', { type: 'button', className: 'lien', textContent: t.simu_non, onclick: () => d.close() })); d.showModal();
+/* avant tout paiement : l'accord sans lequel l'acheteur garde 14 jours pour se faire rembourser (Code de la consommation, L221-28, 13°). La case n'est jamais cochée d'avance. */
+function demander(v, b) {
+  const t = T[L], o = { v: VILLES[v].nom, p: prix() }, vrai = C.service, d = $('#avant'); d.lang = L;
+  const f = el('form', { onsubmit: e => { e.preventDefault(); d.close(); if (vrai) payer(v, b); else aller({ l: L, achat: 'essai_' + v }); } },
+    el('h2', { textContent: vrai ? t.avant_titre : t.simu_titre }), el('p', { textContent: met(vrai ? t.avant : t.simu, o) }),
+    el('label', {}, el('input', { type: 'checkbox', required: true }), el('span', { textContent: t.accord })),
+    el('button', { className: 'fort', textContent: vrai ? t.avant_ok : t.simu_ok }), el('button', { type: 'button', className: 'lien', textContent: t.simu_non, onclick: () => d.close() }));
+  d.replaceChildren(f); d.showModal();
 }
 function aller(o) { for (const k of [...Q.keys()]) Q.delete(k); for (const k in o) Q.set(k, o[k]); try { history.pushState(null, '', '?' + Q); } catch (e) { /* page sans adresse */ } dessiner(); scrollTo(0, 0); }
 addEventListener('popstate', () => { const n = new URLSearchParams(location.search); for (const k of [...Q.keys()]) Q.delete(k); for (const [k, x] of n) Q.set(k, x); if (T[Q.get('l')]) L = Q.get('l'); dessiner(); });
 
-const achat = (v, cadet) => { const t = T[L], b = el('button', { type: 'button', className: 'fort acheter', textContent: met(t.acheter, { v: VILLES[v].nom }) }); b.onclick = () => payer(v, b); return el('div', { className: 'achat' }, el('p', { className: 'prix', textContent: met(t.prix, { p: prix() }) }), b, cadet, el('p', { role: 'status', textContent: Q.get('annule') && connue(Q.get('ville')) === v ? t.annule : '' })); };
+const achat = (v, cadet) => { const t = T[L], b = el('button', { type: 'button', className: 'fort acheter', textContent: met(t.acheter, { v: VILLES[v].nom }) }); b.onclick = () => demander(v, b); return el('div', { className: 'achat' }, el('p', { className: 'prix', textContent: met(t.prix, { p: prix() }) }), b, cadet, el('p', { role: 'status', textContent: Q.get('annule') && connue(Q.get('ville')) === v ? t.annule : '' })); };
 
 function carte(v) {
   const t = T[L], d = dite(v), V = VILLES[v];

@@ -26,7 +26,8 @@ let mal = 0; const dire = (n, ok, plus = '') => { if (!ok) mal++; console.log(ok
     const p = await appareil(S, {}); await jeu(p, '#coyoacan'); await finir(p); dire(nom + ' : rien à vendre pour les joueurs', !await bouton(p), await bouton(p));
     await jeu(p, '?boutique#coyoacan'); await finir(p); dire(nom + ' : le bouton d\'achat à la fin du chapitre 1', /Continuer l'histoire · 7,99\s€/.test(await bouton(p)), await bouton(p)); await photo(p, nom + '-1-fin');
     await p.click('#chapitresuivant'); await p.waitForSelector('.suite h1'); dire(nom + ' : la boutique s\'ouvre sur la ville', p.url().includes('/boutique/?l=fr&ville=coyoacan') && /Coyoacán/.test(await p.textContent('.suite h1'))); await photo(p, nom + '-2-boutique'); await p.click('.suite .acheter');
-    if (S.service) { await p.waitForURL('https://checkout.stripe.com/**'); await p.click('a'); } else { await photo(p, nom + '-3-repetition'); await p.click('#simu .fort'); }
+    await p.click('#avant .fort'); dire(nom + ' : sans la case cochée, rien ne part', !(await p.isChecked('#avant input')) && await p.isVisible('#avant') && !S.appels.some(a => a.action === 'payer')); await p.check('#avant input'); await photo(p, nom + '-3-accord'); await p.click('#avant .fort');
+    if (S.service) { await p.waitForURL('https://checkout.stripe.com/**'); await p.click('a'); }
     await p.waitForSelector('.merci .fort'); dire(nom + ' : la ville est à lui', /Coyoacán est à toi/.test(await p.textContent('.merci h1'))); await photo(p, nom + '-4-merci');
     await p.click('.merci .fort'); await p.waitForURL('**/chatterville/play/**'); await pret(p); await p.waitForTimeout(600);
     dire(nom + ' : retour au chapitre 2', await cle(p, 'chatter_chapitre_coyoacan') === '2' && await p.evaluate(() => JEU.E.ville) === 'coyoacan' && !p.url().includes('achat='), p.url()); await photo(p, nom + '-5-chapitre2');
