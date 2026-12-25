@@ -289,6 +289,10 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 - Ce dépôt est public : les chapitres payants et leurs voix n'y seront pas déposés.
 - Baisser le plafond quotidien du micro pour les joueurs gratuits (400 phrases aujourd'hui).
 
+### Vente sur itch.io (25/12)
+
+Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Prix et date de mise en vente : à confirmer par lui. Mode d'emploi : `outils/itch/LISEZMOI.md`.
+
 ## Étapes de fabrication
 
 | Étape | Ce qui permet de passer à la suite |
@@ -313,7 +317,7 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 | Beau mais lent sur téléphone | Mesure sur l’iPhone 13 mini à chaque étape |
 | Langue fausse ou clichés | Relecture attentive par Claude, puis correction selon les retours des joueurs (22/12 : pas de relecteur natif) |
 | Peu de joueurs | Chapitres gratuits publics avant de finir le contenu payant |
-| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; refaire les voix et les bruits générés avec l’offre gratuite |
+| Droits d’usage | Vérifier avant la vente la licence des musiques Suno et des modèles Meshy ; ne pas vendre les anciennes voix de l’offre gratuite. Les voix des chapitres et les 13 bruits viennent de l’offre payante (vérifié dans les fiches le 25/12) |
 
 ## Règles qui restent vraies
 

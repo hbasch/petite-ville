@@ -99,7 +99,7 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 - Tout vient du jeu d'origine : `../assets/musique/` (`village.mp3` en ville, `dialogue.mp3` pendant une conversation) et `../assets/sons/` (ambiance, marché, fontaine, miaulement, ronron, clochette d'une boutique, caisse, cadeau). Rien de nouveau n'a été généré.
 - Rien ne se charge avant le premier toucher de l'écran. Tout se tait quand le micro écoute ou que la page est cachée, et baisse sous une voix.
 - `FONTAINES` donne la place de la fontaine et sa force, par ville. Le réglage « Musique » (`chatter_musique`) coupe la musique, « Sons » coupe les bruits ; celui qui avait déjà coupé les sons commence sans musique.
-- **Avant une vente** : les bruits ont été générés avec l'offre gratuite d'ElevenLabs, qui interdit l'usage commercial, et la licence de la musique Suno reste à vérifier.
+- **Avant une vente** : la licence de la musique Suno reste à vérifier. Les bruits sont bons : refaits avec l'offre payante d'ElevenLabs le 29/11 (voir `outils/itch/LISEZMOI.md`).
 
 ## Une langue du joueur de plus (le turc, pour Montmartre)
 

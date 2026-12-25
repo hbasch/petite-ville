@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : préparer itch.io
+
+- Demande de l'utilisateur (20 h 02) : « ok go pour itch […] explique plutôt le principe global pour itch que une ville et après fait la liste des villes et des exemples de missions ». Il garde son compte itch.io actuel.
+- Prêts : texte de la page, images, démo pour le navigateur (chapitre 1 des six villes), essai de version Windows (Édimbourg entier). Outil et règles : `outils/itch/LISEZMOI.md`. Fichiers dans le dossier du projet, `itch/`.
+- **Rien n'est publié ni en vente.** À confirmer par lui : prix, licence Suno et Meshy.
+- Correction : les bruits du jeu viennent bien de l'offre payante d'ElevenLabs, contrairement à ce que disaient plusieurs notes.
+- Pas essayé : la version Windows sur un vrai PC, la démo dans une vraie page itch.io.
+
 ## 25/12, soir : le micro ne répondait plus, et la suite de l'écoute
 
 - Message de l'utilisateur (19 h 39, avec capture) : « cant acess service at some point / check combien de credit a la fin ». Le compte ElevenLabs était à **30 534 crédits utilisés sur 30 534**, remise à zéro le **29/12 vers 19 h**. Un appel réel à `ecoute` a répondu 502, avec un refus 401 d'ElevenLabs.
