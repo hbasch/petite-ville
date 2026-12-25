@@ -1,0 +1,17 @@
+/* La partie sauvegardée en ligne : le bouton de l'accueil et des réglages, la fenêtre du code, le rappel */
+.mapartie{position:relative;min-height:2.6rem;padding:.3rem .8rem;border-radius:.8rem;font-weight:700;font-size:.95rem}.mapartie[hidden]{display:none}
+#carte .mapartie{display:block;margin:.9rem auto -.6rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.08em}#carte .mapartie[hidden]{display:none}
+#barre .mapartie{background:var(--creux);font-size:.92rem}#barre .mapartie:hover{background:color-mix(in srgb,var(--soleil) 55%,var(--creux))}
+.mapartie.point:after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.5em;border-radius:50%;background:var(--accent)}
+#partie{width:min(92vw,30rem);max-height:calc(100dvh - 1.6rem);overflow:auto;padding:1.5rem 1.6rem 1.2rem;color:var(--encre);background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre);text-align:center}
+#partie::backdrop{background:#1a142480}#partie h2{margin:0 0 .7rem;font:400 1.7rem/1.1 var(--titre),serif;color:var(--accent)}#partie h3{margin:0 0 .5rem;font-size:1rem}
+#partie p{margin:0 0 .9rem;line-height:1.4;text-wrap:pretty}#partie small{display:block;font-size:.85rem;line-height:1.4;color:var(--doux);text-wrap:pretty}
+#partie output{display:block;margin:0 0 .9rem;padding:.7rem .4rem;border-radius:1rem;background:var(--creux);font-weight:800;font-size:clamp(1.15rem,5.6vw,1.6rem);letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;-webkit-user-select:all}
+#partie button{min-height:2.75rem;padding:.3rem 1.1rem;border-radius:99px;background:var(--creux);font-weight:800}#partie button:disabled{opacity:.5}
+:is(#partie,#notepartie) button.fort{background:var(--accent);color:#fff;box-shadow:0 .25rem 0 var(--accent-bas)}
+#partie form{margin:1.3rem 0;padding:1.1rem 0;border-block:.12rem solid var(--rebord)}#partie form.seul{margin-top:0;border-top:0;padding-top:0}#partie form div{display:flex;gap:.5rem;margin-bottom:.6rem}
+#partie input{flex:1;min-width:0;min-height:2.75rem;padding:0 .7rem;font:700 1.05rem Figtree,system-ui,sans-serif;text-transform:uppercase;text-align:center;color:inherit;background:var(--creux);border:.13rem solid var(--rebord);border-radius:.9rem}#partie input::placeholder{color:var(--doux);opacity:.6}
+#partie .effacer{margin-top:.5rem;background:none;font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:.2em}#partie .fermer{display:block;margin:.6rem auto 0}
+#notepartie{position:fixed;left:50%;translate:-50% 0;bottom:calc(1.2rem + env(safe-area-inset-bottom));z-index:6;width:min(92vw,25rem);padding:1rem 1.2rem 1.1rem;text-align:center;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre)}
+#notepartie p{margin:0 0 .8rem;font-weight:700;line-height:1.35}#notepartie button{min-height:2.75rem;padding:.3rem 1.1rem;border-radius:99px;font-weight:800}:is(.debut,.parle,.menu) #notepartie,body:has(#recit) #notepartie{display:none}
+@media(max-height:500px) and (orientation:landscape){#carte .mapartie{grid-column:1/-1;margin:.3rem auto -.5rem;min-height:2.2rem}}

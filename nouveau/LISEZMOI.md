@@ -189,6 +189,16 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 - **Nouvelle langue** : ajouter son code dans `PAYS` (`moteur/navigateur.js`) et ses règles dans `moteur/comprendre.js`.
 - **Quel service** : la fonction `ecoute` essaie Cloudflare, Google, puis ElevenLabs, selon les clés posées dans les secrets Supabase. Conditions et étapes : `supabase/LISEZMOI.md`. Essai : `node outils/tests/ecoute_services.mjs`.
 
+## La partie sauvegardée en ligne
+
+- `moteur/sauvegarde.js` est le seul à s'en occuper. Le reste du jeu écrit dans `localStorage` sans rien savoir : ce module relit les clés toutes les 20 secondes et quand la page se cache, date celles qui ont changé, et les envoie. `index.html` l'appelle avant `jeu.js`, pour poser ce qu'un autre appareil a joué (2,5 s d'attente au plus).
+- **Une clé nouvelle qui fait partie de la partie** (et pas d'un réglage de l'appareil) : l'ajouter à `GARDEES`, sinon elle ne part pas. La ville est toujours à la fin du nom.
+- **Le code** (12 signes) naît à la première étape réussie. Il s'affiche dans « Ma partie », à l'accueil et dans les réglages, avec un lien `…/play/#partie=CODE` qui demande avant d'ouvrir. Un rappel passe une fois, après trois étapes. Textes : `langues/sauvegarde.json`.
+- **Deux appareils** : la dernière écriture gagne, clé par clé ; les meubles s'additionnent. Quand on ouvre un code sur un appareil qui a déjà sa partie, chaque ville vient de la plus avancée des deux.
+- **Côté Supabase** : `supabase/sql/parties.sql`, installation dans `supabase/LISEZMOI.md`. Tant que le fichier n'y est pas collé, les boutons ne s'affichent pas. La démo d'itch.io n'a pas de réglage Supabase : pas de sauvegarde en ligne là-bas.
+- **Limite** : ouvrir un code sur un appareil qui avait déjà le sien laisse l'ancienne copie en ligne ; elle n'est pas effacée, un autre appareil peut s'en servir.
+- **Essai** : `node nouveau/atelier/essais/sauvegarde.js` (deux navigateurs et un PostgreSQL d'essai, environ 1 min, mode d'emploi en tête du fichier).
+
 ## Mettre en ligne
 
 - Le site laisse le navigateur garder un fichier dix minutes. `index.html` fait donc vérifier les modules et les textes à chaque chargement : une correction arrive dès le premier rechargement, jamais à moitié. **Nouveau module dans `moteur/` : l'ajouter à la liste de `index.html`** (`node nouveau/atelier/essais/fraicheur.mjs` le vérifie).
