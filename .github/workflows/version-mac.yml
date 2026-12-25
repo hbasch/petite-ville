@@ -7,7 +7,7 @@ on:
     paths: ['outils/itch/app/**', 'outils/itch/mac/**', 'outils/itch/construire.mjs', '.github/workflows/version-mac.yml']
 permissions:
   contents: read
-concurrency: { group: version-mac-${{ github.ref }}, cancel-in-progress: true }
+concurrency: { group: 'version-mac-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   mac:
     strategy:
