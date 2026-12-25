@@ -1,6 +1,7 @@
 # itch.io
 
 - `description.html` : le texte de la page, à coller dans « Description » (bouton `<>` de l'éditeur). Principe du jeu, puis villes et exemples de missions (demande de l'utilisateur, 25/12).
+- `images/` : `cover.png` (vignette, 630 × 500 en double) et les captures de la page.
 - `construire.mjs` : ce qu'on envoie.
   - `node outils/itch/construire.mjs demo <dossier>` : le chapitre 1 de toutes les villes, à jouer dans la page. Limites d'itch.io : 1 000 fichiers, 500 Mo (549 fichiers et 55 Mo le 25/12).
   - `node outils/itch/construire.mjs pc edimbourg <dossier>` : une ou plusieurs villes entières pour Windows (162 Mo, dont l'essentiel est le navigateur embarqué, Electron). Une ville absente de la commande n'est pas dans le fichier.
