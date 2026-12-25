@@ -2,8 +2,8 @@
 Les répliques ne se corrigent que dans histoires/ : relancer ensuite ce script. Clé d'une réplique : scène.rang (« 5.7 »)."""
 import json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__)); TEXTES, SORTIE = ICI + '/../../histoires/', ICI + '/../langues/chapitres/'
-VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es', 'tr']), 'edimbourg': ('en', ['fr', 'es']), 'istanbul': ('tr', ['en', 'fr']), 'stockholm': ('sv', ['fr', 'en', 'es']), 'perouse': ('it', ['fr', 'en', 'es']), 'suzhou': ('zh', ['fr', 'en', 'es'])}
-FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1', 'istanbul': 'istanbul-1', 'stockholm': 'stockholm-1', 'perouse': 'perouse-1', 'suzhou': 'suzhou-1'}
+VILLES = {'coyoacan': ('es', ['en', 'fr']), 'paris': ('fr', ['en', 'es', 'tr']), 'edimbourg': ('en', ['fr', 'es']), 'istanbul': ('tr', ['en', 'fr']), 'stockholm': ('sv', ['fr', 'en', 'es']), 'perouse': ('it', ['fr', 'en', 'es']), 'paraty': ('pt', ['fr', 'en', 'es']), 'suzhou': ('zh', ['fr', 'en', 'es'])}
+FICHIERS = {'coyoacan': 'coyoacan-1', 'paris': 'montmartre-1', 'edimbourg': 'edimbourg-1', 'istanbul': 'istanbul-1', 'stockholm': 'stockholm-1', 'perouse': 'perouse-1', 'paraty': 'paraty-1', 'suzhou': 'suzhou-1'}
 SELIT = {'stockholm': 'fr', 'suzhou': '*'}   # une colonne de plus, « Se lit » : la prononciation écrite pour cette langue d'aide ; « * » : pour toutes, et composée ici avec le lexique (le pinyin)
 QUI = {'Toi': 'joueur', 'Maya': 'maya', 'Lupita': 'lupita', 'Dr. Okafor': 'okafor', 'Okafor': 'okafor', 'Monsieur Okafor': 'okafor', 'Sam': 'sam', 'Doña Meche': 'meche', 'Cliente': 'meche', 'Rosa': 'rosa', 'Don Leo': 'leo', 'Leo': 'leo', 'Tom': 'tom', 'Pemberton': 'pemberton', 'Monsieur Pemberton': 'pemberton', 'Mrs Patel': 'patel', 'Fiona': 'fiona', 'Jack': 'jack', 'PC Jones': 'jones', 'Mr Okafor': 'okafor', 'Mr Pemberton': 'pemberton', 'Mrs Brodie': 'brodie', 'Opératrice': 'operator', 'Ciré jaune': 'thief', 'Agent Morel': 'jones', 'Madame Brodie': 'brodie', 'Oficial Juárez': 'jones', 'Don Ernesto': 'pemberton', 'Mr Fraser': 'fraser', 'Mrs MacLeod': 'macleod', 'Le chat': 'chat'}
 QUI |= {'Belkıs Teyze': 'belkis', 'Tahsin Usta': 'tahsin', 'Memur Cihan': 'cihan', 'Selim': 'selim', 'Levent Kaptan': 'levent', 'Figen': 'figen', 'Pertev Bey': 'pertev', 'Okan Bey': 'okan', 'Nermin Hanım': 'nermin'}   # Istanbul
@@ -15,9 +15,10 @@ QUI |= {'Finn': 'thief', 'Finn (tablier)': 'finn', 'Mr Crane': 'crane', 'Duke': 
 QUI |= {'Diego': 'diego', 'Carmen': 'carmen'}   # Coyoacán, chapitre 3
 QUI |= {'Basile': 'basile', 'Sacha': 'sacha'}   # Montmartre, chapitre 3
 QUI |= {'Tommaso': 'tom', 'Samuele': 'sam', 'Fiamma': 'fiona', 'Dottor Okafor': 'okafor', 'Bartoli': 'pemberton', 'Brunella': 'brodie', 'Vigile Gianni': 'jones', 'Gianni': 'jones', 'Cacao': 'chat'}   # Perugia
+QUI |= {'Dona Rosa': 'rosa', 'Tomás': 'tom', 'Seu Leo': 'leo', 'Samuel': 'sam', 'Flora': 'fiona', 'Doutor Okafor': 'okafor', 'Seu Otávio': 'pemberton', 'Dona Bia': 'brodie', 'Guarda Jonas': 'jones', 'Pirata': 'chat'}   # Paraty
 QUI |= {'Li nainai': 'brodie', 'Wang shifu': 'tom', 'Xiao Mei': 'fiona', 'Dr Ou': 'okafor', 'Zhao laoshi': 'pemberton', 'Lao Zhou': 'leo', 'Zhang jingguan': 'jones', 'Xiao Long': 'thief', 'Liu ayi': 'rosa', 'Tangyuan': 'chat', 'Xiao Ma': 'sam', 'Xiao Xue': 'xue', 'A Yue': 'ayue', 'La dame en rouge': 'ayue', 'La maman': 'mere'}   # Suzhou
 MEME_VOIX = {'finn': 'thief'}   # un personnage sous une autre tenue garde ses enregistrements
-NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo', 'Perugia', 'Adele']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
+NOMS = ['Misse', 'Stockholm', 'R', 'Hikmet', 'Yorgo', 'Perugia', 'Adele', 'Paraty']   # des noms propres qui ne parlent pas, et une lettre épelée : le mot à mot les laisse tels quels
 # ce qu'est un mot, comme dans moteur/apprendre.js : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc
 MOT = {'en': r"[^\W\d_]+(?:'[^\W\d_]+)*", 'fr': r"[^\W\d_]+'?"}; MOT['tr'] = MOT['en']; MOT['it'] = MOT['fr']
 minuscules = lambda x, langue: (x.replace('İ', 'i').replace('I', 'ı') if langue == 'tr' else x).lower()   # en turc, İ donne i et I donne ı

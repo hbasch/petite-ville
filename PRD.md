@@ -165,6 +165,20 @@ Ville ajoutée le 25 décembre à la demande de l'utilisateur (« fais-moi une v
 
 **Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix italienne.
 
+### Paraty · « A luz na ilha » · portugais du Brésil
+
+Ville ajoutée le 25 décembre à la demande de l'utilisateur (« fais-le en brésilien portugais »). Un quai de petit port colonial inspiré de Paraty : maisons blanches aux cadres de couleur, gros pavés, église au bord de l'eau, barques, montagne de forêt, une île avec une petite lampe. Aides en français, anglais et espagnol. Un seul niveau, débutant. La ville, l'histoire, le niveau et l'absence de voix sont des choix de Claude, à juger par lui.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. La lumière sur l'île | On arrive avec un billet de bateau pour neuf heures, mais le bateau de Seu Leo n'a plus d'hélice. Chaque nuit, trois éclairs sur l'île : pirate, lune, lucioles, enseigne ? Chacun a son explication, toutes fausses. Leo répond à une amie : trois veut dire « tout va bien », deux « à l'aide ». Cette nuit, il y en a deux | Se présenter, saluer, commander, un prix, l'heure, compter, où et qui | Jouable, sans voix |
+| 2. La grande marée | Rosa avait caché l'hélice : son frère Leo voit mal et ne le dit pas. On trouve ses lunettes, on part à la pleine lune chercher Bia et 112 œufs de tortue que la mer allait prendre. On les met à l'abri derrière l'église ; ils écloront samedi, le soir de la fête | Parler du corps et des sentiments, demander de l'aide, raconter au passé, les jours | Jouable, sans voix |
+| 3. La nuit sans lumière | Les petites tortues suivent la lumière : il faut éteindre tout le quai le soir de la fête. On demande à chacun « Pode apagar a luz, por favor? », l'hôtelier en dernier. La dernière lumière est la lanterne du joueur. Les 112 tortues rejoignent la mer, et le billet du premier jour sert enfin | Demander poliment, expliquer pourquoi, accepter et refuser, le futur proche | Jouable, sans voix |
+
+**Mécanique nouvelle :** la ville peut s'éteindre lampe par lampe (`noir`), et une lampe au loin peut envoyer un signal (`signal`) que le joueur compte.
+
+**Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix brésilienne.
+
 ## La maison et le potager
 
 La maison montre les progrès, et le potager fait réviser. Les deux font partie de l’apprentissage.
@@ -323,4 +337,5 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Rien n'est publié sur les réseaux sans son accord.
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
 - **Perugia (italien, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Perugia » plus haut.
+- **Paraty (portugais du Brésil, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Paraty » plus haut.
 - **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, deux chapitres : « Le secret du samovar » (vu ou entendu dire, -di et -miş) et « La boîte fermée à clé » (25/12 : rapporter fidèlement les paroles des autres). Sans voix, sa décision. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

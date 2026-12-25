@@ -134,7 +134,7 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #r1 button{font-size:.85rem!important;font-weight:700!important}#r1 button:before{font-size:1.3rem;font-weight:800}
 #r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}#r1 [lang=tr]:before{content:"Merhaba!"}
 #r2 button:after{font-size:.82rem;font-weight:700;opacity:.75}
-#r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r2 [lang=it]:after{content:"Perugia"}#r2 [lang=zh]:after{content:"Suzhou"}#r3 .seul{font-weight:700}
+#r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r2 [lang=it]:after{content:"Perugia"}#r2 [lang=pt]:after{content:"Paraty"}#r2 [lang=zh]:after{content:"Suzhou"}#r3 .seul{font-weight:700}
 #q4[hidden],#r4[hidden]{display:none!important}#carte #r4 button{flex:0 1 5rem;min-height:2.8rem}
 #r2 button{position:relative}#r2 [data-encours]:before{content:"";position:absolute;right:.6rem;top:.6rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 .15rem var(--papier)}
 .debut #recit,.debut #parole,.debut #fin{display:none}

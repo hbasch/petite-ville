@@ -14,6 +14,8 @@
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache ; un quatrième élément donne l'attitude d'un chat (moteur/minou.js).
    tient: {id: "paquet" | "moufles" | null} ce qu'il porte (moteur/habitants.js) ; « joueur » pour le joueur. « place » et « tient » vont dans l'étape, relus quand on reprend la partie, ou parmi les pas, tout de suite. Dans « persos » : « lieu » (un endroit à qui parler, sans personnage), h, vari.
+   noir: 0 à 1                  dans l'étape ou parmi les pas : le soir, les lumières de la ville s'éteignent (les lettres sur le toit de l'hôtel, seulement à 1). Dure le temps de l'étape.
+   signal: n                    dans l'étape : le soir, la lampe « signal » de decor.json s'allume n fois, puis attend ; vaut aussi pour les étapes suivantes.
    dresse: "nom" | null         de même, dans l'étape ou parmi les pas : une table de fête, rangée dans « tables » (moteur/tablee.js). */
 import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait } from './comprendre.js';
 const $ = s => document.querySelector(s);
@@ -60,8 +62,10 @@ function deplacer(place) {
     if (!J.sol.libre(x, y)) [x, y] = J.sol.proche(x, y); Object.assign(p, { x, y, cap: cap || 0, cap0: cap || 0, trajet: null, vit: 0 }); if (m) J.M.prom = l ? J.M.prom.filter(q => q !== m) : J.M.prom.includes(m) ? J.M.prom : [...J.M.prom, m];
   }
 }
+/* la dernière valeur de « signal » donnée par les étapes : elle dure jusqu'à la suivante */
+export const signal = () => C ? C.h.etapes.slice(0, C.etape + 1).reduce((n, e) => e.signal ?? n, 0) : 0;
 async function ouvrir() {
-  const t = tour, e = etape(); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
+  const t = tour, e = etape(); J.noir(e?.noir ?? 0); J.objectif(); if (!e) return; if (e.soir !== undefined && e.soir !== J.E.soir) { recit = true; await J.moment(e.soir); if (t !== tour) return; recit = false; }
   if ((e.avant || !C.etape && C.h.resume) && !C.vu[C.etape]) { C.vu[C.etape] = 1; try { if (!C.etape && C.h.resume) await carte(titreResume(), resume()); if (e.avant) await narrer(e.avant.recit, e.avant.dessin); } catch (x) { if (x !== ARRET) throw x; } }
 }
 async function suivante() { C.etape++; sauver(); reglage(); if (fini()) { J.objectif(); J.finir(); return; } const e = etape(); porter(e.tient); if (e.dresse !== undefined) dresser(e.dresse); if (e.place) { deplacer(e.place); J.refaireSol(); } await ouvrir(); }
@@ -77,7 +81,7 @@ function bavarder(p) {
 
 /* ---------- les répliques ---------- */
 /* « zh_lit » : la ligne de pinyin, où le pays et les mots gardent leur prononciation */
-const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => (s || '').replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke|paese|国)\}/, () => PAYS()[l] || PAYS().en);
+const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => (s || '').replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke|paese|lugar|国)\}/, () => PAYS()[l] || PAYS().en);
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
 const sansAide = () => !!(C.etape < C.h.etapes.length && etape().sansAide);
@@ -102,6 +106,7 @@ async function jouer(pas, e, apres) {
     else if (s.dit) { dire(s.qui, ligne(s.dit)); await suite(); }
     else if (s.recit && !s.maison) await narrer(s.recit, s.dessin);
     else if (s.fuit) await fuir(s);
+    else if (s.noir !== undefined) J.noir(s.noir);
     else if (s.place || s.tient || s.dresse !== undefined) { deplacer(s.place); porter(s.tient); if (s.dresse !== undefined) dresser(s.dresse); }
     else if (s.revoir) await AP.reviser(true);
     else if (s.choix) { const o = s.choix.map(b => typeof b[0] === 'string' ? replique(b[0]).textes : [trad(b[0].aide), '']), k = await proposer(o, s.choix.some(b => typeof b[0] === 'string')); if (typeof s.choix[k][0] === 'string') AP.vue(s.choix[k][0], o[k][0]); await jouer(s.choix[k].slice(1), e, puis); }
@@ -138,7 +143,7 @@ async function fuir({ fuit, de, vers, reste, ouvert }) {
   if (reste || ouvert) J.refaireSol();
 }
 async function demander(quoi) {
-  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).filter(([p]) => p[C.t.langue] && !(C.t.langue === 'fr' && p.fr === 'de France')).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(C.t.langue === 'it' ? /^(dall'|dal |dalla |dagli |da )/ : /^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }, ...(C.t.selit === '*' ? [el('small', { textContent: p[C.t.langue + '_lit'] + ' · ' + (J.E.aide === 'fr' ? p.fr.replace(/^(du |de |des |d')/, '') : p[J.E.aide]), lang: J.E.aide })] : [])))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
+  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).filter(([p]) => p[C.t.langue] && !(C.t.langue === 'fr' && p.fr === 'de France')).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(C.t.langue === 'it' ? /^(dall'|dal |dalla |dagli |da )/ : C.t.langue === 'pt' ? /^(dos |do |da |de )/ : /^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }, ...(C.t.selit === '*' ? [el('small', { textContent: p[C.t.langue + '_lit'] + ' · ' + (J.E.aide === 'fr' ? p.fr.replace(/^(du |de |des |d')/, '') : p[J.E.aide]), lang: J.E.aide })] : [])))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
   const c = el('input', { type: 'text', maxLength: 16, value: lire('chatter_nom', ''), autocomplete: 'off' }); c.setAttribute('aria-label', u.nom); c.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#recit').valider(); }; const fin = carte(el('p', { textContent: u.nom }), c); $('#recit > div > button').textContent = u.valider; c.focus({ preventScroll: true }); await fin; const n = c.value.trim(); garder('chatter_nom', n || 'Alex');
 }
 const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };
