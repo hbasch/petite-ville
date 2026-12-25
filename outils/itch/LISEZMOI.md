@@ -13,7 +13,7 @@
 
 - Un jeu qui se joue dans la page [ne peut recevoir que des dons](https://itch.io/docs/creators/html5) : seule la version à télécharger se vend.
 - Sur une même page, les prix par fichier sont des paliers : payer le prix d'une ville débloque [toutes celles qui coûtent autant ou moins](https://itch.io/t/1162533/how-to-set-different-prices-for-each-file-in-one-page). Pour vendre les villes une par une, il faut donc une page de vente par ville ; la page principale les présente et y mène.
-- La page annonce que c'est moins cher sur sa propre page (demande de l'utilisateur, 25/12) : ne la rendre publique qu'une fois cette boutique ouverte, sinon la phrase est fausse.
+- La page annonce que c'est moins cher sur sa propre page (demande de l'utilisateur, 25/12) : la phrase est au futur tant que cette boutique n'est pas ouverte ; la passer au présent ce jour-là.
 - Rien n'est en vente. Prix à faire confirmer par l'utilisateur avant.
 
 ## Limites
