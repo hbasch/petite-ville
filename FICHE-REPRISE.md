@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, matin : apprendre, premiers pas, rythme et musique dans les trois villes (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 8 h 26) : « Continue à améliorer globalement ». Choix de Claude, après avoir joué comme un nouveau joueur : ce qui était le plus faible, c'est qu'on finissait un chapitre d'Édimbourg, de Coyoacán ou de Montmartre en touchant presque toujours la seule réponse proposée, avec la traduction toujours sous les yeux.
+- **Les aides de Stockholm servent aux trois villes** : toucher un mot pour son sens (3 000 mots, `histoires/<ville>-mots.md`), 123 phrases à remettre dans l'ordre, traduction qui s'efface, réécoute lente. La carte de fin dit d'abord « Tu sais maintenant… ». Réglage pour couper les phrases à retrouver.
+- **Premiers pas** : au téléphone, le jeu dit enfin comment marcher ; toucher le « ! » jaune emmène le joueur à la bonne personne ; toucher la bulle fait avancer le dialogue.
+- **La musique et les bruits du jeu d'origine reviennent** (`moteur/ambiance.js`), avec un réglage « Musique ». Rien de nouveau n'a été généré. Avant une vente : bruits de l'offre gratuite à refaire, licence Suno à vérifier.
+- L'image ne devient plus floue pour rien sur un appareil limité à 30 images par seconde.
+- Aucune histoire ni aucune réplique n'a changé. Les neuf chapitres rejoués par script ; ni vrai iPhone, ni écoute du son. À juger par lui.
+- Règle pour la suite : toute réplique nouvelle de ces villes doit avoir ses mots dans `<ville>-mots.md` (avec le turc pour Montmartre), sinon `chapitres.py` s'arrête.
+
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 7 h 46) : « continue sur raffiner les histoires et vérifier la cohérence globale de tout ».

@@ -63,6 +63,20 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 **Petit écran.** `telephone.css`, chargé en dernier, règle le téléphone (debout, petit, couché) : dialogue qui ne sort jamais de l'écran (les réponses défilent), carte de fin avec ses boutons toujours en vue, accueil sur deux colonnes. À vérifier à 390 × 664, 375 × 553 et 750 × 342 après tout ajout dans `#reponses`, `#fin` ou `#carte`. `#quitter` (la croix) ferme un dialogue comme la touche Échap : au téléphone, c'est la seule sortie.
 
+**Premiers pas et rythme (25 décembre).**
+- Tant que le joueur n'a parlé à personne (`premierspas` sur `body`, `chatter_sait`), le bas de l'écran dit comment marcher et parler, au téléphone aussi.
+- Toucher le « ! » jaune, ou sa flèche au bord de l'écran, fait marcher le joueur jusqu'à la personne attendue et ouvre la conversation (`surRepere()` dans `jeu.js`).
+- Quand la seule réponse est « Suite » (`data-suite`), toucher la bulle, Espace ou Entrée continue. Une phrase à dire garde son bouton, pour qu'on la lise.
+
+**Qualité d'image** : `alleger()` dans `jeu.js` baisse la résolution si le jeu rame, et revient à l'image nette si cela n'a presque rien changé.
+
+## La musique et les bruits (`moteur/ambiance.js`)
+
+- Tout vient du jeu d'origine : `../assets/musique/` (`village.mp3` en ville, `dialogue.mp3` pendant une conversation) et `../assets/sons/` (ambiance, marché, fontaine, miaulement, ronron, clochette d'une boutique, caisse, cadeau). Rien de nouveau n'a été généré.
+- Rien ne se charge avant le premier toucher de l'écran. Tout se tait quand le micro écoute ou que la page est cachée, et baisse sous une voix.
+- `FONTAINES` donne la place de la fontaine et sa force, par ville. Réglage « Musique » (`chatter_musique`) ; le réglage « Sons » coupe tout.
+- **Avant une vente** : les bruits ont été générés avec l'offre gratuite d'ElevenLabs, qui interdit l'usage commercial, et la licence de la musique Suno reste à vérifier.
+
 ## Une langue du joueur de plus (le turc, pour Montmartre)
 
 - `AIDES` dans `jeu.js` : les langues proposées à « Je parle ». `POUR` : celles qui ne sont traduites que pour certaines langues à apprendre (`tr: ['fr']`) ; l'accueil ne propose alors que celles-là, et le bouton des réglages n'apparaît que là.
@@ -95,17 +109,18 @@ Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près
 
 ### Retenir ce qu'on entend (`moteur/apprendre.js`)
 
-Ce module ne s'allume que dans une ville qui a un mot à mot. Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
+Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et depuis le 25 décembre Édimbourg, Coyoacán et Montmartre (trois chapitres chacune). Istanbul ne l'a pas encore. Rien ne coûte de crédit : il réutilise les répliques et les voix du chapitre.
 
-- **Le mot à mot** : `../histoires/<ville>-mots.md`, un tableau « Mots » (mot, sens en français, anglais, espagnol, prononciation) et un tableau « Remarques » (une règle en une ligne). Un mot survolé ou touché dans la bulle s'ouvre ; dans les réponses, seulement au survol. `atelier/chapitres.py` le range dans `langues/chapitres/<ville>-1.json` et s'arrête si un mot d'une réplique manque. Les prénoms sont dans `NOMS`.
-- **Les phrases à retrouver** : `rappels` dans `histoires/<ville>-1.json`, `{réplique: [mots en trop]}`, ou `[autres répliques]` si la phrase est trop courte pour être démontée. Le joueur touche les mots dans l'ordre, ou dit la phrase au micro ; « Voir la phrase » donne la réponse. Ne demander que des phrases déjà lues une fois.
+- **Le mot à mot** : `../histoires/<ville>-mots.md`, un tableau « Mots » (mot, puis son sens dans chaque langue d'aide de la ville ; prononciation en plus pour Stockholm) et un tableau « Remarques » (une règle en une ligne). Une entrée peut avoir jusqu'à quatre mots (« s'il vous plaît ») : la plus longue gagne. Un mot survolé ou touché dans la bulle s'ouvre ; dans les réponses, seulement au survol. `atelier/chapitres.py` range dans chaque `langues/chapitres/<ville>-<n>.json` les seuls mots de ce chapitre et s'arrête si un mot d'une réplique manque. Les prénoms sont dans `NOMS`.
+- **Les phrases à retrouver** : `rappels` dans `histoires/<ville>-<n>.json`, `{réplique: [mots en trop]}`, ou `[autres répliques]` si la phrase est trop courte pour être démontée. Le joueur touche les mots dans l'ordre, ou dit la phrase au micro ; « Voir la phrase » donne la réponse. Ne demander que des phrases déjà lues une fois.
 - **Le voile** : la traduction d'un habitant se cache quand tous ses mots ont été vus deux fois (`SUS`) ; on la touche pour vérifier.
 - **Les sept bougies** : le pas `{"revoir": 1}` les ouvre dans l'histoire, puis un bouton rond reste en haut à droite. Les phrases viennent de `cartes`, les plus utiles d'abord. Une phrase sue revient après 1, 3, 7, 14 puis 30 jours ; une phrase manquée, le lendemain.
 - **Réglage** : « Phrases à retrouver : oui / non » coupe les rappels et le voile. La scène sans aide n'a rien de tout cela.
-- Textes : `langues/apprendre.json` (français, anglais, espagnol). Habillage : `apprendre.css`. Mémoire du joueur : `chatter_appris_<ville>`.
+- **Ce qu'on sait faire** : `sais` dans `histoires/<ville>-<n>.json`, quatre capacités par langue d'aide, montrées en tête de la carte de fin (`bilan()`).
+- Textes : `langues/apprendre.json` (français, anglais, espagnol, turc). Habillage : `apprendre.css`. Mémoire du joueur : `chatter_appris_<ville>`.
 - L'essai `atelier/essais/chapitres.js` répond aussi à ces panneaux (`JEU.attendu` donne le bon bouton) et se trompe exprès une fois sur trois.
 
-**Pour une autre ville** : écrire son `<ville>-mots.md`, ajouter `rappels`, `cartes` et un pas `revoir` à son histoire, relancer `chapitres.py`. Les sept bougies sont un décor suédois : dessiner autre chose (`FENETRE`) ailleurs.
+**Pour une autre ville** : écrire son `<ville>-mots.md`, ajouter `rappels` et `sais` à ses histoires, relancer `chapitres.py`. `cartes` et le pas `revoir` (les bougies) sont facultatifs. Les sept bougies sont un décor suédois : dessiner autre chose (`FENETRE`) ailleurs.
 
 ## Le micro
 

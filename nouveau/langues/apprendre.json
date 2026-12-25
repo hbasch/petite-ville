@@ -24,7 +24,8 @@
   "oui": "Oui",
   "non": "Non",
   "bilan": "Tu as rencontré {m} mots.",
-  "justes": "Phrases retrouvées du premier coup : {b} sur {n}."
+  "justes": "Phrases retrouvées du premier coup : {b} sur {n}.",
+  "sais": "Tu sais maintenant"
  },
  "en": {
   "mots": "Your turn: tap the words in order",
@@ -51,7 +52,8 @@
   "oui": "Yes",
   "non": "No",
   "bilan": "You have met {m} words.",
-  "justes": "Sentences found at the first try: {b} out of {n}."
+  "justes": "Sentences found at the first try: {b} out of {n}.",
+  "sais": "You can now"
  },
  "es": {
   "mots": "Te toca: pulsa las palabras en orden",
@@ -78,6 +80,35 @@
   "oui": "Sí",
   "non": "No",
   "bilan": "Has conocido {m} palabras.",
-  "justes": "Frases encontradas a la primera: {b} de {n}."
+  "justes": "Frases encontradas a la primera: {b} de {n}.",
+  "sais": "Ahora sabes"
+ },
+ "tr": {
+  "mots": "Sıra sende: kelimelere sırayla dokun",
+  "phrase": "Sıra sende: doğru cümle hangisi?",
+  "voir": "Cümleyi göster",
+  "voile": "Bu kelimeleri biliyorsun. Kontrol etmek için dokun.",
+  "astuces": {
+   "lit": "Kırmızı yazı okunuşu gösterir. Vurgulu hece BÜYÜK harfle yazılır.",
+   "mot": "Bir kelimenin üzerine gel ya da ona dokun: anlamını görürsün.",
+   "oreille": "Sarı düğme cümleyi önce yavaş, sonra normal hızda tekrarlar."
+  },
+  "bougies": "Yedi mum",
+  "but": "Yedi mumu yakmak için yedi cümleyi bul.",
+  "allumer": "Yak",
+  "plus_tard": "Sonra",
+  "entends": "Dinle. Ne demek?",
+  "sens": "Ne demek?",
+  "suite": "Devam",
+  "fermer": "Kapat",
+  "allumee": "Penceren ışıl ışıl!",
+  "resultat": "{n} cümleden {b} tanesi ilk denemede.",
+  "demain": "Mumlar gece söner. Yarın yedi tane daha yakmaya gel.",
+  "exercices": "Bulunacak cümleler",
+  "oui": "Evet",
+  "non": "Hayır",
+  "bilan": "{m} kelimeyle tanıştın.",
+  "justes": "İlk denemede bulunan cümleler: {n} cümleden {b}.",
+  "sais": "Artık şunları yapabilirsin"
  }
 }
