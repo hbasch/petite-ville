@@ -9,7 +9,7 @@ const MUSIQUE = { ville: { f: 'village', v: .16 }, parle: { f: 'dialogue', v: .1
 const COUCHES = { ambiance: { v: .9 }, marche: { v: .35 }, fontaine: { v: 1.6 } }, BRUITS = { miaou: 1, ronron: 2, clochette: .15, caisse: 1.3, cadeau: 1.6 };
 /* où coule l'eau, et avec quelle force */
 export const FONTAINES = { edimbourg: [.2, .8, 1], paris: [-3.2, .6, .45], istanbul: [5, 2.6, .6] };
-let etat = null, sansMusique = lire('chatter_musique') === '0', pret = false; const tampons = {};
+let etat = null, sansMusique = (lire('chatter_musique') ?? (silence() ? '0' : '1')) === '0', pret = false; const tampons = {};
 const tampon = nom => tampons[nom] = tampons[nom] || fetch(`../assets/sons/${nom}.mp3`).then(r => r.arrayBuffer()).then(a => new Promise((ok, non) => contexte().decodeAudioData(a, ok, non))).catch(() => null);
 const vers = (g, v) => { const t = contexte().currentTime; g.gain.setTargetAtTime(v, t, v ? .6 : .3); };
 

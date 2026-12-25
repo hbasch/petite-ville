@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Chatterville</title>
+<!-- l'adresse du jeu est /chatterville/play/ (dépôt hbasch.github.io), qui affiche cette page : l'ancien lien y mène, avec sa ville -->
+<script>if(location.hostname==='hadrienbasch.com'&&location.pathname.startsWith('/petite-ville/nouveau'))location.replace('/chatterville/play/'+location.search+location.hash)</script>
 <meta name="claude:search" content="Essai jouable du nouveau Chatterville : une place en 3D à parcourir au clavier ou au toucher, trois villes (Édimbourg, Paris, Coyoacán), chacune dans son style (maquette, affiche, gouache), de jour ou le soir, avec une petite histoire à la boulangerie.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="chapitre.css"><link rel="stylesheet" href="maison.css"><link rel="stylesheet" href="apprendre.css"><link rel="stylesheet" href="boutique.css"><link rel="stylesheet" href="telephone.css"></head><body class="debut">
 <canvas id="toile" aria-label="La place de la ville"></canvas>

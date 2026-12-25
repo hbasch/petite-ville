@@ -67,7 +67,7 @@ const S = { maquette: 0, affiche: 1, gouache: 2 };
 function appliquer() { const [a, e] = M.f.soleil.map(q => q * Math.PI / 180); commun.soleil.value.set(Math.cos(e) * Math.cos(a), Math.sin(e), -Math.cos(e) * Math.sin(a)); commun.style.value = S[E.dir]; commun.expo.value = MA.actif() || base.startsWith('maisons') ? 1.36 : 1.12; taille(); commun.soir.value = E.soir ? 1 : 0; document.documentElement.dataset.dir = E.dir; document.documentElement.dataset.moment = E.soir ? 'soir' : 'jour'; document.querySelectorAll('[data-d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === E.dir)); document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === E.ville)); $('#moment').textContent = E.soir ? 'Jour' : 'Soir'; }
 export async function direction(d) { if (!DIRECTIONS[d]) return; E.dir = d; appliquer(); adresse(); }
 export async function moment(s) { E.soir = s; await eclairer(E.ville); D.heure(s); appliquer(); adresse(); }
-const adresse = () => { try { history.replaceState(null, '', '#' + [E.ville, E.dir, E.soir ? 'soir' : 'jour', ...(MAI.actif() && !BO.actif() ? ['maison'] : [])].join('-')); } catch (e) { /* */ } }, charge = o => $('#charge').classList.toggle('la', o);
+const adresse = () => { try { history.replaceState(null, '', location.pathname + location.search + '#' + [E.ville, E.dir, E.soir ? 'soir' : 'jour', ...(MAI.actif() && !BO.actif() ? ['maison'] : [])].join('-')); } catch (e) { /* */ } }, charge = o => $('#charge').classList.toggle('la', o);
 
 /* ---------- l'histoire et les dialogues ---------- */
 let dlg = null, son = null; const cible = () => H_().actif() && H_().cible();
