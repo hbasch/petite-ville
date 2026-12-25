@@ -10,7 +10,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 - Demande de l'utilisateur (21 h 35) : « oui sauvegarde », avant la vente. Safari peut effacer la partie après sept jours sans visite.
 - Choix de Claude : un code de 12 signes et un lien, sans e-mail ni compte. `nouveau/moteur/sauvegarde.js`, `supabase/sql/parties.sql` ; règles dans `nouveau/LISEZMOI.md` et `supabase/LISEZMOI.md`.
-- Essayé avec deux navigateurs et un PostgreSQL d'essai (19 contrôles). **Pas essayé** : le vrai Supabase (fichier SQL à coller par l'utilisateur) et un vrai iPhone.
+- Essayé avec deux navigateurs et un PostgreSQL d'essai (19 contrôles). **En ligne le 25/12 à 23 h** : il a collé le SQL dans Supabase, puis essai complet sur le site avec le vrai service (sauvegarder, rouvrir par le lien, effacer). Pas essayé sur un vrai iPhone.
 
 ## 25/12, soir : les voix muettes avec Gemini
 

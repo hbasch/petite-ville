@@ -11,7 +11,7 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|
-| 0 nonies | **Partie sauvegardée en ligne (25/12)** | Retrouver sa partie sur un autre appareil, ou quand Safari l'a effacée | Il ouvre le lien de sa partie sur son iPhone | Codé et essayé sans écran ; reste à coller `supabase/sql/parties.sql` dans Supabase |
+| 0 nonies | **Partie sauvegardée en ligne (25/12)** | Retrouver sa partie sur un autre appareil, ou quand Safari l'a effacée | Il ouvre le lien de sa partie sur son iPhone | En ligne et essayé avec le vrai service (25/12, 23 h) ; à essayer sur son iPhone |
 | 0 septies | **Paraty, portugais du Brésil pour débutant (25/12)** | Un petit port brésilien et trois chapitres qui se suivent | Il joue « La lumière sur l'île » en ligne | Trois chapitres jouables, mot à mot, deux magasins, trois chats ; sans voix, sans maison. Ville, histoire et niveau choisis par Claude : à juger par lui |
 | 0 octies | **Suzhou, chinois avec pinyin pour débutant (25/12)** | Un quai de canal chinois et trois chapitres qui se suivent, avec la prononciation écrite en lettres européennes | Il joue « Les lanternes du canal » en ligne | Trois chapitres jouables, pinyin partout, mot à mot, deux magasins, trois chats ; sans voix, sans maison. Ville, histoire et niveau choisis par Claude : à juger par lui |
 | 0 sexies | **Perugia, italien pour débutant (25/12)** | Une petite ville façon Pérouse et trois chapitres qui se suivent | Il joue « La chocolaterie fermée » en ligne | Trois chapitres jouables, mot à mot, deux magasins, trois chats ; sans voix, sans maison. Ville, histoire et niveau choisis par Claude : à juger par lui |
