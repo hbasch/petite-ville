@@ -2693,6 +2693,10 @@
    "grandfather",
    "grand-père"
   ],
+  "acabas de": [
+   "you have just",
+   "tu viens de"
+  ],
   "acabas": [
    "you finish",
    "tu finis"
@@ -2726,8 +2730,8 @@
    "au, à la"
   ],
   "alcanza": [
-   "is enough, reaches",
-   "suffit, atteint"
+   "is enough",
+   "suffit"
   ],
   "algo": [
    "something",
@@ -2766,8 +2770,8 @@
    "amie"
   ],
   "anda": [
-   "come on, goes around",
-   "allez, va"
+   "goes around (doing)",
+   "passe son temps à, va partout"
   ],
   "año": [
    "year",
@@ -2796,6 +2800,14 @@
   "apúntalo": [
    "write it down",
    "note-le"
+  ],
+  "aquí tienes": [
+   "here you are",
+   "voilà"
+  ],
+  "aquí tiene": [
+   "here you are",
+   "voilà"
   ],
   "aquí": [
    "here",
@@ -3006,12 +3018,12 @@
    "en train de fermer"
   ],
   "chica": [
-   "girl, small",
-   "fille, petite"
+   "small",
+   "petite"
   ],
   "chico": [
-   "boy, small",
-   "garçon, petit"
+   "small",
+   "petit"
   ],
   "chiquito": [
    "tiny",
@@ -3054,7 +3066,7 @@
    "couverture"
   ],
   "cocina": [
-   "kitchen, cooks",
+   "kitchen",
    "cuisine"
   ],
   "cocinar": [
@@ -3089,9 +3101,13 @@
    "you ate",
    "tu as mangé"
   ],
+  "cómo crees": [
+   "no way!",
+   "tu plaisantes !"
+  ],
   "como": [
-   "like, as, I eat",
-   "comme, je mange"
+   "like, as",
+   "comme"
   ],
   "cómo": [
    "how",
@@ -3100,6 +3116,10 @@
   "comprar": [
    "to buy",
    "acheter"
+  ],
+  "con cuidado": [
+   "carefully",
+   "avec précaution, doucement"
   ],
   "con": [
    "with",
@@ -3162,24 +3182,24 @@
    "quarante"
   ],
   "cuarto": [
-   "room, quarter",
-   "chambre, quart"
+   "room",
+   "chambre"
   ],
   "cuatro": [
    "four",
    "quatre"
   ],
   "cuenta": [
-   "bill, tells, counts",
-   "addition, raconte, compte"
+   "count",
+   "compte"
   ],
   "cuentas": [
-   "you tell, accounts",
-   "tu racontes, des comptes"
+   "you tell",
+   "tu racontes"
   ],
   "cuidado": [
-   "careful",
-   "attention"
+   "careful!",
+   "attention !"
   ],
   "cuido": [
    "I take care of",
@@ -3192,6 +3212,10 @@
   "das": [
    "you give",
    "tu donnes"
+  ],
+  "de verdad": [
+   "really",
+   "vraiment, pour de vrai"
   ],
   "debajo": [
    "under",
@@ -3409,6 +3433,18 @@
    "to wait",
    "attendre"
   ],
+  "está de pie": [
+   "is standing, is up",
+   "est debout"
+  ],
+  "está bien": [
+   "all right, OK",
+   "d'accord, c'est bon"
+  ],
+  "esta noche": [
+   "tonight",
+   "ce soir"
+  ],
   "estaba": [
    "was",
    "était, étais"
@@ -3450,8 +3486,8 @@
    "je suis"
   ],
   "extraño": [
-   "strange, I miss",
-   "étrange, me manque"
+   "I miss",
+   "(me) manque, manquent"
   ],
   "falta": [
    "is missing",
@@ -3506,8 +3542,8 @@
    "fruits"
   ],
   "fue": [
-   "was, went",
-   "a été, est allé"
+   "was",
+   "a été, était"
   ],
   "fuente": [
    "fountain",
@@ -3566,16 +3602,28 @@
    "je parle"
   ],
   "hace": [
-   "makes, does; \"hace dos días\": two days ago",
-   "fait ; « hace dos días » : il y a deux jours"
+   "\"hace un mes\": a month ago",
+   "« hace un mes » : il y a un mois"
   ],
   "hambre": [
    "hunger; \"tengo hambre\": I'm hungry",
    "faim"
   ],
+  "hasta mañana": [
+   "see you tomorrow",
+   "à demain"
+  ],
+  "hasta luego": [
+   "see you later",
+   "à bientôt, au revoir"
+  ],
   "hasta": [
-   "until, even",
-   "jusqu'à, même"
+   "until, up to",
+   "jusqu'à"
+  ],
+  "hay que": [
+   "you have to, we must",
+   "il faut"
   ],
   "hay": [
    "there is, there are",
@@ -3598,7 +3646,7 @@
    "glace, glaçons"
   ],
   "hoja": [
-   "sheet, leaf",
+   "sheet (of paper)",
    "feuille"
   ],
   "hola": [
@@ -3616,6 +3664,10 @@
   "huele": [
    "smells",
    "sent (une odeur)"
+  ],
+  "igual que": [
+   "just like",
+   "comme"
   ],
   "igual": [
    "the same",
@@ -3706,8 +3758,8 @@
    "j'ai emporté"
   ],
   "llevo": [
-   "I take, I wear",
-   "j'emporte, je porte"
+   "I take",
+   "j'emporte, je prends"
   ],
   "llevó": [
    "took away",
@@ -3720,6 +3772,14 @@
   "lloro": [
    "I cry",
    "je pleure"
+  ],
+  "lo que": [
+   "what",
+   "ce que, ce qui"
+  ],
+  "lo de siempre": [
+   "the usual",
+   "comme d'habitude"
   ],
   "lo siento": [
    "I'm sorry",
@@ -3734,8 +3794,8 @@
    "les"
   ],
   "luego": [
-   "later, then",
-   "plus tard, ensuite"
+   "then",
+   "ensuite, puis"
   ],
   "maduros": [
    "ripe",
@@ -3750,12 +3810,12 @@
    "demain, matin"
   ],
   "manda": [
-   "sends",
-   "envoie"
+   "sends, send",
+   "envoie, envoies"
   ],
   "mando": [
-   "I send",
-   "j'envoie"
+   "I'm in charge",
+   "je commande"
   ],
   "mango": [
    "mango",
@@ -3765,9 +3825,17 @@
    "mangoes",
    "des mangues"
   ],
+  "más o menos": [
+   "so-so, more or less",
+   "comme ci comme ça, à peu près"
+  ],
   "más": [
    "more",
    "plus"
+  ],
+  "me da pena": [
+   "I'm embarrassed",
+   "ça me gêne"
   ],
   "me llamo": [
    "my name is",
@@ -3786,8 +3854,8 @@
    "me, moi"
   ],
   "menos": [
-   "less, except",
-   "moins, sauf"
+   "less",
+   "moins"
   ],
   "mil": [
    "a thousand",
@@ -3873,9 +3941,13 @@
    "nor, not even",
    "ni, même pas"
   ],
+  "no pasa nada": [
+   "no problem, it's nothing",
+   "ce n'est rien"
+  ],
   "noche": [
-   "night",
-   "nuit, soir"
+   "evening, night",
+   "soirée, nuit"
   ],
   "noches": [
    "nights; \"buenas noches\": good evening",
@@ -3966,20 +4038,20 @@
    "pour"
   ],
   "parece": [
-   "seems",
+   "looks, seems",
    "semble, on dirait"
   ],
   "partes": [
-   "parts",
-   "des parties"
+   "\"en partes\": bit by bit",
+   "« en partes » : en plusieurs fois"
   ],
   "pasado": [
    "past, last",
    "passé, dernier"
   ],
   "pasa": [
-   "happens, come in",
-   "se passe, entre"
+   "happens",
+   "se passe"
   ],
   "pásele": [
    "come in",
@@ -3990,8 +4062,8 @@
    "s'est passé"
   ],
   "pata": [
-   "paw, leg",
-   "patte"
+   "leg (of furniture)",
+   "pied (de meuble)"
   ],
   "pena": [
    "shame, embarrassment",
@@ -4018,8 +4090,8 @@
    "ça pique"
   ],
   "pide": [
-   "asks for",
-   "demande"
+   "asks for, orders",
+   "demande, commande"
   ],
   "pidió": [
    "asked for",
@@ -4054,7 +4126,7 @@
    "pauvre petite"
   ],
   "poco": [
-   "a little",
+   "not much",
    "peu"
   ],
   "policía": [
@@ -4076,6 +4148,14 @@
   "poquito": [
    "a little bit",
    "un petit peu"
+  ],
+  "por cierto": [
+   "by the way",
+   "au fait"
+  ],
+  "por la mañana": [
+   "in the morning",
+   "le matin"
   ],
   "por favor": [
    "please",
@@ -4134,8 +4214,8 @@
    "bon appétit"
   ],
   "prueba": [
-   "proof, try, taste",
-   "preuve, goûte"
+   "try, taste",
+   "goûte"
   ],
   "puedo": [
    "I can",
@@ -4146,8 +4226,16 @@
    "eh bien"
   ],
   "puro": [
-   "pure, only",
-   "pur, seulement"
+   "nothing but",
+   "rien que"
+  ],
+  "que descanses": [
+   "sleep well, rest well",
+   "repose-toi bien"
+  ],
+  "que le vaya bien": [
+   "take care, have a nice day",
+   "bonne journée"
   ],
   "queda": [
    "is left, stays",
@@ -4170,8 +4258,8 @@
    "qui"
   ],
   "quiere": [
-   "wants",
-   "veut"
+   "wants, you want (polite)",
+   "veut, vous voulez"
   ],
   "quiero": [
    "I want; \"te quiero\": I love you",
@@ -4202,8 +4290,8 @@
    "je recommande"
   ],
   "regalo": [
-   "gift, I give",
-   "cadeau, j'offre"
+   "gift",
+   "cadeau"
   ],
   "reporte": [
    "report",
@@ -4257,9 +4345,13 @@
    "you know",
    "tu sais"
   ],
+  "sale barato": [
+   "it's a bargain",
+   "ça ne revient pas cher"
+  ],
   "sale": [
-   "comes out, okay",
-   "sort, d'accord"
+   "comes out",
+   "sort"
   ],
   "salsa": [
    "sauce, salsa",
@@ -4272,6 +4364,10 @@
   "saluda": [
    "greets, say hello",
    "salue"
+  ],
+  "se parece a": [
+   "looks like",
+   "ressemble à"
   ],
   "se llama": [
    "is called",
@@ -4334,8 +4430,8 @@
    "je sens ; « lo siento » : je suis désolé"
   ],
   "sigue": [
-   "continues, still",
-   "continue, encore"
+   "is still",
+   "est toujours"
   ],
   "silla": [
    "chair",
@@ -4378,8 +4474,8 @@
    "je suis"
   ],
   "sueño": [
-   "dream, sleep",
-   "rêve, sommeil"
+   "sleep, sleepiness",
+   "sommeil"
   ],
   "sus": [
    "his, her, your (polite)",
@@ -4418,8 +4514,12 @@
    "après-midis ; « buenas tardes » : bonjour"
   ],
   "tarde": [
-   "late, afternoon",
-   "tard, après-midi"
+   "late",
+   "tard, en retard"
+  ],
+  "tenga cuidado": [
+   "be careful",
+   "faites attention"
   ],
   "tengas": [
    "you have",
@@ -4428,6 +4528,10 @@
   "tenga": [
    "here you are (polite)",
    "tenez"
+  ],
+  "tengo sueño": [
+   "I'm sleepy",
+   "j'ai sommeil"
   ],
   "tengo": [
    "I have",
@@ -4445,21 +4549,25 @@
    "aunt",
    "tante"
   ],
+  "tiene que": [
+   "has to, must",
+   "doit"
+  ],
   "tienes": [
    "you have",
    "tu as"
   ],
   "tiene": [
-   "has",
-   "a"
+   "has, you have (polite)",
+   "a, vous avez"
   ],
   "tierra": [
    "earth, soil",
    "terre"
   ],
   "timbre": [
-   "stamp, doorbell",
-   "timbre, sonnette"
+   "stamp",
+   "timbre"
   ],
   "tires": [
    "\"no tires\": don't throw away",
@@ -4469,6 +4577,10 @@
    "you",
    "toi"
   ],
+  "todas partes": [
+   "everywhere",
+   "partout"
+  ],
   "todas": [
    "all",
    "toutes"
@@ -4476,6 +4588,14 @@
   "todavía": [
    "still, yet",
    "encore"
+  ],
+  "todo el día": [
+   "all day",
+   "toute la journée"
+  ],
+  "todo el mundo": [
+   "everybody",
+   "tout le monde"
   ],
   "todo": [
    "all, everything",
@@ -4498,8 +4618,8 @@
    "tomate"
   ],
   "toma": [
-   "take, takes",
-   "prends, prend"
+   "take",
+   "prends"
   ],
   "tome": [
    "take (polite)",
@@ -4525,6 +4645,10 @@
    "I bring",
    "j'apporte"
   ],
+  "trato hecho": [
+   "it's a deal",
+   "marché conclu"
+  ],
   "trato": [
    "deal",
    "marché, accord"
@@ -4549,6 +4673,10 @@
    "yours",
    "à toi, le tien"
   ],
+  "un poco": [
+   "a little",
+   "un peu"
+  ],
   "una": [
    "a, an",
    "une"
@@ -4564,6 +4692,10 @@
   "usted": [
    "you (polite)",
    "vous"
+  ],
+  "va de regalo": [
+   "is free, is a gift",
+   "est offert"
   ],
   "vainilla": [
    "vanilla",
@@ -4618,8 +4750,8 @@
    "viens"
   ],
   "verdad": [
-   "truth; \"¿verdad?\": right?",
-   "vérité ; « ¿verdad? » : n'est-ce pas ?"
+   "truth",
+   "vérité"
   ],
   "verdes": [
    "green",
@@ -4654,12 +4786,20 @@
    "vieux"
   ],
   "vino": [
-   "came, wine",
-   "est venu, vin"
+   "came",
+   "est venu"
+  ],
+  "voy por": [
+   "I'm going to get",
+   "je vais chercher"
   ],
   "voy": [
    "I go, I'm going to",
    "je vais"
+  ],
+  "ya no": [
+   "no longer, not any more",
+   "ne… plus"
   ],
   "ya": [
    "already, now",
@@ -4672,6 +4812,519 @@
   "y": [
    "and",
    "et"
+  ]
+ },
+ "selon": {
+  "ven": [
+   [
+    "ven bien",
+    "they see",
+    "voient"
+   ]
+  ],
+  "como": [
+   [
+    "yo como",
+    "I eat",
+    "je mange"
+   ]
+  ],
+  "pasa": [
+   [
+    "pasa la fonda",
+    "go past",
+    "dépasse"
+   ]
+  ],
+  "toma": [
+   [
+    "no toma agua",
+    "drinks",
+    "boit"
+   ],
+   [
+    "toma.",
+    "here, take this",
+    "tiens"
+   ],
+   [
+    "^toma,",
+    "here, take this",
+    "tiens"
+   ],
+   [
+    "toma fotos",
+    "takes",
+    "prend"
+   ]
+  ],
+  "voy por": [
+   [
+    "voy por el tercer",
+    "I'm on (my third)",
+    "j'en suis à (mon troisième)"
+   ]
+  ],
+  "fue": [
+   [
+    "se fue",
+    "left",
+    "est parti"
+   ]
+  ],
+  "cuenta": [
+   [
+    "la cuenta",
+    "bill",
+    "l'addition"
+   ]
+  ],
+  "hace": [
+   [
+    "hace sol",
+    "\"hace sol\": it's sunny",
+    "« hace sol » : il fait beau"
+   ],
+   [
+    "hace demasiado calor",
+    "\"hace calor\": it's hot",
+    "« hace calor » : il fait chaud"
+   ],
+   [
+    "hace buena noche",
+    "\"hace buena noche\": it's a nice evening",
+    "« hace buena noche » : il fait bon ce soir"
+   ],
+   [
+    "me hace llorar",
+    "makes",
+    "fait"
+   ],
+   [
+    "desde hace",
+    "\"desde hace\": for, since… ago",
+    "« desde hace » : depuis"
+   ],
+   [
+    "hace años que",
+    "\"hace años que\": for years",
+    "« hace años que » : ça fait des années que"
+   ]
+  ],
+  "hasta": [
+   [
+    "hasta hablas",
+    "even",
+    "même"
+   ],
+   [
+    "hasta la salsa",
+    "even",
+    "même"
+   ],
+   [
+    "hasta la mía",
+    "even",
+    "même"
+   ],
+   [
+    "hasta la receta",
+    "even",
+    "même"
+   ],
+   [
+    "hasta los ladrones",
+    "even",
+    "même"
+   ],
+   [
+    "hasta las orejas",
+    "even",
+    "même"
+   ]
+  ],
+  "llevo": [
+   [
+    "llevo cincuenta años",
+    "it's been (50 years)",
+    "ça fait (50 ans)"
+   ]
+  ],
+  "manda": [
+   [
+    "ella manda",
+    "is in charge",
+    "commande"
+   ]
+  ],
+  "mañana": [
+   [
+    "la mañana",
+    "morning",
+    "matin"
+   ],
+   [
+    "mañana y noche",
+    "morning",
+    "matin"
+   ]
+  ],
+  "pena": [
+   [
+    "la pena",
+    "\"valer la pena\": to be worth it",
+    "« valer la pena » : valoir la peine"
+   ]
+  ],
+  "sigue": [
+   [
+    "quién sigue",
+    "is next",
+    "vient après (à qui le tour ?)"
+   ],
+   [
+    "cómo sigue",
+    "is doing",
+    "va, se porte"
+   ],
+   [
+    "sigue derecho",
+    "keep going",
+    "continue"
+   ]
+  ],
+  "siento": [
+   [
+    "me siento",
+    "sit down (\"me siento\": I sit down)",
+    "assieds (« me siento » : je m'assieds)"
+   ]
+  ],
+  "sueño": [
+   [
+    "su sueño",
+    "dream",
+    "rêve"
+   ]
+  ],
+  "tarde": [
+   [
+    "la tarde",
+    "afternoon",
+    "après-midi"
+   ]
+  ],
+  "traigo": [
+   [
+    "no traigo dinero",
+    "I have (on me)",
+    "j'ai (sur moi)"
+   ],
+   [
+    "traigo corbata",
+    "I'm wearing",
+    "je porte"
+   ]
+  ],
+  "cambio": [
+   [
+    "te lo cambio",
+    "I'll swap, I'll exchange",
+    "j'échange"
+   ]
+  ],
+  "duermo": [
+   [
+    "me duermo",
+    "fall asleep",
+    "endors (« me duermo » : je m'endors)"
+   ]
+  ],
+  "cocina": [
+   [
+    "se cocina",
+    "it cooks",
+    "(ça) cuit"
+   ]
+  ],
+  "verdad": [
+   [
+    "¿verdad?",
+    "right?",
+    "n'est-ce pas ?"
+   ]
+  ],
+  "huele": [
+   [
+    "huele a",
+    "smells of",
+    "sent (« huele a » : ça sent le, la…)"
+   ]
+  ],
+  "lo": [
+   [
+    "lo del",
+    "the matter (of)",
+    "l'histoire (de)"
+   ],
+   [
+    "lo difícil",
+    "what is (hard)",
+    "ce qui est (difficile)"
+   ]
+  ],
+  "primero": [
+   [
+    "primero de noviembre",
+    "the 1st",
+    "le 1er"
+   ]
+  ],
+  "qué": [
+   [
+    "¡qué",
+    "how…!, what a…!",
+    "quel… !, comme… !"
+   ]
+  ],
+  "que": [
+   [
+    "más alta que",
+    "than",
+    "que"
+   ],
+   [
+    "más alto que",
+    "than",
+    "que"
+   ],
+   [
+    "ven, que",
+    "because",
+    "car, parce que"
+   ],
+   [
+    "cuidado, que",
+    "because",
+    "car, parce que"
+   ]
+  ],
+  "regalo": [
+   [
+    "te regalo",
+    "I'm giving (as a gift)",
+    "j'offre"
+   ]
+  ],
+  "tienes": [
+   [
+    "tienes hambre",
+    "are you (hungry)",
+    "as-tu (faim)"
+   ]
+  ],
+  "tengo": [
+   [
+    "tengo mucha hambre",
+    "I'm (hungry)",
+    "j'ai (faim)"
+   ],
+   [
+    "tengo mucho calor",
+    "I'm (hot)",
+    "j'ai (chaud)"
+   ],
+   [
+    "tengo prisa",
+    "I'm in a (hurry)",
+    "je suis (en vitesse)"
+   ]
+  ],
+  "nos": [
+   [
+    "nos saludamos",
+    "each other",
+    "l'un l'autre (on se salue)"
+   ],
+   [
+    "nos hablamos",
+    "to each other",
+    "l'un à l'autre (on se parle)"
+   ]
+  ],
+  "noche": [
+   [
+    "cierran de noche",
+    "\"de noche\": at night",
+    "« de noche » : la nuit"
+   ],
+   [
+    "es de noche",
+    "dark (\"es de noche\")",
+    "nuit (« es de noche » : il fait nuit)"
+   ],
+   [
+    "la noche",
+    "night",
+    "nuit"
+   ]
+  ],
+  "van": [
+   [
+    "van a poner",
+    "are going to",
+    "allez (faire)"
+   ]
+  ],
+  "son": [
+   [
+    "son las",
+    "it's (… o'clock)",
+    "il est (… heures)"
+   ],
+   [
+    "son treinta",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son sesenta",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son cincuenta",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son cuarenta",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son ciento",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son cien",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son mil",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son dos mil",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son setecientos",
+    "that comes to",
+    "ça fait"
+   ],
+   [
+    "son ochenta",
+    "that comes to",
+    "ça fait"
+   ]
+  ],
+  "a": [
+   [
+    "huele a",
+    "\"huele a\": smells of",
+    "« huele a » : sent le, la…"
+   ],
+   [
+    "huelo a",
+    "\"huelo a\": I smell",
+    "« huelo a » : je sens"
+   ],
+   [
+    "a las",
+    "at",
+    "à"
+   ],
+   [
+    "a la una",
+    "at",
+    "à"
+   ]
+  ],
+  "se": [
+   [
+    "se lo d",
+    "to him, to her, to them",
+    "le, lui, leur"
+   ],
+   [
+    "cómo se siembra",
+    "you, one",
+    "on, ça"
+   ],
+   [
+    "cómo se escribe",
+    "you, one",
+    "on, ça"
+   ]
+  ],
+  "si": [
+   [
+    "pero si",
+    "(to insist: \"but…!\")",
+    "(pour insister : « mais… ! »)"
+   ]
+  ],
+  "sí": [
+   [
+    "yo sí",
+    "(to insist: \"I do\")",
+    "(pour insister : « moi, oui »)"
+   ],
+   [
+    "esta sí",
+    "(to insist: \"this one does\")",
+    "(pour insister : « celle-ci, oui »)"
+   ]
+  ],
+  "listo": [
+   [
+    "^listo.",
+    "done",
+    "c'est fait"
+   ]
+  ],
+  "mucha": [
+   [
+    "mucha hambre",
+    "very (hungry)",
+    "très (faim)"
+   ]
+  ],
+  "mucho": [
+   [
+    "mucho calor",
+    "very (hot)",
+    "très (chaud)"
+   ]
+  ],
+  "mejor": [
+   [
+    "mejor con la policía",
+    "rather",
+    "plutôt"
+   ]
+  ],
+  "los": [
+   [
+    "los extraño",
+    "you (all)",
+    "vous"
+   ]
   ]
  },
  "remarques": {

@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : les sens faux du mot à mot (`nouveau/`)
+
+- Erreur vue par l'utilisateur à Édimbourg (25/12, 18 h 01) : « erreur till c'est caisse ». L'aide disait « till = jusqu'à » dans « you're on the till ».
+- Corrigé, puis tous les mots d'Édimbourg, de Coyoacán et de Montmartre relus dans leurs phrases, dans toutes les langues d'aide : environ 730 sens corrigés ou précisés, dont beaucoup d'expressions (« used to », « hay que », « ça fait »). Aucune réplique ni aucune voix n'a changé.
+- **Nouveau** : un mot peut avoir un sens selon la phrase (tableau « Selon la phrase » de `histoires/<ville>-mots.md`), et `nouveau/atelier/essais/sens.py <ville>` relit les sens. Règle dans `nouveau/LISEZMOI.md`, « Retenir ce qu'on entend » : pour chaque chapitre nouveau, donner le sens de la phrase, pas celui du dictionnaire.
+- Istanbul et Stockholm n'ont pas été relus ici : leurs threads sont prévenus.
+
 ## 25/12, matin : Stockholm, chapitre 2 « Le paquet sans nom » (`nouveau/`)
 
 - Demandes de l'utilisateur : « continue à faire des nouveaux chapitres, toujours en faisant attention d'avoir une histoire qui se suive et que les gens puissent suivre » (24/12, 19 h 03) et « Continue à améliorer globalement » (25/12, 8 h 26). Lu par Claude, pour Stockholm, comme : écrire la suite du chapitre 1.

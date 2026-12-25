@@ -2805,6 +2805,10 @@
   ]
  },
  "mots": {
+  "a quiet word": [
+   "une petite discussion calme",
+   "una charla tranquila"
+  ],
   "a lot": [
    "beaucoup",
    "mucho"
@@ -2836,6 +2840,18 @@
   "against": [
    "contre",
    "contra"
+  ],
+  "all the time": [
+   "tout le temps",
+   "todo el tiempo"
+  ],
+  "all over": [
+   "partout sur",
+   "por todo, por todos"
+  ],
+  "all right": [
+   "bien ; d'accord",
+   "bien; está bien"
   ],
   "all": [
    "tout, tous",
@@ -2894,12 +2910,16 @@
    "eres, son, estás, están"
   ],
   "around": [
-   "autour, dans le coin",
-   "alrededor"
+   "dans le coin, autour",
+   "por aquí, alrededor"
+  ],
+  "as it happens": [
+   "justement, figure-toi",
+   "pues mira, sí"
   ],
   "as": [
-   "comme, aussi",
-   "como, tan"
+   "comme, en",
+   "como, de"
   ],
   "aside": [
    "de côté",
@@ -2913,21 +2933,29 @@
    "en train de demander",
    "preguntando"
   ],
+  "at all": [
+   "du tout",
+   "para nada"
+  ],
+  "at last": [
+   "enfin",
+   "por fin"
+  ],
   "at": [
    "à, chez",
    "en, a"
   ],
   "away": [
-   "loin, au loin",
-   "lejos"
+   "loin, absent",
+   "lejos, fuera"
   ],
   "awful": [
    "affreux",
    "horrible"
   ],
   "back": [
-   "dos, de retour",
-   "espalda, de vuelta"
+   "de retour",
+   "de vuelta"
   ],
   "bad": [
    "mauvais",
@@ -3017,6 +3045,10 @@
    "couverture",
    "cobija"
   ],
+  "bless you": [
+   "merci, c'est gentil",
+   "gracias, qué amable"
+  ],
   "bless": [
    "bénir",
    "bendecir"
@@ -3026,20 +3058,20 @@
    "azul"
   ],
   "blur": [
-   "flou",
-   "borroso"
+   "une forme floue",
+   "una mancha borrosa"
   ],
   "board": [
-   "plateau, échiquier",
-   "tablero"
+   "le tableau des prix, l'ardoise",
+   "la pizarra (de precios)"
   ],
   "bonny": [
    "joli (en Écosse)",
    "bonito (en Escocia)"
   ],
   "book": [
-   "livre",
-   "libro"
+   "livre, cahier",
+   "libro, cuaderno"
   ],
   "boots": [
    "des bottes",
@@ -3077,13 +3109,17 @@
    "construire",
    "construir"
   ],
+  "building site": [
+   "chantier",
+   "obra"
+  ],
   "building": [
    "bâtiment, immeuble",
    "edificio"
   ],
   "business": [
-   "affaires, commerce",
-   "negocio"
+   "affaire, histoire",
+   "asunto"
   ],
   "but": [
    "mais",
@@ -3092,6 +3128,10 @@
   "buy": [
    "acheter",
    "comprar"
+  ],
+  "by themselves": [
+   "tout seuls",
+   "solitos"
   ],
   "by": [
    "près de, par, avant",
@@ -3126,8 +3166,8 @@
    "cuidado"
   ],
   "case": [
-   "valise, cas",
-   "maleta, caso"
+   "affaire, dossier",
+   "caso"
   ],
   "cat": [
    "chat",
@@ -3138,8 +3178,8 @@
    "cambio, cambiar"
   ],
   "check": [
-   "vérifier, échec (aux échecs)",
-   "revisar, jaque"
+   "vérifier, regarder",
+   "revisar"
   ],
   "cheers": [
    "merci, santé (familier)",
@@ -3181,13 +3221,21 @@
    "couleur",
    "color"
   ],
+  "come round": [
+   "passer (chez quelqu'un)",
+   "pasar (a casa)"
+  ],
+  "come on": [
+   "allez !, viens !",
+   "¡vamos!"
+  ],
   "come": [
    "venir, viens",
    "venir, ven"
   ],
   "complete": [
-   "complet",
-   "completo"
+   "total, parfait",
+   "total, completo"
   ],
   "could": [
    "pourrais, pourrait",
@@ -3273,6 +3321,10 @@
    "des chiens",
    "perros"
   ],
+  "don't have to": [
+   "ne pas être obligé de",
+   "no tener que"
+  ],
   "don't": [
    "ne … pas",
    "no"
@@ -3321,13 +3373,21 @@
    "soir",
    "noche, tarde"
   ],
+  "ever since": [
+   "depuis ce jour-là",
+   "desde entonces"
+  ],
   "ever": [
-   "jamais, un jour",
-   "alguna vez"
+   "jamais",
+   "jamás, alguna vez"
+  ],
+  "every single": [
+   "absolument chaque",
+   "absolutamente cada"
   ],
   "every": [
-   "chaque",
-   "cada"
+   "chaque, tous les",
+   "cada, todos los"
   ],
   "everyone's": [
    "de tout le monde",
@@ -3356,6 +3416,10 @@
   "faces": [
    "des visages",
    "caras"
+  ],
+  "fair enough": [
+   "c'est normal, soit",
+   "es justo"
   ],
   "fair": [
    "juste, honnête",
@@ -3400,6 +3464,10 @@
   "fifty": [
    "cinquante",
    "cincuenta"
+  ],
+  "find out": [
+   "apprendre, découvrir",
+   "enterarse, descubrir"
   ],
   "find": [
    "trouver",
@@ -3473,13 +3541,17 @@
    "ami, amie",
    "amigo, amiga"
   ],
+  "from now on": [
+   "désormais",
+   "de ahora en adelante"
+  ],
   "from": [
    "de, depuis",
    "de, desde"
   ],
   "funny": [
-   "drôle",
-   "gracioso"
+   "drôle, bizarre",
+   "gracioso, curioso"
   ],
   "game": [
    "partie, jeu",
@@ -3490,16 +3562,40 @@
    "dio"
   ],
   "gently": [
-   "doucement",
-   "suavemente"
+   "doucement, gentiment",
+   "con suavidad, con calma"
+  ],
+  "get up": [
+   "se lever",
+   "levantarse"
+  ],
+  "get tired of": [
+   "se lasser de",
+   "cansarse de"
+  ],
+  "get them back": [
+   "les récupérer",
+   "recuperarlas"
+  ],
+  "get some sleep": [
+   "dormir un peu",
+   "dormir un poco"
   ],
   "get": [
-   "obtenir, aller, devenir",
-   "conseguir, llegar"
+   "obtenir, avoir",
+   "conseguir, tener"
+  ],
+  "getting up": [
+   "en train de se lever",
+   "levantándose"
   ],
   "getting": [
    "en train d'obtenir, de devenir",
    "consiguiendo, poniéndose"
+  ],
+  "give you a hand": [
+   "vous donner un coup de main",
+   "echarle una mano"
   ],
   "give": [
    "donner",
@@ -3509,6 +3605,26 @@
    "des lunettes, des verres",
    "lentes, vasos"
   ],
+  "go past": [
+   "passe devant",
+   "pasa por delante de"
+  ],
+  "go on": [
+   "allez, vas-y",
+   "anda, vamos"
+  ],
+  "go to bed": [
+   "aller se coucher",
+   "ir a dormir"
+  ],
+  "goes to bed": [
+   "se couche",
+   "se acuesta"
+  ],
+  "goes out": [
+   "s'éteint",
+   "se apaga"
+  ],
   "goes": [
    "va",
    "va"
@@ -3517,6 +3633,18 @@
    "aller, va",
    "ir, ve"
   ],
+  "going to bed": [
+   "aller se coucher",
+   "ir a dormir"
+  ],
+  "going back": [
+   "en train de retourner",
+   "regresando"
+  ],
+  "going out": [
+   "en train de sortir",
+   "saliendo"
+  ],
   "going": [
    "va, en train d'aller",
    "va, yendo"
@@ -3524,6 +3652,14 @@
   "gone": [
    "parti, disparu",
    "se fue, desapareció"
+  ],
+  "good afternoon": [
+   "bonjour (l'après-midi)",
+   "buenas tardes"
+  ],
+  "good on you": [
+   "bravo !",
+   "¡muy bien!"
   ],
   "good evening": [
    "bonsoir",
@@ -3541,9 +3677,13 @@
    "bon, bien",
    "bueno, bien"
   ],
+  "got it": [
+   "compris !, c'est noté",
+   "entendido, anotado"
+  ],
   "got": [
-   "a, a eu",
-   "tiene, consiguió"
+   "a, avoir",
+   "tiene, tener"
   ],
   "grandfather's": [
    "du grand-père",
@@ -3585,6 +3725,10 @@
    "main",
    "mano"
   ],
+  "hang on": [
+   "attends",
+   "espera"
+  ],
   "hang": [
    "accrocher ; « hang on » : attends",
    "colgar; « hang on »: espera"
@@ -3597,6 +3741,10 @@
    "heureux, content",
    "feliz, contento"
   ],
+  "has to": [
+   "doit, est obligé de",
+   "tiene que"
+  ],
   "has": [
    "a",
    "tiene, ha"
@@ -3608,6 +3756,18 @@
   "hat": [
    "chapeau",
    "sombrero"
+  ],
+  "have to": [
+   "devoir, être obligé de",
+   "tener que"
+  ],
+  "have a word": [
+   "parler un peu (à quelqu'un)",
+   "hablar un momento"
+  ],
+  "have a look": [
+   "jeter un œil",
+   "echar un vistazo"
   ],
   "have": [
    "avoir, ai, as",
@@ -3634,12 +3794,16 @@
    "yendo hacia"
   ],
   "heard": [
-   "a entendu",
-   "oyó"
+   "a entendu, a appris",
+   "oyó, supo"
   ],
   "he": [
    "il",
    "él"
+  ],
+  "hello there": [
+   "bonjour",
+   "hola"
   ],
   "hello": [
    "bonjour",
@@ -3652,6 +3816,14 @@
   "help": [
    "aider, aide",
    "ayudar, ayuda"
+  ],
+  "here we are": [
+   "nous y voilà",
+   "aquí estamos"
+  ],
+  "here you go": [
+   "voilà",
+   "aquí tiene"
   ],
   "here you are": [
    "voilà, tenez",
@@ -3668,6 +3840,10 @@
   "her": [
    "la, elle, sa, son",
    "la, ella, su"
+  ],
+  "hi there": [
+   "bonjour, salut",
+   "hola"
   ],
   "hi": [
    "salut",
@@ -3709,6 +3885,18 @@
    "maison",
    "casa"
   ],
+  "how do you do": [
+   "bonjour (très poli)",
+   "mucho gusto"
+  ],
+  "how old": [
+   "quel âge",
+   "cuántos años"
+  ],
+  "how come": [
+   "comment ça se fait",
+   "cómo es eso"
+  ],
   "how much": [
    "combien",
    "cuánto"
@@ -3720,6 +3908,14 @@
   "hurt": [
    "blessé, faire mal",
    "lastimado, doler"
+  ],
+  "i owe you one": [
+   "je te revaudrai ça",
+   "te debo una"
+  ],
+  "i'd better": [
+   "je ferais mieux de",
+   "más me vale"
   ],
   "i'd": [
    "je voudrais, j'avais",
@@ -3736,6 +3932,10 @@
   "i've": [
    "j'ai",
    "he, tengo"
+  ],
+  "if you ask me": [
+   "à mon avis",
+   "en mi opinión"
   ],
   "if": [
    "si",
@@ -3777,9 +3977,17 @@
    "travail",
    "trabajo"
   ],
+  "join in": [
+   "s'y mettre aussi, accompagner",
+   "unirse, acompañar"
+  ],
   "join": [
    "rejoindre",
    "unirse"
+  ],
+  "just in case": [
+   "au cas où",
+   "por si acaso"
   ],
   "just": [
    "juste, seulement",
@@ -3794,8 +4002,8 @@
    "guardar, quedarse con"
   ],
   "kept": [
-   "a gardé",
-   "guardó"
+   "a gardé, a tenu",
+   "guardó, llevó"
   ],
   "key": [
    "clé",
@@ -3829,13 +4037,17 @@
    "a appris",
    "aprendió"
   ],
+  "leave it to me": [
+   "laisse-moi faire",
+   "déjamelo a mí"
+  ],
   "leave": [
    "partir, laisser",
    "irse, dejar"
   ],
   "left": [
-   "gauche, a laissé, reste",
-   "izquierda, dejó, queda"
+   "a laissé",
+   "dejó"
   ],
   "legs": [
    "des jambes, des pattes",
@@ -3848,6 +4060,10 @@
   "lesson": [
    "leçon",
    "lección"
+  ],
+  "let's go": [
+   "on y va",
+   "vamos"
   ],
   "let's": [
    "allons, faisons",
@@ -3866,12 +4082,12 @@
    "cartas"
   ],
   "light": [
-   "lumière, léger",
-   "luz, ligero"
+   "lumière",
+   "luz"
   ],
   "like": [
-   "aimer, comme",
-   "gustar, como"
+   "aimer ; comme",
+   "gustar; como"
   ],
   "limping": [
    "qui boite",
@@ -3885,21 +4101,45 @@
    "habite",
    "vive"
   ],
+  "locked up": [
+   "sous clé",
+   "bajo llave"
+  ],
   "locked": [
    "fermé à clé",
    "cerrado con llave"
   ],
   "lock": [
-   "serrure",
-   "cerradura"
+   "fermer à clé",
+   "cerrar con llave"
   ],
   "long": [
    "long, longtemps",
    "largo, mucho tiempo"
   ],
+  "look at": [
+   "regarder",
+   "mirar"
+  ],
+  "look for": [
+   "chercher",
+   "buscar"
+  ],
+  "look like": [
+   "ressembler à, avoir l'air",
+   "parecerse a, ser (de aspecto)"
+  ],
   "looked": [
-   "a regardé, avait l'air",
-   "miró, parecía"
+   "avait l'air, a regardé",
+   "parecía, miró"
+  ],
+  "looking at": [
+   "en train de regarder",
+   "mirando"
+  ],
+  "looking for": [
+   "en train de chercher",
+   "buscando"
   ],
   "looking": [
    "en train de regarder",
@@ -3922,16 +4162,16 @@
    "« a lot »: mucho"
   ],
   "loved": [
-   "a aimé",
-   "amaba, amó"
+   "a aimé, adorait",
+   "amaba, adoraba"
   ],
   "love": [
-   "aimer, amour",
-   "amar, amor"
+   "mon chou (gentiment)",
+   "cielo, corazón (con cariño)"
   ],
   "lovely": [
-   "charmant, très joli",
-   "encantador, lindo"
+   "très joli, parfait",
+   "precioso, perfecto"
   ],
   "luck": [
    "chance",
@@ -3962,12 +4202,12 @@
    "mercado"
   ],
   "marmalade": [
-   "confiture d'oranges",
-   "mermelada de naranja"
+   "Marmalade (le chat) ; confiture d'oranges",
+   "Marmalade (el gato); mermelada de naranja"
   ],
   "may": [
-   "pouvoir (poli), mai",
-   "poder (cortés), mayo"
+   "mai",
+   "mayo"
   ],
   "medicine": [
    "médicament",
@@ -4006,8 +4246,8 @@
    "la mayoría, el más"
   ],
   "mouth": [
-   "bouche",
-   "boca"
+   "bouche, gueule (d'un animal)",
+   "boca, hocico (de un animal)"
   ],
   "moved": [
    "a bougé, déménagé",
@@ -4073,6 +4313,10 @@
    "des nouvelles",
    "noticias"
   ],
+  "nicely done": [
+   "bien joué",
+   "muy bien hecho"
+  ],
   "nicely": [
    "bien, joliment",
    "bien, bonito"
@@ -4105,6 +4349,10 @@
    "ne … pas",
    "no"
   ],
+  "now you're talking": [
+   "voilà qui me plaît",
+   "así me gusta"
+  ],
   "nowhere": [
    "nulle part",
    "en ningún lugar"
@@ -4114,8 +4362,8 @@
    "ahora"
   ],
   "numbers": [
-   "des numéros",
-   "números"
+   "les chiffres",
+   "los números"
   ],
   "o'clock": [
    "heures (pile)",
@@ -4124,6 +4372,10 @@
   "of course": [
    "bien sûr",
    "claro que sí"
+  ],
+  "off to": [
+   "en route pour",
+   "en camino a"
   ],
   "office": [
    "bureau",
@@ -4137,6 +4389,10 @@
    "de",
    "de"
   ],
+  "oh dear": [
+   "oh là là",
+   "ay, qué cosa"
+  ],
   "oh": [
    "oh",
    "oh"
@@ -4146,31 +4402,39 @@
    "está bien"
   ],
   "old": [
-   "vieux, âgé",
-   "viejo"
+   "vieux, ancien",
+   "viejo, antiguo"
+  ],
+  "on the dot": [
+   "pile (à l'heure)",
+   "en punto"
   ],
   "one": [
-   "un, une",
-   "uno, una"
+   "un, une ; celui, celle",
+   "uno, una; el, la que"
   ],
   "ones": [
    "ceux, celles",
    "los, las (que)"
   ],
   "only": [
-   "seulement",
-   "solo"
+   "seulement, seul",
+   "solo, único"
   ],
   "on": [
    "sur",
    "en, sobre"
   ],
+  "opening up": [
+   "en train d'ouvrir",
+   "abriendo"
+  ],
   "opening": [
-   "ouverture",
-   "apertura"
+   "en train d'ouvrir",
+   "abriendo"
   ],
   "orange": [
-   "orange",
+   "orange, roux",
    "naranja"
   ],
   "or": [
@@ -4178,8 +4442,12 @@
    "o"
   ],
   "out": [
-   "dehors, sorti",
+   "sorti, dehors",
    "fuera"
+  ],
+  "over there": [
+   "là-bas",
+   "allá"
   ],
   "over": [
    "terminé, par-dessus",
@@ -4198,12 +4466,12 @@
    "papeles"
   ],
   "part": [
-   "partie",
-   "parte"
+   "partie, moment",
+   "parte, momento"
   ],
   "past": [
-   "passé, après (l'heure)",
-   "pasado, y (la hora)"
+   "devant (en passant)",
+   "por delante de, frente a"
   ],
   "patient": [
    "patient",
@@ -4232,6 +4500,10 @@
   "pharmacy": [
    "pharmacie",
    "farmacia"
+  ],
+  "phone box": [
+   "cabine téléphonique",
+   "cabina telefónica"
   ],
   "phone": [
    "téléphone",
@@ -4277,13 +4549,29 @@
    "police",
    "policía"
   ],
+  "poor thing": [
+   "quelle pitié, pauvre de toi",
+   "qué pena, pobre de ti"
+  ],
   "poor": [
    "pauvre",
    "pobre"
   ],
+  "popped into": [
+   "passait vite chez",
+   "pasaba un momento por"
+  ],
+  "popped out": [
+   "est sorti un instant",
+   "salió un momento"
+  ],
   "popped": [
    "est passé vite",
    "pasó rápido"
+  ],
+  "post office": [
+   "la poste",
+   "el correo (la oficina)"
   ],
   "poster's": [
    "de l'affiche",
@@ -4333,6 +4621,14 @@
    "fier, fière",
    "orgulloso, orgullosa"
   ],
+  "put up": [
+   "coller (au mur)",
+   "pegar (en la pared)"
+  ],
+  "put them up": [
+   "les coller (au mur)",
+   "pegarlos (en la pared)"
+  ],
   "put": [
    "mettre",
    "poner"
@@ -4344,6 +4640,14 @@
   "raincoat": [
    "imperméable, ciré",
    "impermeable"
+  ],
+  "ran off": [
+   "s'est sauvé",
+   "se escapó"
+  ],
+  "ran away": [
+   "s'est enfui",
+   "se escapó"
   ],
   "ran": [
    "a couru",
@@ -4381,9 +4685,17 @@
    "rappelle",
    "recuerda"
   ],
+  "right here": [
+   "juste ici",
+   "justo aquí"
+  ],
+  "right now": [
+   "tout de suite",
+   "ahora mismo"
+  ],
   "right": [
-   "droite, juste, bien",
-   "derecha, correcto, bien"
+   "bon, juste",
+   "correcto"
   ],
   "rosa's": [
    "de Rosa",
@@ -4394,12 +4706,12 @@
    "rosas"
   ],
   "round": [
-   "rond, autour",
-   "redondo, alrededor"
+   "rond",
+   "redondo"
   ],
   "rush": [
-   "urgence, se presser",
-   "prisa"
+   "l'heure de pointe",
+   "la hora pico"
   ],
   "sad": [
    "triste",
@@ -4456,6 +4768,14 @@
   "secrets": [
    "des secrets",
    "secretos"
+  ],
+  "see you": [
+   "à bientôt, à…",
+   "hasta pronto, hasta…"
+  ],
+  "see you tomorrow": [
+   "à demain",
+   "hasta mañana"
   ],
   "see": [
    "voir",
@@ -4585,9 +4905,17 @@
    "souvenir",
    "recuerdo"
   ],
+  "spare key": [
+   "double de la clé",
+   "copia de la llave"
+  ],
   "spare": [
    "de rechange",
    "de repuesto"
+  ],
+  "spot on": [
+   "exactement",
+   "exacto"
   ],
   "spot": [
    "endroit, repérer",
@@ -4637,9 +4965,13 @@
    "sûr",
    "seguro"
   ],
+  "take your time": [
+   "prends ton temps",
+   "tómate tu tiempo"
+  ],
   "take": [
-   "prendre",
-   "tomar, llevar"
+   "prendre ; apporter",
+   "tomar; llevar"
   ],
   "talking": [
    "en train de parler",
@@ -4686,8 +5018,8 @@
    "que (más … que)"
   ],
   "that's": [
-   "c'est",
-   "eso es"
+   "c'est, ça fait",
+   "eso es, son"
   ],
   "that": [
    "ça, cela, que",
@@ -4704,6 +5036,26 @@
   "then": [
    "alors, ensuite",
    "entonces, luego"
+  ],
+  "there are": [
+   "il y a",
+   "hay"
+  ],
+  "there was": [
+   "il y avait",
+   "había"
+  ],
+  "there is": [
+   "il y a",
+   "hay"
+  ],
+  "there you are": [
+   "voilà",
+   "aquí tienes"
+  ],
+  "there you go": [
+   "voilà",
+   "aquí tiene, listo"
   ],
   "there's": [
    "il y a",
@@ -4732,6 +5084,10 @@
   "thing": [
    "chose",
    "cosa"
+  ],
+  "think of": [
+   "penser à",
+   "pensar en"
   ],
   "think": [
    "penser, croire",
@@ -4765,6 +5121,10 @@
    "tout petit",
    "chiquito"
   ],
+  "tired of": [
+   "fatigué de, lassé de",
+   "cansado de"
+  ],
   "tired": [
    "fatigué",
    "cansado"
@@ -4789,13 +5149,17 @@
    "tonne",
    "tonelada"
   ],
+  "too much": [
+   "trop",
+   "demasiado"
+  ],
   "took": [
    "a pris",
    "tomó, se llevó"
   ],
   "too": [
-   "aussi, trop",
-   "también, demasiado"
+   "aussi",
+   "también"
   ],
   "to": [
    "à, vers ; devant un verbe",
@@ -4841,9 +5205,13 @@
    "en haut, vers le haut",
    "arriba, hacia arriba"
   ],
+  "used to": [
+   "avant, souvent… (une habitude passée)",
+   "antes, siempre… (una costumbre pasada)"
+  ],
   "used": [
-   "« used to » : avait l'habitude de",
-   "« used to »: solía"
+   "utilisé",
+   "usado"
   ],
   "us": [
    "nous",
@@ -4853,9 +5221,17 @@
    "très",
    "muy"
   ],
+  "wait for": [
+   "attendre (quelqu'un)",
+   "esperar a"
+  ],
   "wait": [
    "attendre",
    "esperar"
+  ],
+  "walk past": [
+   "passer devant",
+   "pasar por delante de"
   ],
   "walk": [
    "marcher, promenade",
@@ -4882,11 +5258,11 @@
    "camino, manera"
   ],
   "we'll": [
-   "nous allons (futur)",
+   "nous allons, on va (futur)",
    "vamos a (futuro)"
   ],
   "we're": [
-   "nous sommes",
+   "nous sommes, on est",
    "somos, estamos"
   ],
   "weather": [
@@ -4905,9 +5281,17 @@
    "bienvenue",
    "bienvenido"
   ],
+  "well, i never": [
+   "ça alors !",
+   "¡no me digas!"
+  ],
+  "well done": [
+   "bravo",
+   "muy bien, bravo"
+  ],
   "well": [
-   "bien, eh bien",
-   "bien, bueno"
+   "bien",
+   "bien"
   ],
   "went": [
    "est allé",
@@ -4918,8 +5302,24 @@
    "eras, estaban"
   ],
   "we": [
-   "nous",
+   "nous, on",
    "nosotros"
+  ],
+  "what if": [
+   "et si",
+   "y si"
+  ],
+  "what time": [
+   "quelle heure",
+   "qué hora"
+  ],
+  "what about": [
+   "et… ?",
+   "¿y…?"
+  ],
+  "what's it like": [
+   "c'est comment ?",
+   "¿cómo está?, ¿cómo es?"
   ],
   "what's": [
    "qu'est-ce qui est, quel est",
@@ -4929,6 +5329,10 @@
    "que, quoi, quel",
    "qué, cuál"
   ],
+  "where on earth": [
+   "mais où donc ?",
+   "¿pero dónde?"
+  ],
   "where's": [
    "où est",
    "dónde está"
@@ -4936,6 +5340,10 @@
   "where": [
    "où",
    "dónde, donde"
+  ],
+  "which way": [
+   "par où, de quel côté",
+   "por dónde"
   ],
   "which": [
    "quel, lequel",
@@ -4950,8 +5358,8 @@
    "quién es"
   ],
   "whole": [
-   "entier",
-   "entero"
+   "entier, tout",
+   "entero, todo"
   ],
   "who": [
    "qui",
@@ -4993,12 +5401,16 @@
    "travail, travailler",
    "trabajo, trabajar"
   ],
+  "would you like": [
+   "voulez-vous, veux-tu (poli)",
+   "¿quiere?, ¿quieres? (cortés)"
+  ],
   "wouldn't": [
    "ne voudrait pas (conditionnel)",
    "no (condicional: -ría)"
   ],
   "would": [
-   "voudrait (conditionnel)",
+   "(conditionnel : -rais, -rait)",
    "(condicional: -ría)"
   ],
   "years": [
@@ -5026,8 +5438,8 @@
    "joven"
   ],
   "yours": [
-   "le tien, le vôtre",
-   "el tuyo, el suyo"
+   "le tien, à toi, à vous",
+   "el tuyo, tuyo, suyo"
   ],
   "your": [
    "ton, ta, votre",
@@ -5036,6 +5448,468 @@
   "you": [
    "tu, toi, vous",
    "tú, usted, te"
+  ]
+ },
+ "selon": {
+  "board": [
+   [
+    "see the board",
+    "l'échiquier",
+    "el tablero"
+   ]
+  ],
+  "ran": [
+   [
+    "you ran the",
+    "a tenu (un commerce)",
+    "atendió (un negocio)"
+   ]
+  ],
+  "love": [
+   [
+    "i love",
+    "aimer beaucoup, adorer",
+    "encantar"
+   ],
+   [
+    "i'd love",
+    "aimer beaucoup, adorer",
+    "encantar"
+   ]
+  ],
+  "look": [
+   [
+    "look around there",
+    "chercher",
+    "buscar"
+   ],
+   [
+    "you look better",
+    "avoir l'air",
+    "verse, parecer"
+   ]
+  ],
+  "like": [
+   [
+    "that's like",
+    "comment (c'est)",
+    "cómo (es)"
+   ],
+   [
+    "just like",
+    "comme",
+    "como"
+   ],
+   [
+    "so like him",
+    "(tout) comme",
+    "como"
+   ],
+   [
+    "you like a",
+    "comme",
+    "como"
+   ],
+   [
+    "like he had",
+    "comme si",
+    "como si"
+   ],
+   [
+    "roses like the",
+    "comme",
+    "como"
+   ],
+   [
+    "do you like",
+    "aimer",
+    "gustar"
+   ],
+   [
+    "like your poster",
+    "aimer",
+    "gustar"
+   ],
+   [
+    "don't like",
+    "aimer",
+    "gustar"
+   ],
+   [
+    "i like",
+    "aimer",
+    "gustar"
+   ],
+   [
+    "i'd like",
+    "« I'd like » : je voudrais",
+    "«I'd like»: quisiera"
+   ]
+  ],
+  "get": [
+   [
+    "can i get you",
+    "servir, donner",
+    "servir, dar"
+   ],
+   [
+    "letters you get",
+    "recevoir",
+    "recibir"
+   ],
+   [
+    "went to get",
+    "aller chercher",
+    "ir por"
+   ]
+  ],
+  "right": [
+   [
+    "right,",
+    "bon !, bien !",
+    "bueno, bien"
+   ],
+   [
+    "right —",
+    "bon !, bien !",
+    "bueno, bien"
+   ],
+   [
+    "^right.",
+    "bon !, bien !",
+    "bueno, bien"
+   ],
+   [
+    "to put it right",
+    "« put it right » : réparer ça",
+    "«put it right»: arreglarlo"
+   ],
+   [
+    "put this right",
+    "« put this right » : réparer ça",
+    "«put this right»: arreglar esto"
+   ]
+  ],
+  "up": [
+   [
+    "we're up",
+    "debout, levé",
+    "levantado"
+   ],
+   [
+    "poster's up",
+    "en place, au mur",
+    "puesto, en la pared"
+   ],
+   [
+    "posters up",
+    "au mur (put up : coller)",
+    "en la pared (put up: pegar)"
+   ]
+  ],
+  "back": [
+   [
+    "my back",
+    "le dos",
+    "la espalda"
+   ]
+  ],
+  "off": [
+   [
+    "apples off",
+    "« drop off » : déposer",
+    "«drop off»: dejar"
+   ]
+  ],
+  "left": [
+   [
+    "what's left",
+    "qui reste",
+    "que queda"
+   ],
+   [
+    "got left",
+    "qui reste",
+    "que queda"
+   ]
+  ],
+  "last": [
+   [
+    "i last wore",
+    "la dernière fois",
+    "la última vez"
+   ],
+   [
+    "bed last",
+    "en dernier",
+    "al último"
+   ]
+  ],
+  "still": [
+   [
+    "sat still",
+    "sans bouger, immobile",
+    "quieto, sin moverse"
+   ]
+  ],
+  "may": [
+   [
+    "i may",
+    "peut-être que (poli)",
+    "quizá (cortés)"
+   ]
+  ],
+  "even": [
+   [
+    "we're even",
+    "quittes",
+    "en paz, a mano"
+   ]
+  ],
+  "just": [
+   [
+    "just popped",
+    "tout juste (il y a un instant)",
+    "recién (hace un momento)"
+   ],
+   [
+    "just arrived",
+    "tout juste (il y a un instant)",
+    "recién (hace un momento)"
+   ],
+   [
+    "just stole",
+    "tout juste (il y a un instant)",
+    "recién (hace un momento)"
+   ],
+   [
+    "just came back",
+    "tout juste (il y a un instant)",
+    "recién (hace un momento)"
+   ]
+  ],
+  "light": [
+   [
+    "so light",
+    "léger",
+    "ligero"
+   ]
+  ],
+  "thing": [
+   [
+    "see a thing",
+    "chose ; « not… a thing » : rien",
+    "cosa; «not… a thing»: nada"
+   ],
+   [
+    "change a thing",
+    "chose ; « not… a thing » : rien",
+    "cosa; «not… a thing»: nada"
+   ]
+  ],
+  "time": [
+   [
+    "got the time",
+    "heure",
+    "hora"
+   ],
+   [
+    "a real time",
+    "heure",
+    "hora"
+   ]
+  ],
+  "too": [
+   [
+    "not too",
+    "trop",
+    "demasiado"
+   ],
+   [
+    "too careful",
+    "trop",
+    "demasiado"
+   ]
+  ],
+  "well": [
+   [
+    "^well,",
+    "eh bien, bon",
+    "bueno, vaya"
+   ],
+   [
+    "bus. well,",
+    "eh bien, bon",
+    "bueno, vaya"
+   ],
+   [
+    "well…",
+    "eh bien, bon",
+    "bueno, pues"
+   ]
+  ],
+  "work": [
+   [
+    "does it work",
+    "marcher, fonctionner",
+    "funcionar"
+   ],
+   [
+    "the lamp work",
+    "marcher, fonctionner",
+    "funcionar"
+   ]
+  ],
+  "away": [
+   [
+    "money away",
+    "« put away » : ranger",
+    "«put away»: guardar"
+   ]
+  ],
+  "come on": [
+   [
+    "lamps come on",
+    "s'allument",
+    "se encienden"
+   ]
+  ],
+  "hand": [
+   [
+    "give me a hand",
+    "un coup de main",
+    "una mano (ayuda)"
+   ],
+   [
+    "him hand",
+    "donner, remettre",
+    "dar, entregar"
+   ]
+  ],
+  "have": [
+   [
+    "have a party",
+    "faire (une fête)",
+    "hacer (una fiesta)"
+   ]
+  ],
+  "kept": [
+   [
+    "kept a diary",
+    "a tenu, tenait",
+    "llevaba"
+   ]
+  ],
+  "little": [
+   [
+    "a little.",
+    "un peu",
+    "un poco"
+   ]
+  ],
+  "morning": [
+   [
+    "^morning",
+    "bonjour (le matin)",
+    "buenos días"
+   ]
+  ],
+  "afternoon": [
+   [
+    "^afternoon",
+    "bonjour (l'après-midi)",
+    "buenas tardes"
+   ]
+  ],
+  "on": [
+   [
+    "on the till",
+    "à (la caisse)",
+    "en (la caja)"
+   ],
+   [
+    "on monday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "on wednesday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "on the wednesday",
+    "« on the Wednesday » : le mercredi",
+    "«on the Wednesday»: el miércoles"
+   ],
+   [
+    "on thursday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "on friday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "on the friday",
+    "« on the Friday » : le vendredi",
+    "«on the Friday»: el viernes"
+   ],
+   [
+    "on that friday",
+    "« on that Friday » : ce vendredi-là",
+    "«on that Friday»: ese viernes"
+   ],
+   [
+    "on saturday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "on sunday",
+    "le (jour)",
+    "el (día)"
+   ],
+   [
+    "insisted on",
+    "« insist on » : tenir à",
+    "«insist on»: insistir en"
+   ]
+  ],
+  "read": [
+   [
+    "everyone's read",
+    "a lu",
+    "leyó"
+   ]
+  ],
+  "see you": [
+   [
+    "i see you",
+    "te voir",
+    "verte"
+   ],
+   [
+    "can see you",
+    "te voir",
+    "verte"
+   ]
+  ],
+  "straight": [
+   [
+    "come straight",
+    "directement, tout de suite",
+    "directo, de inmediato"
+   ]
+  ],
+  "afraid": [
+   [
+    "i'm afraid",
+    "« I'm afraid » : hélas, je regrette",
+    "«I'm afraid»: me temo que"
+   ]
   ]
  },
  "remarques": {
@@ -5091,7 +5965,27 @@
    "Look for = chercher. Look at = regarder. Look like = ressembler à.",
    "Look for = buscar. Look at = mirar. Look like = parecerse a."
   ],
+  "looking at": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "looking for": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
   "look": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "look like": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "look at": [
+   "Look for = chercher. Look at = regarder. Look like = ressembler à.",
+   "Look for = buscar. Look at = mirar. Look like = parecerse a."
+  ],
+  "look for": [
    "Look for = chercher. Look at = regarder. Look like = ressembler à.",
    "Look for = buscar. Look at = mirar. Look like = parecerse a."
   ],
@@ -5099,7 +5993,7 @@
    "« How much » pour l'argent. « How many » pour ce qu'on compte.",
    "«How much» para el dinero. «How many» para lo que se cuenta."
   ],
-  "used": [
+  "used to": [
    "« He used to talk » : il parlait, avant, souvent.",
    "«He used to talk»: antes hablaba, a menudo."
   ],
@@ -5112,6 +6006,10 @@
    "Entre amigos, «cheers» quiere decir gracias."
   ],
   "let's": [
+   "Let's go! = On y va !",
+   "Let's go! = ¡Vamos!"
+  ],
+  "let's go": [
    "Let's go! = On y va !",
    "Let's go! = ¡Vamos!"
   ],

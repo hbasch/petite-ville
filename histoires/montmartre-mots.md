@@ -6,6 +6,8 @@
 
 | Mot | Anglais | Espagnol | Turc |
 | --- | --- | --- | --- |
+| à vendre | for sale | en venta | satılık |
+| à demain | see you tomorrow | hasta mañana | yarın görüşürüz |
 | a | has | tiene, ha | var, -di (geçmiş) |
 | abord | "d'abord": first | « d'abord »: primero | « d'abord »: önce |
 | acceptes | you accept | aceptas | kabul ediyorsun |
@@ -15,11 +17,12 @@
 | acheter | to buy | comprar | satın almak |
 | adore | love | adoro, adora | bayılırım, bayılır |
 | adorent | they love | adoran | bayılırlar |
-| affaire | matter, deal | asunto, negocio | iş, mesele |
+| affaire | case (police) | caso (de la policía) | dosya (polis) |
 | affiches | posters | carteles | afişler |
 | affilée | "d'affilée": in a row | « d'affilée »: seguidos | « d'affilée »: üst üste |
 | agent | officer | agente | memur |
 | âge | age | edad | yaş |
+| ah bon | really? | ¿ah, sí? | öyle mi? |
 | ah | ah | ah | ah |
 | ai | have | tengo, he | var, -dim (geçmiş) |
 | aide | help | ayuda | yardım |
@@ -51,7 +54,7 @@
 | après | after | después | sonra |
 | ardoise | slate (board) | pizarra | yazı tahtası |
 | argent | money | dinero | para |
-| arrête | stops, stop | para | duruyor, dur |
+| arrête | arrest | detengo, arresto | tutukluyorum |
 | arrive | arrives, I'm coming | llega, ya voy | geliyor, geliyorum |
 | arrivé | arrived, happened | llegado, pasado | gelmiş, olmuş |
 | arrose | waters, water | riega | suluyor, sula |
@@ -63,6 +66,11 @@
 | attendent | they wait | esperan | bekliyorlar |
 | attendez | wait | espere | bekleyin |
 | attends | wait | espera, espero | bekle, bekliyorum |
+| au secours | help! | ¡auxilio! | imdat! |
+| au moins | at least | por lo menos | en azından |
+| au juste | exactly | exactamente | tam olarak |
+| au fait | by the way | por cierto | bu arada |
+| au courant | "je suis au courant": I've heard, I know | « je suis au courant »: ya lo sé | « je suis au courant »: haberim var |
 | au revoir | goodbye | adiós | hoşça kalın |
 | au | to the, at the | al, en el | -e, -de |
 | aucun | none, no | ninguno | hiçbiri |
@@ -78,9 +86,10 @@
 | avais | had | tenía | vardı |
 | avait | had | tenía | vardı |
 | avant | before | antes | önce |
+| avec ceci | (and with that) anything else? | (y con eso) ¿algo más? | (bununla) başka bir şey? |
 | avec | with | con | ile |
 | avez | you have | tiene, ha | var (sizde) |
-| avis | opinion, notice | opinión, aviso | fikir, duyuru |
+| avis | opinion | opinión | fikir |
 | avoir | to have | tener | sahip olmak |
 | à | to, at | a, en | -e, -de |
 | baguette | baguette | baguette | baget |
@@ -94,6 +103,8 @@
 | bébé | baby | bebé | bebek |
 | belle | beautiful | bella, bonita | güzel |
 | besoin | need | necesidad | ihtiyaç |
+| bien élevés | well-mannered | bien educados | terbiyeli |
+| bien élevé | well-mannered | bien educado | terbiyeli |
 | bien sûr | of course | claro que sí | tabii ki |
 | bien | well, good | bien | iyi |
 | bientôt | soon | pronto | yakında |
@@ -103,9 +114,14 @@
 | blanc | white | blanco | beyaz |
 | blanche | white | blanca | beyaz |
 | bloqué | stuck | bloqueado | sıkışmış |
+| boîte aux lettres | letterbox | buzón | posta kutusu |
 | boîte | box | caja | kutu |
+| bon courage | good luck | ¡suerte! | kolay gelsin |
+| bon de commande | order form | orden de trabajo | sipariş fişi |
 | bon | good | bueno | iyi |
 | bonjour | hello, good morning | buenos días, hola | merhaba, günaydın |
+| bonne soirée | have a nice evening | buenas noches | iyi akşamlar |
+| bonne journée | have a nice day | que tenga un buen día | iyi günler |
 | bonne nuit | good night | buenas noches | iyi geceler |
 | bonne | good | buena | iyi |
 | bonsoir | good evening | buenas noches | iyi akşamlar |
@@ -120,10 +136,15 @@
 | bruit | noise | ruido | gürültü |
 | buffet | buffet | bufé | büfe |
 | c' | it, that | eso, esto | bu, şu |
+| c'est ça | that's right | eso es | aynen öyle |
+| ça vous va | does that suit you? | ¿le parece bien? | size uyar mı? |
+| ça me va | that suits me | me parece bien | bana uyar |
+| ça fait | that comes to | son (en total) | (toplam) … ediyor |
 | ça va | I'm fine, how are you | estoy bien, qué tal | iyiyim, nasılsın |
 | cadre | frame | marco | çerçeve |
 | café | coffee, café | café | kahve, kafe |
 | calme | calm | calma, tranquilo | sakin |
+| carnet de chèques | chequebook | chequera | çek defteri |
 | carnet | notebook | libreta | defter |
 | carte | card, menu, map | tarjeta, menú, mapa | kart, menü, harita |
 | carton | cardboard box | caja de cartón | karton kutu |
@@ -190,6 +211,7 @@
 | combien | how much, how many | cuánto | ne kadar, kaç |
 | commande | order | pedido | sipariş |
 | commandé | ordered | pedido | sipariş edilmiş |
+| comme d'habitude | as usual | como siempre | her zamanki gibi |
 | comme | like, as | como | gibi |
 | commence | begins | empieza | başlıyor |
 | commencer | to begin | empezar | başlamak |
@@ -197,7 +219,7 @@
 | comprenais | understood | entendía | anlıyordum |
 | comprends | understand | entiendo, entiendes | anlıyorum |
 | compté | counted | contado | sayılmış |
-| comptez | count | cuente | sayın |
+| comptez | plan to | piensa | niyetindesiniz |
 | comptoir | counter | mostrador | tezgâh |
 | concert | concert | concierto | konser |
 | condition | condition | condición | şart |
@@ -210,7 +232,7 @@
 | contre | against | contra | karşı |
 | convaincre | to convince | convencer | ikna etmek |
 | convaincu | convinced | convencido | ikna olmuş |
-| couche | layer | capa | kat, tabaka |
+| couche | go to bed | acuesto (« je me couche »: me acuesto) | yatıyorum |
 | coule | leaks, runs | gotea, corre | akıyor |
 | couler | to leak, to run | gotear, correr | akmak |
 | couleur | colour | color | renk |
@@ -223,14 +245,14 @@
 | courant | electricity | corriente | elektrik |
 | cour | courtyard | patio | avlu |
 | courrier | mail | correo | posta |
-| cours | run, lesson | corro, clase | koşuyorum, ders |
+| cours | run | corro | koşuyorum |
 | courses | shopping | compras | alışveriş |
-| court | runs, short | corre, corto | koşuyor, kısa |
+| court | runs | corre | koşuyor |
 | couru | run | corrido | koşmuş |
 | couvercle | lid | tapa | kapak |
 | crie | shouts | grita | bağırıyor |
 | crier | to shout | gritar | bağırmak |
-| croirait | would believe | creería | sanır |
+| croirait | "on croirait": it's just like | « on croirait »: parece | « on croirait »: sanki |
 | crois | believe, think | creo, crees | sanıyorum |
 | croisez | you run into | se cruza con | rastlıyorsunuz |
 | croissant | croissant | cuernito | kruvasan |
@@ -241,12 +263,13 @@
 | d'accord | OK, agreed | de acuerdo | tamam |
 | d' | of, from | de | -in, -den |
 | dame | lady | señora | hanım |
+| dans l'autre sens | the other way round | al revés | tam tersi |
 | dans | in | en, dentro de | içinde |
 | dansé | danced | bailado | dans etmiş |
 | davis | Davis | Davis | Davis |
 | début | beginning | principio | başlangıç |
 | décider | to decide | decidir | karar vermek |
-| décrocher | to take down, to pick up | descolgar | indirmek, açmak |
+| décrocher | to fall off, to come down | descolgar | yerinden çıkmak, düşmek |
 | de | of, from | de | -in, -den |
 | déjà | already | ya | zaten, çoktan |
 | demain | tomorrow | mañana | yarın |
@@ -254,6 +277,7 @@
 | demandé | asked | pedido, preguntado | istemiş, sormuş |
 | demandez | ask | pregunte | sorun |
 | demie | half | media | buçuk |
+| depuis tout petit | ever since he was little | desde niño | küçüklüğünden beri |
 | depuis | since, for | desde | -den beri |
 | dérange | disturbs | molesta | rahatsız ediyor |
 | déranger | to disturb | molestar | rahatsız etmek |
@@ -261,7 +285,7 @@
 | dernière | last | última | son |
 | derrière | behind | detrás | arkasında |
 | des | some, of the | unos, de los | bazı, -lerin |
-| dès | from, as soon as | desde, en cuanto | -den itibaren |
+| dès | "dès que": as soon as | « dès que »: en cuanto | « dès que »: -ir -mez |
 | désolé | sorry | perdón, lo siento | üzgünüm |
 | désolée | sorry (woman) | perdón, lo siento | üzgünüm |
 | dessous | underneath | debajo | altında |
@@ -285,6 +309,7 @@
 | dit | says, said | dice, dicho | diyor, dedi |
 | dites | say, tell | diga | deyin, söyleyin |
 | dix | ten | diez | on |
+| dix-neuf | nineteen | diecinueve | on dokuz |
 | docteur | doctor | doctor | doktor |
 | doigts | fingers | dedos | parmaklar |
 | dois | must, owe | debo, debes | -meliyim, borçluyum |
@@ -305,10 +330,12 @@
 | douze | twelve | doce | on iki |
 | dragons | dragons | dragones | ejderhalar |
 | droite | right | derecha | sağ |
+| drôle de | strange | raro, extraño | tuhaf |
 | drôle | funny | gracioso | komik |
+| du coup | so, as a result | así que | bu yüzden |
 | du | of the, some | del, algo de | -in, biraz |
 | dû | had to | tenido que | zorunda kalmış |
-| dure | lasts, hard | dura | sürüyor, sert |
+| dure | lasts | dura | sürüyor |
 | eau | water | agua | su |
 | échange | swap, exchanges | cambio, cambia | takas, değiştiriyor |
 | écouter | to listen | escuchar | dinlemek |
@@ -319,6 +346,7 @@
 | écrit | writes, written | escribe, escrito | yazıyor, yazılmış |
 | écrivez | write | escriba | yazın |
 | edmond | Edmond | Edmond | Edmond |
+| eh bien | well | pues, bueno | eh, işte |
 | eh | "eh bien": well | « eh bien »: pues | « eh bien »: eh, şey |
 | eiffel | Eiffel | Eiffel | Eyfel |
 | éléphant | elephant | elefante | fil |
@@ -327,11 +355,17 @@
 | elle | she, it | ella | o (kadın) |
 | elles | they (women) | ellas | onlar (kadın) |
 | emménager | to move in | mudarse aquí | taşınmak |
+| en échange | in exchange | a cambio | karşılığında |
+| en même temps | at the same time | al mismo tiempo | aynı anda |
+| en bas | downstairs | abajo | aşağıda |
+| en attendant | in the meantime | mientras tanto | bu arada, o zamana kadar |
+| en pause | on a break | en su descanso | molada |
+| en retard | late | tarde | geç kalmış |
 | encore | again, still | otra vez, todavía | yine, hâlâ |
 | endors | fall asleep | me duermo | uykuya dalıyorum |
 | endroit | place | lugar | yer |
 | en | in; some, of it | en; de eso | -de; ondan |
-| enfin | at last | por fin | sonunda |
+| enfin | at last | por fin | nihayet |
 | enlevé | removed | quitado | çıkarılmış |
 | ennuyait | was bored | se aburría | sıkılıyordu |
 | enquête | investigation | investigación | soruşturma |
@@ -353,6 +387,7 @@
 | essaie | try, tries | prueba, intenta | dene, deniyor |
 | est-ce que | (makes a question) | (hace una pregunta) | (soru kurar) |
 | est | is | es, está | -dir |
+| et puis | besides | además | hem, üstelik |
 | étages | floors | pisos | katlar |
 | étage | floor | piso | kat |
 | étais | was | era, estaba | idim, idin |
@@ -374,9 +409,12 @@
 | facteur | postman | cartero | postacı |
 | facture | bill | factura | fatura |
 | faim | hunger; "j'ai faim": I'm hungry | hambre | açlık; « j'ai faim »: açım |
+| faire un prix | to give a discount | hacer un descuento | indirim yapmak |
 | faire | to do, to make | hacer | yapmak |
+| fais semblant | pretend | finjo | -miş gibi yapıyorum |
 | faisant | doing, making | haciendo | yaparken |
 | fais | do, make | hago, haces, haz | yapıyorum, yap |
+| fait couler | is running (water) | deja correr (el agua) | (suyu) akıtıyor |
 | faites | do, make | haga, hace (usted) | yapın, yapıyorsunuz |
 | fait | does, done; "il fait froid": it's cold | hace, hecho | yapıyor, yapılmış |
 | falloir | to be needed | ser necesario | gerekmek |
@@ -396,16 +434,16 @@
 | fin | end | fin | son |
 | finie | finished | terminada | bitmiş |
 | fini | finished | terminado | bitmiş |
-| finis | finish | termino, terminas | bitiriyorum |
+| finis | "finir par": to end up | « finir par »: acabar | « finir par »: sonunda … yapmak |
 | finit | finishes | termina | bitiyor |
 | fleurs | flowers | flores | çiçekler |
 | flottent | they float | flotan | yüzüyorlar |
 | fois | time (once) | vez | kez, defa |
 | font | they do, they make | hacen | yapıyorlar |
 | formidable | wonderful | formidable | harika |
-| fort | strong, loud | fuerte | güçlü, yüksek sesle |
+| fort | loud | fuerte | yüksek sesle |
 | four | oven | horno | fırın |
-| frais | fresh, cool | fresco | taze, serin |
+| frais | fresh | fresco | taze |
 | français | French | francés | Fransızca |
 | froid | cold | frío | soğuk |
 | fromages | cheeses | quesos | peynirler |
@@ -425,6 +463,7 @@
 | goûte | taste | prueba | tadına bak |
 | goûtez | taste | pruebe | tadına bakın |
 | goût | taste | gusto, sabor | tat |
+| goutte à goutte | drip by drip | gota a gota | damla damla |
 | goutte | drop | gota | damla |
 | graines | seeds | semillas | tohumlar |
 | grande | big, tall | grande, alta | büyük, uzun |
@@ -446,6 +485,7 @@
 | heures | hours, o'clock | horas | saat |
 | heureusement | luckily | por suerte | neyse ki |
 | heureux | happy | feliz | mutlu |
+| hier soir | last night | anoche | dün akşam |
 | hier | yesterday | ayer | dün |
 | histoire | story | historia | hikâye |
 | historique | historic | histórico | tarihî |
@@ -459,6 +499,11 @@
 | humour | humour | humor | mizah |
 | ici | here | aquí | burada |
 | idée | idea | idea | fikir |
+| il me faudrait | I'd need, I'd like | necesitaría | bana lazım (kibarca) |
+| il me faut | I need | necesito | bana lazım |
+| il nous faut | we need | necesitamos | bize lazım |
+| il vous faut | you need | usted necesita | size lazım |
+| il faut | you have to, we must | hay que | gerek, -meli |
 | il y a | there is, there are | hay | var |
 | il | he, it | él | o (erkek) |
 | ils | they | ellos | onlar |
@@ -475,6 +520,9 @@
 | jambes | legs | piernas | bacaklar |
 | jaune | yellow | amarillo | sarı |
 | jazz | jazz | jazz | caz |
+| je vais bien | I'm fine | estoy bien | iyiyim |
+| je t'en prie | please, go ahead | por favor, pasa | lütfen, buyur |
+| je vous en prie | you're welcome | de nada | rica ederim |
 | je m'appelle | my name is | me llamo | adım |
 | je | I | yo | ben |
 | jeune | young | joven | genç |
@@ -489,7 +537,7 @@
 | journée | day | día | gün |
 | jours | days | días | günler |
 | jusqu' | until, as far as | hasta | -e kadar |
-| juste | just, right | justo, solo | sadece, doğru |
+| juste | just | justo | tam, hemen |
 | justement | exactly, actually | justamente | tam da |
 | kilomètres | kilometres | kilómetros | kilometre |
 | l' | the, him, her, it | el, la, lo | onu (veya belirli tanımlık) |
@@ -509,8 +557,8 @@
 | libre | free | libre | boş, özgür |
 | lieu | place | lugar | yer |
 | lis | read | leo, lees | okuyorum |
-| lit | bed, reads | cama, lee | yatak, okuyor |
-| livre | book | libro | kitap |
+| lit | bed | cama | yatak |
+| livre | deliver | reparto | dağıtıyorum |
 | loge | caretaker's flat | portería | kapıcı dairesi |
 | logique | logical | lógico | mantıklı |
 | loin | far | lejos | uzak |
@@ -534,6 +582,7 @@
 | maintenant | now | ahora | şimdi |
 | mais | but | pero | ama |
 | maison | house, home | casa | ev |
+| mal au dos | backache ("j'ai mal au dos": my back hurts) | dolor de espalda | sırt ağrısı |
 | malheureusement | unfortunately | por desgracia | maalesef |
 | mal | badly, pain | mal, dolor | kötü, ağrı |
 | ma | my | mi | benim |
@@ -543,13 +592,13 @@
 | mangez | eat | coma | yiyin |
 | manque | is missing | falta | eksik |
 | manquez | you miss | se pierde (usted) | kaçırıyorsunuz |
-| marche | works, step, walks | funciona, escalón, camina | çalışıyor, basamak, yürüyor |
-| marché | market, deal | mercado, trato | pazar, anlaşma |
+| marche | works | funciona | çalışıyor |
+| marché | market | mercado | pazar |
 | matelas | mattress | colchón | şilte |
 | matin | morning | mañana | sabah |
 | matins | mornings | mañanas | sabahlar |
 | mauvaise | bad | mala | kötü |
-| méfie | "méfie-toi": watch out | « méfie-toi »: ten cuidado | « méfie-toi »: dikkat et |
+| méfie | "se méfier": not to trust | « se méfier »: desconfiar | « se méfier »: güvenmemek |
 | meilleur | best, better | mejor | en iyi |
 | me | me, myself | me | beni, bana |
 | même | same, even | mismo, incluso | aynı, bile |
@@ -568,7 +617,7 @@
 | miles | Miles | Miles | Miles |
 | milieu | middle | medio | orta |
 | mille | a thousand | mil | bin |
-| mince | oh no, thin | ¡caramba!, delgado | hay aksi, ince |
+| mince | slim | delgado | ince, zayıf |
 | minérale | mineral | mineral | maden |
 | minuit | midnight | medianoche | gece yarısı |
 | minutes | minutes | minutos | dakika |
@@ -577,19 +626,19 @@
 | moi | me | yo, mí | ben, bana |
 | moins | less | menos | daha az |
 | mois | month, months | mes, meses | ay |
-| monde | world, people | mundo, gente | dünya, insanlar |
+| monde | people | gente | insanlar, kalabalık |
 | mon | my | mi | benim |
-| monnaie | change, coins | cambio, monedas | bozuk para |
-| monsieur | sir, Mr | señor | beyefendi |
+| monnaie | change | cambio | para üstü |
+| monsieur | sir, Mr | señor | beyefendi, Bay |
 | montaient | were going up | subían | çıkıyorlardı |
-| monte | goes up | sube | çıkıyor |
+| monte | go up | subo | çıkıyorum |
 | monté | gone up | subido | çıkmış |
 | monter | to go up | subir | çıkmak |
 | montez | go up | suba | çıkın |
 | montre | shows, show, watch | muestra, reloj | gösteriyor, saat |
 | morceau | piece | pedazo, pieza | parça |
 | mort | dead, died | muerto | ölü, ölmüş |
-| mot | word, note | palabra, nota | kelime, not |
+| mot | word | palabra | kelime |
 | mouillées | wet | mojadas | ıslak |
 | moutons | sheep | ovejas | koyunlar |
 | mrrr | purr | rrr | mırr |
@@ -606,8 +655,9 @@
 | noël | Christmas | Navidad | Noel |
 | noir | black | negro | siyah |
 | nom | name | nombre, apellido | ad, soyad |
+| non plus | neither, either | tampoco | da… değil |
 | non | no | no | hayır |
-| note | note | nota | not |
+| note | note (music) | nota (música) | nota (müzik) |
 | noté | written down | anotado | not edilmiş |
 | notre | our | nuestro | bizim |
 | nous | we, us | nosotros, nos | biz, bizi |
@@ -625,6 +675,7 @@
 | ordre | order | orden | düzen, emir |
 | oreille | ear | oreja, oído | kulak |
 | organisé | organised | organizado | düzenlenmiş |
+| où ça | where? | ¿dónde? | nerede? |
 | oublié | forgotten | olvidado | unutulmuş |
 | oui | yes | sí | evet |
 | ou | or | o | veya |
@@ -640,6 +691,7 @@
 | panier | basket | canasta | sepet |
 | pantoufles | slippers | pantuflas | terlikler |
 | papier | paper | papel | kâğıt |
+| par jour | a day | al día | günde |
 | paraît | "il paraît": I hear that | « il paraît »: dicen que | « il paraît »: galiba, diyorlar ki |
 | parce que | because | porque | çünkü |
 | parce | "parce que": because | « parce que »: porque | « parce que »: çünkü |
@@ -656,13 +708,15 @@
 | par | by, through | por | tarafından, -den |
 | pars | leave | me voy, te vas | gidiyorum, gidiyorsun |
 | partais | was leaving | me iba | gidiyordum |
-| partie | part, game | parte, partida | bölüm, oyun |
+| partie | gone, left | salido, ido | gitmiş, yola çıkmış |
 | parti | gone, left | ido | gitmiş |
 | partir | to leave | irse | gitmek |
 | partout | everywhere | por todas partes | her yerde |
-| part | leaves, share | se va, parte | gidiyor, pay |
+| part | goes, leaves | sale, va | gidiyor |
+| pas du tout | not at all | para nada | hiç de değil |
+| pas question | no way | ni hablar | hayatta olmaz |
 | pas | not | no | değil |
-| passe | passes, spend | pasa, paso | geçiyor |
+| passe | comes by | pasa | uğruyor |
 | passion | passion | pasión | tutku |
 | patience | patience | paciencia | sabır |
 | pause | break | pausa | mola |
@@ -678,13 +732,14 @@
 | pensez | you think, think | piensa (usted), piense | düşünüyorsunuz, düşünün |
 | perdez | you lose | pierde (usted) | kaybediyorsunuz |
 | perdues | lost | perdidas | kaybolmuş |
-| personne | nobody, person | nadie, persona | hiç kimse, kişi |
+| personne | nobody | nadie | hiç kimse |
 | personnes | people | personas | kişiler |
 | pèse | weighs | pesa | ağırlığında, tartıyor |
 | petit | small | pequeño | küçük |
 | pétri | kneaded | amasado | yoğrulmuş |
 | peu | little; "un peu": a bit | poco; « un peu »: un poco | az; « un peu »: biraz |
 | peut | can | puede | -ebilir |
+| peut-être | maybe | quizás | belki |
 | peux | can | puedo, puedes | -ebilirim, -ebilirsin |
 | photo | photo | foto | fotoğraf |
 | photos | photos | fotos | fotoğraflar |
@@ -694,7 +749,7 @@
 | pile | on the dot, exactly | en punto | tam (saatinde) |
 | piscine | swimming pool | alberca | havuz |
 | pitié | please, pity | piedad, por favor | acıma, ne olur |
-| place | place, seat, square | lugar, plaza | yer, meydan |
+| place | square | plaza | meydan |
 | plafond | ceiling | techo | tavan |
 | plaindre | to complain, to pity | quejarse | şikâyet etmek |
 | plainte | complaint | queja, denuncia | şikâyet |
@@ -704,7 +759,7 @@
 | planté | planted | plantado | dikilmiş |
 | plombier | plumber | plomero | tesisatçı |
 | pluie | rain | lluvia | yağmur |
-| plus | more, no longer | más, ya no | daha, artık |
+| plus | more | más | daha |
 | plutôt | rather | más bien | daha çok, bence |
 | poisson | fish | pescado, pez | balık |
 | police | police | policía | polis |
@@ -712,16 +767,19 @@
 | polis | polite | educados | kibar |
 | pommes | apples | manzanas | elmalar |
 | porte | door, carries, wears | puerta, lleva | kapı, taşıyor, giyiyor |
+| porter plainte | to report it (to the police) | poner una denuncia | şikâyetçi olmak |
 | porter | to carry, to wear | llevar | taşımak, giymek |
-| posait | was putting | ponía | koyuyordu |
+| posait | was asking (questions) | hacía (preguntas) | (soru) soruyordu |
 | possible | possible | posible | mümkün |
 | postale | postal | postal | posta |
 | poste | post office | correo | postane |
 | poubelle | bin | bote de basura | çöp kutusu |
 | poubelles | bins | botes de basura | çöp kutuları |
+| pour de vrai | for real | de verdad | gerçekten |
 | pour | for, in order to | para, por | için |
 | pourquoi | why | por qué | neden |
 | pourtant | yet, however | sin embargo | oysa |
+| pourvu que | let's hope | ojalá | umarım |
 | pourvu | "pourvu que": let's hope | « pourvu que »: ojalá | « pourvu que »: umarım, yeter ki |
 | poussent | they grow | crecen | büyüyorlar |
 | pousse | grows, push | crece, empuja | büyüyor, it |
@@ -745,8 +803,8 @@
 | prévenez | let me know, warn | avise | haber verin |
 | prie | "je vous en prie": you're welcome | « je vous en prie »: de nada | « je vous en prie »: rica ederim |
 | printemps | spring | primavera | ilkbahar |
-| prise | taken, socket | tomada, enchufe | alınmış, priz |
-| pris | taken | tomado | alınmış |
+| prise | taken (a photo) | tomada (una foto) | (fotoğraf) çekilmiş |
+| pris | taken (a photo) | tomado (una foto) | (fotoğraf) çekmiş |
 | prix | price | precio | fiyat |
 | problème | problem | problema | sorun |
 | prochain | next | próximo | gelecek |
@@ -756,10 +814,14 @@
 | public | audience, public | público | seyirci, halk |
 | puis | then | después, luego | sonra |
 | qu' | that, what | que | ki, ne |
+| qu'est-ce qui | what | qué | ne |
+| qu'est-ce que | what | qué | ne |
+| quand même | anyway | de todos modos | yine de |
 | quand | when | cuándo, cuando | ne zaman, -ince |
 | quarante | forty | cuarenta | kırk |
 | quartier | neighbourhood | barrio | mahalle |
 | quatorze | fourteen | catorce | on dört |
+| quatre-vingt-dix-huit | ninety-eight | noventa y ocho | doksan sekiz |
 | quatre-vingts | eighty | ochenta | seksen |
 | quatre | four | cuatro | dört |
 | quatrième | fourth | cuarto | dördüncü |
@@ -801,6 +863,8 @@
 | remarquer | to notice | notar | fark etmek |
 | remboursées | refunded | reembolsadas | geri ödenmiş |
 | rendez | give back | devuelva | geri verin |
+| rendez-vous | appointment | cita | randevu |
+| rendre un service | to do a favour | hacer un favor | bir iyilik yapmak |
 | rendre | to give back | devolver | geri vermek |
 | renseigner | to inform | informar | bilgi vermek |
 | rentre | goes home, come home | vuelve a casa | eve dönüyor, eve dön |
@@ -812,13 +876,13 @@
 | répéter | to repeat, to rehearse | repetir, ensayar | tekrarlamak, prova yapmak |
 | répète | repeats, rehearse | repite, ensaya | tekrarlıyor, prova yapıyor |
 | répond | answers | contesta | cevap veriyor |
-| reste | stays, stay | se queda, quédate | kalıyor, kal |
+| reste | stay | quédate | kal |
 | restes | you stay, leftovers | te quedas, sobras | kalıyorsun, artıklar |
 | restez | stay | quédese | kalın |
 | résumons | let's sum up | resumamos | özetleyelim |
 | retard | delay; "en retard": late | retraso; « en retard »: tarde | gecikme; « en retard »: geç kalmış |
 | réuni | brought together | reunido | bir araya gelmiş |
-| réussi | succeeded | logrado | başarmış |
+| réussi | managed | logrado | başarmış |
 | réveille | wakes up | despierta | uyandırıyor |
 | revenue | come back | vuelto | geri gelmiş |
 | rêve | dream | sueño | rüya |
@@ -843,6 +907,7 @@
 | salon | living room | sala | oturma odası |
 | salut | hi, bye | hola, adiós | selam |
 | samedi | Saturday | sábado | cumartesi |
+| sans doute | probably | seguramente | herhalde |
 | sans | without | sin | -siz, olmadan |
 | sardine | sardine | sardina | sardalya |
 | sardines | sardines | sardinas | sardalyalar |
@@ -858,7 +923,7 @@
 | semblant | "faire semblant": to pretend | « faire semblant »: fingir | « faire semblant »: numara yapmak |
 | sens | smell, feel, sense | huelo, siento, sentido | kokluyorum, anlam |
 | sentent | they smell | huelen | kokuyorlar |
-| sent | smells, feels | huele, siente | kokuyor, hissediyor |
+| sent | smells of | huele a | kokuyor |
 | sept | seven | siete | yedi |
 | seraient | they would be | serían | olurlardı |
 | serai | will be | seré | olacağım |
@@ -879,8 +944,9 @@
 | silence | silence | silencio | sessizlik |
 | simple | simple | sencillo | basit |
 | sirop | syrup | jarabe | şurup |
-| si | if, so | si, tan | eğer, o kadar |
+| si | if | si | eğer |
 | six | six | seis | altı |
+| soi-disant | supposedly | supuestamente, según él | sözde |
 | soif | thirst; "j'ai soif": I'm thirsty | sed | susuzluk; « j'ai soif »: susadım |
 | soigne | treats, looks after | cura, cuida | tedavi ediyor, bakıyor |
 | soirée | evening, party | velada, fiesta | akşam, parti |
@@ -891,11 +957,11 @@
 | sombre | dark | oscuro | karanlık |
 | sonner | to ring | tocar el timbre, sonar | zili çalmak |
 | sonné | rung | tocado el timbre | zili çalmış |
-| son | his, her, sound | su, sonido | onun, ses |
+| son | his, her | su | onun |
 | sont | are | son, están | -dirler |
 | sors | go out, take out | salgo, sal | çıkıyorum, çık |
 | sorti | gone out | salido | çıkmış |
-| sort | goes out | sale | çıkıyor |
+| sort | comes out | sale | çıkıyor |
 | soupe | soup | sopa | çorba |
 | sous | under | debajo de | altında |
 | souvent | often | a menudo | sık sık |
@@ -907,6 +973,7 @@
 | sûre | sure | segura | emin |
 | sur | on | sobre, en | üzerinde |
 | sûr | sure; "bien sûr": of course | seguro; « bien sûr »: claro | emin; « bien sûr »: tabii ki |
+| surtout pas | definitely not | de ninguna manera | sakın, kesinlikle hayır |
 | surtout | above all | sobre todo | özellikle |
 | suspect | suspicious | sospechoso | şüpheli |
 | su | known | sabido | öğrenmiş, bilmiş |
@@ -922,7 +989,7 @@
 | tarte | tart, pie | tarta | tart, turta |
 | téléphone | phone | teléfono | telefon |
 | témoin | witness | testigo | tanık |
-| temps | time, weather | tiempo | zaman, hava |
+| temps | time | tiempo | zaman |
 | tenez | here you are, hold | tenga | buyurun, tutun |
 | terminée | finished | terminada | bitmiş |
 | terre | earth, soil | tierra | toprak |
@@ -931,19 +998,22 @@
 | te | you | te | seni, sana |
 | tête | head | cabeza | baş, kafa |
 | ticket | receipt, ticket | recibo, boleto | fiş, bilet |
-| tiens | here, hold | ten, toma | al, tut |
+| tiens | oh!, well! | ¡vaya! | aa, bak sen |
 | timbre | stamp | timbre (postal) | pul |
 | toi | you | tú, ti | sen, sana |
 | tomates | tomatoes | jitomates | domatesler |
 | tomber | to fall | caer | düşmek |
 | tombe | falls | cae | düşüyor |
+| tombez bien | "vous tombez bien": good timing | « vous tombez bien »: llega en buen momento | « vous tombez bien »: tam zamanında geldiniz |
 | tombez | you fall | cae (usted) | düşüyorsunuz |
 | ton | your | tu | senin |
 | tôt | early | temprano | erken |
 | toujours | always, still | siempre, todavía | her zaman, hâlâ |
 | touristes | tourists | turistas | turistler |
-| tour | tower, turn | torre, turno | kule, sıra |
+| tour | tower | torre | kule |
 | tous | all, everyone | todos | hepsi, bütün |
+| tout va bien | everything's fine | todo va bien | her şey yolunda |
+| tout bas | very quietly | muy bajito | çok hafif, kısık sesle |
 | tout de suite | right away | enseguida | hemen |
 | tout le monde | everybody | todo el mundo | herkes |
 | toutes | all | todas | bütün |
@@ -956,6 +1026,7 @@
 | travaillez | you work | trabaja (usted) | çalışıyorsunuz |
 | travail | work | trabajo | iş |
 | trente | thirty | treinta | otuz |
+| trente-neuf | thirty-nine | treinta y nueve | otuz dokuz |
 | très | very | muy | çok |
 | triste | sad | triste | üzgün |
 | troisième | third | tercero | üçüncü |
@@ -968,10 +1039,12 @@
 | trouve | finds, find | encuentra, encuentro | buluyor, buluyorum |
 | trouvé | found | encontrado | bulunmuş |
 | trouvez | you find | encuentra (usted) | buluyorsunuz |
+| tu vas bien | are you well? | ¿estás bien? | iyi misin? |
 | tuer | to kill | matar | öldürmek |
 | tutoyer | to say "tu" | hablar de « tú » | « sen » diye hitap etmek |
 | tu | you | tú | sen |
 | tuyaux | pipes | tuberías | borular |
+| un peu | a little, a bit | un poco | biraz |
 | une | a, one | una | bir |
 | unième | "vingt et unième": twenty-first | « vingt et unième »: vigésimo primero | « vingt et unième »: yirmi birinci |
 | uniforme | uniform | uniforme | üniforma |
@@ -984,6 +1057,7 @@
 | valises | suitcases | maletas | bavullar |
 | vas | you go, are going to | vas | gidiyorsun, -eceksin |
 | va | goes, is going to | va | gidiyor, -ecek |
+| vas-y | go ahead | anda, ve | hadi, git |
 | vélo | bike | bicicleta | bisiklet |
 | venait | was coming | venía | geliyordu |
 | vendanges | grape harvest | vendimia | bağ bozumu |
@@ -997,7 +1071,7 @@
 | vente | sale | venta | satış |
 | vent | wind | viento | rüzgâr |
 | venu | come | venido | gelmiş |
-| verre | glass | vaso, vidrio | bardak, cam |
+| verre | glass (material) | vidrio | cam |
 | vertes | green | verdes | yeşil |
 | verte | green | verde | yeşil |
 | vert | green | verde | yeşil |
@@ -1046,10 +1120,96 @@
 | vraie | real, true | verdadera | gerçek |
 | vraiment | really | de verdad | gerçekten |
 | vrai | true | verdadero, verdad | doğru, gerçek |
-| vue | view, seen | vista | manzara, görülmüş |
+| vue | view | vista | manzara |
 | vu | seen | visto | görmüş |
 | y | there; "il y a": there is | ahí; « il y a »: hay | orada; « il y a »: var |
 | zéro | zero | cero | sıfır |
+
+## Selon la phrase
+
+*Un mot qui a plusieurs sens montre celui de la phrase : le jeu prend la première ligne dont le bout de phrase est là (« ^ » marque le début de la phrase), sinon le sens du tableau « Mots ».*
+
+| Mot | Dans | Anglais | Espagnol | Turc |
+| --- | --- | --- | --- | --- |
+| je vous en prie | entrez, je vous en prie | please (come in) | por favor (pase) | lütfen (buyurun) |
+| loge | je loge | I'm staying | me alojo | kalıyorum |
+| marché | j'ai marché | walked | caminado | yürümüş |
+| partie | fais partie de | "faire partie de": to be part of | « faire partie de »: ser parte de | « faire partie de »: -in bir parçası olmak |
+| pris | pris un bain | had (a bath) | tomado (un baño) | (banyo) yapmış |
+| pris | pris ma soirée | taken (the evening off) | tomado (la noche libre) | (akşam için izin) almış |
+| fait | ça vous fait | comes to | son (en total) | ediyor, tutuyor |
+| fait | il fait un concert | is giving (a concert) | da (un concierto) | (konser) veriyor |
+| fait | le jazz fait vendre | makes | hace | sattırıyor (« faire vendre ») |
+| fait | que fait la police | is doing | hace | yapıyor |
+| fait | fait quoi | done | hecho | yapmış |
+| fait | fait ça | done | hecho | yapmış |
+| il faut | il faut quelqu'un | we need | hace falta | lazım |
+| reste | le reste | rest | resto | gerisi, kalanı |
+| reste | ce qui reste | is left | queda | kalıyor |
+| reste | il reste | there is… left | queda, quedan | kaldı, var |
+| reste | il en reste | is left | queda | kaldı |
+| reste | ne me reste | is left | queda | kaldı |
+| reste | ne nous reste | are left | quedan | kaldı |
+| que | n'attend plus que | only ("ne… que") | solo (« ne… que ») | sadece (« ne… que ») |
+| que | livre que | only ("ne… que") | solo (« ne… que ») | sadece (« ne… que ») |
+| que | nous reste que | only ("ne… que") | solo (« ne… que ») | sadece (« ne… que ») |
+| que | manque que | only ("ne… que") | solo (« ne… que ») | sadece (« ne… que ») |
+| que | à personne que | that | que | ki, -diğini |
+| que | plus utile que | than | que | -den (daha) |
+| qu' | me reste qu' | only ("ne… que") | solo (« ne… que ») | sadece (« ne… que ») |
+| qu' | moins cher qu' | than | que | -den (daha) |
+| qu' | est-ce qu'il | that | que | ki |
+| qu' | ce qu'il | "ce qu'": what | « ce qu' »: lo que | « ce qu' »: -diği (şey) |
+| que | et que fait | what | qué | ne |
+| plus | le plus | most | más | en |
+| plus | n'attend plus | "n'attend plus que": only waiting for | « n'attend plus que »: solo falta | « n'attend plus que »: sadece … bekleniyor |
+| plus | y a plus | no more, no longer | ya no | artık yok |
+| plus | parlent plus | no longer | ya no | artık (değil) |
+| plus | dors plus | no longer | ya no | artık (değil) |
+| plus | n'écoute plus | no longer | ya no | artık (değil) |
+| plus | plus une seule | not (one more) | ni (una más) | artık (tek bir) … yok |
+| plus | plus de trompette | no more | no más | artık yok |
+| à demain | jusqu'à demain | (until) tomorrow | (hasta) mañana | yarın(a kadar) |
+| si | parle si mal | so | tan | o kadar |
+| venez | venez d'emménager | "venir de": to have just | « venir de »: acabar de | « venir de »: daha yeni … yapmış olmak |
+| on | on m'a | someone | alguien | biri, birileri |
+| déjà | numéro, déjà | again? (I've forgotten) | ¿…, que se me olvidó? | neydi? (unuttum da) |
+| enfin | mais enfin | honestly! | ¡pero bueno! | yahu, ama! |
+| enfin | enfin, | well, I mean | bueno, o sea | yani |
+| enfin | enfin… | well, I mean | bueno, o sea | yani |
+| arrive | ça arrive | happens | pasa, sucede | oluyor |
+| avis | changé d'avis | mind | (de) opinión | fikir |
+| bien | c'est bien mon salon | indeed, really | sí, en efecto | gerçekten |
+| bien | faut bien que | (insists: "I do have to") | (insiste: « es que tengo que ») | (vurgular: « mecburum ») |
+| bon | bon… | well, right | bueno | peki, eh |
+| bon | bon, | well, right | bueno | peki, eh |
+| bon | ^bon. | well, right | bueno | peki, eh |
+| encore | encore une ! | another | otra | bir… daha |
+| encore | sais pas encore | (not) yet | todavía | henüz |
+| mot | lu le mot | note | nota | not |
+| note | je note | I'm writing it down | apunto | not alıyorum |
+| passe | se passe | "qu'est-ce qui se passe ?": what's going on? | « qu'est-ce qui se passe ? »: ¿qué pasa? | « qu'est-ce qui se passe ? »: ne oluyor? |
+| personne | une personne | person | persona | kişi, insan |
+| personne | cette personne | person | persona | kişi |
+| personne | même personne | person | persona | kişi |
+| place | de la place | room, space | lugar, espacio | yer |
+| sort | sort sa trompette | takes out | saca | çıkarıyor |
+| sors | sors les poubelles | take out | saco | çıkarıyorum |
+| sorti | sorti les poubelles | taken out | sacado | çıkarmış |
+| monté | monté vos colis | taken upstairs | subido | yukarı taşımış |
+| monté | monté six bouteilles | taken upstairs | subido | yukarı taşımış |
+| monte | monte les colis | take upstairs | subo | yukarı taşıyorum |
+| montez | montez les colis | take upstairs | sube (usted) | yukarı taşıyorsunuz |
+| vue | jamais vue | seen | visto | görmüş |
+| bonne | la bonne poubelle | right | correcta | doğru |
+| de | de l'eau | "de l'eau": some water | « de l'eau »: agua | « de l'eau »: (biraz) su |
+| de | de la terre | "de la terre": some soil | « de la terre »: tierra | « de la terre »: (biraz) toprak |
+| de | de la tarte | "de la tarte": some tart | « de la tarte »: tarta | « de la tarte »: (biraz) turta |
+| plus | plus pour longtemps | not (much longer) | no (por mucho tiempo) | (uzun) sürmez |
+| là | mais là, | right now | ahora | şu an |
+| là | colis-là | "ces… -là": those | « ces… -là »: esos | « ces… -là »: şu |
+| personne | seule personne | person | persona | kişi |
+| où | la journée où | when | en que | -diği (an) |
 
 ## Remarques
 
