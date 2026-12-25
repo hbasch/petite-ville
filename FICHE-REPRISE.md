@@ -14,6 +14,9 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Correction : les bruits du jeu viennent bien de l'offre payante d'ElevenLabs, contrairement à ce que disaient plusieurs notes.
 - Pas essayé : la version Windows sur un vrai PC, la démo dans une vraie page itch.io.
 - 20 h 37 : il demande aussi la vente sur une page internet, et à plusieurs endroits. Montage conseillé dans `PRD.md` (Stripe Managed Payments, Cloudflare), pas encore validé.
+- 20 h 41 (utilisateur) : commencer par itch.io, y dire que c'est moins cher sur sa page, retirer les chapitres 2 et 3, envoyer les fichiers à sa place. Il a une micro-entreprise.
+- **Fait le soir même** : démo envoyée et essayée dans la vraie page itch.io (brouillon) ; page de Montmartre créée en brouillon ; le site public ne propose plus que le chapitre 1 (`?complet` rend les autres, voir `nouveau/LISEZMOI.md`). Les fichiers des chapitres 2 et 3 restent dans ce dépôt public : le rendre privé demande de quitter GitHub Pages d'abord.
+- **Avant de rendre itch.io public** : ouvrir la boutique sur sa page, sinon « moins cher sur notre page » est faux.
 
 ## 25/12 : accueil, toutes les langues visibles d'un coup
 
