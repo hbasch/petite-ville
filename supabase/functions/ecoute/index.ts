@@ -1,31 +1,80 @@
 // Chatterville · fonction Supabase « ecoute »
-// Reçoit un court enregistrement de la voix du joueur, l'envoie à la reconnaissance vocale d'ElevenLabs (Scribe v2)
-// et renvoie le texte. Les clés ElevenLabs restent ici, dans les secrets Supabase : jamais dans la page.
+// Reçoit un court enregistrement de la voix du joueur, le fait reconnaître et renvoie le texte.
+// Les clés restent ici, dans les secrets Supabase : jamais dans la page.
 //
-// Deux comptes ElevenLabs (demande de l'utilisateur, 25/12) : ELEVENLABS_API_KEY, puis ELEVENLABS_API_KEY_2 (et _3 si besoin).
-// Quand un compte n'a plus de crédits ou refuse sa clé, la même phrase part aussitôt chez le suivant ; le compte refusé est laissé
-// de côté dix minutes. Une seule clé suffit : sans la deuxième, tout marche comme avant.
+// Deux services, dans cet ordre (demande de l'utilisateur, 25/12 : Google AI Studio à la place d'ElevenLabs) :
+//   1. Google, Gemini Transcribe : secret GEMINI_API_KEY ;
+//   2. ElevenLabs, Scribe v2 : secret ELEVENLABS_API_KEY.
+// Quand le premier refuse (clé, crédits, panne), la même phrase part aussitôt chez le second, et le service refusé est laissé de côté
+// quelques minutes. Une seule des deux clés suffit : sans GEMINI_API_KEY, tout marche comme avant.
 //
 // Garde-fous : seul le site du jeu peut appeler (origine), le joueur doit avoir une session Supabase (compte ou invité anonyme),
 // 600 Ko au plus par extrait (≈ 15 s), 400 extraits par joueur et par jour (table stt_usage, voir supabase/sql/ecoute.sql).
-// Plafond ultime : la limite de crédits posée sur la clé dans ElevenLabs.
+// Plafond ultime : la limite de crédits posée sur la clé dans ElevenLabs, et le plafond de dépense du projet dans Google AI Studio.
 //
 // Mise en ligne : Supabase → Edge Functions → « ecoute », vérification JWT désactivée (on vérifie la session ici).
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { Buffer } from 'node:buffer';
 
 const ORIGINS = ['https://hbasch.github.io', 'https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1', 'http://pv.test']; /* (30/11) chatterville.com prévu ; (11/12) hadrienbasch.com ajouté : le site y redirige, le micro ElevenLabs y était refusé (Firefox retombait sur son téléchargement de 140 Mo) */
 const MAX_BYTES = 600_000;
 const MAX_PER_DAY = 400;
-const MODEL = 'scribe_v2';
-const EL_URL = Deno.env.get('ELEVENLABS_URL') || 'https://api.elevenlabs.io'; // remplaçable pour les tests locaux
+const EL_URL = Deno.env.get('ELEVENLABS_URL') || 'https://api.elevenlabs.io'; // remplaçables pour les tests locaux
+const G_URL = Deno.env.get('GEMINI_URL') || 'https://generativelanguage.googleapis.com';
 
-/* les clés posées dans les secrets, et jusqu'à quand chacune est laissée de côté après un refus */
-const CLES = ['ELEVENLABS_API_KEY', 'ELEVENLABS_API_KEY_2', 'ELEVENLABS_API_KEY_3'];
-const PAUSE = 10 * 60_000;
+/* une phrase à reconnaître : l'extrait, le code court de la langue (« fr ») et les réponses attendues, qui aident la reconnaissance */
+type Phrase = { file: File; lang: string; terms: string[] };
+
+/* ---------- Google : https://aistudio.google.com/docs/transcribe ---------- */
+const PAYS: Record<string, string> = { en: 'en-GB', es: 'es-419', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'cmn-Hans-CN' };
+async function google(key: string, { file, lang, terms }: Phrase): Promise<Response> {
+  let type = (file.type || 'audio/webm').split(';')[0].replace(/^video\//, 'audio/');
+  if (type === 'audio/mp4') type = 'audio/m4a'; // Safari : même format, Google ne connaît que ce nom
+  return await fetch(G_URL + '/v1beta/interactions', {
+    method: 'POST',
+    headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(7000),
+    body: JSON.stringify({
+      model: 'gemini-transcribe-1',
+      store: false, // Google ne garde pas l'échange
+      input: [{ type: 'audio', mime_type: type, data: Buffer.from(await file.arrayBuffer()).toString('base64') }],
+      generation_config: { transcription_config: { language_codes: PAYS[lang] ? [PAYS[lang]] : [], custom_vocabulary: terms } },
+    }),
+  });
+}
+// deno-lint-ignore no-explicit-any
+const texteGoogle = (d: any) => (d.steps || []).filter((e: any) => e.type === 'model_output').flatMap((e: any) => e.content || []).map((c: any) => c.text || '').join(' ');
+
+/* ---------- ElevenLabs ---------- */
+async function elevenlabs(key: string, { file, lang, terms }: Phrase): Promise<Response> {
+  const send = (full: boolean) => {
+    const fd = new FormData();
+    fd.append('model_id', 'scribe_v2');
+    fd.append('file', file, file.name || 'voix.webm');
+    fd.append('language_code', lang);
+    fd.append('tag_audio_events', 'false');
+    if (full) {
+      fd.append('no_verbatim', 'true');
+      terms.forEach((t) => fd.append('keyterms', t));
+    }
+    return fetch(EL_URL + '/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, body: fd, signal: AbortSignal.timeout(7000) });
+  };
+  const r = await send(true);
+  if (r.status !== 422) return r;
+  // 422 = réglage refusé (mots-clés, no_verbatim) : pas facturé, on réessaie au plus simple
+  console.warn('réglages refusés :', (await r.text()).slice(0, 300));
+  return await send(false);
+}
+
+const SERVICES = [
+  { nom: 'google', secret: 'GEMINI_API_KEY', envoyer: google, lire: texteGoogle },
+  // deno-lint-ignore no-explicit-any
+  { nom: 'elevenlabs', secret: 'ELEVENLABS_API_KEY', envoyer: elevenlabs, lire: (d: any) => String(d.text || '') },
+];
+/* jusqu'à quand chaque service est laissé de côté après un refus (en ms) : longtemps si la clé ou les crédits sont en cause, peu si c'est passager */
 const repos = new Map<string, number>();
-/* 401, 402, 403 : crédits épuisés, clé refusée ou sans la permission ; 429 : trop de demandes à la fois sur ce compte */
-const AUTRE_COMPTE = [401, 402, 403, 429];
+const pause = (status: number, corps: string) => [401, 402, 403].includes(status) || /API_KEY/.test(corps) ? 10 * 60_000 : status === 429 ? 60_000 : 0;
 
 function corsFor(origin: string) {
   return {
@@ -69,41 +118,35 @@ Deno.serve(async (req) => {
   if (qErr) console.error('quota indisponible :', qErr.message);
   else if (typeof n === 'number' && n > MAX_PER_DAY) return json(429, { error: 'quota' });
 
-  // 4. ElevenLabs
-  const cles = CLES.map((nom) => ({ nom, key: (Deno.env.get(nom) || '').trim() })).filter((c) => c.key);
-  if (!cles.length) return json(500, { error: 'key' });
+  // 4. la reconnaissance
+  const services = SERVICES.map((s) => ({ ...s, key: (Deno.env.get(s.secret) || '').trim() })).filter((s) => s.key);
+  if (!services.length) return json(500, { error: 'key' });
   const lang = String(form.get('lang') || 'en').toLowerCase().replace(/[^a-z]/g, '').slice(0, 3) || 'en';
   let terms: string[] = [];
   try { const t = JSON.parse(String(form.get('terms') || '[]')); if (Array.isArray(t)) terms = t; } catch { /* aucun */ }
   terms = [...new Set(terms.map((t) => String(t).replace(/\s+/g, ' ').trim()))]
     .filter((t) => t && t.length <= 50 && t.split(' ').length <= 5).slice(0, 100);
 
-  const send = (key: string, full: boolean) => {
-    const fd = new FormData();
-    fd.append('model_id', MODEL);
-    fd.append('file', file, file.name || 'voix.webm');
-    fd.append('language_code', lang);
-    fd.append('tag_audio_events', 'false');
-    if (full) {
-      fd.append('no_verbatim', 'true');
-      terms.forEach((t) => fd.append('keyterms', t));
-    }
-    return fetch(EL_URL + '/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, body: fd });
-  };
-  /* les comptes laissés de côté passent en dernier : si tous le sont, on réessaie quand même */
+  /* les services laissés de côté passent en dernier : si tous le sont, on réessaie quand même */
   const libre = (nom: string) => (repos.get(nom) || 0) <= Date.now();
-  const ordre = [...cles.filter((c) => libre(c.nom)), ...cles.filter((c) => !libre(c.nom))];
-  let r: Response | null = null;
-  for (const { nom, key } of ordre) {
-    r = await send(key, true);
-    // 422 = réglage refusé (mots-clés, no_verbatim) : pas facturé, on réessaie au plus simple
-    if (r.status === 422) { console.warn('réglages refusés :', (await r.text()).slice(0, 300)); r = await send(key, false); }
-    if (r.ok) { repos.delete(nom); break; }
-    console.error('elevenlabs', nom, r.status, (await r.text()).slice(0, 300)); // le nom du secret, jamais la clé
-    if (!AUTRE_COMPTE.includes(r.status)) break; // panne d'ElevenLabs ou extrait illisible : l'autre compte n'y changerait rien
-    repos.set(nom, Date.now() + (r.status === 429 ? 5_000 : PAUSE));
+  const refus: number[] = [];
+  for (const s of [...services.filter((s) => libre(s.nom)), ...services.filter((s) => !libre(s.nom))]) {
+    try {
+      const r = await s.envoyer(s.key, { file, lang, terms });
+      if (r.ok) {
+        const text = s.lire(await r.json()).replace(/\s+/g, ' ').trim();
+        repos.delete(s.nom);
+        return json(200, { text, par: s.nom, n });
+      }
+      const corps = (await r.text()).slice(0, 300);
+      console.error(s.nom, r.status, corps);
+      repos.set(s.nom, Date.now() + pause(r.status, corps));
+      refus.push(r.status);
+    } catch (e) {
+      console.error(s.nom, 'ne répond pas :', (e as Error).message);
+      refus.push(504);
+    }
   }
-  if (!r || !r.ok) return json(502, { error: 'stt', status: r?.status });
-  const d = await r.json();
-  return json(200, { text: String(d.text || '').trim(), dur: d.audio_duration_secs ?? null, lang: d.language_code ?? lang, n });
+  // un refus passager compte plus qu'un compte vide : la page réessaiera plus tôt
+  return json(502, { error: 'stt', status: refus.find((s) => s === 429 || s >= 500) ?? refus.at(-1) });
 });
