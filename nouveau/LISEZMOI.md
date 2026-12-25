@@ -160,10 +160,16 @@ Ce module ne s'allume que dans une ville qui a un mot à mot : Stockholm, et dep
 
 ## Le micro
 
-Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la fonction `supabase/functions/ecoute`, qui garde la clé ElevenLabs. Servir donc **le dépôt entier** (`npx http-server .`) et ouvrir `/nouveau/`. Sans `config.js`, ou avec `?local`, le bouton du micro n'apparaît pas et on touche les réponses. Essais sans crédits : `atelier/essais/comprendre.mjs` et `atelier/essais/micro.js`.
+Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la fonction `supabase/functions/ecoute`, qui garde la clé ElevenLabs. Servir donc **le dépôt entier** (`npx http-server .`) et ouvrir `/nouveau/`. Sans `config.js`, ou avec `?local`, le bouton du micro n'apparaît pas et on touche les réponses. Essais sans crédits : `atelier/essais/comprendre.mjs`, `atelier/essais/micro.js` et `atelier/essais/reserve.js`.
+
+- **Quand le service refuse** (crédits épuisés, panne, 400 phrases par jour dépassées), le jeu demande au joueur de redire sa phrase et la reconnaissance du navigateur prend la suite aussitôt, sans nouvel appui et sans rien coûter (`moteur/navigateur.js`). Le joueur lit alors que sa phrase passe par Google, Microsoft ou Apple. La panne se retient le temps de l'onglet, une heure au plus, puis le service est réessayé.
+- Brave coupe cette reconnaissance et Firefox téléchargerait 140 Mo : là, le bouton du micro disparaît le temps de la panne et on touche les réponses. Sur certains iPhone sous iOS 27, la reconnaissance de Safari démarre sans jamais rien entendre ([défaut ouvert chez Apple](https://bugs.webkit.org/show_bug.cgi?id=321436)) : après trois essais muets, le micro se met aussi en pause.
+- **Nouvelle langue** : ajouter son code dans `PAYS` (`moteur/navigateur.js`) et ses règles dans `moteur/comprendre.js`.
+- **Google ou ElevenLabs** : la fonction `ecoute` essaie Google (`GEMINI_API_KEY`), puis ElevenLabs (`ELEVENLABS_API_KEY`), selon les clés posées dans les secrets Supabase. Conditions et étapes : `supabase/LISEZMOI.md`. Essai : `node outils/tests/ecoute_services.mjs`.
 
 ## Mettre en ligne
 
+- Le site laisse le navigateur garder un fichier dix minutes. `index.html` fait donc vérifier les modules et les textes à chaque chargement : une correction arrive dès le premier rechargement, jamais à moitié. **Nouveau module dans `moteur/` : l'ajouter à la liste de `index.html`** (`node nouveau/atelier/essais/fraicheur.mjs` le vérifie).
 - `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas (503 vus deux fois en essayant le site) ; si c'est un module, `index.html` recharge la page, trois fois au plus.
 
 Sur le site : il suffit que `nouveau/` soit sur `main` ; le jeu s'ouvre à **https://hadrienbasch.com/chatterville/play/** (page de présentation : https://hadrienbasch.com/chatterville/).
