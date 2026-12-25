@@ -4,12 +4,16 @@
 - `images/` : `cover.png` (vignette, 630 × 500 en double) et les captures de la page.
 - `construire.mjs` : ce qu'on envoie.
   - `node outils/itch/construire.mjs demo <dossier>` : le chapitre 1 de toutes les villes, à jouer dans la page. Limites d'itch.io : 1 000 fichiers, 500 Mo (573 fichiers et 64 Mo le 25/12, huit villes).
-  - `node outils/itch/construire.mjs pc edimbourg <dossier>` : une ou plusieurs villes entières pour Windows (162 Mo, dont l'essentiel est le navigateur embarqué, Electron). Une ville absente de la commande n'est pas dans le fichier.
-  - `RCODESIGN=<chemin> node outils/itch/construire.mjs mac paris <dossier> [arm64|x64]` : la même chose pour Mac, un zip par sorte de puce (134 et 140 Mo). À faire sous Linux ou Mac, car le zip garde des liens symboliques. [rcodesign](https://github.com/indygreg/apple-platform-rs/releases) signe sans compte Apple : sans signature, un Mac à puce Apple refuse d'ouvrir l'application. Envoyer le zip tel quel avec butler (canaux `mac-apple` et `mac-intel`).
-- `mac/` : l'icône, et `etat.cjs`, qui ouvre la version à télécharger et dit ce qu'elle affiche.
-- `.github/workflows/version-mac.yml` : fabrique la version Mac sur des Mac de GitHub (gratuits pour un dépôt public), vérifie la signature, ouvre le jeu et y joue les trois chapitres. Se lance quand on pousse un changement de ces fichiers sur une branche `claude/`. Ne publie rien.
+  - `node outils/itch/construire.mjs pc edimbourg,paris <dossier>` : une ou plusieurs villes entières pour Windows, un zip par ville (16 à 24 Mo).
+  - `RCODESIGN=<chemin> node outils/itch/construire.mjs mac edimbourg,paris <dossier>` : la même chose pour Mac, un seul zip pour les puces Apple et Intel (18 à 25 Mo). À faire sous Linux ou Mac, car le zip garde un lien symbolique. [rcodesign](https://github.com/indygreg/apple-platform-rs/releases) signe sans compte Apple : sans signature, un Mac à puce Apple refuse d'ouvrir l'application.
+  - `ESSAI=1` devant la commande ajoute un accès pour les tests : ne jamais envoyer ces fichiers-là sur itch.io.
+- **Pourquoi c'est léger** : jusqu'au 25/12, chaque fichier contenait un navigateur entier (Electron), 88 % des 162 Mo de Montmartre. [Neutralinojs](https://neutralino.js.org) le remplace : un petit programme qui affiche le jeu avec le moteur web déjà présent sur l'ordinateur (Edge WebView2 sous Windows, WebKit sur Mac). Chaque ville a son adresse fixe, `http://127.0.0.1:47810` et suivantes (ordre de `NOMS`) : ne pas la changer, la partie sauvegardée y est attachée.
+- `app/` : icônes et licence de Neutralinojs, jointe à chaque version.
+- `essai/` et `.github/workflows/version-pc-mac.yml` : fabrique Montmartre sur un vrai Windows et de vrais Mac de GitHub (gratuits pour un dépôt public), l'ouvre et y joue les trois chapitres. Se lance quand on pousse un changement de ces fichiers sur une branche `claude/`. Ne publie rien.
+- `pages.mjs` : écrit `villes/<ville>.html`, la description de chaque page de vente ; `images.cjs` : la vignette et la capture de conversation de chaque ville.
+- `page-ville.js` : dans Chrome, remplit la page d'une ville sur itch.io (titre, texte, images, étiquettes) ; reste à relire et à enregistrer.
+- Envoi : `butler push <zip> hadrienbasch/chatterville-<ville>:windows` (ou `:mac`), avec le butler connecté du PC de l'utilisateur.
 - `envoyer.js` : refait la démo dans Chrome, depuis le dépôt et la liste `demo.json` (écrite par `construire.mjs demo`), pour l'envoyer sans passer par le disque. Pousser d'abord `demo.json`.
-- `app/main.cjs` : la fenêtre des versions Windows et Mac. Le jeu y tourne à l'adresse `http://localhost/`, sans serveur, pour que le micro et la sauvegarde marchent.
 - `window.PV_EDITION`, écrit dans `config.js` par ce script, dit à `nouveau/moteur/jeu.js` quelles villes proposer. Absent sur le site : tout est proposé.
 
 ## Vendre une ville
@@ -23,11 +27,9 @@
 
 - itch.io déplie lui-même les fichiers gzip (`decor.bin`) : `decor.js` accepte les deux cas. Panne vue le 25/12 dans la vraie page, invisible en local.
 - Démo dans la page : pas de micro. La fonction `ecoute` refuse l'adresse d'itch.io ; ajouter l'origine demande une mise en ligne sur Supabase.
-- Version Windows : essayée sous Linux (page, voix, micro ouvert, service « ecoute » qui accepte l'adresse), pas sur un vrai PC Windows. Elle n'est pas signée : Windows affiche un avertissement au premier lancement.
-
-- Version Mac : pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ». Avec ce compte, il faudrait signer avec un certificat « Developer ID » et faire valider l'application par Apple.
-- Mac à puce Apple de test chez GitHub (macOS 15) : trois chapitres de Montmartre joués jusqu'au bout le 25/12. Micro pas essayé.
-- Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais cette machine n'a pas de 3D, même avec Electron sans le jeu : ville jamais vue sur un Mac Intel.
+- Version Windows : trois chapitres de Montmartre joués jusqu'au bout le 25/12 sur le Windows de test de GitHub. Micro et son pas essayés dans cette version. Elle demande WebView2, présent d'office dans Windows 11 et presque tous les Windows 10. Pas signée : Windows affiche un avertissement au premier lancement.
+- Version Mac : macOS 13 ou plus récent. Pas de compte développeur Apple (99 $ par an), donc macOS bloque le premier lancement ; l'acheteur passe par Réglages, « Confidentialité et sécurité », « Ouvrir quand même ».
+- Mac Intel de test chez GitHub : signature acceptée, jeu ouvert, mais cette machine n'a pas de 3D : ville jamais vue sur un Mac Intel.
 
 ## Droits, avant une vente
 

@@ -28,7 +28,9 @@ window.pageVille = async (commit, v) => {
   const image = async f => new File([await (await fetch(B + f)).blob()], f.split('/').pop(), { type: 'image/jpeg' }), clic = HTMLInputElement.prototype.click;
   const donner = async (bouton, fs) => { const d = new DataTransfer(); fs.forEach(f => d.items.add(f)); let vu = 0; HTMLInputElement.prototype.click = function () { if (this.type !== 'file') return clic.call(this); vu = 1; this.files = d.files; this.dispatchEvent(new Event('change', { bubbles: true })); }; try { bouton.click(); await dors(1500); } finally { HTMLInputElement.prototype.click = clic; } return vu; };
   const bouton = t => [...document.querySelectorAll('button, .button')].find(b => b.textContent.trim() === t), vus = [];
-  if (bouton('Upload Cover Image')) vus.push(await donner(bouton('Upload Cover Image'), [await image(`villes/vignette-${v}.jpg`)]));
+  const vignette = bouton('Upload Cover Image') || bouton('Replace Cover Image'); if (vignette) vus.push(await donner(vignette, [await image(`villes/vignette-${v}.jpg`)]));
+  /* page déjà remplie : les nouvelles captures remplacent les anciennes */
+  window.confirm = () => true; for (const b of [...document.querySelectorAll('.screenshot_list .screenshot button')].filter(b => b.textContent.trim() === 'Delete')) b.click(); await dors(500);
   vus.push(await donner(bouton('Add screenshots'), await Promise.all([`images/${photo}.jpg`, `villes/parler-${v}.jpg`].map(image))));
   for (let i = 0; i < 40 && !(+Q('game[cover_image_id]').value); i++) await dors(500);
   return { titre: Q('game[title]').value, adresse: Q('game[slug]').value, paiement: Q('game[payment_mode]').value, genre: Q('game[genre]').value, tags: Q('game[tags]').value, vignette: Q('game[cover_image_id]').value, texte: Q('game[description]').value.length, vus, publie: document.querySelector('[name="game[published]"]:checked').value, ia: [...document.querySelectorAll('[name^="ai_disclosure"]:checked')].map(c => c.name + c.value) };

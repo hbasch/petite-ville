@@ -323,7 +323,7 @@ Ces objectifs sont des paris de départ, à corriger après les premiers tests.
 
 ### Vente sur itch.io (25/12)
 
-Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Versions à télécharger : Windows et Mac (sa demande, 25/12), sans signature payante pour l'instant, donc avec un avertissement au premier lancement. Date de mise en vente : à confirmer par lui, après les voix. Mode d'emploi : `outils/itch/LISEZMOI.md`.
+Décisions de l'utilisateur : itch.io plutôt que Steam (100 $ d'inscription) ; les gens doivent pouvoir acheter une ville ; la page explique le principe du jeu, puis liste les villes avec des exemples de missions. Une page principale gratuite (chapitre 1 de chaque ville dans le navigateur) mène à une page de vente par ville, car itch.io ne sait pas vendre séparément des fichiers au même prix. Une page par ville, donc par langue : les huit existent, privées (sa demande, 25/12). Versions à télécharger : Windows et Mac (sa demande, 25/12), légères (16 à 25 Mo : le jeu s'affiche avec le moteur web de l'ordinateur), sans signature payante pour l'instant, donc avec un avertissement au premier lancement. Date de mise en vente : à confirmer par lui, après les voix. Mode d'emploi : `outils/itch/LISEZMOI.md`.
 
 ### Vente sur une page internet, en plus d'itch.io (25/12)
 
