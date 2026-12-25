@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12 : une adresse propre, hadrienbasch.com/chatterville/play/
+
+- Demande de l'utilisateur : « met tout le projet sur un lien plus clean ».
+- **Présentation : https://hadrienbasch.com/chatterville/ ; jeu : https://hadrienbasch.com/chatterville/play/.** Les boutons « Jouer » du site mènent à la nouvelle adresse, et l'ancien lien `/petite-ville/nouveau/` aussi. Même domaine, donc les parties enregistrées et le micro sont gardés.
+- Les fichiers restent dans `nouveau/` ; l'adresse est une page du dépôt `hbasch.github.io`. Détail : `nouveau/LISEZMOI.md`, « Mettre en ligne ».
+- Le jeu d'origine reste à https://hadrienbasch.com/petite-ville/.
+
 ## 25/12 : relecture de toutes les histoires, et accord avec les magasins et les maisons (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 7 h 46) : « continue sur raffiner les histoires et vérifier la cohérence globale de tout ».
