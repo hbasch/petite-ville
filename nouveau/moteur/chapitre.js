@@ -24,9 +24,10 @@ let J = null, UI = null, C = null, niveau = lire('chatter_niveau', 0) ? 1 : 0, t
 /* histoires/chapitres.json : le nombre de chapitres jouables par ville (1 si elle n'y est pas). Le chapitre en cours est dans « chatter_chapitre_<ville> », l'avancée de chacun dans « chatter_ch<n>_<ville> ». */
 let COMBIEN = null; const cle = (v, n) => `chatter_ch${n}_${v}`;
 export const chapitres = v => COMBIEN?.[v] || 1, numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
-export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), json(`langues/chapitres/${ville}-${n}.json`)]); if (t.mots) await AP.preparer();
-  /* qui commence plus loin a déjà les meubles des chapitres d'avant */
-  for (const a of await Promise.all(Array.from({ length: n - 1 }, (_, i) => json(`histoires/${ville}-${i + 1}.json`)))) for (const e of a.etapes) gagner(e.suite, ville); return { ville, n, h, t }; }
+export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => json(`langues/chapitres/${ville}-${i}.json`), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), textes(n)]); if (t.mots) await AP.preparer();
+  /* les chapitres d'avant : qui commence plus loin a déjà leurs meubles ; là où il y a un mot à mot, leurs mots, leurs voix et leurs phrases à revoir servent encore */
+  const avant = await Promise.all(Array.from({ length: n - 1 }, async (_, i) => { const [a, b] = await Promise.all([json(`histoires/${ville}-${i + 1}.json`), t.mots && textes(i + 1)]); for (const e of a.etapes) gagner(e.suite, ville); return { n: i + 1, etape: etapeDe(ville, i + 1), h: a, t: b }; }));
+  if (t.mots) for (const q of ['mots', 'remarques', 'voix']) t[q] = Object.assign({}, ...avant.map(a => a.t[q]), t[q]); return { ville, n, h, t, avant }; }
 /* tous les chapitres d'une ville : la maison y lit d'où vient chaque meuble */
 export async function histoires(v) { COMBIEN = COMBIEN || await json('histoires/chapitres.json'); return Promise.all(Array.from({ length: chapitres(v) }, async (_, i) => { const [h, t] = await Promise.all([json(`histoires/${v}-${i + 1}.json`), json(`langues/chapitres/${v}-${i + 1}.json`)]); return { h, t }; })); }
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */
@@ -76,7 +77,8 @@ const sansAide = () => !!(C.etape < C.h.etapes.length && etape().sansAide);
 const ligne = (q, qui, toujours) => { const a = C.t.aides, i = a.indexOf(J.E.aide), sans = !toujours && sansAide(); return [jokers(q[0], C.t.langue), sans ? '' : J.E.aide === C.t.langue ? '' : jokers(q[i < 0 ? 1 : i + 1], i < 0 ? a[0] : J.E.aide), ...(C.t.selit ? [!sans && C.t.selit === J.E.aide ? jokers(q[a.length + 1]) : '', enregistree(q[0], qui)] : [])]; };
 /* la voix d'une réplique ; celles du joueur sont muettes, sauf si un habitant dit exactement la même phrase */
 const enregistree = (t, qui) => C.t.voix[qui + '|' + t] || Object.entries(C.t.voix).find(([c]) => c.slice(c.indexOf('|') + 1) === t)?.[1];
-const replique = (k, toujours) => { const r = C.t.repliques[k]; if (!r) throw new Error('réplique ' + k); const q = r.niveaux[niveau] ?? r.niveaux[0]; return { k, qui: r.qui, textes: ligne(q, r.qui, toujours), voix: C.t.voix[r.qui + '|' + q[0]] }; };
+/* « c » : un chapitre d'avant, pour une phrase à revoir */
+const replique = (k, toujours, c = C) => { const r = c.t.repliques[k]; if (!r) throw new Error('réplique ' + k); const q = r.niveaux[niveau] ?? r.niveaux[0]; return { k, qui: r.qui, textes: ligne(q, r.qui, toujours), voix: C.t.voix[r.qui + '|' + q[0]] }; };
 let dite = ['', '']; /* la dernière réplique, pour la remettre à l'écran après une erreur */
 function dire(qui, textes, voix, k) { dite = textes; const p = J.M.hab.find(q => q.id === qui) || J.dlg.p; if (p !== J.dlg.p) J.tourner(p); p.parle = .6 + textes[0].length * .05; J.voix(voix); J.bulle(textes); AP.entendre(k, textes); }
 const proposer = (l, parlee = true) => attendre(ok => { J.reponses(l.map((t, i) => [t, () => { if (parlee) J.moi.parle = .8; $('#reponses').replaceChildren(); setTimeout(() => ok(i), parlee ? 450 : 0); }]), parlee); if (parlee) AP.reponses(); });
