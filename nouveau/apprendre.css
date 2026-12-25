@@ -3,7 +3,7 @@
 /* ---------- le mot à mot ---------- */
 .mot{border-bottom:.1em dotted color-mix(in srgb,currentColor 38%,transparent);cursor:help;transition:background .15s;border-radius:.2em .2em 0 0}.mot:hover,.mot:focus-visible{background:color-mix(in srgb,var(--soleil) 60%,transparent);outline:0}
 .rep .mot{cursor:pointer;border-color:transparent}.rep .mot:hover{background:#fff8}
-#glose{position:fixed;z-index:9;translate:-50% 0;max-width:min(20rem,calc(100vw - 1rem));padding:.6rem 1rem .7rem;border-radius:1rem;background:var(--encre);color:var(--papier);font-size:1rem;line-height:1.25;text-align:center;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .12s;box-shadow:0 .4rem 1.2rem #0005}
+#glose{position:fixed;z-index:9;translate:-50% 0;width:max-content;max-width:min(20rem,calc(100vw - 1rem));padding:.6rem 1rem .7rem;border-radius:1rem;background:var(--encre);color:var(--papier);font-size:1rem;line-height:1.25;text-align:center;text-wrap:balance;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .12s;box-shadow:0 .4rem 1.2rem #0005}
 #glose.la{visibility:visible;opacity:1}#glose b{font-size:1.15rem;font-weight:800}#glose em{margin-left:.5rem;font-style:normal;font-size:.9rem;font-weight:700;color:var(--soleil)}#glose span{display:block;font-weight:700}#glose small{display:block;margin-top:.3rem;padding-top:.35rem;border-top:.08rem solid color-mix(in srgb,var(--papier) 25%,transparent);font-size:.88rem;font-weight:600;opacity:.88}
 #glose:after{content:"";position:absolute;left:calc(50% + var(--x,0px));top:100%;margin-left:-.45rem;border:.45rem solid transparent;border-top-color:var(--encre);border-bottom:0}#glose.dessous:after{top:auto;bottom:100%;border-top:0;border-bottom:.45rem solid var(--encre)}
 

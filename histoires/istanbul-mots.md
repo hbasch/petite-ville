@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | acaba | I wonder | je me demande |
 | acele etme | don't rush | ne te précipite pas |
-| açık | open; light (tea) | ouvert ; léger (thé) |
+| açık | light (tea) | léger (thé) |
 | açık kalmış | was left open, it seems | est restée ouverte, paraît-il |
 | açıktı | was open, was on | était ouvert, allumé |
 | açıldığını | that it was opened | qu'on l'ouvrait |
@@ -38,14 +38,14 @@
 | akşam olunca | once evening comes | le soir venu |
 | akşamlar | evenings | soirs |
 | akşamları | in the evenings | le soir |
-| al | take, buy | prends, achète |
+| al | buy | achète |
 | alabilir miyim | may I have | puis-je avoir |
 | alayım | let me take | que je prenne |
 | aldı | took, bought | a pris |
 | aldım | I took | j'ai pris |
 | aldınız | you took | vous avez pris |
 | alınır | is bought | s'achète |
-| alırım | I take, I'll fetch | je prends, j'irai chercher |
+| alırım | I'll go and fetch | j'irai chercher |
 | alırlar | they take | on prend |
 | alışabildin | you could get used to | tu as pu t'habituer |
 | alıyorum | I'm buying | j'achète |
@@ -65,6 +65,7 @@
 | altmış | sixty | soixante |
 | ama | but | mais |
 | aman | oh dear | oh là là |
+| aman allah'ım | good heavens! | mon Dieu ! |
 | amca | uncle | oncle |
 | anahtar | key | clé |
 | anahtarı | the key, its key | la clé, sa clé |
@@ -91,7 +92,7 @@
 | arkadaşımdı | was my friend | était mon amie |
 | arkadaşın | of the friend | de l'amie |
 | arkadaşını | her friend (object) | son amie (complément) |
-| artık | now, any more | désormais, ne… plus |
+| artık | now | maintenant, désormais |
 | arzunuz | your wish | votre désir |
 | asalım | let's hang | accrochons |
 | asla | never | jamais |
@@ -153,6 +154,7 @@
 | barışmazlarsa | if they don't make up | si elles ne se réconcilient pas |
 | başım üstüne | with pleasure | avec grand plaisir |
 | başka | other, else | autre |
+| başka bir şey | something different | autre chose |
 | başkasından | from someone else | de quelqu'un d'autre |
 | başkaydı | was different | était différent |
 | başlayalım | let's start | commençons |
@@ -167,7 +169,7 @@
 | beklemeyin | don't wait | n'attendez pas |
 | beklemiş | has waited | a attendu |
 | beklemiyordum | I wasn't expecting | je ne m'attendais pas |
-| bekler | waits, will wait | attend, attendra |
+| bekler | will wait | attendra |
 | beklerim | I'll wait | j'attendrai |
 | bekleyin | wait (polite) | attendez |
 | bekliyor | is waiting | attend |
@@ -215,19 +217,20 @@
 | bir de | and also | et aussi |
 | bir şey | something | quelque chose |
 | bir şey mi oldu | did something happen? | il s'est passé quelque chose ? |
+| bir tuhaf | a bit strange | un peu bizarre |
 | biraz | a little | un peu |
 | birbirini | each other | l'un l'autre |
 | birer | one each | un chacun |
-| biri | one of them, someone | l'un, quelqu'un |
+| biri | one of them | l'un d'eux |
 | birinden | from someone | de quelqu'un |
-| birini | one of them, someone (object) | l'un d'eux, quelqu'un |
+| birini | someone | quelqu'un |
 | birinin | someone's | de quelqu'un |
 | biriymiş | was someone, they say | était quelqu'un, paraît-il |
 | birlikte | together | ensemble |
 | bisikletimi | my bicycle | mon vélo |
 | bitmedi | didn't run out | n'a pas fini |
 | bitmesin | may it not run out | qu'il ne finisse pas |
-| bitti | is finished | c'est fini |
+| bitti | is over | c'est fini |
 | bize | to us | à nous |
 | bizim | our | notre |
 | boğaz'ın | of the Bosphorus | du Bosphore |
@@ -270,7 +273,7 @@
 | buymuş | was this, it turns out | c'était ça, en fait |
 | buyurun | here you are, go ahead | je vous en prie, allez-y |
 | bütün | all, whole | tout, entier |
-| büyük | big; grown-up | grand ; adulte |
+| büyük | big | grand |
 | büyümüşüm | I must have grown | j'ai dû grandir |
 | camı | the window pane | la vitre |
 | camımızı | our window | notre vitre |
@@ -293,7 +296,7 @@
 | çalınmamış | wasn't stolen, it turns out | n'a pas été volé, en fait |
 | çalınmış | was stolen, I'm told | a été volé, paraît-il |
 | çalışır | works | travaille |
-| çalışıyor | is working | travaille, marche |
+| çalışıyor | works, runs | marche, fonctionne |
 | çalışmayabilir | may not run | ne circulera peut-être pas |
 | çalışmazsa | if it doesn't run | s'il ne circule pas |
 | çalmadım | I didn't steal | je n'ai pas volé |
@@ -333,11 +336,11 @@
 | çocuğun | of a child | d'un enfant |
 | çocukken | as a child | enfant, à l'époque |
 | çocuktu | was a child | était une enfant |
-| çok | very, a lot | très, beaucoup |
+| çok | very | très |
 | çok yakışmış | it really suits you | ça vous va très bien |
 | çünkü | because | parce que |
 | da | too, and | aussi, et |
-| daha | more, still | plus, encore |
+| daha | more | plus |
 | daha dün | only yesterday | pas plus tard qu'hier |
 | daha önce | earlier, before | plus tôt, avant |
 | dakika | minute | minute |
@@ -360,7 +363,7 @@
 | deme | don't say | ne dis pas |
 | demedi | didn't say | n'a pas dit |
 | demedim | I didn't say | je n'ai pas dit |
-| demek | to say, to mean; so | dire, vouloir dire ; donc |
+| demek | so | donc |
 | demek ki | so, that means | donc, cela veut dire que |
 | demektir | it means | cela veut dire |
 | demişti | had said | avait dit |
@@ -394,7 +397,7 @@
 | diyorsun | you say | tu dis |
 | dizlerim | my knees | mes genoux |
 | doğma büyüme | born and bred | né et élevé ici |
-| doğru | true; towards; straight | vrai ; vers ; tout droit |
+| doğru | true; right | vrai ; c'est ça |
 | doğru düzgün | proper | vrai, comme il faut |
 | doğrusu | to be honest | à vrai dire |
 | dokunmadan önce | before touching | avant de toucher |
@@ -498,12 +501,13 @@
 | fotoğraflara | at the photos | les photos |
 | galiba | probably, I think | je crois, sans doute |
 | gece | night | nuit |
+| gece üçte | at three in the morning | à trois heures du matin |
 | geceleri | at night | la nuit |
 | gecesi | the night of | la nuit de |
 | geç | late | tard |
 | geç kalmışsın | you're late | tu arrives trop tard |
 | geçer | goes, passes | se passe |
-| geçti | passed, went | a passé, s'est passé |
+| geçti | went | s'est passé |
 | gel | come | viens |
 | geldi | came | est venu |
 | geldiğini | that it came | qu'elle est arrivée |
@@ -524,7 +528,7 @@
 | gelmedi | didn't come | n'est pas venu |
 | gelmeyen | that doesn't come | qui n'arrive pas |
 | gelmezse | if she doesn't come | si elle ne vient pas |
-| gelmiş | came, it seems | est venu, est arrivé, paraît-il |
+| gelmiş | came, it seems | est venu, paraît-il |
 | gerçekten | really | vraiment |
 | gerekiyor | is necessary | il faut |
 | geri | back | en retour |
@@ -623,7 +627,7 @@
 | hazırlarken | while preparing | en préparant |
 | hazırlayalım | let's prepare | préparons |
 | hele | especially | surtout |
-| hem | both; and what's more | à la fois ; et en plus |
+| hem | both… and | à la fois… et |
 | hem de | and what's more | et en plus |
 | hemen | right away | tout de suite |
 | henüz | yet | pas encore |
@@ -635,12 +639,13 @@
 | her gün | every day | chaque jour |
 | her sabah | every morning | chaque matin |
 | her şey | everything | tout |
+| her zaman | always | toujours |
 | herhâlde | probably | sans doute |
 | herkes | everyone | tout le monde |
 | herkesi | everyone (object) | tout le monde (complément) |
 | hesabı | the bill | l'addition |
 | heyecandan | from excitement | d'émotion |
-| heyecanlı | exciting, excited | passionnant, ému |
+| heyecanlı | exciting | passionnant |
 | heyecanlısınız | you're excited | vous êtes ému, émue |
 | hırsız | thief | voleur |
 | hırsızın | the thief's | du voleur |
@@ -649,6 +654,7 @@
 | hiç | never, at all | jamais, pas du tout |
 | hiçbir | no, not any | aucun |
 | hiçbir şey | nothing | rien |
+| hiçbir şeyi | nothing | rien |
 | hiçbir yere | nowhere | nulle part |
 | hikâyesini | its story | leur histoire |
 | hoş | pleasant | agréable |
@@ -688,7 +694,7 @@
 | inan | believe me | crois-moi |
 | inanırdım | I used to believe | je croyais |
 | iniyorum | I'm going down | je descends |
-| insan | person, one | on, une personne |
+| insan | one, you | on |
 | insanı | a person (object) | quelqu'un (complément) |
 | ip atlardık | we used to skip rope | on sautait à la corde |
 | ise | as for | quant à |
@@ -719,7 +725,7 @@
 | kaç | how many | combien |
 | kaç yaşındasınız | how old are you? | quel âge avez-vous ? |
 | kaçta | at what time | à quelle heure |
-| kadar | as much as, until | autant que, jusqu'à |
+| kadar | until; as far as | jusqu'à |
 | kadının | the woman's | de la femme |
 | kahve | coffee | café |
 | kal | stay | reste |
@@ -922,9 +928,10 @@
 | nasıl bir | what kind of | quel genre de |
 | nasıl isterseniz | as you wish | comme vous voulez |
 | nasılsa | anyway | de toute façon |
-| ne | what; ne… ne: neither… nor | quoi, que ; ne… ne : ni… ni |
+| ne | what | quoi, que |
 | ne demek | what does it mean? | que veut dire ? |
 | ne güzel | how lovely | quel beau, quelle belle |
+| ne güzel vuruyor | falls so beautifully | tombe si bien |
 | ne kadar | how much | combien |
 | ne olduğunu | what happened, what is | ce qui s'est passé, ce qu'il y a |
 | ne söylememi istersiniz | what shall I say? | que voulez-vous que je dise ? |
@@ -940,12 +947,12 @@
 | neydi | what was it | c'était quoi |
 | nice seksen yıllara | eighty more years! | encore quatre-vingts ans ! |
 | niye | why | pourquoi |
-| normal | normal; standard (mail) | normal ; ordinaire (courrier) |
+| normal | standard (mail) | ordinaire (courrier) |
 | not | note | mot, message |
 | notunu | your note | ton mot |
 | numara | number | numéro |
-| o | that; he, she, it | ce ; il, elle |
-| o kadar | that's all; so much | c'est tout ; tellement |
+| o | that | ce, cette |
+| o kadar | that's all | c'est tout |
 | o zaman | then | alors, à ce moment-là |
 | o zamana kadar | by then | d'ici là |
 | oda | room | chambre |
@@ -963,7 +970,7 @@
 | olan | that is | qui est |
 | olanları | the ones that are | ceux qui sont |
 | oldu | became, happened | est devenu, s'est passé |
-| olduğunu | that it is, what happened | que c'est, ce qui s'est passé |
+| olduğunu | that it is | que c'est |
 | olmadı | didn't work | n'allait pas |
 | olmalı | must be | doit être |
 | olmayan | that isn't | qui n'est pas |
@@ -1005,7 +1012,7 @@
 | öğretecek | to teach | à enseigner |
 | öğrettim | I taught | j'ai enseigné |
 | ölmeden bir yıl önce | a year before he died | un an avant sa mort |
-| önce | first; before, ago | d'abord ; avant, il y a |
+| önce | first | d'abord |
 | önemli değil | it doesn't matter | ce n'est pas grave |
 | önlüğünü | your apron | ton tablier |
 | öteki | the other | l'autre |
@@ -1049,7 +1056,7 @@
 | sabaha karşı | before dawn | avant l'aube |
 | sabahları | in the mornings | le matin |
 | saçların | your hair | tes cheveux |
-| sade | plain, without sugar | nature, sans sucre |
+| sade | without sugar | sans sucre |
 | sadece | only | seulement |
 | sağ ol | thank you | merci |
 | sakın | whatever you do, don't | surtout, ne… pas |
@@ -1176,7 +1183,7 @@
 | söyleyemem | I can't say | je ne peux pas dire |
 | söyleyin | tell (polite) | dites |
 | söylüyor | says | dit |
-| söz | word; promise | mot ; promesse |
+| söz | word; accusation | mot ; accusation |
 | söz veremem | I can't promise | je ne peux pas promettre |
 | söz veriyorum | I promise | je promets |
 | su | water | eau |
@@ -1188,9 +1195,9 @@
 | süt | milk | lait |
 | şaka yapıyorsun | you're joking | tu plaisantes |
 | şapkam | my cap | ma casquette |
-| şeker | sweets, sugar | bonbons, sucre |
+| şeker | sweets | bonbons |
 | şekersiz | without sugar | sans sucre |
-| şey | thing; um | chose ; euh |
+| şey | thing | chose |
 | şeye | to a thing | à une chose |
 | şeyi | the thing (object) | la chose (complément) |
 | şeyim | my thing | ma chose |
@@ -1317,7 +1324,7 @@
 | verirmiş | used to give, they say | donnait, paraît-il |
 | verme | don't give | ne donne pas |
 | vuruyor | strikes, falls on | tombe sur |
-| ya | what if; you know | et si ; hein |
+| ya | what if | et si |
 | ya da | or | ou bien |
 | yakarsak | if we light | si on allume |
 | yakıyordum | I was lighting | j'allumais |
@@ -1359,9 +1366,9 @@
 | yazmış | wrote, it seems | a écrit, paraît-il |
 | yazmış olamaz | can't have written | n'a pas pu écrire |
 | yedide | at seven | à sept heures |
-| yeni | new; just now | nouveau ; à l'instant |
+| yeni | new | nouveau |
 | yenir | is eaten | se mange |
-| yere | to the ground; place | par terre ; endroit |
+| yere | to the ground | par terre |
 | yerin | your place | ta place |
 | yeter | that's enough | ça suffit |
 | yetiştireceğim | I'll have it ready in time | je le finirai à temps |
@@ -1372,7 +1379,7 @@
 | yıllık | … years old | de … ans |
 | yine | again | encore |
 | yirmi | twenty | vingt |
-| yok | no; there isn't | non ; il n'y a pas |
+| yok | there isn't | il n'y a pas |
 | yokmuş | there wasn't, he says | il n'y avait pas, paraît-il |
 | yoksa | otherwise | sinon |
 | yoktu | there wasn't | il n'y avait pas |
@@ -1389,7 +1396,7 @@
 | yüksek sesle | out loud | à voix haute |
 | yürüyemedi | couldn't walk | n'a pas pu marcher |
 | yürüyüşü | walk | promenade |
-| yüz | hundred; face | cent ; visage |
+| yüz | a hundred | cent |
 | yüzüme | at my face | vers moi, mon visage |
 | yüzün | your face | ton visage |
 | yüzünüze | on your face | sur votre visage |
@@ -1402,6 +1409,71 @@
 | zor | difficult | difficile |
 | zorlama | forcing, break-in | effraction |
 | zorlanmamış | wasn't forced, it seems | n'a pas été forcée, paraît-il |
+
+## Selon la phrase
+
+*Un mot qui a plusieurs sens montre celui de la phrase : le jeu prend la première ligne dont le bout de phrase est là (« ^ » marque le début de la phrase), sinon le sens du tableau « Mots ».*
+
+| Mot | Dans | Anglais | Français |
+| --- | --- | --- | --- |
+| daha | bir şey daha | one more | encore, de plus |
+| daha | hafta daha | one more | de plus |
+| daha | kilo daha | one more | de plus |
+| daha | dakika daha | another | de plus |
+| daha | zarf daha | one more | encore, de plus |
+| daha | masa daha | one more | encore |
+| daha | dün gece daha | as late as (last night) | encore (hier soir) |
+| daha | daha çocuktu | still | encore |
+| doğru | iskeleye doğru | towards | vers |
+| doğru | korkudan doğru | straight | tout droit |
+| doğru | doğru söylüyor | the truth | la vérité |
+| açık | açık bırakma | open | ouvert |
+| açık | ışığı açık | on (light) | allumé |
+| yeni | simitler yeni | just now | à l'instant |
+| büyük | bir büyük yazmış | a grown-up | un adulte |
+| büyük | büyük bir söz | serious | grave |
+| önce | yıl önce | ago | il y a |
+| o | yıllık o | it | il |
+| o | ha, o mu | that | ça |
+| o | balıktı o | it | c'était, ça |
+| o | ne o biliyor | he | lui |
+| o | o hep açık | she | elle |
+| o | o hiçbir şeyi | he | il |
+| o | o tozdu | it | c' |
+| ya | unutmadın ya | have you? | hein |
+| biri | tanıdık biri | someone | quelqu'un |
+| birini | birini seçin | one of them | l'une d'elles |
+| başka | kedilerden başka | apart from | à part |
+| demek | akşamlar demek | to say | dire |
+| demek | şey demek | means | veut dire |
+| çok | çok üzüldüm | very much | beaucoup |
+| çok | çok üzülüyor | very much | beaucoup |
+| çok | çok severmiş | very much | beaucoup |
+| çok | çok severdi | very much | beaucoup |
+| çok | çok şey | a lot of | beaucoup de |
+| çok | çok iyilik | a lot of | beaucoup de |
+| çok | çok çalışır | a lot | beaucoup |
+| çok | daha çok soru | more | plus de |
+| insan | insan bile | people | des gens |
+| insan | kayıp insan | person | personne |
+| yok | ^yok | no | non |
+| yok | yok yok | no | non |
+| yok | öyle mi? yok | no | non |
+| artık | artık mektup | no longer | ne… plus |
+| artık | artık size | no longer | ne… plus |
+| artık | artık o kadar | no longer | ne… plus |
+| ne | ne o biliyor | neither | ni |
+| ne | ne ben | nor | ni |
+| şey | ^şey… | um | euh |
+| normal | normal mi? | normal | normal |
+| al | kömürü al | take out | retire |
+| çalışıyor | bahçede çalışıyor | is working | travaille |
+| geçti | bakmadan geçti | walked past | est passé |
+| geçti | yıl geçti | went by | ont passé |
+| o kadar | o kadar emin | so | si, tellement |
+| gelmiş | mektuplar gelmiş | arrived, it turns out | sont arrivées, en fait |
+| bitti | poğaçalar bitti | are all gone | il n'y en a plus |
+| içeri | içeri gelin | in | entrez (avec « gelin ») |
 
 ## Remarques
 

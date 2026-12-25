@@ -30,7 +30,7 @@ export const chapitres = v => COMBIEN?.[v] || 1, numero = v => Math.min(lire('ch
 export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => json(`langues/chapitres/${ville}-${i}.json`), [h, t] = await Promise.all([json(`histoires/${ville}-${n}.json`), textes(n)]); if (t.mots) await AP.preparer();
   /* les chapitres d'avant : qui commence plus loin a déjà leurs meubles ; là où il y a un mot à mot, leurs mots, leurs voix et leurs phrases à revoir servent encore */
   const avant = await Promise.all(Array.from({ length: n - 1 }, async (_, i) => { const [a, b] = await Promise.all([json(`histoires/${ville}-${i + 1}.json`), t.mots && textes(i + 1)]); for (const e of a.etapes) gagner(e.suite, ville); return { n: i + 1, etape: etapeDe(ville, i + 1), h: a, t: b }; }));
-  if (t.mots) for (const q of ['mots', 'remarques', 'voix']) t[q] = Object.assign({}, ...avant.map(a => a.t[q]), t[q]); return { ville, n, h, t, avant }; }
+  if (t.mots) for (const q of ['mots', 'remarques', 'selon', 'voix']) t[q] = Object.assign({}, ...avant.map(a => a.t[q]), t[q]); return { ville, n, h, t, avant }; }
 /* tous les chapitres d'une ville : la maison y lit d'où vient chaque meuble */
 export async function histoires(v) { COMBIEN = COMBIEN || await json('histoires/chapitres.json'); return Promise.all(Array.from({ length: chapitres(v) }, async (_, i) => { const [h, t] = await Promise.all([json(`histoires/${v}-${i + 1}.json`), json(`langues/chapitres/${v}-${i + 1}.json`)]); return { h, t }; })); }
 /* un personnage du chapitre reprend un modèle existant sous un autre nom */

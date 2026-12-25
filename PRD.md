@@ -75,7 +75,7 @@ Il n’y a ni violence ni échec définitif. Une erreur fait réagir le personna
 ### Comment on apprend
 
 - **Comprendre avant de parler.** On répond d’abord par un geste ou un objet, puis par une phrase, puis au micro.
-- **On touche un mot, on a son sens** (fait le 25 décembre dans les trois villes : environ 3 000 mots, avec une règle en une ligne quand elle aide).
+- **On touche un mot, on a son sens** (fait le 25 décembre dans les trois villes : environ 3 000 mots, avec une règle en une ligne quand elle aide). Le sens montré est toujours celui du mot dans la phrase touchée, jamais une liste de dictionnaire : dans « you're on the till », « till » est la caisse.
 - **On reconstruit la phrase.** Plusieurs fois par chapitre, le joueur remet lui-même dans l’ordre une phrase déjà vue, ou la dit au micro, au lieu de la lire (123 phrases sur les neuf chapitres). Se tromper ne coûte rien. Un réglage permet de s’en passer.
 - **La traduction s’efface** quand tous les mots d’une réplique ont déjà été vus ; on la touche pour vérifier.
 - **La fin d’un chapitre dit ce qu’on sait faire**, en quatre points, avant la liste des mots.
