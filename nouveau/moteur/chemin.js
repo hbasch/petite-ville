@@ -10,7 +10,8 @@ export class Sol {
   aller(a, b) {
     if (this.libre(...b) && this.droit(a, b)) return [b]; const s = this.proche(...a), e = this.proche(...b), W = this.w, S = s[3] * W + s[2], E = e[3] * W + e[2], c = new Float32Array(W * this.h).fill(1e9), v = new Int32Array(W * this.h).fill(-1), F = [S]; c[S] = 0; const h = k => Math.hypot(k % W - e[2], (k / W | 0) - e[3]);
     while (F.length) { let m = 0; for (let i = 1; i < F.length; i++) if (c[F[i]] + h(F[i]) < c[F[m]] + h(F[m])) m = i; const k = F.splice(m, 1)[0]; if (k === E) break; const x = k % W, y = k / W | 0; for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { const X = x + dx, Y = y + dy; if ((!dx && !dy) || X < 0 || Y < 0 || X >= W || Y >= this.h) continue; const q = Y * W + X, z = c[k] + Math.hypot(dx, dy); if (this.g[q] && this.g[y * W + X] && this.g[Y * W + x] && z < c[q] - 1e-4) { c[q] = z; v[q] = k; F.push(q); } } }
-    if (v[E] < 0 && E !== S) return []; const P = []; for (let k = E; k !== -1 && k !== S; k = v[k]) P.unshift([this.x0 + (k % W + .5) * this.p, this.y0 + ((k / W | 0) + .5) * this.p]); if (this.libre(...b)) P[P.length - 1] = b;
+    let fin = E; if (v[E] < 0 && E !== S) { let m = 1e9; fin = S; for (let i = 0; i < c.length; i++) if (c[i] < 1e9) { const d = (i % W - e[2]) ** 2 + ((i / W | 0) - e[3]) ** 2; if (d < m) { m = d; fin = i; } } } /* hors d'atteinte (derrière une table, par exemple) : au plus près */
+    const P = []; for (let k = fin; k !== -1 && k !== S; k = v[k]) P.unshift([this.x0 + (k % W + .5) * this.p, this.y0 + ((k / W | 0) + .5) * this.p]); if (fin === E && this.libre(...b)) P[P.length - 1] = b;
     const o = []; let i = -1, cur = a; while (i < P.length - 1) { let j = P.length - 1; while (j > i + 1 && !this.droit(cur, P[j])) j--; o.push(P[j]); cur = P[j]; i = j; } return o;
   }
 }
