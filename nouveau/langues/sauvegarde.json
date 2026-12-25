@@ -1,0 +1,54 @@
+{
+ "en": {
+  "retrouver": "Find my game", "ma_partie": "My game",
+  "titre": "Your game", "gardee": "Your game is saved online. Keep this code: it brings your game back on another device, or if your browser erases it.",
+  "code": "Your code", "envoyer": "Send me the link", "copier": "Copy the link", "copie": "Copied!", "message": "My Chatterville game",
+  "attente": "Your game is saved on this device. It will be saved online as soon as the connection is back.",
+  "vide": "As soon as you complete a first step, your game is saved online and you get a code.",
+  "coupee": "Online saving is off. Your game stays on this device only.", "activer": "Save my game online",
+  "deja": "I already have a code", "reprendre": "Open", "reprise": "Your game from this device is kept too. For a town you played on both, we keep the one that is further along.",
+  "invalide": "A code has 12 letters and numbers. Check yours.", "inconnu": "No game has this code. Check it.", "reseau": "I can't reach the saved games. Try again in a moment.",
+  "contenu": "What is saved: your progress, words, money, home and cats, plus the first name and country you chose in the story. No email, no account.",
+  "effacer": "Erase the online copy", "certain": "Sure? Tap again", "fermer": "Close",
+  "note": "Your game is saved. Keep your code to get it back anywhere.", "voir": "See my code", "tard": "Later"
+ },
+ "fr": {
+  "retrouver": "Retrouver ma partie", "ma_partie": "Ma partie",
+  "titre": "Ta partie", "gardee": "Ta partie est sauvegardée en ligne. Garde ce code : il la rouvre sur un autre appareil, ou si ton navigateur l'efface.",
+  "code": "Ton code", "envoyer": "M'envoyer le lien", "copier": "Copier le lien", "copie": "Copié !", "message": "Ma partie de Chatterville",
+  "attente": "Ta partie est gardée sur cet appareil. Elle sera sauvegardée en ligne dès que la connexion revient.",
+  "vide": "Dès ta première étape réussie, ta partie est sauvegardée en ligne et tu reçois un code.",
+  "coupee": "La sauvegarde en ligne est coupée. Ta partie reste seulement sur cet appareil.", "activer": "Sauvegarder ma partie en ligne",
+  "deja": "J'ai déjà un code", "reprendre": "Ouvrir", "reprise": "Ta partie de cet appareil est gardée aussi. Pour une ville jouée des deux côtés, on garde la plus avancée.",
+  "invalide": "Un code a 12 lettres et chiffres. Vérifie le tien.", "inconnu": "Aucune partie n'a ce code. Vérifie-le.", "reseau": "Je n'arrive pas à joindre les parties sauvegardées. Réessaie dans un instant.",
+  "contenu": "Ce qui est gardé : ton avancée, tes mots, ton argent, ta maison, tes chats, et le prénom et le pays choisis dans l'histoire. Ni e-mail, ni compte.",
+  "effacer": "Effacer la copie en ligne", "certain": "Certain ? Touche encore", "fermer": "Fermer",
+  "note": "Ta partie est sauvegardée. Garde ton code pour la retrouver partout.", "voir": "Voir mon code", "tard": "Plus tard"
+ },
+ "es": {
+  "retrouver": "Recuperar mi partida", "ma_partie": "Mi partida",
+  "titre": "Tu partida", "gardee": "Tu partida está guardada en línea. Guarda este código: la abre en otro dispositivo, o si tu navegador la borra.",
+  "code": "Tu código", "envoyer": "Enviarme el enlace", "copier": "Copiar el enlace", "copie": "¡Copiado!", "message": "Mi partida de Chatterville",
+  "attente": "Tu partida está guardada en este dispositivo. Se guardará en línea en cuanto vuelva la conexión.",
+  "vide": "En cuanto completes un primer paso, tu partida se guarda en línea y recibes un código.",
+  "coupee": "El guardado en línea está desactivado. Tu partida se queda solo en este dispositivo.", "activer": "Guardar mi partida en línea",
+  "deja": "Ya tengo un código", "reprendre": "Abrir", "reprise": "La partida de este dispositivo también se conserva. Si jugaste una ciudad en los dos, se queda la más avanzada.",
+  "invalide": "Un código tiene 12 letras y números. Revisa el tuyo.", "inconnu": "Ninguna partida tiene este código. Revísalo.", "reseau": "No puedo acceder a las partidas guardadas. Inténtalo en un momento.",
+  "contenu": "Lo que se guarda: tu avance, tus palabras, tu dinero, tu casa, tus gatos, y el nombre y el país que elegiste en la historia. Ni correo ni cuenta.",
+  "effacer": "Borrar la copia en línea", "certain": "¿Seguro? Toca otra vez", "fermer": "Cerrar",
+  "note": "Tu partida está guardada. Guarda tu código para recuperarla donde quieras.", "voir": "Ver mi código", "tard": "Más tarde"
+ },
+ "tr": {
+  "retrouver": "Oyunumu bul", "ma_partie": "Oyunum",
+  "titre": "Oyunun", "gardee": "Oyunun çevrimiçi kaydedildi. Bu kodu sakla: oyununu başka bir cihazda ya da tarayıcın silerse yeniden açar.",
+  "code": "Kodun", "envoyer": "Bağlantıyı bana gönder", "copier": "Bağlantıyı kopyala", "copie": "Kopyalandı!", "message": "Chatterville oyunum",
+  "attente": "Oyunun bu cihazda kayıtlı. Bağlantı gelir gelmez çevrimiçi de kaydedilecek.",
+  "vide": "İlk adımı tamamladığında oyunun çevrimiçi kaydedilir ve bir kod alırsın.",
+  "coupee": "Çevrimiçi kayıt kapalı. Oyunun yalnızca bu cihazda duruyor.", "activer": "Oyunumu çevrimiçi kaydet",
+  "deja": "Zaten bir kodum var", "reprendre": "Aç", "reprise": "Bu cihazdaki oyunun da korunur. İki tarafta da oynadığın bir şehirde daha ileride olan kalır.",
+  "invalide": "Kod 12 harf ve rakamdan oluşur. Seninkini kontrol et.", "inconnu": "Bu koda ait oyun yok. Kontrol et.", "reseau": "Kayıtlı oyunlara ulaşamıyorum. Birazdan yeniden dene.",
+  "contenu": "Kaydedilenler: ilerlemen, kelimelerin, paran, evin, kedilerin ve hikâyede seçtiğin ad ile ülke. E-posta yok, hesap yok.",
+  "effacer": "Çevrimiçi kopyayı sil", "certain": "Emin misin? Yeniden dokun", "fermer": "Kapat",
+  "note": "Oyunun kaydedildi. Her yerde bulmak için kodunu sakla.", "voir": "Kodumu gör", "tard": "Sonra"
+ }
+}

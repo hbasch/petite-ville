@@ -6,6 +6,12 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : la partie sauvegardée en ligne (`nouveau/`)
+
+- Demande de l'utilisateur (21 h 35) : « oui sauvegarde », avant la vente. Safari peut effacer la partie après sept jours sans visite.
+- Choix de Claude : un code de 12 signes et un lien, sans e-mail ni compte. `nouveau/moteur/sauvegarde.js`, `supabase/sql/parties.sql` ; règles dans `nouveau/LISEZMOI.md` et `supabase/LISEZMOI.md`.
+- Essayé avec deux navigateurs et un PostgreSQL d'essai (19 contrôles). **Pas essayé** : le vrai Supabase (fichier SQL à coller par l'utilisateur) et un vrai iPhone.
+
 ## 25/12, soir : les voix muettes avec Gemini
 
 - Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
