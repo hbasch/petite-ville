@@ -36,6 +36,15 @@ Turc (17), italien (7) et portugais (8) : trop peu de phrases, longues et lues, 
 
 **Ce que cela dit** : les voix du jeu sont des comédiens, donc un cas facile. La ligne qui compte est celle des apprenants (locuteurs du chinois, jeu [speechocean762](https://huggingface.co/datasets/mispeech/speechocean762)) : un petit modèle rate environ une phrase sur quatre, et le plus gros des trois ne fait pas mieux pour une phrase seule.
 
+**Donner les réponses attendues au modèle aide beaucoup** (réglage `initial_prompt`, gardé dans la fonction). Mesuré avec « base », la bonne réponse parmi trois :
+
+| Voix | sans | avec | mauvaise réponse acceptée, sans / avec |
+|---|---|---|---|
+| Apprenants d'anglais (60) | 40 | 56 | 0 / 0 |
+| Jeu, suédois (40) | 23 | 35 | 1 / 2 |
+
+Le revers : sur 3 secondes de silence ou de bruit, le modèle répète parfois une réponse attendue (3 essais sur 12 en anglais, 0 sur 12 en suédois). Le jeu n'envoie pas un extrait où personne ne parle (`micro.js`), donc le risque reste un bruit fort sans voix. Si cela arrive en jouant : `vad_filter: true` dans la demande à Cloudflare.
+
 **Pas mesuré** : la vitesse sur un téléphone, ElevenLabs, Google et Cloudflare sur ces mêmes phrases. La règle du jeu pour le chinois n'existait pas encore, d'où les signes faux.
 
 Refaire la mesure : `nouveau/atelier/ecoute/` (`donnees.py`, puis `banc.mjs`).
