@@ -1,5 +1,5 @@
 """Édimbourg : une rue courbe de boutiques peintes sous des façades de grès (inspirée de Victoria Street et du Grassmarket), le château au-dessus."""
-from kit import *
+from kit import *; from mobilier import *
 SOL = [(-24.5, -2.2), (-17, 4.6), (-8.6, 7.2), (-2.3, 7.6)], [(1.5, 7.6), (9.2, 7.2), (17, 4.6), (24.5, -2.2)]
 def immeuble(B, a, b, etages, mur_c, bout, nb, toit='ardoise', pign=False, h0=3.35, fh=2.4, chem=(1, 1), ard='#566270', fleurs=(), decal=0):
     M, w = place(*a, *b); B.pousse(M @ Matrix.Translation((0, decal, 0))); w -= .06; tr = []
@@ -74,30 +74,27 @@ def construire(B):
     paves(B, -26, 26, -14, 8, ('#a89c8b', '#988f84', '#b5a78f', '#8e8a86', '#a5958a'), dedans=lambda x, y: (x - .2) ** 2 + (y - .8) ** 2 > 4.27 ** 2)
     rosace(B, .2, .8, .6, .45, 9, .62, lambda k, i: nuance('#cfc1a6' if k % 4 else '#8d6f5e', .1))
     # la place
-    # monument central : fontaine de pierre
-    B.tour('pierre', .2, .8, 0, [(1.75, 0), (1.75, .14), (1.45, .15), (1.45, .55), (1.55, .58), (1.55, .7), (1.3, .7), (1.3, .5)], '#cdbd9f', 8, False); B.tour('vitre', .2, .8, .56, [(1.32, 0), (1.3, .01)], '#5f8f98', 24)
-    B.tour('pierre', .2, .8, .3, [(.42, 0), (.42, .5), (.3, .6), (.24, 1.5), (.3, 1.6), (.72, 1.75), (.75, 1.85), (.2, 1.86), (.15, 2.4), (.24, 2.5), (.05, 2.55)], '#cdbd9f', 16); B.boule('pierre', .2, .8, 2.95, .17, '#cdbd9f')
-    B.tour('metal', .2, .8, 2.9, [(.12, 0), (.1, .25), (.16, .4), (.1, .55), (.02, .75)], '#c9973f', 12)
+    fontaine_chardon(B, .2, .8)
     [B.obstacle(.2 + .8 * math.cos(t), .8 + .8 * math.sin(t), 1.0) for t in np.linspace(0, 6.28, 7)]
     arbre(B, -7.9, 1.7, 4.9, 1.75); arbre(B, 13.2, 1.6, 5.1, 1.8, ('#8fae45', '#a9bf52', '#6f9440', '#d0b84a'))
     for x, y in ((-5.4, 3.6), (6.4, 3.4), (-14.6, .6), (15.2, .5)): reverbere(B, x, y)
-    B.glb('phonebox', 4.35, 5.35, 0.1, 2.35, 0); B.obstacle(4.35, 5.3, .75); B.repere('cabine', 4.35, 4.2); boite_lettres(B, 11.2, 4.7)
+    cabine(B, 4.35, 5.35); B.repere('cabine', 4.35, 4.2); boite_lettres(B, 11.2, 4.7)
     velo(B, -4.4, 5.0, 0, .12); banc(B, -7.9, .3); banc(B, 13.2, .2)
     etal(B, -15.8, -2.6, .55, '#2f6f86', '#fbf3e4')
-    etal(B, 16.6, -2.4, -.55, '#b5322c', '#fbf3e4', 2.0)
-    for x, y, h in ((-13.6, -2.0, .7), (-13.0, -2.4, .7), (-13.35, -1.6, .7)): B.tour('bois', x, y, 0, [(.24, 0), (.3, h * .5), (.24, h)], '#8a5a34', 16); [B.tour('metal', x, y, h * q, [(.29, 0), (.29, .05)], '#3a3d3f', 16) for q in (.25, .68)]; B.obstacle(x, y, .4)
+    etal(B, 16.6, -2.4, -.55, '#b5322c', '#fbf3e4', 2.0, 'fraises')
+    for x, y in ((-13.6, -2.0), (-13.0, -2.4), (-13.35, -1.6)): tonneau(B, x, y)
     B.glb('cat', -7.4, .35, .46, .55, .3)
     table_cafe(B, 7.6, 4.1, '#fbf3e4'); table_cafe(B, 9.6, 3.6, '#fbf3e4', '#b5322c'); ardoise_menu(B, 6.1, 5.2, -.1, 'Soup')
     ardoise_menu(B, -8.7, 5.4, .1, 'Bread')
     for x, y in ((2.2, 6.0), (2.75, 5.85), (3.2, 6.0), (-13.4, 3.7), (-3.1, 6.35), (17.6, 1.9)): pot(B, x, y, .24, .36, rnd.choice((('#e0567a', '#ffffff'), ('#f6d860', '#e9743a'), ('#b48ad0', '#f2b8c6'))))
-    for x, y in ((2.3, 5.35), (2.85, 5.2)): B.tour('metal', x, y, .1, [(.12, 0), (.17, .34)], '#9aa6a8', 12); B.feuilles(x, y, .62, .24, ('#5c8c45', '#7bab57'), 90, .07, fleurs=('#e0567a', '#f6d860', '#ffffff'), nf=90); B.obstacle(x, y, .3)
+    for x, y, c in ((2.3, 5.35, ('#e0567a', '#ffffff')), (2.85, 5.2, ('#f6d860', '#e9743a'))): B.tour('metal', x, y, .1, [(.115, 0), (.12, .015), (.165, .3), (.178, .31), (.178, .33), (.16, .33), (.155, .27)], '#a9b5b7', 16); B.tour('metal', x, y, .26, [(.145, 0), (.153, .012), (.15, .024)], '#8f9b9e', 16, fonds=False); B.tour('mat', x, y, .36, [(.158, 0), (0, .012)], '#4a3626', 12, fonds=False); B.bouquet(x, y, .6, .25, c, n=110, t=.055, nf=18, tf=.05); B.obstacle(x, y, .3)
     fanions(B, (-12, 5.6, 6.6), (-5.4, 3.6, 3.5), ('#c8372f', '#f4e9cf', '#33508c', '#e3a72f'), .5, 12); fanions(B, (-5.4, 3.6, 3.5), (.2, .8, 3.4), ('#c8372f', '#f4e9cf', '#33508c', '#e3a72f'), .5, 13)
     fanions(B, (.2, .8, 3.4), (6.4, 3.4, 3.5), ('#c8372f', '#f4e9cf', '#33508c', '#e3a72f'), .5, 13); fanions(B, (6.4, 3.4, 3.5), (12.6, 5.7, 6.6), ('#c8372f', '#f4e9cf', '#33508c', '#e3a72f'), .5, 12)
     # premier plan : un muret fleuri qui ferme la composition
+    muret_fleuri(B, ('#e0567a', '#f6d860', '#ffffff', '#b48ad0', '#e9743a'))
     for s in (-1, 1):
         x = 24.0
         while x > 11.5: l = rnd.uniform(.5, .8); [B.box('pierre', s * (x - l / 2), -8.6, k * .26, l - .015, .42, .25, nuance('#b7a78c', .13), .03) for k in range(3)]; x -= l
         B.box('pierre', s * 17.75, -8.6, .78, 12.6, .56, .1, '#cfc2a8', .03)
-        for k in range(20): B.feuilles(s * (12 + k * .62), -9.5, .75 + rnd.uniform(0, .3), rnd.uniform(.45, .7), ('#5c8c45', '#7bab57', '#4a7638', '#93b85f'), 300, .1, fleurs=(rnd.choice(('#e0567a', '#f6d860', '#ffffff', '#b48ad0', '#e9743a')),), nf=70)
     arriere(B); chateau(B)
 INFOS = dict(cle='edimbourg', jour=dict(az=-150, el=36, force=4.6, sol='#ffdfae', ciel=('#bfe0ee', '#f7ead2'), amb='#a9c8e8', brume='#dfe6e2'), soir=dict(ciel=('#28406f', '#e89a78'), brume='#6b6f98'), marche=[[-19, 18.5], [-7.6, 5.9]])

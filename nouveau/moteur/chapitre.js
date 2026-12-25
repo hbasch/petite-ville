@@ -9,6 +9,7 @@
    {demande: "nom" | "pays"}, {maison, nom, recit} (un objet gagné ; « recit » dit de qui il vient), {met} et {si, alors, sinon} pour ce que l'histoire retient
    {fuit, de, vers}              un habitant s'en va en courant et disparaît
    {fuit, de, vers, reste: 1}    un habitant arrive en courant et reste là
+   {fuit, vers, ouvert: 1}       il s'en va, et la conversation continue avec les autres ; sans « ouvert », la suite n'a plus de réplique
    {revoir: 1}                   les sept bougies (apprendre.js) ; « rappels » et « cartes », à côté des étapes, ne servent qu'à une langue qui a un mot à mot
    Avec {dis} : « repond » donne la réaction à chaque piège, « ardoise » affiche une liste de prix. {recit, dessin} montre un objet.
    place: {id: [repère ou x, …]} déplace un habitant, null le ramène, false le cache ; un quatrième élément donne l'attitude d'un chat (moteur/minou.js).
@@ -75,7 +76,7 @@ function bavarder(p) {
 }
 
 /* ---------- les répliques ---------- */
-const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => (s || '').replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke)\}/, () => PAYS()[l]);
+const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => (s || '').replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke|paese)\}/, () => PAYS()[l]);
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
 const sansAide = () => !!(C.etape < C.h.etapes.length && etape().sansAide);
@@ -130,13 +131,13 @@ export async function journal() {
   try { await carte(el('h2', { textContent: trad(C.h.titre) }), ...(C.h.resume ? [titreResume(), resume()] : []), l); } catch (x) { if (x !== ARRET) throw x; }
 }
 const ardoise = l => el('dl', { className: 'ardoise' }, ...l.flatMap(([o, prix]) => [el('dt', { innerHTML: dessin(o) }), el('dd', { textContent: prix })]));
-async function fuir({ fuit, de, vers, reste }) {
-  if (reste) { $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); } else J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], endroit(vers)); p.fuit = 1; p.reste = reste; recit = true;
+async function fuir({ fuit, de, vers, reste, ouvert }) {
+  if (reste || ouvert) { $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); } else J.fermer(); const p = J.M.hab.find(q => q.id === fuit); if (de) deplacer({ [fuit]: de }); p.cache = false; J.refaireSol(); p.trajet = J.sol.aller([p.x, p.y], endroit(vers)); p.fuit = 1; p.reste = reste; recit = true;
   try { await attendre(ok => setTimeout(ok, 2200)); } finally { recit = false; }
-  if (reste) J.refaireSol();
+  if (reste || ouvert) J.refaireSol();
 }
 async function demander(quoi) {
-  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(/^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
+  const u = UI[J.E.aide]; if (quoi === 'pays') { const g = el('div', { className: 'liste' }, ...UI.pays.map((p, i) => [p, i]).filter(([p]) => p[C.t.langue] && !(C.t.langue === 'fr' && p.fr === 'de France')).sort((a, b) => (b[0].dabord === J.E.aide) - (a[0].dabord === J.E.aide)).map(([p, i]) => el('button', { type: 'button', textContent: p[C.t.langue].replace(C.t.langue === 'it' ? /^(dall'|dal |dalla |dagli |da )/ : /^(du |de |des |d')/, ''), lang: C.t.langue, onclick: () => { garder('chatter_pays', i); $('#recit').valider(); } }))), fini = carte(el('p', { textContent: u.pays }), g); $('#recit > div > button').remove(); return fini; }
   const c = el('input', { type: 'text', maxLength: 16, value: lire('chatter_nom', ''), autocomplete: 'off' }); c.setAttribute('aria-label', u.nom); c.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') $('#recit').valider(); }; const fin = carte(el('p', { textContent: u.nom }), c); $('#recit > div > button').textContent = u.valider; c.focus({ preventScroll: true }); await fin; const n = c.value.trim(); garder('chatter_nom', n || 'Alex');
 }
 const secouer = e => { e.classList.remove('secoue'); void e.offsetWidth; e.classList.add('secoue'); };

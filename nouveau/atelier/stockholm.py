@@ -114,14 +114,14 @@ def julbock(B, x, y, rot=0, e=1.):
     """le bouc de paille que l'on dresse sur les places en décembre, avec ses rubans rouges"""
     B.pousse(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Scale(e, 4)); p = '#d8b25f'; r = '#b5231f'
     def botte(P, ray, n=9):   # une botte de paille : un cœur et des brins autour
-        B.tube('tissu', P, ray * .82, nuance('#b98f43', .05), 10)
-        for k in range(n * 2): a = math.pi * k / n; P = [Vector(q) for q in P]; t = (P[-1] - P[0]).normalized(); u = t.orthogonal().normalized(); v = t.cross(u); d = (u * math.cos(a) + v * math.sin(a)) * ray * .86; B.tube('tissu', [q + d for q in P], ray * .2, nuance(p, .16), 5)
-    def ruban(c, axe, ray): B.pousse(Matrix.Translation(c) @ Vector(axe).to_track_quat('Z', 'Y').to_matrix().to_4x4()); B.tour('tissu', 0, 0, -.035, [(ray, 0), (ray * 1.05, .035), (ray, .07)], r, 18); B.tire()
+        B.tube('mat', P, ray * .82, nuance('#b98f43', .05), 10)
+        for k in range(n * 2): a = math.pi * k / n; P = [Vector(q) for q in P]; t = (P[-1] - P[0]).normalized(); u = t.orthogonal().normalized(); v = t.cross(u); d = (u * math.cos(a) + v * math.sin(a)) * ray * .86; B.tube('mat', [q + d for q in P], ray * .2, nuance(p, .16), 5)
+    def ruban(c, axe, ray): B.pousse(Matrix.Translation(c) @ Vector(axe).to_track_quat('Z', 'Y').to_matrix().to_4x4()); B.tour('mat', 0, 0, -.035, [(ray, 0), (ray * 1.05, .035), (ray, .07)], r, 18); B.tire()
     for sx in (-1, 1):
         for sy in (-1, 1): botte([(sx * .43, sy * .13, 0), (sx * .37, sy * .11, .72)], .085, 6); ruban((sx * .418, sy * .126, .16), (-sx * .06, 0, 1), .098); ruban((sx * .385, sy * .115, .52), (-sx * .06, 0, 1), .098)
     botte([(-.56, 0, .84), (.56, 0, .84)], .23, 14); [ruban((q, 0, .84), (1, 0, 0), .245) for q in (-.34, 0, .34)]; botte([(.42, 0, .92), (.66, 0, 1.36)], .13, 8); ruban((.54, 0, 1.14), (.24, 0, .44), .148); botte([(.6, 0, 1.4), (.98, 0, 1.24)], .1, 7); ruban((.8, 0, 1.316), (.38, 0, -.16), .114)
-    B.tube('tissu', [(.95, 0, 1.2), (.98, 0, 1.0)], .05, p, 6, .012); botte([(-.52, 0, .92), (-.72, 0, 1.12)], .06, 5)
-    for sy in (-1, 1): t = np.linspace(-.35, 3.5, 13); B.tube('tissu', [(.42 - .34 * math.cos(q) + .1, sy * (.07 + .035 * q), 1.5 + .36 * math.sin(q) + .02) for q in t[::-1]], .036, nuance(p, .1), 8, .05); B.boule('mat', .82, sy * .085, 1.38, .02, '#2a2420', n=1)
+    B.tube('mat', [(.95, 0, 1.2), (.98, 0, 1.0)], .05, p, 6, .012); botte([(-.52, 0, .92), (-.72, 0, 1.12)], .06, 5)
+    for sy in (-1, 1): t = np.linspace(-.35, 3.5, 13); B.tube('mat', [(.42 - .34 * math.cos(q) + .1, sy * (.07 + .035 * q), 1.5 + .36 * math.sin(q) + .02) for q in t[::-1]], .036, nuance(p, .1), 9, .05, doux=2, bouts=True); B.boule('mat', .82, sy * .085, 1.38, .02, '#2a2420', n=1)
     B.tire(); [B.obstacle(x + q * math.cos(rot) * e, y + q * math.sin(rot) * e, .42) for q in (-.45, .1, .6)]
 def luge(B, x, y, rot):
     """la luge du facteur, chargée de paquets"""
@@ -136,10 +136,23 @@ def marschall(B, x, y, lum=True):
 def guirlande(B, p, q, creux=.7, n=22):
     P = [tuple(p[i] + (q[i] - p[i]) * u - (creux * 4 * u * (1 - u) if i == 2 else 0) for i in range(3)) for u in np.linspace(0, 1, n)]; B.tube('metal', P, .014, '#2f4a38', 5)
     for k, (x, y, z) in enumerate(P[1:-1]): B.feuilles(x, y, z, .13, ('#2f5a3c', '#3b6b47'), 26, .07); B.boule('lueur', x, y - .05, z - .1, .05, '#ffd58a', n=1)
+def puits(B, x, y):
+    """la fontaine de Stortorget : pilastres, tête de lion, petit bassin pris par la glace, urne à godrons"""
+    p, cl, fo, br = '#cbc3b4', '#ded6c6', '#a9a194', '#a8894a'; B.tour('pierre', x, y, 0, [(1.5, 0), (1.5, .16), (1.25, .18), (1.25, .32), (0, .32)], p, 8, False); B.box('pierre', x, y, .32, 1.3, 1.3, .16, fo, .03); B.box('pierre', x, y, .46, 1.14, 1.14, 1.4, p, .02)
+    for u in (-1, 1): [(B.box('pierre', x + u * .53, y + v * .53, .46, .22, .22, 1.34, cl, .02), B.box('pierre', x + u * .53, y + v * .53, .46, .27, .27, .14, fo, .02), B.box('pierre', x + u * .53, y + v * .53, 1.72, .27, .27, .08, cl, .015)) for v in (-1, 1)]
+    for z, w, h, c in ((1.8, 1.4, .08, cl), (1.88, 1.3, .08, fo), (1.96, 1.62, .1, cl)): B.box('pierre', x, y, z, w, w, h, c, .025)
+    [B.box('pierre', x - .56 + k * .14, y - .68, 1.885, .07, .06, .07, cl, .008) for k in range(9)]; neige(B, x, y, 2.05, 1.58, 1.58, .1); F = y - .57
+    B.box('pierre', x, F, .62, .74, .06, 1.02, cl, .02); B.box('pierre', x, F - .025, .7, .6, .03, .86, p, .012); B.boule('metal', x, F - .06, 1.2, .1, br, (1, .6, 1.05)); [B.boule('metal', x + .115 * math.sin(a), F - .04, 1.21 + .12 * math.cos(a), .045, melange(br, '#5a4420', .3), (1, .6, 1), 1) for a in np.arange(11) * 2 * math.pi / 11]
+    [B.boule('metal', x + s_ * .035, F - .115, 1.235, .013, '#3a2c18', n=1) for s_ in (-1, 1)]; B.boule('metal', x, F - .12, 1.185, .04, melange(br, '#ffffff', .2), (1.2, .8, .75), 1); B.tube('metal', [(x, F - .1, 1.16), (x, F - .2, 1.15), (x, F - .24, 1.08)], .024, br, 8, doux=2, bouts=True)
+    B.tour('mat', x, F - .24, .74, [(.004, 0), (.014, .12), (.02, .34)], '#e4f1f8', 7); [B.tour('mat', x + d, F - .27, z, [(.002, 0), (.012, h)], '#e4f1f8', 6) for d, z, h in ((-.2, .5, .1), (-.09, .47, .13), (.13, .48, .12), (.24, .51, .09))]   # le filet et les stalactites, gelés
+    B.box('pierre', x, F - .17, .32, .3, .24, .14, fo, .02); B.box('pierre', x, F - .17, .44, .72, .42, .2, cl, .06, 2); B.box('pierre', x, F - .17, .6, .78, .46, .05, p, .02); B.box('mat', x, F - .17, .645, .62, .32, .012, '#cfe6f2', 0); B.boule('mat', x - .16, F - .12, .655, .14, NEIGE, (1.2, .8, .3))
+    go = lambda a: 1 + .05 * math.cos(12 * a); B.tour('pierre', x, y, 2.12, [(.3, 0), (.3, .12), (.18, .18), (.13, .28), (.17, .36)], [fo, cl, p, p, cl], 20); B.tour('pierre', x, y, 2.46, [(.13, 0), (.3, .12), (.39, .34), (.37, .46)], [fo, p, cl, cl], 48, rond=1, fonds=False, cote=go); B.tour('pierre', x, y, 2.9, [(.34, 0), (.42, .03), (.42, .08), (.28, .12), (.22, .2), (.09, .26)], [p, cl, cl, p, p, p], 24)
+    for s_ in (-1, 1): B.tube('pierre', [(x + s_ * .36, y, 2.66), (x + s_ * .54, y, 2.76), (x + s_ * .54, y, 2.94), (x + s_ * .4, y, 2.95)], .035, cl, 8, doux=2)
+    B.tour('pierre', x, y, 3.14, [(.05, 0), (.1, .08), (.07, .2), (.01, .3)], cl, 14, rond=1); B.boule('mat', x, y, 3.02, .3, NEIGE, (1, 1, .32)); B.boule('mat', x, y - .01, 3.38, .07, NEIGE, (1, 1, .7), 1)
 def bonhomme(B, x, y):
     for z, r in ((.3, .36), (.8, .26), (1.18, .18)): B.boule('mat', x, y, z, r, NEIGE, n=3)
     B.tube('mat', [(x, y - .16, 1.18), (x + .03, y - .4, 1.16)], .03, '#e9843a', 8, .004); [B.boule('mat', x + s * .07, y - .165, 1.25, .022, '#2a2420', n=1) for s in (-1, 1)]; [B.boule('mat', x, y - .25 - .0 * k, .72 + .13 * k, .025, '#2a2420', n=1) for k in range(2)]
-    B.tour('tissu', x, y, .98, [(.17, 0), (.2, .04), (.17, .09)], '#3a5f94', 16); B.box('tissu', x + .12, y - .2, .7, .1, .04, .32, '#3a5f94', .01); B.tour('tissu', x, y, 1.3, [(.17, 0), (.18, .06), (.13, .16), (.03, .24)], '#c8372f', 16); B.boule('mat', x, y, 1.57, .055, '#ffffff'); [B.tube('bois', [(x + s * .22, y, .85), (x + s * .55, y - .05, 1.08)], .02, '#5d4636', 6) for s in (-1, 1)]; B.obstacle(x, y, .45)
+    B.tour('mat', x, y, .98, [(.17, 0), (.2, .04), (.17, .09)], '#3a5f94', 16); B.box('mat', x + .12, y - .2, .7, .1, .04, .32, '#3a5f94', .01); B.tour('mat', x, y, 1.3, [(.17, 0), (.18, .06), (.13, .16), (.03, .24)], '#c8372f', 16); B.boule('mat', x, y, 1.57, .055, '#ffffff'); [B.tube('bois', [(x + s * .22, y, .85), (x + s * .55, y - .05, 1.08)], .02, '#5d4636', 6) for s in (-1, 1)]; B.obstacle(x, y, .45)
 def manteau(B, traces=()):
     """la neige au sol : épaisse contre les trottoirs, les étals et les sapins, un voile entre les pavés là où l'on marche (2 cm au plus : les ombres des habitants sont dessinées à cette hauteur)"""
     from scipy.ndimage import gaussian_filter
@@ -206,15 +219,13 @@ def construire(B):
     paves(B, -26, 26, -14, 8, ('#a7a3a0', '#b1adaa', '#9d9996', '#bcbcbd', '#c6c9cc'), dedans=lambda x, y: (x - .2) ** 2 + (y - .8) ** 2 > 3.4 ** 2)
     rosace(B, .2, .8, .6, .45, 7, .62, lambda k, i: nuance('#d3d0ca' if k % 3 else '#9a8d86', .08))
     # le puits de Stortorget
-    p = '#cbc3b4'; B.tour('pierre', .2, .8, 0, [(1.5, 0), (1.5, .16), (1.25, .18), (1.25, .32), (0, .32)], p, 8, False); B.box('pierre', .2, .8, .32, 1.35, 1.35, 1.7, p, .05); B.box('pierre', .2, .8, 2.02, 1.65, 1.65, .16, '#dcd4c4', .04); neige(B, .2, .8, 2.17, 1.6, 1.6, .1)
-    B.box('pierre', .2, .1, .62, .85, .05, 1.1, '#ded6c6', .02); B.boule('metal', .2, .06, 1.15, .12, '#a8894a'); B.tube('metal', [(.2, .04, 1.12), (.2, -.16, 1.1), (.2, -.2, .98)], .035, '#a8894a', 8)
-    B.tour('pierre', .2, .8, 2.24, [(.3, 0), (.3, .12), (.16, .2), (.14, .34), (.36, .62), (.4, .85), (.3, .95), (.1, 1.0), (.12, 1.12), (.02, 1.25)], '#d3cbbb', 18); B.boule('mat', .2, .8, 3.2, .26, NEIGE, (1, 1, .4)); [B.obstacle(.2 + .55 * math.cos(t), .8 + .55 * math.sin(t), .95) for t in np.linspace(0, 6.28, 7)]
+    puits(B, .2, .8); [B.obstacle(.2 + .55 * math.cos(t), .8 + .55 * math.sin(t), .95) for t in np.linspace(0, 6.28, 7)]
     gran(B, -4.9, 1.7, 6.0, boules=30); gran(B, 19.4, 1.3, 3.7, boules=12); gran(B, -19.6, 1.0, 3.3)
-    for x, y in ((-11.7, 3.5), (6.6, 3.2), (-16.9, 1.0), (16.6, .6)): reverbere(B, x, y, 3.1, '#20262c'); neige(B, x, y, 3.42, .3, .3, .07)
+    for x, y in ((-11.7, 3.5), (6.6, 3.2), (-16.9, 1.0), (16.6, .6)): reverbere(B, x, y, 3.1, '#20262c'); B.tour('mat', x, y, 3.57, [(.222, .015), (.225, .05), (.15, .16), (.085, .235), (.05, .25)], NEIGE, 12)
     bod(B, -15.8, -2.6, .55, 'Glögg', 'glogg'); bod(B, 16.9, -2.5, -.55, 'Pepparkakor', 'kakor'); bod(B, 9.6, 1.9, -.12, 'Ljus', 'ljus'); bod(B, -13.1, .9, .2, 'Julgott', 'godis'); julbock(B, 6.5, -.1, -.35, 1.1)
     # la boîte aux lettres jaune, à côté de la poste
     B.box('peinture', 11.3, 4.9, .55, .52, .36, .8, '#f2c230', .05, 2); B.box('metal', 11.3, 4.95, 0, .09, .09, .6, '#3a3d3f', .01); B.box('mat', 11.3, 4.71, 1.1, .32, .02, .05, '#27457a', .004); B.box('peinture', 11.3, 4.71, .78, .2, .02, .14, '#27457a', .01); neige(B, 11.3, 4.9, 1.34, .56, .4, .08); B.obstacle(11.3, 4.9, .4)
-    for x, y, c in ((-7.0, 4.6, '#a83c28'), (-4.2, 4.9, '#2f4f3c')): table_cafe(B, x, y, '#fbf6ea', c); B.tour('mat', x, y, .8, [(.03, 0), (.03, .14), (0, .14)], '#fbf6ea', 8); B.boule('lueur', x, y, .97, .025, '#ffd58a', (1, 1, 1.7), 1)
+    for x, y, c in ((-7.0, 4.6, '#a83c28'), (-4.2, 4.9, '#2f4f3c')): table_cafe(B, x, y, '#fbf6ea', c); B.tour('metal', x, y, .735, [(.05, 0), (.052, .01), (.03, .016)], '#b98a3a', 14); B.tour('mat', x, y, .75, [(.026, 0), (.026, .13), (0, .134)], '#fbf6ea', 10); B.boule('lueur', x, y, .905, .025, '#ffd58a', (1, 1, 1.7), 1)
     ardoise_menu(B, -9.6, 5.0, .1, 'Fika'); ardoise_menu(B, 6.0, 5.4, -.1, 'Antikt'); banc(B, -4.9, -.6, 0, '#4a3a2e'); neige(B, -4.9, -.6, .5, 1.3, .36, .07); banc(B, 18.6, -.9, -.6, '#4a3a2e'); neige(B, 18.6, -.9, .5, .7, .36, .07); bonhomme(B, 4.6, 4.3); velo(B, 3.0, 5.6, 0, .1, '#a83c28')
     for x, y in ((-1.9, 6.5), (1.2, 6.5), (-13.9, 3.6)): B.tour('mat', x, y, 0, [(.24, 0), (.3, .34), (.25, .34)], '#7a4a34', 14); gran(B, x, y, 1.5, False, .5)
     guirlande(B, (-11.7, 3.5, 3.3), (.2, .8, 3.5), .7, 26); guirlande(B, (.2, .8, 3.5), (6.6, 3.2, 3.3), .5, 18); guirlande(B, (-2.4, 7.3, 5.6), (1.6, 7.3, 5.6), .4, 14); guirlande(B, (6.6, 3.2, 3.3), (16.6, .6, 3.3), .7, 24); guirlande(B, (-16.9, 1.0, 3.3), (-11.7, 3.5, 3.3), .4, 14)
@@ -224,10 +235,10 @@ def construire(B):
     g = random.Random(11)
     for k in range(34): x = g.uniform(-22, 22); d = 6.2 - max(0, abs(x) - 8) * .30 - max(0, abs(x) - 16) * .62; tas(B, x, d - g.uniform(0, .3), g.uniform(.3, .6), g.uniform(.1, .2)) if abs(x + .4) > 2.4 else None
     for k in range(26): tas(B, g.uniform(-24, 24), -8.0 + g.uniform(-.2, .5), g.uniform(.5, 1.0), g.uniform(.12, .24))
+    muret_fleuri(B, ('#c8372f', NEIGE, '#ffffff'), .7, ('#3b6b47', '#2f5a3c', '#4a7a52'))
     for s in (-1, 1):
         x = 24.0
         while x > 11.5: l = rnd.uniform(.5, .8); [B.box('pierre', s * (x - l / 2), -8.6, k * .26, l - .015, .42, .25, nuance('#a9a39a', .12), .03) for k in range(3)]; x -= l
         B.box('mat', s * 17.75, -8.6, .77, 12.7, .54, .16, NEIGE, .07, 2)
-        for k in range(20): B.feuilles(s * (12 + k * .62), -9.5, .7 + rnd.uniform(0, .3), rnd.uniform(.42, .66), ('#3b6b47', '#2f5a3c', '#4a7a52'), 260, .1, fleurs=('#c8372f', NEIGE, '#ffffff', NEIGE), nf=130)
     arriere(B); riddarholmen(B); cathedrale(B)
 INFOS = dict(cle='stockholm', jour=dict(az=-150, el=30, force=3.9, sol='#ffdcb4', ciel=('#9fbfdf', '#f7e0d0'), amb='#a8c4e6', brume='#dbe2ea'), soir=dict(ciel=('#1d2c5e', '#c88a9c'), brume='#565f8c'), marche=[[-19, 18.5], [-7.6, 5.9]])

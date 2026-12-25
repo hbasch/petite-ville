@@ -28,7 +28,7 @@ export function commencer(c, jeu, outils) {
 }
 /* une phrase en morceaux : a ce qui précède le premier mot (« ¿ »), t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då », « s'il vous plaît ») reste d'un bloc.
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
-const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
+const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {
@@ -37,7 +37,7 @@ function morceaux(phrase) {
   } return out;
 }
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */

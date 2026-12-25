@@ -6,6 +6,17 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : Perugia, l'italien en trois chapitres (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 17 h 55) : « fais une version italienne avec 3 chapitres et une ville genre Perugia, petite ville ». Rappels du 24/12 : une histoire qui se suit, bonne et cohérente, des magasins, des chats, « non pas eleven labs ».
+- **La ville** : Borgo Sant'Angelo (`villes/perouse`, `atelier/perouse.py`), en octobre, style gouache. Fontaine, palais au griffon, marches en éventail, arc étrusque, tour de l'horloge, collines et cyprès.
+- **L'histoire** : (1) une lettre sans nom promet un travail dans une chocolaterie fermée ; le cachet d'un dimanche trahit Brunella, sœur de Rosa. (2) Les deux moitiés d'une recette, une casserole disparue il y a dix ans, et le « din, din, din » des nuits de pluie, entendu dès le chapitre 1, qui mène à Leo. (3) Le secret de la mère : demander « Come stai? » et écouter. Tous les mystères ont leur réponse à la fin du chapitre 3.
+- **Pour apprendre** : débutant, un seul niveau, aides en français, anglais et espagnol, 457 mots et expressions, au sens de chaque phrase (`histoires/perouse-mots.md`), 37 phrases à retrouver, dernières scènes sans aide.
+- **Magasins et chats** : Alimentari (Signora Pina) et Cartoleria (Fiamma), trois chats errants (Biscotto, Nerina, Fagiolo) ; Cacao, le chat noir, est un personnage.
+- **Aucun crédit dépensé** : pas de voix. Les enregistrer un jour : seulement sur sa demande.
+- Nouveau pas d'histoire : `{fuit, vers, ouvert: 1}`, quelqu'un s'en va et la conversation continue avec les autres. Au micro, une phrase dite mot pour mot est toujours reconnue, même si une autre a les mêmes mots dans un autre ordre.
+- **Pas fait** : maison à meubler, vrai iPhone, micro avec une vraie voix italienne.
+
 ## 25/12, soir : les sens faux du mot à mot (`nouveau/`)
 
 - Erreur vue par l'utilisateur à Édimbourg (25/12, 18 h 01) : « erreur till c'est caisse ». L'aide disait « till = jusqu'à » dans « you're on the till ».
