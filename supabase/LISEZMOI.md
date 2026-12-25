@@ -12,7 +12,7 @@ Si l'un refuse, la même phrase part chez l'autre. Si tous refusent, le jeu pass
 ## Google : ce qu'il faut savoir avant (documentation lue le 25/12/2026)
 
 - **Langues** : anglais, français, italien, suédois, turc, portugais du Brésil et chinois mandarin sont dans la liste de Google ; l'espagnol du Mexique y figure sous « Amérique latine » ([liste](https://aistudio.google.com/docs/transcribe.md)).
-- **Prix** : environ 0,0032 $ la minute de voix ([prix](https://aistudio.google.com/docs/pricing)), donc à peu près 3 000 phrases de cinq secondes pour 1 $. Crédit prépayé de 5 $ au minimum, valable douze mois.
+- **Prix** : environ 0,0032 $ la minute de voix ([prix](https://aistudio.google.com/docs/pricing)), donc environ 3 700 phrases de cinq secondes pour 1 $. Crédit prépayé de 5 $ au minimum, valable douze mois.
 - **Offre gratuite** : Google demande l'offre payante dès que des joueurs de l'Union européenne, de Suisse ou du Royaume-Uni utilisent l'application, et les phrases de l'offre gratuite servent à améliorer ses produits ([conditions](https://ai.google.dev/gemini-api/terms)). Elle convient pour un essai personnel, pas pour le jeu public.
 - **Âge** : les mêmes conditions excluent les applications destinées aux moins de 18 ans, ou susceptibles d'être utilisées par eux. À trancher avant une vente aux écoles.
 
