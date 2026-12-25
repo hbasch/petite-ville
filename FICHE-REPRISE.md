@@ -13,6 +13,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Rien n'est publié ni en vente.** À confirmer par lui : prix, licence Suno et Meshy.
 - Correction : les bruits du jeu viennent bien de l'offre payante d'ElevenLabs, contrairement à ce que disaient plusieurs notes.
 - Pas essayé : la version Windows sur un vrai PC, la démo dans une vraie page itch.io.
+- 20 h 37 : il demande aussi la vente sur une page internet, et à plusieurs endroits. Montage conseillé dans `PRD.md` (Stripe Managed Payments, Cloudflare), pas encore validé.
 
 ## 25/12, soir : Suzhou, le chinois avec pinyin en trois chapitres (`nouveau/`)
 
