@@ -36,6 +36,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **En ligne** : `index.html` fait vérifier les modules à chaque chargement, une correction n'attend plus dix minutes.
 - **Décisions de l'utilisateur (25/12)** : 19 h 47, un deuxième compte ElevenLabs ; 19 h 51, finalement Google AI Studio à la place ; 19 h 54, « 1000 crédits ca va mais a long terme faudrait trouver une solution quasi gratuite et locale ».
 - La fonction `ecoute` est prête pour Google (Gemini Transcribe) avec ElevenLabs en second, mais **pas posée sur Supabase** : conditions et étapes dans `supabase/LISEZMOI.md`, à faire par lui (jamais de clé dans une conversation).
+- **Comparaison des écoutes** : `docs/ecoute-du-micro.md`. Recommandation de Claude : Cloudflare Workers AI, gratuit jusqu'à environ 2 500 phrases par jour, avec le navigateur en secours. Un petit modèle dans la page rate environ une phrase d'apprenant sur quatre. Question posée à l'utilisateur le 25/12, pas encore de réponse.
 - Aucun accord donné pour enregistrer de nouvelles voix.
 - Vérifié par script (faux services, faux navigateur, format téléphone). **Pas essayé** : vrai iPhone, vraie reconnaissance d'un navigateur avec une vraie voix, Google avec une vraie clé.
 
