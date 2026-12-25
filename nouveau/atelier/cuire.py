@@ -99,7 +99,7 @@ for o, a1, a2, a3 in zip(objs, g1, g2, g3):
     # faces jamais vues : dessous, dos (la caméra regarde toujours vers le fond), et tout ce qui n'a ni soleil ni ciel
     gi = a1 + a2; clair = np.zeros(nf); np.maximum.at(clair, fi, gi.max(1) + a3.max(1)); garde = (clair > .012) & ((fn[:, 2] > -.6) | (nom in ('tissu', 'feuille', 'objet'))) & ((fn[:, 1] < .72) | (nom in ('tissu', 'feuille', 'objet')))
     ctr = np.zeros((nf, 3)); np.add.at(ctr, fi, co[vi]); ctr /= lt[:, None]; garde &= ~((ctr[:, 1] > 12) & (fn[:, 1] > .25)) & (ctr[:, 2] > -.5) | (nom in ('terre',))
-    if nom != 'pave': dit(nom, 'faces vues qui auraient manqué', int((vu & ~garde).sum()), 'coins sans lumière', secours); garde |= vu
+    if nom != 'pave': dit(nom, 'faces vues qui auraient manqué', int((vu & ~garde).sum()), 'coins sans lumière', secours); garde |= vu | ((nom == 'terre') & (ctr[:, 1] > 30))   # au loin, un trou dans une colline laisserait voir le ciel
     if TOUT: garde[:] = nom != 'terre'
     if nom == 'pave': garde &= fn[:, 2] > .3; garde |= vu   # entre deux pavés, on ne voit que le fond sombre
     me.calc_loop_triangles(); nt = len(me.loop_triangles); tl = get(me.loop_triangles, 'loops', nt * 3, np.int32).reshape(-1, 3); tp = get(me.loop_triangles, 'polygon_index', nt, np.int32); tl = tl[garde[tp]]

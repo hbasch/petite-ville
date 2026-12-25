@@ -19,7 +19,7 @@ export const CATALOGUE = {
 const OFFERT = 3; /* les croquettes déjà dans le sac, une fois par ville : de quoi adopter un premier chat sans passer par un magasin */
 const MISSION = 5; /* l'argent de chaque mission ; on arrive sans rien, comme dans l'histoire */
 /* les sommes que l'histoire remet au joueur, en plus des 5 de la mission : « chapitre.étape » (le colis de la mère, la première paie de Lupita, la matinée chez Tom, les 400 € de l'annonce) */
-const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 }, perouse: { '1.9': 20 } };
+const PRIMES = { edimbourg: { '1.12': 15 }, coyoacan: { '3.1': 15 }, paris: { '1.10': 15, '3.14': 395 }, perouse: { '1.9': 20 }, paraty: { '3.4': 20 } };
 let X = null, OBJ = null, V = null, S = null, E = null, paquet = null, change = () => {};
 export const textes = async () => X = X || await json('langues/boutique.json');
 export const objets = async D => OBJ || (paquet = paquet || D.charger('maisons/achats/').then(l => { const { gramophone: tourne_disque, guirlande: lumieres, ...o } = D.objets(l); return OBJ = { ...o, tourne_disque, lumieres }; }));
@@ -37,20 +37,22 @@ export function recevoir(o, c) { if (CATALOGUE[o].va === 'maison') { const m = l
 export function user(o) { if (!(S.sac[o] = combien(o) - 1)) delete S.sac[o]; sauver(); }
 
 /* ---------- les phrases : [dans la langue apprise, dans celle du joueur, prononciation] ---------- */
-const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it' }, maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(l === 'lit' ? 'fr' : l));
+const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it', paraty: 'pt', suzhou: 'zh' }, lue = l => l === 'lit' || l === 'zh_lit', maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(lue(l) ? 'fr' : l));
+/* la colonne de prononciation à montrer : le pinyin pour tous, celle du suédois en français seulement */
+const lit = () => langue() === 'zh' ? 'zh_lit' : langue() === 'sv' && E.aide === 'fr' ? 'lit' : null;
 export const langue = () => LG[V], aide = () => E.aide, u = k => X.interface[E.aide][k], couleurs = () => X.couleurs, noms = () => X.noms[langue()], teinte = c => new T.Color(X.couleurs[c]?.teinte || '#ece3d0');
 const niveau = () => lire('chatter_niveau', 0) ? 1 : 0;
-export const intermediaire = () => V === 'istanbul' || V !== 'stockholm' && V !== 'perouse' && !!niveau();
+export const intermediaire = () => V === 'istanbul' || V !== 'stockholm' && V !== 'perouse' && V !== 'paraty' && V !== 'suzhou' && !!niveau();
 export const pluriel = o => X.objets[o][langue()][2], signe = n => { const m = X.monnaies[V]; return m.signe.replace('{n}', n * m.x); };
-const montant = (n, l) => { const m = X.monnaies[V], w = X.nombres; return l === 'lit' ? m.lit.replace('{n}', w.lit[n]) : m.mot.replace('{n}', w[l][n]); };
+const montant = (n, l) => { const m = X.monnaies[V], w = X.nombres; return lue(l) ? m.lit.replace('{n}', w[l][n]) : m.mot.replace('{n}', w[l][n]); };
 /* « a » : { o: objet, c: couleur, n: prix } ; le prix se lit en chiffres dans la langue du joueur */
 function rendre(k, a, l) {
-  const p = X.phrases[k + (k === 'combien' && X.objets[a.o][l][2] ? 's' : '')][l]; if (!p) return ''; const v = { le: a.o && X.objets[a.o][l][0], un: a.o && X.objets[a.o][l][1], c: a.c && X.couleurs[a.c][l], prix: a.n && (l !== langue() && l !== 'lit' ? signe(a.n) : montant(a.n, l)) };
+  const p = X.phrases[k + (k === 'combien' && X.objets[a.o][l][2] ? 's' : '')][l]; if (!p) return ''; const v = { le: a.o && X.objets[a.o][l][0], un: a.o && X.objets[a.o][l][1], c: a.c && X.couleurs[a.c][l], prix: a.n && (l !== langue() && !lue(l) ? signe(a.n) : montant(a.n, l)) };
   return p.replace(/\{(\w+)\}/g, (_, q) => { const t = v[q.toLowerCase()]; return q[0] === q[0].toUpperCase() ? maj(t, l) : t; });
 }
-export const phrase = (k, a = {}) => [rendre(k, a, langue()), E.aide === langue() ? '' : rendre(k, a, E.aide), langue() === 'sv' && E.aide === 'fr' ? rendre(k, a, 'lit') : ''];
-export const mot = (o, sansArticle) => { const l = langue(), t = q => X.objets[o][q][sansArticle ? 0 : 1]; return [t(l), E.aide === l ? '' : t(E.aide), l === 'sv' && E.aide === 'fr' ? t('lit') : '']; };
-export const motCouleur = c => [X.couleurs[c][langue()], E.aide === langue() ? '' : X.couleurs[c][E.aide]];
+export const phrase = (k, a = {}) => [rendre(k, a, langue()), E.aide === langue() ? '' : rendre(k, a, E.aide), lit() ? rendre(k, a, lit()) : ''];
+export const mot = (o, sansArticle) => { const l = langue(), t = q => X.objets[o][q][sansArticle ? 0 : 1]; return [t(l), E.aide === l ? '' : t(E.aide), lit() ? t(lit()) : '']; };
+export const motCouleur = c => [X.couleurs[c][langue()], E.aide === langue() ? '' : X.couleurs[c][E.aide], langue() === 'zh' ? X.couleurs[c].zh_lit : ''];
 /* pour l'album et la fiche de la maison : la langue apprise puis les langues d'aide de la ville */
 export const pourMaison = aides => { const l = [langue(), ...aides]; return Object.fromEntries(Object.keys(CATALOGUE).filter(o => CATALOGUE[o].va === 'maison').map(o => [o, { mot: l.map(q => X.objets[o][q][1]), phrases: [0, 1].map(() => l.map(q => rendre('combien', { o }, q))) }])); };
 

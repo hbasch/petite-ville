@@ -54,3 +54,6 @@
   #bilan{grid-column:2;grid-row:2;align-self:center;max-width:16rem;margin:0}
 }
 @media(prefers-reduced-motion:reduce){.brille{outline:.2rem solid var(--accent)}}
+/* une langue qui se lit autrement (le chinois) : le pinyin sous une tuile, et au-dessus des mots retrouvés */
+.tuile em{display:block;font-style:normal;font-weight:600;font-size:.74em;line-height:1.15;color:var(--accent)}.tuile:has(em){padding-top:.25rem;line-height:1.2}
+.trous ruby{ruby-position:over}.trous rt{font-size:.56em;font-weight:600;line-height:1.1;color:var(--accent)}.trouvee .trous rt{color:#fff}.trous[lang=zh]{line-height:2;padding-top:.5rem}

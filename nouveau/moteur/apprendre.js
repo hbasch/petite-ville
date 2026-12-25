@@ -28,16 +28,27 @@ export function commencer(c, jeu, outils) {
 }
 /* une phrase en morceaux : a ce qui précède le premier mot (« ¿ »), t le texte, m le mot du lexique (ou null : un prénom), s ce qui suit ; une expression (« hej då », « s'il vous plaît ») reste d'un bloc.
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
-const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
+const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, HAN = /\p{Script=Han}/u, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
+  if (C.t.langue === 'zh') return chinois(phrase);
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {
     let j = Math.min(l.length - 1, i + 3); while (j > i && !C.t.mots[clef(phrase.slice(l[i].index, fin(l[j])))]) j--;
     const x = phrase.slice(l[i].index, fin(l[j])), m = clef(x); out.push({ a: i ? '' : phrase.slice(0, l[0].index), t: x, m: C.t.mots[m] ? m : null, p: l[i].index, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
   } return out;
 }
+/* le chinois n'a pas d'espaces : à chaque caractère, le plus long mot du lexique, comme dans atelier/chapitres.py ; ce qui n'y est pas (un pays, un prénom) reste d'un bloc */
+function chinois(phrase) {
+  const l = [], dedans = c => c && /[\p{L}\p{M}\d]/u.test(c); let i = 0;
+  while (i < phrase.length) {
+    if (!dedans(phrase[i])) { i++; continue; } let j = Math.min(phrase.length, i + 6); while (j > i && !C.t.mots[clef(phrase.slice(i, j))]) j--;
+    if (j > i) { l.push([i, j, clef(phrase.slice(i, j))]); i = j; continue; } const d = l.at(-1), han = HAN.test(phrase[i]); if (d && !d[2] && d[1] === i && HAN.test(phrase[i - 1]) === han) d[1] = ++i; else l.push([i, ++i, null]);
+  } return l.map(([a, b, m], k) => ({ a: k ? '' : phrase.slice(0, a), t: phrase.slice(a, b), m, p: a, s: phrase.slice(b, l[k + 1]?.[0]) }));
+}
+/* « se lit » : écrit pour une seule langue d'aide (le suédois, en français), ou pour toutes (« * », le pinyin) */
+const prononce = () => C.t.selit === '*' || C.t.selit === J.E.aide, tout = () => C.t.selit === '*';
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
@@ -64,7 +75,7 @@ document.addEventListener('ecrit', () => { const d = $('#dit'); if (traduit() &&
 export function reponses() { if (traduit()) for (const b of document.querySelectorAll('#reponses .rep')) if (b.firstChild?.nodeType === 3) b.firstChild.replaceWith(...habille(b.firstChild.data, false)); }
 function gloser(b, m, q) {
   const i = langueAide(), note = C.t.remarques[m]?.[i], g = $('#glose') || document.body.appendChild(el('div', { id: 'glose' })); g.setAttribute('role', 'tooltip'); g.lang = J.E.aide;
-  g.replaceChildren(el('b', { textContent: beau(m), lang: C.t.langue }), ...(C.t.selit === J.E.aide ? [el('em', { textContent: q[C.t.aides.length] })] : []), el('span', { textContent: q[i] }), ...(note ? [el('small', { textContent: note })] : [])); g.classList.add('la');
+  g.replaceChildren(el('b', { textContent: beau(m), lang: C.t.langue }), ...(prononce() ? [el('em', { textContent: q[C.t.aides.length] })] : []), el('span', { textContent: q[i] }), ...(note ? [el('small', { textContent: note })] : [])); g.classList.add('la');
   const r = b.getBoundingClientRect(), x = r.left + r.width / 2, w = g.offsetWidth / 2 + 8, X = Math.max(w, Math.min(innerWidth - w, x)), haut = r.top - g.offsetHeight - 14; g.classList.toggle('dessous', haut < 6); g.style.left = X + 'px'; g.style.top = (haut < 6 ? r.bottom + 12 : haut) + 'px'; g.style.setProperty('--x', x - X + 'px');
 }
 function cacher() { $('#glose')?.classList.remove('la'); }
@@ -75,21 +86,22 @@ const faits = new Set(); /* une phrase n'est demandée qu'une fois par conversat
 export const conversation = () => { faits.clear(); bouton(); }, rappel = (k, textes) => !!(A?.oui && C.h.rappels?.[k] && textes[1] && !O.sansAide() && !faits.has(k) && morceaux(textes[0]).length < 11);
 /* les intrus d'une phrase : des mots, ou d'autres phrases entières si elle est trop courte pour être démontée */
 function intrus(k, texte, c) {
-  const l = c.h.rappels?.[k], phrase = x => ({ phrase: O.replique(x, true, c).textes[0] }); if (l) return l.map(x => c.t.repliques[x] ? phrase(x) : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
+  const l = c.h.rappels?.[k], phrase = x => { const [a, , lit] = O.replique(x, true, c).textes; return { phrase: a, lit }; }; if (l) return l.map(x => c.t.repliques[x] ? phrase(x) : x); const m = morceaux(texte), connus = new Set(m.map(q => q.m));
   if (m.length < 2) return melange(c.h.cartes.filter(x => x !== k && c.t.repliques[x].qui === 'joueur')).slice(0, 2).map(phrase); return melange(Object.keys(A.mots).filter(x => !connus.has(x) && !x.includes(' '))).slice(0, m.length > 3 ? 1 : 2);
 }
 /* le panneau : le sens, la phrase à trous, les mots mélangés. On ne pose que le bon mot, au bon endroit ; après deux erreurs, il brille.
    fini('juste') du premier coup, fini('faute') sinon, fini('voir') si le joueur demande la phrase */
 function panneau(k, textes, fini, c = C) {
   const m = morceaux(textes[0]), faux = intrus(k, textes[0], c).filter(x => x.phrase || !m.some(q => q.m === x)), bloc = !!faux[0]?.phrase, d = el('div', { className: 'composer' }), trous = el('p', { className: 'trous', lang: C.t.langue }), pieces = el('div', { className: bloc ? 'phrases' : 'tuiles', lang: C.t.langue }); let rang = 0, rates = 0, fautes = 0, dit = null;
-  const nom = q => q.m ? beau(q.m) : q.t, montrer = () => trous.replaceChildren(...m.flatMap((q, i) => [q.a, i < rang ? q.t : el('i', { className: i === rang ? 'trou ici' : 'trou' }), q.s])), juste = b => bloc ? b.textContent === textes[0] : b.textContent === nom(m[rang]);
+  const nom = q => q.m ? beau(q.m) : q.t, pose = q => tout() && q.m ? el('ruby', {}, q.t, el('rt', { textContent: sens(q.m, textes[0], q.p)[C.t.aides.length] })) : q.t, montrer = () => trous.replaceChildren(...m.flatMap((q, i) => [q.a, i < rang ? pose(q) : el('i', { className: i === rang ? 'trou ici' : 'trou' }), q.s])), juste = b => b.dataset.x === (bloc ? textes[0] : nom(m[rang]));
   const reussi = () => { if (d.classList.contains('trouvee')) return; bonne = null; rang = m.length; J.taire(); dit?.remove(); d.classList.add('trouvee'); pieces.replaceChildren(...(textes[2] ? [el('em', { textContent: textes[2] })] : [])); montrer(); d.append(trous, pieces); sons.trouve(); J.moi.parle = .8; J.voix(textes[3]); setTimeout(() => fini(fautes ? 'faute' : 'juste'), textes[3] ? 1900 : 1300); };
   const essayer = b => {
     if (!juste(b)) { fautes++; secouer(b); sons.rate(); if (bloc) { b.disabled = true; b.classList.add('place'); } if (++rates > 1) [...pieces.children].find(x => !x.disabled && juste(x))?.classList.add('brille'); return; }
     if (bloc) return reussi(); b.disabled = true; b.classList.add('place'); b.classList.remove('brille'); rang++; rates = 0; sons.pose(rang); montrer(); if (rang === m.length) reussi();
   };
+  const lus = new Map(tout() ? bloc ? [[textes[0], textes[2]], ...faux.map(q => [q.phrase, q.lit])] : [...m.filter(q => q.m).map(q => [nom(q), sens(q.m, textes[0], q.p)[C.t.aides.length]]).reverse(), ...faux.map(x => [beau(x), C.t.mots[x][C.t.aides.length]])] : []);
   let noms = melange(bloc ? [textes[0], ...faux.map(q => q.phrase)] : [...m.map(nom), ...faux.map(beau)]); while (!bloc && m.length > 1 && noms[0] === nom(m[0])) noms = melange(noms);
-  pieces.append(...noms.map((x, i) => { const b = el('button', { type: 'button', className: bloc ? 'rep' : 'tuile', textContent: x }); b.style.setProperty('--i', i); b.onclick = () => essayer(b); return b; }));
+  pieces.append(...noms.map((x, i) => { const b = el('button', { type: 'button', className: bloc ? 'rep' : 'tuile', textContent: x }); b.dataset.x = x; if (lus.get(x)) b.append(el('em', { textContent: lus.get(x) })); b.style.setProperty('--i', i); b.onclick = () => essayer(b); return b; }));
   montrer(); d.append(el('p', { className: 'consigne', lang: J.E.aide }, el('small', { textContent: bloc ? t().phrase : t().mots }), el('span', { textContent: textes[1] })), ...(bloc ? [] : [trous]), pieces);
   bonne = () => [...pieces.children].find(x => !x.disabled && juste(x)); const bas = el('div', { className: 'bas' }); dit = bas; const mic = J.micro([[textes, reussi]]); if (mic) bas.append(mic); bas.append(el('button', { type: 'button', className: 'voir', lang: J.E.aide, textContent: t().voir, onclick: () => { bonne = null; J.taire(); fini('voir'); } })); d.append(bas); return d;
 }

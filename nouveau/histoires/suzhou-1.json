@@ -1,0 +1,1045 @@
+{
+ "titre": {
+  "fr": "Chapitre 1 : les lanternes du canal",
+  "en": "Chapter 1: The lanterns on the canal",
+  "es": "Capítulo 1: Los farolillos del canal"
+ },
+ "persos": {
+  "maya": {
+   "nom": "玛雅 Mǎyǎ",
+   "modele": "maya"
+  },
+  "brodie": {
+   "nom": "李奶奶 Lǐ nǎinai",
+   "modele": "brodie",
+   "vari": {
+    "de": [
+     -30,
+     8
+    ],
+    "vers": 208,
+    "sature": 0.36
+   }
+  },
+  "tom": {
+   "nom": "王师傅 Wáng shīfu",
+   "modele": "tom",
+   "vari": {
+    "de": [
+     8,
+     42
+    ],
+    "vers": 25,
+    "gris": 0.75,
+    "clair": 0.42,
+    "sombre": 0.72,
+    "sature": 0.42
+   }
+  },
+  "fiona": {
+   "nom": "小梅 Xiǎo Méi",
+   "modele": "fiona",
+   "vari": {
+    "de": [
+     36,
+     64
+    ],
+    "vers": 25,
+    "gris": 0.8,
+    "clair": 0.2,
+    "sature": 0.3
+   }
+  },
+  "okafor": {
+   "nom": "欧医生 Ōu yīshēng",
+   "modele": "okafor"
+  },
+  "pemberton": {
+   "nom": "赵老师 Zhào lǎoshī",
+   "modele": "pemberton"
+  },
+  "leo": {
+   "nom": "老周 Lǎo Zhōu",
+   "modele": "leo",
+   "vari": {
+    "de": [
+     5,
+     34
+    ],
+    "vers": 24,
+    "clair": 1.36,
+    "gris": 0.05,
+    "sombre": 0.66,
+    "sature": 0.25
+   }
+  },
+  "jones": {
+   "nom": "张警官 Zhāng jǐngguān",
+   "modele": "jones"
+  },
+  "thief": {
+   "nom": "小龙 Xiǎo Lóng",
+   "modele": "thief",
+   "h": 1.18
+  },
+  "rosa": {
+   "nom": "刘阿姨 Liú āyí",
+   "modele": "rosa",
+   "vari": {
+    "de": [
+     12,
+     42
+    ],
+    "vers": 25,
+    "gris": 0.8,
+    "clair": 0.28,
+    "sombre": 0.86,
+    "sature": 0.46
+   }
+  },
+  "chat": {
+   "nom": "汤圆 Tāngyuán",
+   "modele": "tangyuan"
+  }
+ },
+ "habitants": [
+  {
+   "id": "maya",
+   "x": -1.8,
+   "y": 3.2,
+   "cap": 0.3
+  },
+  {
+   "id": "brodie",
+   "pres": "平安茶馆",
+   "dx": 0.3,
+   "dy": -1.6,
+   "cap": 0.2
+  },
+  {
+   "id": "tom",
+   "pres": "王家面馆",
+   "dx": 1.3,
+   "dy": -1.6,
+   "cap": -0.2
+  },
+  {
+   "id": "fiona",
+   "pres": "灯笼店",
+   "dx": 0.6,
+   "dy": -1.9,
+   "cap": -0.3
+  },
+  {
+   "id": "okafor",
+   "pres": "药店",
+   "dx": 0.2,
+   "dy": -1.7,
+   "cap": 0.3
+  },
+  {
+   "id": "pemberton",
+   "pres": "书店",
+   "dx": 2.6,
+   "dy": 0.3,
+   "cap": 0.6
+  },
+  {
+   "id": "leo",
+   "x": 3.4,
+   "y": 4.6,
+   "cap": -0.3
+  },
+  {
+   "id": "rosa",
+   "pres": "marché",
+   "dx": -1.4,
+   "dy": 0.6,
+   "cap": -0.5
+  },
+  {
+   "id": "jones",
+   "x": -8,
+   "y": -1,
+   "cap": 0
+  },
+  {
+   "id": "chat",
+   "x": -5.6,
+   "y": 2.6,
+   "cap": 0.5
+  },
+  {
+   "id": "thief",
+   "x": 2.0,
+   "y": 3.9,
+   "cap": -0.1,
+   "cache": 1
+  }
+ ],
+ "promeneurs": [
+  {
+   "id": "jones",
+   "points": [
+    [
+     -14,
+     -2
+    ],
+    [
+     -8,
+     -1
+    ],
+    [
+     -3,
+     -3
+    ],
+    [
+     5,
+     -3.4
+    ],
+    [
+     13,
+     -2.6
+    ],
+    [
+     6,
+     -1.2
+    ],
+    [
+     -6,
+     -3.6
+    ]
+   ]
+  }
+ ],
+ "bavarde": {
+  "maya": 2,
+  "brodie": 3,
+  "tom": 4,
+  "fiona": 5,
+  "leo": 6,
+  "pemberton": 7,
+  "okafor": 8,
+  "rosa": 9,
+  "jones": 10,
+  "thief": 12,
+  "chat": 8
+ },
+ "sais": {
+  "fr": [
+   "te présenter et dire d'où tu viens",
+   "commander des nouilles et demander un prix",
+   "compter jusqu'à dix et dire l'heure",
+   "lire tes quatre premiers caractères : 你在哪里"
+  ],
+  "en": [
+   "introduce yourself and say where you're from",
+   "order noodles and ask the price",
+   "count to ten and tell the time",
+   "read your first four characters: 你在哪里"
+  ],
+  "es": [
+   "presentarte y decir de dónde eres",
+   "pedir fideos y preguntar el precio",
+   "contar hasta diez y decir la hora",
+   "leer tus cuatro primeros caracteres: 你在哪里"
+  ]
+ },
+ "mots": [
+  {
+   "mot": "你好！",
+   "lit": "nǐ hǎo",
+   "fr": "Bonjour !",
+   "en": "Hello!",
+   "es": "¡Hola!"
+  },
+  {
+   "mot": "谢谢！",
+   "lit": "xièxie",
+   "fr": "Merci !",
+   "en": "Thank you!",
+   "es": "¡Gracias!"
+  },
+  {
+   "mot": "你叫什么名字？",
+   "lit": "nǐ jiào shénme míngzi",
+   "fr": "Comment tu t'appelles ?",
+   "en": "What's your name?",
+   "es": "¿Cómo te llamas?"
+  },
+  {
+   "mot": "我从……来。",
+   "lit": "wǒ cóng … lái",
+   "fr": "Je viens de…",
+   "en": "I come from…",
+   "es": "Vengo de…"
+  },
+  {
+   "mot": "我要……",
+   "lit": "wǒ yào …",
+   "fr": "Je voudrais…",
+   "en": "I'd like…",
+   "es": "Quiero…"
+  },
+  {
+   "mot": "多少钱？",
+   "lit": "duōshao qián",
+   "fr": "C'est combien ?",
+   "en": "How much is it?",
+   "es": "¿Cuánto es?"
+  },
+  {
+   "mot": "太贵了！",
+   "lit": "tài guì le",
+   "fr": "C'est trop cher !",
+   "en": "That's too expensive!",
+   "es": "¡Es demasiado caro!"
+  },
+  {
+   "mot": "现在几点？",
+   "lit": "xiànzài jǐ diǎn",
+   "fr": "Quelle heure est-il ?",
+   "en": "What time is it?",
+   "es": "¿Qué hora es?"
+  },
+  {
+   "mot": "这是谁的？",
+   "lit": "zhè shì shéi de",
+   "fr": "C'est à qui ?",
+   "en": "Whose is this?",
+   "es": "¿De quién es esto?"
+  },
+  {
+   "mot": "我不知道。",
+   "lit": "wǒ bù zhīdào",
+   "fr": "Je ne sais pas.",
+   "en": "I don't know.",
+   "es": "No lo sé."
+  },
+  {
+   "mot": "对不起！",
+   "lit": "duìbuqǐ",
+   "fr": "Pardon !",
+   "en": "I'm sorry!",
+   "es": "¡Perdón!"
+  },
+  {
+   "mot": "你在哪里？",
+   "lit": "nǐ zài nǎlǐ",
+   "fr": "Où es-tu ?",
+   "en": "Where are you?",
+   "es": "¿Dónde estás?"
+  }
+ ],
+ "rappels": {
+  "1.8": [
+   "不",
+   "是"
+  ],
+  "2.12": [
+   "吗",
+   "不"
+  ],
+  "3.7": [
+   "好",
+   "吗"
+  ],
+  "4.12": [
+   "是",
+   "不"
+  ],
+  "5.12": [
+   "我",
+   "吗"
+  ],
+  "7.12": [
+   "他",
+   "是"
+  ],
+  "8.9": [
+   "没有",
+   "好"
+  ],
+  "9.12": [
+   "她",
+   "没有"
+  ],
+  "11.14": [
+   "哪里",
+   "不"
+  ],
+  "12.3": [
+   "那里",
+   "是"
+  ]
+ },
+ "etapes": [
+  {
+   "qui": "maya",
+   "but": {
+    "fr": "Maya t'attend près du canal : va lui dire bonjour",
+    "en": "Maya is waiting by the canal: go and say hello",
+    "es": "Maya te espera junto al canal: ve a saludarla"
+   },
+   "soir": false,
+   "suite": [
+    "1.1",
+    "1.2",
+    "1.3",
+    {
+     "demande": "nom"
+    },
+    "1.4",
+    "1.5",
+    {
+     "demande": "pays"
+    },
+    "1.6",
+    "1.7",
+    {
+     "recit": {
+      "fr": "Maya étudie ici depuis un an. Elle te montre une vieille maison en bois, à gauche du pont : c'est la maison de thé de Li nainai. « Nainai », c'est « grand-mère ». Ici, tout le monde l'appelle comme ça.",
+      "en": "Maya has been studying here for a year. She points to an old wooden house, left of the bridge: that's Li nainai's tea house. “Nainai” means “grandma”. Everybody here calls her that.",
+      "es": "Maya estudia aquí desde hace un año. Te enseña una vieja casa de madera, a la izquierda del puente: es la casa de té de Li nainai. «Nainai» quiere decir «abuela». Aquí todos la llaman así."
+     }
+    },
+    "1.8"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Suzhou, une demi-heure de train depuis Shanghai. Tu descends du taxi avec ta valise, trois mots de chinois et une adresse : la maison de thé du pont de la Paix, où une chambre t'attend. Au bord de l'eau, quelqu'un agite la main.",
+     "en": "Suzhou, half an hour by train from Shanghai. You step out of the taxi with your suitcase, three words of Chinese and an address: the tea house by the Bridge of Peace, where a room is waiting for you. By the water, someone is waving.",
+     "es": "Suzhou, a media hora en tren de Shanghái. Bajas del taxi con tu maleta, tres palabras de chino y una dirección: la casa de té del Puente de la Paz, donde te espera una habitación. Junto al agua, alguien agita la mano."
+    },
+    "dessin": "valise"
+   }
+  },
+  {
+   "qui": "brodie",
+   "but": {
+    "fr": "Va voir Li nainai à la maison de thé",
+    "en": "Go and see Li nainai at the tea house",
+    "es": "Ve a ver a Li nainai a la casa de té"
+   },
+   "suite": [
+    "2.1",
+    "2.2",
+    "2.3",
+    {
+     "choix": [
+      [
+       "2.4",
+       "2.5"
+      ],
+      [
+       "2.6",
+       "2.7"
+      ]
+     ]
+    },
+    "2.8",
+    {
+     "panier": {
+      "tasse_the": 2
+     },
+     "parmi": [
+      "tasse_the",
+      "theiere_zh",
+      "bol_zh"
+     ],
+     "faux": "2.9"
+    },
+    {
+     "recit": {
+      "fr": "Li nainai verse le thé. Une tasse pour toi. L'autre, elle la pose en face d'elle, devant une chaise vide, tournée vers le pont. Personne ne vient s'asseoir.",
+      "en": "Li nainai pours the tea. One cup for you. The other she sets down across from her, in front of an empty chair that faces the bridge. Nobody comes to sit there.",
+      "es": "Li nainai sirve el té. Una taza para ti. La otra la pone frente a ella, delante de una silla vacía que mira hacia el puente. Nadie viene a sentarse."
+     },
+     "dessin": "deux_tasses"
+    },
+    "2.10",
+    "2.11",
+    "2.12"
+   ]
+  },
+  {
+   "qui": "maya",
+   "but": {
+    "fr": "Le soir tombe : rejoins Maya au bord de l'eau",
+    "en": "Night is falling: join Maya by the water",
+    "es": "Cae la noche: reúnete con Maya junto al agua"
+   },
+   "soir": true,
+   "place": {
+    "maya": [
+     -1.4,
+     4.6,
+     0
+    ]
+   },
+   "suite": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    {
+     "recit": {
+      "fr": "« Toi. » Quelqu'un parle à quelqu'un. Derrière vous, une tasse se casse. Li nainai est sur le pas de sa porte, toute pâle. Elle regarde la lanterne, puis elle rentre sans un mot.",
+      "en": "“You.” Somebody is talking to somebody. Behind you, a cup breaks. Li nainai is standing in her doorway, very pale. She looks at the lantern, then goes back inside without a word.",
+      "es": "«Tú.» Alguien le habla a alguien. Detrás de vosotros, una taza se rompe. Li nainai está en su puerta, muy pálida. Mira el farolillo y vuelve a entrar sin decir nada."
+     }
+    },
+    "3.6",
+    "3.7"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Le soir, toute la rue se tait d'un coup. Sous la grande arche, une petite lumière avance, seule, sur l'eau noire.",
+     "en": "That evening, the whole street suddenly goes quiet. Under the great arch, a small light is moving, all alone, on the black water.",
+     "es": "Por la noche, toda la calle se calla de golpe. Bajo el gran arco, una lucecita avanza, sola, sobre el agua negra."
+    },
+    "dessin": "lanterne_你"
+   }
+  },
+  {
+   "qui": "tom",
+   "but": {
+    "fr": "Prends ton petit-déjeuner chez Wang shifu",
+    "en": "Have breakfast at Wang shifu's",
+    "es": "Desayuna en casa de Wang shifu"
+   },
+   "soir": false,
+   "place": {
+    "maya": null
+   },
+   "suite": [
+    "4.1",
+    {
+     "choix": [
+      [
+       "4.2"
+      ],
+      [
+       "4.3"
+      ]
+     ]
+    },
+    "4.4",
+    "4.5",
+    "4.6",
+    {
+     "panier": {
+      "5块": 1,
+      "1块": 3
+     },
+     "parmi": [
+      "1块",
+      "5块",
+      "10块"
+     ],
+     "faux": "4.7"
+    },
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12"
+   ]
+  },
+  {
+   "qui": "fiona",
+   "but": {
+    "fr": "Montre la lanterne à Xiao Mei, au magasin de lanternes",
+    "en": "Show the lantern to Xiao Mei, at the lantern shop",
+    "es": "Enséñale el farolillo a Xiao Mei, en la tienda de farolillos"
+   },
+   "suite": [
+    "5.1",
+    "5.2",
+    {
+     "choix": [
+      [
+       "5.3"
+      ],
+      [
+       "5.4"
+      ],
+      [
+       "5.5"
+      ]
+     ]
+    },
+    "5.6",
+    "5.7",
+    {
+     "recit": {
+      "fr": "Xiao Mei la tourne dans la lumière. Le papier est fin comme une aile, et jauni sur les bords.",
+      "en": "Xiao Mei turns it in the light. The paper is as thin as a wing, and yellow at the edges.",
+      "es": "Xiao Mei la gira hacia la luz. El papel es fino como un ala y amarillento en los bordes."
+     },
+     "dessin": "lanterne_你"
+    },
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12"
+   ]
+  },
+  {
+   "qui": "leo",
+   "but": {
+    "fr": "Huit heures du soir : cours vers Lao Zhou, le batelier",
+    "en": "Eight in the evening: run to Lao Zhou, the boatman",
+    "es": "Las ocho de la noche: corre hacia Lao Zhou, el barquero"
+   },
+   "soir": true,
+   "suite": [
+    "6.1",
+    "6.2",
+    {
+     "recit": {
+      "fr": "Du bout de sa rame, Lao Zhou ramène la lanterne contre le quai. Il la prend, la lit, et sa main se met à trembler.",
+      "en": "With the tip of his oar, Lao Zhou brings the lantern to the quay. He picks it up, reads it, and his hand starts to shake.",
+      "es": "Con la punta del remo, Lao Zhou acerca el farolillo al muelle. Lo coge, lo lee, y la mano le empieza a temblar."
+     }
+    },
+    "6.3",
+    "6.4",
+    "6.5",
+    {
+     "ordre": [
+      "你",
+      "在"
+     ],
+     "faux": "6.6"
+    },
+    "6.7",
+    "6.8",
+    {
+     "recit": {
+      "fr": "Il s'en va si vite qu'il oublie son chapeau. Lui aussi, ces lettres lui font peur.",
+      "en": "He leaves so fast that he forgets his hat. Those characters scare him, too.",
+      "es": "Se va tan deprisa que se olvida el sombrero. A él también le dan miedo esos caracteres."
+     }
+    }
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Huit heures sonnent. Une deuxième lanterne sort de l'arche. Elle dérive au milieu du canal, trop loin pour ta main. Il faudrait un bateau.",
+     "en": "It's eight o'clock. A second lantern comes out of the arch. It drifts down the middle of the canal, too far for you to reach. You need a boat.",
+     "es": "Dan las ocho. Un segundo farolillo sale del arco. Va a la deriva por el centro del canal, demasiado lejos de tu mano. Haría falta una barca."
+    },
+    "dessin": "lanterne_在"
+   }
+  },
+  {
+   "qui": "pemberton",
+   "but": {
+    "fr": "Demande au professeur Zhao qui a écrit ces caractères",
+    "en": "Ask Teacher Zhao who wrote these characters",
+    "es": "Pregúntale al profesor Zhao quién ha escrito estos caracteres"
+   },
+   "soir": false,
+   "suite": [
+    "7.1",
+    "7.2",
+    "7.3",
+    {
+     "choix": [
+      [
+       "7.4",
+       "7.5"
+      ],
+      [
+       "7.6",
+       "7.7"
+      ]
+     ]
+    },
+    "7.8",
+    {
+     "recit": {
+      "fr": "Le vieux professeur sort sa loupe. Il suit chaque trait du doigt, lentement, puis il change de main.",
+      "en": "The old teacher takes out his magnifying glass. He follows each stroke with his finger, slowly, then switches hands.",
+      "es": "El viejo profesor saca la lupa. Sigue cada trazo con el dedo, despacio, y luego cambia de mano."
+     },
+     "dessin": "loupe"
+    },
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12"
+   ]
+  },
+  {
+   "qui": "okafor",
+   "but": {
+    "fr": "Le chat blanc de la maison de thé éternue : emmène-le chez le docteur Ou",
+    "en": "The tea house's white cat is sneezing: take it to Doctor Ou",
+    "es": "El gato blanco de la casa de té estornuda: llévalo a la consulta del doctor Ou"
+   },
+   "place": {
+    "chat": [
+     "药店",
+     1.4,
+     -1.9
+    ]
+   },
+   "suite": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Tangyuan, le chat blanc de Li nainai, éternue sous ta table depuis ce matin. Il laisse derrière lui de petites fleurs noires : ses empreintes.",
+     "en": "Tangyuan, Li nainai's white cat, has been sneezing under your table since this morning. It leaves little black flowers behind it: its paw prints.",
+     "es": "Tangyuan, el gato blanco de Li nainai, lleva toda la mañana estornudando debajo de tu mesa. Deja tras de sí florecitas negras: sus huellas."
+    },
+    "dessin": "pattes_encre"
+   }
+  },
+  {
+   "qui": "rosa",
+   "but": {
+    "fr": "Fais les courses de Li nainai au marché de Liu ayi",
+    "en": "Do Li nainai's shopping at Liu ayi's market stall",
+    "es": "Haz la compra de Li nainai en el puesto de Liu ayi"
+   },
+   "place": {
+    "chat": null
+   },
+   "suite": [
+    "9.1",
+    "9.2",
+    {
+     "recit": {
+      "fr": "Liu ayi a les mains prises. Elle te tend un panier : sers-toi.",
+      "en": "Liu ayi has her hands full. She holds out a basket: help yourself.",
+      "es": "Liu ayi tiene las manos ocupadas. Te tiende una cesta: sírvete."
+     }
+    },
+    {
+     "panier": {
+      "poisson_zh": 1,
+      "mandarine": 3
+     },
+     "parmi": [
+      "mandarine",
+      "poisson_zh",
+      "chou_zh"
+     ],
+     "faux": "9.3"
+    },
+    "9.4",
+    {
+     "choix": [
+      [
+       "9.5",
+       "9.6"
+      ],
+      [
+       "9.7",
+       "9.8"
+      ]
+     ]
+    },
+    "9.9",
+    "9.10",
+    "9.11",
+    "9.12"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Li nainai t'a donné une petite liste. « Ayi », c'est « tante » : on appelle ainsi, gentiment, une dame qui n'est pas de la famille.",
+     "en": "Li nainai has given you a little list. “Ayi” means “auntie”: it's a friendly name for a lady who isn't family.",
+     "es": "Li nainai te ha dado una listita. «Ayi» quiere decir «tía»: así se llama, con cariño, a una señora que no es de la familia."
+    },
+    "dessin": "liste_zh"
+   }
+  },
+  {
+   "qui": "jones",
+   "but": {
+    "fr": "Attends la troisième lanterne avec l'agent Zhang",
+    "en": "Wait for the third lantern with Officer Zhang",
+    "es": "Espera el tercer farolillo con el agente Zhang"
+   },
+   "soir": true,
+   "place": {
+    "jones": [
+     1.8,
+     4.4,
+     0
+    ],
+    "chat": false,
+    "thief": false
+   },
+   "suite": [
+    "10.1",
+    "10.2",
+    {
+     "recit": {
+      "fr": "L'agent Zhang regarde sa montre, puis le canal, puis encore sa montre.",
+      "en": "Officer Zhang looks at his watch, then at the canal, then at his watch again.",
+      "es": "El agente Zhang mira el reloj, luego el canal, luego otra vez el reloj."
+     },
+     "dessin": "horloge_8"
+    },
+    "10.3",
+    {
+     "dis": "10.4",
+     "pieges": [
+      "10.5",
+      "10.6"
+     ]
+    },
+    "10.7",
+    {
+     "recit": {
+      "fr": "La voilà. Et sous l'arche, un clapotis : une petite ombre qui se croyait seule.",
+      "en": "There it is. And under the arch, a splash: a small shadow that thought it was alone.",
+      "es": "Ahí está. Y bajo el arco, un chapoteo: una sombra pequeña que se creía sola."
+     },
+     "dessin": "lanterne_哪"
+    },
+    "10.8",
+    {
+     "fuit": "thief",
+     "de": [
+      3.6,
+      5.2
+     ],
+     "vers": [
+      15.5,
+      2.2
+     ],
+     "ouvert": 1
+    },
+    {
+     "recit": {
+      "fr": "Trop tard. L'ombre a filé, un chat blanc sur les talons. Par terre, il reste un pinceau, tout petit. Un pinceau d'enfant.",
+      "en": "Too late. The shadow is gone, a white cat at its heels. On the ground there's a brush, a tiny one. A child's brush.",
+      "es": "Demasiado tarde. La sombra se ha ido, con un gato blanco pisándole los talones. En el suelo queda un pincel, muy pequeño. Un pincel de niño."
+     },
+     "dessin": "pinceau"
+    },
+    "10.9",
+    "10.10"
+   ]
+  },
+  {
+   "qui": "thief",
+   "but": {
+    "fr": "Trouve Xiao Long, au pied du pont",
+    "en": "Find Xiao Long, at the foot of the bridge",
+    "es": "Encuentra a Xiao Long, al pie del puente"
+   },
+   "soir": false,
+   "place": {
+    "jones": null,
+    "thief": null,
+    "chat": [
+     3.4,
+     3.2,
+     0.4
+    ]
+   },
+   "suite": [
+    "11.1",
+    "11.2",
+    {
+     "recit": {
+      "fr": "Il a répondu très vite. Et il a caché ses deux mains derrière son dos.",
+      "en": "He answered very fast. And he hid both hands behind his back.",
+      "es": "Ha contestado muy deprisa. Y ha escondido las dos manos detrás de la espalda."
+     }
+    },
+    {
+     "dis": "11.3",
+     "pieges": [
+      "11.4",
+      "11.6"
+     ],
+     "repond": {
+      "11.4": "11.5",
+      "11.6": "11.7"
+     }
+    },
+    "11.8",
+    "11.9",
+    "11.10",
+    {
+     "recit": {
+      "fr": "Il a trouvé les lanternes dans une boîte, sous le pont. Le canal va jusqu'au fleuve, le fleuve jusqu'à la mer. Alors, chaque soir, il repasse un caractère pâli à l'encre noire, et il l'envoie à sa mère.",
+      "en": "He found the lanterns in a box, under the bridge. The canal runs to the river, the river to the sea. So every evening he goes over one faded character in black ink, and sends it to his mother.",
+      "es": "Encontró los farolillos en una caja, debajo del puente. El canal va hasta el río; el río, hasta el mar. Así que cada noche repasa con tinta negra un carácter borroso y se lo envía a su madre."
+     },
+     "dessin": "boite_zh"
+    },
+    "11.11",
+    "11.12",
+    "11.13",
+    "11.14"
+   ]
+  },
+  {
+   "qui": "thief",
+   "but": {
+    "fr": "Huit heures : la dernière lanterne. Rejoins Xiao Long",
+    "en": "Eight o'clock: the last lantern. Join Xiao Long",
+    "es": "Las ocho: el último farolillo. Reúnete con Xiao Long"
+   },
+   "soir": true,
+   "place": {
+    "thief": [
+     0.4,
+     4.6,
+     0.2
+    ],
+    "chat": [
+     1.4,
+     4.0,
+     -0.3
+    ],
+    "maya": [
+     -1.8,
+     4.4,
+     0.3
+    ],
+    "fiona": [
+     2.6,
+     4.2,
+     -0.3
+    ],
+    "leo": [
+     -3.4,
+     3.6,
+     0.4
+    ],
+    "brodie": [
+     -5.2,
+     3.4,
+     0.5
+    ]
+   },
+   "suite": [
+    "12.1",
+    {
+     "recit": {
+      "fr": "Il pose la dernière lanterne à côté des autres. Dans le bon ordre, les quatre caractères vont parler.",
+      "en": "He puts the last lantern beside the others. In the right order, the four characters will speak.",
+      "es": "Pone el último farolillo junto a los demás. En el orden correcto, los cuatro caracteres hablarán."
+     },
+     "dessin": "lanterne_里"
+    },
+    {
+     "ordre": [
+      "你",
+      "在",
+      "哪",
+      "里"
+     ],
+     "faux": "12.2"
+    },
+    "12.3",
+    {
+     "recit": {
+      "fr": "« Où es-tu ? » Quelqu'un a posé cette question il y a cinquante ans. Et la boîte n'est jamais arrivée.",
+      "en": "“Where are you?” Somebody asked that question fifty years ago. And the box never arrived.",
+      "es": "«¿Dónde estás?» Alguien hizo esa pregunta hace cincuenta años. Y la caja nunca llegó."
+     }
+    },
+    "12.4",
+    "12.5",
+    "12.6",
+    {
+     "recit": {
+      "fr": "Une signature. Derrière vous, une voix très douce la lit avant tout le monde.",
+      "en": "A signature. Behind you, a very soft voice reads it before anyone else.",
+      "es": "Una firma. Detrás de vosotros, una voz muy suave la lee antes que nadie."
+     },
+     "dessin": "lanterne_月"
+    },
+    "12.7",
+    "12.8",
+    "12.9"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Ce soir, personne n'est rentré dîner. Xiao Mei filme avec son téléphone. Les trois lanternes d'avant attendent sur le quai.",
+     "en": "Tonight nobody has gone home for dinner. Xiao Mei is filming with her phone. The three earlier lanterns are waiting on the quay.",
+     "es": "Esta noche nadie se ha ido a cenar. Xiao Mei graba con el móvil. Los tres farolillos anteriores esperan en el muelle."
+    }
+   }
+  },
+  {
+   "qui": "brodie",
+   "but": {
+    "fr": "Li nainai t'attend pour le thé : réponds-lui sans traduction",
+    "en": "Li nainai is waiting with tea: answer her without translations",
+    "es": "Li nainai te espera con el té: respóndele sin traducción"
+   },
+   "soir": false,
+   "sansAide": true,
+   "place": {
+    "brodie": null,
+    "thief": null,
+    "chat": null,
+    "maya": null,
+    "fiona": null,
+    "leo": null
+   },
+   "suite": [
+    "13.1",
+    "13.2",
+    "13.3",
+    {
+     "dis": "13.4",
+     "pieges": [
+      "13.5",
+      "13.6"
+     ]
+    },
+    "13.7",
+    {
+     "dis": "13.8",
+     "pieges": [
+      "13.9",
+      "13.10"
+     ]
+    },
+    "13.11",
+    "13.12",
+    "13.13",
+    "13.14",
+    {
+     "recit": {
+      "fr": "La tasse de la chaise vide, c'était donc la sienne.",
+      "en": "So the cup by the empty chair was hers.",
+      "es": "Así que la taza de la silla vacía era la suya."
+     }
+    },
+    "13.15",
+    "13.16"
+   ],
+   "avant": {
+    "recit": {
+     "fr": "Le lendemain matin, deux tasses fument déjà sur la table. Cette fois, plus de traduction : il reste le pinyin, et tu connais tous ces mots.",
+     "en": "The next morning, two cups are already steaming on the table. This time there's no translation: you still have the pinyin, and you know all these words.",
+     "es": "A la mañana siguiente, dos tazas humean ya en la mesa. Esta vez no hay traducción: te queda el pinyin, y conoces todas estas palabras."
+    },
+    "dessin": "deux_tasses"
+   }
+  }
+ ],
+ "version": 1
+}

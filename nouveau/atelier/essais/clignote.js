@@ -2,7 +2,7 @@
 //   node nouveau/atelier/essais/clignote.js edimbourg[:maison|:magasin1|:magasin2|:ch2-maison] [jour|soir] [dossier pour les images]
 // « en plaques » : les points entourés d'autres points qui clignotent, donc de vraies surfaces superposées et pas seulement des bords fins.
 // Le temps est arrêté et la caméra avance d'un demi-millimètre par image : une surface saine change à peine, deux surfaces qui se disputent le même endroit sautent d'une couleur à l'autre et reviennent.
-const { chromium } = require('/opt/node-tools/node_modules/playwright'), fs = require('fs'); const [, , OU, MOMENT = 'jour', SORTIE] = process.argv, [V, LIEU] = OU.split(':'), ST = { coyoacan: 'affiche', paris: 'gouache', istanbul: 'gouache', perouse: 'gouache' }[V] || 'maquette';
+const { chromium } = require('/opt/node-tools/node_modules/playwright'), fs = require('fs'); const [, , OU, MOMENT = 'jour', SORTIE] = process.argv, [V, LIEU] = OU.split(':'), ST = { coyoacan: 'affiche', paris: 'gouache', istanbul: 'gouache', perouse: 'gouache', paraty: 'gouache', suzhou: 'affiche' }[V] || 'maquette';
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', e => console.log('ERREUR', e.message)); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 600)));
   await p.addInitScript(() => { window.ARRET = 1; localStorage.setItem('chatter_niveau', 0); localStorage.setItem('chatter_aide', 'fr'); });

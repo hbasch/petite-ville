@@ -60,7 +60,8 @@ def calico():
     a = mel(fond('#faf4e8'), '#d9803a', lisse(.02, .08, B1) * lisse(.24, .34, Z)); a = mel(a, '#3a3238', lisse(.08, .14, bruit(3.6, 9.)) * lisse(.26, .36, Z)); g = tete * lisse(.66, .74, Z + B2 * .03); a = mel(a, '#d9803a', g * (X > .02)); a = mel(a, '#3a3238', g * (X < -.02)); a = mel(a, '#d9803a', queue * lisse(.0, .2, np.sin(Z * 22))); return mel(a, '#faf4e8', np.maximum.reduce([museau, liste, bas]))
 def siamois(): masque = lisse(.24, .12, np.hypot(X, Z - .62)) * lisse(-.42, -.49, Y); return mel(fond('#efe2cb'), '#6b4c3d', np.maximum.reduce([masque, queue, lisse(.2, .08, Z), tete * lisse(.88, .93, Z)]) * .92)
 ROBES = {'tigre': (lambda: tigre('#b08a62', '#5f4631', '#f1e3cb'), '#a8c84e', '#d98a80'), 'gris': (lambda: tigre('#98a0aa', '#5c636f', '#eef0f0'), '#e0b83c', '#c98a8a'), 'noirblanc': (noirblanc, '#8fd06a', '#e79a9a'), 'calico': (calico, '#d9b23a', '#e79a9a'), 'siamois': (siamois, '#6fb4e6', '#5c4238'), 'noir': (lambda: mel(fond('#34323c'), '#4b4856', lisse(.1, .4, B1)), '#f2c43c', '#4a3f48'),
-    'roux': (lambda: tigre('#dd8a3e', '#a5541f', '#fbeed8'), '#7fbf5a', '#e08d84')}   # Misse, le chat de l'histoire de Stockholm
+    'roux': (lambda: tigre('#dd8a3e', '#a5541f', '#fbeed8'), '#7fbf5a', '#e08d84'),   # Misse, le chat de l'histoire de Stockholm
+    'blanc': (lambda: mel(fond('#fbf6ec'), '#e6d8c2', np.maximum(queue * lisse(.62, .74, Z), lisse(.1, .5, B1) * .35)), '#5fb0de', '#eaa39c')}   # Tangyuan, le chat de l'histoire de Suzhou
 from PIL import Image
 os.makedirs(ICI + '/../personnages/robes', exist_ok=True)
 for nom, (f, oeil, nez) in ROBES.items():

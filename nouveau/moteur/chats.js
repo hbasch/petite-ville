@@ -11,7 +11,9 @@ const ERRANTS = {
   paris: [['noir', [-6.4, -5.4], [-10.6, -4.2], [-2.6, -6.2]], ['tigre', [5.4, -5.6], [11, -4.4], [8.4, -6.4]], ['siamois', [12.6, .8], [9.4, 1.2], [14.6, -1.6]]],
   istanbul: [['calico', [-5.6, -5.6], [-10.4, -4.4], [-2, -6.4]], ['gris', [5.6, -5.6], [11, -4.4], [2.6, -6.2]], ['noirblanc', [9.6, 1], [12.6, 1.4], [6.6, -.6]], ['tigre', [-9.6, 1.2], [-7, -2.4], [-12, -1.4]]],
   stockholm: [['gris', [-5.6, -5.8], [-10.4, -5], [-1.6, -6.4]], ['tigre', [5.4, -5.8], [11, -4.8], [2.6, -6.2]], ['noir', [12.6, 1.2], [11, -2], [14.6, -1]]],
-  perouse: [['calico', [-6.2, -5.6], [-10.4, -4.4], [-2.4, -6.4]], ['gris', [5.6, -5.8], [11, -4.6], [2.8, -6.4]], ['tigre', [11.2, 1.2], [14.4, .6], [9.6, -1.8]]]
+  perouse: [['calico', [-6.2, -5.6], [-10.4, -4.4], [-2.4, -6.4]], ['gris', [5.6, -5.8], [11, -4.6], [2.8, -6.4]], ['tigre', [11.2, 1.2], [14.4, .6], [9.6, -1.8]]],
+  paraty: [['roux', [-5.6, -5.8], [-9.4, -5.2], [-2, -6.4]], ['siamois', [6, -5.6], [10.6, -4.8], [3, -6.4]], ['calico', [8.4, 1], [12.6, -1.4], [6.8, -1.6]]],
+  suzhou: [['tigre', [-6.2, -5.6], [-10.4, -4.4], [-2.4, -6.4]], ['noir', [5.6, -5.8], [11, -4.6], [2.8, -6.4]], ['calico', [10.9, .6], [14.2, .9], [8.6, -1.8]]]
 };
 let J = null, L = [], maison = false, rompre = null; const ARRET = Symbol('fermé'), colliers = new Map();
 export const etat = i => { const S = AC.sac(); return S.chats[i] || (S.chats[i] = { coeurs: 0 }); };
@@ -88,7 +90,7 @@ async function causer(p) {
 const aimer = (c, n) => { c.coeurs = Math.min(COEURS, c.coeurs + n); };
 /* adopter : on lui choisit un nom */
 async function adopter(p, c) {
-  const l = AC.noms().filter(n => !adoptes().some(([q]) => q.nom === n)), champ = el('input', { type: 'text', maxLength: 14, value: l[0] || '', autocomplete: 'off', spellcheck: false }), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('p', { textContent: u('nom') }), champ, el('div', { className: 'liste noms' }, ...l.map(n => el('button', { type: 'button', textContent: n, onclick: () => { champ.value = n; } }))), b)); champ.setAttribute('aria-label', u('nom')); d.setAttribute('role', 'dialog');
+  const l = AC.noms().filter(n => !adoptes().some(([q]) => q.nom === n)), champ = el('input', { type: 'text', maxLength: 16, value: l[0] || '', autocomplete: 'off', spellcheck: false }), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('p', { textContent: u('nom') }), champ, el('div', { className: 'liste noms' }, ...l.map(n => el('button', { type: 'button', textContent: n, onclick: () => { champ.value = n; } }))), b)); champ.setAttribute('aria-label', u('nom')); d.setAttribute('role', 'dialog');
   $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true });
   await attendre(ok => { const fin = () => { const n = champ.value.trim(); if (n) ok(n); else champ.focus(); }; b.onclick = fin; champ.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') fin(); }; }).then(n => { c.nom = n[0].toLocaleUpperCase() + n.slice(1); c.adopte = 1; c.nourri = AC.jour(); J.M.prom = J.M.prom.filter(q => q.p !== p); AC.sauver(); nommer(); IU.sons.bravo(); }).finally(() => d.remove());
   raconte(`${u('adopte').replace('{x}', c.nom)} ${u('adopte2').replace('{x}', c.nom)}`, 'ronron'); p.pose = 'joue'; await proposer([phrase('beau')]); return true;
