@@ -32,6 +32,9 @@ fs.mkdirSync(sortie, { recursive: true }); const T = fs.mkdtempSync(path.join(os
 if (demo) {
   const v = jeu(T), n = fichiers(T).length; console.log(n, 'fichiers,', v, 'voix');
   if (n > 1000) throw new Error('itch.io refuse plus de 1 000 fichiers dans un jeu de navigateur');
+  /* demo.json : de quoi refaire la même démo dans Chrome depuis le dépôt (envoyer.js). Un fichier est repris tel quel, ou écrit dans la liste quand la démo le change. */
+  const liste = { fichiers: [], textes: {} }; for (const f of fichiers(T).map(f => path.relative(T, path.join(f.parentPath, f.name))).sort()) { const d = path.join(DEPOT, f), t = path.join(T, f); if (fs.existsSync(d) && fs.readFileSync(d).equals(fs.readFileSync(t))) liste.fichiers.push(f); else liste.textes[f] = lire(t); }
+  fs.writeFileSync(path.join(ICI, 'demo.json'), JSON.stringify(liste, null, 1) + '\n');
   zipper(T, path.join(sortie, 'chatterville-demo-web.zip'));
 } else {
   const nom = villes.map(v => NOMS[v]).join('-'), cache = path.join(os.tmpdir(), `electron-${ELECTRON}-win32-x64.zip`);

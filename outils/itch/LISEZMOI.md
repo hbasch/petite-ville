@@ -5,6 +5,7 @@
 - `construire.mjs` : ce qu'on envoie.
   - `node outils/itch/construire.mjs demo <dossier>` : le chapitre 1 de toutes les villes, à jouer dans la page. Limites d'itch.io : 1 000 fichiers, 500 Mo (573 fichiers et 64 Mo le 25/12, huit villes).
   - `node outils/itch/construire.mjs pc edimbourg <dossier>` : une ou plusieurs villes entières pour Windows (162 Mo, dont l'essentiel est le navigateur embarqué, Electron). Une ville absente de la commande n'est pas dans le fichier.
+- `envoyer.js` : refait la démo dans Chrome, depuis le dépôt et la liste `demo.json` (écrite par `construire.mjs demo`), pour l'envoyer sans passer par le disque. Pousser d'abord `demo.json`.
 - `app/main.cjs` : la fenêtre de la version Windows. Le jeu y tourne à l'adresse `http://localhost/`, sans serveur, pour que le micro et la sauvegarde marchent.
 - `window.PV_EDITION`, écrit dans `config.js` par ce script, dit à `nouveau/moteur/jeu.js` quelles villes proposer. Absent sur le site : tout est proposé.
 
@@ -12,6 +13,7 @@
 
 - Un jeu qui se joue dans la page [ne peut recevoir que des dons](https://itch.io/docs/creators/html5) : seule la version à télécharger se vend.
 - Sur une même page, les prix par fichier sont des paliers : payer le prix d'une ville débloque [toutes celles qui coûtent autant ou moins](https://itch.io/t/1162533/how-to-set-different-prices-for-each-file-in-one-page). Pour vendre les villes une par une, il faut donc une page de vente par ville ; la page principale les présente et y mène.
+- La page annonce que c'est moins cher sur sa propre page (demande de l'utilisateur, 25/12) : ne la rendre publique qu'une fois cette boutique ouverte, sinon la phrase est fausse.
 - Rien n'est en vente. Prix à faire confirmer par l'utilisateur avant.
 
 ## Limites
