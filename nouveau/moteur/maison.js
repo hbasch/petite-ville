@@ -3,7 +3,7 @@
    Les meubles se gagnent dans l'histoire (pas {maison} d'un chapitre, gardés dans « chatter_maison ») ; on les retrouve ici, à placer, avec la mission et la phrase qui les ont fait gagner.
    Le reste vient du potager (l'hôte échange les récoltes) et du jeu de Maya.
    Arroser, c'est réviser : chaque plante porte quelques mots, à redire le jour même puis 1, 3, 7 et 14 jours après. Rien ne meurt jamais. */
-import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { commun, lireLumiere, lumiere, COURBE } from './habitants.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as AC from './achats.js';
+import * as T from './lib/three.module.min.js'; import { lireImage } from './decor.js'; import { commun, lireLumiere, lumiere, GEO_MEUBLE as GEO, matMeuble as matRond } from './habitants.js'; import * as IU from './interface.js'; import * as CH from './chapitre.js'; import * as AC from './achats.js';
 const $ = s => document.querySelector(s), json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
@@ -65,7 +65,6 @@ export function quitter() { if (!V) return; arreter(); vider(M3); vider(P3); J.s
 function vider(l) { for (const m of l.splice(0)) { G.remove(m); m.material.dispose(); if (m.rond) { G.remove(m.rond); } } }
 
 /* ---------- dessiner les meubles posés ---------- */
-const GEO = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), matRond = new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 q; ' + COURBE + ' void main(){ q = uv*2. - 1.; vec4 w = modelMatrix*vec4(position, 1.); w.y -= courber(w.z); gl_Position = projectionMatrix*coller(viewMatrix*w); }', uniforms: { courbe: commun.courbe }, fragmentShader: 'varying vec2 q; void main(){ vec2 a = smoothstep(vec2(1.), vec2(.55), abs(q)); gl_FragColor = vec4(.10, .06, .07, a.x*a.y*.5); }' });
 const matPlace = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { c: { value: new T.Color() } }, vertexShader: 'varying vec2 q; void main(){ q = uv*2. - 1.; gl_Position = projectionMatrix*viewMatrix*modelMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 q; uniform vec3 c; void main(){ float b = max(abs(q.x), abs(q.y)); gl_FragColor = vec4(c, b > .93 ? .95 : .28); }' }), place = new T.Mesh(GEO, matPlace); place.renderOrder = 30; place.frustumCulled = false;
 const teinte = (o, c) => new T.Color(X.couleurs[c || S.couleurs[o] || COULEUR[o]]?.teinte || '#ece3d0');
 const modele = o => X.objets[o]?.modele || o; /* une ville peut donner sa propre forme à un objet : le lit est un matelas à Montmartre */

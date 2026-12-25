@@ -12,6 +12,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **L'histoire** : le matin de Noël, le dernier paquet de Birgitta n'a plus de nom. On demande à toute la place « Är det till dig? » (« C'est pour toi ? »). Tous disent non et tous parlent de trois heures ; Misse vole le paquet et le rend contre une brioche ; Leo est seul, on l'invite. À trois heures, la table de six devient une table de sept, et le paquet est pour le joueur : des moufles rouges, parce qu'il habite la place. Deux dernières scènes sans aide.
 - **Ce qu'on apprend** : une trentaine de mots, compter jusqu'à dix, l'heure, à qui et de qui, où on habite, inviter, froid et chaud. Dix phrases à retrouver, 34 phrases aux bougies.
 - **Nouveau dans le jeu** : Misse est un vrai chat roux animé, dans les deux chapitres ; le paquet et les moufles se voient dans les mains ; pendant un dialogue, la caméra évite les sapins, les étals et le puits, dans toutes les villes.
+- **La table de fête** : le soir, une vraie table devant le café, six chaises et six bougies allumées ; la septième chaise, bleue, et la septième bougie arrivent quand on invite Leo ; le paquet attend au milieu, puis on le retrouve en moufles. Elle peut servir aux dîners des autres villes (`nouveau/LISEZMOI.md`, « La tablée »). On s'approche au plus près d'un habitant assis derrière.
 - **Voix** : aucun crédit. 28 phrases reprennent un enregistrement du chapitre 1 (7 découpées dans une phrase plus longue), 53 restent muettes. Les enregistrer coûterait environ 650 crédits : à lui de le dire.
 - Vérifié : les deux chapitres joués en entier par script, chaque dialogue du chapitre 2 regardé sur ordinateur et au format téléphone. **Pas essayé** : vrai iPhone, micro avec une vraie voix suédoise.
 - Pour la suite, idée de Claude, pas encore proposée : l'horloge de la place s'est arrêtée à trois heures ; la réparer avant le Nouvel An ferait le chapitre 3.
@@ -131,7 +132,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
   - Sa partie commencée est gardée. « Rejouer le chapitre », sur la carte de fin et maintenant dans les réglages (dans toutes les villes), montre les exercices depuis le début.
 - **Voix** : seulement les habitants (sa décision du 24/12), 79 répliques, environ 906 crédits. Les phrases du joueur restent écrites. Voix et méthode : `outils/voix/CASTING.md`.
 - Textes : `histoires/stockholm-1.md` et `stockholm-1-bavardages.md`, écrits par Claude, sans relecture par un Suédois.
-- Pas fait : maison à meubler à Stockholm, chapitre 2, essai sur un vrai iPhone, micro en suédois avec une vraie voix.
+- Pas fait : maison à meubler à Stockholm, essai sur un vrai iPhone, micro en suédois avec une vraie voix.
 
 ## 24/12 : le français pour un joueur turc
 

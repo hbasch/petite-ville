@@ -6,7 +6,7 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 | Dossier | Contenu |
 |---|---|
-| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `interface.js` (texte qui s'écrit, petits sons, réglages, invitation à parler : il suit le jeu en observant la page), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
+| `moteur/` | `jeu.js` (boucle, caméra, dialogues, commandes), `decor.js` (la ville en 3D, son ombre, les trois styles), `habitants.js` (squelette, yeux, lumière, animation), `chemin.js` (où marcher), `tablee.js` (table, chaises et bougies d'une fête), `interface.js` (texte qui s'écrit, petits sons, réglages, invitation à parler : il suit le jeu en observant la page), `micro.js` (enregistre la phrase et l'envoie à la fonction Supabase « ecoute »), `comprendre.js` (quelle réponse a été dite) |
 | `villes/<ville>/` | `ville.json` écrit à la main (langue, **style**, habitants, promeneurs, départ) ; `decor.bin`, `decor3d.json`, `decor.json` et `*-lumiere.png` sont fabriqués par l'atelier |
 | `langues/<code>.json` | répliques, `aide` (traductions par langue du joueur), mots, voix. `interface.json` : textes d'interface |
 | `histoires/` | étapes et enchaînement des dialogues, sans texte |
@@ -27,9 +27,11 @@ Ouvrir `index.html` par un serveur (`npx http-server nouveau`). Adresse directe 
 
 **Le calendrier.** `{barre: [5], faux}` fait barrer des jours (0 = lundi), qui restent barrés d'une étape à l'autre ; `{reste: 4}` fait toucher le seul jour libre. Les noms des jours viennent du navigateur, dans la langue apprise.
 
-**Arriver en courant.** `{fuit: id, de, vers}` fait partir un habitant en courant ; avec `reste: 1`, il arrive au contraire et reste là, sans fermer la conversation. `de` et `vers` acceptent `[x, y]` ou `[repère, dx, dy]`. Au soir d'un dîner, laisser un passage d'environ 1 m entre les invités : l'essai dit « INACCESSIBLE » sinon.
+**Arriver en courant.** `{fuit: id, de, vers}` fait partir un habitant en courant ; avec `reste: 1`, il arrive au contraire et reste là, sans fermer la conversation. `de` et `vers` acceptent `[x, y]` ou `[repère, dx, dy]`. Au soir d'un dîner, laisser un passage d'environ 1 m entre les invités. Un habitant qu'on ne peut pas rejoindre (derrière une table) est approché au plus près ; au-delà de 2,6 m on ne peut plus lui parler, et l'essai dit « INACCESSIBLE ».
 
 **Porter un objet, prendre une pose.** `tient: {id: "paquet" | "moufles" | null}` met un objet dans les mains d'un habitant, du joueur (`joueur`) ou dans la gueule d'un chat ; `place: {chat: [x, y, cap, "mange"]}` donne au quatrième rang l'attitude d'un chat (`moteur/minou.js`). Les deux s'écrivent dans l'étape (relus quand on reprend la partie) ou parmi les pas (tout de suite). Un nouvel objet se dessine dans `tenir()` (`moteur/habitants.js`). Une scène du soir garde `soir: true` à chacune de ses étapes, sinon il refait jour quand on recharge la page.
+
+**La tablée.** `tables: {nom: [[objet, x, y, cap, couleur], …]}`, à la racine du déroulé, décrit ce qu'une scène pose sur la place : `table` (2,70 m, nappe, assiettes et brioches), `chaise` (`rouge`, `blanc` ou `bleu`), `bougie` (même choix, posée sur la nappe et allumée) et `paquet`. Une liste peut en reprendre une autre par son nom. `dresse: "nom"` la montre, dans l'étape (retrouvée quand on reprend la partie ou qu'on sort d'un magasin) ou parmi les pas (la septième chaise arrive sous les yeux du joueur) ; `dresse: null` range tout. Le soir, les bougies éclairent la table et les visages. On ne marche pas à travers la table ni les chaises : garder 1 m libre devant pour s'approcher de ceux qui sont derrière. Moteur : `moteur/tablee.js` ; modèles : `atelier/fete.py`, puis `cuire.py fete <dossier> 48` et `ranger.py <dossier> fete ../maisons/fete` (10 s). Exemple : `stockholm-2.json`, étapes 8 à 11. Elle peut servir aux dîners des autres villes.
 
 **Un chat dans l'histoire.** `felin: true` dans `personnages.json` : le personnage a le squelette des chats (`minou.glb`), une `robe`, une `pose`, et miaule au lieu de parler. Misse, à Stockholm, est le premier ; ses répliques sont dans les `.md` comme les autres (`'Misse': 'chat'` dans `QUI`).
 
@@ -69,7 +71,7 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
 
-Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de plus de 0,7 m : sapin, étal, puits) se trouve entre elle et l'habitant, et le joueur se place en conséquence (`bouche()`, `angle()` et `cote()` dans `jeu.js`). Le reste se règle dans l'histoire : ne pas placer un habitant juste derrière un arbre ou un étal.
+Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de plus de 0,7 m : sapin, étal, puits) se trouve entre elle et l'habitant, et le joueur se place en conséquence (`bouche()`, `angle()` et `cote()` dans `jeu.js`). Si les deux côtés sont gênés, elle prend celui qui l'est le moins. Le reste se règle dans l'histoire : ne pas placer un habitant juste derrière un arbre ou un étal.
 
 ## L'interface
 
