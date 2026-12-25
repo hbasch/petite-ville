@@ -39,17 +39,17 @@ jobs:
         run: |
           open "appli/Chatterville Montmartre.app"; sleep 15; pgrep -fl "Chatterville Montmartre.app/Contents" | sed 's/ --.*//'; pkill -f "MacOS/Chatterville"; sleep 2
           npm i --no-save --no-package-lock playwright-core@1.56.1 >/dev/null
-      # les Mac de test n'ont pas toujours de carte graphique : on regarde d'abord sans rien forcer, puis avec le rendu par le processeur
+      # un Mac de test sans carte graphique n'affiche aucune ville : on le prouve avec Electron d'origine, sans le jeu, avant de sauter la partie
       - name: Ce qui s'affiche
-        if: always()
         env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core' }
         run: |
-          P="$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"; S="--enable-unsafe-swiftshader --ignore-gpu-blocklist"
-          for o in "" "$S --use-gl=angle --use-angle=swiftshader" "$S --use-gl=angle --use-angle=swiftshader --disable-gpu-sandbox --in-process-gpu" "$S --use-gl=angle --use-angle=metal" "$S --use-gl=angle --use-angle=gl"; do
-            echo "=== options : $o"; if node outils/itch/mac/etat.cjs "$P" $o; then echo "OPTIONS=$o" >> "$GITHUB_ENV"; exit 0; fi
-          done; exit 1
+          if node outils/itch/mac/etat.cjs "$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"; then echo "JOUER=1" >> "$GITHUB_ENV"; exit 0; fi
+          ditto -xk "$(find "$TMPDIR" /tmp -name 'electron-v*-darwin-*.zip' 2>/dev/null | head -1)" origine
+          node outils/itch/mac/etat.cjs --origine "$PWD/origine/Electron.app/Contents/MacOS/Electron" || { echo "::error::Electron d'origine affiche la 3D ici, pas le jeu"; exit 1; }
+          echo "::warning::Ce Mac n'a pas de 3D, même sans le jeu : ville et chapitres non essayés"
       - name: Jouer les trois chapitres
-        env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core' }
+        if: env.JOUER == '1'
+        env: { PLAYWRIGHT: '${{ github.workspace }}/node_modules/playwright-core', OPTIONS: '' }
         run: |
           export APPLI="$PWD/appli/Chatterville Montmartre.app/Contents/MacOS/Chatterville"
           for c in 1 2 3; do node nouveau/atelier/essais/chapitres.js paris-$c 0 en; done
