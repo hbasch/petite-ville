@@ -15,7 +15,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const ORIGINS = ['https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://chatterville.com', 'https://www.chatterville.com', 'http://localhost', 'http://127.0.0.1'];
+const ORIGINS = ['https://hadrienbasch.com', 'https://www.hadrienbasch.com', 'https://boutique.hadrienbasch.com', 'http://localhost', 'http://127.0.0.1'];
 const PRIX = 799, DEVISE = 'eur'; // en centimes, toutes taxes comprises ; à garder d'accord avec boutique/config.js
 const VILLES: Record<string, string> = { edimbourg: 'Edinburgh', coyoacan: 'Coyoacán', paris: 'Montmartre', perouse: 'Perugia', paraty: 'Paraty', suzhou: 'Suzhou', stockholm: 'Stockholm', istanbul: 'Istanbul' };
 const STRIPE = Deno.env.get('STRIPE_URL') || 'https://api.stripe.com'; // remplaçable pour les essais

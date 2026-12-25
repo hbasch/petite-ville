@@ -25,6 +25,18 @@ Ouvrir https://hadrienbasch.com/chatterville/play/?boutique : le bouton d'achat 
 
 Textes en anglais, français et espagnol, villes et nombre de missions : `textes.js`. Brancher Stripe : `supabase/LISEZMOI.md`, « La boutique ».
 
+## L'adresse de la boutique : boutique.hadrienbasch.com
+
+Choix de l'utilisateur, 25/12, 23 h 24. Pas encore installée. Le dossier `boutique/` est publié tel quel par Cloudflare Pages, qui le remet à jour à chaque changement de `main`. Les serveurs de noms de hadrienbasch.com ne changent pas.
+
+1. https://dash.cloudflare.com , « Workers & Pages », créer une application, puis suivre le lien vers Pages et « Import an existing Git repository ». Choisir `hbasch/petite-ville`, donner accès à ce dépôt seulement.
+2. Réglages : branche `main`, commande de fabrication `exit 0`, dossier publié (« Build output directory ») `boutique`. L'adresse obtenue finit par `.pages.dev`.
+3. Dans le projet, « Custom domains », « Set up a custom domain », `boutique.hadrienbasch.com`. **Avant** l'étape 4, sinon l'adresse répond par une erreur 522.
+4. Là où se gèrent les DNS de hadrienbasch.com : un enregistrement CNAME, nom `boutique`, valeur : l'adresse en `.pages.dev`.
+5. Claude vérifie, puis change `adresse` dans `config.js` ; `BOUTIQUE_URL` = `https://boutique.hadrienbasch.com/` dans les secrets Supabase quand Stripe est branché.
+
+Sources : [HTML simple](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/), [domaine](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+
 ## Vérifier
 
 - `PG=postgresql://… node outils/tests/boutique.mjs` : la vraie fonction et le vrai SQL, avec un faux Stripe.
@@ -32,7 +44,7 @@ Textes en anglais, français et espagnol, villes et nombre de missions : `textes
 
 ## Avant d'ouvrir pour de vrai
 
-- **Un autre hébergeur** : GitHub Pages interdit les sites de vente. Cloudflare conseillé, avec un nom de domaine. Poser ensuite `BOUTIQUE_URL` et changer `adresse` dans `config.js`.
+- **Un autre hébergeur** : GitHub Pages interdit les sites de vente. Voir « L'adresse de la boutique ».
 - **Sortir les chapitres 2 et 3 du dépôt public** et ne les servir qu'aux acheteurs. Aujourd'hui l'achat ouvre le bouton, il ne protège pas les fichiers, et `?complet` ouvre tout.
 - **Compléter `mentions.html`** (surligné) : SIRET, adresse, e-mail, hébergeur, médiateur. Faire confirmer la règle de remboursement de 14 jours par l'utilisateur.
 - Voix finies, licences Suno et Meshy vérifiées, clé Stripe réelle, un vrai achat et un vrai remboursement, essai sur un vrai iPhone.
