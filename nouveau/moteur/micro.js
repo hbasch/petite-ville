@@ -1,5 +1,5 @@
 /* Le micro du jeu d'origine (app.js), rangé dans un module : la page enregistre la phrase, coupe au silence, puis l'envoie à la
-   fonction Supabase « ecoute », qui garde la clé ElevenLabs et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert.
+   fonction Supabase « ecoute », qui garde les clés (Google, ElevenLabs) et renvoie le texte. Aucune clé secrète ici : seule la clé publique de ../config.js sert.
    Quand ce service refuse, la reconnaissance du navigateur prend la suite (navigateur.js) ; s'il n'en a pas, le bouton du micro disparaît le temps de la panne. */
 import * as NAV from './navigateur.js';
 const CFG = window.PV_CONFIG || {}, SILENCE = 1100; /* ms de silence qui terminent la phrase : un débutant hésite, on ne coupe pas trop tôt */
@@ -57,7 +57,7 @@ export function ecouter({ langue, phrases, etat }) {
     try {
       const t = setTimeout(() => abandon.abort(), 15000), r = await fetch(CFG.url + '/functions/v1/ecoute', { method: 'POST', headers: { Authorization: 'Bearer ' + await cle, apikey: CFG.key }, body: f, signal: abandon.signal }); const d = await r.json().catch(() => ({})); clearTimeout(t);
       if (r.status === 401) { oublier(); return { erreur: 'reseau' }; }
-      /* 401 ou 402 chez ElevenLabs = plus de crédits ou clé refusée : cela dure ; le reste passe souvent tout seul */
+      /* 401 ou 402 du service = plus de crédits ou clé refusée : cela dure ; le reste passe souvent tout seul */
       if (!r.ok) { console.warn('écoute', r.status, d.error, d.status || ''); return r.status === 429 ? relayer(HEURE, 'quota') : relayer(/^40[123]$/.test(d.status) ? HEURE : HEURE / 6, 'pause'); }
       rates = 0; const texte = String(d.text || '').trim(); return texte ? { texte } : { erreur: 'rien' };
     } catch (e) { if (mort) return { erreur: 'annule' }; console.warn('écoute', e.message); return ++rates < 2 ? { erreur: 'reseau' } : (rates = 0, relayer(HEURE / 6, 'pause')); }

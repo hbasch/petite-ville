@@ -54,5 +54,14 @@
 <p id="aide"><span class="clavier"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span data-t="marcher"></span><kbd>E</kbd><span data-t="parler"></span><kbd class="large" data-t="molette"></kbd><span data-t="zoom"></span></span><span class="doigt" data-t="toucher"></span></p>
 <div id="charge" class="la"><b>Chatterville</b><span><i></i><i></i><i></i></span></div>
 <script src="../config.js"></script>
-<!-- un module qui n'arrive pas : on recharge, trois fois au plus -->
-<script type="module" src="moteur/jeu.js" onload="sessionStorage.removeItem('recharge')" onerror="const n=+sessionStorage.recharge||0;if(n<3){sessionStorage.recharge=n+1;setTimeout(()=>location.reload(),600*(n+1))}"></script></body></html>
+<script>
+/* Le site laisse le navigateur garder ses fichiers dix minutes : on fait d'abord vérifier le moteur et les textes, sinon une correction tout juste mise
+   en ligne n'arrive pas, ou pire, à moitié. Un fichier inchangé ne se retélécharge pas. Nouveau module : l'ajouter à la liste (atelier/essais/fraicheur.mjs le vérifie). */
+(async () => {
+  const l = 'achats ambiance apprendre boutique chapitre chats chemin comprendre decor habitants interface jeu maison micro minou navigateur objets reseau sac tablee'.split(' ').map(m => 'moteur/' + m + '.js').concat('langues/interface.json');
+  await Promise.race([Promise.allSettled(l.map(u => fetch(u, { cache: 'no-cache' }).then(r => r.arrayBuffer()))), new Promise(r => setTimeout(r, 4000))]);
+  /* un module qui n'arrive pas : on recharge, trois fois au plus */
+  const s = document.createElement('script'); s.type = 'module'; s.src = 'moteur/jeu.js'; s.onload = () => sessionStorage.removeItem('recharge');
+  s.onerror = () => { const n = +sessionStorage.recharge || 0; if (n < 3) { sessionStorage.recharge = n + 1; setTimeout(() => location.reload(), 600 * (n + 1)); } }; document.body.append(s);
+})();
+</script></body></html>
