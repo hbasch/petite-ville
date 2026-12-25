@@ -115,7 +115,13 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 
 - `moteur/reseau.js` redemande trois fois un fichier du jeu qui n'arrive pas (503 vus deux fois en essayant le site) ; si c'est un module, `index.html` recharge la page, trois fois au plus.
 
-Sur le site : il suffit que `nouveau/` soit sur `main` ; il est servi à https://hadrienbasch.com/petite-ville/nouveau/. Pour une page claude.ai :
+Sur le site : il suffit que `nouveau/` soit sur `main` ; le jeu s'ouvre à **https://hadrienbasch.com/chatterville/play/** (page de présentation : https://hadrienbasch.com/chatterville/).
+
+- Cette adresse est une petite page du dépôt `hbasch.github.io` (`chatterville/play/index.html`) : elle prend `nouveau/index.html` à chaque visite et l'affiche avec `<base href="/petite-ville/nouveau/">`. Rien à recopier quand le jeu change, mais **`nouveau/` ne doit être ni déplacé ni renommé** sans changer cette page.
+- L'ancien lien `/petite-ville/nouveau/` mène à la nouvelle adresse et garde la ville (`#paris-gouache-soir`).
+- À cause de `<base>`, un lien ou un `replaceState` en `'#…'` seul partirait vers l'ancienne adresse : écrire `location.pathname + location.search + '#…'`.
+
+Pour une page claude.ai :
 
 `sh nouveau/atelier/publier.sh <dossier de sortie>` prépare une copie sans l'atelier, avec les modèles 3D dans un seul fichier `personnages/modeles.json` (certains hébergeurs refusent les `.glb`).
 
