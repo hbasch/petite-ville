@@ -42,7 +42,7 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 | 15 | Communication | Site de présentation (`site/`), campagne Instagram et YouTube | Accord de l'utilisateur avant toute publication | **8/12** : site et plan prêts, rien publié ; bloquants : iPhone, voix offre gratuite, relecture polonais |
 
 ## Boutique sur son propre site (25/12)
-Construite en mode test (`boutique/`), 7,99 € la ville. Vérification : il finit un chapitre 1 avec `?boutique`, « achète » la ville et arrive au chapitre 2 sur son iPhone. En attente de l'utilisateur : Stripe en test, nom de domaine. Avant l'ouverture : `boutique/LISEZMOI.md`.
+Construite en mode test (`boutique/`), 7,99 € la ville. Vérification : il finit un chapitre 1 avec `?boutique`, « achète » la ville et arrive au chapitre 2 sur son iPhone. En attente de l'utilisateur : Stripe en test, installation de boutique.hadrienbasch.com chez Cloudflare. Avant l'ouverture : `boutique/LISEZMOI.md`.
 
 ## Vente sur itch.io (25/12)
 Texte, images, démo et essai Windows prêts (`outils/itch/`). En attente de l'utilisateur : prix, licences Suno et Meshy, essai sur son PC.
