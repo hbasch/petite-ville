@@ -8,7 +8,7 @@ const binaire = async url => { if (document.documentElement.dataset.modeles === 
 /*                  rugosité, échelle du grain, force du grain, métal */
 const MAT = { mat: [.75, 6, .10, 0], crepi: [.9, 3, .13, 0], pierre: [.85, 9, .2, 0], pave: [.55, 7, .2, 0], bois: [.5, 5, .1, 0], peinture: [.32, 4, .05, 0], metal: [.35, 5, .1, .8], ardoise: [.5, 8, .2, 0], zinc: [.42, 2, .12, .55], tissu: [.9, 14, .06, 0], feuille: [.6, 1, .05, 0], terre: [.95, 5, .3, 0], roche: [.9, .35, .35, 0], vitre: [.06, 1, 0, 0], vitre_allumee: [.1, 1, 0, 0], lueur: [.1, 1, 0, 0], interieur: [.1, 1, 0, 0], objet: [.45, 4, .03, 0] };
 function grain() { const n = 256, d = new Uint8Array(n * n * 4); let s = 7; const h = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let c = 0; c < 2; c++) { const f = new Float32Array(n * n); for (const [p, a] of [[8, .5], [16, .3], [32, .22], [64, .16], [128, .1]]) { const g = Array.from({ length: p * p }, h); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n * p, v = y / n * p, i = u | 0, j = v | 0, q = t => t * t * (3 - 2 * t), a1 = q(u - i), b1 = q(v - j), G = (I, J) => g[(J % p) * p + I % p]; f[y * n + x] += a * ((G(i, j) * (1 - a1) + G(i + 1, j) * a1) * (1 - b1) + (G(i, j + 1) * (1 - a1) + G(i + 1, j + 1) * a1) * b1); } } for (let i = 0; i < n * n; i++) d[i * 4 + c] = Math.max(0, Math.min(255, (f[i] / 1.28 - .5) * 420 + 128)); } const t = new T.DataTexture(d, n, n); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; }
-const SOMMET = `${NUAGE} varying float vO; attribute vec4 c, j, s; uniform vec4 mp[18]; uniform float fv[18]; uniform float kj, ks, E, soir, style; uniform mat4 versSoleil; varying vec3 vP, vN, vA, vG; varying vec4 vS; flat varying vec4 vM; flat varying float vE, vI; ${COURBE}
+const SOMMET = `${NUAGE} varying float vO; attribute vec4 c, j, s; uniform vec4 mp[18]; uniform float fv[18]; uniform float kj, ks, E, soir, style; uniform mat4 versSoleil; varying vec3 vP, vN, vA, vG; varying vec4 vS; flat varying vec4 vM; flat varying float vE, vI, vH; ${COURBE}
 #ifdef MEUBLE
 uniform vec3 centre, teinte, ambJ, ambS; uniform float vif;
 #endif
@@ -16,7 +16,7 @@ void main(){ vec4 w = vec4(position * E, 1.); vec3 n0 = normal;
 #ifdef MEUBLE
 w = modelMatrix * vec4(w.xyz - centre, 1.); n0 = normalize(mat3(modelMatrix) * normal);
 #endif
- int i = int(c.a*255. + .5); vM = mp[i]; vE = fv[i]; vI = float(i); vP = w.xyz; vN = n0; vA = pow(c.rgb, vec3(2.2)); vG = mix(j.rgb*j.rgb*kj, s.rgb*s.rgb*s.rgb*ks, soir); vS = versSoleil * vec4(w.xyz + n0*.03, 1.);
+ int i = int(c.a*255. + .5); vM = mp[i]; vE = fv[i]; vI = float(i); vH = fract(sin(dot(c.rgb, vec3(127.1, 311.7, 74.7)))*4375.85); vP = w.xyz; vN = n0; vA = pow(c.rgb, vec3(2.2)); vG = mix(j.rgb*j.rgb*kj, s.rgb*s.rgb*s.rgb*ks, soir); vS = versSoleil * vec4(w.xyz + n0*.03, 1.);
 #ifdef MEUBLE
 /* un gris pur de tissu ou de peinture prend la couleur choisie par le joueur ; la lumière est celle de l'endroit où le meuble est posé */
 if ((i == 5 || i == 9) && c.r < .96 && abs(c.r - c.g) < .006 && abs(c.g - c.b) < .006) vA = teinte * min(1.25, vA.r/.62); vG = j.rgb*j.rgb*kj/.95*mix(ambJ, ambS, soir) + vif*.35;
@@ -28,7 +28,7 @@ if ((i == 5 || i == 9) && c.r < .96 && abs(c.r - c.g) < .006 && abs(c.g - c.b) <
   else if (i == 9) w.xy += vec2(sin(temps*2.1 + w.x*2.3), cos(temps*2.6 + w.x*3.1))*.016;
  }
  w.y -= courber(w.z); gl_Position = projectionMatrix * viewMatrix * w; }`;
-const PEINT = `uniform sampler2D bruit; uniform float dehors, temps; varying float vO; uniform vec3 soleil, solC, brume, cielH, oeil, coupe; uniform float expo, style, soir, ref, voile, rayon, mousse, humide; uniform vec3 paveM; uniform vec2 ecran; varying vec3 vP, vN, vA, vG; flat varying vec4 vM; flat varying float vE, vI;
+const PEINT = `uniform sampler2D bruit; uniform float dehors, temps; varying float vO; uniform vec3 soleil, solC, brume, cielH, oeil, coupe; uniform float expo, style, soir, ref, voile, rayon, mousse, humide; uniform vec3 paveM; uniform vec2 ecran; varying vec3 vP, vN, vA, vG; flat varying vec4 vM; flat varying float vE, vI, vH;
 #ifdef MAISON
 uniform vec4 lam[4];
 #endif
@@ -37,7 +37,8 @@ vec3 neutre(vec3 c){ float m = min(c.r, min(c.g, c.b)); c -= m < .08 ? m - 6.25*
 ${OMBRE}
 void main(){
   /* ce qui passe entre la caméra et ton personnage s'ajoure */
-  vec3 a = coupe - oeil; float t = dot(vP - oeil, a)/dot(a, a); if (t < .93 && vP.y > .35) { float d = length(vP - oeil - a*t), k = smoothstep(.95, .6, d/rayon); if (k > 0. && fract(52.9829*fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584)))) < k) discard; }
+  vec3 a = coupe - oeil; float t = dot(vP - oeil, a)/dot(a, a); if (t < .93 && vP.y > .35) { float d = length(vP - oeil - a*t), k = smoothstep(.95, .6, d/rayon); if (k > 0.) { /* un feuillage s'éclaircit feuille par feuille ; le reste en pointillé, ou d'une coupe nette sur l'affiche, dont le trait cernerait chaque point */
+    float s = vI > 9.5 && vI < 10.5 ? vH : style > .5 && style < 1.5 ? .5 : fract(52.9829*fract(dot(floor(gl_FragCoord.xy), vec2(.06711, .00584)))); if (s < k) discard; } }
   vec3 n = normalize(vN), v = normalize(oeil - vP); bool feuille = vI > 9.5 && vI < 10.5, tissu = vI > 8.5 && vI < 9.5; if ((feuille || tissu) && dot(n, v) < 0.) n = -n;
   vec3 b = abs(n); vec2 u = b.y > max(b.x, b.z) ? vP.xz : b.z > b.x ? vP.xy : vP.zy; vec2 g = texture2D(bruit, u*vM.y*.055).rg*2. - 1., g2 = texture2D(bruit, u*vM.y*.21).rg*2. - 1.;
   vec3 alb = vA*(1. + g.x*vM.z*1.1 + g2.x*vM.z*.7); bool sol_ = false; float flaque = 0.;
@@ -46,7 +47,7 @@ void main(){
     if (sol_) { /* le sol : pavés plus calmes au loin, grandes nappes claires et sombres, mousse dans les joints */
       vec2 nn = texture2D(bruit, vP.xz*.021 + .37).rg; float na = nn.r, mo = smoothstep(.42, .72, na*.5 + nn.g*.52)*mousse; if (soir > .5) flaque = smoothstep(.50, .66, nn.g)*humide;
       if (pv) { alb = mix(alb, paveM*(.55 + .45*lu(alb)/max(.02, lu(paveM))), .08 + .40*smoothstep(10., 28., length(oeil - vP))); alb *= mix(vec3(.93, .96, 1.03), vec3(1.20, 1.14, 1.05), smoothstep(.25, .75, na)); alb = mix(alb, vec3(.12, .17, .055), mo*(1. - smoothstep(.35, .95, n.y))*.4); }
-      else alb = mix(alb, vec3(.105, .155, .045), mo*.85); }
+      else alb = mix(mix(alb, vec3(.105, .155, .045), mo*.85), paveM*1.5, .55*smoothstep(10., 30., length(oeil - vP))); }
   }
   float nl = dot(n, soleil) + (g2.y + g.y)*vM.z*.22, sh = soir > .5 ? 0. : ombre()*vO; vec3 so = solC*(1. - soir)*sh, sol = so*max(nl, 0.); if (feuille) sol += so*max(-nl, 0.)*vec3(.5, .55, .2) + so*.08;
   vec3 li = vG*mix(vec3(.84, .91, 1.14), vec3(1.), style < .5 && dehors > .5 && soir < .5 ? sh : 1.) + sol;
@@ -54,11 +55,12 @@ void main(){
   if (soir > .5) for (int i = 0; i < 4; i++) { vec3 a = lam[i].xyz - vP; float q = dot(a, a); li += vec3(1., .62, .30)*lam[i].w*max(0., .25 + .75*dot(n, a/sqrt(q + .001)))/(.35 + q); }
 #endif
   if (sol_ && soir > .5) { float l = lu(vG); li = mix(vec3(l), li, .74); }
-  float loin = clamp((-vP.z - 9.)/34., 0., 1.)*voile; vec3 c; float em = vE;
+  /* le fond des vitrines : l'ampoule est en haut, le bas s'assombrit */
+  float loin = clamp((-vP.z - 9.)/34., 0., 1.)*voile; vec3 c, vL_ = vA; float em = vE; if (dehors > .5 && vI > 13.5 && vI < 14.5) vL_ *= mix(.72, 1.1, soir*smoothstep(.8, 2.2, vP.y) + 1. - soir); if (dehors > .5 && vI > 15.5 && vI < 16.5) vL_ *= mix(vec3(.40, .33, .27), vec3(1.16, 1.12, 1.02), smoothstep(.55, 2.35, vP.y + g2.x*.10))*(1. + g.x*.16);
   if (style > .5 && style < 1.5) { /* affiche : aplats et ombre franche colorée */
     float q = lu(li)/ref; float e1 = soir > .5 ? smoothstep(.5, .7, q) : smoothstep(.30, .345, q), e2 = soir > .5 ? smoothstep(.05, .11, q) : smoothstep(.07, .10, q); if (soir > .5) e1 *= step(-13., vP.z); vec3 w = pow(vA*(1. + g.x*vM.z*.35), vec3(.4545)); float l = lu(w); w = pow(clamp(l + (w - l)*1.42, 0., 1.), vec3(.86));
     vec3 o = mix(vec3(.60,.56,.80), vec3(.44,.40,.74), soir), nu = mix(vec3(.38,.32,.62), vec3(.28,.26,.56), soir), p = mix(vec3(1.06,1.,.9), vec3(1.,.74,.62), soir); c = w*mix(nu, mix(o, p, e1), e2);
-    if (em > 0.) { vec3 x = pow(neutre(vA*em), vec3(.4545)); float y = lu(x); c = mix(c, clamp(y + (x - y)*1.3 + .12*soir, 0., 1.), smoothstep(.10, .14, lu(vA*em))); } if (vI > 12.5 && vI < 13.5) c = mix(c, vec3(.55,.68,.8)*mix(1., .5, soir), step(.55, fract((vP.x + vP.y*.6)*.8))*.35);
+    if (em > 0.) { vec3 x = pow(neutre(vL_*em), vec3(.4545)); float y = lu(x); c = mix(c, clamp(y + (x - y)*1.3 + .12*soir, 0., 1.), smoothstep(.10, .14, lu(vA*em))); } if (vI > 12.5 && vI < 13.5) c = mix(c, vec3(.55,.68,.8)*mix(1., .5, soir), step(.55, fract((vP.x + vP.y*.6)*.8))*.35);
     vec3 br = pow(brume, vec3(.4545)); c = mix(c, br, floor(loin*4. + .5)/4.*.32); gl_FragColor = vec4(c, vI > 2.5 && vI < 3.5 ? 1. : n.x*.31 + n.y*.13 + .5); return; }
   float nv = max(dot(n, v), 0.); vec3 hv = normalize(v + soleil); float br = 1. - vM.x; c = alb*li*(1. - vM.w*.75);
   vec3 r = reflect(-v, n), env = mix(vG*.35, cielH*mix(1., .5, soir), smoothstep(-.15, .5, r.y))*mix(1., .75, soir); float fr = .04 + .96*pow(1. - nv, 5.);
@@ -72,7 +74,9 @@ void main(){
     if (vI < .5 && n.y > .9 && vP.y < .2 && vA.b > vA.r*2.) { /* la mer au loin */
       vec2 q = vP.xz*vec2(.02, .07); float a_ = texture2D(bruit, q + temps*vec2(.004, .003)).r, b_ = texture2D(bruit, q*1.6 - temps*vec2(.003, .005)).g; c *= .86 + .3*a_; c += smoothstep(.10, .0, abs(a_ - b_))*.24*mix(vec3(1.), vec3(.9, .5, .3), soir); }
   }
-  if (em > 0.) c = vA*em*(dehors > .5 && soir > .5 ? vec3(.80, .53, .27)*(.72 + .5*texture2D(bruit, vP.xy*.045).r) : vec3(1.));
+  if (em > 0.) c = vL_*em*(dehors > .5 && soir > .5 ? vec3(.80, .53, .27)*(.72 + .5*texture2D(bruit, vP.xy*.045).r) : vec3(1.));
+  if (dehors > .5 && soir < .5 && vI > 13.5 && vI < 14.5) { /* de jour, une vitre éclairée reste une vitre : le ciel y glisse en biais, la pièce chaude est derrière */
+float q = fract((vP.x*.62 + vP.y*.42 + r.x*1.6)*.85), ba = smoothstep(.12, .15, q)*(1. - smoothstep(.40, .43, q)) + smoothstep(.50, .53, q)*(1. - smoothstep(.57, .60, q)); c = c*mix(.7, 1.5, smoothstep(.7, 2.3, vP.y)) + cielH*(.012 + .13*ba)*(.6 + fr*2.); }
   c = mix(c, brume*mix(.95, .5, soir), loin*mix(.42, .5, soir)); c = pow(max(neutre(c*mix(style < .5 && dehors > .5 ? expo*1.13 : expo, 1.25, soir)), 0.), vec3(.4545)); if (style < .5 && dehors > .5) { float l = lu(c); c = l + (c - l)*1.10; }
   if (dehors > .5 && style < .5) { vec2 k = gl_FragCoord.xy/ecran - .5; c *= 1. - dot(k, k)*.34; }
   if (style > 1.5) { /* gouache : pigment, touches, ombres froides et lumières chaudes */
@@ -106,12 +110,14 @@ export class Decor {
     /* passe finale : trait à l'encre (affiche) ou touches de peinture (gouache) ; la maquette est dessinée directement */
     this.rt = null; this.post = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { im: { value: null }, pr: { value: null }, pl: { value: new T.Vector2(.5, 160) }, px: { value: new T.Vector2() }, ep: { value: 1 }, style: commun.style, bruit: this.u.bruit }, vertexShader: PLAN, fragmentShader: `varying vec2 q; uniform sampler2D im, bruit; uniform highp sampler2D pr; uniform vec2 px, pl; uniform float ep, style; float d[25], a[25];
       float z(vec2 u){ float d = texture2D(pr, u).r; return pl.x*pl.y/(pl.y - d*(pl.y - pl.x)); }
+      /* un point isolé bien plus loin que ses quatre voisins : un jour minuscule entre deux faces, qu'on rebouche au lieu de le cerner */
+      bool boucher(int i){ float m = max(max(d[i + 1], d[i - 1]), max(d[i + 5], d[i - 5])), k = min(min(d[i + 1], d[i - 1]), min(d[i + 5], d[i - 5])); if (d[i] < m*1.004 || m > k*1.01) return false; d[i] = (m + k)*.5; a[i] = a[i + 1]; return true; }
       /* le trait en un point : une cassure de la profondeur, ou de l'orientation des surfaces */
       float trait(int i){ float p = d[i], l = max(abs(d[i + 1] + d[i - 1] - 2.*p), abs(d[i + 5] + d[i - 5] - 2.*p))/p; if (a[i] > .97) return smoothstep(.02, .05, l)*.35*smoothstep(26., 9., p); float n = max(abs(a[i + 1] - a[i - 1]), abs(a[i + 5] - a[i - 5])); return max(smoothstep(.006, .02, l), smoothstep(.12, .3, n)*.6)*smoothstep(75., 25., p); }
       void main(){ if (style < 1.5) { vec4 c = texture2D(im, q);
           /* le trait est adouci avec celui des quatre points voisins : sans cela, il scintille dès que la caméra bouge */
           for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) if (abs(x) + abs(y) < 3) { vec2 u = q + vec2(x, y)*px*ep; int i = 12 + y*5 + x; d[i] = z(u); a[i] = texture2D(im, u).a; }
-          float t = trait(12)*.4 + (trait(11) + trait(13) + trait(7) + trait(17))*.15; gl_FragColor = vec4(mix(c.rgb, vec3(.12,.10,.26), min(1., t*1.15)*.85), 1.); return; }
+          if (boucher(12)) c.rgb = (texture2D(im, q + px).rgb + texture2D(im, q - px).rgb)*.5; boucher(11); boucher(13); boucher(7); boucher(17); float t = trait(12)*.4 + (trait(11) + trait(13) + trait(7) + trait(17))*.15; gl_FragColor = vec4(mix(c.rgb, vec3(.12,.10,.26), t*.85), 1.); return; }
         /* le pinceau suit la zone la plus calme autour du point : les bords restent nets */
         vec3 m[4]; vec3 s[4]; for (int i = 0; i < 4; i++) { m[i] = vec3(0.); s[i] = vec3(0.); } for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec3 c = texture2D(im, q + vec2(x, y)*px*ep).rgb; vec3 c2 = c*c; if (x <= 0 && y <= 0) { m[0] += c; s[0] += c2; } if (x >= 0 && y <= 0) { m[1] += c; s[1] += c2; } if (x <= 0 && y >= 0) { m[2] += c; s[2] += c2; } if (x >= 0 && y >= 0) { m[3] += c; s[3] += c2; } }
         vec3 o = vec3(0.); float w = 0.; for (int i = 0; i < 4; i++) { m[i] /= 9.; vec3 v = abs(s[i]/9. - m[i]*m[i]); float p = 1./(1e-4 + pow(v.r + v.g + v.b, 1.6)); o += m[i]*p; w += p; } o /= w; vec3 net = texture2D(im, q).rgb; o = mix(o, net, .5); float pa = texture2D(bruit, q/px/420.).r - .5; gl_FragColor = vec4(o*(1. + pa*.07), 1.); }` })); this.post.frustumCulled = false; this.sp = new T.Scene(); this.sp.add(this.post); this.cp = new T.Camera();
@@ -141,8 +147,8 @@ export class Decor {
   verdir({ P, C, J, S: so, N }, d, f) {
     const am = { mousse: .6, humide: .5, herbe: f.air === 'neige' ? 0 : 520, fleurs: ['#ffffff', '#f6d860'], ...(f.air === 'neige' ? { mousse: 0 } : {}), ...f.ambiance }; this.u.mousse.value = am.mousse; this.u.humide.value = am.humide;
     /* couleur moyenne des pavés, et lumière du sol par case de 50 cm */
-    const n = P.length / 4, E = this.I.echelle / 32767, X0 = -26, Z0 = -10, W = 104, H = 44, g = new Float32Array(W * H * 7), m = [0, 0, 0]; let k = 0;
-    for (let i = 0; i < n; i++) { const a = i * 4; if (C[a + 3] !== 3 || N[a + 1] < 100) continue; for (let c = 0; c < 3; c++) m[c] += (C[a + c] / 255) ** 2.2; k++; const x = Math.floor((P[a] * E - X0) * 2), z = Math.floor((P[a + 2] * E - Z0) * 2); if (x < 0 || z < 0 || x >= W || z >= H) continue; const q = (z * W + x) * 7; g[q + 6]++; for (let c = 0; c < 3; c++) { g[q + c] += J[a + c]; g[q + 3 + c] += so[a + c]; } }
+    const n = P.length / 4, E = this.I.echelle / 32767, X0 = -26, Z0 = -10, W = 104, H = 44, g = new Float32Array(W * H * 7), haut = new Float32Array(W * H), m = [0, 0, 0]; let k = 0;
+    for (let i = 0; i < n; i++) { const a = i * 4; if (C[a + 3] !== 3 || N[a + 1] < 100) continue; for (let c = 0; c < 3; c++) m[c] += (C[a + c] / 255) ** 2.2; k++; const x = Math.floor((P[a] * E - X0) * 2), z = Math.floor((P[a + 2] * E - Z0) * 2); if (x < 0 || z < 0 || x >= W || z >= H) continue; const q = (z * W + x) * 7; g[q + 6]++; haut[z * W + x] = Math.max(haut[z * W + x], P[a + 1] * E); for (let c = 0; c < 3; c++) { g[q + c] += J[a + c]; g[q + 3 + c] += so[a + c]; } }
     this.u.paveM.value.fromArray(m).multiplyScalar(1 / Math.max(1, k)); if (!am.herbe) return;
     let gr = 11; const al = () => (gr = (gr * 16807) % 2147483647) / 2147483647, entre = (a, b) => a + (b - a) * al(), lieux = [], VERTS = ['#5a8040', '#73994d', '#476b38', '#8aa85c'].map(c => new T.Color(c).convertLinearToSRGB()), FL = am.fleurs.map(c => new T.Color(c).convertLinearToSRGB());
     const pied = d.obstacles.filter(o => o[2] < .5 || (o[2] > .8 && o[2] < .99) || o[2] > 1.1), bord = []; for (const l of f.facades) for (let i = 0; i + 1 < l.length; i++) { const [a, b] = l[i], [c, e] = l[i + 1], L = Math.hypot(c - a, e - b); bord.push([a, b, (c - a) / L, (e - b) / L, L]); }
@@ -151,7 +157,21 @@ export class Decor {
     const p = [], no = [], co = [], jo = [], s_ = [], ix = [], point = (x, y, z, nx, ny, nz, c, o, e) => { p.push(x / this.I.echelle, y / this.I.echelle, z / this.I.echelle); no.push(nx, ny, nz); co.push(Math.min(1, c.r * o), Math.min(1, c.g * o), Math.min(1, c.b * o), 10 / 255); const n = g[e + 6]; jo.push(g[e] / n / 255, g[e + 1] / n / 255, g[e + 2] / n / 255); s_.push(g[e + 3] / n / 255, g[e + 4] / n / 255, g[e + 5] / n / 255); return p.length / 3 - 1; };
     for (const [x, y, e, t, fl] of lieux) { const z = -y, nb = 9 + Math.floor(al() * 6); for (let b = 0; b < nb; b++) { const a = entre(0, 6.283), h = entre(.08, .2) * t, r = entre(0, .075), l = entre(.03, .11) * t, w = .013 * t, u = Math.cos(a), v = Math.sin(a), X = x + u * r, Z = z + v * r, c = VERTS[Math.floor(al() * 4)], i = point(X - v * w, .0, Z + u * w, u * .6, .7, v * .6, c, .34, e); point(X + v * w, .0, Z - u * w, u * .6, .7, v * .6, c, .34, e); point(X + u * l * .4 + v * w * .8, h * .6, Z + v * l * .4 - u * w * .8, u * .6, .7, v * .6, c, .8, e); point(X + u * l * .4 - v * w * .8, h * .6, Z + v * l * .4 + u * w * .8, u * .6, .7, v * .6, c, .8, e); point(X + u * l, h, Z + v * l, u * .6, .7, v * .6, c, 1.05, e); ix.push(i, i + 1, i + 2, i, i + 2, i + 3, i + 3, i + 2, i + 4); }
       if (fl) for (let b = 0; b < 4; b++) { const X = x + entre(-.12, .12), Z = z + entre(-.12, .12), h = entre(.13, .24) * t, c = FL[Math.floor(al() * FL.length)], r = .038 * t, i = point(X, h + .012, Z, 0, 1, 0, c, .8, e); for (let q = 0; q < 5; q++) { const a = q * 1.2566; point(X + Math.cos(a) * r, h, Z + Math.sin(a) * r, 0, 1, 0, c, 1.05, e); } for (let q = 0; q < 5; q++) ix.push(i, i + 1 + q, i + 1 + (q + 1) % 5); } }
+    /* au pied des arbres, ce qui est tombé de leur couronne : mêmes couleurs, un peu roussies (la jacaranda de Coyoacán a déjà ses fleurs au sol) */
+    if (f.air !== 'jacaranda') for (const [ox, oy, or] of d.obstacles) { if (or < .35 || or > .5) continue; const teintes = []; for (let i = 0; i < n; i += 5) { const a = i * 4; if (C[a + 3] === 10 && P[a + 1] * E > 2.4 && (P[a] * E - ox) ** 2 + (P[a + 2] * E + oy) ** 2 < 1) teintes.push(a); } if (teintes.length < 60) continue;
+      for (let i = 0; i < 260; i++) { const a = entre(0, 6.283), R = or + .1 + 3.1 * al() ** 1.4, x = ox + Math.cos(a) * R, y = oy + Math.sin(a) * R, k = Math.floor((-y - Z0) * 2) * W + Math.floor((x - X0) * 2); if (Math.abs(x) > 23 || y < -7 || y > 9 || !g[k * 7 + 6] || haut[k] > .06 || d.obstacles.some(o => o[2] > .5 && (o[0] - x) ** 2 + (o[1] - y) ** 2 < o[2] ** 2)) continue;
+        const q = teintes[Math.floor(al() * teintes.length)], v = al() < .35, c = new T.Color(C[q] / 255 * (v ? 1.12 : 1.04), C[q + 1] / 255 * (v ? .93 : 1.02), C[q + 2] / 255 * (v ? .8 : 1)), t = entre(0, 6.283), l = entre(.045, .08), w = l * entre(.5, .75), u = Math.cos(t), z = Math.sin(t), h = haut[k] + .014 + al() * .012, j = [[u * l, 0, z * l], [-z * w, al() * .02, u * w], [-u * l, al() * .014, -z * l], [z * w, al() * .02, -u * w]].map(([X, Y, Z], b) => point(x + X, h + Y, -y + Z, 0, 1, 0, c, b === 2 ? .82 : 1, k * 7)); for (const b of j) co[b * 4 + 3] = 0; ix.push(j[0], j[1], j[2], j[0], j[2], j[3]); } }
     const G = new T.BufferGeometry(), F = (a, k) => new T.BufferAttribute(new Float32Array(a), k); G.setAttribute('position', F(p, 3)); G.setAttribute('normal', F(no, 3)); G.setAttribute('c', F(co, 4)); G.setAttribute('j', F(jo, 3)); G.setAttribute('s', F(s_, 3)); G.setIndex(ix); const o = new T.Mesh(G, this.mat); o.frustumCulled = false; o.renderOrder = -4; o.boite = new T.Box3(new T.Vector3(-23, -3, -8), new T.Vector3(23, .4, 9)); this.mailles.push(o); this.groupe.add(o); this.geo.push(G);
+  }
+  /* le verre des vitrines : une feuille devant chaque étalage, où le ciel glisse en biais quand on marche */
+  vitrer({ P, C, F, N }) {
+    const E = this.I.echelle / 32767, p = [], no = []; for (let i = 0; i < F.length; i += 3) { const a = F[i] * 4; if (C[a + 3] !== 16 || N[a + 2] < 40 || Math.abs(N[a + 1]) > 30 || P[a + 1] * E > 3.4) continue; for (let k = 0; k < 3; k++) { const b = F[i + k] * 4, l = Math.hypot(N[a], N[a + 2]), u = N[a] / l, v = N[a + 2] / l; p.push(P[b] * E + u * .39, P[b + 1] * E, P[b + 2] * E + v * .39); no.push(u, 0, v); } }
+    if (!p.length) return; const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(p, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(no, 3));
+    this.verre ||= new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, uniforms: this.u, vertexShader: `varying vec3 vP, vN; ${COURBE} void main(){ vec4 w = vec4(position, 1.); vP = w.xyz; vN = normal; w.y -= courber(w.z); gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `varying vec3 vP, vN; uniform sampler2D bruit; uniform vec3 oeil, cielH; uniform float soir, style;
+      void main(){ vec3 v = normalize(oeil - vP), n = normalize(vN), r = reflect(-v, n); float x = dot(vP, vec3(n.z, 0., -n.x)), rx = dot(r, vec3(n.z, 0., -n.x)), b = (x + rx*2.4)*.62 + vP.y*.42 - r.y*.25, k = texture2D(bruit, vec2(b*.045, .31)).r, fin = texture2D(bruit, vec2(b*.16, .77)).g, h = smoothstep(.6, 2.6, vP.y), a; bool af = style > .5 && style < 1.5;
+        a = af ? step(.56, k)*.20 + step(.66, fin)*step(.5, k)*.12 : smoothstep(.50, .60, k)*(.10 + .17*h) + smoothstep(.55, .70, fin)*smoothstep(.45, .6, k)*.10 + .02; a *= mix(1., .38, soir); vec3 c = mix(mix(vec3(.90, .96, 1.), pow(cielH, vec3(.4545)), .45), vec3(.62, .66, .95), soir); gl_FragColor = vec4(c, a); }` });
+    const o = new T.Mesh(G, this.verre); o.frustumCulled = false; o.renderOrder = -1; o.boite = new T.Box3(new T.Vector3(-26, -3, -10), new T.Vector3(26, 3.4, 9)); this.mailles.push(o); this.groupe.add(o); this.geo.push(G);
   }
   /* dessine la carte d'ombre du soleil ; « plus » : des objets posés par le joueur (géométrie, matrice, centre) */
   ombrer(plus) {

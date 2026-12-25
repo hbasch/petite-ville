@@ -74,11 +74,16 @@ def pousser(F, soude, N, s, D):
         for q in range(3):
             w = soude[F[f, q]]; c = D[w, 0] * N[f, 0] + D[w, 1] * N[f, 1] + D[w, 2] * N[f, 2]
             if (s[f] > 0 and c < s[f]) or (s[f] < 0 and c > s[f]): D[w] += N[f] * (s[f] - c)
+def deplier(P, N, E):
+    """le format s'arrête à 40 m : le lointain (rochers, coupoles) y est écrasé sur un seul plan. Ce qui regarde la caméra est ramené devant, le bas plus près que le haut, comme sur une colline"""
+    q = np.flatnonzero((P[:, 2] * E < -39.98) & (N[:, 2] > 12))
+    if not len(q): return P
+    y = P[q, 1] * E; P = P.copy(); P[q, 2] = np.round((-39.95 + (y.max() - y) * .025) / E).astype(np.int16); return P
 def traiter(d, courbe=None, tours=8, dire=True):
-    I, o, P, N0, C, J, S, F = lire(d); P0, E = P.copy(), I['echelle'] / 32767; courbe = 'villes' in d if courbe is None else courbe; m = C[F[:, 0], 3]
+    I, o, P, N0, C, J, S, F = lire(d); P1, E = P.copy(), I['echelle'] / 32767; P = deplier(P, N0, E); P0 = P.copy(); courbe = 'villes' in d if courbe is None else courbe; m = C[F[:, 0], 3]
     # une pièce : des faces qui se touchent et ont la même couleur
     _, soude = np.unique(np.concatenate([P.astype(np.int32), C.astype(np.int32)], 1), axis=0, return_inverse=True); soude = soude.ravel(); n = soude.max() + 1; G = soude[F]; piece = connected_components(coo_matrix((np.ones(2 * len(F), np.int8), (np.r_[G[:, 0], G[:, 0]], np.r_[G[:, 1], G[:, 2]])), (n, n)), directed=False)[1][G[:, 0]]
-    teinte = np.concatenate([np.round(x[F, :3].astype(float).mean(1)) for x in (C, J, S)], 1); reste = None; D0 = np.zeros((n, 3)); trop = 0
+    teinte = np.concatenate([np.round(x[F, :3].astype(float).mean(1)) for x in (C, J, S)], 1); D0 = np.zeros((n, 3)); trop = 0; maxi = np.full(n, MAXI); maxi[soude[P[:, 2] * E < -30]] = .08   # au lointain, on peut pousser davantage
     for tour in range(tours):
         V = P * E; a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; X = np.cross(b - a, c - a); aire = np.linalg.norm(X, axis=1) / 2; N = X / np.maximum(aire * 2, 1e-12)[:, None]; N *= np.where((N * N0[F].astype(float).sum(1)).sum(1) < 0, -1., 1.)[:, None]; axe = np.abs(N).argmax(1); W = V.copy()
         if courbe: W[:, 1] -= K * V[:, 2] ** 2
@@ -96,8 +101,8 @@ def traiter(d, courbe=None, tours=8, dire=True):
         s = np.where(mi + ma > -.0008, ECART - mi, -ECART - ma)   # à égalité, la petite passe devant
         # toutes les faces d'un même côté de la pièce avancent ensemble
         cle = np.concatenate([piece[:, None], np.round(N * 12).astype(np.int64), np.round((N * V[F[:, 0]]).sum(1) / .004).astype(np.int64)[:, None]], 1); _, g = np.unique(cle, axis=0, return_inverse=True); g = g.ravel(); haut, bas = np.zeros(g.max() + 1), np.zeros(g.max() + 1); np.maximum.at(haut, g[f], s); np.minimum.at(bas, g[f], s); s = np.where(haut > 0, haut, bas)[g]
-        D = np.zeros((n, 3)); pousser(F, soude, N, s, D); l = np.linalg.norm(D0 + D, axis=1); ok = l < MAXI; trop = int((~ok & (np.abs(D).sum(1) > 0)).sum()); D[~ok] = 0; D0 += D; Q = P0 + D0[soude] / E; P = np.clip(np.round(Q), -32767, 32767).astype(np.int16)
-    if (P != P0).any(): ecrire(d, o, P)
+        D = np.zeros((n, 3)); pousser(F, soude, N, s, D); l = np.linalg.norm(D0 + D, axis=1); ok = l < maxi; trop = int((~ok & (np.abs(D).sum(1) > 0)).sum()); D[~ok] = 0; D0 += D; Q = P0 + D0[soude] / E; P = np.clip(np.round(Q), -32767, 32767).astype(np.int16)
+    if (P != P1).any(): ecrire(d, o, P)
     if dire: print(f'{d} : {int((P != P0).any(1).sum())} sommets déplacés sur {len(P)}, au plus {np.abs((P.astype(int) - P0) * E).max() * 1000:.0f} mm, {trop} au maximum')
 if __name__ == '__main__':
     for d in sys.argv[1:]: traiter(d.rstrip('/'))
