@@ -13,7 +13,7 @@ const jouer=async(b,ville,niveau,aide)=>{
  const attendre=async()=>{for(let i=0;i<40;i++){await p.waitForTimeout(110);const r=await lire();if(r.recit||r.rep.length||r.pieces||r.objets.length||!r.parle)return r.parle||r.recit?note(r):r}faute.push('BLOQUÉ');return{rep:[],objets:[]}};
  const note=r=>{const t=[r.recit,r.dit,r.trad,...r.rep].join(' | ');if(/undefined|null|\{|NaN/.test(t))faute.push('TEXTE '+t);if(r.dit)vu.push(`${r.qui} : ${r.dit} / ${r.trad}${r.selit?' / '+r.selit:''}  ⇒ ${r.rep.join('  ·  ')}`);return r};
  const rep=async i=>{await p.evaluate(i=>document.querySelectorAll('#reponses .rep')[i].click(),i);return attendre()},recit=()=>p.evaluate(()=>[...document.querySelectorAll('#recit button')].at(-1).click());
- const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
+ const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.replace(/[\u00a0\u202f]/g,' ').startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
  const sac=()=>p.evaluate(v=>JSON.parse(localStorage.getItem('chatter_sac_'+v)),ville);
  try{
   for(const m of [1,2]){

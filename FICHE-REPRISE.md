@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : adopter un chat dans toutes les villes (`nouveau/`)
+
+- Demande de l'utilisateur (19 h 23) : « ajoute adoption chat ds toutes les versions + nourriture et nom et apres il nous suit ».
+- L'adoption existait déjà dans les six villes, mais rien ne la montrait. Ajouté : un cœur au-dessus des chats errants, un conseil une fois par ville, trois paquets de croquettes déjà dans le sac, « Nourrir ce chat » puis « Adopter ce chat » en s'approchant.
+- **Un chat adopté** porte son nom au-dessus de lui et suit le joueur sur la place et dans les magasins.
+- Essai par script des seize chapitres des six villes : `nouveau/atelier/essais/chats.js`. Pas sur un vrai iPhone. À juger par lui.
+
 ## 25/12, soir : les objets en 3D (`nouveau/`)
 
 - Demande de l'utilisateur (25/12, 17 h 12) : « améliore les objets 3D fait passser un agent ». Un agent a jugé environ 180 objets photographiés de près avec la vraie peinture du jeu : 25 familles à refaire, une quinzaine de vrais défauts.
