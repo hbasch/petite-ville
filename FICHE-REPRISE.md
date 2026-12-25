@@ -6,6 +6,17 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, soir : Paraty, le portugais du Brésil en trois chapitres (`nouveau/`)
+
+- Demande de l'utilisateur (25/12, 19 h 43) : « fais le en brésilien portugais ». Le chinois a son propre fil.
+- **La ville** : Paraty (`villes/paraty`, `atelier/paraty.py`), choisie par Claude. Quai colonial, église, barques, île à la petite lampe, forêt, enseigne HOTEL.
+- **L'histoire, « A luz na ilha »** : (1) un billet de bateau, une hélice disparue et trois éclairs chaque nuit sur l'île, que chacun explique mal ; la dernière nuit, deux éclairs, « à l'aide ». (2) Rosa avait caché l'hélice pour protéger son frère Leo, qui voit mal ; on ramène Bia et 112 œufs de tortue avant la grande marée. (3) Il faut éteindre toute la ville le soir de la fête pour que les petites tortues trouvent la mer. Tous les mystères ont leur réponse.
+- **Pour apprendre** : débutant, un seul niveau, aides en français, anglais et espagnol, mot à mot de chaque phrase (`histoires/paraty-mots.md`), dernières scènes sans aide.
+- **Magasins et chats** : Mercadinho (Dona Neide) et Ateliê da Flora, prix en réaux (dix fois les autres villes), trois chats errants (Paçoca, Jabuticaba, Pipoca).
+- **Nouveau dans le moteur** : `noir`, `signal` et la pleine lune ; mode d'emploi dans `nouveau/LISEZMOI.md`, « Paraty ».
+- **Aucun crédit dépensé** : pas de voix, aucun accord pour en enregistrer.
+- **Pas fait** : maison à meubler, vrai iPhone, micro avec une vraie voix brésilienne.
+
 ## 25/12, soir : le micro ne répondait plus, et la suite de l'écoute
 
 - Message de l'utilisateur (19 h 39, avec capture) : « cant acess service at some point / check combien de credit a la fin ». Le compte ElevenLabs était à **30 534 crédits utilisés sur 30 534**, remise à zéro le **29/12 vers 19 h**. Un appel réel à `ecoute` a répondu 502, avec un refus 401 d'ElevenLabs.
