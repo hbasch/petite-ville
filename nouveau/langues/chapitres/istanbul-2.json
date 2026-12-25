@@ -2136,8 +2136,8 @@
  },
  "mots": {
   "açık": [
-   "open; light (tea)",
-   "ouvert ; léger (thé)"
+   "light (tea)",
+   "léger (thé)"
   ],
   "açık kalmış": [
    "was left open, it seems",
@@ -2212,8 +2212,8 @@
    "le soir venu"
   ],
   "al": [
-   "take, buy",
-   "prends, achète"
+   "buy",
+   "achète"
   ],
   "alabilir miyim": [
    "may I have",
@@ -2232,8 +2232,8 @@
    "s'achète"
   ],
   "alırım": [
-   "I take, I'll fetch",
-   "je prends, j'irai chercher"
+   "I'll go and fetch",
+   "j'irai chercher"
   ],
   "alırlar": [
    "they take",
@@ -2286,6 +2286,10 @@
   "aman": [
    "oh dear",
    "oh là là"
+  ],
+  "aman allah'ım": [
+   "good heavens!",
+   "mon Dieu !"
   ],
   "amca": [
    "uncle",
@@ -2340,8 +2344,8 @@
    "son amie (complément)"
   ],
   "artık": [
-   "now, any more",
-   "désormais, ne… plus"
+   "now",
+   "maintenant, désormais"
   ],
   "asla": [
    "never",
@@ -2514,6 +2518,10 @@
   "başka": [
    "other, else",
    "autre"
+  ],
+  "başka bir şey": [
+   "something different",
+   "autre chose"
   ],
   "başlayalım": [
    "let's start",
@@ -2696,12 +2704,12 @@
    "un chacun"
   ],
   "biri": [
-   "one of them, someone",
-   "l'un, quelqu'un"
+   "one of them",
+   "l'un d'eux"
   ],
   "birini": [
-   "one of them, someone (object)",
-   "l'un d'eux, quelqu'un"
+   "someone",
+   "quelqu'un"
   ],
   "birinin": [
    "someone's",
@@ -2720,7 +2728,7 @@
    "mon vélo"
   ],
   "bitti": [
-   "is finished",
+   "is over",
    "c'est fini"
   ],
   "bize": [
@@ -2820,8 +2828,8 @@
    "tout, entier"
   ],
   "büyük": [
-   "big; grown-up",
-   "grand ; adulte"
+   "big",
+   "grand"
   ],
   "büyümüşüm": [
    "I must have grown",
@@ -2876,8 +2884,8 @@
    "travaille"
   ],
   "çalışıyor": [
-   "is working",
-   "travaille, marche"
+   "works, runs",
+   "marche, fonctionne"
   ],
   "çalışmazsa": [
    "if it doesn't run",
@@ -2960,8 +2968,8 @@
    "était une enfant"
   ],
   "çok": [
-   "very, a lot",
-   "très, beaucoup"
+   "very",
+   "très"
   ],
   "çok yakışmış": [
    "it really suits you",
@@ -2972,8 +2980,8 @@
    "aussi, et"
   ],
   "daha": [
-   "more, still",
-   "plus, encore"
+   "more",
+   "plus"
   ],
   "daha dün": [
    "only yesterday",
@@ -3032,8 +3040,8 @@
    "n'a pas dit"
   ],
   "demek": [
-   "to say, to mean; so",
-   "dire, vouloir dire ; donc"
+   "so",
+   "donc"
   ],
   "demek ki": [
    "so, that means",
@@ -3120,8 +3128,8 @@
    "mes genoux"
   ],
   "doğru": [
-   "true; towards; straight",
-   "vrai ; vers ; tout droit"
+   "true; right",
+   "vrai ; c'est ça"
   ],
   "doğru düzgün": [
    "proper",
@@ -3404,8 +3412,8 @@
    "se passe"
   ],
   "geçti": [
-   "passed, went",
-   "a passé, s'est passé"
+   "went",
+   "s'est passé"
   ],
   "gel": [
    "come",
@@ -3481,7 +3489,7 @@
   ],
   "gelmiş": [
    "came, it seems",
-   "est venu, est arrivé, paraît-il"
+   "est venu, paraît-il"
   ],
   "gerçekten": [
    "really",
@@ -3780,8 +3788,8 @@
    "surtout"
   ],
   "hem": [
-   "both; and what's more",
-   "à la fois ; et en plus"
+   "both… and",
+   "à la fois… et"
   ],
   "hem de": [
    "and what's more",
@@ -3815,6 +3823,10 @@
    "everything",
    "tout"
   ],
+  "her zaman": [
+   "always",
+   "toujours"
+  ],
   "herhâlde": [
    "probably",
    "sans doute"
@@ -3828,8 +3840,8 @@
    "d'émotion"
   ],
   "heyecanlı": [
-   "exciting, excited",
-   "passionnant, ému"
+   "exciting",
+   "passionnant"
   ],
   "heyecanlısınız": [
    "you're excited",
@@ -3852,6 +3864,10 @@
    "aucun"
   ],
   "hiçbir şey": [
+   "nothing",
+   "rien"
+  ],
+  "hiçbir şeyi": [
    "nothing",
    "rien"
   ],
@@ -3960,8 +3976,8 @@
    "je descends"
   ],
   "insan": [
-   "person, one",
-   "on, une personne"
+   "one, you",
+   "on"
   ],
   "insanı": [
    "a person (object)",
@@ -4036,8 +4052,8 @@
    "à quelle heure"
   ],
   "kadar": [
-   "as much as, until",
-   "autant que, jusqu'à"
+   "until; as far as",
+   "jusqu'à"
   ],
   "kahve": [
    "coffee",
@@ -4536,8 +4552,8 @@
    "de toute façon"
   ],
   "ne": [
-   "what; ne… ne: neither… nor",
-   "quoi, que ; ne… ne : ni… ni"
+   "what",
+   "quoi, que"
   ],
   "ne demek": [
    "what does it mean?",
@@ -4588,16 +4604,16 @@
    "où a-t-il pu mettre"
   ],
   "normal": [
-   "normal; standard (mail)",
-   "normal ; ordinaire (courrier)"
+   "standard (mail)",
+   "ordinaire (courrier)"
   ],
   "o": [
-   "that; he, she, it",
-   "ce ; il, elle"
+   "that",
+   "ce, cette"
   ],
   "o kadar": [
-   "that's all; so much",
-   "c'est tout ; tellement"
+   "that's all",
+   "c'est tout"
   ],
   "o zaman": [
    "then",
@@ -4636,8 +4652,8 @@
    "ceux qui sont"
   ],
   "olduğunu": [
-   "that it is, what happened",
-   "que c'est, ce qui s'est passé"
+   "that it is",
+   "que c'est"
   ],
   "olmadı": [
    "didn't work",
@@ -4776,8 +4792,8 @@
    "un an avant sa mort"
   ],
   "önce": [
-   "first; before, ago",
-   "d'abord ; avant, il y a"
+   "first",
+   "d'abord"
   ],
   "öteki": [
    "the other",
@@ -5240,8 +5256,8 @@
    "dit"
   ],
   "söz": [
-   "word; promise",
-   "mot ; promesse"
+   "word; accusation",
+   "mot ; accusation"
   ],
   "su": [
    "water",
@@ -5264,12 +5280,12 @@
    "ma casquette"
   ],
   "şeker": [
-   "sweets, sugar",
-   "bonbons, sucre"
+   "sweets",
+   "bonbons"
   ],
   "şey": [
-   "thing; um",
-   "chose ; euh"
+   "thing",
+   "chose"
   ],
   "şeye": [
    "to a thing",
@@ -5604,8 +5620,8 @@
    "ne donne pas"
   ],
   "ya": [
-   "what if; you know",
-   "et si ; hein"
+   "what if",
+   "et si"
   ],
   "ya da": [
    "or",
@@ -5704,8 +5720,8 @@
    "n'a pas pu écrire"
   ],
   "yere": [
-   "to the ground; place",
-   "par terre ; endroit"
+   "to the ground",
+   "par terre"
   ],
   "yıl": [
    "year",
@@ -5728,8 +5744,8 @@
    "vingt"
   ],
   "yok": [
-   "no; there isn't",
-   "non ; il n'y a pas"
+   "there isn't",
+   "il n'y a pas"
   ],
   "yoksa": [
    "otherwise",
@@ -5776,7 +5792,336 @@
    "aux olives"
   ]
  },
- "selon": {},
+ "selon": {
+  "daha": [
+   [
+    "bir şey daha",
+    "one more",
+    "encore, de plus"
+   ],
+   [
+    "hafta daha",
+    "one more",
+    "de plus"
+   ],
+   [
+    "kilo daha",
+    "one more",
+    "de plus"
+   ],
+   [
+    "dakika daha",
+    "another",
+    "de plus"
+   ],
+   [
+    "zarf daha",
+    "one more",
+    "encore, de plus"
+   ],
+   [
+    "masa daha",
+    "one more",
+    "encore"
+   ],
+   [
+    "dün gece daha",
+    "as late as (last night)",
+    "encore (hier soir)"
+   ],
+   [
+    "daha çocuktu",
+    "still",
+    "encore"
+   ]
+  ],
+  "doğru": [
+   [
+    "iskeleye doğru",
+    "towards",
+    "vers"
+   ],
+   [
+    "korkudan doğru",
+    "straight",
+    "tout droit"
+   ],
+   [
+    "doğru söylüyor",
+    "the truth",
+    "la vérité"
+   ]
+  ],
+  "açık": [
+   [
+    "açık bırakma",
+    "open",
+    "ouvert"
+   ],
+   [
+    "ışığı açık",
+    "on (light)",
+    "allumé"
+   ]
+  ],
+  "büyük": [
+   [
+    "bir büyük yazmış",
+    "a grown-up",
+    "un adulte"
+   ],
+   [
+    "büyük bir söz",
+    "serious",
+    "grave"
+   ]
+  ],
+  "önce": [
+   [
+    "yıl önce",
+    "ago",
+    "il y a"
+   ]
+  ],
+  "o": [
+   [
+    "yıllık o",
+    "it",
+    "il"
+   ],
+   [
+    "ha, o mu",
+    "that",
+    "ça"
+   ],
+   [
+    "balıktı o",
+    "it",
+    "c'était, ça"
+   ],
+   [
+    "ne o biliyor",
+    "he",
+    "lui"
+   ],
+   [
+    "o hep açık",
+    "she",
+    "elle"
+   ],
+   [
+    "o hiçbir şeyi",
+    "he",
+    "il"
+   ],
+   [
+    "o tozdu",
+    "it",
+    "c'"
+   ]
+  ],
+  "ya": [
+   [
+    "unutmadın ya",
+    "have you?",
+    "hein"
+   ]
+  ],
+  "biri": [
+   [
+    "tanıdık biri",
+    "someone",
+    "quelqu'un"
+   ]
+  ],
+  "birini": [
+   [
+    "birini seçin",
+    "one of them",
+    "l'une d'elles"
+   ]
+  ],
+  "başka": [
+   [
+    "kedilerden başka",
+    "apart from",
+    "à part"
+   ]
+  ],
+  "demek": [
+   [
+    "akşamlar demek",
+    "to say",
+    "dire"
+   ],
+   [
+    "şey demek",
+    "means",
+    "veut dire"
+   ]
+  ],
+  "çok": [
+   [
+    "çok üzüldüm",
+    "very much",
+    "beaucoup"
+   ],
+   [
+    "çok üzülüyor",
+    "very much",
+    "beaucoup"
+   ],
+   [
+    "çok severmiş",
+    "very much",
+    "beaucoup"
+   ],
+   [
+    "çok severdi",
+    "very much",
+    "beaucoup"
+   ],
+   [
+    "çok şey",
+    "a lot of",
+    "beaucoup de"
+   ],
+   [
+    "çok iyilik",
+    "a lot of",
+    "beaucoup de"
+   ],
+   [
+    "çok çalışır",
+    "a lot",
+    "beaucoup"
+   ],
+   [
+    "daha çok soru",
+    "more",
+    "plus de"
+   ]
+  ],
+  "insan": [
+   [
+    "insan bile",
+    "people",
+    "des gens"
+   ],
+   [
+    "kayıp insan",
+    "person",
+    "personne"
+   ]
+  ],
+  "yok": [
+   [
+    "^yok",
+    "no",
+    "non"
+   ],
+   [
+    "yok yok",
+    "no",
+    "non"
+   ],
+   [
+    "öyle mi? yok",
+    "no",
+    "non"
+   ]
+  ],
+  "artık": [
+   [
+    "artık mektup",
+    "no longer",
+    "ne… plus"
+   ],
+   [
+    "artık size",
+    "no longer",
+    "ne… plus"
+   ],
+   [
+    "artık o kadar",
+    "no longer",
+    "ne… plus"
+   ]
+  ],
+  "ne": [
+   [
+    "ne o biliyor",
+    "neither",
+    "ni"
+   ],
+   [
+    "ne ben",
+    "nor",
+    "ni"
+   ]
+  ],
+  "şey": [
+   [
+    "^şey…",
+    "um",
+    "euh"
+   ]
+  ],
+  "normal": [
+   [
+    "normal mi?",
+    "normal",
+    "normal"
+   ]
+  ],
+  "al": [
+   [
+    "kömürü al",
+    "take out",
+    "retire"
+   ]
+  ],
+  "çalışıyor": [
+   [
+    "bahçede çalışıyor",
+    "is working",
+    "travaille"
+   ]
+  ],
+  "geçti": [
+   [
+    "bakmadan geçti",
+    "walked past",
+    "est passé"
+   ],
+   [
+    "yıl geçti",
+    "went by",
+    "ont passé"
+   ]
+  ],
+  "o kadar": [
+   [
+    "o kadar emin",
+    "so",
+    "si, tellement"
+   ]
+  ],
+  "gelmiş": [
+   [
+    "mektuplar gelmiş",
+    "arrived, it turns out",
+    "sont arrivées, en fait"
+   ]
+  ],
+  "bitti": [
+   [
+    "poğaçalar bitti",
+    "are all gone",
+    "il n'y en a plus"
+   ]
+  ]
+ },
  "remarques": {
   "duydum": [
    "\"Duydum\": I heard it myself. \"Duymuş\": he says he heard it.",
