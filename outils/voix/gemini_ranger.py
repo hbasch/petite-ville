@@ -17,8 +17,9 @@ for ville, habitants in res.items():
         gains = {}
         for x, v in lignes.items():
             if v['suspect'] and not v.get('accepte'): continue
-            d = dossiers[x in tout[ville][qui].get('1', [])]; cle = f'{qui}|{x}'
+            cle = f'{qui}|{x}'
             if any(cle in i for i in index.values()): continue
+            d = dossiers[x in tout[ville][qui].get('1', [])]
             if v['src'] not in gains:
                 t = [w for w in lignes.values() if w['src'] == v['src']]
                 gains[v['src']] = -18 - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', sonde('-ss', str(min(w['a'] for w in t)), '-to', str(max(w['b'] for w in t)), '-i', v['src']))[-1])
