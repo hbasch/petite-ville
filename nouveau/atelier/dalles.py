@@ -42,6 +42,18 @@ def serrer(R):
         if not len(o): break
         h, l = np.zeros(len(R)), np.zeros(len(R)); np.maximum.at(h, a[o], dy[o] / 2 - .006); np.maximum.at(l, b[o], dy[o] / 2 - .006); R[:, 3] -= h; R[:, 1] += l
     return R
+def etages(Z, pierre, classe):
+    """un numéro par pierre (0 à 5), jamais le même pour deux voisines : le jeu les écarte d'un tiers de millimètre, sinon leurs bords communs clignotent"""
+    n = pierre.max() + 1; lo, hi = np.full((n, 2), 1e9), np.full((n, 2), -1e9); np.minimum.at(lo, pierre, Z.min(1)); np.maximum.at(hi, pierre, Z.max(1)); cl = np.zeros(n, int); cl[pierre] = classe; et = np.zeros(n, int)
+    for c in np.unique(cl):
+        k = np.flatnonzero(cl == c); p = cKDTree((lo[k] + hi[k]) / 2).query_pairs(float(np.linalg.norm(hi[k] - lo[k], axis=1).max()) + .01, output_type='ndarray')
+        if not len(p): continue
+        a, b = k[p[:, 0]], k[p[:, 1]]; o = (np.minimum(hi[a], hi[b]) - np.maximum(lo[a], lo[b])).min(1) > 0; V = [[] for _ in range(n)]
+        for i, j in zip(a[o], b[o]): V[i].append(j); V[j].append(i)
+        et[k] = -1
+        for i in k:
+            pris = {et[j] for j in V[i]}; et[i] = next((e for e in range(6) if e not in pris), 5)
+    return et[pierre]
 def pieces(P, F, q):
     """les morceaux d'un même tenant parmi les triangles q : leur numéro, triangle par triangle"""
     _, s = np.unique(P[F[q]].reshape(-1, 3), axis=0, return_inverse=True); s = s.reshape(-1, 3); n = s.max() + 1
@@ -68,7 +80,7 @@ def traiter(d):
     if 'dalle' in I['matieres']: print(d, ': déjà fait'); return
     while len(I['matieres']) < DALLE: I['matieres'].append('-')
     I['matieres'].append('dalle'); m = C[F[:, 0], 3]; q = np.flatnonzero(m == PAVE); P, N, fentes = fermer(P, N, F, m, E); so, piece = pieces(P, F, q); ordre = np.argsort(piece, kind='stable'); q, so = q[ordre], so[ordre]; bornes = np.flatnonzero(np.r_[True, np.diff(piece[ordre]) > 0, True])
-    haut = (N[F[q], 1] >= 126).all(1); ote = np.zeros(len(F), bool); neuf, faces, extra, ou = [], [], [], []; compte = {}; base = len(P); X = P * E
+    haut = (N[F[q], 1] >= 126).all(1); ote = np.zeros(len(F), bool); neuf, faces, extra, ou, pierre = [], [], [], [], []; compte = {}; base = len(P); X = P * E
     for a, b in zip(bornes, bornes[1:]):
         t = q[a:b][haut[a:b]]; bi = q[a:b][~haut[a:b]]
         if not len(t): continue
@@ -94,7 +106,7 @@ def traiter(d):
             k = [a_, b_, c_, d_]; ax = G[b_] + G[c_] - G[a_] - G[d_]; an = np.arctan2(ax[1], ax[0]); an = (an + np.pi / 2) % np.pi - np.pi / 2; retourne = (ax @ [np.cos(an), np.sin(an)]) < 0; ay = G[c_] + G[d_] - G[a_] - G[b_]; envers = (ay @ [-np.sin(an), np.cos(an)]) < 0; us = [u0, u1, u1, u0]; vs = [0, 0, 1, 1]
             if retourne: us = [1 - x for x in us]
             if envers: vs = [1 - x for x in vs]
-            z = base + len(neuf); f, g = G[b_] - G[a_], G[c_] - G[a_]; s = 1 if f[0] * g[1] - f[1] * g[0] < 0 else -1; faces += [(z, z + 1, z + 2)[::s], (z, z + 2, z + 3)[::s]]; ou += [t[0]] * 2
+            z = base + len(neuf); f, g = G[b_] - G[a_], G[c_] - G[a_]; s = 1 if f[0] * g[1] - f[1] * g[0] < 0 else -1; faces += [(z, z + 1, z + 2)[::s], (z, z + 2, z + 3)[::s]]; ou += [t[0]] * 2; pierre.append(a)
             for i, uu, vv in zip(k, us, vs): neuf.append((v[i], G[i][0], y, G[i][1])); extra.append((round(uu * 255), vv * 255, min(127, max(1, round(lu / PAS))), min(127, max(1, round(lv / PAS))) + (128 if fin else 0), int(round(an / (np.pi / 2) * 127)) & 255))
     if not neuf: print(d, ': aucun pavé'); return
     Z = np.array([[g[1], g[3]] for g in neuf]).reshape(-1, 4, 2); lo, hi = Z.min(1), Z.max(1); droit = np.flatnonzero((np.minimum(np.abs(Z - lo[:, None]), np.abs(Z - hi[:, None])).max((1, 2)) < .002) & (np.array(extra)[::4, 3] < 128))
@@ -102,7 +114,9 @@ def traiter(d):
         R = serrer(np.concatenate([lo[droit], hi[droit]], 1))
         for i, (x0, y0, x1, y1) in zip(droit, R):
             for k in range(4 * i, 4 * i + 4): g = neuf[k]; neuf[k] = (g[0], x0 if abs(g[1] - lo[i][0]) < .003 else x1, g[2], y0 if abs(g[3] - lo[i][1]) < .003 else y1); e = extra[k]; j = 2 if abs(e[4] - 256 * (e[4] > 127)) > 64 else 3; e = [*e]; e[j] = max(1, round((y1 - y0) / PAS)); extra[k] = tuple(e)
-    neuf = np.array(neuf); src = neuf[:, 0].astype(int); P2 = np.clip(np.round(neuf[:, 1:] / E), -32767, 32767).astype(np.int16); cat = lambda A, B: np.concatenate([A, B]); C2 = C[src].copy(); C2[:, 3] = DALLE; N2 = np.tile(np.array([0, 127, 0], np.int8), (len(src), 1))
+    neuf = np.array(neuf); y, fin = neuf[::4, 2], np.array(extra)[::4, 3] > 127; pierre = np.unique(pierre, return_inverse=True)[1]   # hauteurs : un étage tous les centimètres (decor.js y ajoute 4 mm), et le numéro de la pierre
+    classe = np.where(np.abs(y - .1) < .02, 10, np.where((y < .06) & fin, 2, np.where(np.abs(y - .01) < .02, 0, np.floor(y / .01)))).astype(int); neuf[:, 2] = np.repeat(np.round(classe * .01 / E) * E + etages(neuf[:, [1, 3]].reshape(-1, 4, 2), pierre, classe) * E, 4)
+    src = neuf[:, 0].astype(int); P2 = np.clip(np.round(neuf[:, 1:] / E), -32767, 32767).astype(np.int16); cat = lambda A, B: np.concatenate([A, B]); C2 = C[src].copy(); C2[:, 3] = DALLE; N2 = np.tile(np.array([0, 127, 0], np.int8), (len(src), 1))
     P, N, C, J, S = cat(P, P2), cat(N, N2), cat(C, C2), cat(J, J[src]), cat(S, S[src]); X = np.concatenate([np.zeros((base, 5), int), np.array(extra)]); tr = np.zeros(len(F), int)
     for i, (a, b, *_) in enumerate(I['tranches']): tr[a // 3:(a + b) // 3] = i
     G = np.array(faces); T = cat(tr[~ote], tr[np.array(ou)]); F = cat(F[~ote], G); k = np.argsort(T, kind='stable'); F, T = F[k], T[k]; u, pr = np.unique(F.ravel(), return_index=True); r = np.argsort(pr); new = np.empty(len(P), np.int64); new[u[r]] = np.arange(len(u)); g = u[r]; P, N, C, J, S, X = (A[g] for A in (P, N, C, J, S, X)); F = new[F]; av = I['sommets'], I['triangles'], os.path.getsize(f'{d}/decor.bin'); l = []

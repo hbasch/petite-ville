@@ -10,7 +10,7 @@ const MAT = { mat: [.75, 6, .10, 0], crepi: [.9, 3, .13, 0], pierre: [.85, 9, .2
 function grain() { const n = 256, d = new Uint8Array(n * n * 4); let s = 7; const h = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let c = 0; c < 2; c++) { const f = new Float32Array(n * n); for (const [p, a] of [[8, .5], [16, .3], [32, .22], [64, .16], [128, .1]]) { const g = Array.from({ length: p * p }, h); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n * p, v = y / n * p, i = u | 0, j = v | 0, q = t => t * t * (3 - 2 * t), a1 = q(u - i), b1 = q(v - j), G = (I, J) => g[(J % p) * p + I % p]; f[y * n + x] += a * ((G(i, j) * (1 - a1) + G(i + 1, j) * a1) * (1 - b1) + (G(i, j + 1) * (1 - a1) + G(i + 1, j + 1) * a1) * b1); } } for (let i = 0; i < n * n; i++) d[i * 4 + c] = Math.max(0, Math.min(255, (f[i] / 1.28 - .5) * 420 + 128)); } const t = new T.DataTexture(d, n, n); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; }
 const SOMMET = `${NUAGE} varying float vO; attribute vec4 c, j, s; uniform vec4 mp[19]; uniform float fv[19]; uniform float kj, ks, E, soir, style; uniform mat4 versSoleil; varying vec3 vP, vN, vA, vG; varying vec4 vS; flat varying vec4 vM; flat varying float vE, vI, vH; ${COURBE}
 #ifndef MEUBLE
-attribute vec4 pw, nw; varying vec2 vU; flat varying vec4 vD; flat varying float vB;
+attribute vec4 pw, nw; uniform float gel; varying vec2 vU; flat varying vec4 vD; flat varying float vB;
 #endif
 #ifdef MEUBLE
 uniform vec3 centre, teinte, ambJ, ambS; uniform float vif;
@@ -22,9 +22,9 @@ w = modelMatrix * vec4(w.xyz - centre, 1.); n0 = normalize(mat3(modelMatrix) * n
  int i = int(c.a*255. + .5);
 #ifndef MEUBLE
  vU = vec2(0.); vD = vec4(0.); vB = 0.;
- if (i == 18) { /* vU : place dans la dalle, en mètres ; vD : longueurs, orientation ; vB : biseau. Les dalles d'un même sol sont ramenées à la même hauteur, sinon on voit le fond entre deux */
+ if (i == 18) { /* vU : place dans la dalle, en mètres ; vD : longueurs, orientation ; vB : biseau. Les dalles d'un même sol sont presque à la même hauteur, sinon on voit le fond entre deux */
   float q = floor(abs(pw.w)*32767. + .5), lv = floor(q/128.), a = nw.w*1.5708; vD = vec4(vec2(q - lv*128., lv)*.02, cos(a), sin(a)); vB = pw.w < 0. ? .0235 : .04; vU = vec2(j.w, s.w)*vD.xy;
-  float h = abs(w.y - .1) < .02 ? .1 : abs(w.y - .01) > .03 ? w.y : pw.w < 0. ? .022 : .004; w.y = h + fract(c.r*91.7 + c.g*57.3 + c.b*33.1)*.0003; }
+  float h = floor(w.y*100. + .06)*.01; w.y = h + (w.y - h)*.3 + (gel > .5 && h < .005 ? .010 : .004); }
 #endif
  vM = mp[i]; vE = fv[i]; vI = float(i); vH = fract(sin(dot(c.rgb, vec3(127.1, 311.7, 74.7)))*4375.85); vP = w.xyz; vN = n0; vA = pow(c.rgb, vec3(2.2)); vG = mix(j.rgb*j.rgb*kj, s.rgb*s.rgb*s.rgb*ks, soir); vS = versSoleil * vec4(w.xyz + n0*.03, 1.);
 #ifdef MEUBLE
