@@ -3103,5 +3103,8 @@
    "火 «fuego» y 车 «vehículo»: el carro de fuego."
   ]
  },
- "voix": {}
+ "voix": {
+  "leo|小心！水很冷！": "zh/leo-h01.mp3",
+  "jones|现在几点？": "zh/jones-h02.mp3"
+ }
 }

@@ -3,7 +3,7 @@
    tourne()   enregistre toute la file et télécharge chaque prise (voix-istanbul-belkis-levent.wav) ; suivre avec   [log, Q.length, stop]
    Les textes viennent du dépôt public, une réplique qui a déjà sa voix est sautée. Rester sous 2 700 signes par prise. Une prise ratée est relancée une fois ; la limite du jour met `stop` à 1. */
 (() => {
-const ACCENTS = { istanbul: 'Istanbul Turkish', coyoacan: 'Mexican Spanish', paris: 'Parisian French', edimbourg: 'Scottish', perouse: 'Italian', paraty: 'Brazilian Portuguese', suzhou: 'Mandarin Chinese', stockholm: 'Swedish', onomichi: 'Japanese' };
+const ACCENTS = { istanbul: 'Istanbul Turkish', coyoacan: 'Mexican Spanish', paris: 'Parisian French', edimbourg: 'Scottish', perouse: 'Italian', paraty: 'Brazilian Portuguese', suzhou: 'Mandarin Chinese', stockholm: 'Swedish', onomichi: 'Japanese', wroclaw: 'Polish' };
 const zz = ms => new Promise(r => setTimeout(r, ms));
 const setv = (e, v) => { const p = e.tagName === 'TEXTAREA' ? HTMLTextAreaElement : HTMLInputElement; e.focus(); Object.getOwnPropertyDescriptor(p.prototype, 'value').set.call(e, v); for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); };
 const blocs = () => [...document.querySelectorAll('[aria-label="Speech block"]')], bouton = re => [...document.querySelectorAll('button')].filter(b => re.test(b.textContent.trim())).at(-1);
