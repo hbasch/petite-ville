@@ -1,6 +1,6 @@
 # Publier le site sans les chapitres payants
 
-Aujourd'hui tout le dépôt est public : n'importe qui peut lire les chapitres 2 et 3, sur le site, sur GitHub et dans l'historique. **Rien n'a encore été retiré.** Tout ce qui suit est prêt et essayé, à lancer après l'accord de l'utilisateur.
+Aujourd'hui tout le dépôt est public : n'importe qui peut lire les chapitres 2 et 3, sur le site, sur GitHub et dans l'historique. **Rien n'a encore été retiré.** Tout ce qui suit est prêt et essayé. **Accord de l'utilisateur le 26/12, 1 h 07** : dépôt privé, ancien jeu retiré du site. À lancer une fois Stripe branché en test, dans l'ordre ci-dessous.
 
 ## Le montage
 
