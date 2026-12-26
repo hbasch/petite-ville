@@ -134,6 +134,18 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 - `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse des deux chapitres.
 - Ni voix (décision de l'utilisateur, 24/12) ni maison : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
 
+## Les stands, les quartiers et les activités (Édimbourg seulement, essai du 26/12)
+
+- **`moteur/quartiers.js`** (QU) pose les stands, ferme ou ouvre les chemins et fait passer d'un quartier à l'autre. **`moteur/metiers.js`** (ME) joue les activités. Une ville les a si elle est dans `AVEC` (`quartiers.js`) ; les autres villes ne chargent rien de plus.
+- **`villes/<ville>/quartiers.json`** : stands, passages, habitants en plus, quartiers (canards, fleurs, arrivée, sortie). Le format est expliqué en tête de `quartiers.js`.
+- **`langues/metiers/<ville>.json`** : tous les textes, en triplets [langue apprise, français, espagnol], et l'interface en trois langues. `gens` donne un modèle provisoire aux habitants ajoutés ; une fiche du même nom dans `personnages/` passe devant.
+- **Un quartier est une petite ville** : `villes/edi_riviere`, `villes/edi_parc` (`atelier/edi_riviere.py`, `edi_parc.py`, aides communes dans `quartier.py`). Il se charge seulement quand on y entre. Moins de 150 000 triangles chacun.
+- **Les stands** : `atelier/stands.py` vers `maisons/stands/`, moins de 3 000 triangles l'un, dessinés seulement quand ils sont à l'écran. Pas besoin de recuire la ville pour en déplacer un.
+- **L'avancée** est dans le sac de la ville (`chatter_sac_<ville>`, clé `metiers`) : `fois` par activité, `vu` pour les annonces et les chemins.
+- **Liens directs** : `#edimbourg-maquette-jour-riviere` et `#edimbourg-maquette-jour-parc`.
+- **Essai** : `atelier/essais/metiers.js` joue les cinq activités sur trois niveaux, avec des erreurs exprès (`TEL=390x664` pour un téléphone).
+- **Pour une autre ville** : l'ajouter à `AVEC`, écrire son `quartiers.json` et son `langues/metiers/<ville>.json`. Les indices de la poste suivent l'ordre des boutiques de gauche à droite (`livrer.lieux`). `installer` et `livrer` de `metiers.js` nomment encore des repères et des habitants d'Édimbourg : à sortir dans les données.
+
 ## Limites connues
 
 - La caméra regarde toujours vers le fond : l'arrière des objets a été retiré pour alléger. Ne pas la faire tourner sans refaire `ranger.py`.

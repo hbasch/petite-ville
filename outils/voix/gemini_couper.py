@@ -1,5 +1,5 @@
-"""coupe.py <prise.wav> <langue> <ville> <qui:chapitres> [<qui:chapitres>] : retrouve chaque réplique dans la prise et l'écrit à part"""
-import sys,json,re,os,subprocess,difflib,unicodedata
+"""gemini_couper.py <prise.wav> <langue> <ville> <qui:chapitres> [<qui:chapitres>] : retrouve chaque réplique dans la prise et note où elle commence et finit. MODELE=medium : plus lent, pour une prise douteuse"""
+import sys,json,re,os,fcntl,subprocess,difflib,unicodedata
 import numpy as np
 from faster_whisper import WhisperModel
 SRC,LG,VILLE,*QS=sys.argv[1:]; SRC=os.path.abspath(SRC)
@@ -8,7 +8,7 @@ R=[(q,x) for s in QS for q,c in [s.split(':')] for n in c for x in T[q].get(n,[]
 sr=16000
 pcm=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',SRC,'-ac','1','-ar',str(sr),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16).astype(np.float32)/32768
 print('durée',round(len(pcm)/sr,1),'répliques',len(R))
-m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+m=WhisperModel(os.environ.get('MODELE','small'),device='cpu',compute_type='int8',cpu_threads=2)
 seg,_=m.transcribe(pcm,language=LG,word_timestamps=True,beam_size=2,vad_filter=False,condition_on_previous_text=False)
 H=[(w.word,w.start,w.end) for s in seg for w in s.words]
 n=lambda s:''.join(c for c in unicodedata.normalize('NFKD',s.lower().replace('ı','i')) if c.isalnum())
@@ -16,9 +16,15 @@ n=lambda s:''.join(c for c in unicodedata.normalize('NFKD',s.lower().replace('ı
 A,own=[],[]
 for k,(q,x) in enumerate(R):
     for c in n(re.sub(r'<[^>]*>','',x)): A.append(c);own.append(k)
+def lettres(w):
+    """« 30 » entendu en chiffres redevient « trenta »"""
+    try:
+        from num2words import num2words
+        return re.sub(r'\d+',lambda m:num2words(int(m[0]),lang={'pt':'pt_BR'}.get(LG,LG)),w)
+    except (ImportError,NotImplementedError): return w
 B,ts=[],[]
 for w,a,b in H:
-    s=n(w)
+    s=n(lettres(w))
     for i,c in enumerate(s): B.append(c);ts.append((a+(b-a)*i/len(s),a+(b-a)*(i+1)/len(s)))
 hit=np.zeros(len(R));f={};l={}
 for a,b,z in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks():
@@ -38,6 +44,7 @@ def creux(a,b):
             if t-s>best[0]: best=(t-s,(s+t)/200)
             s=None
     return best
+verrou=open('/tmp/w/res.verrou','w');fcntl.flock(verrou,fcntl.LOCK_EX) # deux prises peuvent être découpées en même temps
 D=json.load(open('/tmp/w/res.json')) if os.path.exists('/tmp/w/res.json') else {}
 bords=[0];sil=[]
 for a,b in zip(ok,ok[1:]):
@@ -53,8 +60,11 @@ for j,k in enumerate(ok):
     if j and sil[j-1]<.12 or j<len(sil) and sil[j]<.12: suspect.append('silence court')
     vit=tot[k]/max(b-a,.1)
     if vit>30 or vit<(1 if LG in ('zh','ja') else 3): suspect.append(f'{vit:.0f} signes/s')
+    deja=d.get(x)
+    if suspect and deja and deja['src']==SRC and (not deja['suspect'] or deja.get('accepte')): continue # une autre écoute l'avait bien retrouvée
     d[x]={'src':SRC,'a':round(a,2),'b':round(b,2),'suspect':suspect}
     if suspect: print(' ?',q,'|',x[:60],suspect,'| entendu:',''.join(w for w,s,e in H if s>=a-.2 and e<=b+.2)[:80])
-for k in set(range(len(R)))-set(ok): print(' MANQUE',R[k])
+for k in sorted(set(range(len(R)))-set(ok)):
+  if R[k][1] not in D.get(VILLE,{}).get(R[k][0],{}): print(' MANQUE',R[k])
 json.dump(D,open('/tmp/w/res.json','w'),ensure_ascii=False,indent=1)
 print('bonnes',len(R)-sum(bool(D[VILLE][q].get(x,{'suspect':1})['suspect']) for q,x in R),'/',len(R))

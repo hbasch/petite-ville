@@ -13,6 +13,14 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Essayé** : les trois chapitres, les magasins, l'écran d'un téléphone simulé. Pas essayé : un vrai iPhone.
 - **Ensuite** : son accord, puis la fusion, puis les autres villes.
 
+## 26/12, midi : Édimbourg plus vivante (essai, `nouveau/`)
+
+- Demande de l'utilisateur (11 h 14) : activités plus variées (dont continuer à vendre à la boulangerie), lieu qui s'agrandit, vrais stands dehors. Essai sur Édimbourg d'abord, les autres villes après son avis.
+- **Fait** : huit stands sur la place ; Dean Village (rivière) et les Meadows (parc), qui s'ouvrent au fil de la partie ; cinq activités sur trois niveaux (vendre, livrer, pêcher, compter, cueillir) ; neuf habitants en plus.
+- **Essayé** : les activités de bout en bout, sur ordinateur et trois formats de téléphone ; les trois chapitres, les magasins et les chats rejoués sans blocage. Pas essayé : un vrai iPhone.
+- **Provisoire** : les neuf nouveaux habitants portent des modèles existants, recolorés. Leurs vrais modèles sont prêts (PR 94) et attendent l'accord de l'utilisateur.
+- **Sans voix** : les textes des activités sont muets. Détails : `nouveau/LISEZMOI.md`, « Les stands, les quartiers et les activités ».
+
 ## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
 
 - Demande de l'utilisateur (11 h 14) : « la navigation sur mobile n'est pas fluide ». Il n'a pas dit si c'était l'image ou les commandes : les deux sont faits.
@@ -70,7 +78,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 - Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
 - **Fait** : 257 répliques. En ligne, chapitres 1 : 122 à Coyoacán (Lupita, Don Leo, Juárez, Doña Meche, Sam, Rosa, Tom, une partie de Maya) et 46 à Istanbul (Belkıs, Levent). Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
-- **Reste** : environ 2 620 répliques, une quinzaine de prises par jour. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
+- **26/12** : son compte Pro (hadrienbasch, choisi par lui) enlève le blocage : 28 prises à la suite sans limite. Chapitres 1 d'Istanbul, Coyoacán, Montmartre, Édimbourg, Perugia et Paraty en ligne ; les autres prises suivent. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
 - Les voix des chapitres 2 et 3 restent hors du dépôt public, à cause de la vente (dossier du projet, `voix/chapitres-2-3/`).
 
 ## 25/12, soir : préparer itch.io

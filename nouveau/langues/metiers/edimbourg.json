@@ -1,0 +1,1511 @@
+{
+ "langue": "en",
+ "aides": [
+  "fr",
+  "es"
+ ],
+ "interface": {
+  "fr": {
+   "vers": "Aller à {x}",
+   "retour": "Retourner à la vieille ville",
+   "ferme": "Chemin fermé",
+   "ferme_riviere": "Le chemin de Dean Village est encore en travaux. Il ouvrira un peu plus loin dans l’histoire.",
+   "ferme_parc": "Le parc ouvre quand tu connais mieux la ville. Fais deux activités différentes : tu en as fait {n} sur 2. Cherche les étiquettes jaunes sur la place et au bord de la rivière.",
+   "ouvert_riviere": "Un nouveau chemin est ouvert ! À gauche de la place, il descend à la rivière, dans Dean Village.",
+   "ouvert_parc": "Un nouveau chemin est ouvert ! À droite de la place, il mène au grand parc, les Meadows.",
+   "nouveau": "Nouveau : tu peux tenir le stand de pain de Tom et livrer des colis pour la poste. Cherche les étiquettes jaunes sur la place.",
+   "ok": "Suite",
+   "vendre": "Tenir le stand de pain",
+   "livrer": "Livrer des colis",
+   "pecher": "Pêcher avec Angus",
+   "compter": "Voir les canards avec Isla",
+   "cueillir": "Cueillir des fleurs",
+   "e_vendre": "Vendre",
+   "e_livrer": "Livrer",
+   "e_pecher": "Pêcher",
+   "e_compter": "Canards",
+   "e_cueillir": "Fleurs",
+   "but_vendre": "Sers les clients du stand de pain.",
+   "but_livrer": "Trouve la bonne porte : « {x} » Perdu ? Demande à quelqu’un.",
+   "but_cueillir": "Cueille les fleurs demandées : « {x} » ({n} sur {m})",
+   "but_rendre": "Rapporte les fleurs à Hamish.",
+   "but_riviere": "Explore Dean Village. Angus pêche sur le ponton, et Isla regarde les canards.",
+   "but_parc": "Explore les Meadows. Hamish a besoin d’aide pour ses fleurs, près de la serre.",
+   "ici": "Livrer ici",
+   "cueille": "Cueillir",
+   "client": "Client {n} sur {m}",
+   "colis": "Colis {n} sur {m}",
+   "prise": "Poisson {n} sur {m}",
+   "prix": "Prix du stand",
+   "monnaie": "Rends la monnaie",
+   "rendre": "Rendre",
+   "effacer": "Recommencer",
+   "pret": "C’est prêt",
+   "gagne": "Tu as gagné {p}.",
+   "niveau": "La prochaine fois, ce sera un peu plus difficile.",
+   "gestes": {
+    "ga_attendre": "Attendre",
+    "ga_tirer": "Tirer",
+    "ga_lacher": "Lâcher",
+    "ga_gauche": "À gauche",
+    "ga_droite": "À droite"
+   }
+  },
+  "en": {
+   "vers": "Go to {x}",
+   "retour": "Back to the Old Town",
+   "ferme": "Path closed",
+   "ferme_riviere": "The path to Dean Village is still closed for repairs. It opens a little later in the story.",
+   "ferme_parc": "The park opens when you know the town better. Try two different activities: you have done {n} of 2. Look for the yellow labels on the square and by the river.",
+   "ouvert_riviere": "A new path is open! On the left of the square, it goes down to the river, in Dean Village.",
+   "ouvert_parc": "A new path is open! On the right of the square, it leads to the big park, the Meadows.",
+   "nouveau": "New: you can run Tom’s bread stall and deliver parcels for the post office. Look for the yellow labels on the square.",
+   "ok": "Next",
+   "vendre": "Run the bread stall",
+   "livrer": "Deliver parcels",
+   "pecher": "Fish with Angus",
+   "compter": "Watch the ducks with Isla",
+   "cueillir": "Pick flowers",
+   "e_vendre": "Sell",
+   "e_livrer": "Deliver",
+   "e_pecher": "Fish",
+   "e_compter": "Ducks",
+   "e_cueillir": "Flowers",
+   "but_vendre": "Serve the customers at the bread stall.",
+   "but_livrer": "Find the right door: “{x}” Lost? Ask someone.",
+   "but_cueillir": "Pick the flowers: “{x}” ({n} of {m})",
+   "but_rendre": "Take the flowers back to Hamish.",
+   "but_riviere": "Explore Dean Village. Angus is fishing on the jetty, and Isla is watching the ducks.",
+   "but_parc": "Explore the Meadows. Hamish needs help with his flowers, near the greenhouse.",
+   "ici": "Deliver here",
+   "cueille": "Pick",
+   "client": "Customer {n} of {m}",
+   "colis": "Parcel {n} of {m}",
+   "prise": "Fish {n} of {m}",
+   "prix": "Stall prices",
+   "monnaie": "Give the change",
+   "rendre": "Give",
+   "effacer": "Start again",
+   "pret": "Ready",
+   "gagne": "You earned {p}.",
+   "niveau": "Next time will be a little harder.",
+   "gestes": {
+    "ga_attendre": "Wait",
+    "ga_tirer": "Pull",
+    "ga_lacher": "Let go",
+    "ga_gauche": "Left",
+    "ga_droite": "Right"
+   }
+  },
+  "es": {
+   "vers": "Ir a {x}",
+   "retour": "Volver al casco antiguo",
+   "ferme": "Camino cerrado",
+   "ferme_riviere": "El camino a Dean Village todavía está en obras. Se abrirá un poco más adelante en la historia.",
+   "ferme_parc": "El parque se abre cuando conozcas mejor la ciudad. Haz dos actividades distintas: llevas {n} de 2. Busca las etiquetas amarillas en la plaza y junto al río.",
+   "ouvert_riviere": "¡Hay un camino nuevo! A la izquierda de la plaza, baja hasta el río, en Dean Village.",
+   "ouvert_parc": "¡Hay un camino nuevo! A la derecha de la plaza, lleva al gran parque, los Meadows.",
+   "nouveau": "Nuevo: puedes atender el puesto de pan de Tom y repartir paquetes para Correos. Busca las etiquetas amarillas en la plaza.",
+   "ok": "Seguir",
+   "vendre": "Atender el puesto de pan",
+   "livrer": "Repartir paquetes",
+   "pecher": "Pescar con Angus",
+   "compter": "Ver los patos con Isla",
+   "cueillir": "Recoger flores",
+   "e_vendre": "Vender",
+   "e_livrer": "Repartir",
+   "e_pecher": "Pescar",
+   "e_compter": "Patos",
+   "e_cueillir": "Flores",
+   "but_vendre": "Atiende a los clientes del puesto de pan.",
+   "but_livrer": "Encuentra la puerta correcta: «{x}» ¿Te pierdes? Pregunta a alguien.",
+   "but_cueillir": "Recoge las flores que te piden: «{x}» ({n} de {m})",
+   "but_rendre": "Llévale las flores a Hamish.",
+   "but_riviere": "Explora Dean Village. Angus pesca en el embarcadero e Isla mira los patos.",
+   "but_parc": "Explora los Meadows. Hamish necesita ayuda con sus flores, cerca del invernadero.",
+   "ici": "Entregar aquí",
+   "cueille": "Recoger",
+   "client": "Cliente {n} de {m}",
+   "colis": "Paquete {n} de {m}",
+   "prise": "Pez {n} de {m}",
+   "prix": "Precios del puesto",
+   "monnaie": "Da el cambio",
+   "rendre": "Dar",
+   "effacer": "Empezar de nuevo",
+   "pret": "Listo",
+   "gagne": "Has ganado {p}.",
+   "niveau": "La próxima vez será un poco más difícil.",
+   "gestes": {
+    "ga_attendre": "Esperar",
+    "ga_tirer": "Tirar",
+    "ga_lacher": "Soltar",
+    "ga_gauche": "Izquierda",
+    "ga_droite": "Derecha"
+   }
+  }
+ },
+ "dessins": {
+  "truite": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M4 24c6-11 20-14 30-3l9-8v22l-9-8c-10 11-24 8-30-3z\" fill=\"#d9a05a\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 29c6 4 12 3 18-1\" fill=\"none\" stroke=\"#f3d9a0\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"21\" r=\"2.2\" fill=\"#2a2233\"/><path d=\"M20 17c3 4 3 9 0 13\" fill=\"none\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "saumon": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M4 24c6-11 20-14 30-3l9-8v22l-9-8c-10 11-24 8-30-3z\" fill=\"#f08a6a\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 29c6 4 12 3 18-1\" fill=\"none\" stroke=\"#ffd0b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"21\" r=\"2.2\" fill=\"#2a2233\"/><path d=\"M20 17c3 4 3 9 0 13\" fill=\"none\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "brochet": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M4 24c6-11 20-14 30-3l9-8v22l-9-8c-10 11-24 8-30-3z\" fill=\"#7fae5a\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 29c6 4 12 3 18-1\" fill=\"none\" stroke=\"#d6e8a8\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"13\" cy=\"21\" r=\"2.2\" fill=\"#2a2233\"/><path d=\"M20 17c3 4 3 9 0 13\" fill=\"none\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "botte": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M16 5h15v22c5 3 12 3 12 10v5H12c3-8 4-20 4-37z\" fill=\"#8a5a3a\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 42h31M17 12h14\" fill=\"none\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "ga_attendre": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"25\" r=\"18\" fill=\"#fff6e0\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24 14v12l8 5\" fill=\"none\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "ga_tirer": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 4l15 17h-9v23H18V21H9z\" fill=\"#5f9f4a\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "ga_lacher": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 44l15-17h-9V4H18v23H9z\" fill=\"#e2553f\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "ga_gauche": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M4 24l17-15v9h23v12H21v9z\" fill=\"#3b82c4\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>",
+  "ga_droite": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M44 24L27 9v9H4v12h23v9z\" fill=\"#d9a22b\" stroke=\"#2a2233\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"
+ },
+ "gens": {
+  "angus": {
+   "nom": "Angus",
+   "modele": "pemberton",
+   "h": 1.6,
+   "vari": {
+    "de": [
+     180,
+     260
+    ],
+    "vers": 205,
+    "vif": 0.6
+   }
+  },
+  "isla": {
+   "nom": "Isla",
+   "modele": "maya",
+   "h": 1.18,
+   "vari": {
+    "de": [
+     -30,
+     40
+    ],
+    "vers": 330,
+    "vif": 0.5,
+    "clair": 1.05
+   }
+  },
+  "hamish": {
+   "nom": "Hamish",
+   "modele": "tom",
+   "h": 1.66,
+   "vari": {
+    "de": [
+     180,
+     260
+    ],
+    "vers": 110,
+    "vif": 0.5
+   }
+  },
+  "elspeth": {
+   "nom": "Elspeth",
+   "modele": "brodie",
+   "h": 1.5,
+   "vari": {
+    "de": [
+     -30,
+     14
+    ],
+    "vers": 270,
+    "vif": 0.5,
+    "clair": 1
+   }
+  },
+  "callum": {
+   "nom": "Callum",
+   "modele": "okafor",
+   "h": 1.62
+  },
+  "ailsa": {
+   "nom": "Ailsa",
+   "modele": "fiona",
+   "h": 1.58,
+   "vari": {
+    "de": [
+     -30,
+     14
+    ],
+    "vers": 205,
+    "vif": 0.6,
+    "clair": 1.05
+   }
+  },
+  "graham": {
+   "nom": "Graham",
+   "modele": "leo",
+   "h": 1.66,
+   "vari": {
+    "de": [
+     180,
+     260
+    ],
+    "vers": 20,
+    "vif": 0.6
+   }
+  },
+  "priya": {
+   "nom": "Priya",
+   "modele": "rosa",
+   "h": 1.52,
+   "vari": {
+    "de": [
+     -30,
+     14
+    ],
+    "vers": 45,
+    "vif": 0.8
+   }
+  },
+  "ewan": {
+   "nom": "Ewan",
+   "modele": "sam",
+   "h": 1.64,
+   "vari": {
+    "de": [
+     180,
+     260
+    ],
+    "vers": 5,
+    "vif": 0.6
+   }
+  }
+ },
+ "nombres": {
+  "en": [
+   "zero",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen",
+   "nineteen",
+   "twenty",
+   "twenty-one",
+   "twenty-two",
+   "twenty-three",
+   "twenty-four",
+   "twenty-five"
+  ],
+  "fr": [
+   "zéro",
+   "un",
+   "deux",
+   "trois",
+   "quatre",
+   "cinq",
+   "six",
+   "sept",
+   "huit",
+   "neuf",
+   "dix",
+   "onze",
+   "douze",
+   "treize",
+   "quatorze",
+   "quinze",
+   "seize",
+   "dix-sept",
+   "dix-huit",
+   "dix-neuf",
+   "vingt",
+   "vingt et un",
+   "vingt-deux",
+   "vingt-trois",
+   "vingt-quatre",
+   "vingt-cinq"
+  ],
+  "es": [
+   "cero",
+   "uno",
+   "dos",
+   "tres",
+   "cuatro",
+   "cinco",
+   "seis",
+   "siete",
+   "ocho",
+   "nueve",
+   "diez",
+   "once",
+   "doce",
+   "trece",
+   "catorce",
+   "quince",
+   "dieciséis",
+   "diecisiete",
+   "dieciocho",
+   "diecinueve",
+   "veinte",
+   "veintiuno",
+   "veintidós",
+   "veintitrés",
+   "veinticuatro",
+   "veinticinco"
+  ]
+ },
+ "et": [
+  " and ",
+  " et ",
+  " y "
+ ],
+ "noms": {
+  "riviere": "Dean Village",
+  "parc": "The Meadows"
+ },
+ "couleurs": {
+  "red": "#d0342c",
+  "yellow": "#f3c23c",
+  "pink": "#f08cb0",
+  "purple": "#8a5ab8",
+  "orange": "#ef8a2f"
+ },
+ "bavardages": {
+  "elspeth": [
+   [
+    "I sell old books. This one is a hundred years old!",
+    "Je vends de vieux livres. Celui-ci a cent ans !",
+    "Vendo libros antiguos. ¡Este tiene cien años!"
+   ],
+   [
+    "Do you like detective stories? They all happen in Edinburgh.",
+    "Tu aimes les romans policiers ? Ils se passent tous à Édimbourg.",
+    "¿Te gustan las novelas policíacas? Todas pasan en Edimburgo."
+   ],
+   [
+    "On rainy days, I sell twice as many books. It rains a lot here!",
+    "Les jours de pluie, je vends deux fois plus de livres. Il pleut beaucoup ici !",
+    "Los días de lluvia vendo el doble de libros. ¡Aquí llueve mucho!"
+   ]
+  ],
+  "callum": [
+   [
+    "Tea first, cake second. That’s the rule.",
+    "Le thé d’abord, le gâteau ensuite. C’est la règle.",
+    "Primero el té, después el pastel. Es la regla."
+   ],
+   [
+    "Do you say “scone” like “gone” or like “bone”? People fight about it!",
+    "Tu dis « scone » comme « gone » ou comme « bone » ? Les gens se disputent pour ça !",
+    "¿Dices «scone» como «gone» o como «bone»? ¡La gente discute por eso!"
+   ],
+   [
+    "The best place for a picnic is the Meadows, on the right.",
+    "Le meilleur endroit pour pique-niquer, c’est les Meadows, à droite.",
+    "El mejor sitio para un pícnic son los Meadows, a la derecha."
+   ]
+  ],
+  "graham": [
+   [
+    "I have a meeting at ten, but the river is so quiet.",
+    "J’ai une réunion à dix heures, mais la rivière est si calme.",
+    "Tengo una reunión a las diez, pero el río está tan tranquilo."
+   ],
+   [
+    "These houses were mills. They made flour for the whole city.",
+    "Ces maisons étaient des moulins. On y faisait la farine de toute la ville.",
+    "Estas casas eran molinos. Hacían harina para toda la ciudad."
+   ]
+  ],
+  "ailsa": [
+   [
+    "I’m a nurse. After work, I come here and listen to the water.",
+    "Je suis infirmière. Après le travail, je viens ici écouter l’eau.",
+    "Soy enfermera. Después del trabajo, vengo aquí a escuchar el agua."
+   ],
+   [
+    "The big bridge behind the houses is very old. Look how high it is!",
+    "Le grand pont derrière les maisons est très vieux. Regarde comme il est haut !",
+    "El gran puente detrás de las casas es muy viejo. ¡Mira qué alto es!"
+   ]
+  ],
+  "priya": [
+   [
+    "I have an exam on Monday, so I’m studying. Well… I’m eating cake.",
+    "J’ai un examen lundi, alors j’étudie. Enfin… je mange du gâteau.",
+    "Tengo un examen el lunes, así que estoy estudiando. Bueno… estoy comiendo pastel."
+   ],
+   [
+    "In spring, the whole park is pink. Then the wind comes, and it snows flowers!",
+    "Au printemps, tout le parc est rose. Puis le vent arrive, et il neige des fleurs !",
+    "En primavera, todo el parque es rosa. Luego llega el viento, ¡y nieva flores!"
+   ]
+  ],
+  "ewan": [
+   [
+    "See that hill? It’s called Arthur’s Seat. It’s an old volcano!",
+    "Tu vois cette colline ? Elle s’appelle Arthur’s Seat. C’est un ancien volcan !",
+    "¿Ves esa colina? Se llama Arthur’s Seat. ¡Es un volcán antiguo!"
+   ],
+   [
+    "That arch over there is made of whale bones. Really!",
+    "Cette arche, là-bas, est faite en os de baleine. Vraiment !",
+    "Ese arco de allí está hecho de huesos de ballena. ¡De verdad!"
+   ]
+  ],
+  "*": [
+   [
+    "Lovely day, isn’t it?",
+    "Belle journée, n’est-ce pas ?",
+    "Bonito día, ¿verdad?"
+   ]
+  ]
+ },
+ "au_revoir": [
+  [
+   "Nice talking to you!",
+   "Ravi d’avoir parlé avec vous !",
+   "¡Encantado de hablar con usted!"
+  ],
+  [
+   "See you later!",
+   "À plus tard !",
+   "¡Hasta luego!"
+  ]
+ ],
+ "vendre": {
+  "produits": {
+   "croissant": {
+    "prix": 2,
+    "un": [
+     "a croissant",
+     "un croissant",
+     "un cruasán"
+    ],
+    "des": [
+     "{n} croissants",
+     "{n} croissants",
+     "{n} cruasanes"
+    ]
+   },
+   "baguette": {
+    "prix": 3,
+    "un": [
+     "a baguette",
+     "une baguette",
+     "una baguette"
+    ],
+    "des": [
+     "{n} baguettes",
+     "{n} baguettes",
+     "{n} baguettes"
+    ]
+   },
+   "pain_blanc": {
+    "prix": 4,
+    "un": [
+     "a loaf of bread",
+     "un pain",
+     "un pan"
+    ],
+    "des": [
+     "{n} loaves of bread",
+     "{n} pains",
+     "{n} panes"
+    ]
+   },
+   "beignet": {
+    "prix": 1,
+    "un": [
+     "a doughnut",
+     "un beignet",
+     "un dónut"
+    ],
+    "des": [
+     "{n} doughnuts",
+     "{n} beignets",
+     "{n} dónuts"
+    ]
+   },
+   "cupcake": {
+    "prix": 2,
+    "un": [
+     "a cupcake",
+     "un cupcake",
+     "un cupcake"
+    ],
+    "des": [
+     "{n} cupcakes",
+     "{n} cupcakes",
+     "{n} cupcakes"
+    ]
+   },
+   "tarte": {
+    "prix": 5,
+    "un": [
+     "an apple pie",
+     "une tarte aux pommes",
+     "una tarta de manzana"
+    ],
+    "des": [
+     "{n} apple pies",
+     "{n} tartes aux pommes",
+     "{n} tartas de manzana"
+    ]
+   }
+  },
+  "debut": [
+   [
+    "Morning! The shop is full. Can you look after the bread stall for me?",
+    "Bonjour ! La boutique est pleine. Tu peux t’occuper du stand de pain pour moi ?",
+    "¡Buenos días! La tienda está llena. ¿Puedes atender el puesto de pan por mí?"
+   ],
+   [
+    "You’re back! Great. The customers love you.",
+    "Te revoilà ! Super. Les clients t’adorent.",
+    "¡Has vuelto! Genial. Los clientes te adoran."
+   ]
+  ],
+  "oui": [
+   "Of course, Tom!",
+   "Bien sûr, Tom !",
+   "¡Claro, Tom!"
+  ],
+  "non": [
+   "Not now, sorry.",
+   "Pas maintenant, désolé.",
+   "Ahora no, lo siento."
+  ],
+  "saluts": [
+   [
+    "Good morning!",
+    "Bonjour !",
+    "¡Buenos días!"
+   ],
+   [
+    "Hello!",
+    "Bonjour !",
+    "¡Hola!"
+   ],
+   [
+    "Hi there!",
+    "Salut !",
+    "¡Hola, qué tal!"
+   ],
+   [
+    "Mmm, that smells good!",
+    "Mmm, ça sent bon !",
+    "¡Mmm, qué bien huele!"
+   ]
+  ],
+  "commandes": [
+   [
+    "Can I have {x}, please?",
+    "Je peux avoir {x}, s’il vous plaît ?",
+    "¿Me pone {x}, por favor?"
+   ],
+   [
+    "I’d like {x}, please.",
+    "Je voudrais {x}, s’il vous plaît.",
+    "Quisiera {x}, por favor."
+   ],
+   [
+    "{X}, please.",
+    "{X}, s’il vous plaît.",
+    "{X}, por favor."
+   ]
+  ],
+  "change": [
+   "Oh, wait! Not {a}: {b}, please.",
+   "Oh, attendez ! Pas {a} : {b}, s’il vous plaît.",
+   "¡Ah, espere! No {a}: {b}, por favor."
+  ],
+  "faux": [
+   "Sorry, that’s not right. I asked for {x}.",
+   "Pardon, ce n’est pas ça. J’ai demandé {x}.",
+   "Perdone, no es eso. He pedido {x}."
+  ],
+  "combien": [
+   "Perfect! How much is it?",
+   "Parfait ! Ça fait combien ?",
+   "¡Perfecto! ¿Cuánto es?"
+  ],
+  "total": [
+   "That’s {n} pounds, please.",
+   "Ça fait {n} livres, s’il vous plaît.",
+   "Son {n} libras, por favor."
+  ],
+  "total1": [
+   "That’s one pound, please.",
+   "Ça fait une livre, s’il vous plaît.",
+   "Es una libra, por favor."
+  ],
+  "sur": [
+   "Are you sure? Look at the prices.",
+   "Vous êtes sûr ? Regardez les prix.",
+   "¿Seguro? Mire los precios."
+  ],
+  "billet": [
+   "Here you are: {n} pounds.",
+   "Voilà {n} livres.",
+   "Aquí tiene: {n} libras."
+  ],
+  "mal": [
+   "Hmm, my change isn’t right.",
+   "Hmm, ma monnaie n’est pas juste.",
+   "Mmm, el cambio no está bien."
+  ],
+  "merci": [
+   [
+    "Thank you! Have a lovely day!",
+    "Merci ! Bonne journée !",
+    "¡Gracias! ¡Que tenga un buen día!"
+   ],
+   [
+    "Lovely, thanks. See you tomorrow!",
+    "Super, merci. À demain !",
+    "Estupendo, gracias. ¡Hasta mañana!"
+   ],
+   [
+    "Thanks! Keep the change.",
+    "Merci ! Gardez la monnaie.",
+    "¡Gracias! Quédese con el cambio."
+   ]
+  ],
+  "revoir": [
+   [
+    "You’re welcome! Bye!",
+    "Je vous en prie ! Au revoir !",
+    "¡De nada! ¡Adiós!"
+   ],
+   [
+    "Thank you! See you soon!",
+    "Merci ! À bientôt !",
+    "¡Gracias! ¡Hasta pronto!"
+   ]
+  ],
+  "fin": [
+   "The stall is empty! Well done. Here’s your money.",
+   "Le stand est vide ! Bravo. Voilà ton argent.",
+   "¡El puesto está vacío! Muy bien. Aquí tienes tu dinero."
+  ],
+  "merci_moi": [
+   "Thank you, Tom!",
+   "Merci, Tom !",
+   "¡Gracias, Tom!"
+  ]
+ },
+ "livrer": {
+  "lieux": [
+   {
+    "r": "MARKET",
+    "dx": 1.9,
+    "dy": -1.1,
+    "nom": [
+     "the market",
+     "l’épicerie",
+     "la tienda de comestibles"
+    ],
+    "de": [
+     "the market",
+     "de l’épicerie",
+     "de la tienda de comestibles"
+    ],
+    "vend": [
+     "fruit and vegetables",
+     "des fruits et des légumes",
+     "fruta y verdura"
+    ],
+    "couleur": [
+     "green",
+     "verte",
+     "verde"
+    ]
+   },
+   {
+    "r": "Books",
+    "dx": 0.75,
+    "dy": -1.0,
+    "nom": [
+     "the bookshop",
+     "la librairie",
+     "la librería"
+    ],
+    "de": [
+     "the bookshop",
+     "de la librairie",
+     "de la librería"
+    ],
+    "vend": [
+     "books",
+     "des livres",
+     "libros"
+    ],
+    "couleur": [
+     "yellow",
+     "jaune",
+     "amarilla"
+    ]
+   },
+   {
+    "r": "PHARMACY",
+    "dx": 0.35,
+    "dy": -1.1,
+    "nom": [
+     "the pharmacy",
+     "la pharmacie",
+     "la farmacia"
+    ],
+    "de": [
+     "the pharmacy",
+     "de la pharmacie",
+     "de la farmacia"
+    ],
+    "vend": [
+     "medicine",
+     "des médicaments",
+     "medicinas"
+    ],
+    "couleur": [
+     "blue",
+     "bleue",
+     "azul"
+    ]
+   },
+   {
+    "r": "Tom's Bakery",
+    "dx": 0.35,
+    "dy": -1.1,
+    "nom": [
+     "the bakery",
+     "la boulangerie",
+     "la panadería"
+    ],
+    "de": [
+     "the bakery",
+     "de la boulangerie",
+     "de la panadería"
+    ],
+    "vend": [
+     "bread",
+     "du pain",
+     "pan"
+    ],
+    "couleur": [
+     "red",
+     "rouge",
+     "roja"
+    ]
+   },
+   {
+    "r": "THE THISTLE INN",
+    "dx": 0.1,
+    "dy": -1.1,
+    "nom": [
+     "the pub",
+     "le pub",
+     "el pub"
+    ],
+    "de": [
+     "the pub",
+     "du pub",
+     "del pub"
+    ],
+    "vend": [
+     "soup and pies",
+     "de la soupe et des tourtes",
+     "sopa y empanadas"
+    ],
+    "couleur": [
+     "green",
+     "verte",
+     "verde"
+    ]
+   },
+   {
+    "r": "Rosa's Flowers",
+    "dx": 0,
+    "dy": -1.1,
+    "nom": [
+     "the flower shop",
+     "la boutique de fleurs",
+     "la floristería"
+    ],
+    "de": [
+     "the flower shop",
+     "de la boutique de fleurs",
+     "de la floristería"
+    ],
+    "vend": [
+     "flowers",
+     "des fleurs",
+     "flores"
+    ],
+    "couleur": [
+     "pink",
+     "rose",
+     "rosa"
+    ]
+   },
+   {
+    "r": "CAFE",
+    "dx": -0.3,
+    "dy": -1.1,
+    "nom": [
+     "the café",
+     "le café",
+     "la cafetería"
+    ],
+    "de": [
+     "the café",
+     "du café",
+     "de la cafetería"
+    ],
+    "vend": [
+     "a hot chocolate",
+     "un chocolat chaud",
+     "un chocolate caliente"
+    ],
+    "couleur": [
+     "blue",
+     "bleue",
+     "azul"
+    ]
+   },
+   {
+    "r": "Fiona Gifts",
+    "dx": 0.3,
+    "dy": -1.1,
+    "nom": [
+     "the gift shop",
+     "la boutique de cadeaux",
+     "la tienda de regalos"
+    ],
+    "de": [
+     "the gift shop",
+     "de la boutique de cadeaux",
+     "de la tienda de regalos"
+    ],
+    "vend": [
+     "postcards and presents",
+     "des cartes postales et des cadeaux",
+     "postales y regalos"
+    ],
+    "couleur": [
+     "purple",
+     "violette",
+     "morada"
+    ]
+   },
+   {
+    "r": "Tea Room",
+    "dx": -0.35,
+    "dy": -1.1,
+    "nom": [
+     "the tea room",
+     "le salon de thé",
+     "el salón de té"
+    ],
+    "de": [
+     "the tea room",
+     "du salon de thé",
+     "del salón de té"
+    ],
+    "vend": [
+     "tea and scones",
+     "du thé et des scones",
+     "té y scones"
+    ],
+    "couleur": [
+     "green",
+     "verte",
+     "verde"
+    ]
+   }
+  ],
+  "poste": {
+   "rang": 8,
+   "nom": [
+    "the post office",
+    "la poste",
+    "Correos"
+   ],
+   "de": [
+    "the post office",
+    "de la poste",
+    "de Correos"
+   ]
+  },
+  "debut": [
+   [
+    "Oh, hello! I have three parcels, and my back hurts. Can you help me?",
+    "Oh, bonjour ! J’ai trois colis, et j’ai mal au dos. Tu peux m’aider ?",
+    "¡Ah, hola! Tengo tres paquetes y me duele la espalda. ¿Puedes ayudarme?"
+   ],
+   [
+    "Hello again! There are three more parcels today.",
+    "Rebonjour ! Il y a encore trois colis aujourd’hui.",
+    "¡Hola otra vez! Hoy hay tres paquetes más."
+   ]
+  ],
+  "oui": [
+   "Yes, of course!",
+   "Oui, bien sûr !",
+   "¡Sí, claro!"
+  ],
+  "non": [
+   "Sorry, I’m busy.",
+   "Désolé, je suis occupé.",
+   "Lo siento, estoy ocupado."
+  ],
+  "voila": [
+   "Here is the parcel.",
+   "Voici le colis.",
+   "Aquí está el paquete."
+  ],
+  "indices": {
+   "vend": [
+    "You can buy {x} there.",
+    "On peut y acheter {x}.",
+    "Allí se puede comprar {x}."
+   ],
+   "entre": [
+    "It’s between {a} and {b}.",
+    "C’est entre {a} et {b}.",
+    "Está entre {a} y {b}."
+   ],
+   "gauche": [
+    "It’s on the left of {d}.",
+    "C’est à gauche {d}.",
+    "Está a la izquierda {d}."
+   ],
+   "droite": [
+    "It’s on the right of {d}.",
+    "C’est à droite {d}.",
+    "Está a la derecha {d}."
+   ],
+   "couleur": [
+    "It’s the {c} shop next to {d}.",
+    "C’est la boutique {c} à côté {d}.",
+    "Es la tienda {c} al lado {d}."
+   ]
+  },
+  "venu": [
+   "It’s from {v}.",
+   "Il vient {v}.",
+   "Viene {v}."
+  ],
+  "villes": [
+   [
+    "Glasgow",
+    "de Glasgow",
+    "de Glasgow"
+   ],
+   [
+    "London",
+    "de Londres",
+    "de Londres"
+   ],
+   [
+    "Paris",
+    "de Paris",
+    "de París"
+   ],
+   [
+    "New York",
+    "de New York",
+    "de Nueva York"
+   ],
+   [
+    "Dublin",
+    "de Dublin",
+    "de Dublín"
+   ]
+  ],
+  "compris": [
+   "OK, I’ll find it!",
+   "D’accord, je vais trouver !",
+   "¡Vale, lo encontraré!"
+  ],
+  "bonne": [
+   "A parcel for me? Wonderful!",
+   "Un colis pour moi ? Merveilleux !",
+   "¿Un paquete para mí? ¡Qué maravilla!"
+  ],
+  "dou": [
+   "A parcel for me? Where is it from?",
+   "Un colis pour moi ? Il vient d’où ?",
+   "¿Un paquete para mí? ¿De dónde viene?"
+  ],
+  "pas": [
+   "Hmm, I don’t know anybody there. Are you sure?",
+   "Hmm, je ne connais personne là-bas. Tu es sûr ?",
+   "Mmm, no conozco a nadie allí. ¿Seguro?"
+  ],
+  "merci": [
+   "Thank you so much! This is for you.",
+   "Merci beaucoup ! C’est pour toi.",
+   "¡Muchas gracias! Esto es para ti."
+  ],
+  "derien": [
+   "You’re welcome! Have a nice day!",
+   "De rien ! Bonne journée !",
+   "¡De nada! ¡Que tengas un buen día!"
+  ],
+  "tiens": [
+   "Here you are!",
+   "Voilà !",
+   "¡Aquí tiene!"
+  ],
+  "mauvaise": [
+   "Sorry, it’s not for me. This is {a}.",
+   "Désolé, ce n’est pas pour moi. Ici, c’est {a}.",
+   "Lo siento, no es para mí. Esto es {a}."
+  ],
+  "pardon": [
+   "Oh, sorry! I’ll try another door.",
+   "Oh, pardon ! Je vais essayer une autre porte.",
+   "¡Ay, perdón! Probaré en otra puerta."
+  ],
+  "aide": [
+   "Excuse me, can you help me?",
+   "Excusez-moi, vous pouvez m’aider ?",
+   "Perdone, ¿puede ayudarme?"
+  ],
+  "reponse": [
+   "Let me see… {i}",
+   "Voyons voir… {i}",
+   "A ver… {i}"
+  ],
+  "merci_aide": [
+   "Thank you very much!",
+   "Merci beaucoup !",
+   "¡Muchas gracias!"
+  ],
+  "parler": [
+   "Hello! How are you?",
+   "Bonjour ! Comment ça va ?",
+   "¡Hola! ¿Qué tal?"
+  ],
+  "encore": [
+   "Remember: {i}",
+   "Rappelle-toi : {i}",
+   "Recuerda: {i}"
+  ],
+  "suivant": [
+   "Well done! Here is the next one.",
+   "Bravo ! Voici le suivant.",
+   "¡Muy bien! Aquí está el siguiente."
+  ],
+  "reviens": [
+   "Next parcel! {i}",
+   "Colis suivant ! {i}",
+   "¡Siguiente paquete! {i}"
+  ],
+  "fin": [
+   "All three parcels! You are faster than the postman.",
+   "Les trois colis ! Tu es plus rapide que le facteur.",
+   "¡Los tres paquetes! Eres más rápido que el cartero."
+  ]
+ },
+ "pecher": {
+  "debut": [
+   [
+    "Shh! The fish are here. Do you want to try?",
+    "Chut ! Les poissons sont là. Tu veux essayer ?",
+    "¡Chis! Los peces están aquí. ¿Quieres probar?"
+   ],
+   [
+    "Ah, my young friend! Take the rod.",
+    "Ah, mon jeune ami ! Prends la canne.",
+    "¡Ah, amigo! Coge la caña."
+   ]
+  ],
+  "oui": [
+   "Yes! What do I do?",
+   "Oui ! Qu’est-ce que je fais ?",
+   "¡Sí! ¿Qué hago?"
+  ],
+  "non": [
+   "Maybe later.",
+   "Peut-être plus tard.",
+   "Quizás más tarde."
+  ],
+  "regle": [
+   "Listen to me and be quick. Ready?",
+   "Écoute-moi et sois rapide. Prêt ?",
+   "Escúchame y sé rápido. ¿Listo?"
+  ],
+  "pret": [
+   "Ready!",
+   "Prêt !",
+   "¡Listo!"
+  ],
+  "ordres": {
+   "ga_attendre": [
+    [
+     "Wait…",
+     "Attends…",
+     "Espera…"
+    ],
+    [
+     "Don’t move!",
+     "Ne bouge pas !",
+     "¡No te muevas!"
+    ],
+    [
+     "Not yet…",
+     "Pas encore…",
+     "Todavía no…"
+    ]
+   ],
+   "ga_tirer": [
+    [
+     "Pull!",
+     "Tire !",
+     "¡Tira!"
+    ],
+    [
+     "Now! Pull hard!",
+     "Maintenant ! Tire fort !",
+     "¡Ahora! ¡Tira fuerte!"
+    ]
+   ],
+   "ga_lacher": [
+    [
+     "Let go!",
+     "Lâche !",
+     "¡Suelta!"
+    ],
+    [
+     "It’s too strong, let go!",
+     "Il est trop fort, lâche !",
+     "¡Es muy fuerte, suelta!"
+    ]
+   ],
+   "ga_gauche": [
+    [
+     "Turn left!",
+     "Tourne à gauche !",
+     "¡Gira a la izquierda!"
+    ],
+    [
+     "It’s going left!",
+     "Il part à gauche !",
+     "¡Se va a la izquierda!"
+    ]
+   ],
+   "ga_droite": [
+    [
+     "Turn right!",
+     "Tourne à droite !",
+     "¡Gira a la derecha!"
+    ],
+    [
+     "It’s going right!",
+     "Il part à droite !",
+     "¡Se va a la derecha!"
+    ]
+   ]
+  },
+  "parti": [
+   "Oh no! It got away. I said: “{o}”",
+   "Oh non ! Il est parti. J’ai dit : « {o} »",
+   "¡Oh, no! Se ha escapado. He dicho: «{o}»"
+  ],
+  "encore": [
+   "Let’s try again.",
+   "On réessaie.",
+   "Probemos otra vez."
+  ],
+  "prises": {
+   "truite": [
+    "Look! It’s a trout!",
+    "Regarde ! C’est une truite !",
+    "¡Mira! ¡Es una trucha!"
+   ],
+   "saumon": [
+    "A salmon! That’s a big one!",
+    "Un saumon ! Il est gros !",
+    "¡Un salmón! ¡Es enorme!"
+   ],
+   "brochet": [
+    "A pike! Watch its teeth!",
+    "Un brochet ! Attention à ses dents !",
+    "¡Un lucio! ¡Cuidado con los dientes!"
+   ],
+   "botte": [
+    "Ha ha! It’s an old boot!",
+    "Ha ha ! C’est une vieille botte !",
+    "¡Ja, ja! ¡Es una bota vieja!"
+   ]
+  },
+  "chat": [
+   "Can I keep it for my cat?",
+   "Je peux le garder pour mon chat ?",
+   "¿Puedo quedármelo para mi gato?"
+  ],
+  "vends": [
+   "Do you want to buy it?",
+   "Vous voulez l’acheter ?",
+   "¿Quiere comprarlo?"
+  ],
+  "garde": [
+   "Of course! Cats love fish.",
+   "Bien sûr ! Les chats adorent le poisson.",
+   "¡Claro! A los gatos les encanta el pescado."
+  ],
+  "achete": [
+   "Good idea. Here’s your money.",
+   "Bonne idée. Voilà ton argent.",
+   "Buena idea. Aquí tienes el dinero."
+  ],
+  "rire": [
+   "Oh well! Next one!",
+   "Tant pis ! Au suivant !",
+   "¡Qué se le va a hacer! ¡El siguiente!"
+  ],
+  "fin": [
+   "That’s enough for today. Come back tomorrow, or in five minutes!",
+   "Ça suffit pour aujourd’hui. Reviens demain, ou dans cinq minutes !",
+   "Basta por hoy. ¡Vuelve mañana, o en cinco minutos!"
+  ],
+  "merci": [
+   "Thank you, Angus!",
+   "Merci, Angus !",
+   "¡Gracias, Angus!"
+  ]
+ },
+ "compter": {
+  "debut": [
+   "Hello! I’m counting the ducks, but they move all the time. Can you help me?",
+   "Bonjour ! Je compte les canards, mais ils bougent tout le temps. Tu m’aides ?",
+   "¡Hola! Estoy contando los patos, pero se mueven todo el rato. ¿Me ayudas?"
+  ],
+  "oui": [
+   "Sure! Let’s count.",
+   "D’accord ! Comptons.",
+   "¡Vale! Contemos."
+  ],
+  "non": [
+   "Sorry, not now.",
+   "Désolé, pas maintenant.",
+   "Lo siento, ahora no."
+  ],
+  "questions": {
+   "tous": [
+    "How many ducks can you see?",
+    "Combien de canards vois-tu ?",
+    "¿Cuántos patos ves?"
+   ],
+   "canard": [
+    "How many ducks have a green head?",
+    "Combien de canards ont la tête verte ?",
+    "¿Cuántos patos tienen la cabeza verde?"
+   ],
+   "cane": [
+    "How many brown ducks are there?",
+    "Combien y a-t-il de canes brunes ?",
+    "¿Cuántas patas marrones hay?"
+   ]
+  },
+  "reponse": [
+   "There are {n}.",
+   "Il y en a {n}.",
+   "Hay {n}."
+  ],
+  "reponse1": [
+   "There’s one.",
+   "Il y en a une.",
+   "Hay una."
+  ],
+  "reponse0": [
+   "There aren’t any.",
+   "Il n’y en a pas.",
+   "No hay ninguno."
+  ],
+  "juste": [
+   [
+    "Yes! Oh, look, they’re moving!",
+    "Oui ! Oh, regarde, ils bougent !",
+    "¡Sí! ¡Oh, mira, se mueven!"
+   ],
+   [
+    "That’s right! You’re good at this.",
+    "C’est ça ! Tu es fort.",
+    "¡Eso es! Se te da bien."
+   ]
+  ],
+  "faux": [
+   "Are you sure? Look again.",
+   "Tu es sûr ? Regarde encore.",
+   "¿Seguro? Mira otra vez."
+  ],
+  "fin": [
+   "Thank you! I found this coin near the river. It’s for you.",
+   "Merci ! J’ai trouvé cette pièce près de la rivière. C’est pour toi.",
+   "¡Gracias! Encontré esta moneda junto al río. Es para ti."
+  ],
+  "merci": [
+   "Thanks, Isla! Bye!",
+   "Merci, Isla ! Salut !",
+   "¡Gracias, Isla! ¡Adiós!"
+  ]
+ },
+ "cueillir": {
+  "debut": [
+   [
+    "Good afternoon! Rosa needs flowers for her shop. Can you pick some?",
+    "Bonjour ! Rosa a besoin de fleurs pour sa boutique. Tu peux en cueillir ?",
+    "¡Buenas tardes! Rosa necesita flores para su tienda. ¿Puedes recoger algunas?"
+   ],
+   [
+    "Welcome back! Rosa wants more flowers.",
+    "Te revoilà ! Rosa veut encore des fleurs.",
+    "¡Has vuelto! Rosa quiere más flores."
+   ]
+  ],
+  "oui": [
+   "I love flowers! Yes.",
+   "J’adore les fleurs ! Oui.",
+   "¡Me encantan las flores! Sí."
+  ],
+  "non": [
+   "Not today, sorry.",
+   "Pas aujourd’hui, désolé.",
+   "Hoy no, lo siento."
+  ],
+  "demande": [
+   "Pick {x}, please.",
+   "Cueille {x}, s’il te plaît.",
+   "Recoge {x}, por favor."
+  ],
+  "compris": [
+   "OK! Which bed?",
+   "D’accord ! Dans quel carré ?",
+   "¡Vale! ¿En qué bancal?"
+  ],
+  "regarde": [
+   "Look at the colours. Just touch the flowers.",
+   "Regarde les couleurs. Touche simplement les fleurs.",
+   "Mira los colores. Solo toca las flores."
+  ],
+  "especes": {
+   "red": [
+    [
+     "a red tulip",
+     "{n} red tulips"
+    ],
+    [
+     "une tulipe rouge",
+     "{n} tulipes rouges"
+    ],
+    [
+     "un tulipán rojo",
+     "{n} tulipanes rojos"
+    ]
+   ],
+   "yellow": [
+    [
+     "a yellow tulip",
+     "{n} yellow tulips"
+    ],
+    [
+     "une tulipe jaune",
+     "{n} tulipes jaunes"
+    ],
+    [
+     "un tulipán amarillo",
+     "{n} tulipanes amarillos"
+    ]
+   ],
+   "pink": [
+    [
+     "a pink tulip",
+     "{n} pink tulips"
+    ],
+    [
+     "une tulipe rose",
+     "{n} tulipes roses"
+    ],
+    [
+     "un tulipán rosa",
+     "{n} tulipanes rosas"
+    ]
+   ],
+   "purple": [
+    [
+     "a purple tulip",
+     "{n} purple tulips"
+    ],
+    [
+     "une tulipe violette",
+     "{n} tulipes violettes"
+    ],
+    [
+     "un tulipán morado",
+     "{n} tulipanes morados"
+    ]
+   ],
+   "orange": [
+    [
+     "an orange tulip",
+     "{n} orange tulips"
+    ],
+    [
+     "une tulipe orange",
+     "{n} tulipes orange"
+    ],
+    [
+     "un tulipán naranja",
+     "{n} tulipanes naranjas"
+    ]
+   ],
+   "white": [
+    [
+     "a white daisy",
+     "{n} white daisies"
+    ],
+    [
+     "une marguerite blanche",
+     "{n} marguerites blanches"
+    ],
+    [
+     "una margarita blanca",
+     "{n} margaritas blancas"
+    ]
+   ]
+  },
+  "pascelle": [
+   "Careful! I said: {x}.",
+   "Attention ! J’ai dit : {x}.",
+   "¡Cuidado! He dicho: {x}."
+  ],
+  "pardon": [
+   "Oh, sorry!",
+   "Oh, pardon !",
+   "¡Ay, perdón!"
+  ],
+  "encore": [
+   "You still need {x}.",
+   "Il te manque encore {x}.",
+   "Todavía te faltan {x}."
+  ],
+  "suis": [
+   "I’m on it!",
+   "J’y vais !",
+   "¡Voy!"
+  ],
+  "fin": [
+   "What a beautiful bunch! Rosa will be happy. This is for you.",
+   "Quel beau bouquet ! Rosa sera contente. C’est pour toi.",
+   "¡Qué ramo tan bonito! Rosa se pondrá contenta. Esto es para ti."
+  ],
+  "merci": [
+   "Thank you, Hamish!",
+   "Merci, Hamish !",
+   "¡Gracias, Hamish!"
+  ]
+ }
+}
