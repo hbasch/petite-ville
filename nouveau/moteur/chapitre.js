@@ -191,7 +191,7 @@ function toucher(s) {
 /* ---------- accueil et fin ---------- */
 /* « Mon niveau » sous les deux questions de l'accueil ; « seul » : la langue n'a qu'un niveau, on l'annonce sans le demander */
 export async function accueil(aide, seul) {
-  UI = UI || await json('langues/chapitres/interface.json'); const u = UI[aide]; if (!$('#r3')) $('#partir').before(el('p', { id: 'q3' }), el('div', { id: 'r3' })); $('#q3').textContent = u.niveau;
+  UI = UI || await json('langues/chapitres/interface.json'); COMBIEN = COMBIEN || await json('histoires/chapitres.json'); const u = UI[aide]; if (!$('#r3')) $('#partir').before(el('p', { id: 'q3' }), el('div', { id: 'r3' })); $('#q3').textContent = u.niveau;
   if (seul !== undefined) { $('#r3').replaceChildren(el('span', { className: 'seul', textContent: u.seul[seul] })); return; }
   $('#r3').replaceChildren(...u.niveaux.map((t, i) => { const b = el('button', { type: 'button', textContent: t, onclick: () => { niveau = i; garder('chatter_niveau', i); accueil(aide); } }); b.setAttribute('aria-pressed', i === niveau); return b; }));
 }
@@ -203,10 +203,16 @@ function reglage() {
   $('#demain').before(b); b.hidden = !C.etape; b.lang = J.E.aide; dire(false); b.onclick = () => b.classList.contains('sur') ? recommencer() : dire(true);
 }
 export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(C, J.E.aide); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;
+  annoncer(C.ville, J.E.aide, $('#encore'));
   /* le chapitre d'après, s'il existe */
   let s = $('#chapitresuivant'); garder('chatter_fini_' + C.ville, 1); const vendu = C.n >= chapitres(C.ville) && C.n < (COMBIEN?.[C.ville] || 1) && ACH.enVente(); if (C.n >= chapitres(C.ville) && !vendu) return s?.remove(); if (!s) { s = el('button', { id: 'chapitresuivant', type: 'button' }); $('#encore').before(s); } s.textContent = vendu ? UI[J.E.aide].acheter.replace('{p}', ACH.prix(J.E.aide)) : UI[J.E.aide].suivant.replace('{c}', C.n + 1); s.onclick = () => { if (vendu) { location.href = ACH.lien(C.ville, J.E.aide); return; } choisir(C.ville, C.n + 1); relancer(); }; }
+/* le premier chapitre est gratuit, la suite se paie : dit en court à l'accueil et en entier à la fin du chapitre (« gratuit » : [avant la vente, en vente, et les deux en court]), pour une ville dont la suite n'est pas ouverte */
+function annoncer(v, aide, avant) {
+  const id = avant.id + '-gratuit'; let p = $('#' + id); if (!ACH.vend || chapitres(v) >= (COMBIEN?.[v] || 1)) return p?.remove();
+  if (!p) { p = el('p', { id, className: 'gratuit' }); avant.before(p); } p.lang = aide; p.textContent = UI[aide].gratuit[(ACH.enVente() ? 1 : 0) + (avant.id === 'partir' ? 2 : 0)].replace('{p}', ACH.prix(aide));
+}
 /* le choix du chapitre, sous « Mon niveau », pour une ville qui en a plusieurs ; « change » recharge la ville */
 export function choixChapitre(v, aide, change) {
-  if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre;
+  if (!$('#r4')) $('#partir').before(el('p', { id: 'q4' }), el('div', { id: 'r4' })); const k = chapitres(v), u = UI[aide]; $('#q4').hidden = $('#r4').hidden = k < 2; $('#q4').textContent = u.chapitre; annoncer(v, aide, $('#partir'));
   $('#r4').replaceChildren(...Array.from({ length: k }, (_, i) => { const b = el('button', { type: 'button', textContent: i + 1, onclick: () => { if (numero(v) === i + 1) return; choisir(v, i + 1); change(); } }); b.setAttribute('aria-label', `${u.chapitre} ${i + 1}`); b.setAttribute('aria-pressed', numero(v) === i + 1); return b; }));
 }

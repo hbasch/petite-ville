@@ -202,6 +202,7 @@ Mêmes réglages que le jeu actuel : `../config.js` (clé publique) et la foncti
 ## Les villes achetées
 
 - `moteur/acheter.js` sait quelles villes sont ouvertes (`chatter_achats`), affiche le bouton d'achat à la fin du chapitre 1 et reçoit le retour de la boutique (`#achat=…`). Il s'appelle après `sauvegarde.js`, dont il utilise le code de partie. Réglages : clé `boutique` de `config.js` ; mode d'emploi : `boutique/LISEZMOI.md`.
+- **« Le chapitre 1 est gratuit… »** (demande de l'utilisateur, 26/12) : clé `gratuit` de `langues/chapitres/interface.json`, à l'accueil et à la fin du chapitre. Le texte dit « pas encore en vente » tant que `visible` est à `false`.
 - **Une ville nouvelle à vendre** : l'ajouter à `boutique/textes.js`, à `VILLES` de `supabase/functions/boutique/index.ts` et aux images de `boutique/img/`.
 
 ## Mettre en ligne
