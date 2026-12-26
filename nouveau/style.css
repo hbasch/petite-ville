@@ -19,10 +19,10 @@
 :root[data-dir=gouache]{--encre:#3a3128;--doux:#84735f;--papier:#f9f1df;--creux:#efe2c8;--rebord:#d9c6a3;--accent:#c25a36;--accent-bas:#96401f;--soleil:#f2c35a;--menthe:#4d8f7e;
   --rayon:1.7rem 1.4rem 1.8rem 1.3rem;--ombre:0 .45rem 1.2rem #3a2a1a45}
 
-*{box-sizing:border-box}
+*{box-sizing:border-box}input,textarea{-webkit-user-select:text;user-select:text}
 [data-langue=ja] body,:lang(ja){font-family:Figtree,Japonais,'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',system-ui,sans-serif}
 html{font-size:clamp(16px,min(1.1vw,2.7vh),30px)}
-html,body{margin:0;height:100%;overflow:hidden;background:#1d1a26;color:var(--encre);font:600 1rem/1.4 Figtree,Pinyin,Chinois,system-ui,'PingFang SC','Noto Sans SC',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1a26;color:var(--encre);font:600 1rem/1.4 Figtree,Pinyin,Chinois,system-ui,'PingFang SC','Noto Sans SC',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 #toile{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:.2rem solid var(--menthe);outline-offset:.15rem}
@@ -70,13 +70,18 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #carton span{display:inline-block;margin-top:.7rem;padding:.25rem 1.2rem .3rem;border-radius:99px;background:var(--accent);font-size:1.25rem;font-weight:800;text-shadow:none}
 
 /* ---------- sur la place : qui aller voir, à qui parler ---------- */
-#repere{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#repere.la{opacity:1}
+/* le rond sous le pouce, et l'endroit touché */
+#manche{position:fixed;left:-3rem;top:-3rem;width:6rem;height:6rem;border-radius:50%;background:#fffaf02e;border:.16rem solid #fffaf0a8;box-shadow:0 0 0 .1rem #1a142433;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform;z-index:1}#manche.la{opacity:1}
+#manche i{position:absolute;left:1.7rem;top:1.7rem;width:2.28rem;height:2.28rem;border-radius:50%;background:#fffaf0d9;box-shadow:0 .15rem .5rem #1a142455}
+#trace{position:fixed;left:-1.3rem;top:-.75rem;pointer-events:none}#trace i{display:block;width:2.6rem;height:1.5rem;border-radius:50%;border:.2rem solid #fffaf0;box-shadow:0 0 0 .08rem #1a142444;opacity:0}#trace.la i{animation:trace .6s ease-out}@keyframes trace{0%{opacity:1;scale:.35}60%{opacity:.9}100%{opacity:0;scale:1.15}}
+.parle :is(#manche,#trace),.debut :is(#manche,#trace){display:none}
+#repere{will-change:transform;position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s}#repere.la{opacity:1}
 #repere i{position:absolute;left:-1.3rem;top:-3.1rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;font:900 1.6rem/1 Figtree,sans-serif;color:var(--encre);background:var(--soleil);border:.2rem solid #fff;border-radius:50% 50% 50% .5rem;rotate:-45deg;animation:saut 1.2s ease-in-out infinite;box-shadow:0 .25rem .9rem #0004}
 #repere.loin i{top:-1.3rem}@keyframes saut{50%{translate:.35rem -.35rem}}
-#invite{position:fixed;left:0;top:0;display:flex;align-items:center;gap:.55rem;padding:.45rem 1.1rem .5rem .55rem;border-radius:99px;font-weight:800;font-size:1.05rem;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;animation:flotte 1.6s ease-in-out infinite}
+#invite{position:fixed;left:0;top:0;display:flex;align-items:center;gap:.55rem;padding:.45rem 1.1rem .5rem .55rem;border-radius:99px;font-weight:800;font-size:1.05rem;white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s;will-change:transform;animation:flotte 1.6s ease-in-out infinite}
 #invite.la{visibility:visible;opacity:1}#invite kbd{background:var(--soleil);box-shadow:0 .15em 0 color-mix(in srgb,var(--soleil) 70%,#000)}#invite:hover{background:var(--soleil)}
 #invite:after{content:"";position:absolute;left:50%;bottom:-.5rem;margin-left:-.5rem;border:.5rem solid transparent;border-top-color:var(--papier);border-bottom:0}
-@keyframes flotte{50%{margin-top:-.3rem}}
+@keyframes flotte{50%{translate:0 -.3rem}}
 .parle #invite,.debut #invite{display:none}
 
 /* ---------- le dialogue ---------- */
