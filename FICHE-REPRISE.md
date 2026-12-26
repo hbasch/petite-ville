@@ -14,6 +14,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), installer l'adresse qu'il a choisie à 23 h 24, **boutique.hadrienbasch.com** (Cloudflare Pages, étapes dans `boutique/LISEZMOI.md`). Puis Claude passe `service` à `true` dans les deux `config.js`.
 - **26/12, 0 h 48 (utilisateur)** : pas de remboursement si on change d'avis (24 h en repli). Case à cocher avant le paiement ; règles dans `boutique/LISEZMOI.md`.
 - **26/12, 1 h (« continue »)** : protection des chapitres 2 et 3 prête et essayée, rien de retiré ni de rendu privé (`outils/site/LISEZMOI.md`, réglage `prives`). Brouillon des mentions et conditions de vente dans `boutique/mentions.html`. L'ancien jeu raconte une bonne part du chapitre 2 d'Édimbourg : il ne sera plus publié à la vente. **1 h 07 : l'utilisateur est d'accord** (dépôt privé, ancien jeu retiré), à lancer une fois Stripe branché en test.
+- **26/12, 1 h 09 (utilisateur)** : « Garde la démo sur le site et dis que le reste est payant ». Fait : chapitre 1 gratuit, suite payante bientôt, dit à l'accueil, à la fin du chapitre et sur la page de présentation. Le polonais revient dans le nouveau jeu par un autre fil : l'ancien jeu ne quitte le site qu'après.
 - **Avant de vendre** : liste dans `boutique/LISEZMOI.md` (hébergeur, chapitres 2 et 3 hors du dépôt public, mentions légales, voix, licences).
 - Le tableau blanc n'est pas à jour : pas accessible depuis ce compte.
 

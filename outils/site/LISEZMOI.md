@@ -22,6 +22,7 @@ Rendre le dépôt privé cache aussi l'historique, sans le réécrire ni rien su
 
 ## L'ordre, le jour venu
 
+0. Attendre que Wrocław (polonais) soit repris dans le nouveau jeu : ses textes sont encore dans l'ancien. L'ajouter aussi à la boutique (`nouveau/LISEZMOI.md`, « Les villes achetées »).
 1. Installer la boutique avec Stripe en test (`supabase/LISEZMOI.md`). `achats.sql` crée l'espace privé « chapitres ».
 2. Lancer `chapitres.mjs`, puis déposer **le contenu** du dossier dans https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/storage/buckets/chapitres (glisser les fichiers et le dossier `audio`).
 3. Passer `prives` à `true` dans `config.js`. Essayer un achat en test, jusqu'au chapitre 3.

@@ -37,3 +37,8 @@
 @media(max-width:719px),(max-height:600px){#fin #mots .sais{gap:.3rem;padding:.4rem .6rem .55rem}#mots .sais dt{font-size:1rem}#mots .sais dd{font-size:.85rem;padding:.1rem .6rem .18rem .45rem}}
 /* un pays écrit en chinois : son pinyin et sa traduction, dessous, en minuscules */
 #recit .liste button small{display:block;margin-top:.1rem;text-transform:none;letter-spacing:0;font-weight:600;opacity:.8}
+
+/* « Le chapitre 1 est gratuit… », à l'accueil et à la fin du chapitre */
+.gratuit,#carte .gratuit{margin:.9rem auto 0;max-width:30rem;font:500 .95rem/1.4 var(--texte,inherit);font-family:inherit;letter-spacing:0;text-transform:none;text-wrap:balance;color:var(--encre)}#fin .gratuit{margin:.2rem auto .8rem;align-self:center}
+@media(max-height:760px){#carte .gratuit{margin-top:.55rem;font-size:.85rem;line-height:1.3}#fin .gratuit{font-size:.85rem;margin-bottom:.55rem}}
+@media(max-height:560px) and (orientation:landscape){#carte .gratuit{grid-column:2;grid-row:3/5;align-self:center;margin:0 auto}#fin .gratuit{grid-column:2;grid-row:2;max-width:15rem;margin:0}}
