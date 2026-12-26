@@ -1,0 +1,2 @@
+{"nom": "Wrocław, Rynek", "langue": "pl", "style": "maquette", "soleil": [-142, 38], "trottoir": 1.6, "facades": [[[-24.5, -1.6], [-16, 5.6], [-6.6, 7.5]], [[6.9, 7.5], [16, 5.6], [24.5, -1.6]]], "depart": [-17.5, -4.6],
+ "police": "AbrilFatface", "air": "petales", "ambiance": {"mousse": 0.35, "humide": 0.5, "fleurs": ["#ffffff", "#f6d860", "#e76a9a"]}, "habitants": [], "promeneurs": []}
