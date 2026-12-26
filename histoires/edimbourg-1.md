@@ -68,9 +68,9 @@ Le bilan du chapitre, avant la cassette du soir. Tom sort livrer. Fiona, de la b
 | Toi | He's out. Can I help you? | Il est sorti. Je peux vous aider ? | Salió. ¿Puedo ayudarle? |
 | Fiona | One seeded loaf and two croissants, please. | Un pain aux graines et deux croissants, s'il vous plaît. | Un pan con semillas y dos cruasanes, por favor. |
 | Toi | Here you are. Five pounds twenty, please. | Voilà. Cinq livres vingt, s'il vous plaît. | Aquí tiene. Cinco libras veinte, por favor. |
-| Fiona | Are you new here? | Vous venez d'arriver ? | ¿Acaba de llegar? |
+| Fiona | Are you new here? | Tu viens d'arriver ? | ¿Acabas de llegar? |
 | Toi | Yes. I'm {n}. I live above the bakery. | Oui. Je suis {n}. J'habite au-dessus de la boulangerie. | Sí. Soy {n}. Vivo encima de la panadería. |
-| Fiona | Ah! You're Arthur's grandchild. Welcome, dear. | Ah ! Vous êtes le petit-enfant d'Arthur. Bienvenue. | ¡Ah! Es de la familia de Arthur. Le doy la bienvenida. |
+| Fiona | Ah! You're Arthur's grandchild. Welcome, dear. | Ah ! Tu es le petit-enfant d'Arthur. Bienvenue. | ¡Ah! Eres de la familia de Arthur. Te doy la bienvenida. |
 
 # Scènes reprises du jeu d'origine
 
@@ -118,8 +118,8 @@ Tom arrive en courant de la boulangerie.
 | Toi | OK! | D'accord ! | ¡De acuerdo! |
 | Tom | Let's wait for a customer. | Attendons un client. | Esperemos a un cliente. |
 | Jack | Hello! One croissant, please. | Bonjour ! Un croissant, s'il vous plaît. | ¡Hola! Un cruasán, por favor. |
-| Toi | Here you are. One pound twenty, please. | Voilà. Une livre vingt, s'il te plaît. | Aquí tienes. Una libra veinte, por favor. |
-| Toi | Here you are. Two pounds, please. | Voilà. Deux livres, s'il te plaît. | Aquí tienes. Dos libras, por favor. |
+| Toi | Here you are. One pound twenty, please. | Voilà. Une livre vingt, s'il vous plaît. | Aquí tiene. Una libra veinte, por favor. |
+| Toi | Here you are. Two pounds, please. | Voilà. Deux livres, s'il vous plaît. | Aquí tiene. Dos libras, por favor. |
 | Jack | That's not the price on the board! | Ce n'est pas le prix sur l'ardoise ! | ¡Ese no es el precio de la pizarra! |
 | Jack | Here you are. Thank you! | Voilà. Merci ! | Aquí tiene. ¡Gracias! |
 | Toi | Thank you! Bye! | Merci ! Au revoir ! | ¡Gracias! ¡Adiós! |
@@ -130,7 +130,7 @@ Tom arrive en courant de la boulangerie.
 | Toi | Five pounds sixty, please. | Cinq livres soixante, s'il vous plaît. | Cinco libras sesenta, por favor. |
 | Toi | Two pounds eighty, please. | Deux livres quatre-vingts, s'il vous plaît. | Dos libras ochenta, por favor. |
 | Mrs Patel | For two loaves? | Pour deux pains ? | ¿Por dos panes? |
-| Mrs Patel | Here you are. Thank you, dear! | Tenez. Merci, mon petit ! | Aquí tiene. ¡Gracias, cielo! |
+| Mrs Patel | Here you are. Thank you, dear! | Tiens. Merci, mon petit ! | Aquí tienes. ¡Gracias, cielo! |
 | Tom | Well done! Here's five pounds for you. | Bravo ! Voilà cinq livres pour toi. | ¡Bien hecho! Aquí tienes cinco libras. |
 | Toi | Thank you, Tom! | Merci, Tom ! | ¡Gracias, Tom! |
 | Tom | Now go to the police. And buy a toothbrush: you have nothing now! | Maintenant, va voir la police. Et achète une brosse à dents : tu n'as plus rien ! | Ahora ve a la policía. Y compra un cepillo de dientes: ¡no tienes nada! |
@@ -221,7 +221,7 @@ Mr Pemberton, le notaire, commence par mentir. La photo de Maya le fait parler.
 | Mr Pemberton | Me? No! I never talk about my clients! | Moi ? Non ! Je ne parle jamais de mes clients ! | ¿Yo? ¡No! ¡Nunca hablo de mis clientes! |
 | Toi | Look at this photo. | Regardez cette photo. | Mire esta foto. |
 | Toi | OK, sorry. | D'accord, pardon. | De acuerdo, perdón. |
-| Mr Pemberton | Good day! | Bonne journée ! | ¡Buenos días! |
+| Mr Pemberton | Good day! | Bonne journée ! | ¡Que tenga un buen día! |
 | Mr Pemberton | Oh… Well… Yes, I talked at the café. A young man in a yellow coat listened. | Oh… Eh bien… Oui, j'ai parlé au café. Un jeune homme en ciré jaune écoutait. | Oh… Bueno… Sí, hablé en el café. Un joven de impermeable amarillo escuchaba. |
 | Toi | A yellow coat? That's the thief! | Un ciré jaune ? C'est le voleur ! | ¿Un impermeable amarillo? ¡Es el ladrón! |
 | Mr Pemberton | Oh dear! I'm so sorry! And the house keys were in your suitcase. I don't have another key! | Oh là là ! Je suis vraiment désolé ! Et les clés de la maison étaient dans ta valise. Je n'ai pas d'autre clé ! | ¡Ay! ¡Lo siento mucho! Y las llaves de la casa estaban en tu maleta. ¡No tengo otra llave! |

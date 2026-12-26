@@ -56,7 +56,7 @@ Lupita dénoue son tablier et te le tend sans un mot.
 | --- | --- | --- | --- |
 | Lupita | Mañana… tú. | Tomorrow… you. | Demain… toi. |
 | Toi | ¿Yo? | Me? | Moi ? |
-| Lupita | Tú, mi cielo. | You, my darling. | Toi, mon trésor. |
+| Lupita | Tú, mi cielo. | You, my darling. | Toi, mon cœur. |
 
 ## 4. El cuarto
 
@@ -68,7 +68,7 @@ La chambre au-dessus de la fonda : des murs bleus, une fenêtre et rien d'autre.
 | Toi | ¿Y la cama? | And the bed? | Et le lit ? |
 | Lupita | No hay cama. Hay una cobija. | There's no bed. There's a blanket. | Il n'y a pas de lit. Il y a une couverture. |
 | Toi | Gracias, tía. Buenas noches. | Thank you, auntie. Good night. | Merci, tata. Bonne nuit. |
-| Lupita | Buenas noches, mi cielo. | Good night, my darling. | Bonne nuit, mon trésor. |
+| Lupita | Buenas noches, mi cielo. | Good night, my darling. | Bonne nuit, mon cœur. |
 
 Premier objet de la maison : la couverture. La toucher redit « la cobija ».
 
@@ -175,7 +175,7 @@ Le soir, tu ranges le cahier des comptes. Don Leo y a quarante repas impayés. U
 | Toi | Tía… ¿qué es esto? | Auntie… what is this? | Tata… c'est quoi, ça ? |
 | Lupita | No es nada. | It's nothing. | Ce n'est rien. |
 | Toi | ¿Tres mil pesos? | Three thousand pesos? | Trois mille pesos ? |
-| Lupita | Mañana, mi cielo. Mañana. | Tomorrow, my darling. Tomorrow. | Demain, mon trésor. Demain. |
+| Lupita | Mañana, mi cielo. Mañana. | Tomorrow, my darling. Tomorrow. | Demain, mon cœur. Demain. |
 
 Au mur, une vieille photo : une jeune femme devant la fonda. Elle te ressemble.
 

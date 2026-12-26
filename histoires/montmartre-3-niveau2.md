@@ -78,8 +78,8 @@ La boulangerie de Tom. Dix heures moins cinq.
 | Toi | Bonjour, Tom ! Je cherche un homme en ciré jaune. | Hello, Tom! I'm looking for a man in a yellow raincoat. | ¡Buenos días, Tom! Busco a un hombre de impermeable amarillo. | Merhaba Tom! Sarı yağmurluklu bir adam arıyorum. |
 | Tom | Basile ? Il ne va pas tarder. En attendant, vous m'aidez au comptoir ? | Basile? He won't be long. While you wait, will you help me at the counter? | ¿Basile? No tarda. Mientras tanto, ¿me ayuda en el mostrador? | Basile mi? Birazdan gelir. O gelene kadar bana tezgâhta yardım eder misiniz? |
 | Toi | D'accord. Comme au début ! | OK. Just like at the beginning! | De acuerdo. ¡Como al principio! | Tamam. İlk günlerdeki gibi! |
-| Basile | Bonjour ! Deux pains au chocolat et un croissant. Vite, vite ! | Hello! Two pains au chocolat and a croissant. Quick, quick! | ¡Buenos días! Dos panes de chocolate y un cuernito. ¡Rápido, rápido! | Merhaba! İki çikolatalı çörek ve bir kruvasan. Çabuk, çabuk! |
-| Basile | Non : deux pains au chocolat et un croissant ! | No: two pains au chocolat and a croissant! | No: ¡dos panes de chocolate y un cuernito! | Hayır: iki çikolatalı çörek ve bir kruvasan! |
+| Basile | Bonjour ! Deux pains au chocolat et un croissant. Vite, vite ! | Hello! Two pains au chocolat and a croissant. Quick, quick! | ¡Buenos días! Dos panes de chocolate y un cruasán. ¡Rápido, rápido! | Merhaba! İki çikolatalı çörek ve bir kruvasan. Çabuk, çabuk! |
+| Basile | Non : deux pains au chocolat et un croissant ! | No: two pains au chocolat and a croissant! | No: ¡dos panes de chocolate y un cruasán! | Hayır: iki çikolatalı çörek ve bir kruvasan! |
 | Toi | Voilà. Vous êtes Basile ? | Here you are. Are you Basile? | Aquí tiene. ¿Usted es Basile? | Buyurun. Siz Basile misiniz? |
 | Toi | Voilà. Vous êtes en chocolat ? | Here you are. Are you made of chocolate? | Aquí tiene. ¿Usted es de chocolate? | Buyurun. Siz çikolatadan mısınız? |
 | Basile | Moi ? Non ! Mais je mange beaucoup de chocolat. | Me? No! But I do eat a lot of chocolate. | ¿Yo? ¡No! Pero como mucho chocolate. | Ben mi? Hayır! Ama çok çikolata yerim. |
@@ -278,7 +278,7 @@ Dimanche. Edmond descend ses trois étages, un grand paquet sous le bras.
 | Toi | « Charmante loge, vue sur la mer » ! | “Charming caretaker's room, sea view”! | ¡«Encantadora portería, vista al mar»! | “Şirin kapıcı dairesi, deniz manzaralı”! |
 | Toi | « Charmante mer, vue sur la loge » ! | “Charming sea, caretaker's-room view”! | ¡«Encantador mar, vista a la portería»! | “Şirin deniz, kapıcı dairesi manzaralı”! |
 | Pemberton | Dans l'autre sens, {n}. Dans l'autre sens. | The other way round, {n}. The other way round. | Al revés, {n}. Al revés. | Tam tersi, {n}. Tam tersi. |
-| Pemberton | Et je viens la voir le dimanche. Avec des croissants. | And I'll come and see it on Sundays. With croissants. | Y vengo a verlo los domingos. Con cuernitos. | Pazar günleri onu görmeye gelirim. Kruvasanlarla. |
+| Pemberton | Et je viens la voir le dimanche. Avec des croissants. | And I'll come and see it on Sundays. With croissants. | Y vengo a verlo los domingos. Con cruasanes. | Pazar günleri onu görmeye gelirim. Kruvasanlarla. |
 | Toi | Merci, Edmond. À dimanche ! | Thank you, Edmond. See you on Sunday! | Gracias, Edmond. ¡Hasta el domingo! | Teşekkürler Edmond. Pazara görüşürüz! |
 
 ## 17. Vous cherchez quelqu'un ?

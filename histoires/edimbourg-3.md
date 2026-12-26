@@ -228,7 +228,7 @@ Mr Pemberton a noté toute la scène sur une serviette en papier.
 | Toi | A diary? I didn't see it in the house. | Un journal ? Je ne l'ai pas vu dans la maison. | ¿Un diario? No lo vi en la casa. |
 | Toi | A dog? I didn't see it in the house. | Un chien ? Je ne l'ai pas vu dans la maison. | ¿Un perro? No lo vi en la casa. |
 | Mr Pemberton | A dog? No! A diary: a book for every day. | Un chien ? Non ! Un journal : un cahier pour chaque jour. | ¿Un perro? ¡No! Un diario: un cuaderno para cada día. |
-| Mr Pemberton | Then he hid it. Did he leave you a message? | Alors, il l'a caché. Il t'a laissé un message ? | Entonces lo escondió. ¿Te dejó un mensaje? |
+| Mr Pemberton | Then he hid it. Did he leave you a message? | Alors, il l'a caché. Il vous a laissé un message ? | Entonces lo escondió. ¿Le dejó un mensaje? |
 | Toi | The cassette! | La cassette ! | ¡El casete! |
 
 ## 15. The diary
@@ -289,7 +289,7 @@ Dix heures. Crane a mis des gants neufs. Toute la place fait semblant de nourrir
 | PC Jones | Mr Crane? What's your name? Can you spell it, please? | Mr Crane ? Votre nom ? Vous pouvez l'épeler, s'il vous plaît ? | ¿Señor Crane? ¿Su nombre? ¿Puede deletrearlo, por favor? |
 | Mr Crane | C, R, A… This is ridiculous! | C, R, A… C'est ridicule ! | C, R, A… ¡Esto es ridículo! |
 | PC Jones | Thank you. Your number is two, four, eight. | Merci. Votre numéro est le 248. | Gracias. Su número es dos, cuatro, ocho. |
-| Mr Pemberton | And the house is yours. Officially, this time! | Et la maison est à toi. Officiellement, cette fois ! | Y la casa es tuya. ¡Oficialmente, esta vez! |
+| Mr Pemberton | And the house is yours. Officially, this time! | Et la maison est à vous. Officiellement, cette fois ! | Y la casa es suya. ¡Oficialmente, esta vez! |
 
 ## 18. Arthur's voice
 
@@ -300,7 +300,7 @@ Le soir, dans la maison. Le magnétophone, la cassette, et Marmalade sur tes gen
 | Arthur | Hello, my dear {n}. If you understand me, you are home. | Bonjour, {n}, mon cœur. Si tu me comprends, c'est que tu es ici chez toi. | Hola, {n}, mi cielo. Si me entiendes, ya estás en casa. |
 | Toi | I understand you, Grandad. | Je te comprends, grand-père. | Te entiendo, abuelo. |
 | Arthur | I'm sorry about Tom. I was in hospital, and I didn't tell him. Tell him for me. | Je m'en veux, pour Tom. J'étais à l'hôpital, et je ne lui ai rien dit. Dis-le-lui pour moi. | Lo siento por Tom. Estaba en el hospital y no se lo dije. Díselo por mí. |
-| Arthur | Mr Crane wanted my house. I said no. A house is not a hotel. | Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel. | Mr Crane quería mi casa. Dije que no. Una casa no es un hotel. |
+| Arthur | Mr Crane wanted my house. I said no. A house is not a hotel. | Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel. | El señor Crane quería mi casa. Dije que no. Una casa no es un hotel. |
 | Arthur | The yellow roses were for your grandmother. Now, they are for you. And the box under the roses, too. | Les roses jaunes étaient pour ta grand-mère. Maintenant, elles sont pour toi. Et la boîte sous les roses aussi. | Las rosas amarillas eran para tu abuela. Ahora son para ti. Y la caja debajo de las rosas también. |
 | Arthur | Talk to the carrots in the garden. Go to the bakery every morning. And Leo cheats at chess! | Parle aux carottes du jardin. Va à la boulangerie tous les matins. Et Leo triche aux échecs ! | Habla con las zanahorias del jardín. Ve a la panadería todas las mañanas. ¡Y Leo hace trampa en el ajedrez! |
 | Arthur | Thank you for listening, my dear. Good night. And feed the cat! | Merci de m'avoir écouté, mon cœur. Bonne nuit. Et donne à manger au chat ! | Gracias por escucharme, mi cielo. Buenas noches. ¡Y dale de comer al gato! |

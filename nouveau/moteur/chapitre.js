@@ -200,6 +200,7 @@ const relancer = () => { $('#fin').classList.remove('la'); menu(false); J.ville(
 let retour = 0;
 function reglage() {
   const u = UI[J.E.aide], b = $('#recommencer') || el('button', { id: 'recommencer', type: 'button' }), dire = sur => { clearTimeout(retour); b.classList.toggle('sur', sur); b.textContent = sur ? u.certain : u.rejouer; if (sur) retour = setTimeout(dire, 4000, false); };
+  $('#demain').hidden = PREMIER; // bouton d'essai : pas pour les joueurs du site
   $('#demain').before(b); b.hidden = !C.etape; b.lang = J.E.aide; dire(false); b.onclick = () => b.classList.contains('sur') ? recommencer() : dire(true);
 }
 export function boutonRejouer() { let b = $('#rejouer'); if (!b) { b = el('button', { id: 'rejouer', type: 'button' }); $('#fin').append(b); } AP.bilan(C, J.E.aide); b.textContent = UI[J.E.aide].rejouer; b.onclick = recommencer;

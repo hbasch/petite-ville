@@ -255,8 +255,8 @@
 | croirait | "on croirait": it's just like | « on croirait »: parece | « on croirait »: sanki |
 | crois | believe, think | creo, crees | sanıyorum |
 | croisez | you run into | se cruza con | rastlıyorsunuz |
-| croissant | croissant | cuernito | kruvasan |
-| croissants | croissants | cuernitos | kruvasanlar |
+| croissant | croissant | cruasán | kruvasan |
+| croissants | croissants | cruasanes | kruvasanlar |
 | cru | believed | creído | sanmış |
 | cuisine | kitchen, cooks | cocina | mutfak, yemek yapıyor |
 | cuites | baked, cooked | cocidas | pişmiş |
