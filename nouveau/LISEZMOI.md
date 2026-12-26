@@ -75,6 +75,14 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 
 `python visages.py [noms]` (depuis `atelier/`) refait les modèles : visage, image, et squelette des bras (part de chaque sommet dans l'attribut `_BRAS` du GLB, articulations dans `os` de `personnages.json`). Un personnage qui réutilise un modèle (`modele`) recopie aussi son `os`. Planche de contrôle : `atelier/essais/squelettes.html`.
 
+### Une troupe par ville
+
+- Une ville peut avoir ses propres habitants : `personnages/<ville>.json` remplace alors les modèles communs, à identifiant égal (`habiller()` et la liste `TROUPES` dans `moteur/jeu.js`). Édimbourg est la première (26 personnages, `edi-*.glb`). Maya et le joueur restent les mêmes partout.
+- `python troupe.py edimbourg [noms]` (depuis `atelier/`) les fabrique, 2 à 7 s chacun. Rien n'est acheté : `pate.py` modèle des volumes simples, peint les tissus (tartan, jacquard, tweed, maille) et calcule les os. Une personne = une fonction dans `troupes/<ville>.py`. Il faut `bpy numpy scipy scikit-image pillow`.
+- Nouvelle ville : écrire `troupes/<ville>.py`, lancer `troupe.py <ville>`, ajouter la ville à `TROUPES`. Relire d'abord l'histoire : elle dit parfois un vêtement ou une taille (le ciré jaune de Finn, le manteau vert de Mrs MacLeod).
+- `leger=True` pour un passant : 6 500 triangles et une image de 768 points. `sous=` coupe les cheveux sous un chapeau ; `s.ceinture()` rentre le haut dans le pantalon.
+- Un modèle porte `_TETE`, la part de la tête sur chaque sommet, pour que barbe, nattes et chapeaux la suivent.
+
 ## La caméra
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
