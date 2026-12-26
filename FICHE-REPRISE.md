@@ -6,6 +6,17 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 25/12, nuit : la boutique, sur son propre site, en mode test (`boutique/`)
+
+- Demande de l'utilisateur (23 h 05) : « oui construis la boutique sur un autre site comme on avait fait pour dumbphones.Fr ». Prix décidé par lui : 7,99 € la ville.
+- **Fait** : une page en trois langues avec les huit villes, le bouton d'achat à la fin du chapitre 1, le retour au chapitre 2, l'achat relié au code de la partie. Adresse d'essai : https://hadrienbasch.com/petite-ville/boutique/ ; jeu avec le bouton : https://hadrienbasch.com/chatterville/play/?boutique . Un joueur ordinaire ne voit rien.
+- **Essayé** avec un faux Stripe et un PostgreSQL d'essai (33 contrôles) et dans un navigateur (17). Pas essayé : le vrai Stripe, la fonction dans Supabase, un vrai iPhone.
+- **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), installer l'adresse qu'il a choisie à 23 h 24, **boutique.hadrienbasch.com** (Cloudflare Pages, étapes dans `boutique/LISEZMOI.md`). Puis Claude passe `service` à `true` dans les deux `config.js`.
+- **26/12, 0 h 48 (utilisateur)** : pas de remboursement si on change d'avis (24 h en repli). Case à cocher avant le paiement ; règles dans `boutique/LISEZMOI.md`.
+- **26/12, 1 h (« continue »)** : protection des chapitres 2 et 3 prête et essayée, rien de retiré ni de rendu privé (`outils/site/LISEZMOI.md`, réglage `prives`). Brouillon des mentions et conditions de vente dans `boutique/mentions.html`. L'ancien jeu raconte une bonne part du chapitre 2 d'Édimbourg : il ne sera plus publié à la vente. **1 h 07 : l'utilisateur est d'accord** (dépôt privé, ancien jeu retiré), à lancer une fois Stripe branché en test.
+- **Avant de vendre** : liste dans `boutique/LISEZMOI.md` (hébergeur, chapitres 2 et 3 hors du dépôt public, mentions légales, voix, licences).
+- Le tableau blanc n'est pas à jour : pas accessible depuis ce compte.
+
 ## 25/12, soir : la partie sauvegardée en ligne (`nouveau/`)
 
 - Demande de l'utilisateur (21 h 35) : « oui sauvegarde », avant la vente. Safari peut effacer la partie après sept jours sans visite.
@@ -27,6 +38,12 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - Correction : les bruits du jeu viennent bien de l'offre payante d'ElevenLabs, contrairement à ce que disaient plusieurs notes.
 - Pas essayé : la version Windows sur un vrai PC, la démo dans une vraie page itch.io.
 - 20 h 37 : il demande aussi la vente sur une page internet, et à plusieurs endroits. Montage conseillé dans `PRD.md` (Stripe Managed Payments, Cloudflare), pas encore validé.
+- 20 h 41 (utilisateur) : commencer par itch.io, y dire que c'est moins cher sur sa page, retirer les chapitres 2 et 3, envoyer les fichiers à sa place. Il a une micro-entreprise.
+- **Fait le soir même** : démo envoyée et essayée dans la vraie page itch.io (brouillon) ; page de Montmartre créée en brouillon ; le site public ne propose plus que le chapitre 1 (`?complet` rend les autres, voir `nouveau/LISEZMOI.md`). Les fichiers des chapitres 2 et 3 restent dans ce dépôt public : le rendre privé demande de quitter GitHub Pages d'abord.
+- **21 h 30 : page itch.io publique** (son accord, 21 h 29) : https://hadrienbasch.itch.io/chatterville, chapitre 1 des huit villes gratuit. La phrase « moins cher sur notre page » y est au futur tant que la boutique n'existe pas. La page de vente de Montmartre reste privée.
+- **Prix (son accord)** : 7,99 € la ville sur sa page, 9,99 $ sur itch.io (21 h 35). Proposé, sans réponse : 19,99 € toutes les villes. Finir les voix avant de vendre.
+- **Version Mac (sa demande, 21 h 35)** : Montmartre fabriqué pour puces Apple et Intel, signature acceptée par macOS. Les trois chapitres joués jusqu'au bout sur un Mac à puce Apple de test ; sur le Mac Intel de test, le jeu s'ouvre, mais la machine n'a pas de 3D. Micro pas essayé. Fichiers envoyés sur la page privée de Montmartre à 22 h 17, avec le texte à jour (premier lancement sur Mac). Détail : `outils/itch/LISEZMOI.md`.
+- **Versions légères et une page par langue (sa demande, 23 h 05)** : le navigateur embarqué (Electron) est remplacé par Neutralinojs, qui se sert de celui de l'ordinateur. Montmartre passe de 162 à 20 Mo sur Windows, de 137 et 142 à 22 Mo sur Mac (un seul fichier pour toutes les puces) ; les huit villes font de 16 à 25 Mo. Trois chapitres joués jusqu'au bout sur un Windows et sur un Mac à puce Apple de test. Huit pages de vente privées, sans paiement : `chatterville-montmartre`, `-edinburgh`, `-coyoacan`, `-istanbul`, `-stockholm`, `-perugia`, `-paraty`, `-suzhou` sur hadrienbasch.itch.io. Les seize fichiers (version 0.2.0) y sont depuis 23 h 30. Pas essayé : micro et voix dans ces versions, la ville sur un Mac Intel.
 
 ## 25/12 : accueil, toutes les langues visibles d'un coup
 
