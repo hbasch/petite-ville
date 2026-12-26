@@ -27,3 +27,8 @@
 @keyframes flotte2{50%{translate:-50% calc(-100% - .3rem)}}@media(prefers-reduced-motion:reduce){.etiquette.errant{animation:none}}
 #conseil{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom));z-index:4;translate:-50% 0;width:min(34rem,92vw);padding:.9rem 1.2rem 1rem;background:var(--papier);border:var(--bord);border-radius:var(--rayon);box-shadow:var(--pile),var(--ombre);color:var(--encre);font-weight:700;font-size:1.05rem;line-height:1.4;text-align:left}
 #conseil:before{content:"♥";float:left;margin:.05rem .7rem 0 0;font-size:2rem;line-height:1;color:#d8405a}body:has(#conseil) #aide,:is(.debut,.parle) #conseil{display:none}
+/* les activités : une étiquette jaune au-dessus de chacune, le prix ou le geste sous l'image, le temps qui reste */
+.etiquette.metier{padding:.3rem .75rem .35rem;background:#ffd45e;color:#4a2f0c;border:.14rem solid #fff8e6;font-size:1rem;animation:flotte2 2.4s ease-in-out infinite}.etiquette.metier:after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:.4rem solid transparent;border-top-color:#ffd45e;border-bottom:0}
+.objet .prix{display:block;font:700 .92rem/1.1 Figtree,system-ui,sans-serif;color:var(--encre)}.objet:has(.prix){height:auto;padding:.45rem .7rem .5rem}
+.temps{display:block;width:min(20rem,80vw);height:.6rem;border-radius:99px;background:linear-gradient(90deg,#ffd45e,#e2553f);transform-origin:0 50%;animation:temps 7s linear forwards}@keyframes temps{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.etiquette.metier{animation:none}}@media(max-width:760px){.etiquette.metier{font-size:.88rem}}

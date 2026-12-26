@@ -9,7 +9,7 @@
    "vers": "Aller à {x}",
    "retour": "Retourner à la vieille ville",
    "ferme": "Chemin fermé",
-   "ferme_riviere": "Le chemin de Dean Village est encore en travaux. Il ouvre dans l’histoire, quand tu as travaillé une matinée chez Tom.",
+   "ferme_riviere": "Le chemin de Dean Village est encore en travaux. Il ouvrira un peu plus loin dans l’histoire.",
    "ferme_parc": "Le parc ouvre quand tu connais mieux la ville. Fais deux activités différentes : tu en as fait {n} sur 2. Cherche les étiquettes jaunes sur la place et au bord de la rivière.",
    "ouvert_riviere": "Un nouveau chemin est ouvert ! À gauche de la place, il descend à la rivière, dans Dean Village.",
    "ouvert_parc": "Un nouveau chemin est ouvert ! À droite de la place, il mène au grand parc, les Meadows.",
@@ -55,7 +55,7 @@
    "vers": "Go to {x}",
    "retour": "Back to the Old Town",
    "ferme": "Path closed",
-   "ferme_riviere": "The path to Dean Village is still closed for repairs. It opens in the story, once you have worked a morning at Tom’s.",
+   "ferme_riviere": "The path to Dean Village is still closed for repairs. It opens a little later in the story.",
    "ferme_parc": "The park opens when you know the town better. Try two different activities: you have done {n} of 2. Look for the yellow labels on the square and by the river.",
    "ouvert_riviere": "A new path is open! On the left of the square, it goes down to the river, in Dean Village.",
    "ouvert_parc": "A new path is open! On the right of the square, it leads to the big park, the Meadows.",
@@ -101,7 +101,7 @@
    "vers": "Ir a {x}",
    "retour": "Volver al casco antiguo",
    "ferme": "Camino cerrado",
-   "ferme_riviere": "El camino a Dean Village todavía está en obras. Se abre en la historia, cuando hayas trabajado una mañana con Tom.",
+   "ferme_riviere": "El camino a Dean Village todavía está en obras. Se abrirá un poco más adelante en la historia.",
    "ferme_parc": "El parque se abre cuando conozcas mejor la ciudad. Haz dos actividades distintas: llevas {n} de 2. Busca las etiquetas amarillas en la plaza y junto al río.",
    "ouvert_riviere": "¡Hay un camino nuevo! A la izquierda de la plaza, baja hasta el río, en Dean Village.",
    "ouvert_parc": "¡Hay un camino nuevo! A la derecha de la plaza, lleva al gran parque, los Meadows.",
@@ -212,16 +212,8 @@
   },
   "callum": {
    "nom": "Callum",
-   "modele": "leo",
-   "h": 1.62,
-   "vari": {
-    "de": [
-     180,
-     260
-    ],
-    "vers": 165,
-    "vif": 0.6
-   }
+   "modele": "okafor",
+   "h": 1.62
   },
   "ailsa": {
    "nom": "Ailsa",
@@ -239,8 +231,16 @@
   },
   "graham": {
    "nom": "Graham",
-   "modele": "okafor",
-   "h": 1.66
+   "modele": "leo",
+   "h": 1.66,
+   "vari": {
+    "de": [
+     180,
+     260
+    ],
+    "vers": 20,
+    "vif": 0.6
+   }
   },
   "priya": {
    "nom": "Priya",
