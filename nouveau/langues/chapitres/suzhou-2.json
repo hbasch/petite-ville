@@ -2970,5 +2970,7 @@
    "火 «fuego» y 车 «vehículo»: el carro de fuego."
   ]
  },
- "voix": {}
+ "voix": {
+  "rosa|我回家了。明天见！": "zh/rosa-h09.mp3"
+ }
 }
