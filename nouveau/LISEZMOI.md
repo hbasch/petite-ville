@@ -147,13 +147,24 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 ## Suzhou (chinois avec pinyin, un seul niveau)
 
 - Ville `suzhou`, langue `zh` (mandarin, caractères simplifiés), trois chapitres, aides français, anglais et espagnol. Textes : `histoires/suzhou-<n>.md`, `-bavardages.md` et `suzhou-mots.md`.
-- **Le chinois n'a pas d'espaces** : à chaque caractère, on prend le plus long mot de `suzhou-mots.md` (six caractères au plus). `atelier/chapitres.py` et `moteur/apprendre.js` font la même coupe : changer l'un, c'est changer l'autre.
+- **Le chinois n'a pas d'espaces** : à chaque caractère, on prend le plus long mot de `suzhou-mots.md` (douze caractères au plus). `atelier/chapitres.py` et `moteur/apprendre.js` font la même coupe : changer l'un, c'est changer l'autre.
 - **Le pinyin n'est jamais écrit à la main dans les chapitres** : `chapitres.py` le compose avec la colonne « Se lit » du lexique et le tableau « Selon la phrase » (`SELIT = '*'` : montré avec toutes les langues d'aide). Une erreur de pinyin se corrige donc dans `suzhou-mots.md`. Pour les magasins, il est dans `langues/boutique.json`, sous `zh_lit`.
 - `{国}` : le pays du joueur (« 我从{国}来 », « Wǒ cóng {国} lái »).
 - **Polices** : seuls les caractères utilisés sont livrés. Après tout nouveau texte chinois, relancer `python atelier/polices.py <NotoSansSC[wght].ttf> <MaShanZheng-Regular.ttf>` (fonttools, brotli et pypinyin), sinon un caractère peut manquer.
 - **Micro** : `moteur/comprendre.js` compare des syllabes sans les tons (`langues/syllabes-zh.json`), car la reconnaissance écrit souvent un autre caractère du même son.
 - Recuire : `cuire.py suzhou`, `ranger.py`, `rendu.py suzhou jour|soir`, `lumiere.py`, comme les autres villes. `ranger.py` baisse les lanternes le soir (1,3), sinon elles virent au rose.
 - Pas de voix, pas de maison.
+
+## Onomichi (japonais avec romaji, un seul niveau)
+
+- Ville `onomichi`, langue `ja`, aides français, anglais et espagnol. Textes : `histoires/onomichi-1.md`, `-bavardages.md` et `onomichi-mots.md`. Le japonais y est écrit comme dans un livre pour débutant : peu de kanji, un espace entre les groupes de mots.
+- **Même méthode que Suzhou** : le plus long mot du lexique, douze caractères au plus (`serre()` dans `atelier/chapitres.py` et dans `moteur/apprendre.js`) ; les romaji sont composés avec la colonne « Se lit » et le tableau « Selon la phrase », jamais écrits à la main dans un chapitre. は se lit « wa » dans une phrase ; un kana montré seul à toucher se lit comme une lettre (« ha »). Magasins : `ja_lit` dans `langues/boutique.json`, prix en centaines de yens.
+- **Polices** : après tout nouveau texte japonais, relancer `python atelier/polices_ja.py <MPLUSRounded1c-Bold.ttf> <MPLUSRounded1c-ExtraBold.ttf> <YujiBoku-Regular.ttf>` (fonttools, brotli), sinon un kanji peut manquer. Une ville japonaise a sa propre police : les mêmes caractères se dessinent autrement en chinois.
+- **Micro** : `moteur/comprendre.js` ramène tout à des sons (`mores()`) : kanji ou kana, chiffres, voyelles longues ou courtes. Un kanji que le micro écrit et qui n'est ni dans le lexique ni dans `AUTRES` se compare mal : l'ajouter à `AUTRES`.
+- **Chapitres réservés aux acheteurs** : `PRIVE=<dossier rangé comme le dépôt> python atelier/chapitres.py` lit et écrit dans ce dossier les chapitres absents du dépôt, avec leur lexique `<ville>-mots-prive.md` ; même variable pour `polices_ja.py`.
+- Recuire : `cuire.py onomichi <dossier> 10`, `ranger.py`, `rendu.py`, `lumiere.py`, comme les autres villes.
+- Un dessin propre à un chapitre peut être livré avec son déroulé, sous `dessins` (nom → SVG).
+- Pas de voix pour l'instant, pas de maison.
 
 ## Une langue pour grand débutant (Stockholm)
 
@@ -244,6 +255,7 @@ Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons
 | Perugia | Alimentari, Signora Pina | Cartoleria, Fiamma |
 | Paraty | Mercadinho, Dona Neide | Ateliê da Flora, Flora |
 | Suzhou | 小卖部 (Xiǎomàibù), 陈阿姨 | 灯笼店 (Dēnglong diàn), 小梅 |
+| Onomichi | ひなた商店 (Hinata shōten), ひなたさん | ねこの店 (Neko no mise), さくら |
 | Stockholm | MARKNAD, Gunnar | Presenter, Astrid |
 
 - **Modules** : `achats.js` (catalogue, prix, argent, sac, phrases), `boutique.js` (les magasins ; même forme que `maison.js`, `jeu.js` choisit l'un ou l'autre par `MA`), `chats.js` (nourrir, adopter, suivre), `minou.js` (squelette et attitudes), `sac.js` (panneau et habits portés). Mise en page : `boutique.css`.
@@ -251,6 +263,6 @@ Deux magasins par ville, ouverts dès le début : les affaires de chat (`maisons
 - **Argent** : 5 unités par mission atteinte, dans tous les chapitres ; rejouer un chapitre n'en enlève pas. Les sommes remises par l'histoire s'y ajoutent (`PRIMES` dans `achats.js`, à compléter si un nouveau chapitre donne de l'argent). Une unité vaut £1, 1 €, ou 10 pesos, lira, couronnes (`monnaies`). On en gagne aussi en aidant au magasin (4 clients, 4 à 8 unités) et parfois grâce à un chat.
 - **Acheter** : demander le prix, l'entendre en toutes lettres, choisir la couleur, donner la somme exacte en pièces. Un objet de maison arrive dans la réserve de la maison ; un habit se porte tout de suite ; le reste va dans le sac.
 - **Chats errants** : 3 par place, 4 à Istanbul (`ERRANTS` dans `chats.js`). Trois cœurs, puis on demande au chat de vivre avec soi et on lui choisit un nom. Il suit le joueur sur la place et dans les magasins (`suite`), et vit dans la maison. On reçoit trois paquets de croquettes une fois par ville (`OFFERT` dans `achats.js`) : de quoi adopter un premier chat sans rien acheter. Un cœur flotte au-dessus des chats errants, le nom au-dessus d'un chat adopté (`etiquettes`), et un conseil explique l'adoption une fois par ville (`conseil` dans `boutique.json`). Essai de toutes les villes et de tous les chapitres : `node nouveau/atelier/essais/chats.js`. Il a faim chaque jour, sans jamais tomber malade ni partir. Les chats de l'histoire sont à part.
-- **Mémoire** : `chatter_sac_<ville>`. Istanbul, Stockholm, Perugia, Paraty et Suzhou n'ont pas de maison : on n'y vend pas de meubles.
+- **Mémoire** : `chatter_sac_<ville>`. Istanbul, Stockholm, Perugia, Paraty, Suzhou et Onomichi n'ont pas de maison : on n'y vend pas de meubles.
 - **Fabrication** : `atelier/chats.py` (modèle et sept robes, dont le roux de Misse), `atelier/achats.py` (objets, puis `cuire.py` et `ranger.py`), `atelier/magasin.py`, `epicerie.py`, `bazar.py` (intérieurs). Aucune voix, aucun crédit dépensé.
 - **Essai** : `node nouveau/atelier/essais/magasins.js [ville] [niveau] [aide]`, environ 1 min 20 par ville ; `TOUT=1` achète tout.

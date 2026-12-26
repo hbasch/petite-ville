@@ -193,6 +193,18 @@ Ville ajoutée le 25 décembre à la demande de l'utilisateur (« et le chinois 
 
 **Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix chinoise.
 
+### Onomichi · « Le parapluie rouge » · japonais avec romaji
+
+Ville ajoutée le 26 décembre à la demande de l'utilisateur (« ok japonais ca fera dix comme ça »). Un port de la mer intérieure inspiré d'Onomichi : passage à niveau et train jaune, torii, grand escalier vers le temple, maisons accrochées à la colline, cerisiers, bateaux et chats partout. Aides en français, anglais et espagnol. Un seul niveau, débutant. La ville, l'histoire et le niveau sont des choix de Claude, à juger par lui.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. Le parapluie rouge | À la gare, un panier de parapluies à emprunter. On prend le plus vieux, et l'on cherche à qui il est : chacun dans la rue l'a emprunté un jour de pluie, et réparé, de plus en plus loin dans le passé. Sur l'étiquette déchirée, on lit son premier mot : はる. À l'auberge, le téléphone sonne chaque soir à neuf heures, et personne ne parle | Se présenter, commander, un prix, l'heure, « à qui est… ? », lire ses deux premiers hiragana | Jouable, sans voix |
+
+Les chapitres 2 et 3 sont réservés aux acheteurs : ils ne sont ni dans ce dépôt ni racontés ici.
+
+**Mécanique :** comme à Suzhou, la prononciation en lettres européennes (romaji) est toujours visible sous la phrase, les réponses, les mots à toucher. Peu de kanji, des espaces entre les groupes de mots. Le micro compare les sons, quelle que soit l'écriture choisie par la reconnaissance.
+
 ## La maison et le potager
 
 La maison montre les progrès, et le potager fait réviser. Les deux font partie de l’apprentissage.
@@ -377,5 +389,6 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Le polonais (Wrocław) est en pause et reste dans le dépôt.
 - **Perugia (italien, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Perugia » plus haut.
 - **Paraty (portugais du Brésil, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Paraty » plus haut.
+- **Onomichi (japonais avec romaji, 26/12)** : ville ajoutée à la demande de l'utilisateur, pour débutant, sans voix. Chapitre 1 en ligne. Voir « Onomichi » plus haut.
 - **Suzhou (chinois avec pinyin, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Suzhou » plus haut.
 - **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, deux chapitres : « Le secret du samovar » (vu ou entendu dire, -di et -miş) et « La boîte fermée à clé » (25/12 : rapporter fidèlement les paroles des autres). Sans voix, sa décision. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

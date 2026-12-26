@@ -75,5 +75,11 @@
 /* téléphone debout : les langues à apprendre sur plusieurs lignes (réglé dans style.css), et le nom de la ville seul */
 @media(max-width:560px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
   #r2 button{padding-block:.35rem!important;min-height:0}
+  #carte :is(#r1,#r2) button{line-height:1.1}
   #r2 [lang=fr]:after{content:"Paris"}#r2 [lang=es]:after{content:"Mexico"}#r2 [lang=sv]:after{content:"Stockholm"}#r2 [lang=tr]:after{content:"Istanbul"}
 }
+/* neuf langues au choix : sur un petit téléphone debout, tout se resserre pour que le chapitre reste au-dessus de « Commencer » ; couché, cinq langues par ligne */
+@media(max-width:560px) and (orientation:portrait) and (max-height:600px){
+  .debut #accueil{gap:.2rem}#logo h1{font-size:2rem}#carte{padding-block:.5rem .6rem}#carte p{margin:.15rem 0;font-size:.72rem}#carte div{gap:.3rem}#carte div button,#carte #r4 button{min-height:2.15rem;padding-block:.25rem!important;font-size:1rem}#r2 button:after{font-size:.68rem}#r1 button:before{font-size:1.02rem}#partir{margin-top:.4rem;min-height:2.6rem}
+}
+@media(max-height:500px) and (orientation:landscape){#carte{grid-template-columns:2fr 1fr}#carte #r2 button{flex-basis:18%;padding-inline:.1rem;font-size:.95rem}#carte :is(#r3,#r4) button{font-size:1rem;min-height:2.6rem}}

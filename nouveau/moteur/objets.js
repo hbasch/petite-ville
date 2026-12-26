@@ -195,4 +195,6 @@ const ONOMICHI = {
   carte_haru: svg(`<path d="M4 9l13-4 14 4 13-4v34l-13 4-14-4-13 4z" fill="#fff6e0" ${trait}/><path d="M17 5v34M31 9v34" fill="none" stroke="#d9c6a3" stroke-width="1.800"/><path d="M9 36c5-3 3-9 9-10s6-6 11-7 5-4 7-6" fill="none" stroke="#d8322a" stroke-width="2.400" stroke-dasharray="3.500 3.500" stroke-linecap="round"/><path d="M31 16h11M33 19h7M34 16v7M39 16v7" fill="none" stroke="#7a3f22" stroke-width="2.200" stroke-linecap="round"/><path d="M8 28v-6l2 1.500h3l2-1.500v6c0 2-7 2-7 0z" fill="#4a4552"/><path d="M8 40c3-2 5 2 8 0s5 2 8 0" fill="none" stroke="#3f86a8" stroke-width="2.200" stroke-linecap="round"/>`),
   papier_roule: svg(`<path d="M9 33L32 10l8 8-23 23z" fill="#fff6e0" ${trait}/><ellipse cx="13" cy="37" rx="5.700" ry="4" transform="rotate(45 13 37)" fill="#e0cfa6" ${trait}/><path d="M20 22l8 8" stroke="#d8322a" stroke-width="4"/>`)
 };
-export const dessin = nom => DESSINS[nom] || ISTANBUL[nom] || SUITES[nom] || ISTANBUL_2[nom] || STOCKHOLM_2[nom] || PEROUSE[nom] || PARATY[nom] || SUZHOU[nom] || ONOMICHI[nom] || null;
+/* « dessins » d'un déroulé : des images propres à un chapitre, livrées avec lui (les chapitres réservés aux acheteurs) */
+const DU_CHAPITRE = {}; export const ajouter = d => Object.assign(DU_CHAPITRE, d);
+export const dessin = nom => DU_CHAPITRE[nom] || DESSINS[nom] || ISTANBUL[nom] || SUITES[nom] || ISTANBUL_2[nom] || STOCKHOLM_2[nom] || PEROUSE[nom] || PARATY[nom] || SUZHOU[nom] || ONOMICHI[nom] || null;

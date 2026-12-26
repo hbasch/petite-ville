@@ -59,7 +59,7 @@ const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.leng
 /* chapitre.js l'appelle juste après avoir montré la réplique d'un habitant */
 export function entendre(k, textes) {
   cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
-  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
+  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: (i === 'lit' && t().astuces['lit_' + C.t.langue]) || t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
 }
 /* le sens d'un mot dans cette phrase-là : « till » est « la caisse » dans « on the till ». « selon » donne, pour un mot, les bouts de phrase où il change de sens (« ^ » : le début de la phrase) ; sinon, son sens du lexique. p : la place du mot */
 function sens(m, phrase, p) {
