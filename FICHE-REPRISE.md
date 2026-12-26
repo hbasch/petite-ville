@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, midi : Édimbourg a ses propres habitants (PR 94, à juger avant mise en ligne)
+
+- Demandes de l'utilisateur (11 h 14 et 11 h 19) : « faire des persos différents en fonction des langues », puis « montre le résultat pour les persos avant de les lancer ».
+- **Fait** : 26 modèles (25 personnes, Finn a deux tenues), modelés par script sans dépense. Mode d'emploi : `nouveau/LISEZMOI.md`, « Une troupe par ville ». Maya et le joueur ne changent pas.
+- **Essayé** : les trois chapitres, les magasins, l'écran d'un téléphone simulé. Pas essayé : un vrai iPhone.
+- **Ensuite** : son accord, puis la fusion, puis les autres villes.
+
 ## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
 
 - Demande de l'utilisateur (11 h 14) : « la navigation sur mobile n'est pas fluide ». Il n'a pas dit si c'était l'image ou les commandes : les deux sont faits.
