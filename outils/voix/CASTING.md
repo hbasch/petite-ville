@@ -95,7 +95,7 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 
 ## 25/12 : Gemini, pour toutes les répliques encore muettes (décisions de l'utilisateur, 25/12)
 - « je veux que toutes les voix soient faites », « pas besoin de refaire les voix deja faites », et sur la carte : « Gratuit, par ton Chrome ». Cela remplace Istanbul et Édimbourg 2 « sans voix ». Les phrases du joueur restent muettes.
-- Modèle `gemini-3.8-flash-tts`, page https://aistudio.google.com/generate-speech, compte Google déjà ouvert dans son Chrome. Deux voix par prise, environ 2 500 signes (3 min 30). Le 25/12, la limite gratuite est tombée après une quinzaine de prises.
+- Modèle `gemini-3.8-flash-tts`, page https://aistudio.google.com/generate-speech, compte Google déjà ouvert dans son Chrome. Deux voix par prise, environ 2 500 signes (3 min 30). Le 25/12, la limite gratuite est tombée après une quinzaine de prises ; avec son compte Pro, le 26/12, 28 prises d'affilée sans limite, une par minute.
 - Chaîne : `gemini_liste.py <dossier privé>`, `gemini_studio.js`, `gemini_couper.py <prise> <langue> <ville> <qui:chapitres> …`, `gemini_ranger.py <dossier privé>`, puis `nouveau/atelier/chapitres.py`. La découpe suit la reconnaissance vocale (faster-whisper « small », avec `HF_HUB_DISABLE_XET=1`) et signale les répliques douteuses ; un nombre écrit en chiffres est une fausse alerte. « MANQUE » : écouter la réplique voisine, qui peut contenir les deux ; toute une fin de liste manquante veut dire une prise coupée (Tom et Maya, le 25/12 : 24 répliques de Maya à refaire).
 - Les voix des chapitres 2 et 3 ne vont pas dans ce dépôt public : `/mnt/project-files/voix/chapitres-2-3/<langue>/`.
 - Fin des consignes, partout : « native … accent, clear and unhurried ».
@@ -121,3 +121,22 @@ Inventaire : `node outils/voix/inventaire.js` liste toutes les répliques du mod
 | Nermin | Kore |
 | Pertev | Algenib |
 | Figen | Aoede |
+
+| Même voix dans les autres villes (26/12) | Voix Gemini |
+|---|---|
+| Maya, Xiao Xue | Leda |
+| Tom (Édimbourg : Algenib), Okan | Achird |
+| Leo, Arthur | Charon |
+| Rosa | Despina |
+| Sam, Selim | Puck |
+| Okafor | Sadaltager |
+| Pemberton et ses équivalents | Algenib |
+| Jones et ses équivalents | Orus |
+| Fiona et ses équivalentes | Aoede |
+| Brodie et ses équivalentes, Belkıs, Carmen, Birgitta | Gacrux |
+| Tahsin, Don Beto, Garnier, Fraser | Schedar |
+| Mrs Patel, MacLeod, Eleni, A Yue | Vindemiatrix |
+| Basile, Diego, Finn, Niko, Xiao Long | Zubenelgenubi |
+| Delage, la mère de Xiao Long | Kore |
+| Sacha, Turista | Achernar |
+| Mr Crane | Iapetus |
