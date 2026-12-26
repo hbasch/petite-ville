@@ -90,7 +90,8 @@ def traiter(d, courbe=None, tours=8, dire=True):
         taille = np.bincount(piece, aire); L = ((1, 2), (0, 2), (0, 1)); R = []; pas = .25
         for k in range(3):
             for sg in (-1, 1):
-                q = np.flatnonzero((aire > 4e-6) & (N[:, k] * sg > .55)); i, j = L[k]
+                q = np.flatnonzero((aire > 4e-6) & (N[:, k] * sg > .55) & (m != 18))   # 18 : les dalles du sol, déjà réglées par dalles.py
+                i, j = L[k]
                 if not len(q): continue
                 T = V[F[q]]; b_ = np.zeros((len(F), 6)); b_[q] = np.stack([T[..., k].min(1), T[..., k].max(1), T[..., i].min(1), T[..., i].max(1), T[..., j].min(1), T[..., j].max(1)], 1); c0 = np.array([T[..., i].min(), T[..., j].min()]) - .01; r = np.floor((b_[q][:, 2:] - np.repeat(c0, 2)) / pas).astype(np.int64); nu = int(r[:, 3].max()) + 1; nc = (int(r[:, 1].max()) + 1) * nu
                 x, y = r[:, 1] - r[:, 0] + 1, r[:, 3] - r[:, 2] + 1; e = np.repeat(np.arange(len(q)), x * y); z = np.arange(len(e)) - np.repeat(np.cumsum(x * y) - x * y, x * y); cel = (r[e, 0] + z // y[e]) * nu + r[e, 2] + z % y[e]; f = q[e]; s = np.lexsort((b_[f, 0], cel)); deb = np.searchsorted(cel[s], np.arange(nc + 1))
