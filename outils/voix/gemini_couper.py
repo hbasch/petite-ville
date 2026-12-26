@@ -12,6 +12,12 @@ m=WhisperModel(os.environ.get('MODELE','small'),device='cpu',compute_type='int8'
 seg,_=m.transcribe(pcm,language=LG,word_timestamps=True,beam_size=2,vad_filter=False,condition_on_previous_text=False)
 H=[(w.word,w.start,w.end) for s in seg for w in s.words]
 n=lambda s:''.join(c for c in unicodedata.normalize('NFKD',s.lower().replace('ı','i')) if c.isalnum())
+if LG=='zh': # une syllabe par caractère : simplifié ou traditionnel, et homophones, se valent
+    from pypinyin import lazy_pinyin
+    lettre=n; n=lambda s:[lazy_pinyin(c)[0] for c in lettre(s)]
+if LG=='ja': # tout en hiragana : l'écoute choisit d'autres kanji que le texte
+    import pykakasi
+    lettre,kks=n,pykakasi.kakasi(); n=lambda s:lettre(''.join(m['hira'] for m in kks.convert(s.replace(' ',''))))
 # caractère par caractère : marche aussi pour le chinois
 A,own=[],[]
 for k,(q,x) in enumerate(R):

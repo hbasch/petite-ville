@@ -78,7 +78,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 - Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
 - **Fait** : 257 répliques. En ligne, chapitres 1 : 122 à Coyoacán (Lupita, Don Leo, Juárez, Doña Meche, Sam, Rosa, Tom, une partie de Maya) et 46 à Istanbul (Belkıs, Levent). Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
-- **26/12** : son compte Pro (hadrienbasch, choisi par lui) enlève le blocage : 28 prises à la suite sans limite. Chapitres 1 d'Istanbul, Coyoacán, Montmartre, Édimbourg, Perugia et Paraty en ligne ; les autres prises suivent. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
+- **26/12** : avec son compte Pro (hadrienbasch, choisi par lui), une cinquantaine de prises dans la journée, puis la limite. Tous les chapitres 1 ont leurs voix, Onomichi et Wrocław compris. Restent 27 prises : chapitres 2 et 3 d'Onomichi, Istanbul, Coyoacán, Montmartre et Édimbourg, et Xiao Long à Suzhou. Liste : dossier du projet, `voix/reste-a-enregistrer.md`.
 - Les voix des chapitres 2 et 3 restent hors du dépôt public, à cause de la vente (dossier du projet, `voix/chapitres-2-3/`).
 
 ## 25/12, soir : préparer itch.io
