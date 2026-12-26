@@ -10,7 +10,7 @@ def passerelle(B):
         B.box('metal', x, (B0 + B1) / 2, -.2, .1, B1 - B0 + .6, .18, '#2f6b5c', 0); [B.box('metal', x, y, 0, .05, .05, .95, '#2f6b5c', 0) for y in np.linspace(B0 - .2, B1 + .2, 9)]; [B.box('metal', x, (B0 + B1) / 2, z, .06, B1 - B0 + .5, .05, '#2f6b5c', 0) for z in (.93, .5)]
         [B.tube('metal', [(x, a, .04), (x, b, .93)], .014, '#2f6b5c', 4) for a, b in zip(np.linspace(B0 - .2, B1 + .2, 9), np.linspace(B0 - .2, B1 + .2, 9)[1:])]
     for y in (B0 - .3, B1 + .3): [(B.box('pierre', x, y, 0, .34, .34, 1.15, GRES, .02), B.box('pierre', x, y, 1.15, .44, .44, .1, '#d6c8ac', .02)) for x in (x0 - .06, x1 + .06)]
-    [B.box('pierre', 9, y, EAU - .3, 1.9, .5, -EAU + .1, nuance(GRES, .1), .02) for y in (5.2, 7.6)]
+    [B.box('pierre', 9, y, EAU - .3, 2.2, .5, -EAU + .1, nuance(GRES, .1), .02) for y in (5.2, 7.6)]
 def ponton(B):
     a, b, y0, y1 = PONTON; [B.box('bois', (a + b) / 2, y0 - .2 + k * .235, -.06, b - a, .215, .06, nuance('#9a7a55', .14), 0) for k in range(12)]
     for x in (a + .08, b - .08): [B.box('bois', x, y, EAU - .3, .14, .14, -EAU + .3 + (.5 if y > 5 else .12), nuance('#6f553c', .1), 0) for y in (3.4, 4.5, 5.5)]
