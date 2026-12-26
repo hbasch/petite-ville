@@ -30,18 +30,18 @@ export function commencer(c, jeu, outils) {
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
 const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, HAN = /\p{Script=Han}/u, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
-  if (C.t.langue === 'zh') return chinois(phrase);
+  if (C.t.langue === 'zh' || C.t.langue === 'ja') return serre(phrase);
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {
     let j = Math.min(l.length - 1, i + 3); while (j > i && !C.t.mots[clef(phrase.slice(l[i].index, fin(l[j])))]) j--;
     const x = phrase.slice(l[i].index, fin(l[j])), m = clef(x); out.push({ a: i ? '' : phrase.slice(0, l[0].index), t: x, m: C.t.mots[m] ? m : null, p: l[i].index, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
   } return out;
 }
-/* le chinois n'a pas d'espaces : à chaque caractère, le plus long mot du lexique, comme dans atelier/chapitres.py ; ce qui n'y est pas (un pays, un prénom) reste d'un bloc */
-function chinois(phrase) {
+/* le chinois n'a pas d'espaces, et le japonais n'en a que quelques-uns : à chaque caractère, le plus long mot du lexique, comme dans atelier/chapitres.py ; ce qui n'y est pas (un pays, un prénom) reste d'un bloc */
+function serre(phrase) {
   const l = [], dedans = c => c && /[\p{L}\p{M}\d]/u.test(c); let i = 0;
   while (i < phrase.length) {
-    if (!dedans(phrase[i])) { i++; continue; } let j = Math.min(phrase.length, i + 6); while (j > i && !C.t.mots[clef(phrase.slice(i, j))]) j--;
+    if (!dedans(phrase[i])) { i++; continue; } let j = Math.min(phrase.length, i + 12); while (j > i && !C.t.mots[clef(phrase.slice(i, j))]) j--;
     if (j > i) { l.push([i, j, clef(phrase.slice(i, j))]); i = j; continue; } const d = l.at(-1), han = HAN.test(phrase[i]); if (d && !d[2] && d[1] === i && HAN.test(phrase[i - 1]) === han) d[1] = ++i; else l.push([i, ++i, null]);
   } return l.map(([a, b, m], k) => ({ a: k ? '' : phrase.slice(0, a), t: phrase.slice(a, b), m, p: a, s: phrase.slice(b, l[k + 1]?.[0]) }));
 }

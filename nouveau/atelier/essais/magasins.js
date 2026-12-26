@@ -1,7 +1,7 @@
 // Joue les magasins et les chats sans écran : acheter, compter la monnaie, travailler, nourrir et adopter un chat, le retrouver chez soi. Servir le dépôt sur le port 8124, puis :
 // node nouveau/atelier/essais/magasins.js [ville] [niveau 0|1] [aide] [dossier de captures] ; TEL=1 pour la taille d'un téléphone ; TOUT=1 achète tout et écrit toutes les répliques
 const {chromium}=require('/opt/node-tools/node_modules/playwright'),fs=require('fs');
-const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es',paraty:'fr',suzhou:'fr'},STYLE={coyoacan:'affiche',paris:'gouache',istanbul:'gouache',perouse:'gouache',paraty:'gouache',suzhou:'affiche'},LOGEES=['edimbourg','coyoacan','paris'];
+const [,,V,N,A,CAP]=process.argv,AIDES={edimbourg:'fr',coyoacan:'en',paris:'tr',istanbul:'en',stockholm:'fr',perouse:'es',paraty:'fr',suzhou:'fr',onomichi:'fr'},STYLE={coyoacan:'affiche',paris:'gouache',istanbul:'gouache',perouse:'gouache',paraty:'gouache',suzhou:'affiche',onomichi:'affiche'},LOGEES=['edimbourg','coyoacan','paris'];
 const jouer=async(b,ville,niveau,aide)=>{
  const h=JSON.parse(fs.readFileSync(`${__dirname}/../../histoires/${ville}-1.json`)),c=await b.newContext({viewport:process.env.TEL?{width:390,height:664}:{width:1100,height:640},deviceScaleFactor:1}),p=await c.newPage(),vu=[],faute=[];
  p.on('pageerror',e=>/localStorage/.test(e.message)||faute.push('ERREUR '+e.message));p.on('console',m=>{if(m.type()==='error')faute.push('CONSOLE '+m.text().slice(0,300))});
@@ -13,7 +13,7 @@ const jouer=async(b,ville,niveau,aide)=>{
  const attendre=async()=>{for(let i=0;i<40;i++){await p.waitForTimeout(110);const r=await lire();if(r.recit||r.rep.length||r.pieces||r.objets.length||!r.parle)return r.parle||r.recit?note(r):r}faute.push('BLOQUÉ');return{rep:[],objets:[]}};
  const note=r=>{const t=[r.recit,r.dit,r.trad,...r.rep].join(' | ');if(/undefined|null|\{|NaN/.test(t))faute.push('TEXTE '+t);if(r.dit)vu.push(`${r.qui} : ${r.dit} / ${r.trad}${r.selit?' / '+r.selit:''}  ⇒ ${r.rep.join('  ·  ')}`);return r};
  const rep=async i=>{await p.evaluate(i=>document.querySelectorAll('#reponses .rep')[i].click(),i);return attendre()},recit=()=>p.evaluate(()=>[...document.querySelectorAll('#recit button')].at(-1).click());
- const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it',paraty:'pt',suzhou:'zh'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.replace(/[\u00a0\u202f]/g,' ').startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
+ const T=JSON.parse(fs.readFileSync(`${__dirname}/../../langues/boutique.json`)),L={edimbourg:'en',coyoacan:'es',paris:'fr',istanbul:'tr',stockholm:'sv',perouse:'it',paraty:'pt',suzhou:'zh',onomichi:'ja'}[ville],trouver=(r,k)=>r.rep.findIndex(t=>t.replace(/[\u00a0\u202f]/g,' ').startsWith(T.phrases[k][L].split('{')[0])&&T.phrases[k][L].split('{')[0]);
  const sac=()=>p.evaluate(v=>JSON.parse(localStorage.getItem('chatter_sac_'+v)),ville);
  try{
   for(const m of [1,2]){

@@ -17,7 +17,7 @@
    noir: 0 à 1                  dans l'étape ou parmi les pas : le soir, les lumières de la ville s'éteignent (les lettres sur le toit de l'hôtel, seulement à 1). Dure le temps de l'étape.
    signal: n                    dans l'étape : le soir, la lampe « signal » de decor.json s'allume n fois, puis attend ; vaut aussi pour les étapes suivantes.
    dresse: "nom" | null         de même, dans l'étape ou parmi les pas : une table de fête, rangée dans « tables » (moteur/tablee.js). */
-import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait } from './comprendre.js'; import * as ACH from './acheter.js';
+import { json } from './reseau.js'; import { dessin } from './objets.js'; import { menu } from './interface.js'; import * as AP from './apprendre.js'; import { bruit } from './ambiance.js'; import { tenir } from './habitants.js'; import * as TA from './tablee.js'; import { syllabaire, sait, lecture, romaji } from './comprendre.js'; import * as ACH from './acheter.js';
 const $ = s => document.querySelector(s);
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 const el = (nom, o = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), o); e.append(...enfants); return e; };
@@ -34,7 +34,7 @@ const PREMIER = ACH.prives || location.hostname === 'hadrienbasch.com' && !lire(
 /* le premier chapitre est sur le site ; les suivants aussi, sauf quand ils sont réservés aux acheteurs */
 const histoire = async (v, i) => i > 1 && ACH.prives ? (await ACH.chapitre(v, i)).h : json(`histoires/${v}-${i}.json`), repliques = async (v, i) => i > 1 && ACH.prives ? (await ACH.chapitre(v, i)).t : json(`langues/chapitres/${v}-${i}.json`);
 export const chapitres = v => (PREMIER && !ACH.possede(v) ? 1 : COMBIEN?.[v] || 1), numero = v => Math.min(lire('chatter_chapitre_' + v, 1), chapitres(v)), choisir = (v, n) => garder('chatter_chapitre_' + v, n), etapeDe = (v, n) => lire(cle(v, n), {}).etape || 0;
-export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => repliques(ville, i); let h, t; try { [h, t] = await Promise.all([histoire(ville, n), textes(n)]); } catch (e) { if (e.refuse) return charger(ville); throw e; } /* remboursé : retour au premier chapitre */ if (t.mots) await AP.preparer(); if (t.langue === 'zh' && !sait()) syllabaire(await json('langues/syllabes-zh.json'));
+export async function charger(ville) { [UI, COMBIEN] = await Promise.all([UI || json('langues/chapitres/interface.json'), COMBIEN || json('histoires/chapitres.json')]); const n = numero(ville), textes = i => repliques(ville, i); let h, t; try { [h, t] = await Promise.all([histoire(ville, n), textes(n)]); } catch (e) { if (e.refuse) return charger(ville); throw e; } /* remboursé : retour au premier chapitre */ if (t.mots) await AP.preparer(); if (t.langue === 'zh' && !sait()) syllabaire(await json('langues/syllabes-zh.json')); if (t.langue === 'ja') lecture(t.mots, t.aides.length);
   /* les chapitres d'avant : qui commence plus loin a déjà leurs meubles ; là où il y a un mot à mot, leurs mots, leurs voix et leurs phrases à revoir servent encore */
   const avant = await Promise.all(Array.from({ length: n - 1 }, async (_, i) => { const [a, b] = await Promise.all([histoire(ville, i + 1), t.mots && textes(i + 1)]); for (const e of a.etapes) gagner(e.suite, ville); return { n: i + 1, etape: etapeDe(ville, i + 1), h: a, t: b }; }));
   if (t.mots) for (const q of ['mots', 'remarques', 'selon', 'voix']) t[q] = Object.assign({}, ...avant.map(a => a.t[q]), t[q]); return { ville, n, h, t, avant }; }
@@ -85,7 +85,7 @@ function bavarder(p) {
 }
 
 /* ---------- les répliques ---------- */
-/* « zh_lit » : la ligne de pinyin, où le pays et les mots gardent leur prononciation */
+/* « zh_lit », « ja_lit » : la ligne de pinyin ou de romaji, où le pays et les mots gardent leur prononciation */
 const PAYS = () => UI.pays[lire('chatter_pays', 0)] || UI.pays[0], jokers = (s, l) => (s || '').replace('{n}', lire('chatter_nom', 'Alex')).replace('{sp}', () => epeler()).replace('{sw}', () => epeler(true)).replace(l === 'fr' ? /de \{pays\}/ : /\{(country|país|ülke|paese|lugar|国)\}/, () => PAYS()[l] || PAYS().en);
 /* le prénom lettre par lettre ; « faux » échange deux lettres différentes */
 function epeler(faux) { const l = [...lire('chatter_nom', 'Alex').normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase()]; if (!l.length) l.push(...'ALEX'); if (faux) { const i = l.findIndex((c, k) => k && c !== l[k - 1]); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; else l.push('E'); } return l.join(' - '); }
@@ -170,13 +170,15 @@ function calendrier(s) {
     $('#reponses').replaceChildren(boite); J.attendre();
   });
 }
+/* un mot à toucher dans une langue qui s'écrit autrement : sa prononciation dessous ; un kana montré seul se lit comme une lettre (« は » : ha) */
+const prononciation = (o, tous) => C.t.selit !== '*' ? '' : C.t.langue === 'ja' && tous.every(x => x.length < 2) ? romaji(o) : C.t.mots[o]?.[C.t.aides.length] || '';
 function toucher(s) {
   const boite = el('div', { className: 'plateau' }), voulu = s.panier || {}, mis = {}, rate = corriger(s, boite); let rang = 0;
   if (s.montre) boite.append(el('div', { className: 'montre', innerHTML: dessin(s.montre) }));
   return attendre(ok => {
     const fin = () => { $('#reponses').replaceChildren(); ok(); }, l = el('div', { className: 'objets' }), objets = s.ordre ? melange(s.ordre) : s.parmi;
     for (const o of objets) {
-      const d = dessin(o), b = el('button', { type: 'button', className: 'objet' }); if (d) b.innerHTML = d; else b.textContent = o; b.dataset.objet = o; b.setAttribute('aria-label', o.replace('_', ' ')); l.append(b);
+      const d = dessin(o), b = el('button', { type: 'button', className: 'objet' }); if (d) b.innerHTML = d; else { b.textContent = o; b.lang = C.t.langue; const l = prononciation(o, objets); if (l) { b.classList.add('lu'); b.append(el('em', { textContent: l })); } } b.dataset.objet = o; b.setAttribute('aria-label', o.replace('_', ' ')); l.append(b);
       b.onclick = () => {
         if (s.touche) { if (o === s.touche) fin(); else rate(b); }
         else if (s.ordre) { if (o !== s.ordre[rang]) return rate(b); b.disabled = true; b.classList.add('place'); b.dataset.nombre = ++rang; if (rang === s.ordre.length) fin(); }

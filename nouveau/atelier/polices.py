@@ -12,7 +12,7 @@ N = os.path.dirname(os.path.abspath(__file__)) + '/../'; HAN = re.compile(r'[\u3
 def reduire(f, car, sortie, woff=True):
     o = subset.Options(); o.flavor = 'woff2' if woff else None; o.layout_features = ['kern', 'palt'] if woff else []; o.hinting = False; o.name_IDs = [0, 1, 2, 13, 14]; o.notdef_outline = True
     s = subset.Subsetter(o); s.populate(text=''.join(sorted(car))); s.subset(f); f.flavor = o.flavor; f.save(sortie); manque = {c for c in car if ord(c) not in f.getBestCmap()}; assert not manque, (sortie, manque); print(os.path.basename(sortie), len(car), 'caractères', os.path.getsize(sortie) // 1024, 'Ko')
-textes = [open(p, encoding='utf-8').read() for p in glob.glob(N + 'langues/**/*.json', recursive=True) + glob.glob(N + 'histoires/suzhou-*.json') + glob.glob(N + 'moteur/*.js') + [N + 'villes/suzhou/ville.json'] if 'syllabes' not in p]
+textes = [open(p, encoding='utf-8').read() for p in glob.glob(N + 'langues/**/*.json', recursive=True) + glob.glob(N + 'histoires/suzhou-*.json') + glob.glob(N + 'moteur/*.js') + [N + 'villes/suzhou/ville.json'] if 'syllabes' not in p and 'onomichi' not in p]
 car = {c for t in textes for c in HAN.findall(t)}; f = TTFont(sys.argv[1]); reduire(instancer.instantiateVariableFont(f, {'wght': 720}), car, N + 'polices/chinois.woff2')
 titres = {c for c in HAN.findall(open(N + 'villes/suzhou/ville.json', encoding='utf-8').read() + ''.join(re.findall(r'"titre":.*', '\n'.join(textes))))}; reduire(TTFont(sys.argv[2]), titres, N + 'polices/pinceau.woff2')
 enseignes = {c for c in HAN.findall(open(N + 'atelier/suzhou.py', encoding='utf-8').read()) if c >= '\u4e00'}; reduire(TTFont(sys.argv[2]), enseignes, N + 'polices/MaShanZheng-enseignes.ttf', False)
