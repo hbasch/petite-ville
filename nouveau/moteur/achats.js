@@ -37,19 +37,19 @@ export function recevoir(o, c) { if (CATALOGUE[o].va === 'maison') { const m = l
 export function user(o) { if (!(S.sac[o] = combien(o) - 1)) delete S.sac[o]; sauver(); }
 
 /* ---------- les phrases : [dans la langue apprise, dans celle du joueur, prononciation] ---------- */
-const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it', paraty: 'pt', suzhou: 'zh', onomichi: 'ja' }, lue = l => l.endsWith('lit'), maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(lue(l) ? 'fr' : l));
+const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it', paraty: 'pt', suzhou: 'zh', onomichi: 'ja', wroclaw: 'pl' }, lue = l => l.endsWith('lit'), maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(lue(l) ? 'fr' : l));
 /* le chinois et le japonais : une autre écriture, toujours suivie de sa prononciation */
 export const signes = () => langue() === 'zh' || langue() === 'ja';
 /* la colonne de prononciation à montrer : le pinyin ou les romaji pour tous, celle du suédois en français seulement */
 const lit = () => signes() ? langue() + '_lit' : langue() === 'sv' && E.aide === 'fr' ? 'lit' : null;
 export const langue = () => LG[V], aide = () => E.aide, u = k => X.interface[E.aide][k], couleurs = () => X.couleurs, noms = () => X.noms[langue()], teinte = c => new T.Color(X.couleurs[c]?.teinte || '#ece3d0');
 const niveau = () => lire('chatter_niveau', 0) ? 1 : 0;
-export const intermediaire = () => V === 'istanbul' || !['stockholm', 'perouse', 'paraty', 'suzhou', 'onomichi'].includes(V) && !!niveau();
+export const intermediaire = () => V === 'istanbul' || !['stockholm', 'perouse', 'paraty', 'suzhou', 'onomichi', 'wroclaw'].includes(V) && !!niveau();
 export const pluriel = o => X.objets[o][langue()][2], signe = n => { const m = X.monnaies[V]; return m.signe.replace('{n}', n * m.x); };
 const montant = (n, l) => { const m = X.monnaies[V], w = X.nombres; return lue(l) ? m.lit.replace('{n}', w[l][n]) : m.mot.replace('{n}', w[l][n]); };
 /* « a » : { o: objet, c: couleur, n: prix } ; le prix se lit en chiffres dans la langue du joueur */
 function rendre(k, a, l) {
-  const p = X.phrases[k + (k === 'combien' && X.objets[a.o][l][2] ? 's' : '')][l]; if (!p) return ''; const v = { le: a.o && X.objets[a.o][l][0], un: a.o && X.objets[a.o][l][1], c: a.c && X.couleurs[a.c][l], prix: a.n && (l !== langue() && !lue(l) ? signe(a.n) : montant(a.n, l)) };
+  const p = X.phrases[k + (k === 'combien' && X.objets[a.o][l][2] ? 's' : '')][l]; if (!p) return ''; const v = { le: a.o && X.objets[a.o][l][0], un: a.o && X.objets[a.o][l][1], acc: a.o && X.objets[a.o][l][3], c: a.c && X.couleurs[a.c][l], prix: a.n && (l !== langue() && !lue(l) ? signe(a.n) : montant(a.n, l)) };
   return p.replace(/\{(\w+)\}/g, (_, q) => { const t = v[q.toLowerCase()]; return q[0] === q[0].toUpperCase() ? maj(t, l) : t; });
 }
 export const phrase = (k, a = {}) => [rendre(k, a, langue()), E.aide === langue() ? '' : rendre(k, a, E.aide), lit() ? rendre(k, a, lit()) : ''];

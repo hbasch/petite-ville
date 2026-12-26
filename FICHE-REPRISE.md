@@ -16,6 +16,16 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **Aussi corrigé** : à Suzhou, l'astuce sur la prononciation parlait de syllabes en majuscules (c'est du suédois) ; elle parle maintenant des tons.
 - **Pas fait** : voix, maison, vrai iPhone, micro avec une vraie voix japonaise, relecture par une personne japonaise (choix de l'utilisateur du 22/12).
 
+## 26/12, nuit : le polonais de retour, Wrocław dans le nouveau jeu
+
+- Demande de l'utilisateur (26/12, 1 h 09) : « remet aussi le polonais et l'italien dans le site en faisant attention au menu ».
+- **Italien** : Perugia était déjà dans le menu ; vérifié, elle se choisit sur ordinateur et téléphone.
+- **Polonais** : ville neuve (`atelier/wroclaw.py`, `villes/wroclaw`), histoire « La valise rouge » en un seul chapitre complet (`histoires/wroclaw-1.md`), tirée des trois jours de l'ancien jeu. Lien : https://hadrienbasch.com/chatterville/play/#wroclaw-maquette-jour
+- **Menu** : neuf langues ; rien ne dépasse à 390×664, 375×553, 750×342 et 1440×900.
+- **Voix** : 38 répliques gardent leur ancienne voix ; les autres sont muettes, à faire avec Gemini. Aucun crédit dépensé.
+- **Pas en vente** : l'histoire est complète, il n'y a pas de chapitre payant pour cette ville.
+- Pas essayé : vrai iPhone, micro avec une vraie voix polonaise, relecture par un natif (il n'en veut pas).
+
 ## 26/12, nuit : toutes les histoires et toutes les traductions retestées
 
 - Demande de l'utilisateur (26/12, 1 h 09) : « reteste toutes les histoires, toutes les traductions etc ».

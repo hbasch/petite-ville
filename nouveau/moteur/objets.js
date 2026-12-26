@@ -197,4 +197,18 @@ const ONOMICHI = {
 };
 /* « dessins » d'un déroulé : des images propres à un chapitre, livrées avec lui (les chapitres réservés aux acheteurs) */
 const DU_CHAPITRE = {}; export const ajouter = d => Object.assign(DU_CHAPITRE, d);
-export const dessin = nom => DU_CHAPITRE[nom] || DESSINS[nom] || ISTANBUL[nom] || SUITES[nom] || ISTANBUL_2[nom] || STOCKHOLM_2[nom] || PEROUSE[nom] || PARATY[nom] || SUZHOU[nom] || ONOMICHI[nom] || null;
+/* Wrocław */
+const tulipe = (x, c, k = 0) => `<path d="M${x} 24L24 ${42 - k}" stroke="#4f8f40" stroke-width="2.800" stroke-linecap="round"/><path d="M${x - 5} ${11 + k}c1 2 2 2 2.500 0 1 2 4 2 5 0 .5 2 1.500 2 2.500 0 1.500 7 0 13-5 13s-6.500-6-5-13z" fill="${c}" ${trait}/>`;
+const tulipes = (...c) => svg(`${tulipe(9, c[1] || c[0], 3)}${tulipe(39, c[1] || c[0], 3)}${tulipe(16, c[0])}${tulipe(32, c[0])}${tulipe(24, c[2] || c[0], -3)}<path d="M12 30c5-3 19-3 24 0l-7 15H19z" fill="#fff6e0" ${trait}/><path d="M17 37h14" stroke="#d9743a" stroke-width="3"/>`);
+const manteau = (c, o) => svg(`<path d="M17 5h14l9 6 4 21-6 2-4-13 2 23H12l2-23-4 13-6-2 4-21z" fill="${c}" ${trait}/><path d="M17 5l7 9 7-9M24 14v30" fill="none" ${trait}/><path d="M15 29h6M27 29h6" stroke="${o}" stroke-width="2.600"/><circle cx="21" cy="21" r="1.600" fill="${o}"/><circle cx="21" cy="36" r="1.600" fill="${o}"/>`);
+const valise_pl = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-7-13v-5H7v5" fill="none" ${trait}/><rect x="-17" y="-13" width="34" height="25" rx="4" fill="#cf3b30" ${trait}/><path d="M-10-13v25M10-13v25" fill="none" ${trait}/><circle cy="-1" r="3" fill="#f2c230" ${trait}/></g>`;
+const raviole = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-10 4c0-14 20-14 20 0-6 3-14 3-20 0z" fill="#fbeecb" ${trait}/><path d="M-7 1c0-5 3-7 7-7" fill="none" stroke="#d9b36a" stroke-width="1.800" stroke-linecap="round"/></g>`;
+const WROCLAW = {
+  rogalik: DESSINS.croissant, kawa: DESSINS.kaffe, tulipany_czerwone: tulipes('#d9282f', '#ee5a48'), tulipany_zolte: tulipes('#f3c23c', '#f9dc6a'), tulipany_biale: tulipes('#ffffff', '#f7f0e2'), tulipany: tulipes('#d9282f', '#f3c23c'),
+  chleb: svg(`<path d="M4 29c0-11 8-17 20-17s20 6 20 17c0 7-4 9-9 9H13c-5 0-9-2-9-9z" fill="#c98440" ${trait}/><path d="M14 18l5 8M23 16l5 8M32 18l4 7" stroke="#f3d9a0" stroke-width="3.400" stroke-linecap="round"/>`),
+  bilet: svg(`<path d="M3 13h42v8c-4 0-4 6 0 6v8H3v-8c4 0 4-6 0-6z" fill="#f4d58a" ${trait}/><path d="M33 14v20" stroke="#2a2233" stroke-width="1.800" stroke-dasharray="3 3"/><path d="M10 21h17M10 27h11" stroke="#c8372d" stroke-width="2.800" stroke-linecap="round"/>`),
+  pociag: svg(`<path d="M5 14c0-5 3-7 7-7h20c7 0 12 8 12 17v9H5z" fill="#e58a3c" ${trait}/><path d="M10 13h8v9h-8zM22 13h8v9h-8z" fill="#bfe0ee" ${trait}/><path d="M34 13c4 1 6 5 7 9h-7z" fill="#bfe0ee" ${trait}/><path d="M5 27h39" stroke="#fff6e0" stroke-width="3"/><circle cx="14" cy="36" r="4" fill="#3a343c" ${trait}/><circle cx="34" cy="36" r="4" fill="#3a343c" ${trait}/><path d="M2 42h44" ${trait}/>`),
+  pierogi: svg(`<ellipse cx="24" cy="31" rx="22" ry="12" fill="#fff" ${trait}/><ellipse cx="24" cy="30" rx="16" ry="8" fill="#e4ecf2"/>${raviole(15, 27)}${raviole(33, 27)}${raviole(24, 34)}<path d="M20 15c-2-3 2-4 0-8M28 15c-2-3 2-4 0-8" fill="none" stroke="#b9ad94" stroke-width="2.200" stroke-linecap="round"/>`),
+  plaszcz_zielony: manteau('#3f8a5a', '#f3d27a'), plaszcz_czerwony: manteau('#cf3b30', '#f3d27a'), plaszcz_niebieski: manteau('#3f74b8', '#f3d27a'), dwie_walizki: svg(valise_pl(17, 18, .82) + valise_pl(31, 33, .82))
+};
+export const dessin = nom => DU_CHAPITRE[nom] || DESSINS[nom] || ISTANBUL[nom] || SUITES[nom] || ISTANBUL_2[nom] || STOCKHOLM_2[nom] || PEROUSE[nom] || PARATY[nom] || SUZHOU[nom] || ONOMICHI[nom] || WROCLAW[nom] || null;
