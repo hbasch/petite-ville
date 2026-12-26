@@ -52,6 +52,12 @@ begin
 end;
 $$;
 
+-- un achat, pour savoir s'il ouvre un chapitre
+create or replace function public.achat_lire(numero text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select pg_catalog.jsonb_build_object('ville', a.ville, 'etat', a.etat, 'test', a.test) from public.achats a where a.id = numero;
+$$;
+
 -- les villes payées d'une partie
 create or replace function public.achats_de(code text, test boolean) returns jsonb
 language sql stable security definer set search_path = '' as $$
@@ -60,6 +66,8 @@ language sql stable security definer set search_path = '' as $$
   where p.empreinte = public.partie_empreinte(code) and a.etat = 'paye' and a.test = achats_de.test;
 $$;
 
-revoke all on function public.achat_noter(text, text, text, boolean), public.achat_rembourser(text), public.achat_lier(text, text), public.achats_de(text, boolean) from public, anon, authenticated;
-grant execute on function public.achat_noter(text, text, text, boolean), public.achat_rembourser(text), public.achat_lier(text, text), public.achats_de(text, boolean) to service_role;
+revoke all on function public.achat_noter(text, text, text, boolean), public.achat_rembourser(text), public.achat_lier(text, text), public.achat_lire(text), public.achats_de(text, boolean) from public, anon, authenticated;
+grant execute on function public.achat_noter(text, text, text, boolean), public.achat_rembourser(text), public.achat_lier(text, text), public.achat_lire(text), public.achats_de(text, boolean) to service_role;
+-- l'espace privé des chapitres payants : sans règle d'accès, seule la clé de service le lit
+insert into storage.buckets (id, name, public) values ('chapitres', 'chapitres', false) on conflict (id) do update set public = false;
 notify pgrst, 'reload schema';

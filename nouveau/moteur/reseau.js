@@ -25,4 +25,4 @@ window.fetch = async (quoi, options) => {
 const coller = (_, v) => typeof v === 'string' ? v.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0') : v;
 /* les deux-points entre deux textes : une espace devant en français seulement */
 export const points = aide => aide === 'fr' ? '\u00a0: ' : ': ';
-export const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return JSON.parse(await r.text(), coller); };
+export const texteJson = t => JSON.parse(t, coller), json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return texteJson(await r.text()); };

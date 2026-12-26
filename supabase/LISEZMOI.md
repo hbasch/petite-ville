@@ -63,6 +63,19 @@ La fonction ouvre la page de paiement de Stripe, vérifie qu'une ville est payé
 
 Essai : carte 4242 4242 4242 4242, une date future, trois chiffres au choix.
 
+## Les chapitres payants
+
+La fonction les lit dans l'espace de stockage privé « chapitres », créé par `achats.sql`, et ne les envoie qu'avec un achat valable. Remplissage et ordre des étapes : `outils/site/LISEZMOI.md`.
+
+**Un achat d'auteur**, pour jouer à tout sans payer : dans le SQL Editor, avec une suite de lettres et de chiffres impossible à deviner à la place de `XXXX`, à garder pour soi.
+
+```sql
+insert into public.achats (id, ville, test) select 'cs_auteur_XXXX_' || v, v, false
+from unnest(array['edimbourg','coyoacan','paris','perouse','paraty','suzhou','stockholm','istanbul']) v;
+```
+
+Puis ouvrir `https://hadrienbasch.com/chatterville/play/#achat=cs_auteur_XXXX_paris`, une fois par ville.
+
 ## Plus tard
 
 - `BOUTIQUE_URL` : l'adresse de la boutique (avec la barre finale) quand elle change de site.

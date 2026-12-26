@@ -1,6 +1,6 @@
 // La boutique sans rien dépenser : la vraie fonction « boutique » et le vrai SQL (PostgreSQL d'essai), avec un faux Stripe.
 // PG="postgresql://…/base_vide" node outils/tests/boutique.mjs   (Node 22.13 ou plus récent)
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { stripTypeScriptTypes } from 'node:module'; import { pathToFileURL, fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process'; import { createHmac } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { stripTypeScriptTypes } from 'node:module'; import { pathToFileURL, fileURLToPath } from 'node:url'; import { execFileSync } from 'node:child_process'; import { createHmac } from 'node:crypto'; import { PAYANTS } from '../site/commun.mjs';
 const ici = f => new URL('../../' + f, import.meta.url), lire = f => readFileSync(ici(f), 'utf8'), PG = process.env.PG; if (!PG) { console.error('PG manque : une base PostgreSQL d\'essai, vide'); process.exit(1); }
 let mal = 0; const dire = (n, ok, plus = '') => { if (!ok) mal++; console.log(ok ? 'ok   ' : 'RATÉ ', n, ok ? '' : plus); };
 
@@ -14,14 +14,15 @@ const p1 = /prix: ([\d.]+)/, prix = Math.round(p1.exec(lire('boutique/config.js'
 
 /* ---------- le SQL ---------- */
 const psql = (q, role) => execFileSync('psql', [PG, '-qtAX', '-v', 'ON_ERROR_STOP=1'], { input: (role ? `set role ${role};\n` : '') + q, stdio: ['pipe', 'pipe', 'pipe'] }).toString().trim(), cite = v => v == null ? 'null' : typeof v === 'boolean' ? String(v) : "'" + String(v).replace(/'/g, "''") + "'", refuse = (q, r) => { try { psql(q, r); return false; } catch (e) { return true; } };
-psql("do $$declare r text; begin foreach r in array array['anon','authenticated','service_role'] loop begin execute 'create role '||r; exception when duplicate_object then null; end; end loop; end$$; drop table if exists public.achats_parties, public.achats, public.parties cascade;");
+psql("do $$declare r text; begin foreach r in array array['anon','authenticated','service_role'] loop begin execute 'create role '||r; exception when duplicate_object then null; end; end loop; end$$; create schema if not exists storage; drop table if exists storage.buckets; create table storage.buckets (id text primary key, name text, public boolean); drop table if exists public.achats_parties, public.achats, public.parties cascade;");
 for (let i = 0; i < 2; i++) for (const f of ['parties', 'achats']) execFileSync('psql', [PG, '-qX', '-v', 'ON_ERROR_STOP=1', '-f', fileURLToPath(ici(`supabase/sql/${f}.sql`))], { stdio: ['ignore', 'ignore', 'pipe'] });
 dire('la page ne peut ni lire ni écrire un achat', refuse('select * from public.achats', 'anon') && refuse("select public.achat_noter('cs_test_a','paris','pi',true)", 'anon') && refuse("select public.achats_de('ABCDEFGHJKLM',true)", 'anon') && refuse("select public.achat_lier('cs_test_a','ABCDEFGHJKLM')", 'authenticated'));
 
 /* ---------- la fonction ---------- */
 const env = { SUPABASE_URL: 'http://sb', SUPABASE_SERVICE_ROLE_KEY: 'srv', STRIPE_URL: 'http://stripe' }, sessions = {}; let servir, recu = null;
 globalThis.Deno = { env: { get: k => env[k] }, serve: f => { servir = f; } };
-globalThis.FAUX_SB = () => ({ rpc: async (nom, a) => { try { const r = psql(`select to_jsonb(public.${nom}(${Object.entries(a).map(([k, v]) => `${k} => ${cite(v)}`).join(', ')}));`, 'service_role'); return { data: r === '' ? null : JSON.parse(r) }; } catch (e) { return { error: { message: String(e.stderr || e) } }; } } });
+const coffre = {}, signees = []; let panne = false; /* le faux espace de stockage */
+globalThis.FAUX_SB = () => ({ storage: { from: seau => ({ download: async nom => !panne && seau === 'chapitres' && coffre[nom] ? { data: new Blob([coffre[nom]]) } : { error: { message: 'absent' } }, createSignedUrls: async (l, s) => { signees.push(s); return { data: l.map(x => ({ signedUrl: 'http://sb/signe/' + x })) }; } }) }, rpc: async (nom, a) => { try { const r = psql(`select to_jsonb(public.${nom}(${Object.entries(a).map(([k, v]) => `${k} => ${cite(v)}`).join(', ')}));`, 'service_role'); return { data: r === '' ? null : JSON.parse(r) }; } catch (e) { return { error: { message: String(e.stderr || e) } }; } } });
 globalThis.fetch = async (u, o) => {
   recu = { u, cle: o.headers.Authorization, corps: o.body && Object.fromEntries(o.body) }; if (u === 'http://stripe/v1/checkout/sessions') return Response.json({ id: 'cs_test_1', url: 'https://checkout.stripe.com/c/pay/cs_test_1' });
   const pi = /payment_intent=(\w+)/.exec(u)?.[1]; if (pi) return Response.json({ data: Object.values(sessions).filter(s => s.payment_intent === pi) });
@@ -52,5 +53,15 @@ await message('charge.refunded', { refunded: false, payment_intent: 'pi_cs_test_
 await message('charge.refunded', { refunded: true, payment_intent: 'pi_cs_test_paris00001' }); dire('remboursé : refermé, et le reste', await mes(A) === '{}' && (await demander({ action: 'ouvrir', achat: 'cs_test_paris00001', code: A })).etat === 'rembourse');
 session('cs_test_perouse001', 'perouse'); await message('charge.refunded', { refunded: true, payment_intent: 'pi_cs_test_perouse001' }); dire('remboursement arrivé avant l\'achat', (await demander({ action: 'ouvrir', achat: 'cs_test_perouse001', code: A })).etat === 'rembourse');
 await demander({ action: 'ouvrir', achat: 'cs_test_suzhou0001', code: A }); psql(`select public.partie_effacer('${A}')`, 'anon'); dire('partie effacée : l\'achat reste', (await demander({ action: 'ouvrir', achat: 'cs_test_suzhou0001' })).etat === 'paye');
-env.STRIPE_SECRET_KEY = 'sk_live_cle_'; dire('un achat d\'essai ne vaut rien une fois la vraie clé posée', await mes('NNNNNNNNNNNN') === '{}');
+
+/* ---------- les chapitres payants ---------- */
+for (const c of PAYANTS) coffre[c.nom + '.json'] = JSON.stringify({ histoire: {}, textes: {}, sons: c.sons }); const chap = (achat, ville, n = 2) => demander({ action: 'chapitre', achat, ville, n });
+session('cs_test_edim000001', 'edimbourg'); dire('chapitre : achat pas encore noté, refusé', (await chap('cs_test_edim000001', 'edimbourg')).refuse === true); await demander({ action: 'ouvrir', achat: 'cs_test_edim000001' });
+r = await chap('cs_test_edim000001', 'edimbourg'); dire('chapitre payé : envoyé, avec ses voix pour un jour', JSON.parse(r.contenu).sons.length === 52 && Object.keys(r.sons).length === 52 && r.sons['en/tom-h32.mp3'] === 'http://sb/signe/audio/en/tom-h32.mp3' && signees.at(-1) === 86400);
+dire('chapitre : une autre ville, sans achat, numéro inventé : refusés', (await Promise.all([chap('cs_test_edim000001', 'paris'), chap('', 'paris'), chap('cs_test_invente0001', 'paris'), chap("cs_'or'1", 'paris')])).every(x => x.refuse === true && !x.contenu)); dire('chapitre : numéro de chapitre faux', (await chap('cs_test_edim000001', 'edimbourg', 1)).status === 400 && (await chap('cs_test_edim000001', 'edimbourg', '../2')).status === 400);
+panne = true; dire('stockage en panne : une erreur, pas un refus', (await chap('cs_test_edim000001', 'edimbourg')).status === 502); panne = false;
+await message('charge.refunded', { refunded: true, payment_intent: 'pi_cs_test_edim000001' }); dire('chapitre remboursé : refusé', (await chap('cs_test_edim000001', 'edimbourg')).refuse === true);
+psql("insert into public.achats (id, ville, test) values ('cs_auteur_essai0001', 'paris', false)"); dire('achat de l\'auteur, sans Stripe', (await demander({ action: 'ouvrir', achat: 'cs_auteur_essai0001' })).etat === 'paye' && !!(await chap('cs_auteur_essai0001', 'paris', 3)).contenu && (await demander({ action: 'ouvrir', achat: 'cs_auteur_invente01' })).etat === 'inconnu');
+dire('l\'espace de stockage est privé', psql("select public from storage.buckets where id='chapitres'") === 'f' && refuse("select public.achat_lire('cs_auteur_essai0001')", 'anon'));
+await demander({ action: 'ouvrir', achat: 'cs_test_suzhou0001' }); env.STRIPE_SECRET_KEY = 'sk_live_cle_'; dire('un achat d\'essai n\'ouvre plus de chapitre une fois la vraie clé posée', (await chap('cs_test_suzhou0001', 'suzhou')).refuse === true); dire('un achat d\'essai ne vaut rien une fois la vraie clé posée', await mes('NNNNNNNNNNNN') === '{}');
 console.log(mal ? mal + ' raté(s)' : 'tout est bon'); process.exit(mal ? 1 : 0);

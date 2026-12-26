@@ -10,6 +10,8 @@
 //   payer  { ville, langue, accord } → { url }    la page de paiement ; le prix est fixé ici, jamais par la page ; sans l'accord, pas de paiement
 //   ouvrir { achat, code? }   → { ville, etat }   « paye », « rembourse » ou « attente » ; relie l'achat à la partie dont on a le code
 //   villes { code }           → { villes }        les villes payées de cette partie, avec leur numéro d'achat
+//   chapitre { achat, ville, n } → { contenu, sons } un chapitre payant et les adresses de ses voix, valables un jour ; { refuse } si l'achat ne vaut rien
+//                               Les fichiers sont dans l'espace de stockage privé « chapitres » (outils/site/chapitres.mjs).
 //
 // Mise en ligne : Supabase → Edge Functions → « boutique », vérification JWT désactivée. Mode d'emploi : supabase/LISEZMOI.md.
 
@@ -77,6 +79,22 @@ async function noter(s: any): Promise<{ ville: string; etat: string }> {
   return { ville, etat };
 }
 
+// un achat « cs_auteur_… » est posé à la main dans la table (supabase/LISEZMOI.md) : il ne passe pas par Stripe
+const auteur = (achat: string) => achat.startsWith('cs_auteur_');
+async function chapitre(achat: string, ville: string, n: number) {
+  const a = await sql('achat_lire', { numero: achat });
+  if (!a || a.ville !== ville || a.etat !== 'paye' || (!auteur(achat) && a.test !== enTest())) return { refuse: true };
+  const s = base().storage.from('chapitres'), { data, error } = await s.download(`${ville}-${n}.json`);
+  if (error) throw new Error('stockage : ' + error.message);
+  const contenu = await data.text(), voix: string[] = JSON.parse(contenu).sons || [], sons: Record<string, string> = {};
+  if (voix.length) {
+    const r = await s.createSignedUrls(voix.map((v) => 'audio/' + v), 86400);
+    if (r.error) throw new Error('stockage : ' + r.error.message);
+    r.data.forEach((x: { signedUrl: string }, i: number) => { if (x.signedUrl) sons[voix[i]] = x.signedUrl; });
+  }
+  return { contenu, sons };
+}
+
 // le message vient-il bien de Stripe ? https://docs.stripe.com/webhooks#verify-manually
 async function signe(corps: string, entete: string) {
   const cle = secret('STRIPE_WEBHOOK_SECRET'), t = /(?:^|,)t=(\d+)/.exec(entete)?.[1];
@@ -132,9 +150,14 @@ Deno.serve(async (req) => {
     if (d.action === 'ouvrir') {
       const achat = String(d.achat || '');
       if (!/^cs_[A-Za-z0-9_]{10,200}$/.test(achat)) return json(400, { error: 'achat' });
-      const r = await noter(await stripe('checkout/sessions/' + achat));
+      const r = auteur(achat) ? await sql('achat_lire', { numero: achat }) || { ville: '', etat: 'inconnu' } : await noter(await stripe('checkout/sessions/' + achat));
       const lie = r.etat === 'paye' && codeBon && await sql('achat_lier', { numero: achat, code });
       return json(200, { ...r, lie: !!lie });
+    }
+    if (d.action === 'chapitre') {
+      const achat = String(d.achat || ''), ville = String(d.ville || ''), n = Number(d.n);
+      if (!Object.hasOwn(VILLES, ville) || ![2, 3].includes(n)) return json(400, { error: 'chapitre' });
+      return json(200, /^cs_[A-Za-z0-9_]{10,200}$/.test(achat) ? await chapitre(achat, ville, n) : { refuse: true });
     }
     if (d.action === 'villes') return json(200, { villes: codeBon ? await sql('achats_de', { code, test: enTest() }) : {} });
     return json(400, { error: 'action' });
