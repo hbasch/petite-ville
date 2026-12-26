@@ -6,6 +6,9 @@
 @font-face{font-family:Chinois;src:url(polices/chinois.woff2) format('woff2');font-weight:700 800;font-display:swap;unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
 @font-face{font-family:Pinyin;src:url(polices/pinyin.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+1D0,U+1D2,U+1D4,U+1D6,U+1D8,U+1DA,U+1DC}
 @font-face{font-family:Pinceau;src:url(polices/pinceau.woff2) format('woff2');font-display:swap;unicode-range:U+4E00-9FFF}
+/* le japonais (atelier/polices_ja.py) : une police à lui, car ses kanji se dessinent autrement ; elle sert à toute la page tant que la ville est japonaise */
+@font-face{font-family:Japonais;src:url(polices/japonais.woff2) format('woff2');font-weight:700 800;font-display:swap;unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
+@font-face{font-family:PinceauJa;src:url(polices/pinceau-ja.woff2) format('woff2');font-display:swap;unicode-range:U+3040-30FF,U+4E00-9FFF}
 @font-face{font-family:Rye;src:url(polices/Rye-Regular.ttf);font-display:swap}
 
 /* ---------- trois habillages, un par style de ville ---------- */
@@ -17,6 +20,7 @@
   --rayon:1.7rem 1.4rem 1.8rem 1.3rem;--ombre:0 .45rem 1.2rem #3a2a1a45}
 
 *{box-sizing:border-box}
+[data-langue=ja] body,:lang(ja){font-family:Figtree,Japonais,'Hiragino Maru Gothic ProN','Hiragino Sans','Noto Sans JP',system-ui,sans-serif}
 html{font-size:clamp(16px,min(1.1vw,2.7vh),30px)}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d1a26;color:var(--encre);font:600 1rem/1.4 Figtree,Pinyin,Chinois,system-ui,'PingFang SC','Noto Sans SC',sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #toile{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -134,10 +138,10 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
 #r1 button{font-size:.85rem!important;font-weight:700!important}#r1 button:before{font-size:1.3rem;font-weight:800}
 #r1 [lang=en]:before{content:"Hello!"}#r1 [lang=fr]:before{content:"Bonjour !"}#r1 [lang=es]:before{content:"¡Hola!"}#r1 [lang=tr]:before{content:"Merhaba!"}
 #r2 button:after{font-size:.82rem;font-weight:700;opacity:.75}
-#r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r2 [lang=it]:after{content:"Perugia"}#r2 [lang=pt]:after{content:"Paraty"}#r2 [lang=zh]:after{content:"Suzhou"}#r2 [lang=pl]:after{content:"Wrocław"}#r3 .seul{font-weight:700}
+#r2 [lang=en]:after{content:"Edinburgh"}#r2 [lang=fr]:after{content:"Paris, Montmartre"}#r2 [lang=es]:after{content:"Mexico, Coyoacán"}#r2 [lang=sv]:after{content:"Stockholm, Gamla Stan"}#r2 [lang=tr]:after{content:"Istanbul, Kuzguncuk"}#r2 [lang=it]:after{content:"Perugia"}#r2 [lang=pt]:after{content:"Paraty"}#r2 [lang=zh]:after{content:"Suzhou"}#r2 [lang=ja]:after{content:"Onomichi"}#r2 [lang=pl]:after{content:"Wrocław"}#r3 .seul{font-weight:700}
 #q4[hidden],#r4[hidden]{display:none!important}#carte #r4 button{flex:0 1 5rem;min-height:2.8rem}
 /* les langues se rangent sur autant de lignes qu'il faut : rien ne dépasse ni ne défile de côté, quel que soit leur nombre */
-#carte :is(#r1,#r2){flex-wrap:wrap}#carte :is(#r1,#r2) button{flex:1 1 max(5.6rem,22%);min-width:0}#r2 button:after{text-wrap:balance}#carte #r1 button{flex-basis:max(4.1rem,18%)}#r1 button:before{white-space:nowrap}
+#carte :is(#r1,#r2){flex-wrap:wrap}#carte :is(#r1,#r2) button{flex:1 1 max(5.6rem,22%);min-width:0}@media(min-width:761px) and (min-height:501px){.debut #carte{width:min(100%,44rem)}#carte #r2 button{flex-basis:18%;padding-inline:.2rem}}#r2 button:after{text-wrap:balance}#carte #r1 button{flex-basis:max(4.1rem,18%)}#r1 button:before{white-space:nowrap}
 #r2 button{position:relative}#r2 [data-encours]:before{content:"";position:absolute;right:-.2rem;top:-.25rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--soleil);box-shadow:0 0 0 .15rem var(--papier)}
 .debut #recit,.debut #parole,.debut #fin{display:none}
 #partir{margin-top:1.2rem;min-width:60%;font-size:1.3rem;min-height:3.5rem;animation:bat 2s ease-in-out infinite}@keyframes bat{50%{box-shadow:0 .3rem 0 var(--accent-bas),0 0 0 .55rem color-mix(in srgb,var(--accent) 35%,transparent)}}

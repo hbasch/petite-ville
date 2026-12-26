@@ -19,8 +19,8 @@ def phrases(ville):
 
 def morceaux(texte, langue, mots):
     """les mots et les expressions d'une phrase, avec leur place : la plus longue entrée du lexique gagne, jusqu'à quatre mots"""
-    if langue == 'zh':
-        K.LEXIQUE.update(mots); yield from ((m, i) for i, _, m in K.chinois(texte) if m); return
+    if langue in K.SERRES:
+        K.LEXIQUE.update(mots); yield from ((m, i) for i, _, m in K.serre(texte) if m); return
     p = K.cherche(texte, langue)[1:]; l = list(re.finditer(MOT.get(langue, r'[^\W_]+'), p)); i = 0
     while i < len(l):
         j = min(len(l) - 1, i + 3)

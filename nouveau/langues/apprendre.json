@@ -6,6 +6,8 @@
   "voile": "Tu connais ces mots. Touche ici pour vérifier.",
   "astuces": {
    "lit": "En rouge, la prononciation. La syllabe forte est en MAJUSCULES.",
+   "lit_zh": "En rouge, la prononciation (le pinyin). Les accents donnent les tons.",
+   "lit_ja": "En rouge, la prononciation (les romaji). Un trait sur une voyelle (ō) : tiens-la deux fois plus longtemps.",
    "mot": "Passe sur un mot, ou touche-le : tu verras son sens.",
    "oreille": "Le bouton jaune répète la phrase, lentement puis normalement."
   },
@@ -34,6 +36,8 @@
   "voile": "You know these words. Tap here to check.",
   "astuces": {
    "lit": "In red, how to say it. The stressed syllable is in CAPITALS.",
+   "lit_zh": "In red, how to say it (pinyin). The accents show the tones.",
+   "lit_ja": "In red, how to say it (romaji). A bar over a vowel (ō) means: hold it twice as long.",
    "mot": "Point at a word, or tap it, to see what it means.",
    "oreille": "The yellow button repeats the sentence, slowly, then at normal speed."
   },
@@ -62,6 +66,8 @@
   "voile": "Conoces estas palabras. Toca aquí para comprobar.",
   "astuces": {
    "lit": "En rojo, cómo se pronuncia. La sílaba fuerte va en MAYÚSCULAS.",
+   "lit_zh": "En rojo, cómo se pronuncia (pinyin). Los acentos marcan los tonos.",
+   "lit_ja": "En rojo, cómo se pronuncia (romaji). Una raya sobre una vocal (ō): alárgala al doble.",
    "mot": "Pasa por una palabra, o tócala, para ver qué significa.",
    "oreille": "El botón amarillo repite la frase, primero despacio y luego normal."
   },
@@ -90,6 +96,8 @@
   "voile": "Bu kelimeleri biliyorsun. Kontrol etmek için dokun.",
   "astuces": {
    "lit": "Kırmızı yazı okunuşu gösterir. Vurgulu hece BÜYÜK harfle yazılır.",
+   "lit_zh": "Kırmızı yazı okunuşu gösterir (pinyin). İşaretler tonları gösterir.",
+   "lit_ja": "Kırmızı yazı okunuşu gösterir (romaji). Çizgili ünlü (ō) iki kat uzun okunur.",
    "mot": "Bir kelimenin üzerine gel ya da ona dokun: anlamını görürsün.",
    "oreille": "Sarı düğme cümleyi önce yavaş, sonra normal hızda tekrarlar."
   },

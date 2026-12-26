@@ -6,6 +6,16 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, nuit : Onomichi, le japonais avec romaji (`nouveau/`)
+
+- Demande de l'utilisateur (26/12, 1 h 13) : « ok japonais ca fera dix comme ça ». Dixième ville, avec le polonais.
+- **La ville** : Onomichi (`villes/onomichi`, `atelier/onomichi.py`), choisie par Claude plutôt que Kanazawa : port, passage à niveau, escalier du temple, chats.
+- **Chapitre 1, « Le parapluie rouge »** : 13 missions, gratuit, https://hadrienbasch.com/chatterville/play/#onomichi-affiche-jour . Romaji partout, mot à mot, deux magasins, trois chats, micro.
+- **Chapitres 2 et 3 : payants**, donc hors du dépôt : `/mnt/project-files/chapitres-prives/onomichi/` (voir son LISEZMOI).
+- **Menu d'accueil** resserré pour dix langues : ordinateur, téléphone debout et couché.
+- **Aussi corrigé** : à Suzhou, l'astuce sur la prononciation parlait de syllabes en majuscules (c'est du suédois) ; elle parle maintenant des tons.
+- **Pas fait** : voix, maison, vrai iPhone, micro avec une vraie voix japonaise, relecture par une personne japonaise (choix de l'utilisateur du 22/12).
+
 ## 26/12, nuit : le polonais de retour, Wrocław dans le nouveau jeu
 
 - Demande de l'utilisateur (26/12, 1 h 09) : « remet aussi le polonais et l'italien dans le site en faisant attention au menu ».

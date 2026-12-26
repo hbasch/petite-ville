@@ -1,7 +1,7 @@
 // Touche chaque mot de chaque réplique dans le jeu, au format téléphone : son aide doit s'ouvrir et rester entière dans l'écran. Servir le dépôt sur le port 8124, puis :
 //   node nouveau/atelier/essais/mots.js [ville[-chapitre]] [aide] [largeur] [hauteur]        (environ 12 s par chapitre)
 const { chromium } = require('/opt/node-tools/node_modules/playwright'), fs = require('fs'), [, , V, A, L = 390, H = 664] = process.argv, NOUVEAU = `${__dirname}/../../`, lire = f => JSON.parse(fs.readFileSync(NOUVEAU + f)), COMBIEN = lire('histoires/chapitres.json');
-const AIDES = { edimbourg: 'fr', coyoacan: 'fr', paris: 'en', istanbul: 'fr', stockholm: 'fr', perouse: 'fr', paraty: 'fr', suzhou: 'fr', wroclaw: 'fr' }, liste = V?.includes('-') ? [V] : (V ? [V] : Object.keys(AIDES)).flatMap(v => Array.from({ length: COMBIEN[v] || 1 }, (_, i) => `${v}-${i + 1}`));
+const AIDES = { edimbourg: 'fr', coyoacan: 'fr', paris: 'en', istanbul: 'fr', stockholm: 'fr', perouse: 'fr', paraty: 'fr', suzhou: 'fr', onomichi: 'fr', wroclaw: 'fr' }, liste = V?.includes('-') ? [V] : (V ? [V] : Object.keys(AIDES)).flatMap(v => Array.from({ length: COMBIEN[v] || 1 }, (_, i) => `${v}-${i + 1}`));
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let faute = 0;
   for (const vc of liste) {

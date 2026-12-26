@@ -37,12 +37,14 @@ export function recevoir(o, c) { if (CATALOGUE[o].va === 'maison') { const m = l
 export function user(o) { if (!(S.sac[o] = combien(o) - 1)) delete S.sac[o]; sauver(); }
 
 /* ---------- les phrases : [dans la langue apprise, dans celle du joueur, prononciation] ---------- */
-const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it', paraty: 'pt', suzhou: 'zh', wroclaw: 'pl' }, lue = l => l === 'lit' || l === 'zh_lit', maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(lue(l) ? 'fr' : l));
-/* la colonne de prononciation à montrer : le pinyin pour tous, celle du suédois en français seulement */
-const lit = () => langue() === 'zh' ? 'zh_lit' : langue() === 'sv' && E.aide === 'fr' ? 'lit' : null;
+const LG = { edimbourg: 'en', coyoacan: 'es', paris: 'fr', istanbul: 'tr', stockholm: 'sv', perouse: 'it', paraty: 'pt', suzhou: 'zh', onomichi: 'ja', wroclaw: 'pl' }, lue = l => l.endsWith('lit'), maj = (t, l) => t.replace(/\p{L}/u, c => c.toLocaleUpperCase(lue(l) ? 'fr' : l));
+/* le chinois et le japonais : une autre écriture, toujours suivie de sa prononciation */
+export const signes = () => langue() === 'zh' || langue() === 'ja';
+/* la colonne de prononciation à montrer : le pinyin ou les romaji pour tous, celle du suédois en français seulement */
+const lit = () => signes() ? langue() + '_lit' : langue() === 'sv' && E.aide === 'fr' ? 'lit' : null;
 export const langue = () => LG[V], aide = () => E.aide, u = k => X.interface[E.aide][k], couleurs = () => X.couleurs, noms = () => X.noms[langue()], teinte = c => new T.Color(X.couleurs[c]?.teinte || '#ece3d0');
 const niveau = () => lire('chatter_niveau', 0) ? 1 : 0;
-export const intermediaire = () => V === 'istanbul' || V !== 'stockholm' && V !== 'perouse' && V !== 'paraty' && V !== 'suzhou' && V !== 'wroclaw' && !!niveau();
+export const intermediaire = () => V === 'istanbul' || !['stockholm', 'perouse', 'paraty', 'suzhou', 'onomichi', 'wroclaw'].includes(V) && !!niveau();
 export const pluriel = o => X.objets[o][langue()][2], signe = n => { const m = X.monnaies[V]; return m.signe.replace('{n}', n * m.x); };
 const montant = (n, l) => { const m = X.monnaies[V], w = X.nombres; return lue(l) ? m.lit.replace('{n}', w[l][n]) : m.mot.replace('{n}', w[l][n]); };
 /* « a » : { o: objet, c: couleur, n: prix } ; le prix se lit en chiffres dans la langue du joueur */
@@ -52,7 +54,7 @@ function rendre(k, a, l) {
 }
 export const phrase = (k, a = {}) => [rendre(k, a, langue()), E.aide === langue() ? '' : rendre(k, a, E.aide), lit() ? rendre(k, a, lit()) : ''];
 export const mot = (o, sansArticle) => { const l = langue(), t = q => X.objets[o][q][sansArticle ? 0 : 1]; return [t(l), E.aide === l ? '' : t(E.aide), lit() ? t(lit()) : '']; };
-export const motCouleur = c => [X.couleurs[c][langue()], E.aide === langue() ? '' : X.couleurs[c][E.aide], langue() === 'zh' ? X.couleurs[c].zh_lit : ''];
+export const motCouleur = c => [X.couleurs[c][langue()], E.aide === langue() ? '' : X.couleurs[c][E.aide], signes() ? X.couleurs[c][lit()] : ''];
 /* pour l'album et la fiche de la maison : la langue apprise puis les langues d'aide de la ville */
 export const pourMaison = aides => { const l = [langue(), ...aides]; return Object.fromEntries(Object.keys(CATALOGUE).filter(o => CATALOGUE[o].va === 'maison').map(o => [o, { mot: l.map(q => X.objets[o][q][1]), phrases: [0, 1].map(() => l.map(q => rendre('combien', { o }, q))) }])); };
 

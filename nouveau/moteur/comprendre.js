@@ -15,14 +15,30 @@ const CHIFFRES = '零一二三四五六七八九', enChinois = n => n.length > 2
 /* ce que les débutants confondent : zh, ch, sh et z, c, s ; -ng et -n ; et 两, 二, qui disent tous deux « deux » */
 const doux = s => s.replace(/^([zcs])h/, '$1').replace(/ng$/, 'n').replace(/^yi(?=.)/, 'y').replace(/^lian$/, 'er');
 export function syllabes(s, noms = []) { const n = new Set(noms.flatMap(x => plat(x).split(/[^a-z]+/))); return [...plat(s).replace(/\d+/g, enChinois).matchAll(/\p{Script=Han}|[a-z]+/gu)].map(([x]) => SYL.get(x) || x).filter(x => !n.has(x)).map(doux); }
+/* ---------- le japonais : on compare des sons, écrits en lettres latines ---------- */
+/* le micro choisit entre kanji et kana à sa façon (« 傘 » pour « かさ ») et écrit les nombres en chiffres : tout redevient des romaji, avec le lexique du chapitre, puis ces quelques écritures, puis les kana un par un */
+const KANA = new Map(Object.entries({ a: 'あ', i: 'い', u: 'う', e: 'え', o: 'お', ka: 'か', ki: 'き', ku: 'く', ke: 'け', ko: 'こ', sa: 'さ', shi: 'し', su: 'す', se: 'せ', so: 'そ', ta: 'た', chi: 'ち', tsu: 'つ', te: 'て', to: 'と', na: 'な', ni: 'に', nu: 'ぬ', ne: 'ね', no: 'の', ha: 'は', hi: 'ひ', fu: 'ふ', he: 'へ', ho: 'ほ', ma: 'ま', mi: 'み', mu: 'む', me: 'め', mo: 'も', ya: 'や', yu: 'ゆ', yo: 'よ', ra: 'ら', ri: 'り', ru: 'る', re: 'れ', ro: 'ろ', wa: 'わ', n: 'ん', ga: 'が', gi: 'ぎ', gu: 'ぐ', ge: 'げ', go: 'ご', za: 'ざ', ji: 'じぢ', zu: 'ずづ', ze: 'ぜ', zo: 'ぞ', da: 'だ', de: 'で', do: 'ど', ba: 'ば', bi: 'び', bu: 'ぶ', be: 'べ', bo: 'ぼ', pa: 'ぱ', pi: 'ぴ', pu: 'ぷ', pe: 'ぺ', po: 'ぽ' }).flatMap(([r, k]) => [...k].map(c => [c, r])));
+const AUTRES = '傘 かさ|私 わたし|僕 ぼく|猫 ねこ|誰 だれ|下さい ください|有難う ありがとう|御座います ございます|頂きます いただきます|美味しい おいしい|面白い おもしろい|難しい むずかしい|素晴らしい すばらしい|大丈夫 だいじょうぶ|部屋 へや|靴 くつ|孫 まご|遅い おそい|痛い いたい|踏切 ふみきり|早 はや|春 はる|梅 うめ|檸檬 れもん|色 いろ|有り あり|居ます います|分かり わかり|解り わかり|判り わかり|借り かり|好 す|何 なん|来 き|行 い|見 み|待 ま|飲 の|食 た|話 はな|言 い|買 か|読 よ|今 いま|人 ひと|町 まち|街 まち|山 やま|海 うみ|水 みず|花 はな|石 いし|本 ほん|紙 かみ|絵 え|雨 あめ|風 かぜ|赤 あか|青 あお|白 しろ|駅 えき|名前 なまえ|時 じ|円 えん|年 ねん|前 まえ|千 せん|百 ひゃく|十 じゅう|一 いち|二 に|三 さん|四 よん|五 ご|六 ろく|七 なな|八 はち|九 きゅう'.split('|').map(x => x.split(' '));
+let MOTS_JA = new Map(); const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+/* des kana en romaji : petits kana (きゃ, っ) et voyelle longue compris */
+export function romaji(s) { let o = ''; for (const c of hira(s)) { const y = 'ゃゅょ'.indexOf(c), v = 'ぁぃぅぇぉ'.indexOf(c); if (y >= 0) o = o.replace(/i$/, '').replace(/(sh|ch|j)$|$/, m => m || 'y') + 'auo'[y]; else if (v >= 0) o = o.replace(/[aiueo]$/, '') + 'aiueo'[v]; else if (c === 'っ') o += '*'; else if (c === 'ー') continue; else { const r = KANA.get(c) || c; o = o.endsWith('*') ? o.slice(0, -1) + r[0] + r : o + r; } } return o.replace(/\*/g, ''); }
+/* le lexique d'un chapitre : la prononciation est dans sa dernière colonne */
+export const lecture = (mots, n) => { MOTS_JA = new Map([...AUTRES.map(([k, h]) => [hira(k), romaji(h)]), ...Object.entries(mots).map(([m, q]) => [hira(m), plat(q[n])])]); };
+const kanji = n => { n = +n; let o = ''; for (const [v, c] of [[1000, '千'], [100, '百'], [10, '十']]) { const q = Math.floor(n / v); if (q) o += (q > 1 ? '零一二三四五六七八九'[q] || '' : '') + c; n %= v; } return o + (n || !o ? '零一二三四五六七八九'[n] : ''); };
+/* une phrase en syllabes ; une voyelle longue compte pour une courte, comme l'entendent les débutants */
+function mores(s, noms) {
+  const t = hira(s.normalize('NFKC').toLowerCase()).replace(/\d+/g, kanji).replace(/[^\p{L}\p{M}]/gu, ''); let o = '', i = 0;
+  while (i < t.length) { let j = Math.min(t.length, i + 12); while (j > i && !MOTS_JA.has(t.slice(i, j))) j--; if (j > i) o += ' ' + MOTS_JA.get(t.slice(i, j)); else { j = i + 1; while (j < t.length && 'ゃゅょぁぃぅぇぉっー'.includes(t[j])) j++; o += romaji(t.slice(i, j)); } i = j; }
+  const n = new Set(noms.flatMap(x => plat(x).match(/[a-z]+/g) || [])); const l = o.split(' '), sans = l.filter(x => !n.has(x)); return (sans.join('') ? sans : l).join('').replace(/[^a-z]/g, '').replace(/ou/g, 'o').replace(/ei/g, 'e').replace(/([aiueo])\1+/g, '$1').match(/n(?![aiueoy])|[^aiueo]*[aiueo]/g) || [];
+}
 const commune = (a, b) => { let p = Array(b.length + 1).fill(0); for (const x of a) { const q = [0]; for (let j = 1; j <= b.length; j++) q[j] = x === b[j - 1] ? p[j - 1] + 1 : Math.max(p[j], q[j - 1]); p = q; } return p[b.length]; };
-function chinois(dit, phrases, noms) {
-  const a = syllabes(dit, noms), B = phrases.map(p => syllabes(p, noms)); if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste;
+function sonsPareils(dit, phrases, noms, sons) {
+  const a = sons(dit, noms), B = phrases.map(p => sons(p, noms)); if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste;
   const notes = B.map((b, i) => ({ i, n: 2 * commune(a, b) / (a.length + b.length || 1) })).sort((x, y) => y.n - x.n); return notes[0].n >= .6 && (B.length < 2 || notes[0].n - notes[1].n >= .1) ? notes[0].i : -1;
 }
 /* renvoie le numéro de la réponse comprise, ou -1 */
 export function comprendre(dit, phrases, l, noms = []) {
-  if (l === 'zh') return chinois(dit, phrases, noms);
+  if (l === 'zh') return sonsPareils(dit, phrases, noms, syllabes); if (l === 'ja') return sonsPareils(dit, phrases, noms, mores);
   const legers = new Set([...LEGERS[l].split(' '), ...noms.map(plat)]), leger = m => m.length < 2 || legers.has(m), B = phrases.map(p => mots(p, l)); let a = mots(dit, l);
   for (const b of B) for (let k = 0; k + 1 < b.length; k++) a = a.flatMap(m => m === b[k] + b[k + 1] ? [b[k], b[k + 1]] : [m]); /* « goodnight » pour « good night » */
   if (!a.length) return -1; const juste = B.findIndex(b => b.join(' ') === a.join(' ')); if (juste >= 0) return juste; /* mot pour mot : l'ordre et les prénoms comptent (« prima la pentola, poi la ricetta », « è stato Leo ») */

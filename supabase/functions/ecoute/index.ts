@@ -43,7 +43,7 @@ async function cloudflare(key: string, { file, lang, terms }: Phrase): Promise<R
 }
 
 /* ---------- Google : https://aistudio.google.com/docs/transcribe ---------- */
-const PAYS: Record<string, string> = { en: 'en-GB', es: 'es-419', fr: 'fr-FR', it: 'it-IT', pl: 'pl-PL', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'cmn-Hans-CN' };
+const PAYS: Record<string, string> = { en: 'en-GB', es: 'es-419', fr: 'fr-FR', it: 'it-IT', ja: 'ja-JP', pl: 'pl-PL', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'cmn-Hans-CN' };
 async function google(key: string, { file, lang, terms }: Phrase): Promise<Response> {
   let type = (file.type || 'audio/webm').split(';')[0].replace(/^video\//, 'audio/');
   if (type === 'audio/mp4') type = 'audio/m4a'; // Safari : même format, Google ne connaît que ce nom

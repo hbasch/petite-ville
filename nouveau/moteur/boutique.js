@@ -13,6 +13,7 @@ const HOTES = {
   perouse: [{ ou: ['Alimentari', 0, -1.1], nom: 'Signora Pina', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 } }, { ou: ['Cartoleria', 0, -1.1], qui: 'fiona' }],
   paraty: [{ ou: ['Mercadinho', 0, -1.1], nom: 'Dona Neide', modele: 'rosa', vari: { de: [-30, 14], vers: 40, vif: .8, clair: .9, sature: .8 } }, { ou: ['Ateliê da Flora', 0, -1.1], qui: 'fiona' }],
   suzhou: [{ ou: ['小卖部', 0, -1.1], nom: '陈阿姨 Chén āyí', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 }, lit: 'Xiǎomàibù' }, { ou: ['灯笼店', 0, -1.1], qui: 'fiona', lit: 'Dēnglong diàn' }],
+  onomichi: [{ ou: ['ひなた商店', 0, -1.1], nom: 'ひなたさん Hinata-san', modele: 'rosa', vari: { de: [-30, 14], vers: 40, vif: .7, clair: 1, sature: .7 }, lit: 'Hinata shōten' }, { ou: ['ねこの店', 0, -1.1], qui: 'fiona', lit: 'Neko no mise' }],
   wroclaw: [{ ou: ['Koci Kąt', 0, -1.1], nom: 'Pani Zofia', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 } }, { ou: ['Butik', 0, -1.1], nom: 'Pani Ewa', modele: 'fiona', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }]
 };
 const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4;
@@ -46,7 +47,7 @@ export const cible = () => null, but = () => u(travail ? 'travail' : 'but').repl
 export function traduire() { const s = J.M.hab.find(p => p.id === 'sortie'); if (s) s.c.invite = u('sortir'); etal(); }
 export function etal() {
   const r = $('#reserve'); if (!r || V == null) return; r.lang = J.E.aide; r.classList.add('la');
-  r.replaceChildren(el('small', { textContent: u('bourse') + points(J.E.aide) + AC.signe(AC.argent()) }), el('div', {}, ...vend(V, N).map(o => el('button', { type: 'button', className: AC.possede(o) ? 'eu' : '', onclick: () => choisir(o) }, AC.image(J.D, o), el('span', { textContent: AC.mot(o)[0], lang: AC.langue() }, ...(AC.langue() === 'zh' ? [el('small', { textContent: AC.mot(o)[2] })] : []))))));
+  r.replaceChildren(el('small', { textContent: u('bourse') + points(J.E.aide) + AC.signe(AC.argent()) }), el('div', {}, ...vend(V, N).map(o => el('button', { type: 'button', className: AC.possede(o) ? 'eu' : '', onclick: () => choisir(o) }, AC.image(J.D, o), el('span', { textContent: AC.mot(o)[0], lang: AC.langue() }, ...(AC.signes() ? [el('small', { textContent: AC.mot(o)[2] })] : []))))));
 }
 function choisir(o) { if (J.dlg) return; demande = o; J.parler(vendeur()); }
 const vise = e => { const c = J.D.R.domElement, d = new T.Vector3(e.clientX / c.clientWidth * 2 - 1, 1 - e.clientY / c.clientHeight * 2, .5).unproject(J.D.cam), o = J.D.oeil.clone(), r = new T.Ray(o, d.sub(o).normalize()), q = new T.Vector3(); let m = null, k = 1e9; for (const x of M3) if (r.intersectBox(x.boite, q)) { const e = q.distanceTo(o); if (e < k) { k = e; m = x; } } return m; };
@@ -88,7 +89,7 @@ function payer(n) {
   });
 }
 /* l'objet acheté : son image, son nom, et où le retrouver */
-function carte(o, c) { const va = CATALOGUE[o].va, t = AC.mot(o), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('div', { className: 'gain achat' }, AC.image(J.D, o, c)), el('small', { textContent: t[1] }), el('p', { textContent: AC.langue() === 'zh' ? t[0] + ' ' + t[2] : t[0], lang: AC.langue() }), el('p', { className: 'don', textContent: u(va === 'maison' ? 'chezmoi' : va === 'corps' ? 'porte' : 'danssac') }), b)); d.setAttribute('role', 'dialog'); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true }); return attendre(ok => { b.onclick = () => ok(); }).finally(() => d.remove()); }
+function carte(o, c) { const va = CATALOGUE[o].va, t = AC.mot(o), b = el('button', { type: 'button', textContent: u('ok') }), d = el('section', { id: 'recit', lang: J.E.aide }, el('div', {}, el('div', { className: 'gain achat' }, AC.image(J.D, o, c)), el('small', { textContent: t[1] }), el('p', { textContent: AC.signes() ? t[0] + ' ' + t[2] : t[0], lang: AC.langue() }), el('p', { className: 'don', textContent: u(va === 'maison' ? 'chezmoi' : va === 'corps' ? 'porte' : 'danssac') }), b)); d.setAttribute('role', 'dialog'); $('#bulle').classList.remove('la'); $('#reponses').replaceChildren(); document.body.append(d); b.focus({ preventScroll: true }); return attendre(ok => { b.onclick = () => ok(); }).finally(() => d.remove()); }
 /* aider au magasin : un client demande un objet, on touche la bonne image ; la traduction ne vient qu'après une erreur */
 async function travailler() {
   dit(phrase('boulot')); await proposer([phrase('daccord')]); travail = 1; J.objectif(); const tous = Object.keys(CATALOGUE).filter(o => CATALOGUE[o].ou === N); let gain = 0, avant = [];
