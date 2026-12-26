@@ -6,6 +6,21 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, midi : Édimbourg a ses propres habitants (PR 94, en ligne)
+
+- Demandes de l'utilisateur (11 h 14 et 11 h 19) : « faire des persos différents en fonction des langues », puis « montre le résultat pour les persos avant de les lancer ».
+- **Fait** : 26 modèles (25 personnes, Finn a deux tenues), modelés par script sans dépense. Mode d'emploi : `nouveau/LISEZMOI.md`, « Une troupe par ville ». Maya et le joueur ne changent pas.
+- **Essayé** : les trois chapitres, les magasins, l'écran d'un téléphone simulé. Pas essayé : un vrai iPhone.
+- **12 h 03 : l'utilisateur a vu les images et choisi « Oui, mets-les en ligne ».** Ensuite : les autres villes, images à lui montrer d'abord.
+
+## 26/12, midi : Édimbourg plus vivante (essai, `nouveau/`)
+
+- Demande de l'utilisateur (11 h 14) : activités plus variées (dont continuer à vendre à la boulangerie), lieu qui s'agrandit, vrais stands dehors. Essai sur Édimbourg d'abord, les autres villes après son avis.
+- **Fait** : huit stands sur la place ; Dean Village (rivière) et les Meadows (parc), qui s'ouvrent au fil de la partie ; cinq activités sur trois niveaux (vendre, livrer, pêcher, compter, cueillir) ; neuf habitants en plus.
+- **Essayé** : les activités de bout en bout, sur ordinateur et trois formats de téléphone ; les trois chapitres, les magasins et les chats rejoués sans blocage. Pas essayé : un vrai iPhone.
+- Les neuf nouveaux habitants ont leurs propres modèles depuis la PR 94.
+- **Sans voix** : les textes des activités sont muets. Détails : `nouveau/LISEZMOI.md`, « Les stands, les quartiers et les activités ».
+
 ## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
 
 - Demande de l'utilisateur (11 h 14) : « la navigation sur mobile n'est pas fluide ». Il n'a pas dit si c'était l'image ou les commandes : les deux sont faits.
@@ -63,7 +78,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 
 - Demandes de l'utilisateur (20 h 51 à 21 h 22) : « je veux que toutes les voix soient faites », avec Gemini ; « pas besoin de refaire les voix deja faites » ; choix « Gratuit, par ton Chrome » (ni clé ni paiement).
 - **Fait** : 257 répliques. En ligne, chapitres 1 : 122 à Coyoacán (Lupita, Don Leo, Juárez, Doña Meche, Sam, Rosa, Tom, une partie de Maya) et 46 à Istanbul (Belkıs, Levent). Chaque réplique est retrouvée par reconnaissance vocale ; personne n'a encore jugé l'accent dans le jeu.
-- **Reste** : environ 2 620 répliques, une quinzaine de prises par jour. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
+- **26/12** : son compte Pro (hadrienbasch, choisi par lui) enlève le blocage : 28 prises à la suite sans limite. Chapitres 1 d'Istanbul, Coyoacán, Montmartre, Édimbourg, Perugia et Paraty en ligne ; les autres prises suivent. Les chapitres 1 d'abord. Méthode, voix choisies et outils : fin de `outils/voix/CASTING.md`.
 - Les voix des chapitres 2 et 3 restent hors du dépôt public, à cause de la vente (dossier du projet, `voix/chapitres-2-3/`).
 
 ## 25/12, soir : préparer itch.io

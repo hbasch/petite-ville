@@ -84,6 +84,14 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 
 `python visages.py [noms]` (depuis `atelier/`) refait les modèles : visage, image, et squelette des bras (part de chaque sommet dans l'attribut `_BRAS` du GLB, articulations dans `os` de `personnages.json`). Un personnage qui réutilise un modèle (`modele`) recopie aussi son `os`. Planche de contrôle : `atelier/essais/squelettes.html`.
 
+### Une troupe par ville
+
+- Une ville peut avoir ses propres habitants : `personnages/<ville>.json` remplace alors les modèles communs, à identifiant égal (`habiller()` et la liste `TROUPES` dans `moteur/jeu.js`). Édimbourg est la première (26 personnages, `edi-*.glb`). Maya et le joueur restent les mêmes partout.
+- `python troupe.py edimbourg [noms]` (depuis `atelier/`) les fabrique, 2 à 7 s chacun. Rien n'est acheté : `pate.py` modèle des volumes simples, peint les tissus (tartan, jacquard, tweed, maille) et calcule les os. Une personne = une fonction dans `troupes/<ville>.py`. Il faut `bpy numpy scipy scikit-image pillow`.
+- Nouvelle ville : écrire `troupes/<ville>.py`, lancer `troupe.py <ville>`, ajouter la ville à `TROUPES`. Relire d'abord l'histoire : elle dit parfois un vêtement ou une taille (le ciré jaune de Finn, le manteau vert de Mrs MacLeod).
+- `leger=True` pour un passant : 6 500 triangles et une image de 768 points. `sous=` coupe les cheveux sous un chapeau ; `s.ceinture()` rentre le haut dans le pantalon.
+- Un modèle porte `_TETE`, la part de la tête sur chaque sommet, pour que barbe, nattes et chapeaux la suivent.
+
 ## La caméra
 
 Celle du jeu d'origine (`updateTPS` dans `town.js`) : angle fixe, suivi de près, monde légèrement arrondi, habitant cadré pendant les dialogues. En dézoomant au-delà de l'ancien maximum, elle se redresse et montre les façades.
@@ -125,6 +133,18 @@ Pendant un dialogue, elle se met de l'autre côté si un gros obstacle (rayon de
 - Le mot à mot (`istanbul-mots.md`) a une entrée par forme avec ses suffixes ; un mot et ce qui suit son apostrophe (« Belkıs'a ») font un bloc. Minuscules turques : İ donne i, I donne ı (`minuscules` dans `chapitres.py`, `clef` dans `apprendre.js`).
 - `node nouveau/atelier/essais/comprendre.mjs` vérifie que le micro reconnaît chaque réponse des deux chapitres.
 - Ni voix (décision de l'utilisateur, 24/12) ni maison : `MAISONS` ne connaît pas la ville, et aucune mission ne donne de meuble.
+
+## Les stands, les quartiers et les activités (Édimbourg seulement, essai du 26/12)
+
+- **`moteur/quartiers.js`** (QU) pose les stands, ferme ou ouvre les chemins et fait passer d'un quartier à l'autre. **`moteur/metiers.js`** (ME) joue les activités. Une ville les a si elle est dans `AVEC` (`quartiers.js`) ; les autres villes ne chargent rien de plus.
+- **`villes/<ville>/quartiers.json`** : stands, passages, habitants en plus, quartiers (canards, fleurs, arrivée, sortie). Le format est expliqué en tête de `quartiers.js`.
+- **`langues/metiers/<ville>.json`** : tous les textes, en triplets [langue apprise, français, espagnol], et l'interface en trois langues. `gens` donne un modèle provisoire aux habitants ajoutés ; une fiche du même nom dans `personnages/` passe devant.
+- **Un quartier est une petite ville** : `villes/edi_riviere`, `villes/edi_parc` (`atelier/edi_riviere.py`, `edi_parc.py`, aides communes dans `quartier.py`). Il se charge seulement quand on y entre. Moins de 150 000 triangles chacun.
+- **Les stands** : `atelier/stands.py` vers `maisons/stands/`, moins de 3 000 triangles l'un, dessinés seulement quand ils sont à l'écran. Pas besoin de recuire la ville pour en déplacer un.
+- **L'avancée** est dans le sac de la ville (`chatter_sac_<ville>`, clé `metiers`) : `fois` par activité, `vu` pour les annonces et les chemins.
+- **Liens directs** : `#edimbourg-maquette-jour-riviere` et `#edimbourg-maquette-jour-parc`.
+- **Essai** : `atelier/essais/metiers.js` joue les cinq activités sur trois niveaux, avec des erreurs exprès (`TEL=390x664` pour un téléphone).
+- **Pour une autre ville** : l'ajouter à `AVEC`, écrire son `quartiers.json` et son `langues/metiers/<ville>.json`. Les indices de la poste suivent l'ordre des boutiques de gauche à droite (`livrer.lieux`). `installer` et `livrer` de `metiers.js` nomment encore des repères et des habitants d'Édimbourg : à sortir dans les données.
 
 ## Limites connues
 
