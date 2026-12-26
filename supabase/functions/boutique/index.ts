@@ -156,7 +156,7 @@ Deno.serve(async (req) => {
     }
     if (d.action === 'chapitre') {
       const achat = String(d.achat || ''), ville = String(d.ville || ''), n = Number(d.n);
-      if (!Object.hasOwn(VILLES, ville) || ![2, 3].includes(n)) return json(400, { error: 'chapitre' });
+      if (!Object.hasOwn(VILLES, ville) || !Number.isInteger(n) || n < 2 || n > 9) return json(400, { error: 'chapitre' });
       return json(200, /^cs_[A-Za-z0-9_]{10,200}$/.test(achat) ? await chapitre(achat, ville, n) : { refuse: true });
     }
     if (d.action === 'villes') return json(200, { villes: codeBon ? await sql('achats_de', { code, test: enTest() }) : {} });

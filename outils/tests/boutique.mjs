@@ -7,7 +7,8 @@ let mal = 0; const dire = (n, ok, plus = '') => { if (!ok) mal++; console.log(ok
 /* ---------- la page et le jeu disent la même chose ---------- */
 const { VILLES, ORDRE, T } = await import(ici('boutique/textes.js')), nb = JSON.parse(lire('nouveau/histoires/chapitres.json')), src = lire('supabase/functions/boutique/index.ts');
 for (const [v, V] of Object.entries(VILLES)) { const m = Array.from({ length: nb[v] }, (_, i) => JSON.parse(lire(`nouveau/histoires/${v}-${i + 1}.json`)).etapes.length).reduce((a, b) => a + b); dire(v + ' : chapitres et missions', V.chapitres === nb[v] && V.missions === m, `${nb[v]} ${m}`); }
-dire('mêmes villes partout', Object.keys(VILLES).sort().join() === Object.keys(nb).sort().join() && Object.keys(VILLES).every(v => src.includes(`${v}: '`)));
+dire('mêmes villes partout', Object.keys(VILLES).every(v => nb[v] && src.includes(`${v}: '`))); /* une ville dont la suite n'est pas encore sur le site n'est pas en vente */
+dire('une ville à plusieurs chapitres est en vente', Object.keys(nb).every(v => nb[v] < 2 || VILLES[v]), Object.keys(nb).filter(v => nb[v] > 1 && !VILLES[v]).join());
 for (const l in ORDRE) dire('villes en ' + l, ORDRE[l].slice().sort().join() === Object.keys(VILLES).filter(v => VILLES[v].aides.includes(l) && VILLES[v][l]).sort().join());
 const cles = o => JSON.stringify(Object.keys(o).sort()); dire('mêmes textes dans les trois langues', cles(T.en) === cles(T.fr) && cles(T.en) === cles(T.es));
 const p1 = /prix: ([\d.]+)/, prix = Math.round(p1.exec(lire('boutique/config.js'))[1] * 100); dire('même prix partout', prix === +/PRIX = (\d+)/.exec(src)[1] && prix === Math.round(p1.exec(lire('config.js'))[1] * 100));

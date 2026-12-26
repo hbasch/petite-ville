@@ -32,6 +32,10 @@ Rendre le dépôt privé cache aussi l'historique, sans le réécrire ni rien su
 
 Ensuite, un changement du jeu demande de refaire l'étape 4 ; un changement d'un chapitre payant, l'étape 2. La boutique chez Cloudflare lit le dépôt privé sans rien changer.
 
+## Les chapitres écrits depuis le 26/12
+
+Tant que le dépôt est public, un chapitre payant nouveau ne s'y pousse pas, même sur une branche. Il attend dans le dossier du projet, `chapitres-prives/<ville>/`, avec les mêmes chemins que le dépôt. `nouveau/histoires/chapitres.json` garde le nombre de chapitres présents dans le dépôt. Une fois le dépôt privé : copier ces dossiers, corriger ce nombre, ajouter la ville à la boutique si elle est nouvelle, puis refaire les étapes 2 et 4.
+
 ## Pour jouer soi-même aux chapitres payants
 
 `?complet` ne marche plus une fois `prives` à `true`. Poser un achat d'auteur : voir `supabase/LISEZMOI.md`.
