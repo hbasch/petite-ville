@@ -1,0 +1,54 @@
+{
+ "langue": "en",
+ "style": "maquette",
+ "soleil": [
+  -150,
+  36
+ ],
+ "police": "AbrilFatface",
+ "nom": "The Meadows",
+ "trottoir": 0,
+ "facades": [
+  [
+   [
+    -26,
+    9.6
+   ],
+   [
+    26,
+    9.6
+   ]
+  ]
+ ],
+ "depart": [
+  -16.4,
+  -2.7
+ ],
+ "air": "petales",
+ "ambiance": {
+  "mousse": 0.5,
+  "humide": 0.3,
+  "herbe": 0
+ },
+ "habitants": [
+  {
+   "id": "hamish",
+   "x": 8.9,
+   "y": 5.95,
+   "cap": -0.1
+  },
+  {
+   "id": "priya",
+   "x": -8.8,
+   "y": 4.0,
+   "cap": 0.3
+  },
+  {
+   "id": "ewan",
+   "x": -12,
+   "y": -1.4,
+   "cap": 0.2
+  }
+ ],
+ "promeneurs": []
+}

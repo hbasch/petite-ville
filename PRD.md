@@ -264,6 +264,19 @@ La maison montre les progrès, et le potager fait réviser. Les deux font partie
 - **Il a faim chaque jour, mais rien de triste n’arrive.** Il attend, il ne part pas, il ne tombe pas malade.
 - **Les chats de l’histoire** (Marmalade, le chat de la loge) ne s’adoptent pas ici : ils s’installent chez le joueur quand l’histoire le dit.
 
+### Les activités et les quartiers (essai sur Édimbourg, 26/12)
+
+Demande de l'utilisateur (26/12, 11 h 14) : des activités plus variées, dont continuer à vendre à la boulangerie ; un lieu qui s'agrandit et s'explore au fur et à mesure ; de vraies boutiques ou au moins de vrais stands dehors. **Essai sur Édimbourg seulement** ; les autres villes attendent son avis.
+
+- **Stands** : pain, tourtes, livres, fleurs, cadeaux, thé, tissus et légumes, devant ou près des magasins. On peut toujours entrer dans les deux magasins.
+- **Cinq activités qu'on refait quand on veut**, chacune sur trois niveaux qui montent à chaque fois ; la traduction est cachée d'abord, comme au niveau intermédiaire :
+  - *vendre* au stand de Tom : comprendre la commande, puis dire le prix, puis suivre un client qui change d'avis et rendre la monnaie ;
+  - *livrer* trois colis pour la poste : trouver la porte d'après un indice (ce qu'on y vend, entre quoi et quoi, la couleur), demander son chemin aux passants ;
+  - *pêcher* avec Angus : comprendre un ordre et agir, puis contre la montre ; le poisson se vend ou se garde pour le chat ;
+  - *compter* les canards avec Isla ; *cueillir* les fleurs demandées par Hamish (couleurs et nombres).
+- **Deux quartiers qui s'ouvrent** : Dean Village, au bord de la rivière, pendant le chapitre 1 ; les Meadows, le parc, après deux activités différentes. Une barrière ferme le chemin avant, une annonce le dit quand il s'ouvre.
+- **Règles** : une activité ne bloque jamais l'histoire ; se tromper fait seulement gagner moins ; une étiquette jaune montre chaque activité sans explication ; les gains restent petits (2 à 9 livres).
+
 ## Images, voix et technique
 
 ### Graphismes et fluidité

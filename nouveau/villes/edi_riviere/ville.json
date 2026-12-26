@@ -1,0 +1,64 @@
+{
+ "langue": "en",
+ "style": "maquette",
+ "soleil": [
+  -150,
+  36
+ ],
+ "police": "AbrilFatface",
+ "nom": "Dean Village",
+ "trottoir": 0,
+ "facades": [
+  [
+   [
+    -26,
+    12.95
+   ],
+   [
+    26,
+    12.95
+   ]
+  ]
+ ],
+ "depart": [
+  16.2,
+  -2.2
+ ],
+ "air": "feuilles",
+ "ambiance": {
+  "mousse": 0.8,
+  "humide": 0.8,
+  "herbe": 260,
+  "fleurs": [
+   "#ffffff",
+   "#f6d860"
+  ]
+ },
+ "habitants": [
+  {
+   "id": "angus",
+   "x": -5.75,
+   "y": 4.75,
+   "cap": -0.3
+  },
+  {
+   "id": "isla",
+   "x": -1.4,
+   "y": 1.9,
+   "cap": 0.3
+  },
+  {
+   "id": "graham",
+   "x": 10.9,
+   "y": 11.2,
+   "cap": -0.2
+  },
+  {
+   "id": "ailsa",
+   "x": -8.3,
+   "y": -3.6,
+   "cap": 0.2
+  }
+ ],
+ "promeneurs": []
+}

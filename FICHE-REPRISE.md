@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, midi : Édimbourg plus vivante (essai, `nouveau/`)
+
+- Demande de l'utilisateur (11 h 14) : activités plus variées (dont continuer à vendre à la boulangerie), lieu qui s'agrandit, vrais stands dehors. Essai sur Édimbourg d'abord, les autres villes après son avis.
+- **Fait** : huit stands sur la place ; Dean Village (rivière) et les Meadows (parc), qui s'ouvrent au fil de la partie ; cinq activités sur trois niveaux (vendre, livrer, pêcher, compter, cueillir) ; neuf habitants en plus.
+- **Essayé** : les activités de bout en bout, sur ordinateur et trois formats de téléphone ; les trois chapitres, les magasins et les chats rejoués sans blocage. Pas essayé : un vrai iPhone.
+- **Provisoire** : les neuf nouveaux habitants portent des modèles existants, recolorés. Leurs vrais modèles sont prêts (PR 94) et attendent l'accord de l'utilisateur.
+- **Sans voix** : les textes des activités sont muets. Détails : `nouveau/LISEZMOI.md`, « Les stands, les quartiers et les activités ».
+
 ## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
 
 - Demande de l'utilisateur (11 h 14) : « la navigation sur mobile n'est pas fluide ». Il n'a pas dit si c'était l'image ou les commandes : les deux sont faits.
