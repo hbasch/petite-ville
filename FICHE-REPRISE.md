@@ -6,6 +6,13 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
+
+- Demande de l'utilisateur (11 h 14) : « la navigation sur mobile n'est pas fluide ». Il n'a pas dit si c'était l'image ou les commandes : les deux sont faits.
+- **Commandes** : on glisse le doigt pour marcher en continu (avant, il fallait toucher le sol à chaque fois) ; appui court et zoom à deux doigts gardés ; on longe les murs au lieu de s'y coincer.
+- **À-coups retirés** : tout est chargé avant d'entrer en ville ; le calcul d'un chemin est environ sept fois plus court au pire ; plus d'image vide quand la finesse change ; carte d'ombre bien plus légère sur téléphone.
+- Essayé dans les dix villes au format iPhone, sans écran ; sur ordinateur, l'image est la même qu'avant. Pas essayé : un vrai iPhone. Détails dans `nouveau/LISEZMOI.md`, « La fluidité au téléphone ».
+
 ## 26/12, nuit : Onomichi, le japonais avec romaji (`nouveau/`)
 
 - Demande de l'utilisateur (26/12, 1 h 13) : « ok japonais ca fera dix comme ça ». Dixième ville, avec le polonais.
