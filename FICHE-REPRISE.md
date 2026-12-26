@@ -6,19 +6,19 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
-## 26/12, midi : Édimbourg a ses propres habitants (PR 94, à juger avant mise en ligne)
+## 26/12, midi : Édimbourg a ses propres habitants (PR 94, en ligne)
 
 - Demandes de l'utilisateur (11 h 14 et 11 h 19) : « faire des persos différents en fonction des langues », puis « montre le résultat pour les persos avant de les lancer ».
 - **Fait** : 26 modèles (25 personnes, Finn a deux tenues), modelés par script sans dépense. Mode d'emploi : `nouveau/LISEZMOI.md`, « Une troupe par ville ». Maya et le joueur ne changent pas.
 - **Essayé** : les trois chapitres, les magasins, l'écran d'un téléphone simulé. Pas essayé : un vrai iPhone.
-- **Ensuite** : son accord, puis la fusion, puis les autres villes.
+- **12 h 03 : l'utilisateur a vu les images et choisi « Oui, mets-les en ligne ».** Ensuite : les autres villes, images à lui montrer d'abord.
 
 ## 26/12, midi : Édimbourg plus vivante (essai, `nouveau/`)
 
 - Demande de l'utilisateur (11 h 14) : activités plus variées (dont continuer à vendre à la boulangerie), lieu qui s'agrandit, vrais stands dehors. Essai sur Édimbourg d'abord, les autres villes après son avis.
 - **Fait** : huit stands sur la place ; Dean Village (rivière) et les Meadows (parc), qui s'ouvrent au fil de la partie ; cinq activités sur trois niveaux (vendre, livrer, pêcher, compter, cueillir) ; neuf habitants en plus.
 - **Essayé** : les activités de bout en bout, sur ordinateur et trois formats de téléphone ; les trois chapitres, les magasins et les chats rejoués sans blocage. Pas essayé : un vrai iPhone.
-- **Provisoire** : les neuf nouveaux habitants portent des modèles existants, recolorés. Leurs vrais modèles sont prêts (PR 94) et attendent l'accord de l'utilisateur.
+- Les neuf nouveaux habitants ont leurs propres modèles depuis la PR 94.
 - **Sans voix** : les textes des activités sont muets. Détails : `nouveau/LISEZMOI.md`, « Les stands, les quartiers et les activités ».
 
 ## 26/12, matin : marcher sans à-coup au téléphone (`nouveau/`)
