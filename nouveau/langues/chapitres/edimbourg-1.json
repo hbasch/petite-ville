@@ -460,12 +460,12 @@
    "niveaux": [
     [
      "Are you new here?",
-     "Vous venez d'arriver ?",
-     "¿Acaba de llegar?"
+     "Tu viens d'arriver ?",
+     "¿Acabas de llegar?"
     ],
     [
      "I haven't seen you around before, have I?",
-     "Je ne crois pas vous connaître, si ?",
+     "Je ne crois pas te connaître, si ?",
      "Creo que no nos conocemos, ¿verdad?"
     ]
    ]
@@ -490,12 +490,12 @@
    "niveaux": [
     [
      "Ah! You're Arthur's grandchild. Welcome, dear.",
-     "Ah ! Vous êtes le petit-enfant d'Arthur. Bienvenue.",
-     "¡Ah! Es de la familia de Arthur. Le doy la bienvenida."
+     "Ah ! Tu es le petit-enfant d'Arthur. Bienvenue.",
+     "¡Ah! Eres de la familia de Arthur. Te doy la bienvenida."
     ],
     [
      "Arthur's grandchild! He talked about you all the time. Welcome home, dear.",
-     "Le petit-enfant d'Arthur ! Il parlait de vous tout le temps. Bienvenue chez vous.",
+     "Le petit-enfant d'Arthur ! Il parlait de toi tout le temps. Bienvenue chez toi.",
      "¡De la familia de Arthur! Hablaba de ti todo el tiempo. Estás en tu casa, cielo."
     ]
    ]
@@ -835,13 +835,13 @@
    "niveaux": [
     [
      "Here you are. One pound twenty, please.",
-     "Voilà. Une livre vingt, s'il te plaît.",
-     "Aquí tienes. Una libra veinte, por favor."
+     "Voilà. Une livre vingt, s'il vous plaît.",
+     "Aquí tiene. Una libra veinte, por favor."
     ],
     [
      "Here you are. One pound twenty, please.",
-     "Voilà. Une livre vingt, s'il te plaît.",
-     "Aquí tienes. Una libra veinte, por favor."
+     "Voilà. Une livre vingt, s'il vous plaît.",
+     "Aquí tiene. Una libra veinte, por favor."
     ]
    ]
   },
@@ -850,13 +850,13 @@
    "niveaux": [
     [
      "Here you are. Two pounds, please.",
-     "Voilà. Deux livres, s'il te plaît.",
-     "Aquí tienes. Dos libras, por favor."
+     "Voilà. Deux livres, s'il vous plaît.",
+     "Aquí tiene. Dos libras, por favor."
     ],
     [
      "Here you are. Two pounds, please.",
-     "Voilà. Deux livres, s'il te plaît.",
-     "Aquí tienes. Dos libras, por favor."
+     "Voilà. Deux livres, s'il vous plaît.",
+     "Aquí tiene. Dos libras, por favor."
     ]
    ]
   },
@@ -1015,13 +1015,13 @@
    "niveaux": [
     [
      "Here you are. Thank you, dear!",
-     "Tenez. Merci, mon petit !",
-     "Aquí tiene. ¡Gracias, cielo!"
+     "Tiens. Merci, mon petit !",
+     "Aquí tienes. ¡Gracias, cielo!"
     ],
     [
      "Here you are. Thank you, dear!",
-     "Tenez. Merci, mon petit !",
-     "Aquí tiene. ¡Gracias, cielo!"
+     "Tiens. Merci, mon petit !",
+     "Aquí tienes. ¡Gracias, cielo!"
     ]
    ]
   },
@@ -1856,12 +1856,12 @@
     [
      "Good day!",
      "Bonne journée !",
-     "¡Buenos días!"
+     "¡Que tenga un buen día!"
     ],
     [
      "Good day!",
      "Bonne journée !",
-     "¡Buenos días!"
+     "¡Que tenga un buen día!"
     ]
    ]
   },
@@ -2342,9 +2342,9 @@
      "¡Hola, cielo! ¡Buen pan!"
     ],
     [
-     "My sister loved the croissants. Now she wants to meet you.",
-     "Ma sœur a adoré les croissants. Maintenant, elle veut vous rencontrer.",
-     "A mi hermana le encantaron los cruasanes. Ahora quiere conocerte."
+     "My sister loved the bread. Now she wants to meet you.",
+     "Ma sœur a adoré le pain. Maintenant, elle veut te rencontrer.",
+     "A mi hermana le encantó el pan. Ahora quiere conocerte."
     ]
    ],
    [
@@ -2355,7 +2355,7 @@
     ],
     [
      "Come round for tea one day. I'll tell you about Arthur's dancing.",
-     "Passez prendre le thé un jour. Je vous raconterai comment Arthur dansait.",
+     "Passe prendre le thé un jour. Je te raconterai comment Arthur dansait.",
      "Ven a tomar el té un día. Te contaré cómo bailaba Arthur."
     ]
    ],
@@ -2453,12 +2453,12 @@
     [
      "Ah, good day to you!",
      "Ah, bonne journée à vous !",
-     "¡Ah, buenos días!"
+     "¡Ah, que tenga un buen día!"
     ],
     [
      "Ah, good day to you!",
      "Ah, bonne journée à vous !",
-     "¡Ah, buenos días!"
+     "¡Ah, que tenga un buen día!"
     ]
    ],
    [
@@ -2477,12 +2477,12 @@
     [
      "Good day!",
      "Bonne journée !",
-     "¡Buenos días!"
+     "¡Que tenga un buen día!"
     ],
     [
      "Good day!",
      "Bonne journée !",
-     "¡Buenos días!"
+     "¡Que tenga un buen día!"
     ]
    ]
   ],

@@ -647,7 +647,7 @@
    [
     "Welcome home! You need furniture. Help people in the square!",
     "Bienvenue chez toi ! Il te faut des meubles. Aide les gens de la place !",
-    "¡Bienvenido a casa! Necesitas muebles. ¡Ayuda a la gente de la plaza!"
+    "¡Te damos la bienvenida! Necesitas muebles. ¡Ayuda a la gente de la plaza!"
    ],
    [
     "It's a bit bare in here, isn't it? Lend a hand in the square, and people will help you too.",
@@ -748,7 +748,7 @@
   ],
   "plus_tard": [
    "Later, sorry.",
-   "Plus tard, désolé.",
+   "Plus tard, pardon.",
    "Luego, perdón."
   ],
   "montre": [

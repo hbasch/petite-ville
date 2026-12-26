@@ -7,7 +7,7 @@ Le matin. Sur la place, tout est orange : des fleurs, partout. Lupita sort la na
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
 | Lupita | Hoy es primero de noviembre, mi cielo. Esta noche viene a cenar mi mamá. | Today is the first of November, my darling. My mum is coming to dinner tonight. | Aujourd'hui, c'est le premier novembre, mon cœur. Ce soir, ma maman vient dîner. |
-| Toi | ¿La abuela Carmen? Pero ya murió, tía. | Grandma Carmen? But she has died, Auntie. | Mamie Carmen ? Mais elle est morte, tía. |
+| Toi | ¿La abuela Carmen? Pero ya murió, tía. | Grandma Carmen? But she has died, Auntie. | Mamie Carmen ? Mais elle est morte, tata. |
 | Lupita | Hace diez años, sí. Pero una vez al año, los muertos vuelven a casa a cenar. | Ten years ago, yes. But once a year, the dead come home for dinner. | Il y a dix ans, oui. Mais une fois par an, les morts reviennent dîner à la maison. |
 | Toi | Entonces, viene la mamá de mi mamá. | So my mum's mum is coming. | Alors, c'est la maman de ma maman qui vient. |
 | Toi | Entonces, viene la hermana de mi mamá. | So my mum's sister is coming. | Alors, c'est la sœur de ma maman qui vient. |
@@ -69,7 +69,7 @@ Doña Meche a sorti une boîte de vieilles photos. Elle souffle sur la poussièr
 | Toi | Gracias. Es un honor. | Thank you. It's an honour. | Merci. C'est un honneur. |
 | Doña Meche | ¡Ja! Hasta hablas como ella. | Ha! You even talk like her. | Ha ! Tu parles même comme elle. |
 | Toi | ¿Y cantaba sola? | And did she sing alone? | Et elle chantait seule ? |
-| Doña Meche | No, cantaba en la plaza con don Leo. Un día él se fue sin avisar, y ella dejó de cantar aquí. | No, she sang on the square with Don Leo. One day he left without a word, and she stopped singing here. | Non, elle chantait sur la place avec don Leo. Un jour, il est parti sans prévenir, et elle a cessé de chanter ici. |
+| Doña Meche | No, cantaba en la plaza con don Leo. Un día él se fue sin avisar, y ella dejó de cantar aquí. | No, she sang on the square with don Leo. One day he left without a word, and she stopped singing here. | Non, elle chantait sur la place avec don Leo. Un jour, il est parti sans prévenir, et elle a cessé de chanter ici. |
 
 ## 5. El papel picado
 
@@ -105,7 +105,7 @@ Près de la fontaine. Il te voit et lève les deux mains.
 | Diego | Por eso quería comprar el recetario: pensé que la otra mitad estaba ahí. | That's why I wanted to buy the recipe book: I thought the other half was in there. | C'est pour ça que je voulais acheter le cahier : je pensais que l'autre moitié était dedans. |
 | Toi | No está. Pero falta una página. | It isn't. But there's a page missing. | Elle n'y est pas. Mais il manque une page. |
 | Diego | Al final de la cinta, Carmen dice: «La otra mitad es para Leo». | At the end of the tape, Carmen says: “The other half is for Leo.” | À la fin de la bande, Carmen dit : « L'autre moitié est pour Leo. » |
-| Toi | ¡Para don Leo! Venga esta noche a la fonda, con la cinta. | For Don Leo! Come to the fonda tonight, with the tape. | Pour don Leo ! Venez ce soir à la fonda, avec la bande. |
+| Toi | ¡Para don Leo! Venga esta noche a la fonda, con la cinta. | For don Leo! Come to the fonda tonight, with the tape. | Pour don Leo ! Venez ce soir à la fonda, avec la bande. |
 
 ## 7. Lo que pasó
 
@@ -143,7 +143,7 @@ La poste. Don Ernesto ferme les tiroirs un par un.
 | Don Ernesto | Búsquela usted, por favor. Yo no veo bien… y además me da vergüenza. | You look for it, please. I can't see well… and besides, I'm ashamed. | Cherchez vous-même, s'il vous plaît. Je vois mal… et puis j'ai honte. |
 | Don Ernesto | Esa no. Lea bien: Leo, músico, Veracruz. | Not that one. Read carefully: Leo, musician, Veracruz. | Pas celle-là. Lisez bien : Leo, musicien, Veracruz. |
 | Don Ernesto | Yo empecé de cartero en Veracruz. Era mi primer día, el sobre no tenía número y no encontré la casa. Nunca se lo dije a nadie. | I started out as a postman in Veracruz. It was my first day, there was no number on the envelope and I couldn't find the house. I never told anyone. | J'ai commencé comme facteur à Veracruz. C'était mon premier jour, il n'y avait pas de numéro sur l'enveloppe et je n'ai pas trouvé la maison. Je ne l'ai jamais dit à personne. |
-| Toi | Todos cometemos errores, don Ernesto. | We all make mistakes, Don Ernesto. | On fait tous des erreurs, don Ernesto. |
+| Toi | Todos cometemos errores, don Ernesto. | We all make mistakes, don Ernesto. | On fait tous des erreurs, don Ernesto. |
 | Don Ernesto | Gracias. Cincuenta años es mucho tiempo para una vergüenza. | Thank you. Fifty years is a long time to be ashamed. | Merci. Cinquante ans, c'est long, pour une honte. |
 | Toi | ¡Don Leo esperó cincuenta años! | Don Leo waited for fifty years! | Don Leo a attendu cinquante ans ! |
 | Don Ernesto | Lo sé. Dígale que lo siento, por favor. | I know. Please tell him I'm sorry. | Je sais. Dites-lui que je regrette, s'il vous plaît. |
@@ -179,7 +179,7 @@ L'étal de Sam. Ce matin, il ne vend que des bougies et des crânes en sucre.
 | Sam | Cuatro velas y sal. ¡Nada más! | Four candles and salt. Nothing else! | Quatre bougies et du sel. Rien d'autre ! |
 | Sam | La sal es para el viaje, que es muy largo. Son ochenta pesos. | The salt is for the journey, which is a very long one. That's eighty pesos. | Le sel, c'est pour le voyage, qui est très long. Ça fait quatre-vingts pesos. |
 | Toi (payer) | Ochenta. Aquí tienes. | Eighty. Here you are. | Quatre-vingts. Voilà. |
-| Sam (payer) | ¡Gracias! Y salúdame a doña Carmen. | Thanks! And say hello to Doña Carmen for me. | Merci ! Et salue doña Carmen pour moi. |
+| Sam (payer) | ¡Gracias! Y salúdame a doña Carmen. | Thanks! And say hello to doña Carmen for me. | Merci ! Et salue doña Carmen pour moi. |
 | Toi (aider) | ¿Te ayudo con las cajas de flores? | Can I help you with the boxes of flowers? | Je t'aide avec les caisses de fleurs ? |
 | Sam (aider) | ¡Por favor! Pesan más que mi abuelo. | Yes, please! They weigh more than my grandfather. | Oh oui ! Elles pèsent plus lourd que mon grand-père. |
 | Toi (convaincre) | ¿Quieres poner una foto de tu abuela en la ofrenda? | Would you like to put a photo of your grandmother on the ofrenda? | Tu veux mettre une photo de ta grand-mère sur l'ofrenda ? |
@@ -194,11 +194,11 @@ Devant la fonda. La table est nue, avec sa nappe blanche. Lupita te regarde fair
 | Lupita | ¡Muy bien! Arriba, la foto. En medio, el pan. | Very good! The photo at the top. The bread in the middle. | Très bien ! En haut, la photo. Au milieu, le pain. |
 | Lupita | Abajo, las velas. Y en el piso, las flores. | The candles at the bottom. And the flowers on the floor. | En bas, les bougies. Et par terre, les fleurs. |
 | Lupita | No, mi cielo. Foto, pan, velas, flores. De arriba abajo. | No, my darling. Photo, bread, candles, flowers. From top to bottom. | Non, mon cœur. Photo, pain, bougies, fleurs. De haut en bas. |
-| Toi | Tía, encontramos la página del mole. | Auntie, we've found the mole page. | Tía, on a retrouvé la page du mole. |
+| Toi | Tía, encontramos la página del mole. | Auntie, we've found the mole page. | Tata, on a retrouvé la page du mole. |
 | Lupita | ¡La letra de mi mamá! ¿Quién la tenía? | My mum's handwriting! Who had it? | L'écriture de ma maman ! Qui l'avait ? |
-| Toi | La tenía don Ernesto. Era una carta para don Leo. | Don Ernesto had it. It was a letter for Don Leo. | C'est don Ernesto qui l'avait. C'était une lettre pour don Leo. |
-| Toi | La tenía don Leo. Era una carta para don Ernesto. | Don Leo had it. It was a letter for Don Ernesto. | C'est don Leo qui l'avait. C'était une lettre pour don Ernesto. |
-| Lupita | ¿Mi mamá y don Ernesto? ¡No! ¿Al revés, no? | My mum and Don Ernesto? No! The other way round, right? | Ma maman et don Ernesto ? Non ! C'est l'inverse, non ? |
+| Toi | La tenía don Ernesto. Era una carta para don Leo. | Don Ernesto had it. It was a letter for don Leo. | C'est don Ernesto qui l'avait. C'était une lettre pour don Leo. |
+| Toi | La tenía don Leo. Era una carta para don Ernesto. | Don Leo had it. It was a letter for don Ernesto. | C'est don Leo qui l'avait. C'était une lettre pour don Ernesto. |
+| Lupita | ¿Mi mamá y don Ernesto? ¡No! ¿Al revés, no? | My mum and don Ernesto? No! The other way round, right? | Ma maman et don Ernesto ? Non ! C'est l'inverse, non ? |
 | Lupita | Una carta para Leo… Pobre Leo. Entonces, esta noche, le toca cantar. | A letter for Leo… Poor Leo. Then tonight, it's his turn to sing. | Une lettre pour Leo… Pauvre Leo. Alors ce soir, c'est à lui de chanter. |
 | Lupita | Siéntate, mi cielo. Ya es de noche. Ya vienen. | Sit down, my darling. It's dark. They're coming now. | Assieds-toi, mon cœur. Il fait nuit. Ils arrivent. |
 
@@ -209,7 +209,7 @@ La nuit. Des bougies devant chaque porte. Un costume repassé s'approche, un paq
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
 | Don Beto | Buenas noches. Traje azúcar. Es gratis. No se acostumbre. | Good evening. I've brought sugar. It's free. Don't get used to it. | Bonsoir. J'ai apporté du sucre. C'est gratuit. N'en prenez pas l'habitude. |
-| Toi | Gracias, don Beto. Mire, es mi abuela. | Thank you, Don Beto. Look, this is my grandmother. | Merci, don Beto. Regardez, c'est ma grand-mère. |
+| Toi | Gracias, don Beto. Mire, es mi abuela. | Thank you, don Beto. Look, this is my grandmother. | Merci, don Beto. Regardez, c'est ma grand-mère. |
 | Don Beto | Espere… Yo conozco a esa señora. | Wait… I know that lady. | Attendez… Je connais cette dame. |
 | Don Beto | Yo tenía ocho años y no había comido en dos días. Ella me dio un plato de sopa, ahí en el mercado. | I was eight years old and I hadn't eaten for two days. She gave me a bowl of soup, right there at the market. | J'avais huit ans et je n'avais pas mangé depuis deux jours. Elle m'a donné une assiette de soupe, là, au marché. |
 | Toi | ¿Y cuánto le cobró? | And how much did she charge you? | Et elle vous l'a fait payer combien ? |
@@ -231,8 +231,8 @@ Diego pose un vieil appareil sur la table. Tout le monde s'approche. Personne ne
 | Lupita | ¡Mentira! ¡Yo no rompía platos! … Bueno, sí. Tres. | Not true! I didn't break plates! … Well, yes. Three. | C'est faux ! Je ne cassais pas d'assiettes ! … Bon, si. Trois. |
 | Carmen | Esta canción es para mis hijas. Y para sus hijos, cuando lleguen. | This song is for my daughters. And for their children, when they come. | Cette chanson est pour mes filles. Et pour leurs enfants, quand ils arriveront. |
 | Toi | ¿Para sus hijos? ¡Es para mí! | For their children? It's for me! | Pour leurs enfants ? C'est pour moi ! |
-| Toi | ¿Para sus hijos? ¡Es para don Beto! | For their children? It's for Don Beto! | Pour leurs enfants ? C'est pour don Beto ! |
-| Lupita | ¿Para don Beto? ¡Para ti, mi cielo! | For Don Beto? For you, my darling! | Pour don Beto ? Pour toi, mon cœur ! |
+| Toi | ¿Para sus hijos? ¡Es para don Beto! | For their children? It's for don Beto! | Pour leurs enfants ? C'est pour don Beto ! |
+| Lupita | ¿Para don Beto? ¡Para ti, mi cielo! | For don Beto? For you, my darling! | Pour don Beto ? Pour toi, mon cœur ! |
 | Carmen | Si me buscas en la plaza, búscame en la cocina: | If you look for me on the square, look for me in the kitchen: | Si tu me cherches sur la place, cherche-moi dans la cuisine : |
 | Carmen | donde huele a chocolate, ahí está la voz mía. | where it smells of chocolate, that's where my voice is. | là où ça sent le chocolat, c'est là qu'est ma voix. |
 | Carmen | La otra mitad es para Leo. | The other half is for Leo. | L'autre moitié est pour Leo. |
@@ -280,7 +280,7 @@ Midi et demi. La file va de la porte de la fonda jusqu'à la fontaine.
 | Lupita | Ven. Tengo algo que decirte. | Come here. I have something to tell you. | Viens. J'ai quelque chose à te dire. |
 | Lupita | Mañana… tú. | Tomorrow… you. | Demain… toi. |
 | Toi | ¿Yo? | Me? | Moi ? |
-| Lupita | Tú, mi cielo. | You, my darling. | Toi, mon trésor. |
+| Lupita | Tú, mi cielo. | You, my darling. | Toi, mon cœur. |
 | Lupita | Yo me voy a sentar una semana en la silla. ¡O un mes! Me lo gané. | I'm going to sit in my chair for a week. Or a month! I've earned it. | Moi, je vais m'asseoir une semaine sur ma chaise. Ou un mois ! Je l'ai bien mérité. |
 | Toi | ¿Y si me equivoco? | And if I make a mistake? | Et si je me trompe ? |
 | Toi | ¿Y si me duermo? | And if I fall asleep? | Et si je m'endors ? |

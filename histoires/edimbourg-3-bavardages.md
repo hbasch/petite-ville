@@ -105,12 +105,12 @@
 
 | Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
 | --- | --- | --- | --- | --- |
-| Au début | Je débute | The man in the grey coat is back. Be careful. | L'homme au manteau gris est revenu. Fais attention. | El hombre del abrigo gris volvió. Ten cuidado. |
+| Au début | Je débute | The man in the grey coat is back. Be careful. | L'homme au manteau gris est revenu. Faites attention. | El hombre del abrigo gris volvió. Tenga cuidado. |
 | Au début | Je me débrouille | He's polite, he's smart, and I don't trust him at all. | Il est poli, il est élégant, et je n'ai aucune confiance en lui. | Es educado, es elegante, y no le tengo ninguna confianza. |
 | Après la fête | Je débute | All quiet today. | Tout est calme aujourd'hui. | Hoy todo está tranquilo. |
 | Après la fête | Je me débrouille | Case two, four, seven is closed. I'm keeping the file. It's a good story. | Le dossier 247 est clos. Je garde le dossier. C'est une bonne histoire. | El caso 247 está cerrado. Voy a guardar el expediente. Es una buena historia. |
-| Le soir | Je débute | Good night. Lock your door! | Bonne nuit. Ferme bien la porte ! | Buenas noches. ¡Cierra bien la puerta! |
-| Le soir | Je me débrouille | I'm walking past your house tonight. The roses smell wonderful. | Je passe devant ta maison ce soir. Les roses sentent merveilleusement bon. | Esta noche paso frente a tu casa. Las rosas huelen de maravilla. |
+| Le soir | Je débute | Good night. Lock your door! | Bonne nuit. Fermez bien la porte ! | Buenas noches. ¡Cierre bien la puerta! |
+| Le soir | Je me débrouille | I'm walking past your house tonight. The roses smell wonderful. | Je passe devant votre maison ce soir. Les roses sentent merveilleusement bon. | Esta noche paso frente a su casa. Las rosas huelen de maravilla. |
 
 ## Mrs MacLeod, la dame au manteau vert
 

@@ -165,7 +165,7 @@ Devant l'hôtel. Dans la ville éteinte, cinq lettres brillent encore.
 | Toi | Está atrás do quadro? | Il est derrière le tableau ? | Is it behind the painting? | ¿Está detrás del cuadro? |
 | Seu Otávio | Atrás do quadro! Sim! | Derrière le tableau ! Oui ! | Behind the painting! Yes! | ¡Detrás del cuadro! ¡Sí! |
 | Seu Otávio | Um, dois, três… | Un, deux, trois… | One, two, three… | Uno, dos, tres… |
-| Seu Otávio | Olhe! Quantas estrelas! | Regarde ! Toutes ces étoiles ! | Look! So many stars! | ¡Mira! ¡Cuántas estrellas! |
+| Seu Otávio | Olhe! Quantas estrelas! | Regardez ! Toutes ces étoiles ! | Look! So many stars! | ¡Mire! ¡Cuántas estrellas! |
 | Toi | O seu hotel tem mil estrelas! | Votre hôtel a mille étoiles ! | Your hotel has a thousand stars! | ¡Su hotel tiene mil estrellas! |
 
 ## La dernière lumière

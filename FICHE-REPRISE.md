@@ -1,10 +1,18 @@
-# Chatterville : fiche de reprise (à jour au 25 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 26 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 26/12, nuit : toutes les histoires et toutes les traductions retestées
+
+- Demande de l'utilisateur (26/12, 1 h 09) : « reteste toutes les histoires, toutes les traductions etc ».
+- **Fait** : les 22 chapitres des huit villes joués en entier dans chaque niveau et chaque langue d'aide (79 parties, joueur automatique) ; toutes les répliques, narrations, bavardages, menus, boutiques et maisons relus par Claude dans toutes les langues d'aide.
+- **Corrigé** : tutoiement et vouvoiement qui changeaient (Édimbourg 1 et 3, Paraty 3), mots qui changeaient d'un chapitre à l'autre (Coyoacán, Montmartre en espagnol), accords (« les tomates… rouges »), quelques menus en espagnol et en turc. Trois répliques parlées ont changé, aucune n'avait de voix : Mrs Patel (« My sister loved the bread… »), Brunella et le joueur à Perugia (« Non ci parliamo… », « si parlano »).
+- Le bouton d'essai « passer au lendemain » de la maison ne se voit plus sur le site public ; il reste avec « ?complet » et en local.
+- Pas essayé : un vrai iPhone, Safari, l'écoute des voix. Aucun de ces textes n'a été relu par une personne dont c'est la langue (choix de l'utilisateur, 22/12).
 
 ## 25/12, nuit : la boutique, sur son propre site, en mode test (`boutique/`)
 
