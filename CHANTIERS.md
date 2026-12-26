@@ -11,6 +11,7 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|
+| 0 duodecies | **Navigation fluide au téléphone (26/12)** | Marcher en glissant le doigt, sans à-coup | Il se promène dans deux villes sur son téléphone | En ligne dans les dix villes ; jamais essayé sur un vrai téléphone |
 | 0 undecies | **Wrocław, le polonais de retour (26/12)** | Le polonais dans le menu du nouveau jeu, avec sa ville et une histoire complète | Il joue « La valise rouge » en ligne | Un chapitre jouable, mot à mot, deux magasins, trois chats, 38 anciennes voix ; sans maison. Décor et réécriture choisis par Claude : à juger par lui |
 | 0 decies | **Tout retester (26/12)** | Aucune histoire qui bloque, aucune traduction fausse | 79 parties jouées en automatique et relecture de tous les textes | Fait ; corrections dans la fiche de reprise. Vrai iPhone et écoute des voix : à lui |
 | 0 undecies | **Onomichi, japonais avec romaji pour débutant (26/12)** | Un port japonais et trois chapitres qui se suivent, avec la prononciation écrite en lettres européennes | Il joue « Le parapluie rouge » en ligne | Chapitre 1 jouable ; chapitres 2 et 3 payants, rangés hors du dépôt ; sans voix, sans maison. À juger par lui |
