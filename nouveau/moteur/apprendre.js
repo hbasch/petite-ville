@@ -48,7 +48,7 @@ function chinois(phrase) {
 /* « se lit » : écrit pour une seule langue d'aide (le suédois, en français), ou pour toutes (« * », le pinyin) */
 const prononce = () => C.t.selit === '*' || C.t.selit === J.E.aide, tout = () => C.t.selit === '*';
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|wroc\p{L}+|helena|kuźnicza|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */

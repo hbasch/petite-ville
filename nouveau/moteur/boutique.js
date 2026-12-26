@@ -12,7 +12,8 @@ const HOTES = {
   stockholm: [{ ou: ['MARKNAD', 1.9, -1.1], nom: 'Gunnar', modele: 'leo', vari: { de: [180, 260], vers: 350, vif: .5 } }, { ou: ['Presenter', -.9, -1.1], nom: 'Astrid', modele: 'fiona', vari: { de: [-30, 14], vers: 225, vif: .5, clair: 1, sature: .5 } }],
   perouse: [{ ou: ['Alimentari', 0, -1.1], nom: 'Signora Pina', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 } }, { ou: ['Cartoleria', 0, -1.1], qui: 'fiona' }],
   paraty: [{ ou: ['Mercadinho', 0, -1.1], nom: 'Dona Neide', modele: 'rosa', vari: { de: [-30, 14], vers: 40, vif: .8, clair: .9, sature: .8 } }, { ou: ['Ateliê da Flora', 0, -1.1], qui: 'fiona' }],
-  suzhou: [{ ou: ['小卖部', 0, -1.1], nom: '陈阿姨 Chén āyí', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 }, lit: 'Xiǎomàibù' }, { ou: ['灯笼店', 0, -1.1], qui: 'fiona', lit: 'Dēnglong diàn' }]
+  suzhou: [{ ou: ['小卖部', 0, -1.1], nom: '陈阿姨 Chén āyí', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 }, lit: 'Xiǎomàibù' }, { ou: ['灯笼店', 0, -1.1], qui: 'fiona', lit: 'Dēnglong diàn' }],
+  wroclaw: [{ ou: ['Koci Kąt', 0, -1.1], nom: 'Pani Zofia', modele: 'rosa', vari: { de: [-30, 14], vers: 150, vif: .5, clair: 1, sature: .5 } }, { ou: ['Butik', 0, -1.1], nom: 'Pani Ewa', modele: 'fiona', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }]
 };
 const DOSSIERS = ['epicerie', 'bazar'], VENDEUR = [2.45, 2.85], CLIENTS = 4;
 /* les objets sur les étagères et par terre : [x, y, hauteur, échelle] ; les planches sont à .52, 1.16 et 1.8 (atelier/magasin.py) */

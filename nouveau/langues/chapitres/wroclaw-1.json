@@ -1,0 +1,3419 @@
+{
+ "langue": "pl",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Cześć!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cześć!",
+     "Salut !",
+     "Hi!",
+     "¡Hola!"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Jestem Maya. A ty?",
+     "Je suis Maya. Et toi ?",
+     "I'm Maya. And you?",
+     "Soy Maya. ¿Y tú?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jestem {n}.",
+     "Je suis {n}.",
+     "I'm {n}.",
+     "Soy {n}."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Miło mi!",
+     "Enchantée !",
+     "Nice to meet you!",
+     "¡Mucho gusto!"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Skąd jesteś?",
+     "Tu viens d'où ?",
+     "Where are you from?",
+     "¿De dónde eres?"
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jestem {kraj}.",
+     "Je viens de {pays}.",
+     "I'm from {country}.",
+     "Soy de {país}."
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Gdzie jest twoja walizka?",
+     "Où est ta valise ?",
+     "Where's your suitcase?",
+     "¿Dónde está tu maleta?"
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Moja walizka? O nie!",
+     "Ma valise ? Oh non !",
+     "My suitcase? Oh no!",
+     "¿Mi maleta? ¡Oh, no!"
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Walizka jest w pociągu!",
+     "La valise est dans le train !",
+     "The suitcase is on the train!",
+     "¡La maleta está en el tren!"
+    ]
+   ]
+  },
+  "1.11": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Walizka jest w pociągu. Pociąg wróci jutro. Nie martw się!",
+     "La valise est dans le train. Le train reviendra demain. Ne t'inquiète pas !",
+     "The suitcase is on the train. The train will be back tomorrow. Don't worry!",
+     "La maleta está en el tren. El tren volverá mañana. ¡No te preocupes!"
+    ]
+   ]
+  },
+  "1.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jutro?",
+     "Demain ?",
+     "Tomorrow?",
+     "¿Mañana?"
+    ]
+   ]
+  },
+  "1.13": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Tak, jutro rano.",
+     "Oui, demain matin.",
+     "Yes, tomorrow morning.",
+     "Sí, mañana por la mañana."
+    ]
+   ]
+  },
+  "1.14": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Chcesz jeść? Chodź!",
+     "Tu veux manger ? Viens !",
+     "Do you want to eat? Come on!",
+     "¿Quieres comer? ¡Ven!"
+    ]
+   ]
+  },
+  "1.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tak, chętnie!",
+     "Oui, avec plaisir !",
+     "Yes, I'd love to!",
+     "¡Sí, con mucho gusto!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Dzień dobry! Jestem Tom.",
+     "Bonjour ! Je suis Tom.",
+     "Hello! I'm Tom.",
+     "¡Buenos días! Soy Tom."
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dzień dobry!",
+     "Bonjour !",
+     "Hello!",
+     "¡Buenos días!"
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Rogalik? Chleb? Weź rogalik.",
+     "Un croissant ? Du pain ? Prends un croissant.",
+     "A croissant? Bread? Take a croissant.",
+     "¿Un cruasán? ¿Pan? Toma un cruasán."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Nie, nie. Rogalik!",
+     "Non, non. Un croissant !",
+     "No, no. A croissant!",
+     "No, no. ¡Un cruasán!"
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Tak! Proszę.",
+     "Oui ! Voilà.",
+     "Yes! Here you are.",
+     "¡Sí! Aquí tienes."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję!",
+     "Merci !",
+     "Thank you!",
+     "¡Gracias!"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Dziękuję? Dziękuję! A teraz: daj mi chleb.",
+     "Merci ? Merci à toi ! Et maintenant : donne-moi le pain.",
+     "Thank you? Thank you! And now: give me the bread.",
+     "¿Gracias? ¡Gracias a ti! Y ahora: dame el pan."
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Nie, nie. Chleb!",
+     "Non, non. Le pain !",
+     "No, no. The bread!",
+     "No, no. ¡El pan!"
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Dobrze! O, klient!",
+     "Bien ! Oh, un client !",
+     "Good! Oh, a customer!",
+     "¡Bien! ¡Oh, un cliente!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Dobry wieczór!",
+     "Bonsoir !",
+     "Good evening!",
+     "¡Buenas noches!"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dobry wieczór!",
+     "Bonsoir !",
+     "Good evening!",
+     "¡Buenas noches!"
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Chleb i dwa rogaliki, proszę.",
+     "Un pain et deux croissants, s'il vous plaît.",
+     "A loaf of bread and two croissants, please.",
+     "Un pan y dos cruasanes, por favor."
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Nie, nie. Jeden chleb i dwa rogaliki.",
+     "Non, non. Un pain et deux croissants.",
+     "No, no. One loaf and two croissants.",
+     "No, no. Un pan y dos cruasanes."
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Proszę.",
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene."
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Dziękuję. Ile płacę?",
+     "Merci. Je vous dois combien ?",
+     "Thank you. How much do I owe you?",
+     "Gracias. ¿Cuánto le debo?"
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziesięć złotych.",
+     "Dix zlotys.",
+     "Ten zlotys.",
+     "Diez zlotys."
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Trzy złote.",
+     "Trois zlotys.",
+     "Three zlotys.",
+     "Tres zlotys."
+    ]
+   ]
+  },
+  "3.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dwadzieścia złotych.",
+     "Vingt zlotys.",
+     "Twenty zlotys.",
+     "Veinte zlotys."
+    ]
+   ]
+  },
+  "3.10": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Trzy złote? To za mało!",
+     "Trois zlotys ? C'est trop peu !",
+     "Three zlotys? That's too little!",
+     "¿Tres zlotys? ¡Es muy poco!"
+    ]
+   ]
+  },
+  "3.11": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Dwadzieścia? To za dużo!",
+     "Vingt ? C'est trop !",
+     "Twenty? That's too much!",
+     "¿Veinte? ¡Es demasiado!"
+    ]
+   ]
+  },
+  "3.12": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Dziesięć złotych. Proszę.",
+     "Dix zlotys. Voilà.",
+     "Ten zlotys. Here you are.",
+     "Diez zlotys. Aquí tiene."
+    ]
+   ]
+  },
+  "3.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję. Do widzenia!",
+     "Merci. Au revoir !",
+     "Thank you. Goodbye!",
+     "Gracias. ¡Adiós!"
+    ]
+   ]
+  },
+  "3.14": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "Dobranoc!",
+     "Bonne nuit !",
+     "Good night!",
+     "¡Buenas noches!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Tak! Dziękuję! Nie masz walizki… Nie masz łóżka?",
+     "Oui ! Merci ! Tu n'as pas de valise… Tu n'as pas de lit ?",
+     "Yes! Thank you! You don't have a suitcase… Don't you have a bed?",
+     "¡Sí! ¡Gracias! No tienes maleta… ¿No tienes cama?"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nie. Nie mam łóżka.",
+     "Non. Je n'ai pas de lit.",
+     "No. I don't have a bed.",
+     "No. No tengo cama."
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Chodź! Tu jest łóżko. Dobranoc!",
+     "Viens ! Ici, il y a un lit. Bonne nuit !",
+     "Come! Here's a bed. Good night!",
+     "¡Ven! Aquí hay una cama. ¡Buenas noches!"
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję, Tom. Dobranoc!",
+     "Merci, Tom. Bonne nuit !",
+     "Thank you, Tom. Good night!",
+     "Gracias, Tom. ¡Buenas noches!"
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Do jutra! Pociąg wróci jutro!",
+     "À demain ! Le train reviendra demain !",
+     "See you tomorrow! The train will be back tomorrow!",
+     "¡Hasta mañana! ¡El tren volverá mañana!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Do jutra!",
+     "À demain !",
+     "See you tomorrow!",
+     "¡Hasta mañana!"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Dzień dobry! Kawa? Rogalik?",
+     "Bonjour ! Un café ? Un croissant ?",
+     "Good morning! Coffee? A croissant?",
+     "¡Buenos días! ¿Café? ¿Un cruasán?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kawę, proszę.",
+     "Un café, s'il te plaît.",
+     "Coffee, please.",
+     "Un café, por favor."
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Rogalik, proszę.",
+     "Un croissant, s'il te plaît.",
+     "A croissant, please.",
+     "Un cruasán, por favor."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Proszę. Pociąg! Pociąg jest tu. Szybko!",
+     "Voilà. Le train ! Le train est là. Vite !",
+     "Here you are. The train! The train is here. Quick!",
+     "Aquí tienes. ¡El tren! El tren está aquí. ¡Rápido!"
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pociąg! Dziękuję!",
+     "Le train ! Merci !",
+     "The train! Thank you!",
+     "¡El tren! ¡Gracias!"
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Szybko!",
+     "Vite !",
+     "Quick!",
+     "¡Rápido!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dzień dobry! Gdzie jest moja walizka?",
+     "Bonjour ! Où est ma valise ?",
+     "Good morning! Where's my suitcase?",
+     "¡Buenos días! ¿Dónde está mi maleta?"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Walizka? Nie ma. Nie ma walizki.",
+     "Une valise ? Il n'y en a pas. Il n'y a pas de valise.",
+     "A suitcase? There isn't one. There's no suitcase.",
+     "¿Una maleta? No hay. No hay ninguna maleta."
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nie ma?",
+     "Il n'y en a pas ?",
+     "There isn't one?",
+     "¿No hay?"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Bilet?",
+     "Votre billet ?",
+     "Your ticket?",
+     "¿Su billete?"
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Proszę.",
+     "Voilà.",
+     "Here you are.",
+     "Aquí tiene."
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Aha! Walizka jest w ratuszu. Tam!",
+     "Ah ! La valise est à l'hôtel de ville. Là-bas !",
+     "Aha! The suitcase is at the town hall. Over there!",
+     "¡Ajá! La maleta está en el ayuntamiento. ¡Allí!"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gdzie jest ratusz?",
+     "Où est l'hôtel de ville ?",
+     "Where's the town hall?",
+     "¿Dónde está el ayuntamiento?"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Tam! Ratusz!",
+     "Là-bas ! L'hôtel de ville !",
+     "Over there! The town hall!",
+     "¡Allí! ¡El ayuntamiento!"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Ratusz? Chodź!",
+     "L'hôtel de ville ? Viens !",
+     "The town hall? Come on!",
+     "¿El ayuntamiento? ¡Ven!"
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję!",
+     "Merci !",
+     "Thank you!",
+     "¡Gracias!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Dzień dobry. Walizka?",
+     "Bonjour. Une valise ?",
+     "Good morning. A suitcase?",
+     "Buenos días. ¿Una maleta?"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dzień dobry. Tak, moja walizka.",
+     "Bonjour. Oui, ma valise.",
+     "Good morning. Yes, my suitcase.",
+     "Buenos días. Sí, mi maleta."
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Duża? Mała?",
+     "Grande ? Petite ?",
+     "Big? Small?",
+     "¿Grande? ¿Pequeña?"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Duża.",
+     "Grande.",
+     "Big.",
+     "Grande."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Mała.",
+     "Petite.",
+     "Small.",
+     "Pequeña."
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Mała? Nie ma.",
+     "Petite ? Il n'y en a pas.",
+     "Small? There isn't one.",
+     "¿Pequeña? No hay."
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Czerwona? Niebieska?",
+     "Rouge ? Bleue ?",
+     "Red? Blue?",
+     "¿Roja? ¿Azul?"
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Czerwona.",
+     "Rouge.",
+     "Red.",
+     "Roja."
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Niebieska.",
+     "Bleue.",
+     "Blue.",
+     "Azul."
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Niebieska? Nie ma.",
+     "Bleue ? Il n'y en a pas.",
+     "Blue? There isn't one.",
+     "¿Azul? No hay."
+    ]
+   ]
+  },
+  "7.11": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Duża i czerwona… Dwie! Dwie czerwone walizki.",
+     "Grande et rouge… Deux ! Deux valises rouges.",
+     "Big and red… Two! Two red suitcases.",
+     "Grande y roja… ¡Dos! Dos maletas rojas."
+    ]
+   ]
+  },
+  "7.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dwie?",
+     "Deux ?",
+     "Two?",
+     "¿Dos?"
+    ]
+   ]
+  },
+  "7.13": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Bilet, proszę.",
+     "Le billet, s'il vous plaît.",
+     "The ticket, please.",
+     "El billete, por favor."
+    ]
+   ]
+  },
+  "7.14": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Trzy, jeden, dwa. Która walizka?",
+     "Trois, un, deux. Quelle valise ?",
+     "Three, one, two. Which suitcase?",
+     "Tres, uno, dos. ¿Qué maleta?"
+    ]
+   ]
+  },
+  "7.15": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Nie, nie. Trzy, jeden, dwa!",
+     "Non, non. Trois, un, deux !",
+     "No, no. Three, one, two!",
+     "No, no. ¡Tres, uno, dos!"
+    ]
+   ]
+  },
+  "7.16": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Tak! Proszę. To twoja walizka.",
+     "Oui ! Voilà. C'est ta valise.",
+     "Yes! Here you are. This is your suitcase.",
+     "¡Sí! Aquí tienes. Es tu maleta."
+    ]
+   ]
+  },
+  "7.17": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję! A druga walizka?",
+     "Merci ! Et l'autre valise ?",
+     "Thank you! And the other suitcase?",
+     "¡Gracias! ¿Y la otra maleta?"
+    ]
+   ]
+  },
+  "7.18": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Druga? Nie wiem.",
+     "L'autre ? Je ne sais pas.",
+     "The other one? I don't know.",
+     "¿La otra? No lo sé."
+    ]
+   ]
+  },
+  "7.19": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Do widzenia!",
+     "Au revoir !",
+     "Goodbye!",
+     "¡Adiós!"
+    ]
+   ]
+  },
+  "7.20": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Do widzenia!",
+     "Au revoir !",
+     "Goodbye!",
+     "¡Adiós!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Kto to jest?",
+     "Qui est-ce ?",
+     "Who's this?",
+     "¿Quién es?"
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "To moja babcia.",
+     "C'est ma grand-mère.",
+     "It's my grandmother.",
+     "Es mi abuela."
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Babcia? Babcia jest tu, we Wrocławiu?",
+     "Ta grand-mère ? Ta grand-mère est ici, à Wrocław ?",
+     "Your grandmother? Your grandmother is here, in Wrocław?",
+     "¿Tu abuela? ¿Tu abuela está aquí, en Wrocław?"
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tak. To niespodzianka!",
+     "Oui. C'est une surprise !",
+     "Yes. It's a surprise!",
+     "Sí. ¡Es una sorpresa!"
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Gdzie mieszka babcia?",
+     "Où habite ta grand-mère ?",
+     "Where does your grandmother live?",
+     "¿Dónde vive tu abuela?"
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ulica Kuźnicza, numer siedem.",
+     "Rue Kuźnicza, numéro sept.",
+     "Kuźnicza Street, number seven.",
+     "Calle Kuźnicza, número siete."
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Prosto, a potem w prawo.",
+     "Tout droit, et ensuite à droite.",
+     "Straight on, and then right.",
+     "Todo recto, y luego a la derecha."
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Prosto i w prawo. Dziękuję!",
+     "Tout droit et à droite. Merci !",
+     "Straight on and right. Thank you!",
+     "Todo recto y a la derecha. ¡Gracias!"
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "A kwiaty dla babci? Kwiaciarnia jest tam, w lewo!",
+     "Et des fleurs pour ta grand-mère ? Le fleuriste est là-bas, à gauche !",
+     "And flowers for your grandmother? The flower shop is over there, on the left!",
+     "¿Y flores para tu abuela? ¡La floristería está allí, a la izquierda!"
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dobry pomysł!",
+     "Bonne idée !",
+     "Good idea!",
+     "¡Buena idea!"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dzień dobry! Kwiaty dla babci, proszę.",
+     "Bonjour ! Des fleurs pour ma grand-mère, s'il vous plaît.",
+     "Hello! Flowers for my grandmother, please.",
+     "¡Buenos días! Flores para mi abuela, por favor."
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Dzień dobry! Czerwone czy żółte?",
+     "Bonjour ! Rouges ou jaunes ?",
+     "Hello! Red or yellow?",
+     "¡Buenos días! ¿Rojas o amarillas?"
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Czerwone, proszę.",
+     "Des rouges, s'il vous plaît.",
+     "Red ones, please.",
+     "Rojas, por favor."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Żółte, proszę.",
+     "Des jaunes, s'il vous plaît.",
+     "Yellow ones, please.",
+     "Amarillas, por favor."
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Ile?",
+     "Combien ?",
+     "How many?",
+     "¿Cuántas?"
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pięć, proszę.",
+     "Cinq, s'il vous plaît.",
+     "Five, please.",
+     "Cinco, por favor."
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Cztery, proszę.",
+     "Quatre, s'il vous plaît.",
+     "Four, please.",
+     "Cuatro, por favor."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Cztery? O nie! Cztery to na pogrzeb!",
+     "Quatre ? Oh non ! Quatre, c'est pour un enterrement !",
+     "Four? Oh no! Four is for a funeral!",
+     "¿Cuatro? ¡Oh, no! ¡Cuatro es para un funeral!"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Pięć tulipanów. Dziesięć złotych, proszę.",
+     "Cinq tulipes. Dix zlotys, s'il vous plaît.",
+     "Five tulips. Ten zlotys, please.",
+     "Cinco tulipanes. Diez zlotys, por favor."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Proszę. Do widzenia!",
+     "Voilà. Au revoir !",
+     "Here you are. Goodbye!",
+     "Aquí tiene. ¡Adiós!"
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "Powodzenia!",
+     "Bonne chance !",
+     "Good luck!",
+     "¡Buena suerte!"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dzień dobry! Czy tu mieszka Helena?",
+     "Bonjour ! Est-ce qu'Helena habite ici ?",
+     "Hello! Does Helena live here?",
+     "¡Buenos días! ¿Vive aquí Helena?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Tak. A kto pyta?",
+     "Oui. Et qui la demande ?",
+     "Yes. And who's asking?",
+     "Sí. ¿Y quién pregunta?"
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Jestem {n}. Helena to moja babcia!",
+     "Je suis {n}. Helena, c'est ma grand-mère !",
+     "I'm {n}. Helena is my grandmother!",
+     "Soy {n}. ¡Helena es mi abuela!"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "O nie… Babci nie ma.",
+     "Oh non… Ta grand-mère n'est pas là.",
+     "Oh no… Your grandmother isn't here.",
+     "Oh, no… Tu abuela no está."
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Gdzie jest babcia?",
+     "Où est ma grand-mère ?",
+     "Where's my grandmother?",
+     "¿Dónde está mi abuela?"
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Babcia jest w pociągu! Jedzie do ciebie!",
+     "Ta grand-mère est dans le train ! Elle va chez toi !",
+     "Your grandmother is on the train! She's going to see you!",
+     "¡Tu abuela está en el tren! ¡Va a verte a ti!"
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "To niespodzianka!",
+     "C'est une surprise !",
+     "It's a surprise!",
+     "¡Es una sorpresa!"
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Zielony płaszcz?",
+     "Un manteau vert ?",
+     "A green coat?",
+     "¿Un abrigo verde?"
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Tak! Zielony płaszcz i duża czerwona walizka.",
+     "Oui ! Un manteau vert et une grande valise rouge.",
+     "Yes! A green coat and a big red suitcase.",
+     "¡Sí! Un abrigo verde y una gran maleta roja."
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "Ale Helena zawsze zapomina walizki!",
+     "Mais Helena oublie toujours sa valise !",
+     "But Helena always forgets her suitcase!",
+     "¡Pero Helena siempre olvida la maleta!"
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Ja też!",
+     "Moi aussi !",
+     "Me too!",
+     "¡Yo también!"
+    ]
+   ]
+  },
+  "10.12": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "A telefon babci jest tu, w kuchni!",
+     "Et le téléphone de ta grand-mère est ici, dans la cuisine !",
+     "And your grandmother's phone is here, in the kitchen!",
+     "¡Y el teléfono de tu abuela está aquí, en la cocina!"
+    ]
+   ]
+  },
+  "10.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dwie czerwone walizki… Do ratusza!",
+     "Deux valises rouges… À l'hôtel de ville !",
+     "Two red suitcases… To the town hall!",
+     "Dos maletas rojas… ¡Al ayuntamiento!"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Druga walizka to walizka babci!",
+     "L'autre valise, c'est la valise de ma grand-mère !",
+     "The other suitcase is my grandmother's!",
+     "¡La otra maleta es la maleta de mi abuela!"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Jak babcia ma na imię?",
+     "Comment s'appelle ta grand-mère ?",
+     "What's your grandmother's name?",
+     "¿Cómo se llama tu abuela?"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babcia ma na imię Helena.",
+     "Ma grand-mère s'appelle Helena.",
+     "My grandmother's name is Helena.",
+     "Mi abuela se llama Helena."
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babcia ma na imię Kuźnicza.",
+     "Ma grand-mère s'appelle Kuźnicza.",
+     "My grandmother's name is Kuźnicza.",
+     "Mi abuela se llama Kuźnicza."
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Kuźnicza? To jest ulica!",
+     "Kuźnicza ? C'est une rue !",
+     "Kuźnicza? That's a street!",
+     "¿Kuźnicza? ¡Es una calle!"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Helena… Numer dwa, jeden, trzy.",
+     "Helena… Numéro deux, un, trois.",
+     "Helena… Number two, one, three.",
+     "Helena… Número dos, uno, tres."
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Nie, nie. Dwa, jeden, trzy!",
+     "Non, non. Deux, un, trois !",
+     "No, no. Two, one, three!",
+     "No, no. ¡Dos, uno, tres!"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Tak! To walizka babci.",
+     "Oui ! C'est la valise de ta grand-mère.",
+     "Yes! It's your grandmother's suitcase.",
+     "¡Sí! Es la maleta de tu abuela."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję! Ale gdzie jest babcia?",
+     "Merci ! Mais où est ma grand-mère ?",
+     "Thank you! But where's my grandmother?",
+     "¡Gracias! Pero ¿dónde está mi abuela?"
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "Na dworzec! Pan Nowak ma telefon.",
+     "À la gare ! Monsieur Nowak a un téléphone.",
+     "To the station! Mr Nowak has a phone.",
+     "¡A la estación! El señor Nowak tiene un teléfono."
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Szukam babci!",
+     "Je cherche ma grand-mère !",
+     "I'm looking for my grandmother!",
+     "¡Busco a mi abuela!"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Jaki płaszcz ma babcia?",
+     "Quel manteau a ta grand-mère ?",
+     "What coat does your grandmother have?",
+     "¿Qué abrigo lleva tu abuela?"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babcia ma zielony płaszcz.",
+     "Ma grand-mère a un manteau vert.",
+     "My grandmother has a green coat.",
+     "Mi abuela lleva un abrigo verde."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babcia ma czerwony płaszcz.",
+     "Ma grand-mère a un manteau rouge.",
+     "My grandmother has a red coat.",
+     "Mi abuela lleva un abrigo rojo."
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Czerwony? Nie, w pociągu nie ma.",
+     "Rouge ? Non, il n'y en a pas dans le train.",
+     "Red? No, there isn't one on the train.",
+     "¿Rojo? No, en el tren no hay."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Halo? Zielony płaszcz? Tak?",
+     "Allô ? Un manteau vert ? Oui ?",
+     "Hello? A green coat? Yes?",
+     "¿Diga? ¿Un abrigo verde? ¿Sí?"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "Tak! Babcia wraca dziś wieczorem!",
+     "Oui ! Ta grand-mère revient ce soir !",
+     "Yes! Your grandmother is coming back tonight!",
+     "¡Sí! ¡Tu abuela vuelve esta noche!"
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O której?",
+     "À quelle heure ?",
+     "What time?",
+     "¿A qué hora?"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "O siódmej.",
+     "À sept heures.",
+     "At seven.",
+     "A las siete."
+    ]
+   ]
+  },
+  "12.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O siódmej! Dziękuję!",
+     "À sept heures ! Merci !",
+     "At seven! Thank you!",
+     "¡A las siete! ¡Gracias!"
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Pierogi! Smacznego!",
+     "Des pierogis ! Bon appétit !",
+     "Pierogi! Enjoy your meal!",
+     "¡Pierogi! ¡Buen provecho!"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Smacznego!",
+     "Bon appétit !",
+     "Enjoy your meal!",
+     "¡Buen provecho!"
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Smacznego!",
+     "Bon appétit !",
+     "Enjoy your meal!",
+     "¡Buen provecho!"
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Pyszne!",
+     "Délicieux !",
+     "Delicious!",
+     "¡Qué rico!"
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Jeszcze?",
+     "Encore ?",
+     "More?",
+     "¿Más?"
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tak, poproszę!",
+     "Oui, s'il te plaît !",
+     "Yes, please!",
+     "¡Sí, por favor!"
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Nie, dziękuję.",
+     "Non, merci.",
+     "No, thank you.",
+     "No, gracias."
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Nie? Tak, tak! Babcia mówi: „Jedz!”",
+     "Non ? Mais si ! Une grand-mère dit : « Mange ! »",
+     "No? Yes, yes! A grandmother says: “Eat!”",
+     "¿No? ¡Que sí! Una abuela dice: «¡Come!»"
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Proszę, jeszcze trzy pierogi.",
+     "Voilà, encore trois pierogis.",
+     "Here you are, three more pierogi.",
+     "Toma, tres pierogi más."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Która godzina?",
+     "Quelle heure est-il ?",
+     "What time is it?",
+     "¿Qué hora es?"
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Siódma!",
+     "Sept heures !",
+     "Seven o'clock!",
+     "¡Las siete!"
+    ]
+   ]
+  },
+  "13.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Druga!",
+     "Deux heures !",
+     "Two o'clock!",
+     "¡Las dos!"
+    ]
+   ]
+  },
+  "13.13": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Druga? Nie! Tam jest zegar!",
+     "Deux heures ? Non ! L'horloge est là-bas !",
+     "Two o'clock? No! The clock is over there!",
+     "¿Las dos? ¡No! ¡El reloj está allí!"
+    ]
+   ]
+  },
+  "13.14": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "Pociąg! Chodź, szybko!",
+     "Le train ! Viens, vite !",
+     "The train! Come on, quick!",
+     "¡El tren! ¡Ven, rápido!"
+    ]
+   ]
+  },
+  "14.1": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Kochanie!",
+     "Mon trésor !",
+     "Darling!",
+     "¡Cariño!"
+    ]
+   ]
+  },
+  "14.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babciu!",
+     "Mamie !",
+     "Grandma!",
+     "¡Abuela!"
+    ]
+   ]
+  },
+  "14.3": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Jesteś tu! We Wrocławiu!",
+     "Tu es là ! À Wrocław !",
+     "You're here! In Wrocław!",
+     "¡Estás aquí! ¡En Wrocław!"
+    ]
+   ]
+  },
+  "14.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Kwiaty dla ciebie!",
+     "Des fleurs pour toi !",
+     "Flowers for you!",
+     "¡Flores para ti!"
+    ]
+   ]
+  },
+  "14.5": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Pięć tulipanów! Dziękuję, kochanie.",
+     "Cinq tulipes ! Merci, mon trésor.",
+     "Five tulips! Thank you, darling.",
+     "¡Cinco tulipanes! Gracias, cariño."
+    ]
+   ]
+  },
+  "14.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I tu jest twoja walizka.",
+     "Et voici ta valise.",
+     "And here's your suitcase.",
+     "Y aquí está tu maleta."
+    ]
+   ]
+  },
+  "14.7": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Moja walizka! A gdzie jest twoja?",
+     "Ma valise ! Et la tienne, où est-elle ?",
+     "My suitcase! And where's yours?",
+     "¡Mi maleta! ¿Y dónde está la tuya?"
+    ]
+   ]
+  },
+  "14.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Moja? O nie!",
+     "La mienne ? Oh non !",
+     "Mine? Oh no!",
+     "¿La mía? ¡Oh, no!"
+    ]
+   ]
+  },
+  "14.9": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Zawsze zapominasz walizki. Jak ja!",
+     "Tu oublies toujours ta valise. Comme moi !",
+     "You always forget your suitcase. Just like me!",
+     "Siempre olvidas la maleta. ¡Como yo!"
+    ]
+   ]
+  },
+  "14.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Czerwona walizka! Proszę!",
+     "Une valise rouge ! Voilà !",
+     "A red suitcase! Here you are!",
+     "¡Una maleta roja! ¡Aquí tienes!"
+    ]
+   ]
+  },
+  "14.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję, Tom!",
+     "Merci, Tom !",
+     "Thank you, Tom!",
+     "¡Gracias, Tom!"
+    ]
+   ]
+  },
+  "15.1": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Herbata?",
+     "Du thé ?",
+     "Tea?",
+     "¿Té?"
+    ]
+   ]
+  },
+  "15.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Tak, poproszę.",
+     "Oui, s'il te plaît.",
+     "Yes, please.",
+     "Sí, por favor."
+    ]
+   ]
+  },
+  "15.3": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "To jest twoja mama.",
+     "C'est ta maman.",
+     "This is your mum.",
+     "Esta es tu mamá."
+    ]
+   ]
+  },
+  "15.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "I dwie czerwone walizki!",
+     "Et deux valises rouges !",
+     "And two red suitcases!",
+     "¡Y dos maletas rojas!"
+    ]
+   ]
+  },
+  "15.5": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Jedna dla mnie, jedna dla mamy.",
+     "Une pour moi, une pour ta maman.",
+     "One for me, one for your mum.",
+     "Una para mí, una para tu mamá."
+    ]
+   ]
+  },
+  "15.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "A teraz jest moja.",
+     "Et maintenant, elle est à moi.",
+     "And now it's mine.",
+     "Y ahora es mía."
+    ]
+   ]
+  },
+  "15.7": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Tak. A tu jest twój dom.",
+     "Oui. Et ici, c'est ta maison.",
+     "Yes. And this is your home.",
+     "Sí. Y aquí está tu casa."
+    ]
+   ]
+  },
+  "15.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dziękuję, babciu.",
+     "Merci, mamie.",
+     "Thank you, Grandma.",
+     "Gracias, abuela."
+    ]
+   ]
+  },
+  "15.9": {
+   "qui": "babcia",
+   "niveaux": [
+    [
+     "Dobranoc, kochanie.",
+     "Bonne nuit, mon trésor.",
+     "Good night, darling.",
+     "Buenas noches, cariño."
+    ]
+   ]
+  },
+  "15.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Dobranoc!",
+     "Bonne nuit !",
+     "Good night!",
+     "¡Buenas noches!"
+    ]
+   ]
+  },
+  "16.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Dzień dobry! Kawa? Rogalik?",
+     "Bonjour ! Un café ? Un croissant ?",
+     "Good morning! Coffee? A croissant?",
+     "¡Buenos días! ¿Café? ¿Un cruasán?"
+    ]
+   ]
+  },
+  "16.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Chleb i dwa rogaliki, proszę.",
+     "Un pain et deux croissants, s'il te plaît.",
+     "A loaf of bread and two croissants, please.",
+     "Un pan y dos cruasanes, por favor."
+    ]
+   ]
+  },
+  "16.3": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Proszę. Gdzie jest babcia?",
+     "Voilà. Où est ta grand-mère ?",
+     "Here you are. Where's your grandmother?",
+     "Aquí tienes. ¿Dónde está tu abuela?"
+    ]
+   ]
+  },
+  "16.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Babcia jest w domu.",
+     "Ma grand-mère est à la maison.",
+     "My grandmother is at home.",
+     "Mi abuela está en casa."
+    ]
+   ]
+  },
+  "16.5": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "A walizka?",
+     "Et la valise ?",
+     "And the suitcase?",
+     "¿Y la maleta?"
+    ]
+   ]
+  },
+  "16.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Walizka jest w domu!",
+     "La valise est à la maison !",
+     "The suitcase is at home!",
+     "¡La maleta está en casa!"
+    ]
+   ]
+  },
+  "16.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "Brawo! Do widzenia!",
+     "Bravo ! Au revoir !",
+     "Well done! Goodbye!",
+     "¡Bravo! ¡Adiós!"
+    ]
+   ]
+  },
+  "16.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "Do widzenia!",
+     "Au revoir !",
+     "Goodbye!",
+     "¡Adiós!"
+    ]
+   ]
+  },
+  "16.9": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "A chleb?!",
+     "Et le pain ?!",
+     "What about the bread?!",
+     "¡¿Y el pan?!"
+    ]
+   ]
+  },
+  "16.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "O nie…",
+     "Oh non…",
+     "Oh no…",
+     "Oh, no…"
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "Dzień dobry! Chodź, szybko!",
+     "Bonjour ! Viens, vite !",
+     "Hello! Come on, quick!",
+     "¡Buenos días! ¡Ven, rápido!"
+    ]
+   ],
+   [
+    [
+     "Walizka? Gdzie jest walizka?",
+     "La valise ? Où est la valise ?",
+     "The suitcase? Where's the suitcase?",
+     "¿La maleta? ¿Dónde está la maleta?"
+    ]
+   ],
+   [
+    [
+     "Dobry wieczór! Chcesz jeść?",
+     "Bonsoir ! Tu veux manger ?",
+     "Good evening! Do you want to eat?",
+     "¡Buenas noches! ¿Quieres comer?"
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "Proszę, chleb! Dobry chleb!",
+     "Voilà, du pain ! Du bon pain !",
+     "Here, bread! Good bread!",
+     "¡Aquí hay pan! ¡Pan bueno!"
+    ]
+   ],
+   [
+    [
+     "Mam dobre rogaliki!",
+     "J'ai de bons croissants !",
+     "I've got good croissants!",
+     "¡Tengo buenos cruasanes!"
+    ]
+   ],
+   [
+    [
+     "Smacznego!",
+     "Bon appétit !",
+     "Enjoy your meal!",
+     "¡Buen provecho!"
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "Dzień dobry! Ładny dzień!",
+     "Bonjour ! Belle journée !",
+     "Hello! Lovely day!",
+     "¡Buenos días! ¡Bonito día!"
+    ]
+   ],
+   [
+    [
+     "Tu jest krasnal. Mały krasnal!",
+     "Ici, il y a un nain. Un petit nain !",
+     "There's a gnome here. A little gnome!",
+     "Aquí hay un enanito. ¡Un enanito pequeño!"
+    ]
+   ],
+   [
+    [
+     "Idę do domu. Dobranoc!",
+     "Je rentre à la maison. Bonne nuit !",
+     "I'm going home. Good night!",
+     "Me voy a casa. ¡Buenas noches!"
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "Pociąg wróci jutro.",
+     "Le train reviendra demain.",
+     "The train will be back tomorrow.",
+     "El tren volverá mañana."
+    ]
+   ],
+   [
+    [
+     "Bilet, proszę!",
+     "Le billet, s'il vous plaît !",
+     "Ticket, please!",
+     "¡El billete, por favor!"
+    ]
+   ],
+   [
+    [
+     "Pociąg jest o siódmej.",
+     "Le train est à sept heures.",
+     "The train is at seven.",
+     "El tren es a las siete."
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "Dzień dobry. Bilet?",
+     "Bonjour. Le billet ?",
+     "Good morning. The ticket?",
+     "Buenos días. ¿El billete?"
+    ]
+   ],
+   [
+    [
+     "Mam trzy telefony i jeden rogalik.",
+     "J'ai trois téléphones et un croissant.",
+     "I have three phones and one croissant.",
+     "Tengo tres teléfonos y un cruasán."
+    ]
+   ],
+   [
+    [
+     "Dobranoc. Do jutra!",
+     "Bonne nuit. À demain !",
+     "Good night. See you tomorrow!",
+     "Buenas noches. ¡Hasta mañana!"
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "Dzień dobry! Ładne tulipany, prawda?",
+     "Bonjour ! De belles tulipes, non ?",
+     "Hello! Lovely tulips, aren't they?",
+     "¡Buenos días! Bonitos tulipanes, ¿verdad?"
+    ]
+   ],
+   [
+    [
+     "Trzy, pięć, siedem… Cztery? Nie!",
+     "Trois, cinq, sept… Quatre ? Non !",
+     "Three, five, seven… Four? No!",
+     "Tres, cinco, siete… ¿Cuatro? ¡No!"
+    ]
+   ],
+   [
+    [
+     "Dobranoc, tulipany!",
+     "Bonne nuit, les tulipes !",
+     "Good night, tulips!",
+     "¡Buenas noches, tulipanes!"
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "Dzień dobry! Kto to jest?",
+     "Bonjour ! Qui est-ce ?",
+     "Hello! Who's this?",
+     "¡Buenos días! ¿Quién es?"
+    ]
+   ],
+   [
+    [
+     "Helena ma dobrą herbatę.",
+     "Helena a du bon thé.",
+     "Helena has good tea.",
+     "Helena tiene buen té."
+    ]
+   ],
+   [
+    [
+     "Dobry wieczór. Gdzie jest mój kot?",
+     "Bonsoir. Où est mon chat ?",
+     "Good evening. Where's my cat?",
+     "Buenas noches. ¿Dónde está mi gato?"
+    ]
+   ]
+  ],
+  "babcia": [
+   [
+    [
+     "Kochanie, chcesz jeść?",
+     "Mon trésor, tu veux manger ?",
+     "Darling, do you want to eat?",
+     "Cariño, ¿quieres comer?"
+    ]
+   ],
+   [
+    [
+     "Jedz, kochanie, jedz!",
+     "Mange, mon trésor, mange !",
+     "Eat, darling, eat!",
+     "¡Come, cariño, come!"
+    ]
+   ],
+   [
+    [
+     "Dobranoc, kochanie.",
+     "Bonne nuit, mon trésor.",
+     "Good night, darling.",
+     "Buenas noches, cariño."
+    ]
+   ]
+  ],
+  "sam": [
+   [
+    [
+     "Dzień dobry! Czerwone pomidory!",
+     "Bonjour ! Des tomates rouges !",
+     "Hello! Red tomatoes!",
+     "¡Buenos días! ¡Tomates rojos!"
+    ]
+   ],
+   [
+    [
+     "Dwa złote, proszę!",
+     "Deux zlotys, s'il vous plaît !",
+     "Two zlotys, please!",
+     "¡Dos zlotys, por favor!"
+    ]
+   ],
+   [
+    [
+     "Dobry wieczór! Nie ma pomidorów!",
+     "Bonsoir ! Il n'y a plus de tomates !",
+     "Good evening! No more tomatoes!",
+     "¡Buenas noches! ¡No quedan tomates!"
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "Dzień dobry! To twoja walizka?",
+     "Bonjour ! C'est ta valise ?",
+     "Hello! Is this your suitcase?",
+     "¡Buenos días! ¿Es tu maleta?"
+    ]
+   ],
+   [
+    [
+     "Uwaga na krasnale!",
+     "Attention aux nains !",
+     "Mind the gnomes!",
+     "¡Cuidado con los enanitos!"
+    ]
+   ],
+   [
+    [
+     "Dobry wieczór! Wszystko dobrze?",
+     "Bonsoir ! Tout va bien ?",
+     "Good evening! Is everything all right?",
+     "¡Buenas noches! ¿Todo bien?"
+    ]
+   ]
+  ],
+  "chat": [
+   [
+    [
+     "Miau.",
+     "Miaou.",
+     "Miaow.",
+     "Miau."
+    ]
+   ],
+   [
+    [
+     "Miau, miau!",
+     "Miaou, miaou !",
+     "Miaow, miaow!",
+     "¡Miau, miau!"
+    ]
+   ],
+   [
+    [
+     "Mrrr…",
+     "Rrron…",
+     "Purrr…",
+     "Rrr…"
+    ]
+   ]
+  ]
+ },
+ "mots": {
+  "a": [
+   "et",
+   "and",
+   "y"
+  ],
+  "aha": [
+   "ah",
+   "aha",
+   "ajá"
+  ],
+  "ale": [
+   "mais",
+   "but",
+   "pero"
+  ],
+  "babci": [
+   "grand-mère",
+   "grandmother",
+   "abuela"
+  ],
+  "babcia": [
+   "grand-mère",
+   "grandmother",
+   "abuela"
+  ],
+  "babciu": [
+   "mamie (quand on l'appelle)",
+   "Grandma (calling her)",
+   "abuela (al llamarla)"
+  ],
+  "bilet": [
+   "billet",
+   "ticket",
+   "billete"
+  ],
+  "brawo": [
+   "bravo",
+   "well done",
+   "bravo"
+  ],
+  "chcesz": [
+   "tu veux",
+   "you want",
+   "quieres"
+  ],
+  "chleb": [
+   "pain",
+   "bread",
+   "pan"
+  ],
+  "chodź": [
+   "viens",
+   "come",
+   "ven"
+  ],
+  "chętnie": [
+   "avec plaisir",
+   "gladly",
+   "con gusto"
+  ],
+  "ciebie": [
+   "toi",
+   "you",
+   "ti"
+  ],
+  "czerwona": [
+   "rouge",
+   "red",
+   "roja"
+  ],
+  "czerwone": [
+   "rouges",
+   "red",
+   "rojas"
+  ],
+  "czerwony": [
+   "rouge",
+   "red",
+   "rojo"
+  ],
+  "cześć": [
+   "salut",
+   "hi",
+   "hola"
+  ],
+  "cztery": [
+   "quatre",
+   "four",
+   "cuatro"
+  ],
+  "czy": [
+   "est-ce que",
+   "(asks a yes or no question)",
+   "(marca una pregunta)"
+  ],
+  "daj": [
+   "donne",
+   "give",
+   "da"
+  ],
+  "dla": [
+   "pour",
+   "for",
+   "para"
+  ],
+  "do": [
+   "à, chez",
+   "to",
+   "a"
+  ],
+  "do jutra": [
+   "à demain",
+   "see you tomorrow",
+   "hasta mañana"
+  ],
+  "do widzenia": [
+   "au revoir",
+   "goodbye",
+   "adiós"
+  ],
+  "dobranoc": [
+   "bonne nuit",
+   "good night",
+   "buenas noches"
+  ],
+  "dobre": [
+   "bons",
+   "good",
+   "buenos"
+  ],
+  "dobry": [
+   "bon",
+   "good",
+   "buen"
+  ],
+  "dobry wieczór": [
+   "bonsoir",
+   "good evening",
+   "buenas noches"
+  ],
+  "dobrze": [
+   "bien",
+   "good, well",
+   "bien"
+  ],
+  "dobrą": [
+   "bon",
+   "good",
+   "buen"
+  ],
+  "dom": [
+   "maison",
+   "home",
+   "casa"
+  ],
+  "domu": [
+   "maison",
+   "home",
+   "casa"
+  ],
+  "druga": [
+   "deuxième, l'autre",
+   "second, other",
+   "segunda, otra"
+  ],
+  "duża": [
+   "grande",
+   "big",
+   "grande"
+  ],
+  "dużo": [
+   "beaucoup",
+   "a lot",
+   "mucho"
+  ],
+  "dwa": [
+   "deux",
+   "two",
+   "dos"
+  ],
+  "dwadzieścia": [
+   "vingt",
+   "twenty",
+   "veinte"
+  ],
+  "dwie": [
+   "deux",
+   "two",
+   "dos"
+  ],
+  "dworzec": [
+   "gare",
+   "station",
+   "estación"
+  ],
+  "dziesięć": [
+   "dix",
+   "ten",
+   "diez"
+  ],
+  "dzień": [
+   "jour, journée",
+   "day",
+   "día"
+  ],
+  "dzień dobry": [
+   "bonjour",
+   "hello, good morning",
+   "buenos días"
+  ],
+  "dziękuję": [
+   "merci",
+   "thank you",
+   "gracias"
+  ],
+  "dziś": [
+   "aujourd'hui",
+   "today",
+   "hoy"
+  ],
+  "gdzie": [
+   "où",
+   "where",
+   "dónde"
+  ],
+  "godzina": [
+   "heure",
+   "time, hour",
+   "hora"
+  ],
+  "halo": [
+   "allô",
+   "hello (on the phone)",
+   "diga"
+  ],
+  "herbata": [
+   "thé",
+   "tea",
+   "té"
+  ],
+  "herbatę": [
+   "thé",
+   "tea",
+   "té"
+  ],
+  "i": [
+   "et",
+   "and",
+   "y"
+  ],
+  "idę": [
+   "je vais",
+   "I'm going",
+   "voy"
+  ],
+  "ile": [
+   "combien",
+   "how much, how many",
+   "cuánto"
+  ],
+  "imię": [
+   "prénom",
+   "first name",
+   "nombre"
+  ],
+  "ja": [
+   "moi",
+   "I, me",
+   "yo"
+  ],
+  "jak": [
+   "comment",
+   "how",
+   "cómo"
+  ],
+  "jaki": [
+   "quel",
+   "what, which",
+   "qué"
+  ],
+  "jeden": [
+   "un",
+   "one",
+   "uno, un"
+  ],
+  "jedna": [
+   "une",
+   "one",
+   "una"
+  ],
+  "jedz": [
+   "mange",
+   "eat",
+   "come"
+  ],
+  "jedzie": [
+   "elle va (en train)",
+   "she's going (by train)",
+   "va (en tren)"
+  ],
+  "jest": [
+   "est",
+   "is",
+   "es, está"
+  ],
+  "jestem": [
+   "je suis",
+   "I am",
+   "soy"
+  ],
+  "jesteś": [
+   "tu es",
+   "you are",
+   "eres, estás"
+  ],
+  "jeszcze": [
+   "encore",
+   "more",
+   "más"
+  ],
+  "jeść": [
+   "manger",
+   "to eat",
+   "comer"
+  ],
+  "jutra": [
+   "demain",
+   "tomorrow",
+   "mañana"
+  ],
+  "jutro": [
+   "demain",
+   "tomorrow",
+   "mañana"
+  ],
+  "kawa": [
+   "café",
+   "coffee",
+   "café"
+  ],
+  "kawę": [
+   "café",
+   "coffee",
+   "café"
+  ],
+  "klient": [
+   "client",
+   "customer",
+   "cliente"
+  ],
+  "kochanie": [
+   "mon trésor",
+   "darling",
+   "cariño"
+  ],
+  "kot": [
+   "chat",
+   "cat",
+   "gato"
+  ],
+  "krasnal": [
+   "nain",
+   "gnome",
+   "enanito"
+  ],
+  "krasnale": [
+   "nains",
+   "gnomes",
+   "enanitos"
+  ],
+  "kto": [
+   "qui",
+   "who",
+   "quién"
+  ],
+  "która": [
+   "quelle",
+   "which",
+   "qué, cuál"
+  ],
+  "której": [
+   "quelle (heure)",
+   "what (time)",
+   "qué (hora)"
+  ],
+  "kuchni": [
+   "cuisine",
+   "kitchen",
+   "cocina"
+  ],
+  "kwiaciarnia": [
+   "fleuriste",
+   "flower shop",
+   "floristería"
+  ],
+  "kwiaty": [
+   "fleurs",
+   "flowers",
+   "flores"
+  ],
+  "lewo": [
+   "gauche",
+   "left",
+   "izquierda"
+  ],
+  "ma": [
+   "a",
+   "has",
+   "tiene"
+  ],
+  "ma na imię": [
+   "s'appelle",
+   "is called",
+   "se llama"
+  ],
+  "mam": [
+   "j'ai",
+   "I have",
+   "tengo"
+  ],
+  "mama": [
+   "maman",
+   "mum",
+   "mamá"
+  ],
+  "mamy": [
+   "maman",
+   "mum",
+   "mamá"
+  ],
+  "martw": [
+   "inquiète",
+   "worry",
+   "preocupes"
+  ],
+  "masz": [
+   "tu as",
+   "you have",
+   "tienes"
+  ],
+  "mała": [
+   "petite",
+   "small",
+   "pequeña"
+  ],
+  "mało": [
+   "peu",
+   "little",
+   "poco"
+  ],
+  "mały": [
+   "petit",
+   "little",
+   "pequeño"
+  ],
+  "mi": [
+   "me",
+   "me",
+   "me"
+  ],
+  "miau": [
+   "miaou",
+   "miaow",
+   "miau"
+  ],
+  "mieszka": [
+   "habite",
+   "lives",
+   "vive"
+  ],
+  "miło mi": [
+   "enchanté",
+   "nice to meet you",
+   "mucho gusto"
+  ],
+  "mnie": [
+   "moi",
+   "me",
+   "mí"
+  ],
+  "moja": [
+   "ma, la mienne",
+   "my, mine",
+   "mi, mía"
+  ],
+  "mrrr": [
+   "rrron",
+   "purrr",
+   "rrr"
+  ],
+  "mój": [
+   "mon",
+   "my",
+   "mi"
+  ],
+  "mówi": [
+   "dit",
+   "says",
+   "dice"
+  ],
+  "na": [
+   "à, vers",
+   "to, on",
+   "a, en"
+  ],
+  "nie": [
+   "non",
+   "no",
+   "no"
+  ],
+  "nie ma": [
+   "il n'y a pas",
+   "there isn't",
+   "no hay"
+  ],
+  "niebieska": [
+   "bleue",
+   "blue",
+   "azul"
+  ],
+  "niespodzianka": [
+   "surprise",
+   "surprise",
+   "sorpresa"
+  ],
+  "numer": [
+   "numéro",
+   "number",
+   "número"
+  ],
+  "o": [
+   "oh",
+   "oh",
+   "oh"
+  ],
+  "pan": [
+   "monsieur",
+   "mister, Mr",
+   "señor"
+  ],
+  "pierogi": [
+   "pierogis (raviolis polonais)",
+   "pierogi (Polish dumplings)",
+   "pierogi (raviolis polacos)"
+  ],
+  "pięć": [
+   "cinq",
+   "five",
+   "cinco"
+  ],
+  "pociąg": [
+   "train",
+   "train",
+   "tren"
+  ],
+  "pociągu": [
+   "train",
+   "train",
+   "tren"
+  ],
+  "pogrzeb": [
+   "enterrement",
+   "funeral",
+   "funeral"
+  ],
+  "pomidory": [
+   "tomates",
+   "tomatoes",
+   "tomates"
+  ],
+  "pomidorów": [
+   "tomates",
+   "tomatoes",
+   "tomates"
+  ],
+  "pomysł": [
+   "idée",
+   "idea",
+   "idea"
+  ],
+  "poproszę": [
+   "s'il te plaît (j'en veux bien)",
+   "please (I'd like some)",
+   "por favor (sí, quiero)"
+  ],
+  "potem": [
+   "ensuite",
+   "then",
+   "luego"
+  ],
+  "powodzenia": [
+   "bonne chance",
+   "good luck",
+   "buena suerte"
+  ],
+  "prawda": [
+   "n'est-ce pas",
+   "right?",
+   "verdad"
+  ],
+  "prawo": [
+   "droite",
+   "right",
+   "derecha"
+  ],
+  "prosto": [
+   "tout droit",
+   "straight on",
+   "recto"
+  ],
+  "proszę": [
+   "s'il te plaît, voilà",
+   "please, here you are",
+   "por favor, aquí tienes"
+  ],
+  "pyszne": [
+   "délicieux",
+   "delicious",
+   "delicioso"
+  ],
+  "pyta": [
+   "demande",
+   "is asking",
+   "pregunta"
+  ],
+  "płacę": [
+   "je paie",
+   "I pay",
+   "pago"
+  ],
+  "płaszcz": [
+   "manteau",
+   "coat",
+   "abrigo"
+  ],
+  "rano": [
+   "matin",
+   "morning",
+   "por la mañana"
+  ],
+  "ratusz": [
+   "hôtel de ville",
+   "town hall",
+   "ayuntamiento"
+  ],
+  "ratusza": [
+   "hôtel de ville",
+   "town hall",
+   "ayuntamiento"
+  ],
+  "ratuszu": [
+   "hôtel de ville",
+   "town hall",
+   "ayuntamiento"
+  ],
+  "rogalik": [
+   "croissant",
+   "croissant",
+   "cruasán"
+  ],
+  "rogaliki": [
+   "croissants",
+   "croissants",
+   "cruasanes"
+  ],
+  "siedem": [
+   "sept",
+   "seven",
+   "siete"
+  ],
+  "siódma": [
+   "sept heures",
+   "seven o'clock",
+   "las siete"
+  ],
+  "siódmej": [
+   "sept heures",
+   "seven o'clock",
+   "las siete"
+  ],
+  "się": [
+   "t', te",
+   "(yourself)",
+   "te"
+  ],
+  "skąd": [
+   "d'où",
+   "where from",
+   "de dónde"
+  ],
+  "smacznego": [
+   "bon appétit",
+   "enjoy your meal",
+   "buen provecho"
+  ],
+  "szukam": [
+   "je cherche",
+   "I'm looking for",
+   "busco"
+  ],
+  "szybko": [
+   "vite",
+   "quickly",
+   "rápido"
+  ],
+  "tak": [
+   "oui",
+   "yes",
+   "sí"
+  ],
+  "tam": [
+   "là-bas",
+   "over there",
+   "allí"
+  ],
+  "telefon": [
+   "téléphone",
+   "phone",
+   "teléfono"
+  ],
+  "telefony": [
+   "téléphones",
+   "phones",
+   "teléfonos"
+  ],
+  "teraz": [
+   "maintenant",
+   "now",
+   "ahora"
+  ],
+  "też": [
+   "aussi",
+   "too",
+   "también"
+  ],
+  "to": [
+   "c'est, ce",
+   "it's, this",
+   "es, esto"
+  ],
+  "trzy": [
+   "trois",
+   "three",
+   "tres"
+  ],
+  "tu": [
+   "ici",
+   "here",
+   "aquí"
+  ],
+  "tulipany": [
+   "tulipes",
+   "tulips",
+   "tulipanes"
+  ],
+  "tulipanów": [
+   "tulipes",
+   "tulips",
+   "tulipanes"
+  ],
+  "twoja": [
+   "ta, la tienne",
+   "your, yours",
+   "tu, tuya"
+  ],
+  "twój": [
+   "ton, ta",
+   "your",
+   "tu"
+  ],
+  "ty": [
+   "toi",
+   "you",
+   "tú"
+  ],
+  "ulica": [
+   "rue",
+   "street",
+   "calle"
+  ],
+  "uwaga": [
+   "attention",
+   "careful",
+   "cuidado"
+  ],
+  "w": [
+   "dans, à",
+   "in, at",
+   "en"
+  ],
+  "walizka": [
+   "valise",
+   "suitcase",
+   "maleta"
+  ],
+  "walizki": [
+   "valises",
+   "suitcases",
+   "maletas"
+  ],
+  "we": [
+   "à",
+   "in",
+   "en"
+  ],
+  "weź": [
+   "prends",
+   "take",
+   "toma"
+  ],
+  "wieczorem": [
+   "le soir",
+   "in the evening",
+   "por la noche"
+  ],
+  "wiem": [
+   "je sais",
+   "I know",
+   "sé"
+  ],
+  "wraca": [
+   "revient",
+   "is coming back",
+   "vuelve"
+  ],
+  "wrocławiu": [
+   "Wrocław",
+   "Wrocław",
+   "Wrocław"
+  ],
+  "wróci": [
+   "reviendra",
+   "will come back",
+   "volverá"
+  ],
+  "wszystko": [
+   "tout",
+   "everything",
+   "todo"
+  ],
+  "za": [
+   "trop",
+   "too",
+   "demasiado"
+  ],
+  "zapomina": [
+   "oublie",
+   "forgets",
+   "olvida"
+  ],
+  "zapominasz": [
+   "tu oublies",
+   "you forget",
+   "olvidas"
+  ],
+  "zawsze": [
+   "toujours",
+   "always",
+   "siempre"
+  ],
+  "zegar": [
+   "horloge",
+   "clock",
+   "reloj"
+  ],
+  "zielony": [
+   "vert",
+   "green",
+   "verde"
+  ],
+  "złote": [
+   "zlotys (la monnaie)",
+   "zlotys (the currency)",
+   "zlotys (la moneda)"
+  ],
+  "złotych": [
+   "zlotys (la monnaie)",
+   "zlotys (the currency)",
+   "zlotys (la moneda)"
+  ],
+  "ładne": [
+   "belles",
+   "lovely",
+   "bonitos"
+  ],
+  "ładny": [
+   "beau, belle",
+   "lovely",
+   "bonito"
+  ],
+  "łóżka": [
+   "lit",
+   "bed",
+   "cama"
+  ],
+  "łóżko": [
+   "lit",
+   "bed",
+   "cama"
+  ],
+  "żółte": [
+   "jaunes",
+   "yellow",
+   "amarillas"
+  ]
+ },
+ "selon": {
+  "babci": [
+   [
+    "dla babci",
+    "ma grand-mère",
+    "my grandmother",
+    "mi abuela"
+   ]
+  ],
+  "do": [
+   [
+    "do ciebie",
+    "chez",
+    "to",
+    "a"
+   ]
+  ],
+  "dużo": [
+   [
+    "za dużo",
+    "cher",
+    "much",
+    "mucho"
+   ]
+  ],
+  "wieczorem": [
+   [
+    "dziś wieczorem",
+    "soir",
+    "evening",
+    "noche"
+   ]
+  ],
+  "jak": [
+   [
+    "jak ja",
+    "comme",
+    "like",
+    "como"
+   ]
+  ],
+  "która": [
+   [
+    "która godzina",
+    "quelle",
+    "what",
+    "qué"
+   ]
+  ],
+  "nie": [
+   [
+    "nie masz",
+    "ne… pas",
+    "don't",
+    "no"
+   ],
+   [
+    "nie mam",
+    "ne… pas",
+    "don't",
+    "no"
+   ],
+   [
+    "nie wiem",
+    "ne… pas",
+    "don't",
+    "no"
+   ],
+   [
+    ". nie martw",
+    "ne… pas",
+    "don't",
+    "no"
+   ]
+  ],
+  "o": [
+   [
+    "o której",
+    "à",
+    "at",
+    "a"
+   ],
+   [
+    "o siódmej",
+    "à",
+    "at",
+    "a"
+   ]
+  ],
+  "na": [
+   [
+    "na pogrzeb",
+    "pour",
+    "for",
+    "para"
+   ],
+   [
+    "uwaga na",
+    "à",
+    "to",
+    "con"
+   ]
+  ],
+  "walizki": [
+   [
+    "nie ma walizki",
+    "valise",
+    "suitcase",
+    "maleta"
+   ],
+   [
+    "nie masz walizki",
+    "valise",
+    "suitcase",
+    "maleta"
+   ],
+   [
+    "zapomina walizki",
+    "valise",
+    "suitcase",
+    "maleta"
+   ],
+   [
+    "zapominasz walizki",
+    "valise",
+    "suitcase",
+    "maleta"
+   ]
+  ],
+  "druga": [
+   [
+    "^druga!",
+    "deux heures",
+    "two o'clock",
+    "las dos"
+   ],
+   [
+    "druga? nie!",
+    "deux heures",
+    "two o'clock",
+    "las dos"
+   ]
+  ],
+  "a": [
+   [
+    "^a chleb",
+    "et",
+    "and what about",
+    "y"
+   ]
+  ],
+  "mi": [
+   [
+    "daj mi",
+    "moi",
+    "me",
+    "me"
+   ]
+  ],
+  "dziś": [
+   [
+    "babcia wraca dziś",
+    "ce (soir)",
+    "this (evening)",
+    "esta (noche)"
+   ]
+  ]
+ },
+ "remarques": {
+  "babcia": [
+   "Le mot change de fin selon son rôle : « babcia » est là, « dla babci » (pour elle), « babciu ! » (on l'appelle).",
+   "The ending changes with the word's job: “babcia” is here, “dla babci” (for her), “babciu!” (calling her).",
+   "La terminación cambia según la función: «babcia» está aquí, «dla babci» (para ella), «¡babciu!» (la llamas)."
+  ],
+  "proszę": [
+   "Un mot pour trois : « s'il te plaît », « voilà », « je t'en prie ».",
+   "One word for three: “please”, “here you are”, “you're welcome”.",
+   "Una palabra para tres: «por favor», «aquí tienes», «de nada»."
+  ],
+  "kawę": [
+   "« Kawa », le café ; « kawę, proszę », quand on le demande.",
+   "“Kawa” is coffee; “kawę, proszę” when you ask for it.",
+   "«Kawa» es café; «kawę, proszę» cuando lo pides."
+  ],
+  "nie ma": [
+   "Mot à mot « n'a pas » : il n'y en a pas, ou la personne n'est pas là.",
+   "Literally “doesn't have”: there isn't any, or the person isn't here.",
+   "Literalmente «no tiene»: no hay, o la persona no está."
+  ],
+  "siódma": [
+   "« Siedem », sept ; « siódma », la septième heure : sept heures.",
+   "“Siedem” is seven; “siódma” is the seventh hour: seven o'clock.",
+   "«Siedem» es siete; «siódma» es la séptima hora: las siete."
+  ],
+  "złotych": [
+   "« Trzy złote », mais « dziesięć złotych » : la fin change à partir de cinq.",
+   "“Trzy złote”, but “dziesięć złotych”: the ending changes from five up.",
+   "«Trzy złote», pero «dziesięć złotych»: la terminación cambia a partir de cinco."
+  ],
+  "dwie": [
+   "« Dwa » pour un nom masculin, « dwie » pour un nom féminin.",
+   "“Dwa” for a masculine noun, “dwie” for a feminine one.",
+   "«Dwa» con un nombre masculino, «dwie» con uno femenino."
+  ]
+ },
+ "voix": {
+  "maya|Cześć!": "pl/maya-01.mp3",
+  "maya|Walizka jest w pociągu. Pociąg wróci jutro. Nie martw się!": "pl/maya-03.mp3",
+  "maya|Chcesz jeść? Chodź!": "pl/maya-10.mp3",
+  "tom|Dzień dobry! Jestem Tom.": "pl/tom-01.mp3",
+  "tom|Rogalik? Chleb? Weź rogalik.": "pl/tom-02.mp3",
+  "tom|Nie, nie. Rogalik!": "pl/tom-03.mp3",
+  "tom|Tak! Proszę.": "pl/tom-04.mp3",
+  "tom|Dziękuję? Dziękuję! A teraz: daj mi chleb.": "pl/tom-05.mp3",
+  "tom|Nie, nie. Chleb!": "pl/tom-06.mp3",
+  "tom|Tak! Dziękuję! Nie masz walizki… Nie masz łóżka?": "pl/tom-07.mp3",
+  "tom|Chodź! Tu jest łóżko. Dobranoc!": "pl/tom-08.mp3",
+  "tom|Do jutra! Pociąg wróci jutro!": "pl/tom-09.mp3",
+  "tom|Dzień dobry! Kawa? Rogalik?": "pl/tom2-01.mp3",
+  "tom|Proszę. Pociąg! Pociąg jest tu. Szybko!": "pl/tom2-02.mp3",
+  "tom|Szybko!": "pl/tom2-03.mp3",
+  "okafor|Walizka? Nie ma. Nie ma walizki.": "pl/okafor-01.mp3",
+  "okafor|Bilet?": "pl/okafor-02.mp3",
+  "okafor|Aha! Walizka jest w ratuszu. Tam!": "pl/okafor-03.mp3",
+  "okafor|Tam! Ratusz!": "pl/okafor-04.mp3",
+  "maya|Ratusz? Chodź!": "pl/maya2-04.mp3",
+  "rosa|Dzień dobry. Walizka?": "pl/rosa-01.mp3",
+  "rosa|Duża? Mała?": "pl/rosa-02.mp3",
+  "rosa|Mała? Nie ma.": "pl/rosa-03.mp3",
+  "rosa|Czerwona? Niebieska?": "pl/rosa-04.mp3",
+  "rosa|Niebieska? Nie ma.": "pl/rosa-05.mp3",
+  "rosa|Duża i czerwona… Dwie! Dwie czerwone walizki.": "pl/rosa-06.mp3",
+  "rosa|Bilet, proszę.": "pl/rosa-07.mp3",
+  "rosa|Trzy, jeden, dwa. Która walizka?": "pl/rosa-08.mp3",
+  "rosa|Nie, nie. Trzy, jeden, dwa!": "pl/rosa-09.mp3",
+  "rosa|Tak! Proszę. To twoja walizka.": "pl/rosa-10.mp3",
+  "rosa|Do widzenia!": "pl/rosa-11.mp3",
+  "maya|Kto to jest?": "pl/maya2-06.mp3",
+  "maya|Babcia? Babcia jest tu, we Wrocławiu?": "pl/maya2-07.mp3",
+  "tom|Pierogi! Smacznego!": "pl/tom2-04.mp3",
+  "maya|Smacznego!": "pl/maya2-11.mp3",
+  "maya|Dzień dobry! Chodź, szybko!": "pl/maya2-01.mp3",
+  "maya|Walizka? Gdzie jest walizka?": "pl/maya2-03.mp3",
+  "tom|Smacznego!": "pl/tom2-05.mp3"
+ }
+}
