@@ -273,7 +273,8 @@ La ville est entièrement refaite et les personnages sont gardés. Le style sera
 - chaque ville a sa lumière, ses matières et ses sons, avec la même interface ;
 - chaque place mérite une capture d’écran, de jour comme de nuit ;
 - la lumière du décor est calculée à l’avance, pour être belle sans ralentir le jeu ;
-- le jeu tourne à 60 images par seconde sur ordinateur et à 30 au moins, sans saccade, sur l’iPhone 13 mini de référence.
+- le jeu tourne à 60 images par seconde sur ordinateur et à 30 au moins, sans saccade, sur l’iPhone 13 mini de référence ;
+- au téléphone, on marche en glissant le doigt n'importe où sur la place ; un appui court mène à l'endroit ou à la personne touchés, deux doigts zooment.
 
 ### Voix
 

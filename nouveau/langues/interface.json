@@ -48,7 +48,7 @@
    "parler": "Talk",
    "molette": "Wheel",
    "zoom": "Zoom",
-   "toucher": "Tap the yellow “!” to go and meet someone, or the ground to walk around",
+   "toucher": "Slide your finger to walk, tap the yellow “!” to go and meet someone",
    "parler_a": "Talk to {x}",
    "quitter": "Leave the conversation",
    "menu": "Menu"
@@ -103,7 +103,7 @@
    "parler": "Parler",
    "molette": "Molette",
    "zoom": "Zoomer",
-   "toucher": "Touche le « ! » jaune pour rejoindre quelqu'un, ou le sol pour te promener",
+   "toucher": "Glisse le doigt pour marcher, touche le « ! » jaune pour rejoindre quelqu'un",
    "parler_a": "Parler à {x}",
    "quitter": "Quitter la conversation",
    "menu": "Menu"
@@ -158,7 +158,7 @@
    "parler": "Hablar",
    "molette": "Rueda",
    "zoom": "Zoom",
-   "toucher": "Toca el «!» amarillo para ir con alguien, o el suelo para pasear",
+   "toucher": "Desliza el dedo para caminar, toca el «!» amarillo para ir con alguien",
    "parler_a": "Hablar con {x}",
    "quitter": "Salir de la conversación",
    "menu": "Menú"
@@ -213,7 +213,7 @@
    "parler": "Konuş",
    "molette": "Tekerlek",
    "zoom": "Yakınlaştır",
-   "toucher": "Birinin yanına gitmek için sarı “!” işaretine, gezmek için yere dokun",
+   "toucher": "Yürümek için parmağını kaydır, birinin yanına gitmek için sarı “!” işaretine dokun",
    "parler_a": "{x} ile konuş",
    "quitter": "Konuşmadan çık",
    "menu": "Menü"
