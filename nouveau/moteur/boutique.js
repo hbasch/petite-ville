@@ -5,7 +5,7 @@ import { json, points } from './reseau.js'; import * as T from './lib/three.modu
 const { $, el, CATALOGUE, phrase, u } = AC;
 /* dans chaque ville : [les affaires de chat, le bazar]. « ou » : l'enseigne de la façade et l'endroit de la porte ; « qui » : un habitant de l'histoire, ou un modèle à rhabiller */
 const HOTES = {
-  edimbourg: [{ ou: ['MARKET', 1.9, -1.1], nom: 'Mrs Baird', modele: 'brodie', vari: { de: [-30, 14], vers: 205, vif: .5, clair: .95, sature: .5 } }, { ou: ['Fiona Gifts', -.9, -1.1], qui: 'fiona' }],
+  edimbourg: [{ ou: ['MARKET', 1.9, -1.1], nom: 'Mrs Baird', tete: 'baird', modele: 'brodie', vari: { de: [-30, 14], vers: 205, vif: .5, clair: .95, sature: .5 } }, { ou: ['Fiona Gifts', -.9, -1.1], qui: 'fiona' }],
   coyoacan: [{ ou: ['Mercado', 0, -1.1], nom: 'Don Chucho', modele: 'tom', vari: { de: [180, 260], vers: 130, vif: .5 } }, { ou: ['Artesanías', -1.9, -1.2], nom: 'Doña Pilar', modele: 'rosa', vari: { de: [-30, 14], vers: 285, vif: .5, clair: 1, sature: .5 } }],
   paris: [{ ou: ['FROMAGERIE', 0, -1.1], nom: 'M. Fournier', modele: 'leo', vari: { de: [180, 260], vers: 20, vif: .5 } }, { ou: ['LIBRAIRIE', 0, -1.1], nom: 'Mme Vidal', modele: 'fiona', vari: { de: [-30, 14], vers: 190, vif: .5, clair: 1, sature: .5 } }],
   istanbul: [{ ou: ['Manav', 0, -1.1], nom: 'Kemal Bey', modele: 'tom', vari: { de: [180, 260], vers: 15, vif: .5 } }, { ou: ['Antika', -1.7, -1.6], qui: 'pertev' }],
@@ -31,7 +31,7 @@ export const enseigne = n => { const h = magasins(AC.ville())[n]; return h.lit ?
 export const portes = (v, reperes) => magasins(v).map((_, n) => ['boutique' + n, ...place(v, reperes, n)]);
 
 export async function charger(v, D, n) { const d = DOSSIERS[n], [dec, lieu, lo, ls] = await Promise.all([json(`maisons/${d}/decor.json`), D.charger(`maisons/${d}/`), lireImage(`maisons/${d}/ombre-lumiere.png`), lireImage(`maisons/${d}/soir-lumiere.png`), AC.textes(), AC.objets(D)]); return { v, n, dossier: d, dec, lieu, lo, ls }; }
-export function gens(persos, c) { const h = HOTES[c.v][c.n], lieu = { ...persos.fiona, modele: 'fiona', nom: '', lieu: 1, h: .8 }, [x, y] = c.dec.reperes.sortie; return { ['vendeur' + c.n + c.v]: [h.qui ? { modele: h.qui, ...persos[h.qui] } : { ...persos[h.modele], modele: persos[h.modele].modele || h.modele, nom: h.nom, vari: h.vari }, ...VENDEUR, 0], sortie: [lieu, x, y + .4, 0] }; }
+export function gens(persos, c) { const h = HOTES[c.v][c.n], lieu = { modele: 'fiona', ...persos.fiona, vari: null, nom: '', lieu: 1, h: .8 }, [x, y] = c.dec.reperes.sortie; return { ['vendeur' + c.n + c.v]: [h.qui ? { modele: h.qui, ...persos[h.qui] } : persos[h.tete] ? { ...persos[h.tete], nom: h.nom } : { ...persos[h.modele], modele: persos[h.modele].modele || h.modele, nom: h.nom, vari: h.vari }, ...VENDEUR, 0], sortie: [lieu, x, y + .4, 0] }; }
 export const depart = c => [c.dec.reperes.sortie[0] + .3, 2], logement = () => ({ porte: HOTES[V][N].ou });
 export function installer(c, jeu) {
   J = jeu; V = c.v; N = c.n; travail = demande = null; const d = c.dec, Lj = lireLumiere(c.lo, d.feuille, d.lumiere.ombre), Ls = lireLumiere(c.ls, d.feuille, d.lumiere.soir); G = new T.Group(); J.scene.add(G); document.body.classList.add('magasin'); document.body.append(el('div', { id: 'reserve' }));
