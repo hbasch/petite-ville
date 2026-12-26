@@ -55,6 +55,15 @@ Ajouté au chargement par `decor.js`, sans cuisson : la lumière des réverbère
 
 Pour une nouvelle boutique : `etal=` choisit ce qu'on voit derrière la vitrine (`pain`, `patisserie`, `fromage`, `livres`, `poste`, `fleurs`, `pharmacie`, `cafe`, `the`, `epicerie`, `cadeaux`, `poterie`, `tailleur`, `galerie`). `trottoir` dans `ville.json` est la largeur donnée à `trottoir()` dans le fichier de la ville : les habitants montent dessus.
 
+### La fluidité au téléphone
+
+- **Marcher au doigt** (`moteur/doigt.js`) : on glisse le pouce n'importe où sur la place, le personnage suit, plus ou moins vite. Un appui court garde son sens (aller là, rejoindre quelqu'un, le « ! »), deux doigts zooment. Contre un mur, `Sol.longer` (`chemin.js`) fait glisser le long, au clavier aussi.
+- **Rien ne se charge en marchant** : `D.chauffer` passe tout à la carte graphique sous le voile de chargement. Un décor ou un habitant ajouté plus tard doit y passer, sinon l'image se fige quand il entre dans le champ.
+- **Le décor se peint en deux versions** : seules les tranches situées entre la caméra et le personnage ont `COUPE` (le `discard` qui les ajoure) ; les autres laissent la puce sauter ce qui est caché. `placer` choisit à chaque image.
+- **Finesse automatique** (`alleger`) : sous 50 images/s, l'image est dessinée un peu moins fine ; retenu pour la visite (`finesse` dans sessionStorage). Carte d'ombre de 2048 au lieu de 4096 sur un petit appareil tactile.
+- Les petites animations de l'interface bougent avec `translate`, jamais avec une marge : une marge refait la mise en page à chaque image.
+- **Essai** : `node nouveau/atelier/essais/doigt.js edimbourg maquette "iPhone SE"`, environ 20 s. Le nombre d'images par seconde ne se mesure que sur un vrai téléphone (il s'affiche en bas des réglages).
+
 ### Les surfaces qui clignotent
 
 Deux faces posées au même endroit se disputent chaque point de l'écran dès que la caméra bouge.
