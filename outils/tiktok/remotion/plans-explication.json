@@ -1,0 +1,199 @@
+{
+ "musique": "audio/village.mp3",
+ "volumeMusique": 0.32,
+ "plans": [
+  {
+   "fichier": "explication/marche.mp4",
+   "duree": 4.2
+  },
+  {
+   "fichier": "explication/menu.jpg",
+   "duree": 3.6
+  },
+  {
+   "fichier": "explication/lupita.mp4",
+   "duree": 4.4
+  },
+  {
+   "fichier": "explication/marche2.mp4",
+   "duree": 3.2
+  },
+  {
+   "fichier": "explication/sam.mp4",
+   "duree": 6.7
+  },
+  {
+   "fichier": "explication/chat.mp4",
+   "duree": 2.3
+  },
+  {
+   "fichier": "explication/paris.mp4",
+   "duree": 1.8
+  },
+  {
+   "fichier": "explication/onomichi.mp4",
+   "duree": 1.8
+  },
+  {
+   "fichier": "explication/edim.mp4",
+   "duree": 5.2
+  }
+ ],
+ "couches": [
+  {
+   "src": "explication/menu-a.png",
+   "t": 4.3,
+   "d": 1.3,
+   "monte": false,
+   "coupe": true
+  },
+  {
+   "src": "explication/menu-b.png",
+   "t": 5.6,
+   "d": 2.35,
+   "sec": true
+  },
+  {
+   "src": "explication/lupita-a.png",
+   "t": 8.1,
+   "d": 4.1,
+   "monte": true
+  },
+  {
+   "src": "explication/marche2-a.png",
+   "t": 12.4,
+   "d": 3.0
+  },
+  {
+   "src": "explication/sam-a.png",
+   "t": 15.6,
+   "d": 3.88,
+   "monte": true
+  },
+  {
+   "src": "explication/sam-b.png",
+   "t": 19.46,
+   "d": 2.64,
+   "monte": true
+  },
+  {
+   "src": "explication/paris-a.png",
+   "t": 24.5,
+   "d": 1.75
+  },
+  {
+   "src": "explication/onomichi-a.png",
+   "t": 26.3,
+   "d": 1.75
+  },
+  {
+   "src": "explication/edim-a.png",
+   "t": 28.1,
+   "d": 5.1
+  }
+ ],
+ "titres": [
+  {
+   "t": 0,
+   "d": 4.1,
+   "y": 1300,
+   "texte": "Learn a language\nby living in a little town.",
+   "petit": "Chatterville, a cozy game"
+  },
+  {
+   "t": 4.4,
+   "d": 3.3,
+   "y": 338,
+   "texte": "1. Pick a language",
+   "taille": 58
+  },
+  {
+   "t": 8.0,
+   "d": 4.1,
+   "y": 105,
+   "texte": "2. People need your help"
+  },
+  {
+   "t": 12.5,
+   "d": 2.8,
+   "y": 1290,
+   "texte": "3. Off to the market!"
+  },
+  {
+   "t": 15.8,
+   "d": 3.4,
+   "y": 100,
+   "texte": "4. Answer in Spanish"
+  },
+  {
+   "t": 19.4,
+   "d": 2.6,
+   "y": 100,
+   "texte": "5. Build your own sentences",
+   "taille": 60
+  },
+  {
+   "t": 22.3,
+   "d": 2.0,
+   "y": 190,
+   "texte": "Make friends. Adopt a cat."
+  },
+  {
+   "t": 24.6,
+   "d": 3.4,
+   "y": 1290,
+   "texte": "10 towns, 10 languages"
+  },
+  {
+   "t": 28.9,
+   "d": 4.3,
+   "y": 1270,
+   "texte": "Chapter 1 is free.\nPlay in your browser.",
+   "petit": "hadrienbasch.com/chatterville/play"
+  }
+ ],
+ "doigts": [
+  {
+   "t": 5.6,
+   "x": 540,
+   "y": 847
+  },
+  {
+   "t": 6.95,
+   "x": 540,
+   "y": 1620
+  },
+  {
+   "t": 19.2,
+   "x": 540,
+   "y": 1562
+  }
+ ],
+ "sons": [
+  {
+   "src": "audio/tic.wav",
+   "t": 5.6
+  },
+  {
+   "src": "audio/tic.wav",
+   "t": 6.95
+  },
+  {
+   "src": "audio/es-lupita-h15.mp3",
+   "t": 8.38
+  },
+  {
+   "src": "audio/es-sam-h01.mp3",
+   "t": 15.75
+  },
+  {
+   "src": "audio/ding.wav",
+   "t": 19.2,
+   "v": 0.8
+  },
+  {
+   "src": "audio/es-sam-h05.mp3",
+   "t": 19.75
+  }
+ ]
+}
