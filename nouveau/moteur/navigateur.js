@@ -1,7 +1,7 @@
 /* La réserve du micro : quand le service d'écoute refuse (crédits épuisés, panne), le navigateur reconnaît lui-même la phrase, sans rien coûter.
    Chrome et Edge passent par leur service, Safari par Apple. Brave coupe cette fonction sans le dire et Firefox télécharge 140 Mo : là, pas de réserve. */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition, UA = navigator.userAgent;
-const PAYS = { en: 'en-GB', es: 'es-MX', fr: 'fr-FR', it: 'it-IT', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'zh-CN' };
+const PAYS = { en: 'en-GB', es: 'es-MX', fr: 'fr-FR', it: 'it-IT', ja: 'ja-JP', pl: 'pl-PL', pt: 'pt-BR', sv: 'sv-SE', tr: 'tr-TR', zh: 'zh-CN' };
 export const possible = () => !!SR && !navigator.brave && !/Firefox|FxiOS/.test(UA);
 /* au téléphone, le mode continu répète ou se fige (leçon du jeu d'origine) : une phrase à la fois */
 const CONTINU = !/iPhone|iPad|iPod|Android/.test(UA) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

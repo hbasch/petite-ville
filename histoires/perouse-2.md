@@ -232,7 +232,7 @@ Au bord de la fontaine. Maya veut tout savoir.
 | Toi | Aveva sonno. | Il avait sommeil. | He was sleepy. | Tenía sueño. |
 | Toi | Ha una valigia. | Il a une valise. | He has a suitcase. | Tiene una maleta. |
 | Maya | E Rosa e Brunella? | Et Rosa et Brunella ? | And Rosa and Brunella? | ¿Y Rosa y Brunella? |
-| Toi | Adesso parlano! | Maintenant, elles se parlent ! | Now they're talking! | ¡Ahora se hablan! |
-| Toi | Non parlano da dieci anni. | Elles ne se parlent plus depuis dix ans. | They haven't spoken for ten years. | No se hablan desde hace diez años. |
+| Toi | Adesso si parlano! | Maintenant, elles se parlent ! | Now they're talking! | ¡Ahora se hablan! |
+| Toi | Non si parlano da dieci anni. | Elles ne se parlent plus depuis dix ans. | They haven't spoken for ten years. | No se hablan desde hace diez años. |
 | Toi | Sono chiuse. | Elles sont fermées. | They are closed. | Están cerradas. |
 | Maya | Che bella storia! | Quelle belle histoire ! | What a lovely story! | ¡Qué historia tan bonita! |

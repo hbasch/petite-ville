@@ -1,0 +1,1138 @@
+{
+ "titre": {
+  "fr": "Chapitre 1 : le parapluie rouge",
+  "en": "Chapter 1: The red umbrella",
+  "es": "Capítulo 1: El paraguas rojo"
+ },
+ "persos": {
+  "maya": {
+   "nom": "マヤ Maya",
+   "modele": "maya"
+  },
+  "brodie": {
+   "nom": "ウメさん Ume-san",
+   "modele": "brodie",
+   "vari": {
+    "de": [
+     -30,
+     8
+    ],
+    "vers": 330,
+    "sature": 0.34
+   }
+  },
+  "tom": {
+   "nom": "たけしさん Takeshi-san",
+   "modele": "tom",
+   "vari": {
+    "de": [
+     8,
+     42
+    ],
+    "vers": 25,
+    "gris": 0.75,
+    "clair": 0.42,
+    "sombre": 0.72,
+    "sature": 0.42
+   }
+  },
+  "fiona": {
+   "nom": "さくらさん Sakura-san",
+   "modele": "fiona",
+   "vari": {
+    "de": [
+     36,
+     64
+    ],
+    "vers": 25,
+    "gris": 0.8,
+    "clair": 0.2,
+    "sature": 0.3
+   }
+  },
+  "okafor": {
+   "nom": "オカ先生 Oka-sensei",
+   "modele": "okafor"
+  },
+  "pemberton": {
+   "nom": "もり先生 Mori-sensei",
+   "modele": "pemberton"
+  },
+  "leo": {
+   "nom": "げんさん Gen-san",
+   "modele": "leo",
+   "vari": {
+    "de": [
+     5,
+     34
+    ],
+    "vers": 212,
+    "clair": 1.1,
+    "gris": 0.05,
+    "sombre": 0.7,
+    "sature": 0.55
+   }
+  },
+  "jones": {
+   "nom": "田中さん Tanaka-san",
+   "modele": "jones"
+  },
+  "thief": {
+   "nom": "ソラくん Sora-kun",
+   "modele": "thief",
+   "h": 1.18
+  },
+  "rosa": {
+   "nom": "みどりさん Midori-san",
+   "modele": "rosa",
+   "vari": {
+    "de": [
+     12,
+     42
+    ],
+    "vers": 25,
+    "gris": 0.8,
+    "clair": 0.28,
+    "sombre": 0.86,
+    "sature": 0.46
+   }
+  },
+  "chat": {
+   "nom": "ハル Haru",
+   "modele": "haru"
+  }
+ },
+ "habitants": [
+  {
+   "id": "maya",
+   "x": -1.2,
+   "y": 4.6,
+   "cap": 0.2
+  },
+  {
+   "id": "brodie",
+   "pres": "みなとや旅館",
+   "dx": 0.3,
+   "dy": -1.5,
+   "cap": 0.2
+  },
+  {
+   "id": "tom",
+   "pres": "ラーメン",
+   "dx": 1.2,
+   "dy": -1.5,
+   "cap": -0.2
+  },
+  {
+   "id": "fiona",
+   "pres": "ねこの店",
+   "dx": 0.6,
+   "dy": -1.8,
+   "cap": -0.3
+  },
+  {
+   "id": "okafor",
+   "pres": "どうぶつ病院",
+   "dx": 0.2,
+   "dy": -1.6,
+   "cap": 0.3
+  },
+  {
+   "id": "pemberton",
+   "pres": "もり書店",
+   "dx": 2.6,
+   "dy": 0.3,
+   "cap": 0.6
+  },
+  {
+   "id": "leo",
+   "x": 9.6,
+   "y": -6.2,
+   "cap": -0.2
+  },
+  {
+   "id": "rosa",
+   "pres": "marché",
+   "dx": -1.4,
+   "dy": 0.6,
+   "cap": -0.5
+  },
+  {
+   "id": "chat",
+   "x": -6.4,
+   "y": 3.6,
+   "cap": 0.5
+  },
+  {
+   "id": "thief",
+   "x": 1.6,
+   "y": 5.4,
+   "cap": -0.1,
+   "cache": 1
+  }
+ ],
+ "promeneurs": [
+  {
+   "id": "jones",
+   "points": [
+    [
+     -14,
+     -2
+    ],
+    [
+     -8,
+     -1
+    ],
+    [
+     -3,
+     -3
+    ],
+    [
+     5,
+     -3.4
+    ],
+    [
+     13,
+     -2.6
+    ],
+    [
+     6,
+     -1.2
+    ],
+    [
+     -6,
+     -3.6
+    ]
+   ]
+  }
+ ],
+ "bavarde": {
+  "maya": 2,
+  "brodie": 3,
+  "tom": 4,
+  "fiona": 5,
+  "pemberton": 6,
+  "leo": 7,
+  "okafor": 8,
+  "chat": 8,
+  "rosa": 9,
+  "jones": 10,
+  "thief": 12
+ },
+ "sais": {
+  "fr": [
+   "te présenter et dire d'où tu viens",
+   "commander un plat et demander un prix",
+   "demander à qui est un objet, et dire l'heure",
+   "lire ton premier mot : はる"
+  ],
+  "en": [
+   "introduce yourself and say where you're from",
+   "order a dish and ask the price",
+   "ask whose something is, and tell the time",
+   "read your first word: はる"
+  ],
+  "es": [
+   "presentarte y decir de dónde vienes",
+   "pedir un plato y preguntar el precio",
+   "preguntar de quién es algo y decir la hora",
+   "leer tu primera palabra: はる"
+  ]
+ },
+ "mots": [
+  {
+   "mot": "こんにちは！",
+   "lit": "konnichiwa",
+   "fr": "Bonjour !",
+   "en": "Hello!",
+   "es": "¡Hola!"
+  },
+  {
+   "mot": "ありがとうございます！",
+   "lit": "arigatō gozaimasu",
+   "fr": "Merci beaucoup !",
+   "en": "Thank you very much!",
+   "es": "¡Muchas gracias!"
+  },
+  {
+   "mot": "すみません！",
+   "lit": "sumimasen",
+   "fr": "Excusez-moi !",
+   "en": "Excuse me!",
+   "es": "¡Perdone!"
+  },
+  {
+   "mot": "……です。",
+   "lit": "… desu",
+   "fr": "Je suis… / C'est…",
+   "en": "I am… / It's…",
+   "es": "Soy… / Es…"
+  },
+  {
+   "mot": "これは 何ですか？",
+   "lit": "kore wa nan desu ka",
+   "fr": "Qu'est-ce que c'est ?",
+   "en": "What is this?",
+   "es": "¿Qué es esto?"
+  },
+  {
+   "mot": "……を ください。",
+   "lit": "… o kudasai",
+   "fr": "…, s'il vous plaît.",
+   "en": "…, please.",
+   "es": "…, por favor."
+  },
+  {
+   "mot": "いくらですか？",
+   "lit": "ikura desu ka",
+   "fr": "C'est combien ?",
+   "en": "How much is it?",
+   "es": "¿Cuánto es?"
+  },
+  {
+   "mot": "いただきます！",
+   "lit": "itadakimasu",
+   "fr": "Bon appétit !",
+   "en": "Let's eat!",
+   "es": "¡Buen provecho!"
+  },
+  {
+   "mot": "だれの かさですか？",
+   "lit": "dare no kasa desu ka",
+   "fr": "À qui est ce parapluie ?",
+   "en": "Whose umbrella is it?",
+   "es": "¿De quién es el paraguas?"
+  },
+  {
+   "mot": "今、何時ですか？",
+   "lit": "ima, nanji desu ka",
+   "fr": "Quelle heure est-il ?",
+   "en": "What time is it?",
+   "es": "¿Qué hora es?"
+  },
+  {
+   "mot": "わかりません。",
+   "lit": "wakarimasen",
+   "fr": "Je ne sais pas.",
+   "en": "I don't know.",
+   "es": "No lo sé."
+  },
+  {
+   "mot": "ただいま！",
+   "lit": "tadaima",
+   "fr": "Me voilà à la maison !",
+   "en": "I'm home!",
+   "es": "¡Ya estoy en casa!"
+  }
+ ],
+ "rappels": {
+  "2.11": [
+   "だれ",
+   "どこ"
+  ],
+  "3.5": [
+   "今",
+   "でも"
+  ],
+  "4.6": [
+   "ちょっと",
+   "何"
+  ],
+  "5.10": [
+   "駅",
+   "何"
+  ],
+  "6.8": [
+   "何",
+   "駅"
+  ],
+  "7.8": [
+   "何",
+   "でも"
+  ],
+  "8.6": [
+   "古い",
+   "でも"
+  ],
+  "8.10": [
+   "どこ",
+   "何"
+  ],
+  "9.10": [
+   "何",
+   "どこ"
+  ],
+  "10.10": [
+   "だれ",
+   "を"
+  ],
+  "11.10": [
+   "だれ",
+   "でも"
+  ],
+  "12.6": [
+   "何",
+   "を"
+  ]
+ },
+ "etapes": [
+  {
+   "qui": "maya",
+   "but": {
+    "fr": "La pluie s'arrête : va voir la personne qui te fait signe",
+    "en": "The rain has stopped: go and see who's waving at you",
+    "es": "Deja de llover: ve a ver quién te saluda"
+   },
+   "soir": false,
+   "avant": {
+    "recit": {
+     "fr": "Onomichi, un port au bord de la mer intérieure, à une heure et demie de train de Hiroshima. Il pleut à verse. À la sortie de la gare, un panier de parapluies porte un seul mot : « Dōzo », « Je vous en prie ». Tu prends le plus vieux. Il est tout rouge.",
+     "en": "Onomichi, a port on the Inland Sea, an hour and a half by train from Hiroshima. It's pouring. Outside the station, a basket of umbrellas bears a single word: “Dōzo”, “Please, take one”. You take the oldest. It's bright red.",
+     "es": "Onomichi, un puerto del mar Interior, a hora y media en tren de Hiroshima. Llueve a cántaros. A la salida de la estación, una cesta de paraguas lleva una sola palabra: «Dōzo», «Sírvase». Coges el más viejo. Es de color rojo vivo."
+    },
+    "dessin": "parapluie_rouge"
+   },
+   "suite": [
+    "1.1",
+    "1.2",
+    "1.3",
+    {
+     "demande": "nom"
+    },
+    "1.4",
+    "1.5",
+    {
+     "demande": "pays"
+    },
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    {
+     "recit": {
+      "fr": "Autour de vous, les passants se retournent. Personne ne te regarde, toi : c'est le parapluie qu'ils regardent. Maya te montre une auberge, à gauche. « Ici, quand on rentre chez soi, on dit tadaima, me voilà. Essaie, ça fera rire Ume-san. »",
+      "en": "All around, people turn their heads. Nobody is looking at you: they're looking at the umbrella. Maya points to an inn, on the left. “Here, when you come home, you say tadaima, I'm back. Try it, Ume-san will laugh.”",
+      "es": "Alrededor, la gente se vuelve. Nadie te mira a ti: miran el paraguas. Maya te señala una posada, a la izquierda. «Aquí, al volver a casa, se dice tadaima, ya estoy aquí. Pruébalo, a Ume-san le hará gracia.»"
+     }
+    },
+    "1.10"
+   ]
+  },
+  {
+   "qui": "brodie",
+   "but": {
+    "fr": "Entre à l'auberge d'Ume-san et dis « tadaima »",
+    "en": "Go to Ume-san's inn and say “tadaima”",
+    "es": "Ve a la posada de Ume-san y di «tadaima»"
+   },
+   "suite": [
+    "2.1",
+    {
+     "recit": {
+      "fr": "Ume-san ne rit pas. Elle regarde le parapluie, longtemps. Puis elle s'incline, comme devant un client.",
+      "en": "Ume-san doesn't laugh. She looks at the umbrella for a long time. Then she bows, as she would to a guest.",
+      "es": "Ume-san no se ríe. Mira el paraguas un buen rato. Después se inclina, como ante un cliente."
+     },
+     "dessin": "parapluie_rouge"
+    },
+    "2.2",
+    {
+     "recit": {
+      "fr": "« Irasshaimase », c'est le mot pour les clients. À « tadaima », la famille répond autre chose : « okaeri ». Ici, okaeri ne se donne pas. Ça se gagne.",
+      "en": "“Irasshaimase” is the word for guests. To “tadaima”, family answers something else: “okaeri”. Around here, okaeri isn't given. It's earned.",
+      "es": "«Irasshaimase» es la palabra para los clientes. A «tadaima», la familia responde otra cosa: «okaeri». Aquí, okaeri no se regala. Se gana."
+     }
+    },
+    "2.3",
+    "2.4",
+    {
+     "touche": "chaussons_ja",
+     "parmi": [
+      "bottes_ja",
+      "chaussons_ja",
+      "sandales_ja"
+     ],
+     "faux": "2.5"
+    },
+    "2.6",
+    {
+     "choix": [
+      [
+       "2.7",
+       "2.8"
+      ],
+      [
+       "2.9",
+       "2.10"
+      ]
+     ]
+    },
+    {
+     "recit": {
+      "fr": "Sur le comptoir, un chat de porcelaine lève la patte. Une de ses oreilles a été cassée, puis recollée avec de l'or.",
+      "en": "On the counter, a china cat is raising its paw. One of its ears was broken, then mended with gold.",
+      "es": "En el mostrador, un gato de porcelana levanta la pata. Una de sus orejas se rompió, y alguien la pegó con oro."
+     },
+     "dessin": "maneki"
+    },
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14"
+   ]
+  },
+  {
+   "qui": "brodie",
+   "but": {
+    "fr": "Neuf heures du soir : descends voir qui appelle",
+    "en": "Nine in the evening: go down and see who's calling",
+    "es": "Las nueve de la noche: baja a ver quién llama"
+   },
+   "soir": true,
+   "place": {
+    "maya": null
+   },
+   "avant": {
+    "recit": {
+     "fr": "Neuf heures du soir. En bas, un vieux téléphone se met à sonner.",
+     "en": "Nine in the evening. Downstairs, an old telephone starts to ring.",
+     "es": "Las nueve de la noche. Abajo, un viejo teléfono empieza a sonar."
+    },
+    "dessin": "telephone_noir"
+   },
+   "suite": [
+    "3.1",
+    {
+     "recit": {
+      "fr": "Personne ne répond. Dans le combiné, juste un souffle, et très loin, un train. Ume-san ne raccroche pas. Elle attend un peu. Puis elle parle tout doucement.",
+      "en": "Nobody answers. In the receiver there's only breathing and, far away, a train. Ume-san doesn't hang up. She waits a moment. Then she speaks, very softly.",
+      "es": "Nadie contesta. En el auricular, solo una respiración y, muy lejos, un tren. Ume-san no cuelga. Espera un poco. Luego habla muy bajito."
+     }
+    },
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    {
+     "recit": {
+      "fr": "Elle a dit bonne nuit à quelqu'un qui ne parle pas. Et elle ne semblait pas fâchée du tout.",
+      "en": "She said good night to someone who never speaks. And she didn't seem angry at all.",
+      "es": "Le ha dado las buenas noches a alguien que no habla. Y no parecía nada enfadada."
+     }
+    },
+    "3.7",
+    "3.8"
+   ]
+  },
+  {
+   "qui": "tom",
+   "but": {
+    "fr": "Va manger des ramen chez Takeshi-san",
+    "en": "Go and eat ramen at Takeshi-san's",
+    "es": "Ve a comer ramen a casa de Takeshi-san"
+   },
+   "soir": false,
+   "suite": [
+    "4.1",
+    {
+     "choix": [
+      [
+       "4.2"
+      ],
+      [
+       "4.3"
+      ]
+     ]
+    },
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    {
+     "panier": {
+      "500円": 1,
+      "100円": 1
+     },
+     "parmi": [
+      "100円",
+      "500円",
+      "1000円"
+     ],
+     "faux": "4.8"
+    },
+    "4.9",
+    "4.10",
+    {
+     "recit": {
+      "fr": "Il ouvre le parapluie et te montre un petit bouton blanc, cousu là où l'attache avait lâché. « Celui-là, c'est moi. »",
+      "en": "He opens the umbrella and shows you a little white button, sewn on where the strap had come loose. “That one's mine.”",
+      "es": "Abre el paraguas y te enseña un botoncito blanco, cosido donde se había soltado la tira. «Ese lo puse yo.»"
+     },
+     "dessin": "parapluie_bouton"
+    },
+    "4.11",
+    "4.12"
+   ]
+  },
+  {
+   "qui": "fiona",
+   "but": {
+    "fr": "Montre le parapluie à Sakura-san, au magasin de chats",
+    "en": "Show the umbrella to Sakura-san, at the cat shop",
+    "es": "Enséñale el paraguas a Sakura-san, en la tienda de gatos"
+   },
+   "suite": [
+    "5.1",
+    "5.2",
+    {
+     "choix": [
+      [
+       "5.3"
+      ],
+      [
+       "5.4"
+      ],
+      [
+       "5.5"
+      ]
+     ]
+    },
+    "5.6",
+    "5.7",
+    {
+     "recit": {
+      "fr": "Elle rit, et pose le doigt sous le tissu. Un chat y dort, peint en blanc, pas plus grand qu'un ongle.",
+      "en": "She laughs, and points under the cloth. A cat is asleep there, painted in white, no bigger than a fingernail.",
+      "es": "Se ríe y señala debajo de la tela. Ahí duerme un gato pintado de blanco, no más grande que una uña."
+     },
+     "dessin": "parapluie_chat"
+    },
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12"
+   ]
+  },
+  {
+   "qui": "pemberton",
+   "but": {
+    "fr": "Va demander au professeur Mori, à la librairie",
+    "en": "Go and ask Mori-sensei, at the bookshop",
+    "es": "Ve a preguntarle al profesor Mori, en la librería"
+   },
+   "suite": [
+    "6.1",
+    "6.2",
+    "6.3",
+    {
+     "choix": [
+      [
+       "6.4",
+       "6.5"
+      ],
+      [
+       "6.6",
+       "6.7"
+      ]
+     ]
+    },
+    "6.8",
+    "6.9",
+    {
+     "recit": {
+      "fr": "Il a recollé une baleine, il y a cinq ans. Il s'en souvient très bien. Il sort sa loupe et la promène le long du manche.",
+      "en": "He glued a rib back on, five years ago. He remembers it well. He takes out his magnifying glass and moves it along the handle.",
+      "es": "Hace cinco años pegó una varilla. Se acuerda muy bien. Saca la lupa y la pasea por el mango."
+     },
+     "dessin": "loupe"
+    },
+    "6.10",
+    "6.11",
+    "6.12",
+    {
+     "recit": {
+      "fr": "Il reste un bout d'étiquette, déchirée net. La déchirure est toute blanche. Quelqu'un a arraché le nom il y a quelques jours à peine.",
+      "en": "A scrap of a label is left, torn clean off. The tear is still white. Somebody ripped the name away only a few days ago.",
+      "es": "Queda un trocito de etiqueta, arrancada de un tirón. El desgarro está blanco todavía. Alguien se llevó el nombre hace apenas unos días."
+     },
+     "dessin": "etiquette_dechiree"
+    },
+    "6.13"
+   ]
+  },
+  {
+   "qui": "leo",
+   "but": {
+    "fr": "Trouve Gen-san, le pêcheur, au bord du quai",
+    "en": "Find Gen-san, the fisherman, on the quay",
+    "es": "Busca a Gen-san, el pescador, al borde del muelle"
+   },
+   "suite": [
+    "7.1",
+    {
+     "recit": {
+      "fr": "Une rafale t'arrache le parapluie des mains. Il roule vers la mer. D'un coup de gaffe, Gen-san le rattrape au vol.",
+      "en": "A gust tears the umbrella from your hands. It rolls towards the sea. With one swing of his boathook, Gen-san catches it.",
+      "es": "Una ráfaga te arranca el paraguas de las manos. Rueda hacia el mar. Con un golpe de bichero, Gen-san lo atrapa al vuelo."
+     }
+    },
+    "7.2",
+    "7.3",
+    "7.4",
+    {
+     "recit": {
+      "fr": "Il passe le pouce sur la corde bleue qui entoure le manche. Un nœud de marin, serré comme au premier jour.",
+      "en": "He runs his thumb over the blue cord around the handle. A sailor's knot, as tight as the day it was tied.",
+      "es": "Pasa el pulgar por la cuerda azul que rodea el mango. Un nudo marinero, tan firme como el primer día."
+     },
+     "dessin": "parapluie_corde"
+    },
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    {
+     "recit": {
+      "fr": "Il est devenu plus rouge que le parapluie. Les fleurs, il ne les a jamais données.",
+      "en": "He has turned redder than the umbrella. He never gave her the flowers.",
+      "es": "Se ha puesto más rojo que el paraguas. Las flores nunca se las dio."
+     },
+     "dessin": "fleurs_ja"
+    },
+    "7.10",
+    "7.11"
+   ]
+  },
+  {
+   "qui": "okafor",
+   "but": {
+    "fr": "Haru le chat boite : emmène-le chez le docteur Oka",
+    "en": "Haru the cat is limping: take it to Oka-sensei",
+    "es": "El gato Haru cojea: llévalo a la consulta del doctor Oka"
+   },
+   "place": {
+    "chat": [
+     "どうぶつ病院",
+     1.4,
+     -1.8
+    ]
+   },
+   "avant": {
+    "recit": {
+     "fr": "Haru, le chat de l'auberge, te suit depuis ce matin. Il pose trois pattes par terre, et garde la quatrième en l'air.",
+     "en": "Haru, the cat from the inn, has been following you all morning. It walks on three paws and keeps the fourth in the air.",
+     "es": "Haru, el gato de la posada, te sigue desde esta mañana. Apoya tres patas en el suelo y lleva la cuarta en el aire."
+    }
+   },
+   "suite": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    {
+     "recit": {
+      "fr": "Une toute petite épine de citronnier. Le docteur la retire d'un geste. Haru fait semblant de n'avoir rien senti.",
+      "en": "A tiny thorn from a lemon tree. The doctor pulls it out in one go. Haru pretends not to have felt a thing.",
+      "es": "Una espinita de limonero. El doctor la saca de un tirón. Haru finge no haber notado nada."
+     }
+    },
+    "8.5",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9",
+    "8.10",
+    "8.11",
+    "8.12"
+   ]
+  },
+  {
+   "qui": "rosa",
+   "but": {
+    "fr": "Fais les courses d'Ume-san au marché de Midori-san",
+    "en": "Do Ume-san's shopping at Midori-san's stall",
+    "es": "Haz la compra de Ume-san en el puesto de Midori-san"
+   },
+   "place": {
+    "chat": null
+   },
+   "avant": {
+    "recit": {
+     "fr": "Ume-san t'a confié son panier et une petite liste. Onomichi est le pays des citrons : ils poussent sur les îles, juste en face.",
+     "en": "Ume-san has given you her basket and a little list. This is lemon country: they grow on the islands just across the water.",
+     "es": "Ume-san te ha dado su cesta y una listita. Onomichi es tierra de limones: crecen en las islas, justo enfrente."
+    },
+    "dessin": "liste_ja"
+   },
+   "suite": [
+    "9.1",
+    "9.2",
+    {
+     "panier": {
+      "tomate_roja": 1,
+      "citron_ja": 3
+     },
+     "parmi": [
+      "citron_ja",
+      "tomate_roja",
+      "mandarine"
+     ],
+     "faux": "9.3"
+    },
+    "9.4",
+    {
+     "choix": [
+      [
+       "9.5",
+       "9.6"
+      ],
+      [
+       "9.7",
+       "9.8"
+      ]
+     ]
+    },
+    {
+     "recit": {
+      "fr": "Elle aperçoit le parapluie et pose tout. « Il a gardé ma rustine ! » Un petit rond de toile rouge, presque invisible.",
+      "en": "She notices the umbrella and puts everything down. “It still has my patch!” A little circle of red cloth, almost invisible.",
+      "es": "Ve el paraguas y lo suelta todo. «¡Todavía tiene mi parche!» Un circulito de tela roja, casi invisible."
+     }
+    },
+    "9.9",
+    "9.10",
+    "9.11",
+    "9.12"
+   ]
+  },
+  {
+   "qui": "jones",
+   "but": {
+    "fr": "Le soir, retrouve l'agent Tanaka au passage à niveau",
+    "en": "In the evening, meet Officer Tanaka at the level crossing",
+    "es": "Por la noche, reúnete con el agente Tanaka en el paso a nivel"
+   },
+   "soir": true,
+   "place": {
+    "jones": [
+     1.4,
+     5.4,
+     0
+    ],
+    "chat": false,
+    "thief": false
+   },
+   "suite": [
+    "10.1",
+    "10.2",
+    {
+     "recit": {
+      "fr": "Il enlève sa casquette. Il ne dit rien pendant un long moment.",
+      "en": "He takes off his cap. For a long while he says nothing.",
+      "es": "Se quita la gorra. Durante un buen rato no dice nada."
+     },
+     "dessin": "parapluie_rouge"
+    },
+    "10.3",
+    {
+     "dis": "10.4",
+     "pieges": [
+      "10.5",
+      "10.6"
+     ]
+    },
+    {
+     "recit": {
+      "fr": "Au même instant, à l'auberge, le téléphone sonne. Une fois, deux fois. Par la fenêtre ouverte, on entend la voix d'Ume-san : « Oyasumi nasai. »",
+      "en": "At that very moment, the phone rings at the inn. Once, twice. Through the open window comes Ume-san's voice: “Oyasumi nasai.”",
+      "es": "En ese mismo instante suena el teléfono en la posada. Una vez, dos veces. Por la ventana abierta se oye la voz de Ume-san: «Oyasumi nasai.»"
+     },
+     "dessin": "horloge_9"
+    },
+    "10.7",
+    "10.8",
+    "10.9",
+    "10.10",
+    "10.11",
+    {
+     "recit": {
+      "fr": "Il n'a jamais pu le lui rendre. Alors, il l'a mis dans un panier, à la gare, avec le mot qu'elle avait dit : « Dōzo ». Le lendemain, quelqu'un en avait ajouté un deuxième. Le panier d'Onomichi est né comme ça.",
+      "en": "He was never able to give it back. So he put it in a basket at the station, with the word she had said: “Dōzo”. The next day, somebody had added a second one. That's how Onomichi's basket was born.",
+      "es": "Nunca pudo devolvérselo. Así que lo puso en una cesta, en la estación, con la palabra que ella había dicho: «Dōzo». Al día siguiente, alguien había añadido otro. Así nació la cesta de Onomichi."
+     },
+     "dessin": "panier_parapluies"
+    },
+    "10.12",
+    {
+     "fuit": "thief",
+     "de": [
+      3.0,
+      6.2
+     ],
+     "vers": [
+      15.5,
+      2.2
+     ],
+     "ouvert": 1
+    },
+    {
+     "recit": {
+      "fr": "Un petit garçon écoutait, caché derrière le panier. Il a filé comme une flèche. Dans sa main, il serrait un bout de papier.",
+      "en": "A little boy was listening, hidden behind the basket. He was off like an arrow. In his hand he was clutching a scrap of paper.",
+      "es": "Un niño escuchaba escondido detrás de la cesta. Ha salido como una flecha. En la mano apretaba un trozo de papel."
+     },
+     "dessin": "etiquette_dechiree"
+    }
+   ]
+  },
+  {
+   "qui": "thief",
+   "but": {
+    "fr": "Trouve Sora, au pied du grand escalier",
+    "en": "Find Sora, at the foot of the long stairway",
+    "es": "Busca a Sora, al pie de la gran escalera"
+   },
+   "soir": false,
+   "place": {
+    "jones": null,
+    "thief": null
+   },
+   "suite": [
+    "11.1",
+    "11.2",
+    {
+     "recit": {
+      "fr": "Tu ne lui as encore rien demandé.",
+      "en": "You haven't asked him anything yet.",
+      "es": "Todavía no le has preguntado nada."
+     }
+    },
+    {
+     "dis": "11.3",
+     "pieges": [
+      "11.4",
+      "11.6"
+     ],
+     "repond": {
+      "11.4": "11.5",
+      "11.6": "11.7"
+     }
+    },
+    "11.8",
+    {
+     "recit": {
+      "fr": "Il l'a arrachée sans le vouloir, en jouant près du panier. Depuis, il la garde dans sa poche. C'est un enfant qui l'a écrite : ça se voit aux lettres. Lui aussi apprend à écrire.",
+      "en": "He tore it off by accident, playing near the basket. He's kept it in his pocket ever since. A child wrote it: you can tell from the letters. He's learning to write, too.",
+      "es": "La arrancó sin querer, jugando junto a la cesta. Desde entonces la lleva en el bolsillo. La escribió una niña o un niño: se nota en las letras. Él también está aprendiendo a escribir."
+     },
+     "dessin": "etiquette_haru"
+    },
+    "11.9",
+    "11.10",
+    "11.11",
+    {
+     "ordre": [
+      "は",
+      "る"
+     ],
+     "faux": "11.12"
+    },
+    "11.13",
+    "11.14",
+    "11.15",
+    {
+     "recit": {
+      "fr": "Tu viens de lire ton premier mot en japonais.",
+      "en": "You've just read your first word in Japanese.",
+      "es": "Acabas de leer tu primera palabra en japonés."
+     }
+    }
+   ]
+  },
+  {
+   "qui": "thief",
+   "but": {
+    "fr": "Ce soir, tout le quartier est là : rejoins Sora",
+    "en": "Tonight the whole neighbourhood is here: join Sora",
+    "es": "Esta noche está todo el barrio: reúnete con Sora"
+   },
+   "soir": true,
+   "place": {
+    "thief": [
+     0.6,
+     4.4,
+     0.2
+    ],
+    "chat": [
+     1.6,
+     3.8,
+     -0.3
+    ],
+    "maya": [
+     -1.6,
+     4.4,
+     0.3
+    ],
+    "fiona": [
+     2.8,
+     4.2,
+     -0.3
+    ],
+    "tom": [
+     4.4,
+     3.6,
+     -0.5
+    ],
+    "pemberton": [
+     -3.2,
+     3.8,
+     0.4
+    ],
+    "leo": [
+     5.6,
+     2.6,
+     -0.7
+    ],
+    "rosa": [
+     -4.6,
+     2.8,
+     0.6
+    ],
+    "brodie": [
+     -1.0,
+     3.0,
+     0.6
+    ]
+   },
+   "avant": {
+    "recit": {
+     "fr": "Ce soir, ils sont tous venus. Chacun montre aux autres ce qu'il a réparé : le bouton de Takeshi-san, le petit chat de Sakura-san, la baleine recollée par le professeur, la corde bleue de Gen-san, la rustine de Midori-san.",
+     "en": "Tonight they've all come. Each one shows the others what they mended: Takeshi-san's button, Sakura-san's little cat, the rib the teacher glued, Gen-san's blue cord, Midori-san's patch.",
+     "es": "Esta noche han venido todos. Cada cual enseña a los demás lo que arregló: el botón de Takeshi-san, el gatito de Sakura-san, la varilla que pegó el profesor, la cuerda azul de Gen-san, el parche de Midori-san."
+    }
+   },
+   "suite": [
+    "12.1",
+    {
+     "recit": {
+      "fr": "Sora tient l'étiquette contre le manche. Elle s'ajuste parfaitement. À toi de le dire à tout le monde.",
+      "en": "Sora holds the label against the handle. It fits perfectly. It's up to you to tell everyone.",
+      "es": "Sora acerca la etiqueta al mango. Encaja perfectamente. Te toca a ti decírselo a todos."
+     }
+    },
+    {
+     "ordre": [
+      "はるさん",
+      "の",
+      "かさ",
+      "です"
+     ],
+     "faux": "12.2"
+    },
+    "12.3",
+    "12.4",
+    {
+     "recit": {
+      "fr": "Personne ne répond. Puis, derrière vous, une voix très basse.",
+      "en": "Nobody answers. Then, behind you, a very low voice.",
+      "es": "Nadie contesta. Entonces, detrás de vosotros, una voz muy baja."
+     }
+    },
+    "12.5",
+    "12.6",
+    "12.7",
+    {
+     "recit": {
+      "fr": "Trente ans. Trente ans de chats qui s'appellent Haru. La pluie se remet à tomber, toute fine. Ume-san tend la main vers le parapluie, l'ouvre au-dessus de vous deux, et le manche fait clac.",
+      "en": "Thirty years. Thirty years of cats called Haru. A fine rain starts to fall again. Ume-san reaches for the umbrella, opens it over you both, and the handle goes click.",
+      "es": "Treinta años. Treinta años de gatos llamados Haru. Vuelve a caer una lluvia muy fina. Ume-san tiende la mano hacia el paraguas, lo abre sobre vosotros dos, y el mango hace clac."
+     },
+     "dessin": "parapluie_rouge"
+    },
+    "12.8",
+    "12.9"
+   ]
+  },
+  {
+   "qui": "brodie",
+   "but": {
+    "fr": "Ume-san t'attend : réponds-lui sans traduction",
+    "en": "Ume-san is waiting for you: answer without translations",
+    "es": "Ume-san te espera: respóndele sin traducción"
+   },
+   "soir": false,
+   "sansAide": true,
+   "place": {
+    "brodie": null,
+    "thief": null,
+    "chat": null,
+    "maya": null,
+    "fiona": null,
+    "tom": null,
+    "pemberton": null,
+    "leo": null,
+    "rosa": null
+   },
+   "avant": {
+    "recit": {
+     "fr": "Le lendemain matin, le papier du manche est posé sur le comptoir, encore roulé. Cette fois, plus de traduction : il reste les romaji, et tu connais presque tous ces mots.",
+     "en": "The next morning, the paper from the handle is lying on the counter, still rolled up. This time there's no translation: you still have the romaji, and you know almost all these words.",
+     "es": "A la mañana siguiente, el papel del mango está en el mostrador, todavía enrollado. Esta vez no hay traducción: te quedan los romaji, y conoces casi todas estas palabras."
+    },
+    "dessin": "papier_roule"
+   },
+   "suite": [
+    "13.1",
+    "13.2",
+    {
+     "dis": "13.3",
+     "pieges": [
+      "13.4",
+      "13.5"
+     ]
+    },
+    "13.6",
+    {
+     "dis": "13.7",
+     "pieges": [
+      "13.8",
+      "13.9"
+     ]
+    },
+    "13.10",
+    {
+     "recit": {
+      "fr": "Vous le déroulez ensemble. Un dessin d'enfant : la gare, le train, un grand escalier, une croix rouge. Et une phrase, en grosses lettres : « À ouvrir dans trente ans. »",
+      "en": "You unroll it together. A child's drawing: the station, the train, a long stairway, a red cross. And a sentence in big letters: “To be opened in thirty years.”",
+      "es": "Lo desenrolláis juntos. Un dibujo de niña: la estación, el tren, una gran escalera, una cruz roja. Y una frase en letras grandes: «Para abrir dentro de treinta años.»"
+     },
+     "dessin": "carte_haru"
+    },
+    "13.11",
+    "13.12",
+    "13.13",
+    "13.14",
+    {
+     "recit": {
+      "fr": "Trente ans. C'est maintenant. Ume-san pose le parapluie rouge dans tes mains.",
+      "en": "Thirty years. That's now. Ume-san puts the red umbrella in your hands.",
+      "es": "Treinta años. Es ahora. Ume-san te pone el paraguas rojo en las manos."
+     }
+    },
+    "13.15",
+    "13.16",
+    {
+     "recit": {
+      "fr": "« Itterasshai » : va, et reviens. On ne le dit pas aux clients.",
+      "en": "“Itterasshai”: go, and come back. It's not something you say to guests.",
+      "es": "«Itterasshai»: ve, y vuelve. A los clientes no se les dice."
+     }
+    }
+   ]
+  }
+ ],
+ "version": 1
+}

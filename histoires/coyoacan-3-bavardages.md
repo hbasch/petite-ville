@@ -29,7 +29,7 @@
 | Moment | Niveau | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- | --- |
 | Au début | Je débute | ¡Calaveras de azúcar! ¡Dos por una! | Sugar skulls! Two for one! | Des crânes en sucre ! Deux pour un ! |
-| Au début | Je me débrouille | El azúcar de las calaveras es de don Beto. Con él no regateo. | The sugar for the skulls comes from Don Beto. I don't haggle with him. | Le sucre des crânes vient de chez don Beto. Avec lui, je ne marchande pas. |
+| Au début | Je me débrouille | El azúcar de las calaveras es de don Beto. Con él no regateo. | The sugar for the skulls comes from don Beto. I don't haggle with him. | Le sucre des crânes vient de chez don Beto. Avec lui, je ne marchande pas. |
 | Après la fête | Je débute | Vendí todas las velas. | I sold all the candles. | J'ai vendu toutes les bougies. |
 | Après la fête | Je me débrouille | Vendí todas las velas. Hasta la mía. | I sold all the candles. Even mine. | J'ai vendu toutes les bougies. Même la mienne. |
 | Le soir | Je débute | Hoy no cierro. | I'm not closing tonight. | Ce soir, je ne ferme pas. |

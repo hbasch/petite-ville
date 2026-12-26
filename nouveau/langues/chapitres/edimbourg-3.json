@@ -1975,13 +1975,13 @@
    "niveaux": [
     [
      "Then he hid it. Did he leave you a message?",
-     "Alors, il l'a caché. Il t'a laissé un message ?",
-     "Entonces lo escondió. ¿Te dejó un mensaje?"
+     "Alors, il l'a caché. Il vous a laissé un message ?",
+     "Entonces lo escondió. ¿Le dejó un mensaje?"
     ],
     [
      "Then he must have hidden it. Did he leave you a message, perhaps?",
-     "Alors, il a dû le cacher. Il t'a peut-être laissé un message ?",
-     "Entonces debió de esconderlo. ¿Quizás te dejó un mensaje?"
+     "Alors, il a dû le cacher. Il vous a peut-être laissé un message ?",
+     "Entonces debió de esconderlo. ¿Quizás le dejó un mensaje?"
     ]
    ]
   },
@@ -2575,13 +2575,13 @@
    "niveaux": [
     [
      "And the house is yours. Officially, this time!",
-     "Et la maison est à toi. Officiellement, cette fois !",
-     "Y la casa es tuya. ¡Oficialmente, esta vez!"
+     "Et la maison est à vous. Officiellement, cette fois !",
+     "Y la casa es suya. ¡Oficialmente, esta vez!"
     ],
     [
      "And the house is officially yours. This time, I've checked the paper twice!",
-     "Et la maison est officiellement à toi. Cette fois, j'ai vérifié le papier deux fois !",
-     "Y la casa es oficialmente tuya. ¡Esta vez revisé el papel dos veces!"
+     "Et la maison est officiellement à vous. Cette fois, j'ai vérifié le papier deux fois !",
+     "Y la casa es oficialmente suya. ¡Esta vez revisé el papel dos veces!"
     ]
    ]
   },
@@ -2636,12 +2636,12 @@
     [
      "Mr Crane wanted my house. I said no. A house is not a hotel.",
      "Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
-     "Mr Crane quería mi casa. Dije que no. Una casa no es un hotel."
+     "El señor Crane quería mi casa. Dije que no. Una casa no es un hotel."
     ],
     [
      "Mr Crane wanted my house. I said no. A house is not a hotel.",
      "Mr Crane voulait ma maison. J'ai dit non. Une maison n'est pas un hôtel.",
-     "Mr Crane quería mi casa. Dije que no. Una casa no es un hotel."
+     "El señor Crane quería mi casa. Dije que no. Una casa no es un hotel."
     ]
    ]
   },
@@ -3278,8 +3278,8 @@
    [
     [
      "The man in the grey coat is back. Be careful.",
-     "L'homme au manteau gris est revenu. Fais attention.",
-     "El hombre del abrigo gris volvió. Ten cuidado."
+     "L'homme au manteau gris est revenu. Faites attention.",
+     "El hombre del abrigo gris volvió. Tenga cuidado."
     ],
     [
      "He's polite, he's smart, and I don't trust him at all.",
@@ -3302,13 +3302,13 @@
    [
     [
      "Good night. Lock your door!",
-     "Bonne nuit. Ferme bien la porte !",
-     "Buenas noches. ¡Cierra bien la puerta!"
+     "Bonne nuit. Fermez bien la porte !",
+     "Buenas noches. ¡Cierre bien la puerta!"
     ],
     [
      "I'm walking past your house tonight. The roses smell wonderful.",
-     "Je passe devant ta maison ce soir. Les roses sentent merveilleusement bon.",
-     "Esta noche paso frente a tu casa. Las rosas huelen de maravilla."
+     "Je passe devant votre maison ce soir. Les roses sentent merveilleusement bon.",
+     "Esta noche paso frente a su casa. Las rosas huelen de maravilla."
     ]
    ]
   ],

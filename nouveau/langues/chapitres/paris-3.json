@@ -760,13 +760,13 @@
     [
      "Bonjour ! Deux pains au chocolat et un croissant. Vite, vite !",
      "Hello! Two pains au chocolat and a croissant. Quick, quick!",
-     "¡Buenos días! Dos panes de chocolate y un cuernito. ¡Rápido, rápido!",
+     "¡Buenos días! Dos panes de chocolate y un cruasán. ¡Rápido, rápido!",
      "Merhaba! İki çikolatalı çörek ve bir kruvasan. Çabuk, çabuk!"
     ],
     [
      "Bonjour ! Deux pains au chocolat et un croissant. Vite, vite !",
      "Hello! Two pains au chocolat and a croissant. Quick, quick!",
-     "¡Buenos días! Dos panes de chocolate y un cuernito. ¡Rápido, rápido!",
+     "¡Buenos días! Dos panes de chocolate y un cruasán. ¡Rápido, rápido!",
      "Merhaba! İki çikolatalı çörek ve bir kruvasan. Çabuk, çabuk!"
     ]
    ]
@@ -777,13 +777,13 @@
     [
      "Non : deux pains au chocolat et un croissant !",
      "No: two pains au chocolat and a croissant!",
-     "No: ¡dos panes de chocolate y un cuernito!",
+     "No: ¡dos panes de chocolate y un cruasán!",
      "Hayır: iki çikolatalı çörek ve bir kruvasan!"
     ],
     [
      "Non : deux pains au chocolat et un croissant !",
      "No: two pains au chocolat and a croissant!",
-     "No: ¡dos panes de chocolate y un cuernito!",
+     "No: ¡dos panes de chocolate y un cruasán!",
      "Hayır: iki çikolatalı çörek ve bir kruvasan!"
     ]
    ]
@@ -2851,13 +2851,13 @@
     [
      "Et je viens la voir le dimanche. Avec des croissants.",
      "And I'll come and see it on Sundays. With croissants.",
-     "Y vengo a verlo los domingos. Con cuernitos.",
+     "Y vengo a verlo los domingos. Con cruasanes.",
      "Pazar günleri onu görmeye gelirim. Kruvasanlarla."
     ],
     [
      "Et je viens la voir le dimanche. Avec des croissants.",
      "And I'll come and see it on Sundays. With croissants.",
-     "Y vengo a verlo los domingos. Con cuernitos.",
+     "Y vengo a verlo los domingos. Con cruasanes.",
      "Pazar günleri onu görmeye gelirim. Kruvasanlarla."
     ]
    ]
@@ -4360,12 +4360,12 @@
   ],
   "croissant": [
    "croissant",
-   "cuernito",
+   "cruasán",
    "kruvasan"
   ],
   "croissants": [
    "croissants",
-   "cuernitos",
+   "cruasanes",
    "kruvasanlar"
   ],
   "cru": [

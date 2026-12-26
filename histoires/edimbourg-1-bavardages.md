@@ -51,9 +51,9 @@
 | Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
 | --- | --- | --- | --- | --- |
 | Après la boutique | Je débute | Hello, dear! Nice bread! | Bonjour, mon petit ! Bon pain ! | ¡Hola, cielo! ¡Buen pan! |
-| Après la boutique | Je me débrouille | My sister loved the croissants. Now she wants to meet you. | Ma sœur a adoré les croissants. Maintenant, elle veut vous rencontrer. | A mi hermana le encantaron los cruasanes. Ahora quiere conocerte. |
+| Après la boutique | Je me débrouille | My sister loved the bread. Now she wants to meet you. | Ma sœur a adoré le pain. Maintenant, elle veut te rencontrer. | A mi hermana le encantó el pan. Ahora quiere conocerte. |
 | Le lendemain | Je débute | Tea? Yes, please! | Du thé ? Oui, volontiers ! | ¿Té? ¡Sí, por favor! |
-| Le lendemain | Je me débrouille | Come round for tea one day. I'll tell you about Arthur's dancing. | Passez prendre le thé un jour. Je vous raconterai comment Arthur dansait. | Ven a tomar el té un día. Te contaré cómo bailaba Arthur. |
+| Le lendemain | Je me débrouille | Come round for tea one day. I'll tell you about Arthur's dancing. | Passe prendre le thé un jour. Je te raconterai comment Arthur dansait. | Ven a tomar el té un día. Te contaré cómo bailaba Arthur. |
 | Le soir | Je débute | My bus is here. Bye! | Mon bus est là. Au revoir ! | Llegó mi autobús. ¡Adiós! |
 | Le soir | Je me débrouille | I'd better run, that's the last bus. Well, walk quickly. | Il faut que je coure, c'est le dernier bus. Enfin, que je marche vite. | Tengo que correr, es el último autobús. Bueno, caminar rápido. |
 
@@ -83,12 +83,12 @@
 
 | Moment | Niveau | Anglais | Aide en français | Aide en espagnol |
 | --- | --- | --- | --- | --- |
-| Au début | Je débute | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, buenos días! |
-| Au début | Je me débrouille | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, buenos días! |
+| Au début | Je débute | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, que tenga un buen día! |
+| Au début | Je me débrouille | Ah, good day to you! | Ah, bonne journée à vous ! | ¡Ah, que tenga un buen día! |
 | Après ses aveux | Je débute | I am so sorry about your suitcase. I talk too much… | Je suis vraiment désolé pour ta valise. Je parle trop… | Lamento mucho lo de tu maleta. Hablo demasiado… |
 | Après ses aveux | Je me débrouille | I am so sorry about your suitcase. I talk too much… | Je suis vraiment désolé pour ta valise. Je parle trop… | Lamento mucho lo de tu maleta. Hablo demasiado… |
-| Le soir | Je débute | Good day! | Bonne journée ! | ¡Buenos días! |
-| Le soir | Je me débrouille | Good day! | Bonne journée ! | ¡Buenos días! |
+| Le soir | Je débute | Good day! | Bonne journée ! | ¡Que tenga un buen día! |
+| Le soir | Je me débrouille | Good day! | Bonne journée ! | ¡Que tenga un buen día! |
 
 ## Mrs Brodie, la postière
 

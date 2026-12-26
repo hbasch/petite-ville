@@ -26,12 +26,12 @@
     [
      "¿La abuela Carmen? Pero ya murió, tía.",
      "Grandma Carmen? But she has died, Auntie.",
-     "Mamie Carmen ? Mais elle est morte, tía."
+     "Mamie Carmen ? Mais elle est morte, tata."
     ],
     [
      "¿La abuela Carmen? Pero ya murió, tía.",
      "Grandma Carmen? But she has died, Auntie.",
-     "Mamie Carmen ? Mais elle est morte, tía."
+     "Mamie Carmen ? Mais elle est morte, tata."
     ]
    ]
   },
@@ -640,12 +640,12 @@
    "niveaux": [
     [
      "No. Cantaba en la plaza, con don Leo. Un día él se fue, y ella no cantó más aquí.",
-     "No. She sang on the square, with Don Leo. One day he left, and she never sang here again.",
+     "No. She sang on the square, with don Leo. One day he left, and she never sang here again.",
      "Non. Elle chantait sur la place, avec don Leo. Un jour, il est parti, et elle n'a plus chanté ici."
     ],
     [
      "No, cantaba en la plaza con don Leo. Un día él se fue sin avisar, y ella dejó de cantar aquí.",
-     "No, she sang on the square with Don Leo. One day he left without a word, and she stopped singing here.",
+     "No, she sang on the square with don Leo. One day he left without a word, and she stopped singing here.",
      "Non, elle chantait sur la place avec don Leo. Un jour, il est parti sans prévenir, et elle a cessé de chanter ici."
     ]
    ]
@@ -970,12 +970,12 @@
    "niveaux": [
     [
      "¡Para don Leo! Venga esta noche a la fonda, con la cinta.",
-     "For Don Leo! Come to the fonda tonight, with the tape.",
+     "For don Leo! Come to the fonda tonight, with the tape.",
      "Pour don Leo ! Venez ce soir à la fonda, avec la bande."
     ],
     [
      "¡Para don Leo! Venga esta noche a la fonda, con la cinta.",
-     "For Don Leo! Come to the fonda tonight, with the tape.",
+     "For don Leo! Come to the fonda tonight, with the tape.",
      "Pour don Leo ! Venez ce soir à la fonda, avec la bande."
     ]
    ]
@@ -1330,12 +1330,12 @@
    "niveaux": [
     [
      "Todos cometemos errores, don Ernesto.",
-     "We all make mistakes, Don Ernesto.",
+     "We all make mistakes, don Ernesto.",
      "On fait tous des erreurs, don Ernesto."
     ],
     [
      "Todos cometemos errores, don Ernesto.",
-     "We all make mistakes, Don Ernesto.",
+     "We all make mistakes, don Ernesto.",
      "On fait tous des erreurs, don Ernesto."
     ]
    ]
@@ -1660,12 +1660,12 @@
    "niveaux": [
     [
      "¡Gracias! Y salúdame a doña Carmen.",
-     "Thanks! And say hello to Doña Carmen for me.",
+     "Thanks! And say hello to doña Carmen for me.",
      "Merci ! Et salue doña Carmen pour moi."
     ],
     [
      "¡Gracias! Y salúdame a doña Carmen.",
-     "Thanks! And say hello to Doña Carmen for me.",
+     "Thanks! And say hello to doña Carmen for me.",
      "Merci ! Et salue doña Carmen pour moi."
     ]
    ]
@@ -1781,12 +1781,12 @@
     [
      "Tía, encontramos la página del mole.",
      "Auntie, we've found the mole page.",
-     "Tía, on a retrouvé la page du mole."
+     "Tata, on a retrouvé la page du mole."
     ],
     [
      "Tía, encontramos la página del mole.",
      "Auntie, we've found the mole page.",
-     "Tía, on a retrouvé la page du mole."
+     "Tata, on a retrouvé la page du mole."
     ]
    ]
   },
@@ -1810,12 +1810,12 @@
    "niveaux": [
     [
      "La tenía don Ernesto. Era una carta para don Leo.",
-     "Don Ernesto had it. It was a letter for Don Leo.",
+     "Don Ernesto had it. It was a letter for don Leo.",
      "C'est don Ernesto qui l'avait. C'était une lettre pour don Leo."
     ],
     [
      "La tenía don Ernesto. Era una carta para don Leo.",
-     "Don Ernesto had it. It was a letter for Don Leo.",
+     "Don Ernesto had it. It was a letter for don Leo.",
      "C'est don Ernesto qui l'avait. C'était une lettre pour don Leo."
     ]
    ]
@@ -1825,12 +1825,12 @@
    "niveaux": [
     [
      "La tenía don Leo. Era una carta para don Ernesto.",
-     "Don Leo had it. It was a letter for Don Ernesto.",
+     "Don Leo had it. It was a letter for don Ernesto.",
      "C'est don Leo qui l'avait. C'était une lettre pour don Ernesto."
     ],
     [
      "La tenía don Leo. Era una carta para don Ernesto.",
-     "Don Leo had it. It was a letter for Don Ernesto.",
+     "Don Leo had it. It was a letter for don Ernesto.",
      "C'est don Leo qui l'avait. C'était une lettre pour don Ernesto."
     ]
    ]
@@ -1840,12 +1840,12 @@
    "niveaux": [
     [
      "¿Mi mamá y don Ernesto? ¡No! ¿Al revés, no?",
-     "My mum and Don Ernesto? No! The other way round, right?",
+     "My mum and don Ernesto? No! The other way round, right?",
      "Ma maman et don Ernesto ? Non ! C'est l'inverse, non ?"
     ],
     [
      "¿Mi mamá y don Ernesto? ¡No! ¿Al revés, no?",
-     "My mum and Don Ernesto? No! The other way round, right?",
+     "My mum and don Ernesto? No! The other way round, right?",
      "Ma maman et don Ernesto ? Non ! C'est l'inverse, non ?"
     ]
    ]
@@ -1900,12 +1900,12 @@
    "niveaux": [
     [
      "Gracias, don Beto. Mire, es mi abuela.",
-     "Thank you, Don Beto. Look, this is my grandmother.",
+     "Thank you, don Beto. Look, this is my grandmother.",
      "Merci, don Beto. Regardez, c'est ma grand-mère."
     ],
     [
      "Gracias, don Beto. Mire, es mi abuela.",
-     "Thank you, Don Beto. Look, this is my grandmother.",
+     "Thank you, don Beto. Look, this is my grandmother.",
      "Merci, don Beto. Regardez, c'est ma grand-mère."
     ]
    ]
@@ -2125,12 +2125,12 @@
    "niveaux": [
     [
      "¿Para sus hijos? ¡Es para don Beto!",
-     "For their children? It's for Don Beto!",
+     "For their children? It's for don Beto!",
      "Pour leurs enfants ? C'est pour don Beto !"
     ],
     [
      "¿Para sus hijos? ¡Es para don Beto!",
-     "For their children? It's for Don Beto!",
+     "For their children? It's for don Beto!",
      "Pour leurs enfants ? C'est pour don Beto !"
     ]
    ]
@@ -2140,12 +2140,12 @@
    "niveaux": [
     [
      "¿Para don Beto? ¡Para ti, mi cielo!",
-     "For Don Beto? For you, my darling!",
+     "For don Beto? For you, my darling!",
      "Pour don Beto ? Pour toi, mon cœur !"
     ],
     [
      "¿Para don Beto? ¡Para ti, mi cielo!",
-     "For Don Beto? For you, my darling!",
+     "For don Beto? For you, my darling!",
      "Pour don Beto ? Pour toi, mon cœur !"
     ]
    ]
@@ -2546,12 +2546,12 @@
     [
      "Tú, mi cielo.",
      "You, my darling.",
-     "Toi, mon trésor."
+     "Toi, mon cœur."
     ],
     [
      "Tú, mi cielo.",
      "You, my darling.",
-     "Toi, mon trésor."
+     "Toi, mon cœur."
     ]
    ]
   },
@@ -2762,7 +2762,7 @@
     ],
     [
      "El azúcar de las calaveras es de don Beto. Con él no regateo.",
-     "The sugar for the skulls comes from Don Beto. I don't haggle with him.",
+     "The sugar for the skulls comes from don Beto. I don't haggle with him.",
      "Le sucre des crânes vient de chez don Beto. Avec lui, je ne marchande pas."
     ]
    ],

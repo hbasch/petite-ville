@@ -50,7 +50,7 @@
 | Toi | Es bonito. Pero… ¿dónde está la cama? | It's nice. But… where's the bed? | Elle est jolie. Mais… où est le lit ? |
 | Lupita | La vendí hace años. Te dejo una cobija bien calientita. | I sold it years ago. I'll leave you a nice warm blanket. | Je l'ai vendu il y a des années. Je te laisse une couverture bien chaude. |
 | Toi | Con eso me basta. Gracias, tía. Que descanses. | That's enough for me. Thank you, auntie. Rest well. | Ça me suffit. Merci, tata. Repose-toi bien. |
-| Lupita | Que descanses, mi cielo. Abrimos a las ocho. | Rest well, my darling. We open at eight. | Repose-toi bien, mon trésor. On ouvre à huit heures. |
+| Lupita | Que descanses, mi cielo. Abrimos a las ocho. | Rest well, my darling. We open at eight. | Repose-toi bien, mon cœur. On ouvre à huit heures. |
 
 ## 5. El mercado
 
@@ -77,7 +77,7 @@
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
 | Doña Meche | Buenos días. ¿Me das dos tacos, por favor? Tengo prisa. | Good morning. Can I have two tacos, please? I'm in a hurry. | Bonjour. Tu me mets deux tacos, s'il te plaît ? Je suis pressée. |
-| Lupita (erreur) | Te pidió dos, mi cielo. ¡Dos! | She asked you for two, my darling. Two! | Elle t'en a demandé deux, mon trésor. Deux ! |
+| Lupita (erreur) | Te pidió dos, mi cielo. ¡Dos! | She asked you for two, my darling. Two! | Elle t'en a demandé deux, mon cœur. Deux ! |
 | Toi | Aquí están sus dos tacos, señora. | Here are your two tacos, ma'am. | Voici vos deux tacos, madame. |
 | Doña Meche | ¿Y no hay salsa? La roja me hace llorar. Mejor la verde. | And there's no salsa? The red one makes me cry. The green one's better. | Et il n'y a pas de salsa ? La rouge me fait pleurer. Plutôt la verte. |
 | Toi | Aquí tiene la verde. ¡Buen provecho! | Here's the green one. Enjoy your meal! | Voici la verte. Bon appétit ! |
@@ -134,7 +134,7 @@
 | Toi | Tía, encontré esta carta en el cuaderno. ¿Qué es? | Auntie, I found this letter in the notebook. What is it? | Tata, j'ai trouvé cette lettre dans le cahier. C'est quoi ? |
 | Lupita | Nada, nada. Puro papeleo. | Nothing, nothing. Just paperwork. | Rien, rien. De la paperasse. |
 | Toi | Aquí dice que debemos tres mil pesos. | It says here that we owe three thousand pesos. | C'est écrit qu'on doit trois mille pesos. |
-| Lupita | Mañana hablamos, mi cielo. Hoy fue un buen día. | We'll talk tomorrow, my darling. Today was a good day. | On en parle demain, mon trésor. Aujourd'hui, c'était une belle journée. |
+| Lupita | Mañana hablamos, mi cielo. Hoy fue un buen día. | We'll talk tomorrow, my darling. Today was a good day. | On en parle demain, mon cœur. Aujourd'hui, c'était une belle journée. |
 | Toi | ¿Y la mujer de la foto? Se parece a mí. | And the woman in the photo? She looks like me. | Et la femme sur la photo ? Elle me ressemble. |
 | Lupita | Es tu abuela. Esta fonda era su sueño. | She's your grandmother. This fonda was her dream. | C'est ta grand-mère. Cette fonda, c'était son rêve. |
 

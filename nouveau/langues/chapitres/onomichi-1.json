@@ -1,0 +1,3607 @@
+{
+ "langue": "ja",
+ "aides": [
+  "fr",
+  "en",
+  "es"
+ ],
+ "repliques": {
+  "1.1": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "こんにちは！",
+     "Bonjour !",
+     "Hello!",
+     "¡Hola!",
+     "Konnichiwa!"
+    ]
+   ]
+  },
+  "1.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "こんにちは！",
+     "Bonjour !",
+     "Hello!",
+     "¡Hola!",
+     "Konnichiwa!"
+    ]
+   ]
+  },
+  "1.3": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "わたしは マヤです。お名前は？",
+     "Je m'appelle Maya. Et toi ?",
+     "I'm Maya. And your name?",
+     "Me llamo Maya. ¿Y tú?",
+     "Watashi wa Maya desu. O-namae wa?"
+    ]
+   ]
+  },
+  "1.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{n}です。",
+     "Je m'appelle {n}.",
+     "I'm {n}.",
+     "Me llamo {n}.",
+     "{n} desu."
+    ]
+   ]
+  },
+  "1.5": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "どこから 来ましたか？",
+     "D'où viens-tu ?",
+     "Where are you from?",
+     "¿De dónde vienes?",
+     "Doko kara kimashita ka?"
+    ]
+   ]
+  },
+  "1.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "{国}から 来ました。",
+     "Je viens de {pays}.",
+     "I come from {country}.",
+     "Vengo de {país}.",
+     "{国} kara kimashita."
+    ]
+   ]
+  },
+  "1.7": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "ようこそ、おのみちへ！",
+     "Bienvenue à Onomichi !",
+     "Welcome to Onomichi!",
+     "¡Te damos la bienvenida a Onomichi!",
+     "Yōkoso, Onomichi e!"
+    ]
+   ]
+  },
+  "1.8": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "それは {n}さんの かさですか？",
+     "C'est ton parapluie, ça ?",
+     "Is that your umbrella?",
+     "¿Ese paraguas es tuyo?",
+     "Sore wa {n}-san no kasa desu ka?"
+    ]
+   ]
+  },
+  "1.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いいえ、駅の かさです。",
+     "Non, c'est un parapluie de la gare.",
+     "No, it's from the station.",
+     "No, es un paraguas de la estación.",
+     "Iie, eki no kasa desu."
+    ]
+   ]
+  },
+  "1.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとう、マヤさん！",
+     "Merci, Maya !",
+     "Thank you, Maya!",
+     "¡Gracias, Maya!",
+     "Arigatō, Maya-san!"
+    ]
+   ]
+  },
+  "2.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ただいま！",
+     "C'est moi, me voilà à la maison !",
+     "I'm home!",
+     "¡Ya estoy en casa!",
+     "Tadaima!"
+    ]
+   ]
+  },
+  "2.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "……いらっしゃいませ。",
+     "… Bienvenue à l'auberge.",
+     "…Welcome to the inn.",
+     "… Bienvenida sea la visita.",
+     "… Irasshaimase."
+    ]
+   ]
+  },
+  "2.3": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "くつを ぬいで ください。",
+     "Enlève tes chaussures, s'il te plaît.",
+     "Please take off your shoes.",
+     "Quítate los zapatos, por favor.",
+     "Kutsu o nuide kudasai."
+    ]
+   ]
+  },
+  "2.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "スリッパを どうぞ。",
+     "Voilà des chaussons.",
+     "Here, have some slippers.",
+     "Aquí tienes unas zapatillas.",
+     "Surippa o dōzo."
+    ]
+   ]
+  },
+  "2.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "いいえ、スリッパです。",
+     "Non, les chaussons.",
+     "No, the slippers.",
+     "No, las zapatillas.",
+     "Iie, surippa desu."
+    ]
+   ]
+  },
+  "2.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "お茶を 飲みますか？",
+     "Tu bois du thé ?",
+     "Would you like some tea?",
+     "¿Tomas té?",
+     "O-cha o nomimasu ka?"
+    ]
+   ]
+  },
+  "2.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、お願いします。",
+     "Oui, s'il vous plaît.",
+     "Yes, please.",
+     "Sí, por favor.",
+     "Hai, onegai shimasu."
+    ]
+   ]
+  },
+  "2.8": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "はい、どうぞ。",
+     "Tiens, voilà.",
+     "Here you are.",
+     "Aquí tienes.",
+     "Hai, dōzo."
+    ]
+   ]
+  },
+  "2.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いいえ、けっこうです。",
+     "Non, merci.",
+     "No, thank you.",
+     "No, gracias.",
+     "Iie, kekkō desu."
+    ]
+   ]
+  },
+  "2.10": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "じゃあ、水を どうぞ。",
+     "Alors, voilà de l'eau.",
+     "Then have some water.",
+     "Entonces, aquí tienes agua.",
+     "Jā, mizu o dōzo."
+    ]
+   ]
+  },
+  "2.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは 何ですか？",
+     "Qu'est-ce que c'est ?",
+     "What is this?",
+     "¿Qué es esto?",
+     "Kore wa nan desu ka?"
+    ]
+   ]
+  },
+  "2.12": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "まねきねこです。とても 古いです。",
+     "C'est un chat porte-bonheur. Il est très vieux.",
+     "It's a lucky cat. It's very old.",
+     "Es un gato de la suerte. Es muy viejo.",
+     "Maneki-neko desu. Totemo furui desu."
+    ]
+   ]
+  },
+  "2.13": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "へやは 二階です。",
+     "Ta chambre est au premier étage.",
+     "Your room is upstairs.",
+     "Tu habitación está en el primer piso.",
+     "Heya wa nikai desu."
+    ]
+   ]
+  },
+  "2.14": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとうございます！",
+     "Merci beaucoup !",
+     "Thank you very much!",
+     "¡Muchas gracias!",
+     "Arigatō gozaimasu!"
+    ]
+   ]
+  },
+  "3.1": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "もしもし？……もしもし？",
+     "Allô ?… Allô ?",
+     "Hello?… Hello?",
+     "¿Diga?… ¿Diga?",
+     "Moshi moshi?… Moshi moshi?"
+    ]
+   ]
+  },
+  "3.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "おやすみなさい。",
+     "Bonne nuit.",
+     "Good night.",
+     "Buenas noches.",
+     "Oyasumi nasai."
+    ]
+   ]
+  },
+  "3.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "だれですか？",
+     "Qui est-ce ?",
+     "Who is it?",
+     "¿Quién es?",
+     "Dare desu ka?"
+    ]
+   ]
+  },
+  "3.4": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "わかりません。毎晩、九時に 電話が 来ます。",
+     "Je ne sais pas. Tous les soirs, à neuf heures, le téléphone sonne.",
+     "I don't know. Every evening at nine, the phone rings.",
+     "No lo sé. Todas las noches, a las nueve, suena el teléfono.",
+     "Wakarimasen. Maiban, ku-ji ni denwa ga kimasu."
+    ]
+   ]
+  },
+  "3.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "毎晩ですか？",
+     "Tous les soirs ?",
+     "Every evening?",
+     "¿Todas las noches?",
+     "Maiban desu ka?"
+    ]
+   ]
+  },
+  "3.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "はい。でも、だれも 話しません。",
+     "Oui. Mais personne ne parle.",
+     "Yes. But nobody speaks.",
+     "Sí. Pero nadie habla.",
+     "Hai. Demo, dare mo hanashimasen."
+    ]
+   ]
+  },
+  "3.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "おやすみなさい、{n}さん。",
+     "Bonne nuit, {n}.",
+     "Good night, {n}.",
+     "Buenas noches, {n}.",
+     "Oyasumi nasai, {n}-san."
+    ]
+   ]
+  },
+  "3.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "おやすみなさい！",
+     "Bonne nuit !",
+     "Good night!",
+     "¡Buenas noches!",
+     "Oyasumi nasai!"
+    ]
+   ]
+  },
+  "4.1": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "いらっしゃいませ！何に しますか？",
+     "Bienvenue ! Qu'est-ce que tu prends ?",
+     "Welcome! What will you have?",
+     "¡Hola, pasa! ¿Qué vas a tomar?",
+     "Irasshaimase! Nani ni shimasu ka?"
+    ]
+   ]
+  },
+  "4.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ラーメンを ください。",
+     "Des ramen, s'il vous plaît.",
+     "Ramen, please.",
+     "Ramen, por favor.",
+     "Rāmen o kudasai."
+    ]
+   ]
+  },
+  "4.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "おにぎりを 二つ ください。",
+     "Deux boules de riz, s'il vous plaît.",
+     "Two rice balls, please.",
+     "Dos bolas de arroz, por favor.",
+     "Onigiri o futatsu kudasai."
+    ]
+   ]
+  },
+  "4.4": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "はい、どうぞ！",
+     "Voilà !",
+     "Here you go!",
+     "¡Aquí tienes!",
+     "Hai, dōzo!"
+    ]
+   ]
+  },
+  "4.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いただきます！",
+     "Bon appétit !",
+     "Let's eat!",
+     "¡Buen provecho!",
+     "Itadakimasu!"
+    ]
+   ]
+  },
+  "4.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "とても おいしいです！いくらですか？",
+     "C'est très bon ! C'est combien ?",
+     "It's delicious! How much is it?",
+     "¡Está muy rico! ¿Cuánto es?",
+     "Totemo oishii desu! Ikura desu ka?"
+    ]
+   ]
+  },
+  "4.7": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "六百円です。",
+     "Six cents yens.",
+     "Six hundred yen.",
+     "Seiscientos yenes.",
+     "Roppyaku en desu."
+    ]
+   ]
+  },
+  "4.8": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "いいえ、六百円です。",
+     "Non, six cents yens.",
+     "No, six hundred yen.",
+     "No, seiscientos yenes.",
+     "Iie, roppyaku en desu."
+    ]
+   ]
+  },
+  "4.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは たけしさんの かさですか？",
+     "C'est votre parapluie, ça ?",
+     "Is this your umbrella?",
+     "¿Este paraguas es suyo?",
+     "Kore wa Takeshi-san no kasa desu ka?"
+    ]
+   ]
+  },
+  "4.10": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "いいえ、わたしのじゃ ありません。",
+     "Non, il n'est pas à moi.",
+     "No, it isn't mine.",
+     "No, no es mío.",
+     "Iie, watashi no ja arimasen."
+    ]
+   ]
+  },
+  "4.11": {
+   "qui": "tom",
+   "niveaux": [
+    [
+     "去年、さくらさんに かりました。雨の 日でした。",
+     "L'an dernier, Sakura me l'a prêté. C'était un jour de pluie.",
+     "Last year I borrowed it from Sakura. It was a rainy day.",
+     "El año pasado me lo prestó Sakura. Era un día de lluvia.",
+     "Kyonen, Sakura-san ni karimashita. Ame no hi deshita."
+    ]
+   ]
+  },
+  "4.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ごちそうさまでした！",
+     "Merci pour ce bon repas !",
+     "Thank you for the meal!",
+     "¡Gracias por la comida!",
+     "Gochisōsama deshita!"
+    ]
+   ]
+  },
+  "5.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "すみません、さくらさんですか？",
+     "Excusez-moi, vous êtes Sakura ?",
+     "Excuse me, are you Sakura?",
+     "Perdone, ¿es usted Sakura?",
+     "Sumimasen, Sakura-san desu ka?"
+    ]
+   ]
+  },
+  "5.2": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "はい、さくらです！何色が 好きですか？",
+     "Oui, c'est moi ! Quelle couleur aimes-tu ?",
+     "Yes, I'm Sakura! What colour do you like?",
+     "¡Sí, soy Sakura! ¿Qué color te gusta?",
+     "Hai, Sakura desu! Naniiro ga suki desu ka?"
+    ]
+   ]
+  },
+  "5.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "赤が 好きです。",
+     "J'aime le rouge.",
+     "I like red.",
+     "Me gusta el rojo.",
+     "Aka ga suki desu."
+    ]
+   ]
+  },
+  "5.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "白が 好きです。",
+     "J'aime le blanc.",
+     "I like white.",
+     "Me gusta el blanco.",
+     "Shiro ga suki desu."
+    ]
+   ]
+  },
+  "5.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "青が 好きです。",
+     "J'aime le bleu.",
+     "I like blue.",
+     "Me gusta el azul.",
+     "Ao ga suki desu."
+    ]
+   ]
+  },
+  "5.6": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "わたしも 好きです！",
+     "Moi aussi !",
+     "Me too!",
+     "¡A mí también!",
+     "Watashi mo suki desu!"
+    ]
+   ]
+  },
+  "5.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは さくらさんの かさですか？",
+     "C'est votre parapluie, ça ?",
+     "Is this your umbrella?",
+     "¿Este paraguas es suyo?",
+     "Kore wa Sakura-san no kasa desu ka?"
+    ]
+   ]
+  },
+  "5.8": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "いいえ。でも、この ねこは わたしの 絵です！",
+     "Non. Mais ce chat, c'est mon dessin !",
+     "No. But this cat is my drawing!",
+     "No. ¡Pero este gato es un dibujo mío!",
+     "Iie. Demo, kono neko wa watashi no e desu!"
+    ]
+   ]
+  },
+  "5.9": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "三年前、もり先生に かりました。",
+     "Il y a trois ans, le professeur Mori me l'a prêté.",
+     "Three years ago I borrowed it from Mr Mori.",
+     "Hace tres años me lo prestó el profesor Mori.",
+     "San-nen mae, Mori-sensei ni karimashita."
+    ]
+   ]
+  },
+  "5.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "雨の 日でしたか？",
+     "C'était un jour de pluie ?",
+     "Was it a rainy day?",
+     "¿Era un día de lluvia?",
+     "Ame no hi deshita ka?"
+    ]
+   ]
+  },
+  "5.11": {
+   "qui": "fiona",
+   "niveaux": [
+    [
+     "はい、大雨でした！",
+     "Oui, il pleuvait à verse !",
+     "Yes, it was pouring!",
+     "¡Sí, llovía a cántaros!",
+     "Hai, ōame deshita!"
+    ]
+   ]
+  },
+  "5.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとうございます、さくらさん！",
+     "Merci beaucoup, Sakura !",
+     "Thank you very much, Sakura!",
+     "¡Muchas gracias, Sakura!",
+     "Arigatō gozaimasu, Sakura-san!"
+    ]
+   ]
+  },
+  "6.1": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "こんにちは。日本語を 勉強していますか？",
+     "Bonjour. Tu étudies le japonais ?",
+     "Hello. Are you studying Japanese?",
+     "Hola. ¿Estudias japonés?",
+     "Konnichiwa. Nihongo o benkyō shite imasu ka?"
+    ]
+   ]
+  },
+  "6.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、勉強しています。",
+     "Oui, je l'étudie.",
+     "Yes, I am.",
+     "Sí, lo estudio.",
+     "Hai, benkyō shite imasu."
+    ]
+   ]
+  },
+  "6.3": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "むずかしいですか？",
+     "C'est difficile ?",
+     "Is it difficult?",
+     "¿Es difícil?",
+     "Muzukashii desu ka?"
+    ]
+   ]
+  },
+  "6.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、むずかしいです。",
+     "Oui, c'est difficile.",
+     "Yes, it's difficult.",
+     "Sí, es difícil.",
+     "Hai, muzukashii desu."
+    ]
+   ]
+  },
+  "6.5": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "ゆっくり、ゆっくり。",
+     "Doucement, doucement.",
+     "Slowly, slowly.",
+     "Poco a poco.",
+     "Yukkuri, yukkuri."
+    ]
+   ]
+  },
+  "6.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いいえ、おもしろいです！",
+     "Non, c'est intéressant !",
+     "No, it's interesting!",
+     "¡No, es interesante!",
+     "Iie, omoshiroi desu!"
+    ]
+   ]
+  },
+  "6.7": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "すばらしい！",
+     "Magnifique !",
+     "Wonderful!",
+     "¡Magnífico!",
+     "Subarashii!"
+    ]
+   ]
+  },
+  "6.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "先生、これは だれの かさですか？",
+     "Professeur, à qui est ce parapluie ?",
+     "Sir, whose umbrella is this?",
+     "Profesor, ¿de quién es este paraguas?",
+     "Sensei, kore wa dare no kasa desu ka?"
+    ]
+   ]
+  },
+  "6.9": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "わかりません。五年前、げんさんに かりました。",
+     "Je ne sais pas. Il y a cinq ans, Gen-san me l'a prêté.",
+     "I don't know. Five years ago I borrowed it from Gen-san.",
+     "No lo sé. Hace cinco años me lo prestó Gen-san.",
+     "Wakarimasen. Go-nen mae, Gen-san ni karimashita."
+    ]
+   ]
+  },
+  "6.10": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "見て ください。ここに 名前が ありました。",
+     "Regarde. Ici, il y avait un nom.",
+     "Look. There was a name here.",
+     "Mira. Aquí había un nombre.",
+     "Mite kudasai. Koko ni namae ga arimashita."
+    ]
+   ]
+  },
+  "6.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "だれの 名前ですか？",
+     "Le nom de qui ?",
+     "Whose name?",
+     "¿El nombre de quién?",
+     "Dare no namae desu ka?"
+    ]
+   ]
+  },
+  "6.12": {
+   "qui": "pemberton",
+   "niveaux": [
+    [
+     "紙が ありません。わかりません。",
+     "Le papier n'est plus là. Je ne sais pas.",
+     "The paper is gone. I don't know.",
+     "El papel ya no está. No lo sé.",
+     "Kami ga arimasen. Wakarimasen."
+    ]
+   ]
+  },
+  "6.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとうございます、先生！",
+     "Merci beaucoup, professeur !",
+     "Thank you very much, sir!",
+     "¡Muchas gracias, profesor!",
+     "Arigatō gozaimasu, sensei!"
+    ]
+   ]
+  },
+  "7.1": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "こんにちは！今日は 風が 強いです！",
+     "Bonjour ! Le vent est fort, aujourd'hui !",
+     "Hello! The wind is strong today!",
+     "¡Hola! ¡Hoy hace mucho viento!",
+     "Konnichiwa! Kyō wa kaze ga tsuyoi desu!"
+    ]
+   ]
+  },
+  "7.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "あ、かさ！",
+     "Ah, le parapluie !",
+     "Oh, the umbrella!",
+     "¡Ay, el paraguas!",
+     "A, kasa!"
+    ]
+   ]
+  },
+  "7.3": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "はい、どうぞ。だいじょうぶですか？",
+     "Tiens, le voilà. Ça va ?",
+     "Here you are. Are you all right?",
+     "Toma, aquí está. ¿Estás bien?",
+     "Hai, dōzo. Daijōbu desu ka?"
+    ]
+   ]
+  },
+  "7.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、だいじょうぶです。",
+     "Oui, ça va.",
+     "Yes, I'm fine.",
+     "Sí, estoy bien.",
+     "Hai, daijōbu desu."
+    ]
+   ]
+  },
+  "7.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは げんさんの かさですか？",
+     "C'est votre parapluie, ça ?",
+     "Is this your umbrella?",
+     "¿Este paraguas es suyo?",
+     "Kore wa Gen-san no kasa desu ka?"
+    ]
+   ]
+  },
+  "7.6": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "いいえ。十年前、みどりさんに かりました。",
+     "Non. Il y a dix ans, Midori me l'a prêté.",
+     "No. Ten years ago I borrowed it from Midori.",
+     "No. Hace diez años me lo prestó Midori.",
+     "Iie. Jū-nen mae, Midori-san ni karimashita."
+    ]
+   ]
+  },
+  "7.7": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "あの日、花を 買いました。でも、雨でした。",
+     "Ce jour-là, j'avais acheté des fleurs. Mais il pleuvait.",
+     "That day I bought flowers. But it was raining.",
+     "Aquel día compré flores. Pero llovía.",
+     "Ano hi, hana o kaimashita. Demo, ame deshita."
+    ]
+   ]
+  },
+  "7.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "だれの 花ですか？",
+     "Des fleurs pour qui ?",
+     "Who were the flowers for?",
+     "¿Para quién eran las flores?",
+     "Dare no hana desu ka?"
+    ]
+   ]
+  },
+  "7.9": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "みどりさんの 花です……。",
+     "Des fleurs pour Midori…",
+     "They were for Midori…",
+     "Eran para Midori…",
+     "Midori-san no hana desu…."
+    ]
+   ]
+  },
+  "7.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "すてきですね！",
+     "C'est beau !",
+     "How lovely!",
+     "¡Qué bonito!",
+     "Suteki desu ne!"
+    ]
+   ]
+  },
+  "7.11": {
+   "qui": "leo",
+   "niveaux": [
+    [
+     "だめ、だめ！ひみつです！",
+     "Chut, chut ! C'est un secret !",
+     "No, no! It's a secret!",
+     "¡No, no! ¡Es un secreto!",
+     "Dame, dame! Himitsu desu!"
+    ]
+   ]
+  },
+  "8.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "先生、ねこの 足が いたいです。",
+     "Docteur, le chat a mal à la patte.",
+     "Doctor, the cat's paw hurts.",
+     "Doctor, al gato le duele la pata.",
+     "Sensei, neko no ashi ga itai desu."
+    ]
+   ]
+  },
+  "8.2": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "はい。ねこの 名前は 何ですか？",
+     "Voyons. Comment s'appelle le chat ?",
+     "Let's see. What's the cat's name?",
+     "Vamos a ver. ¿Cómo se llama el gato?",
+     "Hai. Neko no namae wa nan desu ka?"
+    ]
+   ]
+  },
+  "8.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ハルです。",
+     "Il s'appelle Haru.",
+     "It's Haru.",
+     "Se llama Haru.",
+     "Haru desu."
+    ]
+   ]
+  },
+  "8.4": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "ハル、だいじょうぶ、だいじょうぶ。",
+     "Haru, ça va aller, ça va aller.",
+     "Haru, it's all right, it's all right.",
+     "Haru, tranquilo, no pasa nada.",
+     "Haru, daijōbu, daijōbu."
+    ]
+   ]
+  },
+  "8.5": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "はい！もう いたくないです。",
+     "Voilà ! Il n'a plus mal.",
+     "There! It doesn't hurt any more.",
+     "¡Ya está! Ya no le duele.",
+     "Hai! Mō itakunai desu."
+    ]
+   ]
+  },
+  "8.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いい 名前ですね。",
+     "C'est un joli nom.",
+     "It's a nice name.",
+     "Es un nombre bonito.",
+     "Ii namae desu ne."
+    ]
+   ]
+  },
+  "8.7": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "はい。でも、ウメさんの ねこは みんな ハルです。",
+     "Oui. Mais tous les chats d'Ume s'appellent Haru.",
+     "Yes. But all of Ume's cats are called Haru.",
+     "Sí. Pero todos los gatos de Ume se llaman Haru.",
+     "Hai. Demo, Ume-san no neko wa minna Haru desu."
+    ]
+   ]
+  },
+  "8.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "みんなですか？",
+     "Tous ?",
+     "All of them?",
+     "¿Todos?",
+     "Minna desu ka?"
+    ]
+   ]
+  },
+  "8.9": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "はい、三十年です。ハル、ハル、ハル！",
+     "Oui, depuis trente ans. Haru, Haru, Haru !",
+     "Yes, for thirty years. Haru, Haru, Haru!",
+     "Sí, desde hace treinta años. ¡Haru, Haru, Haru!",
+     "Hai, sanjū-nen desu. Haru, Haru, Haru!"
+    ]
+   ]
+  },
+  "8.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "どうしてですか？",
+     "Pourquoi ?",
+     "Why?",
+     "¿Por qué?",
+     "Dōshite desu ka?"
+    ]
+   ]
+  },
+  "8.11": {
+   "qui": "okafor",
+   "niveaux": [
+    [
+     "わかりません。ウメさんは 話しません。",
+     "Je ne sais pas. Ume n'en parle jamais.",
+     "I don't know. Ume doesn't talk about it.",
+     "No lo sé. Ume no habla de eso.",
+     "Wakarimasen. Ume-san wa hanashimasen."
+    ]
+   ]
+  },
+  "8.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとうございました、先生！",
+     "Merci pour tout, docteur !",
+     "Thank you for everything, doctor!",
+     "¡Gracias por todo, doctor!",
+     "Arigatō gozaimashita, sensei!"
+    ]
+   ]
+  },
+  "9.1": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "いらっしゃいませ！何に しますか？",
+     "Bienvenue ! Qu'est-ce qu'il te faut ?",
+     "Welcome! What would you like?",
+     "¡Hola, pasa! ¿Qué te pongo?",
+     "Irasshaimase! Nani ni shimasu ka?"
+    ]
+   ]
+  },
+  "9.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "トマトを 一つと、レモンを 三つ ください。",
+     "Une tomate et trois citrons, s'il vous plaît.",
+     "One tomato and three lemons, please.",
+     "Un tomate y tres limones, por favor.",
+     "Tomato o hitotsu to, remon o mittsu kudasai."
+    ]
+   ]
+  },
+  "9.3": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "いいえ、トマトを 一つと、レモンを 三つです。",
+     "Non, une tomate et trois citrons.",
+     "No, one tomato and three lemons.",
+     "No, un tomate y tres limones.",
+     "Iie, tomato o hitotsu to, remon o mittsu desu."
+    ]
+   ]
+  },
+  "9.4": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "五百円です。",
+     "Cinq cents yens.",
+     "Five hundred yen.",
+     "Quinientos yenes.",
+     "Gohyaku en desu."
+    ]
+   ]
+  },
+  "9.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ちょっと 高いです……。",
+     "C'est un peu cher…",
+     "It's a bit expensive…",
+     "Es un poco caro…",
+     "Chotto takai desu…."
+    ]
+   ]
+  },
+  "9.6": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "じゃあ、四百円です！",
+     "Alors, quatre cents yens !",
+     "Four hundred yen, then!",
+     "¡Entonces, cuatrocientos yenes!",
+     "Jā, yonhyaku en desu!"
+    ]
+   ]
+  },
+  "9.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、どうぞ。",
+     "Voilà, tenez.",
+     "Here you are.",
+     "Aquí tiene.",
+     "Hai, dōzo."
+    ]
+   ]
+  },
+  "9.8": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "ありがとうございます！レモンを もう 一つ どうぞ！",
+     "Merci beaucoup ! Prends encore un citron !",
+     "Thank you very much! Have another lemon!",
+     "¡Muchas gracias! ¡Toma otro limón!",
+     "Arigatō gozaimasu! Remon o mō hitotsu dōzo!"
+    ]
+   ]
+  },
+  "9.9": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "あ、その かさ！二十年前、田中さんに かりました。",
+     "Oh, ce parapluie ! Il y a vingt ans, M. Tanaka me l'a prêté.",
+     "Oh, that umbrella! Twenty years ago I borrowed it from Mr Tanaka.",
+     "¡Ah, ese paraguas! Hace veinte años me lo prestó el señor Tanaka.",
+     "A, sono kasa! Nijū-nen mae, Tanaka-san ni karimashita."
+    ]
+   ]
+  },
+  "9.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "田中さんは だれですか？",
+     "Qui est M. Tanaka ?",
+     "Who is Mr Tanaka?",
+     "¿Quién es el señor Tanaka?",
+     "Tanaka-san wa dare desu ka?"
+    ]
+   ]
+  },
+  "9.11": {
+   "qui": "rosa",
+   "niveaux": [
+    [
+     "おまわりさんです。夜は ふみきりに います。",
+     "C'est l'agent de police. Le soir, il est au passage à niveau.",
+     "He's the police officer. In the evening he's at the level crossing.",
+     "Es el policía. Por la noche está en el paso a nivel.",
+     "Omawari-san desu. Yoru wa fumikiri ni imasu."
+    ]
+   ]
+  },
+  "9.12": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ありがとうございます、みどりさん！",
+     "Merci beaucoup, Midori !",
+     "Thank you very much, Midori!",
+     "¡Muchas gracias, Midori!",
+     "Arigatō gozaimasu, Midori-san!"
+    ]
+   ]
+  },
+  "10.1": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "こんばんは。何を していますか？",
+     "Bonsoir. Que fais-tu ?",
+     "Good evening. What are you doing?",
+     "Buenas noches. ¿Qué haces?",
+     "Konbanwa. Nani o shite imasu ka?"
+    ]
+   ]
+  },
+  "10.2": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "こんばんは。この かさを 見て ください。",
+     "Bonsoir. Regardez ce parapluie.",
+     "Good evening. Please look at this umbrella.",
+     "Buenas noches. Mire este paraguas.",
+     "Konbanwa. Kono kasa o mite kudasai."
+    ]
+   ]
+  },
+  "10.3": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "……今、何時ですか？",
+     "… Quelle heure est-il ?",
+     "…What time is it?",
+     "… ¿Qué hora es?",
+     "… Ima, nanji desu ka?"
+    ]
+   ]
+  },
+  "10.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "今、九時です。",
+     "Il est neuf heures.",
+     "It's nine o'clock.",
+     "Son las nueve.",
+     "Ima, ku-ji desu."
+    ]
+   ]
+  },
+  "10.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "今、七時です。",
+     "Il est sept heures.",
+     "It's seven o'clock.",
+     "Son las siete.",
+     "Ima, shichi-ji desu."
+    ]
+   ]
+  },
+  "10.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "今、十時です。",
+     "Il est dix heures.",
+     "It's ten o'clock.",
+     "Son las diez.",
+     "Ima, jū-ji desu."
+    ]
+   ]
+  },
+  "10.7": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "三十年前、駅に 女の子が いました。",
+     "Il y a trente ans, il y avait une petite fille à la gare.",
+     "Thirty years ago there was a little girl at the station.",
+     "Hace treinta años había una niña en la estación.",
+     "Sanjū-nen mae, eki ni onna no ko ga imashita."
+    ]
+   ]
+  },
+  "10.8": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "大雨でした。わたしは かさが ありませんでした。",
+     "Il pleuvait à verse. Moi, je n'avais pas de parapluie.",
+     "It was pouring. I didn't have an umbrella.",
+     "Llovía a cántaros. Yo no tenía paraguas.",
+     "Ōame deshita. Watashi wa kasa ga arimasen deshita."
+    ]
+   ]
+  },
+  "10.9": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "女の子は「どうぞ」と 言いました。",
+     "La petite fille a dit : « Tenez. »",
+     "The girl said, “Here you are.”",
+     "La niña dijo: «Tenga».",
+     "Onna no ko wa “dōzo” to iimashita."
+    ]
+   ]
+  },
+  "10.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "女の子の 名前は 何ですか？",
+     "Comment s'appelait la petite fille ?",
+     "What was the girl's name?",
+     "¿Cómo se llamaba la niña?",
+     "Onna no ko no namae wa nan desu ka?"
+    ]
+   ]
+  },
+  "10.11": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "わかりません。電車が 来ました。",
+     "Je ne sais pas. Le train est arrivé.",
+     "I don't know. The train came.",
+     "No lo sé. Llegó el tren.",
+     "Wakarimasen. Densha ga kimashita."
+    ]
+   ]
+  },
+  "10.12": {
+   "qui": "jones",
+   "niveaux": [
+    [
+     "だれですか？待って ください！",
+     "Qui est là ? Attends !",
+     "Who's there? Wait!",
+     "¿Quién anda ahí? ¡Espera!",
+     "Dare desu ka? Matte kudasai!"
+    ]
+   ]
+  },
+  "11.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "こんにちは、ソラくん！",
+     "Bonjour, Sora !",
+     "Hello, Sora!",
+     "¡Hola, Sora!",
+     "Konnichiwa, Sora-kun!"
+    ]
+   ]
+  },
+  "11.2": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "ぼくじゃ ありません！",
+     "Ce n'est pas moi !",
+     "It wasn't me!",
+     "¡Yo no he sido!",
+     "Boku ja arimasen!"
+    ]
+   ]
+  },
+  "11.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "それは 何ですか？",
+     "Qu'est-ce que c'est, ça ?",
+     "What's that?",
+     "¿Qué es eso?",
+     "Sore wa nan desu ka?"
+    ]
+   ]
+  },
+  "11.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いくらですか？",
+     "C'est combien ?",
+     "How much is it?",
+     "¿Cuánto es?",
+     "Ikura desu ka?"
+    ]
+   ]
+  },
+  "11.5": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "え？百円……？",
+     "Hein ? Cent yens… ?",
+     "Huh? A hundred yen…?",
+     "¿Eh? ¿Cien yenes…?",
+     "E? Hyaku en…?"
+    ]
+   ]
+  },
+  "11.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "おいしいですか？",
+     "C'est bon ?",
+     "Is it tasty?",
+     "¿Está rico?",
+     "Oishii desu ka?"
+    ]
+   ]
+  },
+  "11.7": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "食べません！紙です！",
+     "Ça ne se mange pas ! C'est du papier !",
+     "You can't eat it! It's paper!",
+     "¡No se come! ¡Es papel!",
+     "Tabemasen! Kami desu!"
+    ]
+   ]
+  },
+  "11.8": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "ごめんなさい。かさの 紙です。",
+     "Pardon. C'est le papier du parapluie.",
+     "I'm sorry. It's the paper from the umbrella.",
+     "Perdón. Es el papel del paraguas.",
+     "Gomen nasai. Kasa no kami desu."
+    ]
+   ]
+  },
+  "11.9": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "ぼくは ひらがなが わかります！これは「は」です。",
+     "Moi, je sais lire les hiragana ! Ça, c'est « ha ».",
+     "I can read hiragana! This is “ha”.",
+     "¡Yo sé leer hiragana! Esto es «ha».",
+     "Boku wa hiragana ga wakarimasu! Kore wa “ha” desu."
+    ]
+   ]
+  },
+  "11.10": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは 何ですか？",
+     "Et ça, qu'est-ce que c'est ?",
+     "And what's this?",
+     "Y esto, ¿qué es?",
+     "Kore wa nan desu ka?"
+    ]
+   ]
+  },
+  "11.11": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "「る」です。はい、どうぞ！",
+     "C'est « ru ». À toi !",
+     "It's “ru”. Your turn!",
+     "Es «ru». ¡Te toca!",
+     "“Ru” desu. Hai, dōzo!"
+    ]
+   ]
+  },
+  "11.12": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "いいえ、いいえ！",
+     "Non, non !",
+     "No, no!",
+     "¡No, no!",
+     "Iie, iie!"
+    ]
+   ]
+  },
+  "11.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "は……る……。はる！",
+     "Ha… ru… Haru !",
+     "Ha… ru… Haru!",
+     "Ha… ru… ¡Haru!",
+     "Ha… ru…. Haru!"
+    ]
+   ]
+  },
+  "11.14": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "ハル？ねこの 名前です！",
+     "Haru ? C'est le nom du chat !",
+     "Haru? That's the cat's name!",
+     "¿Haru? ¡Es el nombre del gato!",
+     "Haru? Neko no namae desu!"
+    ]
+   ]
+  },
+  "11.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "いいえ、女の子の 名前です！",
+     "Non, c'est le nom de la petite fille !",
+     "No, it's the little girl's name!",
+     "¡No, es el nombre de la niña!",
+     "Iie, onna no ko no namae desu!"
+    ]
+   ]
+  },
+  "12.1": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "みなさん、見て ください！",
+     "Regardez, tout le monde !",
+     "Look, everyone!",
+     "¡Mirad todos!",
+     "Minasan, mite kudasai!"
+    ]
+   ]
+  },
+  "12.2": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "いいえ、いいえ！",
+     "Non, non !",
+     "No, no!",
+     "¡No, no!",
+     "Iie, iie!"
+    ]
+   ]
+  },
+  "12.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はるさんの かさです。",
+     "C'est le parapluie de Haru.",
+     "It's Haru's umbrella.",
+     "Es el paraguas de Haru.",
+     "Haru-san no kasa desu."
+    ]
+   ]
+  },
+  "12.4": {
+   "qui": "maya",
+   "niveaux": [
+    [
+     "はるさんは だれですか？",
+     "Qui est Haru ?",
+     "Who is Haru?",
+     "¿Quién es Haru?",
+     "Haru-san wa dare desu ka?"
+    ]
+   ]
+  },
+  "12.5": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "はる……。わたしの まごです。",
+     "Haru… C'est ma petite-fille.",
+     "Haru… She's my granddaughter.",
+     "Haru… Es mi nieta.",
+     "Haru…. Watashi no mago desu."
+    ]
+   ]
+  },
+  "12.6": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はるさんは 今、どこに いますか？",
+     "Où est Haru, maintenant ?",
+     "Where is Haru now?",
+     "¿Dónde está Haru ahora?",
+     "Haru-san wa ima, doko ni imasu ka?"
+    ]
+   ]
+  },
+  "12.7": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "わかりません。もう 三十年です。",
+     "Je ne sais pas. Trente ans, déjà.",
+     "I don't know. Thirty years already.",
+     "No lo sé. Ya son treinta años.",
+     "Wakarimasen. Mō sanjū-nen desu."
+    ]
+   ]
+  },
+  "12.8": {
+   "qui": "thief",
+   "niveaux": [
+    [
+     "あ！かさの 中に 紙が あります！",
+     "Oh ! Il y a un papier dans le parapluie !",
+     "Oh! There's a paper inside the umbrella!",
+     "¡Anda! ¡Hay un papel dentro del paraguas!",
+     "A! Kasa no naka ni kami ga arimasu!"
+    ]
+   ]
+  },
+  "12.9": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "……もう おそいです。おやすみなさい。",
+     "… Il est tard. Bonne nuit.",
+     "…It's late. Good night.",
+     "… Ya es tarde. Buenas noches.",
+     "… Mō osoi desu. Oyasumi nasai."
+    ]
+   ]
+  },
+  "13.1": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "おはようございます、ウメさん！",
+     "Bonjour, Ume !",
+     "Good morning, Ume!",
+     "¡Buenos días, Ume!",
+     "Ohayō gozaimasu, Ume-san!"
+    ]
+   ]
+  },
+  "13.2": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "おはようございます、{n}さん。お茶を 飲みますか？",
+     "Bonjour, {n}. Tu bois du thé ?",
+     "Good morning, {n}. Would you like some tea?",
+     "Buenos días, {n}. ¿Tomas té?",
+     "Ohayō gozaimasu, {n}-san. O-cha o nomimasu ka?"
+    ]
+   ]
+  },
+  "13.3": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、お願いします。",
+     "Oui, s'il vous plaît.",
+     "Yes, please.",
+     "Sí, por favor.",
+     "Hai, onegai shimasu."
+    ]
+   ]
+  },
+  "13.4": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "六百円です。",
+     "Six cents yens.",
+     "Six hundred yen.",
+     "Seiscientos yenes.",
+     "Roppyaku en desu."
+    ]
+   ]
+  },
+  "13.5": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "おやすみなさい！",
+     "Bonne nuit !",
+     "Good night!",
+     "¡Buenas noches!",
+     "Oyasumi nasai!"
+    ]
+   ]
+  },
+  "13.6": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "おのみちは 好きですか？",
+     "Tu aimes Onomichi ?",
+     "Do you like Onomichi?",
+     "¿Te gusta Onomichi?",
+     "Onomichi wa suki desu ka?"
+    ]
+   ]
+  },
+  "13.7": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "はい、とても 好きです！",
+     "Oui, beaucoup !",
+     "Yes, very much!",
+     "¡Sí, mucho!",
+     "Hai, totemo suki desu!"
+    ]
+   ]
+  },
+  "13.8": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "今、九時です。",
+     "Il est neuf heures.",
+     "It's nine o'clock.",
+     "Son las nueve.",
+     "Ima, ku-ji desu."
+    ]
+   ]
+  },
+  "13.9": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "わたしのじゃ ありません。",
+     "Ce n'est pas à moi.",
+     "It isn't mine.",
+     "No es mío.",
+     "Watashi no ja arimasen."
+    ]
+   ]
+  },
+  "13.10": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "この 紙を 見て ください。",
+     "Regarde ce papier.",
+     "Look at this paper.",
+     "Mira este papel.",
+     "Kono kami o mite kudasai."
+    ]
+   ]
+  },
+  "13.11": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "これは 何ですか？",
+     "Qu'est-ce que c'est ?",
+     "What is this?",
+     "¿Qué es esto?",
+     "Kore wa nan desu ka?"
+    ]
+   ]
+  },
+  "13.12": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "はるの 地図です。",
+     "C'est une carte de Haru.",
+     "It's a map Haru drew.",
+     "Es un mapa de Haru.",
+     "Haru no chizu desu."
+    ]
+   ]
+  },
+  "13.13": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "ここは どこですか？",
+     "C'est où, ici ?",
+     "Where is this?",
+     "¿Dónde está esto?",
+     "Koko wa doko desu ka?"
+    ]
+   ]
+  },
+  "13.14": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "お寺です。山の 上です。",
+     "C'est le temple. En haut de la colline.",
+     "It's the temple. At the top of the hill.",
+     "Es el templo. En lo alto de la colina.",
+     "O-tera desu. Yama no ue desu."
+    ]
+   ]
+  },
+  "13.15": {
+   "qui": "joueur",
+   "niveaux": [
+    [
+     "行ってきます！",
+     "J'y vais, à tout à l'heure !",
+     "I'm off, see you later!",
+     "¡Me voy, hasta luego!",
+     "Itte kimasu!"
+    ]
+   ]
+  },
+  "13.16": {
+   "qui": "brodie",
+   "niveaux": [
+    [
+     "行ってらっしゃい、{n}さん。",
+     "À tout à l'heure, {n}. Reviens-nous vite.",
+     "See you later, {n}. Come back soon.",
+     "Hasta luego, {n}. Vuelve pronto.",
+     "Itterasshai, {n}-san."
+    ]
+   ]
+  }
+ },
+ "bavardages": {
+  "maya": [
+   [
+    [
+     "こんにちは！お元気ですか？",
+     "Bonjour ! Comment vas-tu ?",
+     "Hello! How are you?",
+     "¡Hola! ¿Cómo estás?",
+     "Konnichiwa! O-genki desu ka?"
+    ]
+   ],
+   [
+    [
+     "おのみちは ねこの 町です！",
+     "Onomichi est la ville des chats !",
+     "Onomichi is the town of cats!",
+     "¡Onomichi es la ciudad de los gatos!",
+     "Onomichi wa neko no machi desu!"
+    ]
+   ],
+   [
+    [
+     "こんばんは！海が きれいですね。",
+     "Bonsoir ! La mer est belle.",
+     "Good evening! The sea is beautiful.",
+     "¡Buenas noches! El mar está precioso.",
+     "Konbanwa! Umi ga kirei desu ne."
+    ]
+   ]
+  ],
+  "brodie": [
+   [
+    [
+     "お茶を どうぞ。",
+     "Prends un peu de thé.",
+     "Have some tea.",
+     "Toma un poco de té.",
+     "O-cha o dōzo."
+    ]
+   ],
+   [
+    [
+     "今日は いい 天気ですね。",
+     "Il fait beau, aujourd'hui.",
+     "Lovely weather today.",
+     "Hoy hace buen tiempo.",
+     "Kyō wa ii tenki desu ne."
+    ]
+   ],
+   [
+    [
+     "もう おそいです。おやすみなさい。",
+     "Il est tard. Bonne nuit.",
+     "It's late. Good night.",
+     "Ya es tarde. Buenas noches.",
+     "Mō osoi desu. Oyasumi nasai."
+    ]
+   ]
+  ],
+  "tom": [
+   [
+    [
+     "ラーメンは おいしいですよ！",
+     "Mes ramen sont délicieux !",
+     "My ramen is delicious!",
+     "¡Mi ramen está riquísimo!",
+     "Rāmen wa oishii desu yo!"
+    ]
+   ],
+   [
+    [
+     "今日も ラーメン、明日も ラーメン！",
+     "Des ramen aujourd'hui, des ramen demain !",
+     "Ramen today, ramen tomorrow!",
+     "¡Ramen hoy, ramen mañana!",
+     "Kyō mo rāmen, ashita mo rāmen!"
+    ]
+   ],
+   [
+    [
+     "こんばんは！何に しますか？",
+     "Bonsoir ! Qu'est-ce que tu prends ?",
+     "Good evening! What will you have?",
+     "¡Buenas noches! ¿Qué vas a tomar?",
+     "Konbanwa! Nani ni shimasu ka?"
+    ]
+   ]
+  ],
+  "fiona": [
+   [
+    [
+     "ねこが 好きですか？",
+     "Tu aimes les chats ?",
+     "Do you like cats?",
+     "¿Te gustan los gatos?",
+     "Neko ga suki desu ka?"
+    ]
+   ],
+   [
+    [
+     "わたしの ねこは 石です！",
+     "Mes chats sont en pierre !",
+     "My cats are made of stone!",
+     "¡Mis gatos son de piedra!",
+     "Watashi no neko wa ishi desu!"
+    ]
+   ],
+   [
+    [
+     "夜は ねこが たくさん います。",
+     "Le soir, il y a beaucoup de chats.",
+     "There are lots of cats in the evening.",
+     "Por la noche hay muchos gatos.",
+     "Yoru wa neko ga takusan imasu."
+    ]
+   ]
+  ],
+  "pemberton": [
+   [
+    [
+     "ゆっくり 見て ください。",
+     "Prends ton temps pour regarder.",
+     "Take your time looking around.",
+     "Mira con calma.",
+     "Yukkuri mite kudasai."
+    ]
+   ],
+   [
+    [
+     "この 本は とても おもしろいです。",
+     "Ce livre est très intéressant.",
+     "This book is very interesting.",
+     "Este libro es muy interesante.",
+     "Kono hon wa totemo omoshiroi desu."
+    ]
+   ],
+   [
+    [
+     "夜は 本を 読みます。",
+     "Le soir, je lis.",
+     "In the evening I read.",
+     "Por la noche leo.",
+     "Yoru wa hon o yomimasu."
+    ]
+   ]
+  ],
+  "leo": [
+   [
+    [
+     "今日は 魚が たくさん います！",
+     "Il y a beaucoup de poissons, aujourd'hui !",
+     "There are lots of fish today!",
+     "¡Hoy hay muchos peces!",
+     "Kyō wa sakana ga takusan imasu!"
+    ]
+   ],
+   [
+    [
+     "海は いいですね。",
+     "C'est beau, la mer.",
+     "The sea is a fine thing.",
+     "Qué bonito es el mar.",
+     "Umi wa ii desu ne."
+    ]
+   ],
+   [
+    [
+     "みどりさんは 元気ですか？",
+     "Est-ce que Midori va bien ?",
+     "Is Midori well?",
+     "¿Midori está bien?",
+     "Midori-san wa genki desu ka?"
+    ]
+   ]
+  ],
+  "okafor": [
+   [
+    [
+     "こんにちは！ねこは 元気ですか？",
+     "Bonjour ! Le chat va bien ?",
+     "Hello! Is the cat well?",
+     "¡Hola! ¿El gato está bien?",
+     "Konnichiwa! Neko wa genki desu ka?"
+    ]
+   ],
+   [
+    [
+     "水を たくさん 飲んで ください。",
+     "Bois beaucoup d'eau.",
+     "Drink plenty of water.",
+     "Bebe mucha agua.",
+     "Mizu o takusan nonde kudasai."
+    ]
+   ],
+   [
+    [
+     "もう おそいです。だいじょうぶですか？",
+     "Il est tard. Tout va bien ?",
+     "It's late. Is everything all right?",
+     "Es tarde. ¿Va todo bien?",
+     "Mō osoi desu. Daijōbu desu ka?"
+    ]
+   ]
+  ],
+  "rosa": [
+   [
+    [
+     "レモンは 一つ 百円です！",
+     "Les citrons sont à cent yens !",
+     "Lemons are a hundred yen each!",
+     "¡Los limones, a cien yenes cada uno!",
+     "Remon wa hitotsu hyaku en desu!"
+    ]
+   ],
+   [
+    [
+     "げんさんは いい 人ですね。",
+     "Gen-san est quelqu'un de bien.",
+     "Gen-san is a good man.",
+     "Gen-san es buena persona.",
+     "Gen-san wa ii hito desu ne."
+    ]
+   ],
+   [
+    [
+     "明日も 来て ください！",
+     "Reviens demain !",
+     "Come again tomorrow!",
+     "¡Vuelve mañana!",
+     "Ashita mo kite kudasai!"
+    ]
+   ]
+  ],
+  "jones": [
+   [
+    [
+     "電車が 来ます。待って ください。",
+     "Un train arrive. Attends.",
+     "A train is coming. Please wait.",
+     "Viene un tren. Espera.",
+     "Densha ga kimasu. Matte kudasai."
+    ]
+   ],
+   [
+    [
+     "雨の 日は かさを どうぞ。",
+     "Les jours de pluie, prends un parapluie.",
+     "On rainy days, take an umbrella.",
+     "Los días de lluvia, toma un paraguas.",
+     "Ame no hi wa kasa o dōzo."
+    ]
+   ],
+   [
+    [
+     "こんばんは。だいじょうぶですか？",
+     "Bonsoir. Tout va bien ?",
+     "Good evening. Is everything all right?",
+     "Buenas noches. ¿Va todo bien?",
+     "Konbanwa. Daijōbu desu ka?"
+    ]
+   ]
+  ],
+  "thief": [
+   [
+    [
+     "ぼくは ソラです！七さいです！",
+     "Je m'appelle Sora ! J'ai sept ans !",
+     "I'm Sora! I'm seven!",
+     "¡Me llamo Sora! ¡Tengo siete años!",
+     "Boku wa Sora desu! Nana-sai desu!"
+    ]
+   ],
+   [
+    [
+     "ひらがなは おもしろいです！",
+     "C'est amusant, les hiragana !",
+     "Hiragana is fun!",
+     "¡Los hiragana son divertidos!",
+     "Hiragana wa omoshiroi desu!"
+    ]
+   ],
+   [
+    [
+     "ねこが 二階に います！",
+     "Il y a un chat à l'étage !",
+     "There's a cat upstairs!",
+     "¡Hay un gato en el piso de arriba!",
+     "Neko ga nikai ni imasu!"
+    ]
+   ]
+  ],
+  "chat": [
+   [
+    [
+     "ニャー！",
+     "Miaou !",
+     "Meow!",
+     "¡Miau!",
+     "Nyā!"
+    ]
+   ],
+   [
+    [
+     "ニャー……。",
+     "Miaou…",
+     "Meow…",
+     "Miau…",
+     "Nyā…."
+    ]
+   ],
+   [
+    [
+     "ニャー、ニャー！",
+     "Miaou, miaou !",
+     "Meow, meow!",
+     "¡Miau, miau!",
+     "Nyā, nyā!"
+    ]
+   ]
+  ]
+ },
+ "selit": "*",
+ "mots": {
+  "こんにちは": [
+   "bonjour",
+   "hello",
+   "hola",
+   "konnichiwa"
+  ],
+  "こんばんは": [
+   "bonsoir",
+   "good evening",
+   "buenas noches",
+   "konbanwa"
+  ],
+  "おはようございます": [
+   "bonjour (le matin)",
+   "good morning",
+   "buenos días",
+   "ohayō gozaimasu"
+  ],
+  "おやすみなさい": [
+   "bonne nuit",
+   "good night",
+   "buenas noches",
+   "oyasumi nasai"
+  ],
+  "ありがとう": [
+   "merci",
+   "thank you",
+   "gracias",
+   "arigatō"
+  ],
+  "ありがとうございます": [
+   "merci beaucoup",
+   "thank you very much",
+   "muchas gracias",
+   "arigatō gozaimasu"
+  ],
+  "ありがとうございました": [
+   "merci pour tout",
+   "thank you for everything",
+   "gracias por todo",
+   "arigatō gozaimashita"
+  ],
+  "すみません": [
+   "excusez-moi",
+   "excuse me",
+   "perdone",
+   "sumimasen"
+  ],
+  "ごめんなさい": [
+   "pardon",
+   "I'm sorry",
+   "perdón",
+   "gomen nasai"
+  ],
+  "けっこう": [
+   "ça ira, sans façon",
+   "I'm fine, no need",
+   "está bien así",
+   "kekkō"
+  ],
+  "お願いします": [
+   "s'il vous plaît",
+   "please",
+   "por favor",
+   "onegai shimasu"
+  ],
+  "どうぞ": [
+   "je vous en prie, voilà",
+   "please, here you are",
+   "adelante, aquí tiene",
+   "dōzo"
+  ],
+  "ようこそ": [
+   "bienvenue",
+   "welcome",
+   "bienvenida",
+   "yōkoso"
+  ],
+  "ただいま": [
+   "me voilà rentré",
+   "I'm home",
+   "ya estoy en casa",
+   "tadaima"
+  ],
+  "いらっしゃいませ": [
+   "bienvenue (dans un commerce)",
+   "welcome (in a shop)",
+   "bienvenida (en un comercio)",
+   "irasshaimase"
+  ],
+  "行ってきます": [
+   "j'y vais et je reviens",
+   "I'm off, I'll be back",
+   "me voy y vuelvo",
+   "itte kimasu"
+  ],
+  "行ってらっしゃい": [
+   "va, et reviens",
+   "go, and come back",
+   "ve, y vuelve",
+   "itterasshai"
+  ],
+  "いただきます": [
+   "bon appétit (avant de manger)",
+   "let's eat (before a meal)",
+   "buen provecho (antes de comer)",
+   "itadakimasu"
+  ],
+  "ごちそうさまでした": [
+   "merci pour le repas",
+   "thank you for the meal",
+   "gracias por la comida",
+   "gochisōsama deshita"
+  ],
+  "もしもし": [
+   "allô",
+   "hello (on the phone)",
+   "diga (por teléfono)",
+   "moshi moshi"
+  ],
+  "はい": [
+   "oui",
+   "yes",
+   "sí",
+   "hai"
+  ],
+  "いいえ": [
+   "non",
+   "no",
+   "no",
+   "iie"
+  ],
+  "え": [
+   "hein",
+   "huh",
+   "eh",
+   "e"
+  ],
+  "あ": [
+   "ah, oh",
+   "oh, ah",
+   "ah",
+   "a"
+  ],
+  "じゃあ": [
+   "alors",
+   "then, well",
+   "entonces",
+   "jā"
+  ],
+  "だめ": [
+   "non, il ne faut pas",
+   "no, you mustn't",
+   "no, no se puede",
+   "dame"
+  ],
+  "わたし": [
+   "je, moi",
+   "I, me",
+   "yo, mí",
+   "watashi"
+  ],
+  "ぼく": [
+   "je, moi (un garçon)",
+   "I, me (a boy)",
+   "yo, mí (un chico)",
+   "boku"
+  ],
+  "さん": [
+   "monsieur, madame",
+   "Mr, Ms",
+   "señor, señora",
+   "-san"
+  ],
+  "みんな": [
+   "tous",
+   "all, everybody",
+   "todos",
+   "minna"
+  ],
+  "みなさん": [
+   "tout le monde",
+   "everyone",
+   "todos ustedes",
+   "minasan"
+  ],
+  "人": [
+   "personne",
+   "person",
+   "persona",
+   "hito"
+  ],
+  "女の子": [
+   "petite fille",
+   "little girl",
+   "niña",
+   "onna no ko"
+  ],
+  "まご": [
+   "petite-fille, petit-fils",
+   "grandchild",
+   "nieta, nieto",
+   "mago"
+  ],
+  "先生": [
+   "professeur, docteur",
+   "teacher, doctor",
+   "profesor, doctor",
+   "sensei"
+  ],
+  "おまわりさん": [
+   "agent de police",
+   "police officer",
+   "policía",
+   "omawari-san"
+  ],
+  "マヤ": [
+   "Maya",
+   "Maya",
+   "Maya",
+   "Maya"
+  ],
+  "マヤさん": [
+   "Maya",
+   "Maya",
+   "Maya",
+   "Maya-san"
+  ],
+  "ウメさん": [
+   "Ume",
+   "Ume",
+   "Ume",
+   "Ume-san"
+  ],
+  "たけしさん": [
+   "Takeshi",
+   "Takeshi",
+   "Takeshi",
+   "Takeshi-san"
+  ],
+  "さくら": [
+   "Sakura (fleur de cerisier)",
+   "Sakura (cherry blossom)",
+   "Sakura (flor de cerezo)",
+   "Sakura"
+  ],
+  "さくらさん": [
+   "Sakura",
+   "Sakura",
+   "Sakura",
+   "Sakura-san"
+  ],
+  "もり先生": [
+   "le professeur Mori",
+   "Mr Mori (the teacher)",
+   "el profesor Mori",
+   "Mori-sensei"
+  ],
+  "げんさん": [
+   "Gen-san",
+   "Gen-san",
+   "Gen-san",
+   "Gen-san"
+  ],
+  "みどりさん": [
+   "Midori",
+   "Midori",
+   "Midori",
+   "Midori-san"
+  ],
+  "田中さん": [
+   "M. Tanaka",
+   "Mr Tanaka",
+   "el señor Tanaka",
+   "Tanaka-san"
+  ],
+  "ソラ": [
+   "Sora",
+   "Sora",
+   "Sora",
+   "Sora"
+  ],
+  "ソラくん": [
+   "Sora",
+   "Sora",
+   "Sora",
+   "Sora-kun"
+  ],
+  "ハル": [
+   "Haru (le chat)",
+   "Haru (the cat)",
+   "Haru (el gato)",
+   "Haru"
+  ],
+  "はる": [
+   "Haru (la petite fille)",
+   "Haru (the little girl)",
+   "Haru (la niña)",
+   "Haru"
+  ],
+  "はるさん": [
+   "Haru",
+   "Haru",
+   "Haru",
+   "Haru-san"
+  ],
+  "おのみち": [
+   "Onomichi",
+   "Onomichi",
+   "Onomichi",
+   "Onomichi"
+  ],
+  "は": [
+   "quant à (montre de qui ou de quoi on parle)",
+   "as for (shows what we're talking about)",
+   "en cuanto a (indica de qué se habla)",
+   "wa"
+  ],
+  "が": [
+   "(montre qui fait, ou qui est)",
+   "(shows who does it, or who is)",
+   "(indica quién hace o quién es)",
+   "ga"
+  ],
+  "を": [
+   "(montre ce qu'on fait, prend ou voit)",
+   "(shows what you do, take or see)",
+   "(indica lo que se hace, se toma o se ve)",
+   "o"
+  ],
+  "に": [
+   "à, dans",
+   "at, in, to",
+   "a, en",
+   "ni"
+  ],
+  "へ": [
+   "vers",
+   "to, towards",
+   "hacia",
+   "e"
+  ],
+  "の": [
+   "de (lien entre deux mots)",
+   "of, 's",
+   "de (une dos palabras)",
+   "no"
+  ],
+  "と": [
+   "et, avec",
+   "and, with",
+   "y, con",
+   "to"
+  ],
+  "も": [
+   "aussi",
+   "too, also",
+   "también",
+   "mo"
+  ],
+  "から": [
+   "de, depuis",
+   "from",
+   "de, desde",
+   "kara"
+  ],
+  "か": [
+   "(fait une question)",
+   "(makes a question)",
+   "(convierte en pregunta)",
+   "ka"
+  ],
+  "ね": [
+   "n'est-ce pas",
+   "isn't it",
+   "¿verdad?",
+   "ne"
+  ],
+  "よ": [
+   "(insiste)",
+   "(adds emphasis)",
+   "(insiste)",
+   "yo"
+  ],
+  "です": [
+   "être",
+   "to be",
+   "ser",
+   "desu"
+  ],
+  "でした": [
+   "était",
+   "was",
+   "era",
+   "deshita"
+  ],
+  "じゃ": [
+   "(avec « arimasen » : ce n'est pas)",
+   "(with “arimasen”: is not)",
+   "(con «arimasen»: no es)",
+   "ja"
+  ],
+  "あります": [
+   "il y a (une chose)",
+   "there is (a thing)",
+   "hay (una cosa)",
+   "arimasu"
+  ],
+  "ありません": [
+   "il n'y a pas, ce n'est pas",
+   "there isn't, it isn't",
+   "no hay, no es",
+   "arimasen"
+  ],
+  "ありました": [
+   "il y avait",
+   "there was",
+   "había",
+   "arimashita"
+  ],
+  "ありませんでした": [
+   "il n'y avait pas",
+   "there wasn't",
+   "no había",
+   "arimasen deshita"
+  ],
+  "います": [
+   "être là (une personne, un animal)",
+   "to be there (a person, an animal)",
+   "estar (una persona, un animal)",
+   "imasu"
+  ],
+  "いました": [
+   "était là",
+   "was there",
+   "estaba",
+   "imashita"
+  ],
+  "来ます": [
+   "venir",
+   "to come",
+   "venir",
+   "kimasu"
+  ],
+  "来ました": [
+   "est venu",
+   "came",
+   "ha venido",
+   "kimashita"
+  ],
+  "来て": [
+   "viens",
+   "come",
+   "ven",
+   "kite"
+  ],
+  "待って": [
+   "attends",
+   "wait",
+   "espera",
+   "matte"
+  ],
+  "見て": [
+   "regarde",
+   "look",
+   "mira",
+   "mite"
+  ],
+  "飲みます": [
+   "boire",
+   "to drink",
+   "beber",
+   "nomimasu"
+  ],
+  "飲んで": [
+   "bois",
+   "drink",
+   "bebe",
+   "nonde"
+  ],
+  "ぬいで": [
+   "enlève (un vêtement)",
+   "take off (clothing)",
+   "quítate (ropa)",
+   "nuide"
+  ],
+  "読みます": [
+   "lire",
+   "to read",
+   "leer",
+   "yomimasu"
+  ],
+  "食べません": [
+   "ne pas manger",
+   "not to eat",
+   "no comer",
+   "tabemasen"
+  ],
+  "話しません": [
+   "ne pas parler",
+   "not to speak",
+   "no hablar",
+   "hanashimasen"
+  ],
+  "言いました": [
+   "a dit",
+   "said",
+   "dijo",
+   "iimashita"
+  ],
+  "買いました": [
+   "a acheté",
+   "bought",
+   "compró",
+   "kaimashita"
+  ],
+  "かりました": [
+   "a emprunté",
+   "borrowed",
+   "tomó prestado",
+   "karimashita"
+  ],
+  "して": [
+   "en train de faire",
+   "doing",
+   "haciendo",
+   "shite"
+  ],
+  "します": [
+   "faire, choisir",
+   "to do, to choose",
+   "hacer, elegir",
+   "shimasu"
+  ],
+  "勉強して": [
+   "en train d'étudier",
+   "studying",
+   "estudiando",
+   "benkyō shite"
+  ],
+  "わかります": [
+   "comprendre, savoir",
+   "to understand, to know",
+   "entender, saber",
+   "wakarimasu"
+  ],
+  "わかりません": [
+   "ne pas savoir",
+   "not to know",
+   "no saber",
+   "wakarimasen"
+  ],
+  "ください": [
+   "s'il vous plaît, donnez-moi",
+   "please, give me",
+   "por favor, deme",
+   "kudasai"
+  ],
+  "好き": [
+   "aimé, préféré",
+   "liked, favourite",
+   "gustar",
+   "suki"
+  ],
+  "これ": [
+   "ceci",
+   "this",
+   "esto",
+   "kore"
+  ],
+  "それ": [
+   "cela",
+   "that",
+   "eso",
+   "sore"
+  ],
+  "この": [
+   "ce, cette",
+   "this",
+   "este, esta",
+   "kono"
+  ],
+  "その": [
+   "ce… là",
+   "that",
+   "ese, esa",
+   "sono"
+  ],
+  "あの日": [
+   "ce jour-là",
+   "that day",
+   "aquel día",
+   "ano hi"
+  ],
+  "ここ": [
+   "ici",
+   "here",
+   "aquí",
+   "koko"
+  ],
+  "どこ": [
+   "où",
+   "where",
+   "dónde",
+   "doko"
+  ],
+  "だれ": [
+   "qui",
+   "who",
+   "quién",
+   "dare"
+  ],
+  "だれも": [
+   "personne",
+   "nobody",
+   "nadie",
+   "dare mo"
+  ],
+  "何": [
+   "quoi",
+   "what",
+   "qué",
+   "nan"
+  ],
+  "何色": [
+   "quelle couleur",
+   "what colour",
+   "qué color",
+   "naniiro"
+  ],
+  "何時": [
+   "quelle heure",
+   "what time",
+   "qué hora",
+   "nanji"
+  ],
+  "いくら": [
+   "combien (prix)",
+   "how much",
+   "cuánto",
+   "ikura"
+  ],
+  "どうして": [
+   "pourquoi",
+   "why",
+   "por qué",
+   "dōshite"
+  ],
+  "今": [
+   "maintenant",
+   "now",
+   "ahora",
+   "ima"
+  ],
+  "今日": [
+   "aujourd'hui",
+   "today",
+   "hoy",
+   "kyō"
+  ],
+  "明日": [
+   "demain",
+   "tomorrow",
+   "mañana",
+   "ashita"
+  ],
+  "毎晩": [
+   "tous les soirs",
+   "every evening",
+   "todas las noches",
+   "maiban"
+  ],
+  "夜": [
+   "le soir, la nuit",
+   "evening, night",
+   "la noche",
+   "yoru"
+  ],
+  "去年": [
+   "l'an dernier",
+   "last year",
+   "el año pasado",
+   "kyonen"
+  ],
+  "三年前": [
+   "il y a trois ans",
+   "three years ago",
+   "hace tres años",
+   "san-nen mae"
+  ],
+  "五年前": [
+   "il y a cinq ans",
+   "five years ago",
+   "hace cinco años",
+   "go-nen mae"
+  ],
+  "十年前": [
+   "il y a dix ans",
+   "ten years ago",
+   "hace diez años",
+   "jū-nen mae"
+  ],
+  "二十年前": [
+   "il y a vingt ans",
+   "twenty years ago",
+   "hace veinte años",
+   "nijū-nen mae"
+  ],
+  "三十年前": [
+   "il y a trente ans",
+   "thirty years ago",
+   "hace treinta años",
+   "sanjū-nen mae"
+  ],
+  "三十年": [
+   "trente ans",
+   "thirty years",
+   "treinta años",
+   "sanjū-nen"
+  ],
+  "七時": [
+   "sept heures",
+   "seven o'clock",
+   "las siete",
+   "shichi-ji"
+  ],
+  "九時": [
+   "neuf heures",
+   "nine o'clock",
+   "las nueve",
+   "ku-ji"
+  ],
+  "十時": [
+   "dix heures",
+   "ten o'clock",
+   "las diez",
+   "jū-ji"
+  ],
+  "七さい": [
+   "sept ans (d'âge)",
+   "seven years old",
+   "siete años (de edad)",
+   "nana-sai"
+  ],
+  "一つ": [
+   "un, une (chose)",
+   "one (thing)",
+   "uno, una (cosa)",
+   "hitotsu"
+  ],
+  "二つ": [
+   "deux (choses)",
+   "two (things)",
+   "dos (cosas)",
+   "futatsu"
+  ],
+  "三つ": [
+   "trois (choses)",
+   "three (things)",
+   "tres (cosas)",
+   "mittsu"
+  ],
+  "百円": [
+   "cent yens",
+   "a hundred yen",
+   "cien yenes",
+   "hyaku en"
+  ],
+  "四百円": [
+   "quatre cents yens",
+   "four hundred yen",
+   "cuatrocientos yenes",
+   "yonhyaku en"
+  ],
+  "五百円": [
+   "cinq cents yens",
+   "five hundred yen",
+   "quinientos yenes",
+   "gohyaku en"
+  ],
+  "六百円": [
+   "six cents yens",
+   "six hundred yen",
+   "seiscientos yenes",
+   "roppyaku en"
+  ],
+  "二階": [
+   "premier étage",
+   "upstairs",
+   "primer piso",
+   "nikai"
+  ],
+  "もう": [
+   "déjà, encore",
+   "already, more",
+   "ya, más",
+   "mō"
+  ],
+  "ちょっと": [
+   "un peu",
+   "a little",
+   "un poco",
+   "chotto"
+  ],
+  "とても": [
+   "très",
+   "very",
+   "muy",
+   "totemo"
+  ],
+  "たくさん": [
+   "beaucoup",
+   "a lot",
+   "mucho",
+   "takusan"
+  ],
+  "ゆっくり": [
+   "doucement",
+   "slowly",
+   "despacio",
+   "yukkuri"
+  ],
+  "でも": [
+   "mais",
+   "but",
+   "pero",
+   "demo"
+  ],
+  "だいじょうぶ": [
+   "ça va, pas de souci",
+   "all right, no problem",
+   "todo bien, no pasa nada",
+   "daijōbu"
+  ],
+  "お元気": [
+   "en forme (toi)",
+   "well (you)",
+   "bien de salud (tú)",
+   "o-genki"
+  ],
+  "元気": [
+   "en forme",
+   "well",
+   "bien de salud",
+   "genki"
+  ],
+  "いい": [
+   "bon, bien",
+   "good",
+   "bueno",
+   "ii"
+  ],
+  "古い": [
+   "vieux",
+   "old",
+   "viejo",
+   "furui"
+  ],
+  "高い": [
+   "cher, haut",
+   "expensive, high",
+   "caro, alto",
+   "takai"
+  ],
+  "強い": [
+   "fort",
+   "strong",
+   "fuerte",
+   "tsuyoi"
+  ],
+  "いたい": [
+   "qui fait mal",
+   "sore",
+   "que duele",
+   "itai"
+  ],
+  "いたくない": [
+   "qui ne fait plus mal",
+   "not sore any more",
+   "que ya no duele",
+   "itakunai"
+  ],
+  "むずかしい": [
+   "difficile",
+   "difficult",
+   "difícil",
+   "muzukashii"
+  ],
+  "おもしろい": [
+   "intéressant, amusant",
+   "interesting, fun",
+   "interesante, divertido",
+   "omoshiroi"
+  ],
+  "おいしい": [
+   "bon (à manger)",
+   "tasty",
+   "rico",
+   "oishii"
+  ],
+  "すばらしい": [
+   "magnifique",
+   "wonderful",
+   "magnífico",
+   "subarashii"
+  ],
+  "おそい": [
+   "tard",
+   "late",
+   "tarde",
+   "osoi"
+  ],
+  "きれい": [
+   "beau, joli",
+   "beautiful",
+   "bonito",
+   "kirei"
+  ],
+  "すてき": [
+   "beau, touchant",
+   "lovely",
+   "precioso",
+   "suteki"
+  ],
+  "赤": [
+   "rouge",
+   "red",
+   "rojo",
+   "aka"
+  ],
+  "青": [
+   "bleu",
+   "blue",
+   "azul",
+   "ao"
+  ],
+  "白": [
+   "blanc",
+   "white",
+   "blanco",
+   "shiro"
+  ],
+  "かさ": [
+   "parapluie",
+   "umbrella",
+   "paraguas",
+   "kasa"
+  ],
+  "駅": [
+   "gare",
+   "station",
+   "estación",
+   "eki"
+  ],
+  "電車": [
+   "train",
+   "train",
+   "tren",
+   "densha"
+  ],
+  "ふみきり": [
+   "passage à niveau",
+   "level crossing",
+   "paso a nivel",
+   "fumikiri"
+  ],
+  "町": [
+   "ville",
+   "town",
+   "ciudad",
+   "machi"
+  ],
+  "山": [
+   "colline, montagne",
+   "hill, mountain",
+   "colina, montaña",
+   "yama"
+  ],
+  "海": [
+   "mer",
+   "sea",
+   "mar",
+   "umi"
+  ],
+  "お寺": [
+   "temple",
+   "temple",
+   "templo",
+   "o-tera"
+  ],
+  "上": [
+   "en haut, dessus",
+   "top, above",
+   "arriba",
+   "ue"
+  ],
+  "中": [
+   "dedans, intérieur",
+   "inside",
+   "dentro",
+   "naka"
+  ],
+  "へや": [
+   "chambre",
+   "room",
+   "habitación",
+   "heya"
+  ],
+  "くつ": [
+   "chaussures",
+   "shoes",
+   "zapatos",
+   "kutsu"
+  ],
+  "スリッパ": [
+   "chaussons",
+   "slippers",
+   "zapatillas",
+   "surippa"
+  ],
+  "お茶": [
+   "thé",
+   "tea",
+   "té",
+   "o-cha"
+  ],
+  "水": [
+   "eau",
+   "water",
+   "agua",
+   "mizu"
+  ],
+  "電話": [
+   "téléphone",
+   "telephone",
+   "teléfono",
+   "denwa"
+  ],
+  "まねきねこ": [
+   "chat porte-bonheur",
+   "lucky cat",
+   "gato de la suerte",
+   "maneki-neko"
+  ],
+  "ねこ": [
+   "chat",
+   "cat",
+   "gato",
+   "neko"
+  ],
+  "ニャー": [
+   "miaou",
+   "meow",
+   "miau",
+   "nyā"
+  ],
+  "足": [
+   "patte, pied",
+   "paw, foot",
+   "pata, pie",
+   "ashi"
+  ],
+  "魚": [
+   "poisson",
+   "fish",
+   "pescado, pez",
+   "sakana"
+  ],
+  "ラーメン": [
+   "ramen (nouilles en bouillon)",
+   "ramen (noodle soup)",
+   "ramen (sopa de fideos)",
+   "rāmen"
+  ],
+  "おにぎり": [
+   "boule de riz",
+   "rice ball",
+   "bola de arroz",
+   "onigiri"
+  ],
+  "トマト": [
+   "tomate",
+   "tomato",
+   "tomate",
+   "tomato"
+  ],
+  "レモン": [
+   "citron",
+   "lemon",
+   "limón",
+   "remon"
+  ],
+  "花": [
+   "fleur",
+   "flower",
+   "flor",
+   "hana"
+  ],
+  "石": [
+   "pierre",
+   "stone",
+   "piedra",
+   "ishi"
+  ],
+  "本": [
+   "livre",
+   "book",
+   "libro",
+   "hon"
+  ],
+  "紙": [
+   "papier",
+   "paper",
+   "papel",
+   "kami"
+  ],
+  "絵": [
+   "dessin",
+   "drawing",
+   "dibujo",
+   "e"
+  ],
+  "地図": [
+   "carte, plan",
+   "map",
+   "mapa",
+   "chizu"
+  ],
+  "名前": [
+   "nom",
+   "name",
+   "nombre",
+   "namae"
+  ],
+  "お名前": [
+   "ton nom",
+   "your name",
+   "tu nombre",
+   "o-namae"
+  ],
+  "ひみつ": [
+   "secret",
+   "secret",
+   "secreto",
+   "himitsu"
+  ],
+  "日": [
+   "jour",
+   "day",
+   "día",
+   "hi"
+  ],
+  "雨": [
+   "pluie",
+   "rain",
+   "lluvia",
+   "ame"
+  ],
+  "大雨": [
+   "grosse pluie",
+   "heavy rain",
+   "lluvia fuerte",
+   "ōame"
+  ],
+  "風": [
+   "vent",
+   "wind",
+   "viento",
+   "kaze"
+  ],
+  "天気": [
+   "temps (qu'il fait)",
+   "weather",
+   "tiempo (que hace)",
+   "tenki"
+  ],
+  "日本語": [
+   "japonais (la langue)",
+   "Japanese (the language)",
+   "japonés (el idioma)",
+   "nihongo"
+  ],
+  "ひらがな": [
+   "hiragana (les lettres rondes)",
+   "hiragana (the round letters)",
+   "hiragana (las letras redondas)",
+   "hiragana"
+  ],
+  "る": [
+   "la lettre « ru »",
+   "the letter “ru”",
+   "la letra «ru»",
+   "ru"
+  ]
+ },
+ "selon": {
+  "は": [
+   [
+    "「は」",
+    "la lettre « ha »",
+    "the letter “ha”",
+    "la letra «ha»",
+    "ha"
+   ],
+   [
+    "は……る",
+    "la lettre « ha »",
+    "the letter “ha”",
+    "la letra «ha»",
+    "ha"
+   ]
+  ],
+  "何": [
+   [
+    "何に",
+    "quoi",
+    "what",
+    "qué",
+    "nani"
+   ],
+   [
+    "何を",
+    "quoi",
+    "what",
+    "qué",
+    "nani"
+   ]
+  ],
+  "と": [
+   [
+    "」と",
+    "que (il a dit)",
+    "(he said) that",
+    "que (dijo)",
+    "to"
+   ]
+  ],
+  "もう": [
+   [
+    "もう 一つ",
+    "encore",
+    "one more",
+    "otro",
+    "mō"
+   ],
+   [
+    "もう いたくない",
+    "plus (maintenant)",
+    "any more",
+    "ya no",
+    "mō"
+   ]
+  ]
+ },
+ "remarques": {
+  "こんにちは": [
+   "La dernière lettre s'écrit « ha » mais se dit « wa ».",
+   "The last letter is written “ha” but said “wa”.",
+   "La última letra se escribe «ha», pero se dice «wa»."
+  ],
+  "さん": [
+   "Après le nom des autres, jamais après le tien. Pour un homme comme pour une femme.",
+   "After other people's names, never your own. For a man or a woman.",
+   "Detrás del nombre de los demás, nunca del tuyo. Para hombres y mujeres."
+  ],
+  "ソラくん": [
+   "くん, après le nom d'un petit garçon ou d'un ami.",
+   "くん follows the name of a little boy or a friend.",
+   "くん va detrás del nombre de un niño o de un amigo."
+  ],
+  "先生": [
+   "Pour qui enseigne ou soigne : les professeurs, les médecins, les vétérinaires.",
+   "For people who teach or heal: teachers, doctors, vets.",
+   "Para quien enseña o cura: profesores, médicos, veterinarios."
+  ],
+  "ただいま": [
+   "En rentrant chez soi. Ceux de la maison répondent « okaeri ».",
+   "Said when you come home. The people there answer “okaeri”.",
+   "Se dice al volver a casa. Los de la casa responden «okaeri»."
+  ],
+  "いらっしゃいませ": [
+   "On ne répond rien : un signe de tête suffit.",
+   "You don't have to answer: a nod is enough.",
+   "No hace falta contestar: basta con un gesto de cabeza."
+  ],
+  "いただきます": [
+   "Mot à mot : « je reçois ». On remercie avant de manger.",
+   "Word for word: “I receive”. You give thanks before eating.",
+   "Palabra por palabra: «recibo». Se da las gracias antes de comer."
+  ],
+  "もしもし": [
+   "Seulement au téléphone.",
+   "Only on the phone.",
+   "Solo por teléfono."
+  ],
+  "は": [
+   "S'écrit « ha », mais se dit « wa » quand il montre de quoi on parle.",
+   "Written “ha”, but said “wa” when it shows what you're talking about.",
+   "Se escribe «ha», pero se dice «wa» cuando indica de qué se habla."
+  ],
+  "を": [
+   "Vient juste après la chose : ラーメンを ください, « des ramen, s'il vous plaît ».",
+   "Comes right after the thing: ラーメンを ください, “ramen, please”.",
+   "Va justo detrás de la cosa: ラーメンを ください, «ramen, por favor»."
+  ],
+  "へ": [
+   "S'écrit « he », mais se dit « e » quand il veut dire « vers ».",
+   "Written “he”, but said “e” when it means “to”.",
+   "Se escribe «he», pero se dice «e» cuando significa «hacia»."
+  ],
+  "の": [
+   "Dans l'autre sens que le français : わたしの かさ, « moi-de parapluie ».",
+   "Works like 's: わたしの かさ, “my umbrella”.",
+   "Al revés que en español: わたしの かさ, «yo-de paraguas»."
+  ],
+  "か": [
+   "Ajoute か à la fin : la phrase devient une question. Rien d'autre ne change.",
+   "Add か at the end and the sentence becomes a question. Nothing else changes.",
+   "Añade か al final y la frase se convierte en pregunta. No cambia nada más."
+  ],
+  "です": [
+   "Toujours à la fin. Le « u » ne s'entend presque pas : « dess ».",
+   "Always at the end. You can hardly hear the “u”: “dess”.",
+   "Siempre al final. La «u» casi no se oye: «des»."
+  ],
+  "あります": [
+   "Pour les choses. Pour les gens et les animaux, on dit « imasu ».",
+   "For things. For people and animals, you say “imasu”.",
+   "Para las cosas. Para personas y animales se dice «imasu»."
+  ],
+  "います": [
+   "Pour ce qui vit : les gens, les chats. Pour les choses, « arimasu ».",
+   "For living things: people, cats. For objects, “arimasu”.",
+   "Para lo que vive: la gente, los gatos. Para las cosas, «arimasu»."
+  ],
+  "わたし": [
+   "Souvent, on ne le dit pas : マヤです suffit, « je suis Maya ».",
+   "People often leave it out: マヤです is enough, “I'm Maya”.",
+   "Muchas veces no se dice: basta con マヤです, «soy Maya»."
+  ],
+  "二階": [
+   "Le rez-de-chaussée compte : 一階 est en bas, 二階 juste au-dessus.",
+   "The ground floor counts as one: 一階 is downstairs, 二階 just above.",
+   "La planta baja cuenta: 一階 es abajo, 二階 la de encima."
+  ],
+  "百円": [
+   "円 se dit « en ». C'est ailleurs qu'on dit « yen ».",
+   "円 is said “en”. It's elsewhere that people say “yen”.",
+   "円 se dice «en». Es fuera donde se dice «yen»."
+  ],
+  "女の子": [
+   "女, une femme, et 子, un enfant.",
+   "女, a woman, and 子, a child.",
+   "女, una mujer, y 子, un niño."
+  ],
+  "山": [
+   "Le dessin de trois sommets.",
+   "A drawing of three peaks.",
+   "El dibujo de tres cumbres."
+  ],
+  "雨": [
+   "Un nuage, et des gouttes qui tombent.",
+   "A cloud, and drops falling.",
+   "Una nube, y gotas que caen."
+  ],
+  "電車": [
+   "電, l'électricité, et 車, le véhicule.",
+   "電, electricity, and 車, vehicle.",
+   "電, electricidad, y 車, vehículo."
+  ],
+  "電話": [
+   "電, l'électricité, et 話, parler.",
+   "電, electricity, and 話, to talk.",
+   "電, electricidad, y 話, hablar."
+  ],
+  "大雨": [
+   "大, grand, et 雨, la pluie.",
+   "大, big, and 雨, rain.",
+   "大, grande, y 雨, lluvia."
+  ],
+  "ラーメン": [
+   "En katakana, l'écriture des mots venus d'ailleurs. Le trait ー allonge le son.",
+   "In katakana, the letters for words from abroad. The dash ー makes the sound longer.",
+   "En katakana, la escritura de las palabras de fuera. La raya ー alarga el sonido."
+  ],
+  "ハル": [
+   "Même nom que はる, écrit avec d'autres lettres. Et « haru », c'est le printemps.",
+   "The same name as はる, in other letters. And “haru” means spring.",
+   "El mismo nombre que はる, con otras letras. Y «haru» es la primavera."
+  ],
+  "ひらがな": [
+   "46 lettres, une par syllabe. Tout le japonais peut s'écrire avec.",
+   "46 letters, one for each syllable. All of Japanese can be written with them.",
+   "46 letras, una por sílaba. Con ellas se puede escribir todo el japonés."
+  ],
+  "行ってらっしゃい": [
+   "On le dit à quelqu'un de la maison qui sort. Jamais à un client.",
+   "Said to someone from the house who's going out. Never to a guest.",
+   "Se dice a alguien de la casa que sale. Nunca a un cliente."
+  ]
+ },
+ "voix": {}
+}

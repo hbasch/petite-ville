@@ -13,7 +13,7 @@ const achats = () => lire(CLE, {}), vaut = a => !!a && (B?.service ? a[0].starts
 /* la version à télécharger (itch.io) garde ses chapitres avec elle */
 export const prives = !!B?.prives && location.hostname === 'hadrienbasch.com';
 export const possede = v => !!B && vaut(achats()[v]);
-export const enVente = () => !!B && (B.visible || !!lire('chatter_boutique', 0));
+export const vend = !!B, enVente = () => !!B && (B.visible || !!lire('chatter_boutique', 0));
 export const lien = (v, aide) => `${B.adresse}?l=${aide}&ville=${v}`;
 export const prix = aide => new Intl.NumberFormat({ en: 'en-IE', fr: 'fr-FR', es: 'es-ES', tr: 'tr-TR' }[aide] || 'en-IE', { style: 'currency', currency: 'EUR' }).format(B.prix);
 

@@ -22,6 +22,7 @@ Rendre le dépôt privé cache aussi l'historique, sans le réécrire ni rien su
 
 ## L'ordre, le jour venu
 
+0. Attendre que Wrocław (polonais) soit repris dans le nouveau jeu : ses textes sont encore dans l'ancien. L'ajouter aussi à la boutique (`nouveau/LISEZMOI.md`, « Les villes achetées »).
 1. Installer la boutique avec Stripe en test (`supabase/LISEZMOI.md`). `achats.sql` crée l'espace privé « chapitres ».
 2. Lancer `chapitres.mjs`, puis déposer **le contenu** du dossier dans https://supabase.com/dashboard/project/pafnoukayvgibwixqsgl/storage/buckets/chapitres (glisser les fichiers et le dossier `audio`).
 3. Passer `prives` à `true` dans `config.js`. Essayer un achat en test, jusqu'au chapitre 3.
@@ -30,6 +31,10 @@ Rendre le dépôt privé cache aussi l'historique, sans le réécrire ni rien su
 6. Vérifier : le jeu, la boutique, et l'erreur 404 sur `nouveau/histoires/paris-2.json`.
 
 Ensuite, un changement du jeu demande de refaire l'étape 4 ; un changement d'un chapitre payant, l'étape 2. La boutique chez Cloudflare lit le dépôt privé sans rien changer.
+
+## Les chapitres écrits depuis le 26/12
+
+Tant que le dépôt est public, un chapitre payant nouveau ne s'y pousse pas, même sur une branche. Il attend dans le dossier du projet, `chapitres-prives/<ville>/`, avec les mêmes chemins que le dépôt. `nouveau/histoires/chapitres.json` garde le nombre de chapitres présents dans le dépôt. Une fois le dépôt privé : copier ces dossiers, corriger ce nombre, ajouter la ville à la boutique si elle est nouvelle, puis refaire les étapes 2 et 4.
 
 ## Pour jouer soi-même aux chapitres payants
 

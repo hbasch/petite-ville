@@ -30,25 +30,25 @@ export function commencer(c, jeu, outils) {
    Ce qu'est un mot, comme dans atelier/chapitres.py : « don't » d'un bloc en anglais, « l' » puis « étage » en français, « Belkıs'a » d'un bloc en turc, où İ donne i et I donne ı */
 const MOT = { en: /[\p{L}\p{M}\d]+(?:['’][\p{L}\p{M}]+)*/gu, get tr() { return this.en; }, fr: /[\p{L}\p{M}\d]+['’]?/gu, get it() { return this.fr; } }, HAN = /\p{Script=Han}/u, clef = x => x.toLocaleLowerCase(C.t.langue).replace(/’/g, "'");
 function morceaux(phrase) {
-  if (C.t.langue === 'zh') return chinois(phrase);
+  if (C.t.langue === 'zh' || C.t.langue === 'ja') return serre(phrase);
   const l = [...phrase.matchAll(MOT[C.t.langue] || /[\p{L}\p{M}\d]+/gu)], out = [], fin = q => q.index + q[0].length;
   for (let i = 0; i < l.length; i++) {
     let j = Math.min(l.length - 1, i + 3); while (j > i && !C.t.mots[clef(phrase.slice(l[i].index, fin(l[j])))]) j--;
     const x = phrase.slice(l[i].index, fin(l[j])), m = clef(x); out.push({ a: i ? '' : phrase.slice(0, l[0].index), t: x, m: C.t.mots[m] ? m : null, p: l[i].index, s: phrase.slice(fin(l[j]), l[j + 1]?.index) }); i = j;
   } return out;
 }
-/* le chinois n'a pas d'espaces : à chaque caractère, le plus long mot du lexique, comme dans atelier/chapitres.py ; ce qui n'y est pas (un pays, un prénom) reste d'un bloc */
-function chinois(phrase) {
+/* le chinois n'a pas d'espaces, et le japonais n'en a que quelques-uns : à chaque caractère, le plus long mot du lexique, comme dans atelier/chapitres.py ; ce qui n'y est pas (un pays, un prénom) reste d'un bloc */
+function serre(phrase) {
   const l = [], dedans = c => c && /[\p{L}\p{M}\d]/u.test(c); let i = 0;
   while (i < phrase.length) {
-    if (!dedans(phrase[i])) { i++; continue; } let j = Math.min(phrase.length, i + 6); while (j > i && !C.t.mots[clef(phrase.slice(i, j))]) j--;
+    if (!dedans(phrase[i])) { i++; continue; } let j = Math.min(phrase.length, i + 12); while (j > i && !C.t.mots[clef(phrase.slice(i, j))]) j--;
     if (j > i) { l.push([i, j, clef(phrase.slice(i, j))]); i = j; continue; } const d = l.at(-1), han = HAN.test(phrase[i]); if (d && !d[2] && d[1] === i && HAN.test(phrase[i - 1]) === han) d[1] = ++i; else l.push([i, ++i, null]);
   } return l.map(([a, b, m], k) => ({ a: k ? '' : phrase.slice(0, a), t: phrase.slice(a, b), m, p: a, s: phrase.slice(b, l[k + 1]?.[0]) }));
 }
 /* « se lit » : écrit pour une seule langue d'aide (le suédois, en français), ou pour toutes (« * », le pinyin) */
 const prononce = () => C.t.selit === '*' || C.t.selit === J.E.aide, tout = () => C.t.selit === '*';
 /* le lexique est en minuscules ; ces mots-là prennent toujours une majuscule */
-const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
+const PROPRE = /^(i|i'\w+|mrs?|english|scottish|scotland|edinburgh|france|(mon|tues|wednes|thurs|fri|satur|sun)days?|march|paris|bretagne|noël|eiffel|edmond|davis|miles|perugia|brasil|wroc\p{L}+|helena|kuźnicza|adele|oaxaca|veracruz|coyoacán|(atina|istanbul|boğaz|allah|belkıs|eleni|levent|maya|pertev|selim|ptt)('\p{L}+)?|türkçe\p{L}*)$/u, beau = m => PROPRE.test(m) && !(m === 'i' && C.t.langue === 'it') ? m.startsWith('ptt') ? 'PTT' + m.slice(3) : m[0].toLocaleUpperCase(C.t.langue) + m.slice(1) : m;
 /* le mot à mot n'a pas de sens quand on joue sans traduction, dans la langue apprise */
 const traduit = () => A && C.t.langue !== J.E.aide && !O.sansAide();
 /* une réplique entendue ou dite : ses mots comptent, et elle peut devenir une bougie */
@@ -59,7 +59,7 @@ const sue = texte => { const l = morceaux(texte).filter(q => q.m); return l.leng
 /* chapitre.js l'appelle juste après avoir montré la réplique d'un habitant */
 export function entendre(k, textes) {
   cacher(); if (!A) return; const e = $('#trad'), voile = !!(A.oui && textes[1] && sue(textes[0])); e.classList.toggle('voile', voile); e.dataset.voile = voile ? t().voile : ''; e.onclick = () => e.classList.remove('voile');
-  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
+  $('#astuce')?.remove(); const i = ['lit', 'mot', 'oreille'].find(x => !A.astuces[x] && (x === 'mot' || textes[x === 'lit' ? 2 : 3])); if (i && traduit()) { A.astuces[i] = 1; const a = el('p', { id: 'astuce', lang: J.E.aide, textContent: (i === 'lit' && t().astuces['lit_' + C.t.langue]) || t().astuces[i] }); a.dataset.nom = i; $('#bulle').append(a); } vue(k, textes[0]);
 }
 /* le sens d'un mot dans cette phrase-là : « till » est « la caisse » dans « on the till ». « selon » donne, pour un mot, les bouts de phrase où il change de sens (« ^ » : le début de la phrase) ; sinon, son sens du lexique. p : la place du mot */
 function sens(m, phrase, p) {

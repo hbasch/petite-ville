@@ -193,6 +193,28 @@ Ville ajoutée le 25 décembre à la demande de l'utilisateur (« et le chinois 
 
 **Pas fait :** maison à meubler, voix, essai sur un vrai téléphone, micro avec une vraie voix chinoise.
 
+### Onomichi · « Le parapluie rouge » · japonais avec romaji
+
+Ville ajoutée le 26 décembre à la demande de l'utilisateur (« ok japonais ca fera dix comme ça »). Un port de la mer intérieure inspiré d'Onomichi : passage à niveau et train jaune, torii, grand escalier vers le temple, maisons accrochées à la colline, cerisiers, bateaux et chats partout. Aides en français, anglais et espagnol. Un seul niveau, débutant. La ville, l'histoire et le niveau sont des choix de Claude, à juger par lui.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. Le parapluie rouge | À la gare, un panier de parapluies à emprunter. On prend le plus vieux, et l'on cherche à qui il est : chacun dans la rue l'a emprunté un jour de pluie, et réparé, de plus en plus loin dans le passé. Sur l'étiquette déchirée, on lit son premier mot : はる. À l'auberge, le téléphone sonne chaque soir à neuf heures, et personne ne parle | Se présenter, commander, un prix, l'heure, « à qui est… ? », lire ses deux premiers hiragana | Jouable, sans voix |
+
+Les chapitres 2 et 3 sont réservés aux acheteurs : ils ne sont ni dans ce dépôt ni racontés ici.
+
+**Mécanique :** comme à Suzhou, la prononciation en lettres européennes (romaji) est toujours visible sous la phrase, les réponses, les mots à toucher. Peu de kanji, des espaces entre les groupes de mots. Le micro compare les sons, quelle que soit l'écriture choisie par la reconnaissance.
+
+### Wrocław · « Czerwona walizka » (La valise rouge) · polonais
+
+Ville revenue le 26 décembre à la demande de l'utilisateur (« remet aussi le polonais et l'italien dans le site »). Le polonais n'existait que dans l'ancien jeu. La place du marché (Rynek) au printemps, inspirée de vraies photos : maisons colorées à pignons, hôtel de ville de brique avec sa grande horloge, gare orange et son train, statue d'Aleksander Fredro, étals de fleurs, petits nains de bronze. Aides en français, anglais et espagnol. Un seul niveau, débutant. Le décor et la réécriture sont des choix de Claude, à juger par l'utilisateur.
+
+| Chapitre | Ce qu'on vit | Ce qu'on sait dire à la fin | État |
+| --- | --- | --- | --- |
+| 1. La valise rouge | On vient voir sa grand-mère par surprise, et la valise repart avec le train, l'adresse dedans. Tom prête un lit au-dessus du four. Le lendemain, aux objets trouvés, on décrit sa valise, on lit la carte postale, on trouve Kuźnicza 7 : personne. La deuxième valise du bureau est celle de la grand-mère, montée dans le train d'hier. Elle rentre à sept heures | Se présenter, commander, un prix, compter, l'heure, décrire un objet, demander une adresse | Jouable, 38 anciennes voix, le reste muet |
+
+Reprise des jours 1 à 3 de l'ancien jeu, réunis en une histoire complète : il n'y a pas de suite, donc rien à vendre pour cette ville.
+
 ## La maison et le potager
 
 La maison montre les progrès, et le potager fait réviser. Les deux font partie de l’apprentissage.
@@ -374,8 +396,9 @@ Les chapitres 1 se jouent dans `nouveau/` depuis le 22/12. Demande de l'utilisat
 - Pas de voix robot : une réplique sans enregistrement reste muette.
 - Aucune clé secrète dans le dépôt ni dans la page ; ne jamais en taper une à la place de l'utilisateur.
 - Rien n'est publié sur les réseaux sans son accord.
-- Le polonais (Wrocław) est en pause et reste dans le dépôt.
+- **Wrocław (polonais, 26/12)** : revenu dans le nouveau jeu à la demande de l'utilisateur, un chapitre pour débutant. Voir « Wrocław » plus haut.
 - **Perugia (italien, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Perugia » plus haut.
 - **Paraty (portugais du Brésil, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Paraty » plus haut.
+- **Onomichi (japonais avec romaji, 26/12)** : ville ajoutée à la demande de l'utilisateur, pour débutant, sans voix. Chapitre 1 en ligne. Voir « Onomichi » plus haut.
 - **Suzhou (chinois avec pinyin, 25/12)** : ville ajoutée à la demande de l'utilisateur, trois chapitres pour débutant, sans voix. Voir « Suzhou » plus haut.
 - **Istanbul (turc, 24/12)** : ville ajoutée à la demande de l'utilisateur, pour lui-même, au niveau intermédiaire seulement. Quartier de Kuzguncuk, deux chapitres : « Le secret du samovar » (vu ou entendu dire, -di et -miş) et « La boîte fermée à clé » (25/12 : rapporter fidèlement les paroles des autres). Sans voix, sa décision. Elle ne change pas l'offre des trois villes tant qu'il ne le décide pas.

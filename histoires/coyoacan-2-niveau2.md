@@ -87,7 +87,7 @@ Le cahier rouge des recettes, ouvert sur la table. Entre deux pages, un bord dé
 | Lupita | ¡Ay, no! Mira el recetario: falta esa página. | Oh, no! Look at the recipe book: that page is missing. | Oh non ! Regarde le cahier : il manque cette page. |
 | Toi | ¿Quién sabe la receta? | Who knows the recipe? | Qui connaît la recette ? |
 | Lupita | Entre tres vecinos, la saben toda. Rosa sabe los chiles. | Between three neighbours, they know it all. Rosa knows the chillies. | À trois voisins, ils la connaissent en entier. Rosa sait pour les piments. |
-| Lupita | Tom sabe qué chocolate llevaba. Y don Leo sabe el secreto. | Tom knows which chocolate went into it. And Don Leo knows the secret. | Tom sait quel chocolat elle mettait. Et don Leo connaît le secret. |
+| Lupita | Tom sabe qué chocolate llevaba. Y don Leo sabe el secreto. | Tom knows which chocolate went into it. And don Leo knows the secret. | Tom sait quel chocolat elle mettait. Et don Leo connaît le secret. |
 | Toi | Rosa, Tom y don Leo. ¡Voy! | Rosa, Tom and don Leo. I'm going! | Rosa, Tom et don Leo. J'y vais ! |
 
 ## 6. Los chiles
@@ -115,7 +115,7 @@ La panadería de Tom.
 | Qui | Espagnol | Aide en anglais | Aide en français |
 | --- | --- | --- | --- |
 | Toi | Buenos días, Tom. Busco el chocolate del mole. | Good morning, Tom. I'm looking for the chocolate for the mole. | Bonjour, Tom. Je cherche le chocolat du mole. |
-| Tom | ¿El que usaba doña Carmen? Una tablilla, y del amargo, no del dulce. | The one Doña Carmen used? One bar, the bitter kind, not the sweet kind. | Celui que prenait doña Carmen ? Une tablette, de l'amer, pas du sucré. |
+| Tom | ¿El que usaba doña Carmen? Una tablilla, y del amargo, no del dulce. | The one doña Carmen used? One bar, the bitter kind, not the sweet kind. | Celui que prenait doña Carmen ? Une tablette, de l'amer, pas du sucré. |
 | Toi | Una tablilla de chocolate amargo, por favor. | A bar of bitter chocolate, please. | Une tablette de chocolat amer, s'il te plaît. |
 | Toi | Una tablilla de chocolate dulce, por favor. | A bar of sweet chocolate, please. | Une tablette de chocolat sucré, s'il te plaît. |
 | Tom | ¿Dulce? ¡Es mole, no es pastel! | Sweet? It's mole, not cake! | Sucré ? C'est du mole, pas un gâteau ! |
@@ -158,7 +158,7 @@ L'étal de Sam. Tu as les cent pesos de Lupita, pas un de plus.
 | Toi | Es caro. ¿Me lo dejas en ochenta? | That's expensive. Can you do it for eighty? | C'est cher. Tu me le fais à quatre-vingts ? |
 | Toi | Es caro. ¿Me lo dejas en doscientos? | That's expensive. Can you do it for two hundred? | C'est cher. Tu me le fais à deux cents ? |
 | Sam | ¿Doscientos? ¡Vendido! No, no… es broma. | Two hundred? Sold! No, no… I'm joking. | Deux cents ? Vendu ! Non, non… je plaisante. |
-| Sam | ¿Ochenta? ¡Me quieres arruinar! Cien, y te regalo un limón. | Eighty? You want to ruin me! A hundred, and I'll throw in a lime. | Quatre-vingts ? Tu veux me ruiner ! Cent, et je t'offre un citron. |
+| Sam | ¿Ochenta? ¡Me quieres arruinar! Cien, y te regalo un limón. | Eighty? You want to ruin me! A hundred, and I'll throw in a lime. | Quatre-vingts ? Tu veux me ruiner ! Cent, et je t'offre un citron vert. |
 | Toi | ¡Trato hecho! | It's a deal! | Marché conclu ! |
 | Sam | ¿Una fiesta en la plaza? Para eso necesitas un permiso. | A party on the square? You need a permit for that. | Une fête sur la place ? Pour ça, il te faut une autorisation. |
 | Toi | ¿Un permiso? ¿Dónde? | A permit? Where? | Une autorisation ? Où ça ? |

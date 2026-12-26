@@ -22,7 +22,7 @@ for w,a,b in H:
     for i,c in enumerate(s): B.append(c);ts.append((a+(b-a)*i/len(s),a+(b-a)*(i+1)/len(s)))
 hit=np.zeros(len(R));f={};l={}
 for a,b,z in difflib.SequenceMatcher(None,A,B,autojunk=False).get_matching_blocks():
-    if z<2 and LG!='zh': continue
+    if z<2 and LG not in ('zh','ja'): continue
     for i in range(z):
         k=own[a+i];hit[k]+=1;f.setdefault(k,ts[b+i][0]);l[k]=ts[b+i][1]
 tot=np.bincount(own,minlength=len(R));taux=hit/tot
@@ -52,7 +52,7 @@ for j,k in enumerate(ok):
     if taux[k]<.75: suspect.append(f'entendu {taux[k]:.0%}')
     if j and sil[j-1]<.12 or j<len(sil) and sil[j]<.12: suspect.append('silence court')
     vit=tot[k]/max(b-a,.1)
-    if vit>30 or vit<(1 if LG=='zh' else 3): suspect.append(f'{vit:.0f} signes/s')
+    if vit>30 or vit<(1 if LG in ('zh','ja') else 3): suspect.append(f'{vit:.0f} signes/s')
     d[x]={'src':SRC,'a':round(a,2),'b':round(b,2),'suspect':suspect}
     if suspect: print(' ?',q,'|',x[:60],suspect,'| entendu:',''.join(w for w,s,e in H if s>=a-.2 and e<=b+.2)[:80])
 for k in set(range(len(R)))-set(ok): print(' MANQUE',R[k])

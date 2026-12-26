@@ -5,7 +5,7 @@ Le chapitre 1 va dans audio/<langue>/ ; les chapitres 2 et 3, vendus, vont dans 
 usage : gemini_ranger.py <dossier privé>"""
 import json, os, re, subprocess, sys
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); PRIVE = sys.argv[1]
-LANGUES = {'edimbourg': 'en', 'paris': 'fr', 'coyoacan': 'es', 'stockholm': 'sv', 'istanbul': 'tr', 'perouse': 'it', 'paraty': 'pt', 'suzhou': 'zh'}
+LANGUES = {'edimbourg': 'en', 'paris': 'fr', 'coyoacan': 'es', 'stockholm': 'sv', 'istanbul': 'tr', 'perouse': 'it', 'paraty': 'pt', 'suzhou': 'zh', 'onomichi': 'ja', 'wroclaw': 'pl'}
 tout, res = (json.load(open('/tmp/w/' + f, encoding='utf8')) for f in ('tout.json', 'res.json'))
 sonde = lambda *a: subprocess.run(['ffmpeg', '-hide_banner', *a, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 charge = lambda p: json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}

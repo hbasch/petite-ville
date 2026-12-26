@@ -1,10 +1,38 @@
-# Chatterville : fiche de reprise (à jour au 25 décembre 2026)
+# Chatterville : fiche de reprise (à jour au 26 décembre 2026)
 
 À lire au début de chaque conversation (nouveau compte Claude : lire d’abord `TRANSMISSION.md`), avec `CLAUDE.md` (règles de travail) et `CHANTIERS.md` (le chantier en cours).
 Claude est garant de cette fiche : il la met à jour à la fin de chaque séance, dans le dépôt **et** dans `Documents\Chatterville - reprise\FICHE-REPRISE.md`.
 Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, jamais seulement dans l'espace de travail d'une session.
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
+
+## 26/12, nuit : Onomichi, le japonais avec romaji (`nouveau/`)
+
+- Demande de l'utilisateur (26/12, 1 h 13) : « ok japonais ca fera dix comme ça ». Dixième ville, avec le polonais.
+- **La ville** : Onomichi (`villes/onomichi`, `atelier/onomichi.py`), choisie par Claude plutôt que Kanazawa : port, passage à niveau, escalier du temple, chats.
+- **Chapitre 1, « Le parapluie rouge »** : 13 missions, gratuit, https://hadrienbasch.com/chatterville/play/#onomichi-affiche-jour . Romaji partout, mot à mot, deux magasins, trois chats, micro.
+- **Chapitres 2 et 3 : payants**, donc hors du dépôt : `/mnt/project-files/chapitres-prives/onomichi/` (voir son LISEZMOI).
+- **Menu d'accueil** resserré pour dix langues : ordinateur, téléphone debout et couché.
+- **Aussi corrigé** : à Suzhou, l'astuce sur la prononciation parlait de syllabes en majuscules (c'est du suédois) ; elle parle maintenant des tons.
+- **Pas fait** : voix, maison, vrai iPhone, micro avec une vraie voix japonaise, relecture par une personne japonaise (choix de l'utilisateur du 22/12).
+
+## 26/12, nuit : le polonais de retour, Wrocław dans le nouveau jeu
+
+- Demande de l'utilisateur (26/12, 1 h 09) : « remet aussi le polonais et l'italien dans le site en faisant attention au menu ».
+- **Italien** : Perugia était déjà dans le menu ; vérifié, elle se choisit sur ordinateur et téléphone.
+- **Polonais** : ville neuve (`atelier/wroclaw.py`, `villes/wroclaw`), histoire « La valise rouge » en un seul chapitre complet (`histoires/wroclaw-1.md`), tirée des trois jours de l'ancien jeu. Lien : https://hadrienbasch.com/chatterville/play/#wroclaw-maquette-jour
+- **Menu** : neuf langues ; rien ne dépasse à 390×664, 375×553, 750×342 et 1440×900.
+- **Voix** : 38 répliques gardent leur ancienne voix ; les autres sont muettes, à faire avec Gemini. Aucun crédit dépensé.
+- **Pas en vente** : l'histoire est complète, il n'y a pas de chapitre payant pour cette ville.
+- Pas essayé : vrai iPhone, micro avec une vraie voix polonaise, relecture par un natif (il n'en veut pas).
+
+## 26/12, nuit : toutes les histoires et toutes les traductions retestées
+
+- Demande de l'utilisateur (26/12, 1 h 09) : « reteste toutes les histoires, toutes les traductions etc ».
+- **Fait** : les 22 chapitres des huit villes joués en entier dans chaque niveau et chaque langue d'aide (79 parties, joueur automatique) ; toutes les répliques, narrations, bavardages, menus, boutiques et maisons relus par Claude dans toutes les langues d'aide.
+- **Corrigé** : tutoiement et vouvoiement qui changeaient (Édimbourg 1 et 3, Paraty 3), mots qui changeaient d'un chapitre à l'autre (Coyoacán, Montmartre en espagnol), accords (« les tomates… rouges »), quelques menus en espagnol et en turc. Trois répliques parlées ont changé, aucune n'avait de voix : Mrs Patel (« My sister loved the bread… »), Brunella et le joueur à Perugia (« Non ci parliamo… », « si parlano »).
+- Le bouton d'essai « passer au lendemain » de la maison ne se voit plus sur le site public ; il reste avec « ?complet » et en local.
+- Pas essayé : un vrai iPhone, Safari, l'écoute des voix. Aucun de ces textes n'a été relu par une personne dont c'est la langue (choix de l'utilisateur, 22/12).
 
 ## 25/12, nuit : la boutique, sur son propre site, en mode test (`boutique/`)
 
@@ -14,6 +42,7 @@ Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : �
 - **À lui** : brancher Stripe en test (`supabase/LISEZMOI.md`, « La boutique »), installer l'adresse qu'il a choisie à 23 h 24, **boutique.hadrienbasch.com** (Cloudflare Pages, étapes dans `boutique/LISEZMOI.md`). Puis Claude passe `service` à `true` dans les deux `config.js`.
 - **26/12, 0 h 48 (utilisateur)** : pas de remboursement si on change d'avis (24 h en repli). Case à cocher avant le paiement ; règles dans `boutique/LISEZMOI.md`.
 - **26/12, 1 h (« continue »)** : protection des chapitres 2 et 3 prête et essayée, rien de retiré ni de rendu privé (`outils/site/LISEZMOI.md`, réglage `prives`). Brouillon des mentions et conditions de vente dans `boutique/mentions.html`. L'ancien jeu raconte une bonne part du chapitre 2 d'Édimbourg : il ne sera plus publié à la vente. **1 h 07 : l'utilisateur est d'accord** (dépôt privé, ancien jeu retiré), à lancer une fois Stripe branché en test.
+- **26/12, 1 h 09 (utilisateur)** : « Garde la démo sur le site et dis que le reste est payant ». Fait : chapitre 1 gratuit, suite payante bientôt, dit à l'accueil, à la fin du chapitre et sur la page de présentation. Le polonais revient dans le nouveau jeu par un autre fil : l'ancien jeu ne quitte le site qu'après.
 - **Avant de vendre** : liste dans `boutique/LISEZMOI.md` (hébergeur, chapitres 2 et 3 hors du dépôt public, mentions légales, voix, licences).
 - Le tableau blanc n'est pas à jour : pas accessible depuis ce compte.
 
