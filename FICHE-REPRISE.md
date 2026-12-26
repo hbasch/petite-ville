@@ -6,6 +6,14 @@ Règle : tout ce qui doit survivre va dans le dépôt GitHub ou dans les Docs, j
 
 Nom du jeu : **Chatterville** (logo fait le 28/11). Nom de code dans le code : « Petite Ville ». **La ville de l'histoire : Édimbourg** (décidé le 28/11).
 
+## 26/12, midi : le sol ne scintille plus (`nouveau/`)
+
+- Demande de l'utilisateur (11 h 14, avec une capture d'Onomichi) : « les tuiles shimmer aussi ». Lu comme : les dalles du sol.
+- **Cause** : au loin, les joints étaient plus fins qu'un point de l'écran. **Fait** : chaque dalle est une seule pièce et le jeu dessine son joint avec une largeur stable. Dans les dix villes et les deux quartiers d'Édimbourg.
+- **Mesuré** (calcul sans écran, format téléphone) : entre 1,7 et 8 fois moins de points du sol qui sautent selon la ville ; 4 à 35 % de triangles en moins. Coyoacán reste la ville où il en reste le plus.
+- Pas essayé : un vrai iPhone. Reste un léger tremblement des feuillages et des objets fins, jamais traité.
+- Mode d'emploi : `nouveau/LISEZMOI.md`, « Le sol sans scintillement ». Après un décor recuit ailleurs, relancer `atelier/dalles.py`.
+
 ## 26/12, midi : Édimbourg a ses propres habitants (PR 94, en ligne)
 
 - Demandes de l'utilisateur (11 h 14 et 11 h 19) : « faire des persos différents en fonction des langues », puis « montre le résultat pour les persos avant de les lancer ».

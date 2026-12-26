@@ -11,6 +11,7 @@ Les étapes et leurs validations sont dans `PRD.md`. En cours : le choix du styl
 
 | # | Chantier | Objectif | Vérification | État |
 |---|----------|----------|--------------|------|
+| 0 quaterdecies | **Sol sans scintillement (26/12)** | Les dalles du sol ne tremblent plus quand on marche | Il se promène à Onomichi, Coyoacán et Montmartre sur son téléphone | Fait dans les dix villes et les deux quartiers d'Édimbourg ; jamais essayé sur un vrai téléphone, à juger par lui |
 | 0 terdecies | **Édimbourg plus vivante (26/12)** | Des stands, deux quartiers qui s’ouvrent, cinq activités à refaire quand on veut | Il vend du pain, va à la rivière et au parc, et dit si on fait pareil ailleurs | Essai jouable à Édimbourg ; les neuf autres villes attendent son avis |
 | 0 duodecies | **Navigation fluide au téléphone (26/12)** | Marcher en glissant le doigt, sans à-coup | Il se promène dans deux villes sur son téléphone | En ligne dans les dix villes ; jamais essayé sur un vrai téléphone |
 | 0 undecies | **Wrocław, le polonais de retour (26/12)** | Le polonais dans le menu du nouveau jeu, avec sa ville et une histoire complète | Il joue « La valise rouge » en ligne | Un chapitre jouable, mot à mot, deux magasins, trois chats, 38 anciennes voix ; sans maison. Décor et réécriture choisis par Claude : à juger par lui |

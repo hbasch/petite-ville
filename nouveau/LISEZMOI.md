@@ -72,6 +72,17 @@ Deux faces posées au même endroit se disputent chaque point de l'écran dès q
 - Le format des décors s'arrête à 40 m : ce qui est plus loin est écrasé sur un plan. Garder les lointains en deçà.
 - `atelier/enseigne.py` refait un mot en relief dont la cuisson a retiré des morceaux (elle enlève ce que ses caméras ne voient pas ; prévoir une vue de téléphone tenu debout dans `VUES`).
 
+### Le sol sans scintillement
+
+Un joint de 2 cm entre deux dalles devient plus fin qu'un point de l'écran dès qu'il est loin : modelé en volume, il apparaît et disparaît à chaque pas.
+- **`atelier/dalles.py <dossier d'une ville>`** remplace chaque pavé (un dessus et quatre biseaux) par une seule face qui va jusqu'au milieu du joint, dans la matière `dalle` (18). **`moteur/decor.js`** dessine lui-même le joint, les coins ronds et le biseau : jamais moins d'un point et demi de large, puis fondu dans la couleur de la pierre au loin. Aucune image en plus à charger, et 4 à 35 % de triangles en moins.
+- `ranger.py` l'appelle à la fin de la cuisson d'une ville ou d'un quartier. **Après un `decor.bin` venu d'ailleurs, le relancer à la main** ; une deuxième passe ne change rien. Il faut `numpy`, `scipy` et `numba`.
+- Il ne reconnaît que des pavés horizontaux à quatre côtés, ou taillés en coin (huit points), à bord en biseau. Un pavé d'une autre forme reste tel quel.
+- Deux dalles voisines se recouvrent de 2 mm et leurs hauteurs diffèrent d'un tiers de millimètre : à la même hauteur, leurs bords clignotent.
+- **Format** : `decor.bin` a cinq colonnes de plus à la fin (place dans la dalle en largeur et en longueur, largeur, longueur, angle), seulement pour les sommets de matière 18 (leur nombre est `dalles` dans `decor3d.json`). `enseigne.py` ne les connaît pas : il est fait pour les maisons, pas pour une ville.
+- À Stockholm, la neige remplit les joints (réglage `gel`).
+- **Mesure** : `node nouveau/atelier/essais/scintille.js onomichi`, environ 1 min.
+
 ### Les objets
 
 - `atelier/mobilier.py` : les pièces de rue qu'on regarde de près (fontaine au chardon, cabine, boîtes aux lettres des cinq pays, kiosque, cactus, fontaine Wallace, colonne Morris, chevalet, fontaine ottomane, comptoir à thé, charrette à simit, tonneau). Ce qui sert partout (arbres, pots, bancs, réverbères, vélos, étals, tables de café) reste dans `kit.py`.
