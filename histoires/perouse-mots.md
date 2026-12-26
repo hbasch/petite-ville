@@ -103,6 +103,7 @@
 | chiuso | fermé | closed | cerrado |
 | ci | y | in it | en ello |
 | ci credo | j'y crois | I believe it | me lo creo |
+| ci parliamo | nous parlons (l'une à l'autre) | speak to each other | nos hablamos |
 | ciao | salut | hi, bye | hola, adiós |
 | cioccolateria | chocolaterie | chocolate shop | chocolatería |
 | cioccolatini | chocolats | chocolates | bombones |
@@ -337,6 +338,7 @@
 | resto | je reste | I'm staying | me quedo |
 | ricetta | recette | recipe | receta |
 | ricorda | rappelle | reminds | recuerda |
+| si parlano | se parlent | speak to each other | se hablan |
 | si ricorda | vous souvenez | remember | se acuerda |
 | ricordi | rappelles | remind | recuerdas |
 | ti ricordi | tu te souviens | you remember | te acuerdas |

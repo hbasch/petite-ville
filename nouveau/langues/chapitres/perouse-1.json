@@ -837,7 +837,7 @@
     [
      "…il signor Bartoli e Brunella.",
      "…monsieur Bartoli et Brunella.",
-     "…Mister Bartoli and Brunella.",
+     "…Signor Bartoli and Brunella.",
      "…el señor Bartoli y Brunella."
     ]
    ]
@@ -1528,7 +1528,7 @@
    "qui": "brodie",
    "niveaux": [
     [
-     "Non parliamo da dieci anni.",
+     "Non ci parliamo da dieci anni.",
      "Nous ne nous parlons plus depuis dix ans.",
      "We haven't spoken for ten years.",
      "No nos hablamos desde hace diez años."
@@ -2333,6 +2333,16 @@
    "fermé",
    "closed",
    "cerrado"
+  ],
+  "ci": [
+   "y",
+   "in it",
+   "en ello"
+  ],
+  "ci parliamo": [
+   "nous parlons (l'une à l'autre)",
+   "speak to each other",
+   "nos hablamos"
   ],
   "ciao": [
    "salut",

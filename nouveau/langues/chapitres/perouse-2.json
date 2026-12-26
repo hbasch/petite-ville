@@ -1649,7 +1649,7 @@
    "qui": "joueur",
    "niveaux": [
     [
-     "Adesso parlano!",
+     "Adesso si parlano!",
      "Maintenant, elles se parlent !",
      "Now they're talking!",
      "¡Ahora se hablan!"
@@ -1660,7 +1660,7 @@
    "qui": "joueur",
    "niveaux": [
     [
-     "Non parlano da dieci anni.",
+     "Non si parlano da dieci anni.",
      "Elles ne se parlent plus depuis dix ans.",
      "They haven't spoken for ten years.",
      "No se hablan desde hace diez años."
@@ -2969,6 +2969,11 @@
    "recipe",
    "receta"
   ],
+  "si parlano": [
+   "se parlent",
+   "speak to each other",
+   "se hablan"
+  ],
   "ricordo": [
    "je rappelle",
    "I remind",
@@ -3018,6 +3023,11 @@
    "entendu",
    "heard",
    "oído"
+  ],
+  "si": [
+   "se",
+   "himself, herself",
+   "se"
   ],
   "signor": [
    "monsieur",

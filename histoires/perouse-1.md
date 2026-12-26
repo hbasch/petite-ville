@@ -116,7 +116,7 @@ Devant la papeterie. Fiamma connaît tous ses papiers par cœur.
 | Fiamma | La carta blu? Sì, è mia! | Le papier bleu ? Oui, il vient de chez moi ! | The blue paper? Yes, it's one of mine! | ¿El papel azul? ¡Sí, es mío! |
 | Toi | Chi compra questa carta? | Qui achète ce papier ? | Who buys this paper? | ¿Quién compra este papel? |
 | Fiamma | Tre persone. Il dottor Okafor… | Trois personnes. Le docteur Okafor… | Three people. Doctor Okafor… | Tres personas. El doctor Okafor… |
-| Fiamma | …il signor Bartoli e Brunella. | …monsieur Bartoli et Brunella. | …Mister Bartoli and Brunella. | …el señor Bartoli y Brunella. |
+| Fiamma | …il signor Bartoli e Brunella. | …monsieur Bartoli et Brunella. | …Signor Bartoli and Brunella. | …el señor Bartoli y Brunella. |
 | Toi | Dov'è la farmacia? | Où est la pharmacie ? | Where is the pharmacy? | ¿Dónde está la farmacia? |
 | Fiamma | Dritto, poi a destra. | Tout droit, puis à droite. | Straight on, then right. | Todo recto, luego a la derecha. |
 | Toi | Grazie. Arrivederci! | Merci. Au revoir ! | Thank you. Goodbye! | Gracias. ¡Adiós! |
@@ -214,7 +214,7 @@ Devant la poste, un peu avant la fermeture.
 | Brunella | Sì. Ho scritto io la lettera. | Oui. C'est moi qui ai écrit la lettre. | Yes. I wrote the letter. | Sí. Yo escribí la carta. |
 | Toi | Perché? | Pourquoi ? | Why? | ¿Por qué? |
 | Brunella | Rosa è mia sorella. | Rosa est ma sœur. | Rosa is my sister. | Rosa es mi hermana. |
-| Brunella | Non parliamo da dieci anni. | Nous ne nous parlons plus depuis dix ans. | We haven't spoken for ten years. | No nos hablamos desde hace diez años. |
+| Brunella | Non ci parliamo da dieci anni. | Nous ne nous parlons plus depuis dix ans. | We haven't spoken for ten years. | No nos hablamos desde hace diez años. |
 | Brunella | Rosa è sola. Ha bisogno di aiuto. | Rosa est seule. Elle a besoin d'aide. | Rosa is alone. She needs help. | Rosa está sola. Necesita ayuda. |
 | Brunella | Per favore, non dica niente a Rosa! | S'il vous plaît, ne dites rien à Rosa ! | Please, don't say anything to Rosa! | ¡Por favor, no le diga nada a Rosa! |
 

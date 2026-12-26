@@ -51,9 +51,9 @@
 | Toi | He's just popped out. What can I get you? | Il vient de sortir. Qu'est-ce que je vous sers ? | Acaba de salir. ¿Qué le doy? |
 | Fiona | I'll have a seeded loaf, and a couple of croissants for my sister. | Je vais prendre un pain aux graines, et deux croissants pour ma sœur. | Me llevo un pan con semillas y un par de cruasanes para mi hermana. |
 | Toi | There you go. That comes to five pounds twenty. | Voilà. Ça fait cinq livres vingt. | Aquí tiene. Son cinco libras veinte. |
-| Fiona | I haven't seen you around before, have I? | Je ne crois pas vous connaître, si ? | Creo que no nos conocemos, ¿verdad? |
+| Fiona | I haven't seen you around before, have I? | Je ne crois pas te connaître, si ? | Creo que no nos conocemos, ¿verdad? |
 | Toi | I've only just arrived. I'm {n}, and I'm staying upstairs. | Je viens d'arriver. Je m'appelle {n} et je loge au-dessus. | Acabo de llegar. Soy {n} y me quedo en el piso de arriba. |
-| Fiona | Arthur's grandchild! He talked about you all the time. Welcome home, dear. | Le petit-enfant d'Arthur ! Il parlait de vous tout le temps. Bienvenue chez vous. | ¡De la familia de Arthur! Hablaba de ti todo el tiempo. Estás en tu casa, cielo. |
+| Fiona | Arthur's grandchild! He talked about you all the time. Welcome home, dear. | Le petit-enfant d'Arthur ! Il parlait de toi tout le temps. Bienvenue chez toi. | ¡De la familia de Arthur! Hablaba de ti todo el tiempo. Estás en tu casa, cielo. |
 
 # Scènes reprises du jeu d'origine
 
@@ -95,8 +95,8 @@
 | Toi | Got it! | Compris ! | ¡Entendido! |
 | Tom | Right, let's wait for your first customer. | Bon, attendons ton premier client. | Bueno, esperemos a tu primer cliente. |
 | Jack | Hiya! Can I have a croissant, please? | Salut ! Je peux avoir un croissant, s'il vous plaît ? | ¡Hola! ¿Me da un cruasán, por favor? |
-| Toi | Here you are. One pound twenty, please. | Voilà. Une livre vingt, s'il te plaît. | Aquí tienes. Una libra veinte, por favor. |
-| Toi | Here you are. Two pounds, please. | Voilà. Deux livres, s'il te plaît. | Aquí tienes. Dos libras, por favor. |
+| Toi | Here you are. One pound twenty, please. | Voilà. Une livre vingt, s'il vous plaît. | Aquí tiene. Una libra veinte, por favor. |
+| Toi | Here you are. Two pounds, please. | Voilà. Deux livres, s'il vous plaît. | Aquí tiene. Dos libras, por favor. |
 | Jack | That's not the price on the board! | Ce n'est pas le prix sur l'ardoise ! | ¡Ese no es el precio de la pizarra! |
 | Jack | Here you are. Thank you! | Voilà. Merci ! | Aquí tiene. ¡Gracias! |
 | Toi | Thank you! Bye! | Merci ! Au revoir ! | ¡Gracias! ¡Adiós! |
@@ -107,7 +107,7 @@
 | Toi | That's five pounds sixty, please. | Ça fait cinq livres soixante, s'il vous plaît. | Son cinco libras sesenta, por favor. |
 | Toi | Two pounds eighty, please. | Deux livres quatre-vingts, s'il vous plaît. | Dos libras ochenta, por favor. |
 | Mrs Patel | For two loaves? | Pour deux pains ? | ¿Por dos panes? |
-| Mrs Patel | Here you are. Thank you, dear! | Tenez. Merci, mon petit ! | Aquí tiene. ¡Gracias, cielo! |
+| Mrs Patel | Here you are. Thank you, dear! | Tiens. Merci, mon petit ! | Aquí tienes. ¡Gracias, cielo! |
 | Tom | Brilliant, you're a natural! Here's a fiver for this morning. | Génial, tu as ça dans le sang ! Voilà un billet de cinq livres pour ce matin. | ¡Genial, tienes talento! Aquí tienes cinco libras por esta mañana. |
 | Toi | Cheers, Tom! | Merci, Tom ! | ¡Gracias, Tom! |
 | Tom | Now go and report that theft. And get yourself a toothbrush: everything you had was in that suitcase! | Maintenant, va déclarer ce vol. Et achète-toi une brosse à dents : tout ce que tu avais était dans cette valise ! | Ahora ve a denunciar el robo. Y cómprate un cepillo de dientes: ¡todo lo que tenías estaba en esa maleta! |
@@ -188,7 +188,7 @@
 | Mr Pemberton | Me? Certainly not! I never discuss my clients. | Moi ? Certainement pas ! Je ne parle jamais de mes clients. | ¿Yo? ¡Desde luego que no! Nunca hablo de mis clientes. |
 | Toi | Then how do you explain this photo? | Alors comment expliquez-vous cette photo ? | Entonces, ¿cómo explica esta foto? |
 | Toi | OK, sorry. | D'accord, pardon. | De acuerdo, perdón. |
-| Mr Pemberton | Good day! | Bonne journée ! | ¡Buenos días! |
+| Mr Pemberton | Good day! | Bonne journée ! | ¡Que tenga un buen día! |
 | Mr Pemberton | Ah. Well… I may have mentioned it at the café. There was a young man in a yellow raincoat, hanging on every word. | Ah. Eh bien… J'en ai peut-être parlé au café. Il y avait un jeune homme en ciré jaune, qui ne perdait pas un mot. | Ah. Bueno… Quizá lo mencioné en el café. Había un joven de impermeable amarillo que no perdía palabra. |
 | Toi | A yellow raincoat? That's the man who stole my suitcase! | Un ciré jaune ? C'est l'homme qui a volé ma valise ! | ¿Un impermeable amarillo? ¡Es el hombre que me robó la maleta! |
 | Mr Pemberton | Good heavens… I'm terribly sorry. And your grandfather's keys were in that suitcase: the only set. We must get them back. | Grands dieux… Je suis vraiment navré. Et les clés de votre grand-père étaient dans cette valise : les seules. Il faut les retrouver. | Santo cielo… Lo siento muchísimo. Y las llaves de su abuelo estaban en esa maleta: el único juego. Hay que recuperarlas. |
