@@ -21,6 +21,7 @@ Ouvrir https://hadrienbasch.com/chatterville/play/?boutique : le bouton d'achat 
 | `service` | `boutique/config.js` **et** `config.js` (clé `boutique`) | `false` : répétition, un faux paiement. `true` : la vraie page de Stripe, par la fonction Supabase |
 | `test` | `boutique/config.js` | Bandeau « en test » et carte 4242 |
 | `visible` | `config.js` | `true` : tous les joueurs voient le bouton d'achat |
+| `prives` | `config.js` | `true` : les chapitres payants viennent du service, plus du site |
 | prix | `boutique/config.js`, `config.js`, et `PRIX` dans `supabase/functions/boutique/index.ts` | Seul celui de la fonction est débité ; l'essai vérifie qu'ils sont égaux |
 
 Textes en anglais, français et espagnol, villes et nombre de missions : `textes.js`. Brancher Stripe : `supabase/LISEZMOI.md`, « La boutique ».
@@ -54,7 +55,7 @@ Sources : [HTML simple](https://developers.cloudflare.com/pages/framework-guides
 ## Avant d'ouvrir pour de vrai
 
 - **Un autre hébergeur** : GitHub Pages interdit les sites de vente. Voir « L'adresse de la boutique ».
-- **Sortir les chapitres 2 et 3 du dépôt public** et ne les servir qu'aux acheteurs. Aujourd'hui l'achat ouvre le bouton, il ne protège pas les fichiers, et `?complet` ouvre tout.
-- **Compléter `mentions.html`** (surligné) : SIRET, adresse, e-mail, hébergeur, médiateur.
+- **Réserver les chapitres 2 et 3 aux acheteurs** : prêt et essayé, pas encore lancé (`outils/site/LISEZMOI.md`). D'ici là, l'achat ouvre le bouton mais ne protège pas les fichiers.
+- **Compléter `mentions.html`** (brouillon du 26/12, à relire ; trous surlignés) : adresse, SIRET, e-mail, téléphone, TVA, médiateur, hébergeur, encadré officiel de la garantie. La loi demande tout cela ([service-public](https://entreprendre.service-public.gouv.fr/vosdroits/F23455?lang=fr)). La traduire ensuite en anglais et en espagnol.
 - Voix finies, licences Suno et Meshy vérifiées, clé Stripe réelle, un vrai achat et un vrai remboursement, essai sur un vrai iPhone.
 - Décider ce que devient un achat quand le joueur efface sa partie (aujourd'hui, le lien reçu sur la page d'achat rouvre la ville).

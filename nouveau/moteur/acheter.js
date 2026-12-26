@@ -2,12 +2,16 @@
    Au retour, l'adresse du jeu porte « #achat=<numéro> » : le service dit si c'est payé, et relie l'achat au code de la partie, pour les autres appareils.
    Réglages : config.js, clé « boutique ». Sans elle (versions itch.io), rien de tout cela n'apparaît.
      adresse  la boutique ; service  false = répétition sans Stripe ; visible  false = le bouton d'achat ne se montre qu'aux appareils passés par « ?boutique ».
-   Ce module protège l'achat, pas les fichiers : tant que les chapitres 2 et 3 sont dans le dépôt public, on peut les lire sans payer. À régler avant d'ouvrir. */
+     prives  true = les chapitres payants ne sont plus sur le site : le service ne les envoie qu'avec un numéro d'achat valable (outils/site/LISEZMOI.md).
+   Tant que « prives » est à false, on peut lire les chapitres 2 et 3 sans payer. À passer à true avant d'ouvrir. */
+import { texteJson } from './reseau.js';
 const CFG = window.PV_CONFIG || {}, B = CFG.boutique, CLE = 'chatter_achats', VILLE = /^[a-z]{2,20}$/;
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, garder = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* navigation privée */ } };
 if (B && /[?&]boutique\b/.test(location.search)) garder('chatter_boutique', 1);
 /* { ville : [numéro d'achat, 1 si relié à la partie en ligne] } ; un essai ne vaut que pendant la répétition */
 const achats = () => lire(CLE, {}), vaut = a => !!a && (B?.service ? a[0].startsWith('cs_') : a[0].startsWith('essai_'));
+/* la version à télécharger (itch.io) garde ses chapitres avec elle */
+export const prives = !!B?.prives && location.hostname === 'hadrienbasch.com';
 export const possede = v => !!B && vaut(achats()[v]);
 export const enVente = () => !!B && (B.visible || !!lire('chatter_boutique', 0));
 export const lien = (v, aide) => `${B.adresse}?l=${aide}&ville=${v}`;
@@ -25,6 +29,18 @@ async function verifier(a, ms) {
   const r = await appeler({ action: 'ouvrir', achat: a, code: code() }, ms);
   if (r.etat === 'paye' && VILLE.test(r.ville)) { poser(r.ville, [a, r.lie ? 1 : 0]); return r.ville; }
   if (r.etat === 'rembourse' && achats()[r.ville]?.[0] === a) poser(r.ville, null);
+}
+/* un chapitre payant : { h: le déroulé, t: les répliques }, demandé une fois par visite. « refuse » : l'achat ne vaut plus rien, la ville se referme. */
+const recus = {}, sons = {};
+export const son = f => sons[f];
+export function chapitre(v, n) {
+  const k = v + '-' + n, demander = async () => {
+    for (let i = 0; ; i++) try {
+      const r = await appeler({ action: 'chapitre', achat: achats()[v]?.[0] || '', ville: v, n }, 20000); if (r.refuse) { poser(v, null); throw Object.assign(new Error('achat refusé'), { refuse: 1 }); }
+      Object.assign(sons, r.sons); const c = texteJson(r.contenu); return { h: c.histoire, t: c.textes };
+    } catch (e) { if (e.refuse || i === 3) throw e; await new Promise(s => setTimeout(s, 500 * (i + 1))); }
+  };
+  return recus[k] = recus[k] || demander().catch(e => { delete recus[k]; throw e; });
 }
 /* avant le jeu, après sauvegarde.js qui a posé la partie */
 export async function debut() {
